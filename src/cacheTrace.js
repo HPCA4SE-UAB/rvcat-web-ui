@@ -128,7 +128,8 @@ export function arrayLayout(trace, array, mapWidth = {}, repStrides = {}, fitEle
     for (let p = p0; p < Math.min(positions, p0 + width); p++) {
       const addr = start0 + p * es
       const e = p - lead
-      cells.push({ elem: e, block: addr - (addr % blk), blockStart: (addr % blk) < es, pad: e < 0 || e >= count })
+      cells.push({ elem: e, block: addr - (addr % blk), blockStart: (addr % blk) < es, blockEnd: (addr % blk) >= blk - es,
+                   pad: e < 0 || e >= count })
     }
     rows.push({ start: Math.max(0, p0 - lead), cells })
   }

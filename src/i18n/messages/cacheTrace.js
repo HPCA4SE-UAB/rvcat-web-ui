@@ -1,5 +1,17 @@
 // Translations: Cache panel (cache trace: hits and misses in a sequential execution, without time)
 export default {
+  "READ": { es: "LECTURA", ca: "LECTURA" },
+  "WRITE": { es: "ESCRITURA", ca: "ESCRIPTURA" },
+  "A read (LOAD)": { es: "Una lectura (LOAD)", ca: "Una lectura (LOAD)" },
+  "A write (STORE): the block becomes modified": { es: "Una escritura (STORE): el bloque queda modificado", ca: "Una escriptura (STORE): el bloc queda modificat" },
+  "The block evicted was modified: it is written back to main memory": { es: "El bloque expulsado estaba modificado: se escribe en la memoria principal", ca: "El bloc expulsat estava modificat: s'escriu a la memòria principal" },
+  "It.(call)": { es: "It.(llam.)", ca: "It.(crida)" },
+  "Iteration (call of the loop)": { es: "Iteración (llamada del bucle)", ca: "Iteració (crida del bucle)" },
+  "R: read (LOAD) · W: write (STORE)": { es: "R: lectura (LOAD) · W: escritura (STORE)", ca: "R: lectura (LOAD) · W: escriptura (STORE)" },
+  "Address – block": { es: "Dirección – bloque", ca: "Adreça – bloc" },
+  "The block evicted; ✎: it was modified, and it is written back to main memory": { es: "El bloque expulsado; ✎: estaba modificado, y se escribe en la memoria principal", ca: "El bloc expulsat; ✎: estava modificat, i s'escriu a la memòria principal" },
+  "access {n}": { es: "acceso {n}", ca: "accés {n}" },
+  "modified: written back to MM": { es: "modificado: se escribe en la MM", ca: "modificat: s'escriu a la MM" },
   "{e}: the access to predict": { es: "{e}: el acceso que hay que predecir", ca: "{e}: l'accés que cal predir" },
   "Will {e} (address {a}) hit or miss?": { es: "¿{e} (dirección {a}) acertará o fallará?", ca: "{e} (adreça {a}) encertarà o fallarà?" },
   "There are no more accesses.": { es: "No hay más accesos.", ca: "No hi ha més accessos." },

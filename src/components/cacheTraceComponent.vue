@@ -275,14 +275,24 @@
     const used = layouts.value.reduce((s, l) => s + ROWLABEL.value + GAP + (l.width ?? 0) * (cellWidths.value[l.name] ?? CELL.value), 0)
     return mapSize.w - used >= px(SWATCHES_W) - 4
   })
+  // the cells of the block evicted by the last access (a miss): a rectangle around the whole block
+  // (top and bottom borders on every cell, left on its first one, right on its last one); a dirty
+  // block (written back to MM) is hatched too. It lasts until the next access
+  function victimClasses(cell) {
+    const s = marked.value
+    if (!s || s.victim === null || cell.block !== s.victim) return {}
+    return { 'ct-vic': true, 'ct-vic-dirty': !!s.dirty, 'ct-vic-first': cell.blockStart, 'ct-vic-last': cell.blockEnd }
+  }
   function cellClass(name, cell) {
     // (in the prediction mode the map has no colours of the state of the blocks: they would tell
     // the answer; the student reasons with the address and the table of the cache)
     const st = opts.predict ? undefined : mem.value.blocks.get(cell.block)
     const s = marked.value, n = next.value
-    if (cell.pad) return { 'ct-pad': true, 'ct-in': st === 'in', 'ct-out': st === 'out', 'ct-bstart': cell.blockStart,
+    const vic = victimClasses(cell)
+    if (cell.pad) return { ...vic, 'ct-pad': true, 'ct-in': st === 'in', 'ct-out': st === 'out', 'ct-bstart': cell.blockStart,
                            'ct-nowblock': !!s && s.block === cell.block }
     return {
+      ...vic,
       'ct-in': st === 'in', 'ct-out': st === 'out', 'ct-used': mem.value.used.has(`${name}:${cell.elem}`),
       'ct-now': !!s && s.array === name && s.elem === cell.elem,
       'ct-now-hit': !!s && s.array === name && s.elem === cell.elem && isHit(s.result),
@@ -338,7 +348,8 @@
 
   // ---- 7: table of the accesses: as many rows as fit, around the current one ----------------------
   const rowsFit = computed(() => Math.max(3, Math.floor((bottomSize.h - px(26)) / px(21))))
-  const windowStart = computed(() => Math.max(0, Math.min(total.value - rowsFit.value, step.value - Math.floor(rowsFit.value / 3))))
+  // (the current row at 75 % of the rows shown: most of them are accesses already done)
+  const windowStart = computed(() => Math.max(0, Math.min(total.value - rowsFit.value, step.value - Math.round(rowsFit.value * 0.75))))
   const tableRows = computed(() => steps.value.slice(windowStart.value, windowStart.value + rowsFit.value).map((s, j) => ({ s, i: windowStart.value + j })))
   function onTableWheel(e) { if (opts.predict && e.deltaY > 0) return; enter(); stop(); go(step.value + (e.deltaY > 0 ? 1 : -1)) }
 
@@ -442,6 +453,10 @@
       <div v-if="tracing" class="ct-message" id="ct-message" :class="opts.predict ? 'ct-msg-ask' : marked ? (isHit(marked.result) ? 'ct-msg-hit' : 'ct-msg-miss') : ''">
         <span v-if="marked" :key="step" class="ct-badge" id="ct-badge" :class="isHit(marked.result) ? 'ct-badge-hit' : 'ct-badge-miss'">{{ resultBadge(marked.result) }}</span>
         <span v-else-if="next" class="ct-badge ct-badge-ask">?</span>
+        <span v-if="marked || next" class="ct-badge ct-badge-rw" :class="(marked ?? next).oper === 'STORE' ? 'ct-badge-w' : 'ct-badge-r'"
+              :title="(marked ?? next).oper === 'STORE' ? t('A write (STORE): the block becomes modified') : t('A read (LOAD)')">{{ (marked ?? next).oper === 'STORE' ? t('WRITE') : t('READ') }}</span>
+        <span v-if="marked && marked.dirty" :key="'wb' + step" class="ct-badge ct-badge-wb" id="ct-badge-wb"
+              :title="t('The block evicted was modified: it is written back to main memory')">✎ → MM: {{ bId(marked.victim) }}</span>
         <button v-show="msgScroll.left" class="ct-msg-arrow" @click="scrollMsg(-1)" :title="t('Scroll the text')">◀</button>
         <div ref="msgEl" class="ct-msg-text" @scroll="updateMsgArrows" :title="message">{{ message }}</div>
         <button v-show="msgScroll.right" class="ct-msg-arrow" @click="scrollMsg(1)" :title="t('Scroll the text')">▶</button>
@@ -544,16 +559,22 @@
         </div>
         <div v-else class="ct-table" id="ct-table" @wheel.prevent="onTableWheel" :title="t('Click a row to go to that access; the wheel moves one access.')">
           <table>
-            <thead><tr><th>#</th><th>{{ t('Call') }}</th><th>{{ t('It.') }}</th><th>{{ t('Instruction') }}</th><th>{{ t('Element') }}</th>
-              <th>{{ t('Address') }}</th><th>{{ t('Block') }}</th><th>{{ t('Result') }}</th><th>{{ t('Line') }}</th><th>{{ t('Evicted') }}</th></tr></thead>
+            <colgroup><col style="width: 10ch"><col style="width: 6.5ch"><col><col style="width: 12ch"><col style="width: 19ch"><col style="width: 21ch"><col style="width: 7ch"><col style="width: 11ch"></colgroup>
+            <thead><tr><th :title="t('Iteration (call of the loop)')">{{ t('It.(call)') }}</th><th :title="t('R: read (LOAD) · W: write (STORE)')">R/W</th>
+              <th>{{ t('Instruction') }}</th><th>{{ t('Element') }}</th><th>{{ t('Address – block') }}</th>
+              <th>{{ t('Result') }}</th><th>{{ t('Line') }}</th><th :title="t('The block evicted; ✎: it was modified, and it is written back to main memory')">{{ t('Evicted') }}</th></tr></thead>
             <tbody>
               <tr v-for="r in tableRows" :key="r.i" :class="{ 'ct-row-now': !opts.predict && r.i === step - 1, 'ct-row-hit': !opts.predict && r.i === step - 1 && isHit(r.s.result), 'ct-row-miss': !opts.predict && r.i === step - 1 && !isHit(r.s.result), 'ct-row-next': opts.predict && r.i === step, 'ct-future': r.i >= step }"
                   @click="!opts.predict && (stop(), go(r.i + 1))" @mouseenter="hoverRow(r.s)" @mouseleave="hoverRow(null)">
-                <td>{{ r.i + 1 }}</td><td>{{ r.s.rep }}</td><td>{{ r.s.k }}</td><td class="ct-instr">{{ instrText(r.s.index) }}</td>
-                <td>{{ elemText(r.s) }}</td><td>{{ addr(r.s.addr) }}</td><td :title="opts.predict && r.i >= step ? '' : bText(r.s.block)">{{ opts.predict && r.i >= step ? '' : bId(r.s.block) }}</td>
+                <td :title="t('access {n}', { n: r.i + 1 })">{{ r.s.k }}({{ r.s.rep }})</td>
+                <td :class="r.s.oper === 'STORE' ? 'ct-w' : 'ct-r'">{{ r.s.oper === 'STORE' ? 'W' : 'R' }}</td>
+                <td class="ct-instr">{{ instrText(r.s.index) }}</td>
+                <td>{{ elemText(r.s) }}</td>
+                <td :title="opts.predict && r.i >= step ? '' : bText(r.s.block)">{{ addr(r.s.addr) }}<template v-if="!(opts.predict && r.i >= step)"> – {{ bId(r.s.block) }}</template></td>
                 <td :class="r.i < step ? 'ct-res-' + r.s.result : ''">{{ r.i < step ? resultText(r.s.result) : opts.predict && r.i === step ? '?' : '·' }}</td>
                 <td>{{ r.i < step ? 'L' + r.s.line : '' }}</td>
-                <td :title="r.i < step && r.s.victim !== null ? bText(r.s.victim) : ''">{{ r.i < step && r.s.victim !== null ? bWith(r.s.victim) : '' }}</td>
+                <td :class="{ 'ct-evicted-dirty': r.i < step && r.s.dirty }"
+                    :title="r.i < step && r.s.victim !== null ? bWith(r.s.victim) + (r.s.dirty ? ' · ' + t('modified: written back to MM') : '') : ''">{{ r.i < step && r.s.victim !== null ? bId(r.s.victim) + (r.s.dirty ? ' ✎' : '') : '' }}</td>
               </tr>
             </tbody>
           </table>
@@ -606,6 +627,15 @@
   .ct-badge-hit { background: #2e7d32; }
   .ct-badge-miss { background: #c62828; }
   .ct-badge-ask { background: #1a3e8c; }
+  .ct-badge-rw { animation: none; font-weight: 700; }
+  .ct-badge-r { background: #607d8b; }
+  .ct-badge-w { background: #ef6c00; }
+  .ct-badge-wb { background: #6a1b9a; }
+  /* the block evicted by the last access: a thick strong lilac rectangle; hatched if it was dirty */
+  .ct-cell.ct-vic { border-top: 3px solid #7b1fa2 !important; border-bottom: 3px solid #7b1fa2 !important; opacity: 1; }
+  .ct-cell.ct-vic-first { border-left: 3px solid #7b1fa2 !important; }
+  .ct-cell.ct-vic-last { border-right: 3px solid #7b1fa2 !important; }
+  .ct-cell.ct-vic-dirty { background: repeating-linear-gradient(45deg, #ffb74d 0 3px, #d9cdee 3px 6px) !important; }
   .ct-msg-ask { border-left-color: #1a3e8c; background: #eef2fa; }
   /* the access to predict: a neutral dashed ring with a question mark that pulses */
   .ct-next { position: relative; z-index: 2; outline: 3px dashed #1a3e8c; outline-offset: 0; }
@@ -684,7 +714,10 @@
   .ct-g-now-hit { outline-color: #2e7d32; background: #c8e6c9; } .ct-g-now-miss { outline-color: #d32f2f; background: #ffcdd2; }
   .ct-g-res-hit { color: #2e7d32; font-weight: 700; } .ct-g-res-miss { color: #c62828; font-weight: 700; }
   .ct-table { font-size: 0.85em; overflow-x: auto; overflow-y: hidden; flex: 1 1 0; min-height: 0; }
-  .ct-table table { width: 100%; }
+  .ct-table table { width: 100%; table-layout: fixed; }
+  .ct-table td, .ct-table th { overflow: hidden; text-overflow: ellipsis; }
+  .ct-r { color: #455a64; } .ct-w { color: #ef6c00; font-weight: 700; }
+  .ct-evicted-dirty { background: #ede7f6; color: #6a1b9a; font-weight: 700; }
   .ct-table th, .ct-table td { border-bottom: 1px solid #eee; padding: 1px 6px; text-align: center; white-space: nowrap; height: 1.45em; }
   .ct-table thead th { background: #eceff1; }
   .ct-table tbody tr { cursor: pointer; }
