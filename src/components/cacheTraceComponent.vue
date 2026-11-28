@@ -65,7 +65,7 @@
       mode.value = 'global'                // a new program or cache: its totals first
       stop()
       opts.predict = false
-      prediction.right = 0; prediction.total = 0; prediction.last = null
+      prediction.right = 0; prediction.total = 0; prediction.last = null; prediction.streak = 0; prediction.best = 0
       simState.cacheTraceReady = (simState.cacheTraceReady ?? 0) + 1
       applyRequest()
       nextTick(measure)
@@ -107,9 +107,13 @@
   watch(() => opts.speed, () => { if (playing.value) { stop(); play() } })
 
   // ---- prediction ----------------------------------------------------------------------------
-  const prediction = reactive({ right: 0, total: 0, last: null })
+  const prediction = reactive({ right: 0, total: 0, last: null, streak: 0, best: 0 })
+  // the answer to a prediction, large over the map for 1.5 s: right or wrong, the result and why
+  const answer = ref(null)
+  let answerTimer = null
   function setPredict(on) {
     stop(); opts.predict = !!on; prediction.right = 0; prediction.total = 0; prediction.last = null
+    prediction.streak = 0; prediction.best = 0; answer.value = null
     if (on) enter()
   }
   function predict(miss) {
@@ -117,8 +121,20 @@
     if (!s) return
     const ok = isMiss(s) === miss
     prediction.total++
-    if (ok) prediction.right++
+    if (ok) { prediction.right++; prediction.streak++; prediction.best = Math.max(prediction.best, prediction.streak) }
+    else prediction.streak = 0
     prediction.last = { ok, miss }
+    const b = bText(s.block)
+    answer.value = {
+      ok, n: prediction.total,
+      title: ok ? t('Right! {r}', { r: resultUpper(s.result) })
+                : s.result === 'hit' ? t('No: it was a hit') : s.result === 'cold' ? t('No: it was a cold miss') : t('No: it was a capacity miss'),
+      why: s.result === 'hit' ? t('The block {b} was in line L{l}.', { b, l: s.line })
+         : s.result === 'cold' ? t('The block {b} was never in the cache.', { b })
+         : t('The block {b} had been evicted.', { b }),
+    }
+    clearTimeout(answerTimer)
+    answerTimer = setTimeout(() => { answer.value = null }, 1500)
     go(step.value + 1)
   }
 
@@ -126,7 +142,8 @@
   const hitKey  = computed(() => t('key: hit'))
   const missKey = computed(() => t('key: miss'))
   function onKey(e) {
-    if (!trace.value || e.target?.closest?.('input, select, textarea, [contenteditable]')) return
+    // (the keys of a field are its own; the check boxes of the panel do not take them)
+    if (!trace.value || e.target?.closest?.('input:not([type=checkbox]), select, textarea, [contenteditable]')) return
     if (!document.getElementById('cache-trace-root')) return
     const k = e.key
     const key = k.length === 1 ? k.toUpperCase() : k
@@ -139,6 +156,10 @@
   // ---- what is shown (in the global mode: the map and the cache empty) ---------------------------
   const shownStep = computed(() => (tracing.value ? step.value : 0))
   const current = computed(() => (shownStep.value > 0 ? steps.value[shownStep.value - 1] : null))   // the last access done
+  // In the prediction mode nothing tells the result of the last access (the answer did): only the
+  // access to predict is marked (next), and the state of the cache after the previous ones
+  const marked = computed(() => (opts.predict ? null : current.value))
+  const next = computed(() => (opts.predict && tracing.value ? steps.value[shownStep.value] ?? null : null))
   const lines = computed(() => (trace.value ? cacheStateAt(trace.value, shownStep.value) : []))
   const mem = computed(() => (trace.value ? memoryStateAt(trace.value, shownStep.value) : { blocks: new Map(), used: new Set() }))
   const sofar = computed(() => (trace.value ? countsUpTo(trace.value, shownStep.value) : { accesses: 0, hit: 0, cold: 0, capacity: 0 }))
@@ -155,10 +176,18 @@
     return inst?.text ?? `#${index}`
   }
   const resultText = (r) => (r === 'hit' ? t('hit') : r === 'cold' ? t('cold miss') : t('capacity miss'))
+  // the result in capitals, for the badge: ✓ HIT, ✗ COLD MISS, ✗ CAPACITY MISS
+  const resultUpper = (r) => (r === 'hit' ? t('HIT') : r === 'cold' ? t('COLD MISS') : t('CAPACITY MISS'))
+  const resultBadge = (r) => (r === 'hit' ? '✓ ' : '✗ ') + resultUpper(r)
+  const isHit = (r) => r === 'hit'
   const elemText = (s) => `${s.array}[${s.elem}]`
 
   // 3: the explanation of the last access
   const message = computed(() => {
+    if (opts.predict) {
+      const q = next.value
+      return q ? t('Will {e} (address {a}) hit or miss?', { e: elemText(q), a: addr(q.addr) }) : t('There are no more accesses.')
+    }
     const s = current.value
     if (!s) return t('The cache is empty. Step forward (▶ or →) to execute the first access.')
     const where = t('{e} (address {a}) is in the block {b}, which holds {blk}.', { e: elemText(s), a: addr(s.addr), b: bText(s.block), blk: label(s.block).label })
@@ -247,15 +276,20 @@
     return mapSize.w - used >= px(SWATCHES_W) - 4
   })
   function cellClass(name, cell) {
-    const st = mem.value.blocks.get(cell.block)
-    const s = current.value
+    // (in the prediction mode the map has no colours of the state of the blocks: they would tell
+    // the answer; the student reasons with the address and the table of the cache)
+    const st = opts.predict ? undefined : mem.value.blocks.get(cell.block)
+    const s = marked.value, n = next.value
     if (cell.pad) return { 'ct-pad': true, 'ct-in': st === 'in', 'ct-out': st === 'out', 'ct-bstart': cell.blockStart,
                            'ct-nowblock': !!s && s.block === cell.block }
     return {
       'ct-in': st === 'in', 'ct-out': st === 'out', 'ct-used': mem.value.used.has(`${name}:${cell.elem}`),
       'ct-now': !!s && s.array === name && s.elem === cell.elem,
+      'ct-now-hit': !!s && s.array === name && s.elem === cell.elem && isHit(s.result),
+      'ct-now-miss': !!s && s.array === name && s.elem === cell.elem && !isHit(s.result),
       'ct-nowblock': !!s && s.block === cell.block && !(s.array === name && s.elem === cell.elem),
       'ct-bstart': cell.blockStart,
+      'ct-next': !!n && n.array === name && n.elem === cell.elem,
     }
   }
   // 5: the table of the cache has a fixed width (its widest possible contents), so that the map does
@@ -278,6 +312,8 @@
     return at
   })
   function cellTitle(name, c) {
+    const n = next.value
+    if (n && !c.pad && n.array === name && n.elem === c.elem) return t('{e}: the access to predict', { e: `${name}[${c.elem}]` })
     const blk = label(c.block).label
     const what = c.pad ? t('A position of the block {b}, which holds {blk}, outside {a}', { b: bText(c.block), blk, a: name })
                        : `${name}[${c.elem}] · ${t('block')} ${bText(c.block)}: ${blk}`
@@ -295,8 +331,8 @@
     else if (r.bottom > b.bottom) box.scrollTop += r.bottom - b.bottom + 4
   }
   const cacheBox = ref(null)
-  watch(() => [shownStep.value, mode.value], () => nextTick(() => {
-    for (const box of document.querySelectorAll('#ct-map .ct-array-rows')) keepInView(box, box.querySelector('.ct-now'))
+  watch(() => [shownStep.value, mode.value, opts.predict], () => nextTick(() => {
+    for (const box of document.querySelectorAll('#ct-map .ct-array-rows')) keepInView(box, box.querySelector('.ct-now, .ct-next'))
     keepInView(cacheBox.value, cacheBox.value?.querySelector('.ct-line-now'))
   }))
 
@@ -395,7 +431,7 @@
           <span class="ct-ask">{{ t('Next access:') }} <b v-if="steps[step]">{{ elemText(steps[step]) }}</b></span>
           <button id="ct-predict-hit" class="ct-hitbtn" :disabled="step >= total" @click="predict(false)" :title="t('Key {k}', { k: hitKey })">{{ t('Hit') }} ({{ hitKey }})</button>
           <button id="ct-predict-miss" class="ct-missbtn" :disabled="step >= total" @click="predict(true)" :title="t('Key {k}', { k: missKey })">{{ t('Miss') }} ({{ missKey }})</button>
-          <span class="ct-score" id="ct-score">{{ t('Right: {r} of {n}', { r: prediction.right, n: prediction.total }) }}
+          <span class="ct-score" id="ct-score">{{ t('Right: {r} of {n}', { r: prediction.right, n: prediction.total }) }} · {{ t('streak {s} (best {b})', { s: prediction.streak, b: prediction.best }) }}
             <span v-if="prediction.last" :class="prediction.last.ok ? 'ct-ok' : 'ct-ko'">{{ prediction.last.ok ? '✓' : '✗' }}</span></span>
         </template>
         <input type="range" class="ct-range" min="0" :max="total" :value="step" :disabled="opts.predict" @input="enter(); stop(); go(Number($event.target.value))">
@@ -403,7 +439,9 @@
       </div>
 
       <!-- 3: the last access (one line) -->
-      <div v-if="tracing" class="ct-message" id="ct-message" :class="current ? 'ct-msg-' + current.result : ''">
+      <div v-if="tracing" class="ct-message" id="ct-message" :class="opts.predict ? 'ct-msg-ask' : marked ? (isHit(marked.result) ? 'ct-msg-hit' : 'ct-msg-miss') : ''">
+        <span v-if="marked" :key="step" class="ct-badge" id="ct-badge" :class="isHit(marked.result) ? 'ct-badge-hit' : 'ct-badge-miss'">{{ resultBadge(marked.result) }}</span>
+        <span v-else-if="next" class="ct-badge ct-badge-ask">?</span>
         <button v-show="msgScroll.left" class="ct-msg-arrow" @click="scrollMsg(-1)" :title="t('Scroll the text')">◀</button>
         <div ref="msgEl" class="ct-msg-text" @scroll="updateMsgArrows" :title="message">{{ message }}</div>
         <button v-show="msgScroll.right" class="ct-msg-arrow" @click="scrollMsg(1)" :title="t('Scroll the text')">▶</button>
@@ -440,6 +478,12 @@
       </div>
       <div class="ct-middle">
         <div class="ct-mapcol">
+          <transition name="ct-answer">
+            <div v-if="answer" :key="answer.n" class="ct-answer" id="ct-answer" :class="answer.ok ? 'ct-answer-ok' : 'ct-answer-ko'">
+              <div class="ct-answer-title">{{ answer.ok ? '✓' : '✗' }} {{ answer.title }}</div>
+              <div class="ct-answer-why">{{ answer.why }}</div>
+            </div>
+          </transition>
           <div class="ct-map" id="ct-map" ref="mapEl">
             <div v-for="lay in layouts" :key="lay.name" class="ct-array" :class="{ 'ct-array-active': lay.name === activeArray }">
               <div class="ct-array-name" :title="t('{n} elements', { n: lay.count })">{{ lay.name }}</div>
@@ -473,7 +517,7 @@
               <thead><tr><th>{{ t('Line') }}</th><th>{{ t('Block') }}</th><th :title="t('Order of use: 1 = the most recently used')">LRU</th><th :title="t('Modified (dirty)')">M</th></tr></thead>
               <tbody>
                 <tr v-for="l in lines" :key="l.line" :id="'ct-line-' + l.line"
-                    :class="{ 'ct-line-now': current && current.line === l.line, ['ct-line-' + (current?.result ?? '')]: current && current.line === l.line }">
+                    :class="{ 'ct-line-now': marked && marked.line === l.line, ['ct-line-' + (marked?.result ?? '')]: marked && marked.line === l.line }">
                   <td>L{{ l.line }}</td>
                   <td :title="l.block === null ? '' : bText(l.block)"><template v-if="l.block === null">—</template><template v-else><b>{{ bId(l.block) }}</b> · {{ label(l.block).label }}</template></td>
                   <td>{{ l.rank ?? '' }}</td>
@@ -489,12 +533,12 @@
       <div v-if="tracing" class="ct-bottom" ref="bottomEl">
         <div v-if="showGrid" class="ct-grid" id="ct-grid">
           <table>
-            <thead><tr><th>{{ t('Access') }}</th><th v-for="c in gridCols" :key="c.n" :class="{ 'ct-g-now': c.n === step, 'ct-future': c.future }">{{ c.n }}</th></tr>
+            <thead><tr><th>{{ t('Access') }}</th><th v-for="c in gridCols" :key="c.n" :class="{ 'ct-g-now': !opts.predict && c.n === step, 'ct-g-now-hit': !opts.predict && c.n === step && isHit(c.s.result), 'ct-g-now-miss': !opts.predict && c.n === step && !isHit(c.s.result), 'ct-future': c.future }">{{ c.n }}</th></tr>
               <tr><th></th><th v-for="c in gridCols" :key="'e' + c.n" :class="{ 'ct-future': c.future }" class="ct-g-elem">{{ elemText(c.s) }}</th></tr></thead>
             <tbody>
               <tr v-for="(l, li) in lines" :key="li"><th>L{{ li }}</th>
                 <td v-for="c in gridCols" :key="c.n" :class="{ 'ct-g-new': !c.future && c.s.line === li && c.s.result !== 'hit', 'ct-g-hit': !c.future && c.s.line === li && c.s.result === 'hit', 'ct-g-now': c.n === step, 'ct-future': c.future }">{{ c.future ? '' : c.lines[li] }}</td></tr>
-              <tr><th>{{ t('Result') }}</th><td v-for="c in gridCols" :key="'r' + c.n" :class="{ 'ct-future': c.future }">{{ c.future ? '' : (c.s.result === 'hit' ? hitKey : missKey) }}</td></tr>
+              <tr><th>{{ t('Result') }}</th><td v-for="c in gridCols" :key="'r' + c.n" :class="{ 'ct-future': c.future, 'ct-g-res-hit': !c.future && isHit(c.s.result), 'ct-g-res-miss': !c.future && !isHit(c.s.result) }">{{ c.future ? '' : (c.s.result === 'hit' ? hitKey : missKey) }}</td></tr>
             </tbody>
           </table>
         </div>
@@ -503,11 +547,11 @@
             <thead><tr><th>#</th><th>{{ t('Call') }}</th><th>{{ t('It.') }}</th><th>{{ t('Instruction') }}</th><th>{{ t('Element') }}</th>
               <th>{{ t('Address') }}</th><th>{{ t('Block') }}</th><th>{{ t('Result') }}</th><th>{{ t('Line') }}</th><th>{{ t('Evicted') }}</th></tr></thead>
             <tbody>
-              <tr v-for="r in tableRows" :key="r.i" :class="{ 'ct-row-now': r.i === step - 1, 'ct-future': r.i >= step }"
+              <tr v-for="r in tableRows" :key="r.i" :class="{ 'ct-row-now': !opts.predict && r.i === step - 1, 'ct-row-hit': !opts.predict && r.i === step - 1 && isHit(r.s.result), 'ct-row-miss': !opts.predict && r.i === step - 1 && !isHit(r.s.result), 'ct-row-next': opts.predict && r.i === step, 'ct-future': r.i >= step }"
                   @click="!opts.predict && (stop(), go(r.i + 1))" @mouseenter="hoverRow(r.s)" @mouseleave="hoverRow(null)">
                 <td>{{ r.i + 1 }}</td><td>{{ r.s.rep }}</td><td>{{ r.s.k }}</td><td class="ct-instr">{{ instrText(r.s.index) }}</td>
-                <td>{{ elemText(r.s) }}</td><td>{{ addr(r.s.addr) }}</td><td :title="bText(r.s.block)">{{ bId(r.s.block) }}</td>
-                <td :class="r.i < step ? 'ct-res-' + r.s.result : ''">{{ r.i < step ? resultText(r.s.result) : '·' }}</td>
+                <td>{{ elemText(r.s) }}</td><td>{{ addr(r.s.addr) }}</td><td :title="opts.predict && r.i >= step ? '' : bText(r.s.block)">{{ opts.predict && r.i >= step ? '' : bId(r.s.block) }}</td>
+                <td :class="r.i < step ? 'ct-res-' + r.s.result : ''">{{ r.i < step ? resultText(r.s.result) : opts.predict && r.i === step ? '?' : '·' }}</td>
                 <td>{{ r.i < step ? 'L' + r.s.line : '' }}</td>
                 <td :title="r.i < step && r.s.victim !== null ? bText(r.s.victim) : ''">{{ r.i < step && r.s.victim !== null ? bWith(r.s.victim) : '' }}</td>
               </tr>
@@ -557,8 +601,28 @@
   .ct-msg-text { flex: 1 1 0; min-width: 0; overflow: hidden; white-space: nowrap; padding: 0 8px; font-size: 0.9em; }
   .ct-msg-arrow { flex: 0 0 auto; border: none; background: transparent; cursor: pointer; color: #37474f; padding: 0 4px; font-size: 0.8em; }
   .ct-msg-hit { border-left-color: #2e7d32; background: #eef7ee; }
-  .ct-msg-cold { border-left-color: #1565c0; background: #eaf2fb; }
-  .ct-msg-capacity { border-left-color: #c62828; background: #fcefee; }
+  .ct-msg-miss { border-left-color: #c62828; background: #fcefee; }
+  .ct-badge { flex: 0 0 auto; margin-left: 4px; padding: 0 0.6em; border-radius: 4px; font-weight: 800; font-size: 0.85em; color: #fff; letter-spacing: 0.02em; animation: ct-flash 0.6s ease-out; }
+  .ct-badge-hit { background: #2e7d32; }
+  .ct-badge-miss { background: #c62828; }
+  .ct-badge-ask { background: #1a3e8c; }
+  .ct-msg-ask { border-left-color: #1a3e8c; background: #eef2fa; }
+  /* the access to predict: a neutral dashed ring with a question mark that pulses */
+  .ct-next { position: relative; z-index: 2; outline: 3px dashed #1a3e8c; outline-offset: 0; }
+  .ct-next::before { content: '?'; position: absolute; left: 50%; top: -1.15em; transform: translateX(-50%); font-weight: 800; font-size: 0.9em; line-height: 1;
+                     color: #fff; background: #1a3e8c; border-radius: 50%; width: 1.15em; height: 1.15em; text-align: center; animation: ct-ask 1.2s ease-in-out infinite; }
+  @keyframes ct-ask { 0%, 100% { transform: translateX(-50%) scale(1); } 50% { transform: translateX(-50%) scale(1.25); } }
+  .ct-row-next td { background: #eef2fa; color: #1a3e8c !important; font-weight: 700; border-top: 2px dashed #1a3e8c; border-bottom: 2px dashed #1a3e8c; }
+  @keyframes ct-flash { 0% { transform: scale(1.35); filter: brightness(1.4); } 100% { transform: scale(1); filter: none; } }
+  .ct-answer { position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%); z-index: 5; pointer-events: none; padding: 0.6em 1.4em; border-radius: 10px; text-align: center; box-shadow: 0 4px 18px rgba(0,0,0,0.25); color: #fff; max-width: 90%; }
+  .ct-answer-ok { background: rgba(46, 125, 50, 0.95); }
+  .ct-answer-ko { background: rgba(198, 40, 40, 0.95); }
+  .ct-answer-title { font-size: 1.4em; font-weight: 800; white-space: nowrap; }
+  .ct-answer-why { font-size: 0.95em; margin-top: 0.2em; }
+  .ct-answer-enter-active { animation: ct-pop 0.25s ease-out; }
+  .ct-answer-leave-active { transition: opacity 0.3s; }
+  .ct-answer-leave-to { opacity: 0; }
+  @keyframes ct-pop { 0% { transform: translate(-50%, -50%) scale(0.7); opacity: 0; } 100% { transform: translate(-50%, -50%) scale(1); opacity: 1; } }
   /* 8 */
   .ct-summary { flex: 0 1 auto; max-height: 50%; display: flex; flex-direction: column; align-items: center; min-height: 0; margin: 0.6em 0; padding: 0.7em 1.2em; border: 1px solid #cfd8dc; border-radius: 6px; background: #fafafa; }
   .ct-totals { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.3em 1.2em; font-size: 0.9em; }
@@ -587,11 +651,15 @@
   .ct-cell.ct-pad { opacity: 0.35; background: transparent; border-top-style: dashed; }
   .ct-cell.ct-pad:not(.ct-in):not(.ct-out) { background: repeating-linear-gradient(45deg, #eceff1 0 2px, #fff 2px 4px); }
   .ct-in { background: #a5d6a7 !important; }
-  .ct-out { background: #f4c7c3 !important; }
+  .ct-out { background: #d9cdee !important; }       /* evicted: pale lilac (red is a miss) */
   .ct-cell.ct-used::after { content: ''; display: block; width: 3px; height: 3px; margin: calc(var(--cell) / 2 - 2.5px) auto 0; border-radius: 50%; background: #37474f; }
-  .ct-now { outline: 2px solid #ff6f00; outline-offset: -1px; background: #ffcc80 !important; }
-  .ct-sw.ct-now { outline-offset: 0; }
-  .ct-nowblock { box-shadow: inset 0 0 0 1px #ff6f00; }
+  /* the element of the access: a thick ring, green (hit) or red (miss), that grows for a moment */
+  .ct-now { position: relative; z-index: 2; outline: 3px solid #455a64; outline-offset: 0; }
+  .ct-now-hit { outline-color: #2e7d32; animation: ct-ring 0.35s ease-out; }
+  .ct-now-miss { outline-color: #d32f2f; animation: ct-ring 0.35s ease-out; }
+  @keyframes ct-ring { 0% { transform: scale(1.7); } 100% { transform: scale(1); } }
+  .ct-sw.ct-now { outline-width: 2px; outline-offset: 0; background: linear-gradient(90deg, #2e7d32 50%, #d32f2f 50%) !important; outline-color: #455a64; }
+  .ct-nowblock { box-shadow: inset 0 0 0 1px #455a64; }
   .ct-cache { flex: 0 0 auto; display: flex; flex-direction: column; min-height: 0; font-size: 0.85em; max-width: 50%; }
   .ct-cache-table { table-layout: fixed; width: 100%; }
   .ct-counters > div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -601,7 +669,7 @@
   .ct-cache th, .ct-cache td { border: 1px solid #ddd; padding: 1px 4px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .ct-cache thead th { background: #eceff1; position: sticky; top: 0; }
   .ct-line-now.ct-line-hit td { background: #c8e6c9; }
-  .ct-line-now.ct-line-cold td { background: #bbdefb; }
+  .ct-line-now.ct-line-cold td { background: #ffcdd2; }
   .ct-line-now.ct-line-capacity td { background: #ffcdd2; }
   .ct-dim { color: #888; font-weight: normal; }
   /* 6 and 7 */
@@ -610,16 +678,19 @@
   .ct-grid th, .ct-grid td { border: 1px solid #ddd; padding: 1px 4px; text-align: center; min-width: 2.6em; }
   .ct-grid thead th { background: #eceff1; }
   .ct-g-elem { font-weight: normal; }
-  .ct-g-new { background: #bbdefb; font-weight: 700; }
+  .ct-g-new { background: #ffcdd2; font-weight: 700; }
   .ct-g-hit { background: #c8e6c9; }
-  .ct-g-now { outline: 2px solid #ff6f00; outline-offset: -2px; }
+  .ct-g-now { outline: 2px solid #455a64; outline-offset: -2px; }
+  .ct-g-now-hit { outline-color: #2e7d32; background: #c8e6c9; } .ct-g-now-miss { outline-color: #d32f2f; background: #ffcdd2; }
+  .ct-g-res-hit { color: #2e7d32; font-weight: 700; } .ct-g-res-miss { color: #c62828; font-weight: 700; }
   .ct-table { font-size: 0.85em; overflow-x: auto; overflow-y: hidden; flex: 1 1 0; min-height: 0; }
   .ct-table table { width: 100%; }
   .ct-table th, .ct-table td { border-bottom: 1px solid #eee; padding: 1px 6px; text-align: center; white-space: nowrap; height: 1.45em; }
   .ct-table thead th { background: #eceff1; }
   .ct-table tbody tr { cursor: pointer; }
-  .ct-row-now td { background: #fff3e0; font-weight: 600; }
+  .ct-row-now td { font-weight: 700; }
+  .ct-row-hit td { background: #c8e6c9; } .ct-row-miss td { background: #ffcdd2; }
   .ct-future td { color: #aaa; }
   .ct-instr { font-family: monospace; }
-  .ct-res-hit { color: #2e7d32; } .ct-res-cold { color: #1565c0; font-weight: 600; } .ct-res-capacity { color: #c62828; font-weight: 600; }
+  .ct-res-hit { color: #2e7d32; } .ct-res-cold { color: #c62828; font-weight: 600; } .ct-res-capacity { color: #c62828; font-weight: 600; }
 </style>
