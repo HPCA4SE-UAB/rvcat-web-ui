@@ -549,12 +549,12 @@
   .ct-msg-cold { border-left-color: #1565c0; background: #eaf2fb; }
   .ct-msg-capacity { border-left-color: #c62828; background: #fcefee; }
   /* 8 */
-  .ct-summary { flex: 0 1 auto; max-height: 45%; display: flex; flex-direction: column; min-height: 0; padding: 4px 8px; border: 1px solid #cfd8dc; border-radius: 6px; background: #fafafa; }
-  .ct-totals { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 0.9em; }
-  .ct-per-box { overflow: auto; min-height: 0; margin-top: 4px; }
-  .ct-per { font-size: 0.85em; border-collapse: collapse; }
-  .ct-per th, .ct-per td { border-bottom: 1px solid #eee; padding: 1px 8px; text-align: left; white-space: nowrap; }
-  .ct-hint { font-size: 0.82em; margin-top: 3px; }
+  .ct-summary { flex: 0 1 auto; max-height: 50%; display: flex; flex-direction: column; align-items: center; min-height: 0; margin: 0.6em 0; padding: 0.7em 1.2em; border: 1px solid #cfd8dc; border-radius: 6px; background: #fafafa; }
+  .ct-totals { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.3em 1.2em; font-size: 0.9em; }
+  .ct-per-box { overflow: auto; min-height: 0; margin-top: 0.6em; max-width: 100%; }
+  .ct-per { font-size: 0.85em; border-collapse: collapse; margin: 0 auto; }
+  .ct-per th, .ct-per td { border-bottom: 1px solid #eee; padding: 0.15em 0.8em; text-align: center; white-space: nowrap; }
+  .ct-hint { font-size: 0.82em; margin-top: 0.6em; text-align: center; }
   /* 4 and 5 */
   .ct-middle { flex: 1 1 0; min-height: 90px; display: flex; gap: 10px; min-width: 0; }
   .ct-mapcol { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; min-height: 0; position: relative; }
