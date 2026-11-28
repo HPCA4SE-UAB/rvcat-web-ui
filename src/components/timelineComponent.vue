@@ -23,7 +23,10 @@
 
   const { getTimeline }     = useRVCAT_Api()
   const { registerHandler } = inject('worker')
+  import { blockText } from '@/cacheTrace'
   const simState            = inject('simulationState')
+  // the name of a block with its addresses: B6 (384–447)
+  const blockName = (address) => blockText(address, simState.simulatedProcess?.blkSize)
 
   /* ------------------------------------------------------------------
    * Timeline options (persistent in localStorage)
@@ -1675,15 +1678,15 @@
             : resource.bufferType && !bufferEntry?.valid
             ? t(resource.bufferType === 'fill' ? 'Fill buffer {i}: empty' : 'Write buffer {i}: empty', { i: resource.bufferIndex })
             : resource.bufferType === 'fill'
-              ? t('Fill block at addr {a}', { a: bufferEntry.address }) + (bufferEntry.prefetch ? ' · ' + t('prefetch') : '') + ` (${bufferEntry.state}` +
+              ? t('Fill block {a}', { a: blockName(bufferEntry.address) }) + (bufferEntry.prefetch ? ' · ' + t('prefetch') : '') + ` (${bufferEntry.state}` +
                 ((list) => (list.length ? `; ${t('waiting instructions {list}', { list: list.map(rowId).join(', ') })}` : ''))(
                   (bufferEntry.instruction_indices ?? []).filter(r => waitingAt(r, cycle))) + ')'
             : resource.bufferType === 'write'
-              ? t('Write dirty block at addr {a}', { a: bufferEntry.address }) + ` (${bufferEntry.state})`
+              ? t('Write dirty block {a}', { a: blockName(bufferEntry.address) }) + ` (${bufferEntry.state})`
             : resource.cacheLineIndex !== undefined
             ? !cacheLine?.valid
               ? t('Cache line {i}: empty', { i: resource.cacheLineIndex })
-              : t('Block at addr {a}', { a: cacheLine.address }) + ` (${cacheLine.dirty ? t('dirty') : t('clean')}; ` +
+              : t('Block {a}', { a: blockName(cacheLine.address) }) + ` (${cacheLine.dirty ? t('dirty') : t('clean')}; ` +
               `${cacheLine.loading ? t('loading') : t('ready')}; ` + (cacheLine.prefetched ? `${t('prefetched, not used yet')}; ` : '') +
                 `${t('LRU rank {r}', { r: cacheLine.lru })})`
             : resource.port !== null && resource.port !== undefined
@@ -1697,11 +1700,11 @@
                 .map(({ operation, address, instruction_index: own, instruction_indices: waiting, cycle: start, duration, prefetch }) => {
                   const busCycle = ` · ${t('bus cycle {k} of {d} (memory issue time)', { k: cycle - start + 1, d: duration })}`
                   if (operation === 'write')
-                    return t('Write dirty block at addr {a}', { a: address }) + busCycle
+                    return t('Write dirty block {a}', { a: blockName(address) }) + busCycle
                   // (only the instructions that have already missed: the next ones join it later)
                   const who = [...new Set([own, ...(waiting ?? [])].filter(r => Number.isInteger(r) && r >= 0 &&
                                 (waitingAt(r, cycle) || (r === own && operation === 'read_for_write'))))]
-                  return t(operation === 'read_for_write' ? 'Read block for writing at addr {a}' : 'Read block at addr {a}', { a: address }) +
+                  return t(operation === 'read_for_write' ? 'Read block for writing at addr {a}' : 'Read block {a}', { a: blockName(address) }) +
                          (prefetch ? ' · ' + t('prefetch') : '') +
                          (who.length ? ' (' + t('for {list}', { list: who.map(rowId).join(', ') }) + ')' : '') + busCycle
                 })
@@ -2129,7 +2132,7 @@
   // -1: the instruction as a whole). A LOAD: its first ! or 2, or (a hit) its last E; a STORE: the
   // cycle in which it is written from the store buffer into the cache
   function memoryText(m, col = -1, row = null) {
-    const where = (m.store ? 'STORE' : m.prefetch ? 'PREFETCH' : 'LOAD') + ' ' + t('addr {a}, block {b}', { a: m.addr, b: m.block })
+    const where = (m.store ? 'STORE' : m.prefetch ? 'PREFETCH' : 'LOAD') + ' ' + t('addr {a}, block {b}', { a: m.addr, b: blockName(m.block) })
     const when = row === null ? null : memoryResultCycle(row, m)
     if (col >= 0 && (when === null || col < when)) return where
     if (m.prefetch)
@@ -3031,19 +3034,19 @@
   }
   // A wait for the memory (! after the first one, :): what it waits for, in this cycle
   function cacheWaitText(detail, col = null, row = null) {
-    const a = detail.block_address
+    const a = blockName(detail.block_address), blockAddress = detail.block_address
     switch (detail.buffer_state) {
-      case 'queued_fill':       return t('Wait for fill-buffer slot for block at addr {a}', { a })
-      case 'queued_write':      return t('Wait for write-buffer slot before filling block at addr {a}', { a })
-      case 'queued_line':       return t('Wait for a cache line before filling block at addr {a}', { a })
-      case 'waiting_mm':        return t('Wait for MM issue slot for block at addr {a}', { a })
-      case 'waiting_writeback': return t('Wait for dirty writeback before filling block at addr {a}', { a })
+      case 'queued_fill':       return t('Wait for fill-buffer slot for block {a}', { a })
+      case 'queued_write':      return t('Wait for write-buffer slot before filling block {a}', { a })
+      case 'queued_line':       return t('Wait for a cache line before filling block {a}', { a })
+      case 'waiting_mm':        return t('Wait for MM issue slot for block {a}', { a })
+      case 'waiting_writeback': return t('Wait for dirty writeback before filling block {a}', { a })
     }
     // (what has already happened: the cycle in which the block was requested from MM)
-    const asked = col === null ? null : blockRequestCycle(col, a)
+    const asked = col === null ? null : blockRequestCycle(col, blockAddress)
     // (and, briefly, the fill buffer and the line of the cache that receive the block)
-    const assigned = col === null ? [] : [fillOf(a, col, row), lineOf(a, col)].filter(Boolean)
-    return t('Wait for block at addr {a}', { a }) + (asked !== null ? ` (${t('requested from MM in cycle {c}', { c: asked })})` : '') +
+    const assigned = col === null ? [] : [fillOf(blockAddress, col, row), lineOf(blockAddress, col)].filter(Boolean)
+    return t('Wait for block {a}', { a }) + (asked !== null ? ` (${t('requested from MM in cycle {c}', { c: asked })})` : '') +
            (assigned.length ? ` · ${t('assigned: {list}', { list: assigned.join(', ') })}` : '')
   }
   function formatProcessingTooltip(cell) {
@@ -3053,22 +3056,22 @@
       const a = detail.block_address, col = cell.colIdx
       const f = fillOf(a, col, cell.rowIdx), l = lineOf(a, col)
       if (cell.char === '2')
-        return t('2ary MISS: block addr {a}', { a }) +
+        return t('2ary MISS: block {a}', { a: blockName(a) }) +
                (f ? ' · ' + t('it shares fill buffer {f}', { f }) + (l ? ` (${t('cache line {l}', { l })})` : '') : '')
-      if (cell.shown === 'f') return t('Waits for a free fill buffer: block addr {a}', { a })
+      if (cell.shown === 'f') return t('Waits for a free fill buffer: block {a}', { a: blockName(a) })
       const assigned = f && l ? t('fill buffer {f} and cache line {l} assigned', { f, l })
                      : f ? t('fill buffer {f} assigned', { f }) : ''
       const firstMiss = instrCell(cell.rowIdx, col - 1)?.char !== '!'
       if (firstMiss && detail.buffer_state === 'queued_fill')
-        return t('Cache MISS: block addr {a}', { a }) + ' · ' + t('no fill buffer is free: it waits for one (f)')
+        return t('Cache MISS: block {a}', { a: blockName(a) }) + ' · ' + t('no fill buffer is free: it waits for one (f)')
       if (!detail.buffer_state || detail.buffer_state === 'reading')
-        return (firstMiss ? t('Cache MISS: block addr {a}', { a }) : t('The miss is admitted: block addr {a}', { a })) +
+        return (firstMiss ? t('Cache MISS: block {a}', { a: blockName(a) }) : t('The miss is admitted: block {a}', { a: blockName(a) })) +
                (assigned ? ' · ' + assigned : '')
-      if (firstMiss) return t('Cache MISS: block addr {a}', { a }) + ' · ' + cacheWaitText(detail)
+      if (firstMiss) return t('Cache MISS: block {a}', { a: blockName(a) }) + ' · ' + cacheWaitText(detail)
     }
     if (cell.char === '@' && detail?.reason === 'cache-return')
-      return t('Wait for the cache return (up to {n} per cycle from the fill buffers): block addr {a}',
-               { a: detail.block_address, n: simState.simulatedProcess?.rThru ?? 1 })
+      return t('Wait for the cache return (up to {n} per cycle from the fill buffers): block {a}',
+               { a: blockName(detail.block_address), n: simState.simulatedProcess?.rThru ?? 1 })
     if (cell.char === '.' && detail?.reason === 'data') {
       const dependencies = [...new Set(detail.dependencies ?? [])]
         .filter(index => timeline.value.instructions[index])

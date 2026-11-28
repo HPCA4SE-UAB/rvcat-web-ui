@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { blockLabel, longestBlockLabel, cacheStateAt, countsUpTo, nextMiss, memoryStateAt, arrayLayout } from './cacheTrace'
+import { blockLabel, blockId, blockText, longestBlockLabel, cacheStateAt, countsUpTo, nextMiss, memoryStateAt, arrayLayout } from './cacheTrace'
 
 // Base-like trace: V[i] and W[i] (floats), cache of 2 lines of 32 bytes (8 floats), 10 accesses
 const step = (k, array, elem, result, line, extra = {}) => {
@@ -17,8 +17,14 @@ const trace = {
 
 describe('cache trace', () => {
   it('names the blocks with the elements that they hold', () => {
-    expect(blockLabel(trace, 32)).toMatchObject({ label: 'V[8–15]', short: 'V1', array: 'V' })
-    expect(blockLabel(trace, 256)).toMatchObject({ label: 'W[0–7]', short: 'W0' })
+    expect(blockLabel(trace, 32)).toMatchObject({ label: 'V[8–15]', short: 'B1', array: 'V' })
+    expect(blockLabel(trace, 256)).toMatchObject({ label: 'W[0–7]', short: 'B8' })
+  })
+
+  it('names a block by its number, with its first and last addresses', () => {
+    expect(blockId(420, 64)).toBe('B6')
+    expect(blockText(420, 64)).toBe('B6 (384–447)')
+    expect(blockText(384, 64, true)).toBe('B6 (0x180–0x1BF)')
   })
 
   it('rebuilds the lines of the cache after each step, with the LRU order', () => {

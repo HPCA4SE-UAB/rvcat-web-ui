@@ -8,17 +8,30 @@
 
 export const isMiss = (step) => step?.result === 'cold' || step?.result === 'capacity'
 
+// The name of a block: its number (the address / the size of a block), B6; with its addresses, from the
+// first byte to the last one: B6 (384–447), or in hexadecimal B6 (0x180–0x1BF)
+export function blockId(address, blkSize) {
+  const blk = Number(blkSize) || 1
+  return `B${Math.floor(Number(address) / blk)}`
+}
+export function blockText(address, blkSize, hex = false) {
+  const blk = Number(blkSize) || 1
+  const start = Math.floor(Number(address) / blk) * blk, end = start + blk - 1
+  const f = (n) => (hex ? '0x' + n.toString(16).toUpperCase() : String(n))
+  return `${blockId(address, blk)} (${f(start)}–${f(end)})`
+}
+
 // The arrays whose data a block holds (in memory order)
 function arraysOfBlock(trace, block) {
   const blk = trace.blkSize
   return (trace.arrays ?? []).filter(a => a.base < block + blk && a.base + a.bytes > block)
 }
 
-// Name of a block: the elements of the arrays that it holds, e.g. V[8–15], or V[96–99] W[0–3] (a block
-// shared by two arrays); short: V1 (the second block of V, counting from the block of its first element)
+// The elements of the arrays that a block holds, e.g. V[8–15], or V[96–99] W[0–3] (a block shared by two
+// arrays); short: the name of the block, B6
 export function blockLabel(trace, block) {
   const arrays = arraysOfBlock(trace, block)
-  if (!arrays.length) return { label: String(block), short: String(block), array: null }
+  if (!arrays.length) return { label: '', short: blockId(block, trace.blkSize), array: null }
   const parts = arrays.map(a => {
     const es = a.elem_size || 1
     const n = Math.max(1, Math.floor(a.bytes / es))
@@ -26,9 +39,7 @@ export function blockLabel(trace, block) {
     const last = Math.min(n - 1, Math.floor((block + trace.blkSize - 1 - a.base) / es))
     return first === last ? `${a.name}[${first}]` : `${a.name}[${first}–${last}]`
   })
-  const a = arrays[0]
-  const index = Math.floor(block / trace.blkSize) - Math.floor(a.base / trace.blkSize)
-  return { label: parts.join(' '), short: `${a.name}${index}`, array: a.name }
+  return { label: parts.join(' '), short: blockId(block, trace.blkSize), array: arrays[0].name }
 }
 
 // The longest name of a block of the program (characters), for the width of the table of the cache

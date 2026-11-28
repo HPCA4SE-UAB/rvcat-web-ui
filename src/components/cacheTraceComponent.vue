@@ -15,7 +15,7 @@
   import { useRVCAT_Api } from '@/rvcatAPI'
   import { getLogicalElementCount } from '@/common'
   import { textScale } from '@/textScale'
-  import { blockLabel, longestBlockLabel, cacheStateAt, countsUpTo, nextMiss, memoryStateAt, arrayLayout, isMiss } from '@/cacheTrace'
+  import { blockLabel, blockId, blockText, longestBlockLabel, cacheStateAt, countsUpTo, nextMiss, memoryStateAt, arrayLayout, isMiss } from '@/cacheTrace'
 
   const simState = inject('simulationState')
   const { registerHandler, isReady } = inject('worker')
@@ -143,6 +143,10 @@
   const mem = computed(() => (trace.value ? memoryStateAt(trace.value, shownStep.value) : { blocks: new Map(), used: new Set() }))
   const sofar = computed(() => (trace.value ? countsUpTo(trace.value, shownStep.value) : { accesses: 0, hit: 0, cold: 0, capacity: 0 }))
   const label = (block) => (trace.value ? blockLabel(trace.value, block) : { label: '', short: '' })
+  // the name of a block (B6), and with its addresses (B6 (384–447)); what = its elements (V[16–23])
+  const bId   = (block) => blockId(block, proc.value.blkSize)
+  const bText = (block) => blockText(block, proc.value.blkSize, opts.hex)
+  const bWith = (block) => `${bId(block)} ${label(block).label}`.trim()
   const addr = (a) => (opts.hex ? '0x' + Number(a).toString(16).toUpperCase() : String(a))
 
   const instrText = (index) => {
@@ -157,12 +161,12 @@
   const message = computed(() => {
     const s = current.value
     if (!s) return t('The cache is empty. Step forward (▶ or →) to execute the first access.')
-    const where = t('{e} (address {a}) is in the block {b} ({blk}).', { e: elemText(s), a: addr(s.addr), b: addr(s.block), blk: label(s.block).label })
+    const where = t('{e} (address {a}) is in the block {b}, which holds {blk}.', { e: elemText(s), a: addr(s.addr), b: bText(s.block), blk: label(s.block).label })
     if (s.result === 'hit') return `${where} ${t('The block is in line L{l}: hit.', { l: s.line })}`
     const why = s.result === 'cold' ? t('The block was never in the cache: cold miss.')
                                     : t('The block was in the cache, but it was evicted: capacity miss.')
     const into = s.victim === null ? t('It goes into line L{l}, which was free.', { l: s.line })
-               : t('It goes into line L{l}, replacing {v}, the least recently used{d}.', { l: s.line, v: label(s.victim).label, d: s.dirty ? t(' (modified: it is written back to memory)') : '' })
+               : t('It goes into line L{l}, replacing {v}, the least recently used{d}.', { l: s.line, v: bWith(s.victim), d: s.dirty ? t(' (modified: it is written back to memory)') : '' })
     return `${where} ${why} ${into}`
   })
   // one line: the arrows at its ends scroll it
@@ -202,7 +206,7 @@
   // ---- 4: memory map: the arrays side by side; each one scrolls by itself, and follows the element
   // accessed. When they do not fit in the width, all of them but the one of the last access are
   // compressed (narrower cells) -----------------------------------------------------------------
-  const CELL_BASE = 13, ROWLABEL_BASE = 34, GAP = 14
+  const CELL_BASE = 13, ROWLABEL_BASE = 34, GAP = 14, SWATCHES_W = 24
   const CELL = computed(() => px(CELL_BASE))
   const ROWLABEL = computed(() => px(ROWLABEL_BASE))
   const mapEl = ref(null)
@@ -219,7 +223,9 @@
   const layouts = computed(() => {
     if (!trace.value) return []
     const arrays = trace.value.arrays ?? []
-    const each = Math.max(CELL.value, (mapSize.w - GAP * arrays.length) / Math.max(1, arrays.length) - ROWLABEL.value)
+    // (the space of the legend, at the right of the arrays, is kept in the trace mode)
+    const room = mapSize.w - (tracing.value ? px(SWATCHES_W) + GAP : 0)
+    const each = Math.max(CELL.value, (room - GAP * arrays.length) / Math.max(1, arrays.length) - ROWLABEL.value)
     return arrays.map(a => arrayLayout(trace.value, a, proc.value.mapWidth, proc.value.repStrides, Math.floor(each / CELL.value)))
   })
   const activeArray = computed(() => current.value?.array ?? null)
@@ -234,6 +240,11 @@
     const room = mapSize.w - ls.length * (rowLabel + GAP) - (active ? (active.width ?? 0) * cell : 0)
     const cw = Math.max(2, Math.min(cell, Math.floor(room / Math.max(1, others.reduce((s, l) => s + (l.width ?? 0), 0)))))
     return Object.fromEntries(ls.map(l => [l.name, l === active ? cell : cw]))
+  })
+  // the legend (swatches) only when there is room for it between the arrays and the table of the cache
+  const swatchRoom = computed(() => {
+    const used = layouts.value.reduce((s, l) => s + ROWLABEL.value + GAP + (l.width ?? 0) * (cellWidths.value[l.name] ?? CELL.value), 0)
+    return mapSize.w - used >= px(SWATCHES_W) - 4
   })
   function cellClass(name, cell) {
     const st = mem.value.blocks.get(cell.block)
@@ -254,8 +265,8 @@
     const digits = (n) => String(Math.max(0, Math.floor(n))).length
     const name = Math.max(6, trace.value ? longestBlockLabel(trace.value) : 0)
     const top = Math.max(0, ...arrays.map(a => a.base + a.bytes))
-    const address = opts.hex ? 2 + top.toString(16).length : digits(top)
-    return { line: 5, block: name + 3 + address, lru: 4, m: 3 }
+    const id = 1 + digits(top / (Number(proc.value.blkSize) || 1))
+    return { line: 5, block: name + 3 + id, lru: 4, m: 3 }
   })
   const cacheWidth = computed(() => { const c = cacheCols.value; return `calc(${c.line + c.block + c.lru + c.m}ch + 60px)` })
   // the tooltip of a cell of the map: the element and its block, and the state of the block (the line
@@ -268,8 +279,8 @@
   })
   function cellTitle(name, c) {
     const blk = label(c.block).label
-    const what = c.pad ? t('A position of the block {b} ({blk}) outside {a}', { b: addr(c.block), blk, a: name })
-                       : `${name}[${c.elem}] · ${t('block')} ${addr(c.block)} (${blk})`
+    const what = c.pad ? t('A position of the block {b}, which holds {blk}, outside {a}', { b: bText(c.block), blk, a: name })
+                       : `${name}[${c.elem}] · ${t('block')} ${bText(c.block)}: ${blk}`
     const st = mem.value.blocks.get(c.block), l = blockLines.value.get(c.block)
     const state = st === 'in' && l ? t('in the cache, line L{l}, since access {n}', { l: l.line, n: l.since + 1 })
                 : st === 'out' ? t('evicted at access {n}', { n: evictedAt.value.get(c.block) ?? '?' })
@@ -429,16 +440,9 @@
       </div>
       <div class="ct-middle">
         <div class="ct-mapcol">
-          <div v-if="tracing" class="ct-swatches" id="ct-swatches">
-            <i class="ct-sw" :title="t('never in the cache')"></i>
-            <i class="ct-sw ct-in" :title="t('in the cache')"></i>
-            <i class="ct-sw ct-out" :title="t('evicted')"></i>
-            <i class="ct-sw ct-now" :title="t('element accessed')"></i>
-            <i class="ct-sw ct-sw-bstart" :title="t('start of a block')"></i>
-          </div>
           <div class="ct-map" id="ct-map" ref="mapEl">
             <div v-for="lay in layouts" :key="lay.name" class="ct-array" :class="{ 'ct-array-active': lay.name === activeArray }">
-              <div class="ct-array-name">{{ lay.name }} <span class="ct-dim">({{ t('{n} elements', { n: lay.count }) }})</span></div>
+              <div class="ct-array-name" :title="t('{n} elements', { n: lay.count })">{{ lay.name }}</div>
               <div v-if="lay.tooLarge" class="ct-dim">{{ t('too large to draw') }}</div>
               <div v-else class="ct-array-rows">
                 <div v-for="row in lay.rows" :key="row.start" class="ct-row">
@@ -448,6 +452,13 @@
                         :title="cellTitle(lay.name, c)"></span>
                 </div>
               </div>
+            </div>
+            <div v-if="tracing && swatchRoom" class="ct-swatches" id="ct-swatches">
+              <i class="ct-sw" :title="t('never in the cache')"></i>
+              <i class="ct-sw ct-in" :title="t('in the cache')"></i>
+              <i class="ct-sw ct-out" :title="t('evicted')"></i>
+              <i class="ct-sw ct-now" :title="t('element accessed')"></i>
+              <i class="ct-sw ct-sw-bstart" :title="t('start of a block')"></i>
             </div>
           </div>
         </div>
@@ -464,7 +475,7 @@
                 <tr v-for="l in lines" :key="l.line" :id="'ct-line-' + l.line"
                     :class="{ 'ct-line-now': current && current.line === l.line, ['ct-line-' + (current?.result ?? '')]: current && current.line === l.line }">
                   <td>L{{ l.line }}</td>
-                  <td>{{ l.block === null ? '—' : label(l.block).label }}<span v-if="l.block !== null" class="ct-dim"> · {{ addr(l.block) }}</span></td>
+                  <td :title="l.block === null ? '' : bText(l.block)"><template v-if="l.block === null">—</template><template v-else><b>{{ bId(l.block) }}</b> · {{ label(l.block).label }}</template></td>
                   <td>{{ l.rank ?? '' }}</td>
                   <td>{{ l.dirty ? 'M' : '' }}</td>
                 </tr>
@@ -495,10 +506,10 @@
               <tr v-for="r in tableRows" :key="r.i" :class="{ 'ct-row-now': r.i === step - 1, 'ct-future': r.i >= step }"
                   @click="!opts.predict && (stop(), go(r.i + 1))" @mouseenter="hoverRow(r.s)" @mouseleave="hoverRow(null)">
                 <td>{{ r.i + 1 }}</td><td>{{ r.s.rep }}</td><td>{{ r.s.k }}</td><td class="ct-instr">{{ instrText(r.s.index) }}</td>
-                <td>{{ elemText(r.s) }}</td><td>{{ addr(r.s.addr) }}</td><td>{{ addr(r.s.block) }}</td>
+                <td>{{ elemText(r.s) }}</td><td>{{ addr(r.s.addr) }}</td><td :title="bText(r.s.block)">{{ bId(r.s.block) }}</td>
                 <td :class="r.i < step ? 'ct-res-' + r.s.result : ''">{{ r.i < step ? resultText(r.s.result) : '·' }}</td>
                 <td>{{ r.i < step ? 'L' + r.s.line : '' }}</td>
-                <td>{{ r.i < step && r.s.victim !== null ? label(r.s.victim).label : '' }}</td>
+                <td :title="r.i < step && r.s.victim !== null ? bText(r.s.victim) : ''">{{ r.i < step && r.s.victim !== null ? bWith(r.s.victim) : '' }}</td>
               </tr>
             </tbody>
           </table>
@@ -558,14 +569,14 @@
   /* 4 and 5 */
   .ct-middle { flex: 1 1 0; min-height: 90px; display: flex; gap: 10px; min-width: 0; }
   .ct-mapcol { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; min-height: 0; position: relative; }
-  .ct-swatches { position: absolute; top: 0; right: 0; z-index: 1; display: flex; gap: 4px; align-items: center; padding: 1px 0 1px 6px; background: #fff; font-size: 0.85em; }
-  .ct-swatches .ct-sw { margin: 0; cursor: help; }
+  .ct-swatches { flex: 1 1 0; min-width: 1em; overflow: hidden; display: flex; flex-direction: column; align-items: center; gap: 0.35em; padding-top: 1.6em; }
+  .ct-swatches .ct-sw { margin: 0; cursor: help; flex: 0 0 auto; }
   .ct-sw-bstart { background: #fff !important; border-left: 2px solid #455a64 !important; }
   .ct-legend { display: flex; flex-wrap: nowrap; gap: 12px; font-size: 0.78em; color: #555; flex: 0 0 auto; white-space: nowrap; overflow: hidden; }
   .ct-sw { display: inline-block; width: 0.8em; height: 0.8em; border: 1px solid #bbb; background: #eceff1; margin-right: 3px; vertical-align: -1px; }
   .ct-map { flex: 1 1 0; min-height: 0; display: flex; gap: 14px; align-items: stretch; overflow: hidden; }
   .ct-array { display: flex; flex-direction: column; min-height: 0; flex: 0 0 auto; }
-  .ct-array-name { font-weight: 700; font-size: 0.85em; white-space: nowrap; }
+  .ct-array-name { font-weight: 700; font-size: 0.85em; white-space: nowrap; text-align: center; padding-left: calc(var(--cell) * 2.3 + 4px); }
   .ct-array-active .ct-array-name { color: #e65100; }
   .ct-array-rows { overflow-y: auto; overflow-x: hidden; min-height: 0; flex: 1 1 0; }
   .ct-row { display: flex; align-items: center; line-height: 0; margin: 1px 0; }
@@ -584,7 +595,7 @@
   .ct-cache { flex: 0 0 auto; display: flex; flex-direction: column; min-height: 0; font-size: 0.85em; max-width: 50%; }
   .ct-cache-table { table-layout: fixed; width: 100%; }
   .ct-counters > div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .ct-counters { flex: 0 0 auto; line-height: 1.25; }
+  .ct-counters { flex: 0 0 auto; line-height: 1.25; text-align: center; }
   .ct-cache-rows { flex: 1 1 0; min-height: 0; overflow-y: auto; }
   .ct-cache table, .ct-table table, .ct-grid table { border-collapse: collapse; }
   .ct-cache th, .ct-cache td { border: 1px solid #ddd; padding: 1px 4px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
