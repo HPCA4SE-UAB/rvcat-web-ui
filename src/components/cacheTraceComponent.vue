@@ -258,6 +258,24 @@
     return { line: 5, block: name + 3 + address, lru: 4, m: 3 }
   })
   const cacheWidth = computed(() => { const c = cacheCols.value; return `calc(${c.line + c.block + c.lru + c.m}ch + 60px)` })
+  // the tooltip of a cell of the map: the element and its block, and the state of the block (the line
+  // and the access that brought it, or the access that evicted it)
+  const blockLines = computed(() => new Map(lines.value.filter(l => l.block !== null).map(l => [l.block, l])))
+  const evictedAt = computed(() => {
+    const at = new Map()
+    steps.value.slice(0, shownStep.value).forEach((s, i) => { if (s.victim !== null) at.set(s.victim, i + 1) })
+    return at
+  })
+  function cellTitle(name, c) {
+    const blk = label(c.block).label
+    const what = c.pad ? t('A position of the block {b} ({blk}) outside {a}', { b: addr(c.block), blk, a: name })
+                       : `${name}[${c.elem}] · ${t('block')} ${addr(c.block)} (${blk})`
+    const st = mem.value.blocks.get(c.block), l = blockLines.value.get(c.block)
+    const state = st === 'in' && l ? t('in the cache, line L{l}, since access {n}', { l: l.line, n: l.since + 1 })
+                : st === 'out' ? t('evicted at access {n}', { n: evictedAt.value.get(c.block) ?? '?' })
+                : t('never in the cache')
+    return `${what}: ${state}`
+  }
   // a scroll box shows its marked element (inside the box only)
   function keepInView(box, el) {
     if (!box || !el) return
@@ -402,7 +420,7 @@
       </div>
 
       <!-- 4 and 5: memory map and lines of the cache (the same height) -->
-      <div class="ct-legend">
+      <div v-if="!tracing" class="ct-legend" id="ct-legend">
         <span><i class="ct-sw"></i>{{ t('never in the cache') }}</span>
         <span><i class="ct-sw ct-in"></i>{{ t('in the cache') }}</span>
         <span><i class="ct-sw ct-out"></i>{{ t('evicted') }}</span>
@@ -411,6 +429,13 @@
       </div>
       <div class="ct-middle">
         <div class="ct-mapcol">
+          <div v-if="tracing" class="ct-swatches" id="ct-swatches">
+            <i class="ct-sw" :title="t('never in the cache')"></i>
+            <i class="ct-sw ct-in" :title="t('in the cache')"></i>
+            <i class="ct-sw ct-out" :title="t('evicted')"></i>
+            <i class="ct-sw ct-now" :title="t('element accessed')"></i>
+            <i class="ct-sw ct-sw-bstart" :title="t('start of a block')"></i>
+          </div>
           <div class="ct-map" id="ct-map" ref="mapEl">
             <div v-for="lay in layouts" :key="lay.name" class="ct-array" :class="{ 'ct-array-active': lay.name === activeArray }">
               <div class="ct-array-name">{{ lay.name }} <span class="ct-dim">({{ t('{n} elements', { n: lay.count }) }})</span></div>
@@ -420,7 +445,7 @@
                   <span class="ct-rowlabel">{{ row.start }}</span>
                   <span v-for="c in row.cells" :key="c.elem" class="ct-cell" :class="cellClass(lay.name, c)"
                         :style="{ width: cellWidths[lay.name] + 'px' }"
-                        :title="(c.pad ? '' : `${lay.name}[${c.elem}] · `) + `${t('block')} ${addr(c.block)} (${label(c.block).label})`"></span>
+                        :title="cellTitle(lay.name, c)"></span>
                 </div>
               </div>
             </div>
@@ -430,7 +455,6 @@
         <div class="ct-cache" id="ct-cache" :style="{ width: cacheWidth }">
           <div class="ct-counters" id="ct-sofar">
             <div>{{ t('Hits') }} <b>{{ sofar.hit }}</b> · {{ t('cold') }} <b>{{ sofar.cold }}</b> · {{ t('capacity') }} <b>{{ sofar.capacity }}</b></div>
-            <div class="ct-victim">{{ current && current.victim !== null ? t('Out: {v}', { v: label(current.victim).label }) + (current.dirty ? ' ✎' : '') : ' ' }}</div>
           </div>
           <div class="ct-cache-rows" ref="cacheBox">
             <table class="ct-cache-table">
@@ -533,7 +557,10 @@
   .ct-hint { font-size: 0.82em; margin-top: 3px; }
   /* 4 and 5 */
   .ct-middle { flex: 1 1 0; min-height: 90px; display: flex; gap: 10px; min-width: 0; }
-  .ct-mapcol { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; min-height: 0; }
+  .ct-mapcol { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; min-height: 0; position: relative; }
+  .ct-swatches { position: absolute; top: 0; right: 0; z-index: 1; display: flex; gap: 4px; align-items: center; padding: 1px 0 1px 6px; background: #fff; font-size: 0.85em; }
+  .ct-swatches .ct-sw { margin: 0; cursor: help; }
+  .ct-sw-bstart { background: #fff !important; border-left: 2px solid #455a64 !important; }
   .ct-legend { display: flex; flex-wrap: nowrap; gap: 12px; font-size: 0.78em; color: #555; flex: 0 0 auto; white-space: nowrap; overflow: hidden; }
   .ct-sw { display: inline-block; width: 0.8em; height: 0.8em; border: 1px solid #bbb; background: #eceff1; margin-right: 3px; vertical-align: -1px; }
   .ct-map { flex: 1 1 0; min-height: 0; display: flex; gap: 14px; align-items: stretch; overflow: hidden; }
@@ -558,7 +585,6 @@
   .ct-cache-table { table-layout: fixed; width: 100%; }
   .ct-counters > div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .ct-counters { flex: 0 0 auto; line-height: 1.25; }
-  .ct-victim { color: #c62828; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-height: 1.25em; }
   .ct-cache-rows { flex: 1 1 0; min-height: 0; overflow-y: auto; }
   .ct-cache table, .ct-table table, .ct-grid table { border-collapse: collapse; }
   .ct-cache th, .ct-cache td { border: 1px solid #ddd; padding: 1px 4px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

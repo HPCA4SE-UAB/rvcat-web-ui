@@ -1,5 +1,8 @@
 // Translations: Cache panel (cache trace: hits and misses in a sequential execution, without time)
 export default {
+  "A position of the block {b} ({blk}) outside {a}": { es: "Una posición del bloque {b} ({blk}) fuera de {a}", ca: "Una posició del bloc {b} ({blk}) fora de {a}" },
+  "in the cache, line L{l}, since access {n}": { es: "en la cache, línea L{l}, desde el acceso {n}", ca: "a la cache, línia L{l}, des de l'accés {n}" },
+  "evicted at access {n}": { es: "expulsado en el acceso {n}", ca: "expulsat a l'accés {n}" },
   "The text of this panel is smaller than the size chosen (A+): fold the Processor and Program panels to give it room": { es: "El texto de este panel es más pequeño que el tamaño elegido (A+): pliega los paneles del procesador y del programa para darle sitio", ca: "El text d'aquest panell és més petit que la mida triada (A+): plega els panells del processador i del programa per donar-li espai" },
   "Cache panel: step=N (the cache after N accesses; end: all of them), predict=on|off (prediction mode), grid=on|off, mode=global|trace (the totals, or step by step)": { es: "Panel Cache: step=N (la cache después de N accesos; end: todos), predict=on|off (modo predicción), grid=on|off, mode=global|trace (los totales, o paso a paso)", ca: "Panell Cache: step=N (la cache després de N accessos; end: tots), predict=on|off (mode predicció), grid=on|off, mode=global|trace (els totals, o pas a pas)" },
   "Cache: {n} lines × blocks of {b} B, fully associative, LRU · sequential, no time: LOADs and STOREs only": { es: "Cache: {n} líneas × bloques de {b} B, totalmente asociativa, LRU · secuencial, sin tiempo: solo LOAD y STORE", ca: "Cache: {n} línies × blocs de {b} B, totalment associativa, LRU · seqüencial, sense temps: només LOAD i STORE" },
@@ -11,7 +14,6 @@ export default {
   "Only the first {n} accesses can be shown step by step.": { es: "Solo se pueden mostrar paso a paso los {n} primeros accesos.", ca: "Només es poden mostrar pas a pas els {n} primers accessos." },
   "cold": { es: "en frío", ca: "en fred" },
   "capacity": { es: "capacidad", ca: "capacitat" },
-  "Out: {v}": { es: "Sale: {v}", ca: "Surt: {v}" },
   "Cache": { es: "Cache", ca: "Cache" },
   "Cache trace: which accesses hit or miss in the cache, step by step (sequential execution, without time)": { es: "Traza de cache: qué accesos aciertan o fallan en la cache, paso a paso (ejecución secuencial, sin tiempo)", ca: "Traça de cache: quins accessos encerten o fallen a la cache, pas a pas (execució seqüencial, sense temps)" },
   "Cache trace": { es: "Traza de cache", ca: "Traça de cache" },
