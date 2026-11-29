@@ -49,6 +49,18 @@ describe('analysis of the records of a lesson', () => {
     expect(r.heat['right-panel']['3,4']).toBe(3)
   })
 
+  it('gives the first click of each card, the controls used and the expected controls never used', () => {
+    const lesson2 = { tutorial: { steps: [{ id: 'c1', allow: ['processor.cache'] }] } }
+    const L = (who, clicks) => ({ lessonId: 'L', studentId: who, events: [ev(0, 'session'), ev(1000, 'card', 'c1'),
+      ...clicks.map(([t, target]) => ev(t, 'click', 'c1', { target })), ev(60000, 'end')] })
+    const x = analyzeLogs([L('a', [[5000, 'pd-memory'], [9000, 'pd-open-cache']]), L('b', [[21000, 'ct-next'], [21500, 'ct-next'], [22000, 'ct-next']])], lesson2)
+    expect(x.cards[0].firstClick).toBe(12)                            // median of 4 s and 20 s
+    const c = x.controls[0]
+    expect(c.controls[0]).toMatchObject({ target: 'pd-memory', students: 1, pct: 50, delay: 4, expected: true })
+    expect(c.missing).toEqual([{ target: 'pd-memory', without: 1 }, { target: 'pd-open-cache', without: 1 }])
+    expect(x.rage).toEqual([{ target: 'ct-next', bursts: 1, students: 1 }])
+  })
+
   it('writes CSV', () => {
     expect(toCSV([{ a: 1, b: 'x;y' }], [{ key: 'a' }, { key: 'b', label: 'B' }])).toBe('a;B\n1;"x;y"')
   })

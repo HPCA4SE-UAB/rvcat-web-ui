@@ -78,7 +78,7 @@
       { key: 'wrong', value: q => q.wrong.map(w => `${w.value} (${w.n})`).join(' | ') }]))
   }
   const TABS = computed(() => [['summary', t('Summary')], ['cards', t('Cards')], ['questions', t('Questions')], ['predictions', t('Predictions')],
-                               ['ui', t('Interface')], ['students', t('Students')]])
+                               ['controls', t('Controls')], ['ui', t('Interface')], ['students', t('Students')]])
 </script>
 
 <template>
@@ -123,11 +123,27 @@
           <table v-if="tab === 'cards'" class="la-table" id="lesson-analysis-cards">
             <thead><tr><th>{{ t('Card') }}</th><th>{{ t('type') }}</th><th>{{ t('students') }}</th><th :title="t('median')">{{ t('minutes') }}</th><th>p90</th>
               <th :title="t('students who came back to the card')">{{ t('revisits') }}</th><th :title="t('median of the clicks')">{{ t('clicks') }}</th>
-              <th :title="t('students whose last card was this one (they did not reach the end)')">{{ t('stopped here') }}</th></tr></thead>
+              <th :title="t('students whose last card was this one (they did not reach the end)')">{{ t('stopped here') }}</th>
+              <th :title="t('median of the seconds from the card shown to the first click of the student in it')">{{ t('first click (s)') }}</th></tr></thead>
             <tbody><tr v-for="c in r.cards" :key="c.id"><td :title="c.id">{{ title(c) }}</td><td>{{ c.type ?? '' }}</td><td>{{ c.students }}</td>
               <td>{{ fmt(c.minutes) }}</td><td>{{ fmt(c.p90) }}</td><td>{{ c.revisits || '' }}</td><td>{{ c.clicks ?? '' }}</td>
-              <td :class="{ 'la-hot': c.stopped }">{{ c.stopped || '' }}</td></tr></tbody>
+              <td :class="{ 'la-hot': c.stopped }">{{ c.stopped || '' }}</td><td>{{ fmt(c.firstClick, 0) }}</td></tr></tbody>
           </table>
+
+          <!-- controls of each card -->
+          <div v-if="tab === 'controls'" id="lesson-analysis-controls">
+            <p class="la-note">{{ t('For each card: the controls that the students used, how many, and the seconds until their first use (median). ★ a control that the card expects (its validation, what it allows, the answers of a prediction task, Explore).') }}</p>
+            <div v-for="c in r.controls" :key="c.id" class="la-block">
+              <h4>{{ title(c) }} <span class="la-note">· {{ t('{n} students', { n: c.students }) }}</span></h4>
+              <p v-if="c.missing.length" class="la-hot">{{ t('Expected, but not used by:') }}
+                <span v-for="m in c.missing" :key="m.target" class="la-chip">{{ m.target }}: {{ t('{n} students', { n: m.without }) }}</span></p>
+              <table v-if="c.controls.length" class="la-table">
+                <thead><tr><th>{{ t('element') }}</th><th>{{ t('students') }}</th><th>{{ t('first use (s)') }}</th></tr></thead>
+                <tbody><tr v-for="u in c.controls.slice(0, 12)" :key="u.target"><td>{{ u.expected ? '★ ' : '' }}{{ u.target }}</td>
+                  <td>{{ u.students }} ({{ pctText(u.pct) }})</td><td :class="{ 'la-hot': u.expected && u.delay > 60 }">{{ fmt(u.delay, 0) }}</td></tr></tbody>
+              </table>
+            </div>
+          </div>
 
           <!-- questions -->
           <table v-if="tab === 'questions'" class="la-table" id="lesson-analysis-questions">
@@ -165,6 +181,10 @@
               <h4>{{ t('Clicks on disabled elements') }}</h4>
               <p v-if="!r.disabled.length" class="la-note">—</p>
               <table v-else class="la-table"><tbody><tr v-for="u in r.disabled" :key="u.target"><td>{{ u.target }}</td><td>{{ u.disabled }}</td></tr></tbody></table>
+              <h4>{{ t('Repeated clicks') }}</h4>
+              <p class="la-note">{{ t('Bursts of 3 clicks or more on the same element within 1.5 s: the student expected something that did not happen?') }}</p>
+              <p v-if="!r.rage.length" class="la-note">—</p>
+              <table v-else class="la-table"><tbody><tr v-for="u in r.rage" :key="u.target"><td>{{ u.target }}</td><td>{{ u.bursts }}</td><td>{{ t('{n} students', { n: u.students }) }}</td></tr></tbody></table>
               <h4>{{ t('Looked at, never clicked') }}</h4>
               <p class="la-note">{{ t('Elements where the pointer rested 2 s or more, without a click: hard to understand, or not seen as controls?') }}</p>
               <table class="la-table"><tbody><tr v-for="u in r.hoveredNotClicked.slice(0, 20)" :key="u.target"><td>{{ u.target }}</td><td>{{ u.hoverSeconds }} s</td><td>{{ t('{n} students', { n: u.hoverStudents }) }}</td></tr></tbody></table>

@@ -24,6 +24,7 @@
   const { getTimeline }     = useRVCAT_Api()
   const { registerHandler } = inject('worker')
   import { blockText } from '@/cacheTrace'
+  import { record as logRecord } from '@/lessonLog'
   const simState            = inject('simulationState')
   // the name of a block with its addresses: B6 (384–447)
   const blockName = (address) => blockText(address, simState.simulatedProcess?.blkSize)
@@ -2868,6 +2869,7 @@
     }
   }
   function pinCell(cell) {
+    logRecord('timeline-pin', { kind: cell.cellType ?? 'instruction', ...(cell.char ? { char: cell.char } : {}) })
     selectedCell.value = cell
     focusedCell = cell
     showRelatedRows(cell)

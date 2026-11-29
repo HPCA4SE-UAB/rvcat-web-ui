@@ -1,5 +1,13 @@
 // Translations: lesson (generated from the review texts; English text = key)
 export default {
+  "median of the seconds from the card shown to the first click of the student in it": { es: "mediana de los segundos desde que se muestra la tarjeta hasta el primer clic del alumno en ella", ca: "mediana dels segons des que es mostra la targeta fins al primer clic de l'alumne" },
+  "first click (s)": { es: "primer clic (s)", ca: "primer clic (s)" },
+  "For each card: the controls that the students used, how many, and the seconds until their first use (median). ★ a control that the card expects (its validation, what it allows, the answers of a prediction task, Explore).": { es: "Para cada tarjeta: los controles que usaron los alumnos, cuántos, y los segundos hasta su primer uso (mediana). ★ un control que la tarjeta espera (su validación, lo que permite, las respuestas de una tarea de predicción, Explorar).", ca: "Per a cada targeta: els controls que van fer servir els alumnes, quants, i els segons fins al primer ús (mediana). ★ un control que la targeta espera (la seva validació, el que permet, les respostes d'una tasca de predicció, Explora)." },
+  "Expected, but not used by:": { es: "Esperado, pero no lo usaron:", ca: "Esperat, però no el van fer servir:" },
+  "first use (s)": { es: "primer uso (s)", ca: "primer ús (s)" },
+  "Repeated clicks": { es: "Clics repetidos", ca: "Clics repetits" },
+  "Bursts of 3 clicks or more on the same element within 1.5 s: the student expected something that did not happen?": { es: "Ráfagas de 3 clics o más sobre el mismo elemento en 1,5 s: ¿el alumno esperaba algo que no ocurrió?", ca: "Ràfegues de 3 clics o més sobre el mateix element en 1,5 s: l'alumne esperava alguna cosa que no va passar?" },
+  "Controls": { es: "Controles", ca: "Controls" },
   "Load the records sent by the students and see the statistics of a lesson": { es: "Cargar los registros que envían los alumnos y ver las estadísticas de una lección", ca: "Carrega els registres que envien els alumnes i mostra les estadístiques d'una lliçó" },
   "Analyse records…": { es: "Analizar registros…", ca: "Analitza registres…" },
   "Analysis of the records of a lesson": { es: "Análisis de los registros de una lección", ca: "Anàlisi dels registres d'una lliçó" },

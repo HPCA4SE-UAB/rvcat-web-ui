@@ -33,10 +33,24 @@ const quantile = (xs, q) => {
 const pct = (a, b) => (b ? Math.round((100 * a) / b) : null)
 const valueKey = (v) => (Array.isArray(v) ? v.join(' · ') : String(v ?? ''))
 
+// The controls that a card expects the student to use: the button of its validation, the controls
+// of what it allows (the cache: the Memory box and its window), the answer buttons of a prediction
+// task, the button Explore of an exploration
+const ALLOW_CONTROLS = { 'processor.cache': ['pd-memory', 'pd-open-cache'], 'processor.rob': ['pd-rob'], processor: ['pd-memory'] }
+const idsOf = (selector) => String(selector ?? '').split(',').map(x => x.trim()).filter(x => /^#[\w-]+$/.test(x)).map(x => x.slice(1))
+export function expectedControls(step) {
+  const out = new Set()
+  if (step?.validation?.type === 'button_clicked') idsOf(step.validation.selector).forEach(id => out.add(id))
+  for (const a of step?.allow ?? []) (ALLOW_CONTROLS[a] ?? []).forEach(id => out.add(id))
+  if (step?.type === 'cachePredict') out.add('ct-predict')      // the answers: the buttons or the keys
+  if (step?.explore) out.add('tutorial-explore')
+  return [...out]
+}
+
 // the cards of the lesson in order, with their title and type (from the lesson, if it is known)
 export function lessonCards(lesson) {
   const steps = typeof lesson?.tutorial === 'object' ? lesson.tutorial.steps ?? [] : []
-  return steps.map((s, i) => ({ id: s.id, index: i, type: s.type ?? 'step', title: s.title }))
+  return steps.map((s, i) => ({ id: s.id, index: i, type: s.type ?? 'step', title: s.title, expected: expectedControls(s) }))
 }
 
 // ---- the analysis ------------------------------------------------------------------------------
@@ -49,7 +63,7 @@ export function analyzeLogs(logs, lesson = null) {
     if (!cards.has(id)) cards.set(id, { id, index: known.get(id)?.index ?? 1e9, type: known.get(id)?.type ?? null, title: known.get(id)?.title ?? null,
                                        students: 0, times: [], revisits: 0, clicks: [], last: 0,
                                        answered: 0, firstRight: 0, attempts: [], help: { hint: 0, show: 0, solution: 0 }, wrong: new Map(),
-                                       predict: null })
+                                       predict: null, firstClick: [], controls: new Map(), expected: known.get(id)?.expected ?? [] })
     return cards.get(id)
   }
   const students = []
@@ -59,6 +73,7 @@ export function analyzeLogs(logs, lesson = null) {
     return ui.get(id)
   }
   const heat = {}               // zone -> { "x,y": count }
+  const rage = new Map()        // target -> { bursts, students: Set }: 3 clicks or more within 1.5 s
   const lastCard = order.length ? order[order.length - 1].id : null
 
   logs.forEach((log, k) => {
@@ -73,7 +88,36 @@ export function analyzeLogs(logs, lesson = null) {
     }
     // per card: the answers (all the attempts), the help, the wrong values
     const byCard = new Map()
+    let cardStart = 0, cardNow = null
+    const seenCards = new Set(), usedHere = new Set(), recent = new Map()
     for (const e of log.events) {
+      if (e.type === 'card') { cardStart = e.t; cardNow = e.card }
+      // the first click of the card (its first visit), and the first use of each control in the card (a
+      // prediction answered, with a button or a key, is a use of ct-predict)
+      const use = (target, delay, a) => {
+        if (!target || usedHere.has(a.id + '|' + target)) return
+        usedHere.add(a.id + '|' + target)
+        const c = a.controls.get(target) ?? { target, students: 0, delays: [] }
+        c.students++; c.delays.push(delay)
+        a.controls.set(target, c)
+      }
+      if ((e.type === 'click' || e.type === 'predict') && e.card && e.card === cardNow) {
+        const a = card(e.card), delay = (e.t - cardStart) / 1000
+        if (e.type === 'click') {
+          if (!seenCards.has(e.card)) { seenCards.add(e.card); a.firstClick.push(delay) }
+          use(e.target, delay, a)
+        } else use('ct-predict', delay, a)
+      }
+      if (e.type === 'click' && e.target) {
+        const times = (recent.get(e.target) ?? []).filter(x => e.t - x <= 1500)
+        times.push(e.t)
+        recent.set(e.target, times)
+        if (times.length === 3) {
+          const r = rage.get(e.target) ?? { target: e.target, bursts: 0, students: new Set() }
+          r.bursts++; r.students.add(who)
+          rage.set(e.target, r)
+        }
+      }
       if (!e.card) continue
       const b = byCard.get(e.card) ?? { attempts: 0, first: null, help: new Set(), predicts: [], skipped: false }
       byCard.set(e.card, b)
@@ -134,7 +178,17 @@ export function analyzeLogs(logs, lesson = null) {
   const cardRows = [...cards.values()].sort((a, b) => a.index - b.index).map(a => ({
     id: a.id, title: a.title, type: a.type, students: a.students,
     minutes: median(a.times) === null ? null : median(a.times) / 60000, p90: quantile(a.times, 0.9) === null ? null : quantile(a.times, 0.9) / 60000,
-    revisits: a.revisits, clicks: median(a.clicks), stopped: a.last,
+    revisits: a.revisits, clicks: median(a.clicks), stopped: a.last, firstClick: median(a.firstClick),
+  }))
+  // the controls used in each card: how many students, how long until the first use; the controls that
+  // the card expects, and how many students never used them
+  const controlRows = [...cards.values()].sort((a, b) => a.index - b.index).filter(a => a.controls.size || a.expected.length).map(a => ({
+    id: a.id, title: a.title, students: a.students,
+    controls: [...a.controls.values()].map(c => ({ target: c.target, students: c.students, pct: pct(c.students, a.students), delay: median(c.delays),
+                                                   expected: a.expected.includes(c.target) }))
+      .sort((x, y) => (y.expected - x.expected) || (y.students - x.students)),
+    missing: a.expected.filter(id => (a.controls.get(id)?.students ?? 0) < a.students)
+      .map(id => ({ target: id, without: a.students - (a.controls.get(id)?.students ?? 0) })),
   }))
   const questionRows = [...cards.values()].filter(a => a.answered).sort((a, b) => a.index - b.index).map(a => ({
     id: a.id, title: a.title, answered: a.answered, firstRight: a.firstRight, firstPct: pct(a.firstRight, a.answered),
@@ -161,6 +215,8 @@ export function analyzeLogs(logs, lesson = null) {
     ui: uiRows.sort((a, b) => b.clicks - a.clicks || b.hoverSeconds - a.hoverSeconds),
     disabled: uiRows.filter(u => u.disabled).sort((a, b) => b.disabled - a.disabled),
     hoveredNotClicked: uiRows.filter(u => !u.clicks && u.hoverSeconds >= 2).sort((a, b) => b.hoverSeconds - a.hoverSeconds),
+    controls: controlRows,
+    rage: [...rage.values()].map(r => ({ target: r.target, bursts: r.bursts, students: r.students.size })).sort((a, b) => b.bursts - a.bursts),
     heat,
   }
 }

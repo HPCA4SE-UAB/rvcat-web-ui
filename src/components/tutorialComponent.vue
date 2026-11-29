@@ -5,7 +5,7 @@
          :class="{ 'overlay-takeaway': isTakeaway && !exploring }">
       <div v-if="exploring" class="explore-done">
         <div v-if="exploreHint" class="explore-hint">
-          <button class="explore-hint-close" @click="exploreHint = false" :title="t('Close')">✕</button>
+          <button class="explore-hint-close" data-track="explore-hint-close" @click="exploreHint = false" :title="t('Close')">✕</button>
           <div v-if="currentStep?.exploreHint" class="explore-hint-text" v-html="rt(currentStep.exploreHint)"></div>
           <div v-else>{{ t('Explore the simulator freely. When you are done, click here to continue the lesson.') }}</div>
         </div>
@@ -109,7 +109,7 @@
             <span class="image-hint">{{ t('Click to enlarge') }}</span>
           </div>
           <div class="tutorial-actions">
-            <button @click="previousStep" :disabled="!canGoBack"
+            <button @click="previousStep" :disabled="!canGoBack" data-track="tutorial-previous"
                :title="t('Go to previous step on the tutorial')"
                class="tutorial-btn">
               {{ t('Previous') }}
@@ -129,14 +129,14 @@
                     :title="t('Hide this card to explore the simulator; a button at the bottom right brings it back')">
               🔍 {{ t('Explore') }}
             </button>
-            <button v-for="target in successorSteps" :key="target.id"
+            <button v-for="target in successorSteps" :key="target.id" data-track="tutorial-next"
                     @click="nextStep(target.id)"
                     :title="target.id === 'end' ? t('Finish tutorial') : t('Continue to {title}', { title: rt(target.title) })"
                     :disabled="!canProceed"
                     :class="['tutorial-btn', canProceed ? 'tutorial-btn-primary' : 'tutorial-btn-disabled']">
               {{ rt(target.label) }}
             </button>
-            <button v-if="successorSteps.length === 0"
+            <button v-if="successorSteps.length === 0" data-track="tutorial-finish"
                     @click="completeTutorial"
                     :title="t('Finish tutorial; disabled if an action must be done first')"
                     :disabled="!canProceed"
@@ -155,7 +155,7 @@
          :class="{ 'question-side': sideQuestion, 'question-side-left': currentStep?.position === 'left',
                    'question-side-bottom': currentStep?.position === 'bottom-right' }">
       <div class="question-panel" ref="questionPanelRef" :style="questionStyle" @pointerdown="pinQuestionToResize">
-        <button @click="closeTutorial" class="question-close">&times;</button>
+        <button @click="closeTutorial" class="question-close" data-track="tutorial-close">&times;</button>
 
         <div class="question-header" @pointerdown="startQuestionDrag" :title="t('Drag to move the window')">
           <span class="question-badge">{{ t('Question {n}', { n: stepIndex + 1 }) }}</span>
@@ -212,7 +212,7 @@
           <div v-else class="answers-list">
             <div v-for="(answer, index) in shuffledAnswers" :key="answer.originalIndex" class="answer-wrapper">
               <button
-                @click="selectAnswer(answer.originalIndex)"
+                @click="selectAnswer(answer.originalIndex)" :data-track="'answer-' + answer.originalIndex"
                 :class="getAnswerClass(answer.originalIndex)"
                 :disabled="questionAnswered && isQuestionCorrect"
               >
@@ -263,7 +263,7 @@
         </div>
 
         <div class="question-actions">
-          <button @click="previousStep" :disabled="!canGoBack"
+          <button @click="previousStep" :disabled="!canGoBack" data-track="tutorial-previous"
                :title="t('Go to previous step on the tutorial')"
                class="tutorial-btn">
             {{ t('Previous') }}
@@ -277,26 +277,26 @@
           </button>
 
           <button v-if="!questionAnswered"
-                  @click="submitAnswer"
+                  @click="submitAnswer" data-track="tutorial-submit"
                   :disabled="!canSubmit"
                   class="tutorial-btn tutorial-btn-primary">
             {{ t('Submit Answer') }}
           </button>
 
-          <button v-else-if="!isQuestionCorrect"
+          <button v-else-if="!isQuestionCorrect" data-track="tutorial-retry"
                   @click="retryQuestion"
                   class="tutorial-btn tutorial-btn-retry">
             {{ t('Try Again') }}
           </button>
 
           <template v-else-if="isQuestionCorrect && successorSteps.length">
-            <button v-for="target in successorSteps" :key="target.id"
+            <button v-for="target in successorSteps" :key="target.id" data-track="tutorial-next"
                     @click="nextStep(target.id)"
                     class="tutorial-btn tutorial-btn-primary">
               {{ rt(target.label) }}
             </button>
           </template>
-          <button v-else
+          <button v-else data-track="tutorial-finish"
                   @click="completeTutorial"
                   :title="t('Finish the tutorial')"
                   class="tutorial-btn tutorial-btn-primary">
