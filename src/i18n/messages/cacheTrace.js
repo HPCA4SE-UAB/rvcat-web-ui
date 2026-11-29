@@ -1,5 +1,11 @@
 // Translations: Cache panel (cache trace: hits and misses in a sequential execution, without time)
 export default {
+  "The block {b} was in line L{l}, since access {n}.": { es: "El bloque {b} estaba en la línea L{l}, desde el acceso {n}.", ca: "El bloc {b} era a la línia L{l}, des de l'accés {n}." },
+  "The block {b} had never been used: the first access to a block misses.": { es: "El bloque {b} no se había usado nunca: el primer acceso a un bloque falla.", ca: "El bloc {b} no s'havia fet servir mai: el primer accés a un bloc falla." },
+  "The block {b} had been evicted at access {n}.": { es: "El bloque {b} había sido expulsado en el acceso {n}.", ca: "El bloc {b} havia estat expulsat a l'accés {n}." },
+  "Accesses {a} to {b} run without a question.": { es: "Los accesos {a} a {b} se ejecutan sin pregunta.", ca: "Els accessos {a} a {b} s'executen sense pregunta." },
+  "Question {k} of {n}": { es: "Pregunta {k} de {n}", ca: "Pregunta {k} de {n}" },
+  "Before each access, say whether it will hit or miss (author mode: the lessons ask for it in their prediction tasks)": { es: "Antes de cada acceso, di si acertará o fallará (modo autor: las lecciones lo piden en sus tareas de predicción)", ca: "Abans de cada accés, digues si encertarà o fallarà (mode autor: les lliçons ho demanen a les seves tasques de predicció)" },
   "READ": { es: "LECTURA", ca: "LECTURA" },
   "WRITE": { es: "ESCRITURA", ca: "ESCRIPTURA" },
   "A read (LOAD)": { es: "Una lectura (LOAD)", ca: "Una lectura (LOAD)" },

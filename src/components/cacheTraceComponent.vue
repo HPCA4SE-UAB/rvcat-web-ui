@@ -15,6 +15,7 @@
   import { useRVCAT_Api } from '@/rvcatAPI'
   import { getLogicalElementCount } from '@/common'
   import { textScale } from '@/textScale'
+  import { authorMode } from '@/authorMode'
   import { blockLabel, blockId, blockText, longestBlockLabel, cacheStateAt, countsUpTo, nextMiss, memoryStateAt, arrayLayout, isMiss } from '@/cacheTrace'
 
   const simState = inject('simulationState')
@@ -78,6 +79,7 @@
   function applyRequest() {
     const r = simState.cacheTraceRequest
     if (!r || !trace.value) return
+    if (quizActive.value) { simState.cacheTraceRequest = null; return }      // (a task is going on)
     if (r.mode !== undefined) { if (r.mode === 'global') toGlobal(); else mode.value = 'trace' }
     if (r.predict !== undefined) setPredict(r.predict)
     if (r.grid !== undefined) opts.grid = r.grid
@@ -91,7 +93,7 @@
   let playTimer = null
   function go(n) { step.value = Math.max(0, Math.min(total.value, Math.round(n))) }
   function enter() { mode.value = 'trace' }
-  function stepBy(d) { enter(); if (opts.predict && d > 0) return; stop(); go(step.value + d) }
+  function stepBy(d) { if (quizActive.value) return; enter(); if (opts.predict && d > 0) return; stop(); go(step.value + d) }
   function toMiss(dir) { enter(); stop(); const n = nextMiss(trace.value ?? {}, step.value, dir); if (n !== null) go(n) }
   function toStart() { enter(); stop(); go(0) }
   function toEnd() { enter(); stop(); go(total.value) }
@@ -105,6 +107,59 @@
   }
   function toGlobal() { stop(); opts.predict = false; mode.value = 'global' }
   watch(() => opts.speed, () => { if (playing.value) { stop(); play() } })
+
+  // ---- A prediction task of a lesson (card cachePredict): simState.cachePredictTask =
+  // { id, segments: [[from, to], ...] (accesses, from 1), answers: [], finished, skipped, counts }.
+  // While it is going on the panel is in the prediction mode and locked: it only advances by answering,
+  // and the accesses between two segments run by themselves. counts: the actual results of the
+  // accesses of the segments (for the summary, also when the task is skipped) ----------------------
+  const quiz = computed(() => simState.cachePredictTask ?? null)
+  const quizList = computed(() => {
+    const q = quiz.value
+    if (!q || !trace.value) return []
+    const set = new Set()
+    for (const [a, b] of (q.segments?.length ? q.segments : [[1, total.value]]))
+      for (let i = Math.max(1, a); i <= Math.min(total.value, b); i++) set.add(i - 1)
+    return [...set].sort((x, y) => x - y)
+  })
+  const quizActive = computed(() => !!quiz.value && !quiz.value.finished && !quiz.value.skipped && quizList.value.length > 0)
+  const quizPos = computed(() => quiz.value?.answers?.length ?? 0)
+  function syncQuiz() {
+    const q = quiz.value
+    if (!q) { if (quizWasActive) { opts.predict = false; quizWasActive = false } return }
+    if (!trace.value) return
+    if (!q.finished && !q.skipped) {       // (again with each trace: the program of the card may arrive later)
+      const c = { hit: 0, cold: 0, capacity: 0 }
+      for (const i of quizList.value) c[steps.value[i].result]++
+      q.counts = c
+      q.questions = quizList.value.length
+    }
+    if (quizActive.value) {
+      if (!quizWasActive && !q.answers.length) { prediction.right = 0; prediction.total = 0; prediction.streak = 0; prediction.best = 0 }
+      quizWasActive = true
+      stop(); mode.value = 'trace'; opts.predict = true
+      const target = quizList.value[quizPos.value]
+      if (target !== undefined && step.value !== target) go(target)
+    } else if (q.skipped && quizWasActive) {
+      quizWasActive = false
+      opts.predict = false; mode.value = 'global'
+    }
+  }
+  let quizWasActive = false
+  watch(() => [quiz.value, quiz.value?.skipped, quiz.value?.answers?.length, trace.value, quizList.value.length], syncQuiz)
+  // why an access hit or missed: the line and the access that brought the block, or the access that
+  // evicted it
+  function whyText(s, i) {
+    const b = bText(s.block)
+    if (s.result === 'hit') {
+      const l = cacheStateAt(trace.value, i).find(x => x.block === s.block)
+      return t('The block {b} was in line L{l}, since access {n}.', { b, l: s.line, n: (l?.since ?? 0) + 1 })
+    }
+    if (s.result === 'cold') return t('The block {b} had never been used: the first access to a block misses.', { b })
+    let at = null
+    for (let k = i - 1; k >= 0; k--) if (steps.value[k].victim === s.block) { at = k + 1; break }
+    return t('The block {b} had been evicted at access {n}.', { b, n: at ?? '?' })
+  }
 
   // ---- prediction ----------------------------------------------------------------------------
   const prediction = reactive({ right: 0, total: 0, last: null, streak: 0, best: 0 })
@@ -124,18 +179,25 @@
     if (ok) { prediction.right++; prediction.streak++; prediction.best = Math.max(prediction.best, prediction.streak) }
     else prediction.streak = 0
     prediction.last = { ok, miss }
-    const b = bText(s.block)
+    const why = whyText(s, step.value)
+    let skipped = ''
+    let target = step.value + 1
+    if (quizActive.value) {                       // a task: the answer is recorded; the next question
+      const q = quiz.value
+      q.answers.push({ i: step.value, elem: elemText(s), addr: s.addr, block: s.block, predicted: miss ? 'miss' : 'hit',
+                       actual: s.result, ok, why })
+      const nextQ = quizList.value[q.answers.length]
+      if (nextQ === undefined) { q.finished = true; opts.predict = false; quizWasActive = false }
+      else if (nextQ > target) { skipped = t('Accesses {a} to {b} run without a question.', { a: target + 1, b: nextQ }); target = nextQ }
+    }
     answer.value = {
-      ok, n: prediction.total,
+      ok, n: prediction.total, why, skipped,
       title: ok ? t('Right! {r}', { r: resultUpper(s.result) })
                 : s.result === 'hit' ? t('No: it was a hit') : s.result === 'cold' ? t('No: it was a cold miss') : t('No: it was a capacity miss'),
-      why: s.result === 'hit' ? t('The block {b} was in line L{l}.', { b, l: s.line })
-         : s.result === 'cold' ? t('The block {b} was never in the cache.', { b })
-         : t('The block {b} had been evicted.', { b }),
     }
     clearTimeout(answerTimer)
-    answerTimer = setTimeout(() => { answer.value = null }, 1500)
-    go(step.value + 1)
+    answerTimer = setTimeout(() => { answer.value = null }, skipped ? 2500 : 1500)
+    go(target)
   }
 
   // the keys of the prediction: the initials of hit and miss in the language of the interface
@@ -351,7 +413,7 @@
   // (the current row at 75 % of the rows shown: most of them are accesses already done)
   const windowStart = computed(() => Math.max(0, Math.min(total.value - rowsFit.value, step.value - Math.round(rowsFit.value * 0.75))))
   const tableRows = computed(() => steps.value.slice(windowStart.value, windowStart.value + rowsFit.value).map((s, j) => ({ s, i: windowStart.value + j })))
-  function onTableWheel(e) { if (opts.predict && e.deltaY > 0) return; enter(); stop(); go(step.value + (e.deltaY > 0 ? 1 : -1)) }
+  function onTableWheel(e) { if (quizActive.value || (opts.predict && e.deltaY > 0)) return; enter(); stop(); go(step.value + (e.deltaY > 0 ? 1 : -1)) }
 
   // ---- 6: grid: lines × the steps that fit in the width (the current one at the right) --------------
   const gridOk = computed(() => (trace.value?.nBlocks ?? 0) <= 16)
@@ -414,7 +476,7 @@
       <button v-if="limited && sideOpen" class="ct-room" id="ct-more-room" @click="foldSide"
               :title="t('The text of this panel is smaller than the size chosen (A+): fold the Processor and Program panels to give it room')">⇤ A+</button>
       <span class="ct-options">
-        <label :title="t('Before each access, say whether it will hit or miss')"><input type="checkbox" id="ct-predict" :checked="opts.predict" @change="setPredict($event.target.checked)"> {{ t('Predict') }}</label>
+        <label v-if="authorMode && !quiz" :title="t('Before each access, say whether it will hit or miss (author mode: the lessons ask for it in their prediction tasks)')"><input type="checkbox" id="ct-predict" :checked="opts.predict" @change="setPredict($event.target.checked)"> {{ t('Predict') }}</label>
         <label v-if="gridOk" :title="t('The lines of the cache in the last steps (a column per access), instead of the table of the accesses')"><input type="checkbox" id="ct-grid" v-model="opts.grid"> {{ t('Grid') }}</label>
         <label :title="t('Addresses in hexadecimal')"><input type="checkbox" id="ct-hex" v-model="opts.hex"> hex</label>
       </span>
@@ -427,10 +489,10 @@
     <template v-else>
       <!-- 2: controls (dimmed in the global mode: any of them starts the trace) -->
       <div class="ct-controls" id="ct-controls" :class="{ 'ct-dimmed': !tracing }">
-        <button id="ct-global" class="ct-sigma" :class="{ on: !tracing }" @click="toGlobal" :title="t('Whole program: the totals (leave the trace)')">Σ</button>
-        <button id="ct-first" @click="toStart" :title="t('Back to the start (empty cache)')">⏮</button>
-        <button id="ct-prev-miss" @click="toMiss(-1)" :disabled="opts.predict" :title="t('Previous miss')">◀F</button>
-        <button id="ct-prev" @click="stepBy(-1)" :title="t('Previous access (←)')">◀</button>
+        <button v-if="!quizActive" id="ct-global" class="ct-sigma" :class="{ on: !tracing }" @click="toGlobal" :title="t('Whole program: the totals (leave the trace)')">Σ</button>
+        <button id="ct-first" :disabled="quizActive" @click="toStart" :title="t('Back to the start (empty cache)')">⏮</button>
+        <button id="ct-prev-miss" @click="toMiss(-1)" :disabled="opts.predict || quizActive" :title="t('Previous miss')">◀F</button>
+        <button id="ct-prev" :disabled="quizActive" @click="stepBy(-1)" :title="t('Previous access (←)')">◀</button>
         <template v-if="!opts.predict">
           <button id="ct-next" @click="stepBy(1)" :title="t('Next access (→)')">▶</button>
           <button id="ct-next-miss" @click="toMiss(1)" :title="t('Next miss')">F▶</button>
@@ -442,10 +504,10 @@
           <span class="ct-ask">{{ t('Next access:') }} <b v-if="steps[step]">{{ elemText(steps[step]) }}</b></span>
           <button id="ct-predict-hit" class="ct-hitbtn" :disabled="step >= total" @click="predict(false)" :title="t('Key {k}', { k: hitKey })">{{ t('Hit') }} ({{ hitKey }})</button>
           <button id="ct-predict-miss" class="ct-missbtn" :disabled="step >= total" @click="predict(true)" :title="t('Key {k}', { k: missKey })">{{ t('Miss') }} ({{ missKey }})</button>
-          <span class="ct-score" id="ct-score">{{ t('Right: {r} of {n}', { r: prediction.right, n: prediction.total }) }} · {{ t('streak {s} (best {b})', { s: prediction.streak, b: prediction.best }) }}
+          <span class="ct-score" id="ct-score"><template v-if="quizActive"><b>{{ t('Question {k} of {n}', { k: quizPos + 1, n: quizList.length }) }}</b> · </template>{{ t('Right: {r} of {n}', { r: prediction.right, n: prediction.total }) }} · {{ t('streak {s} (best {b})', { s: prediction.streak, b: prediction.best }) }}
             <span v-if="prediction.last" :class="prediction.last.ok ? 'ct-ok' : 'ct-ko'">{{ prediction.last.ok ? '✓' : '✗' }}</span></span>
         </template>
-        <input type="range" class="ct-range" min="0" :max="total" :value="step" :disabled="opts.predict" @input="enter(); stop(); go(Number($event.target.value))">
+        <input type="range" class="ct-range" min="0" :max="total" :value="step" :disabled="opts.predict || quizActive" @input="enter(); stop(); go(Number($event.target.value))">
         <span class="ct-pos" id="ct-step">{{ t('Access {n} of {t}', { n: shownStep, t: total }) }}</span>
       </div>
 
@@ -497,6 +559,7 @@
             <div v-if="answer" :key="answer.n" class="ct-answer" id="ct-answer" :class="answer.ok ? 'ct-answer-ok' : 'ct-answer-ko'">
               <div class="ct-answer-title">{{ answer.ok ? '✓' : '✗' }} {{ answer.title }}</div>
               <div class="ct-answer-why">{{ answer.why }}</div>
+              <div v-if="answer.skipped" class="ct-answer-skip">⏩ {{ answer.skipped }}</div>
             </div>
           </transition>
           <div class="ct-map" id="ct-map" ref="mapEl">
@@ -649,6 +712,7 @@
   .ct-answer-ko { background: rgba(198, 40, 40, 0.95); }
   .ct-answer-title { font-size: 1.4em; font-weight: 800; white-space: nowrap; }
   .ct-answer-why { font-size: 0.95em; margin-top: 0.2em; }
+  .ct-answer-skip { font-size: 0.9em; margin-top: 0.4em; padding-top: 0.3em; border-top: 1px solid rgba(255,255,255,0.5); }
   .ct-answer-enter-active { animation: ct-pop 0.25s ease-out; }
   .ct-answer-leave-active { transition: opacity 0.3s; }
   .ct-answer-leave-to { opacity: 0; }
