@@ -405,6 +405,7 @@
 </template>
 
 <script setup>
+import { record as logRecord, setLogCard } from '@/lessonLog'
 
 import { ref, toRef, toRaw, computed, inject, reactive, watch, nextTick, onMounted, onUnmounted } from 'vue'
 import { useDraggable, useResizeObserver}                                           from '@vueuse/core'
@@ -1080,6 +1081,7 @@ async function choose(k) {
   const step = currentStep.value
   const c = step?.choices?.[k]
   if (!c) return
+  logRecord('choice', { k })
   await runCardActions(c.actions)
   setTask(step.id, { choice: k })
 }
@@ -1239,6 +1241,10 @@ const formatNumber = (v) => (typeof v === 'number' ? Number(v.toFixed(3)).toLoca
 // is done when every access asked is answered, or when the student skips it (only the results). Its
 // summary: the right answers by kind of access, the errors grouped (with why) and the conclusions ----
 const isCachePredict = computed(() => currentStep.value?.type === 'cachePredict')
+// the card shown, for the record of the lesson
+watch(() => [isActive.value, currentStep.value?.id], () => {
+  if (isActive.value && currentStep.value) setLogCard(currentStep.value.id, currentStep.value.type ?? 'step')
+}, { immediate: true })
 function startCachePredict(step) {
   simState.cachePredictTask = { id: step.id, segments: JSON.parse(JSON.stringify(step.segments ?? [])), answers: [], finished: false, skipped: false }
 }
@@ -1283,6 +1289,7 @@ const predictSummary = computed(() => {
 })
 
 function markTask(id, data = {}) {
+  logRecord('task', { task: id, ...data })
   const lesson = simState.lesson
   if (!lesson || !(lesson.tasks ?? []).includes(id)) return
   lesson.done = { ...(lesson.done ?? {}), [id]: { ...(lesson.done?.[id] ?? {}), ...data, done: true } }
@@ -1777,6 +1784,7 @@ function recordHelp(id, kind) {
 async function useHelp(kind) {
   const step = currentStep.value
   if (!step?.help) return
+  logRecord('help', { kind })
   recordHelp(step.id, kind)
   if (kind === 'show') {
     await runCardActions(step.help.show?.actions)
@@ -1809,6 +1817,8 @@ function showSolution(step) {
 
 const submitAnswer = () => {
   if (!canSubmit.value) return
+  nextTick(() => logRecord('answer', { correct: !!isQuestionCorrect.value,
+    value: isMultiNumeric.value ? numericAnswers.value.map(v => String(v)) : isNumericQuestion.value ? String(numericAnswer.value) : [...selectedAnswers.value] }))
   if (isMultiNumeric.value) {
     submittedNumerics.value = [...numericAnswers.value]
     questionAnswered.value = true

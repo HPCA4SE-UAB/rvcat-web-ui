@@ -16,6 +16,7 @@
   import { getLogicalElementCount } from '@/common'
   import { textScale } from '@/textScale'
   import { authorMode } from '@/authorMode'
+  import { record as logRecord } from '@/lessonLog'
   import { blockLabel, blockId, blockText, longestBlockLabel, cacheStateAt, countsUpTo, nextMiss, memoryStateAt, arrayLayout, isMiss } from '@/cacheTrace'
 
   const simState = inject('simulationState')
@@ -179,6 +180,7 @@
     if (ok) { prediction.right++; prediction.streak++; prediction.best = Math.max(prediction.best, prediction.streak) }
     else prediction.streak = 0
     prediction.last = { ok, miss }
+    logRecord('predict', { access: step.value + 1, predicted: miss ? 'miss' : 'hit', actual: s.result, ok, task: quiz.value?.id ?? null })
     const why = whyText(s, step.value)
     let skipped = ''
     let target = step.value + 1

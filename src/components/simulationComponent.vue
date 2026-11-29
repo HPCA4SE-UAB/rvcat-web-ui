@@ -1,4 +1,5 @@
 <script setup>
+  import { record as logRecord } from '@/lessonLog'
   import { t } from '@/i18n'
   import { ref, toRaw, computed, onMounted, onUnmounted, onBeforeUnmount,
            nextTick, inject, watch, reactive }                       from "vue"
@@ -688,6 +689,8 @@
                 nFillBuffers, nWriteBuffers, rThru } = process
         const { sched, speculation } = settings
         pendingContext = buildResultContext(toRaw(process), simState.processorName, settings)
+        logRecord('simulate', { program: process.name, processor: simState.processorName, N: Nloop, rep: process.rep ?? 1,
+                                ROB: process.ROBsize, lines: process.nBlocks, block: process.blkSize })
         startProgress(process)
         getExecutionResults(JSON.stringify( { Nloop, ROBsize, dispatch, retire, sched, speculation,
                                               bPenalty: process.bPenalty ?? 5, blkSize, nBlocks, mPenalty, mIssueTime,

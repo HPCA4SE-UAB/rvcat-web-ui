@@ -10,6 +10,9 @@
   import { processorDraftFrom, processorSignature }     from '@/editDrafts'
   import { downloadJSON, RVCAT_VERSION }                from '@/common'
   import { authorMode }                                 from '@/authorMode'
+  import { lessonLog, startLog, stopLog, downloadLog, logSummary, currentLog } from '@/lessonLog'
+  import { textScale }                                  from '@/textScale'
+  import { locale }                                     from '@/i18n'
 
   const simState = inject('simulationState')
   const props = defineProps({ activeView: { type: String, default: 'simulationComponent' } })
@@ -84,7 +87,18 @@
     showMenu.value = false
     startingId.value = id
     studentId.value = ''
-    if (!read(lessonKey(id))?.completion) confirmStart()   // no completion code: no identifier
+    logImprove.value = false
+    logResearch.value = false
+  }
+  // the record of the use of the lesson: voluntary (two consents: to improve the lesson, and also for
+  // research in teaching, anonymously)
+  const logImprove  = ref(false)
+  const logResearch = ref(false)
+  watch(logImprove, (on) => { if (!on) logResearch.value = false })
+  function beginLog(lessonData, consent) {
+    if (!consent?.improve) return
+    startLog({ id: lessonData.id ?? lessonData.lesson, version: lessonData.version }, consent,
+             { rvcat: RVCAT_VERSION, language: locale.value, textScale: textScale.value })
   }
 
   async function confirmStart() {
@@ -138,7 +152,9 @@
       done:       read(progressKey(id, student)) ?? {},
       extraPrograms: [],
       hasCompletion: !!lesson.completion,
+      logConsent: logImprove.value ? { improve: true, research: !!logResearch.value } : null,
     }
+    beginLog(lesson, simState.lesson.logConsent)
     write(SESSION_KEY, { backup, snapshot })
     await nextTick()
 
@@ -212,6 +228,8 @@
     migrateRenamedLessons()
     const session = read(SESSION_KEY)
     if (session?.state && !simState.lesson) simState.lesson = session.state
+    if (simState.lesson?.logConsent && !lessonLog.active)
+      beginLog({ id: simState.lesson.id, version: read(lessonKey(simState.lesson.id))?.version }, simState.lesson.logConsent)
     loadDistributionLessons()
   })
 
@@ -269,11 +287,35 @@
   const askExit = ref(false)
   // the last card of the lesson's tutorial was finished: exit the lesson (after the confirmation)
   watch(() => simState.lessonExitAsk, (nonce) => { if (nonce && simState.lesson) askExit.value = true })
+  const showLog = ref(false)
+  const logId = ref('')
+  const logSum = ref(null)
+  const logPreview = ref('')
+  // the title of a card of the lesson in progress (the summary shows titles, not identifiers)
+  function cardTitle(id) {
+    const tut = read(lessonKey(lesson.value?.id ?? ''))?.tutorial
+    const step = (typeof tut === 'object' ? tut?.steps : read(`tutorial.${lesson.value?.tutorial}`)?.steps)?.find(st => st.id === id)
+    return step?.title ? localized(step.title) : id
+  }
+  function openLog() {
+    logSum.value = logSummary()
+    logId.value ||= lesson.value?.studentId ?? ''
+    logPreview.value = ''
+    showLog.value = true
+  }
+  function previewLog() {
+    const l = currentLog()
+    logPreview.value = l ? JSON.stringify({ ...l, events: l.events.slice(-40) }, null, 1) : ''
+  }
+  const logDownloaded = ref(false)
+  async function saveLog() { logDownloaded.value = await downloadLog(logId.value) }
+  const minutesOf = (ms) => (ms / 60000).toFixed(1)
   // a description (HTML) as a tooltip
   const plainText = (html) => String(html ?? '').replace(/<br\s*\/?>/gi, ' ').replace(/<[^>]*>/g, '').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim()
 
   async function exitLesson() {
     askExit.value = false
+    stopLog()
     const session = read(SESSION_KEY) ?? {}
     clearSnapshot()                                   // the lesson restores, not its tutorial
     simState.lessonTutorial = { action: 'stop', nonce: Date.now() }
@@ -374,6 +416,8 @@
           <option v-for="c in jumpCards" :key="c.id" :value="c.id">{{ c.label }}</option>
         </select>
       </label>
+      <button v-if="lessonLog.active" class="lesson-small lesson-rec" id="lesson-log-button" @click="openLog"
+              :title="t('Your use of the lesson is being recorded (you agreed). Click to see your summary and to download the record for your teacher.')">● REC</button>
       <button class="lesson-exit" id="lesson-exit-button" @click="askExit = true">{{ t('Exit lesson') }}</button>
     </div>
   </Teleport>
@@ -383,10 +427,23 @@
       <div class="lesson-dialog">
         <h4>{{ localized(startingLesson?.title) }}</h4>
         <div v-if="startingLesson?.description" class="lesson-description" v-html="localized(startingLesson.description)"></div>
-        <label for="lesson-student-id">{{ idLabel }}:</label>
-        <input id="lesson-student-id" v-model="studentId" type="text" @keyup.enter="confirmStart" />
-        <div v-if="idError" class="lesson-error">{{ idError }}</div>
-        <p class="lesson-note">{{ t('Write the identifier assigned by your teacher: when you complete the lesson you will get a code for it.') }}</p>
+        <template v-if="startingLesson?.completion">
+          <label for="lesson-student-id">{{ idLabel }}:</label>
+          <input id="lesson-student-id" v-model="studentId" type="text" @keyup.enter="confirmStart" />
+          <div v-if="idError" class="lesson-error">{{ idError }}</div>
+          <p class="lesson-note">{{ t('Write the identifier assigned by your teacher: when you complete the lesson you will get a code for it.') }}</p>
+        </template>
+        <div class="lesson-consent" id="lesson-consent">
+          <label class="lesson-check"><input type="checkbox" id="lesson-log-improve" v-model="logImprove">
+            {{ t('Record my use of the lesson, to help to improve it (voluntary).') }}</label>
+          <label class="lesson-check" :class="{ off: !logImprove }"><input type="checkbox" id="lesson-log-research" v-model="logResearch" :disabled="!logImprove">
+            {{ t('I also agree that the record is used, anonymously, for research in teaching.') }}</label>
+          <details class="lesson-note">
+            <summary>{{ t('What is recorded?') }}</summary>
+            <p>{{ t('The cards you see and how long, your answers and the help you use, the simulations, the buttons and controls you use, and, in summary, where the pointer rests and where you click. Not recorded: the position of the pointer, your name, or any text you write except the answers.') }}</p>
+            <p>{{ t('Nothing leaves your computer by itself: at the end you download a file, with an identifier of your choice, and you decide whether to send it to your teacher. You can see your summary and the contents of the file before.') }}</p>
+          </details>
+        </div>
         <div class="lesson-actions">
           <button class="blue-button" id="lesson-start-confirm" :disabled="!!idError" @click="confirmStart">{{ t('Start') }}</button>
           <button class="blue-button" @click="startingId = null">{{ t('Cancel') }}</button>
@@ -406,11 +463,37 @@
       </div>
     </div>
 
+    <div v-if="showLog" class="lesson-overlay" @click.self="showLog = false">
+      <div class="lesson-dialog lesson-log" id="lesson-log-dialog">
+        <h4>● {{ t('Record of your use of the lesson') }}</h4>
+        <div v-if="logSum" class="lesson-log-summary" id="lesson-log-summary">
+          <p>{{ t('{m} minutes · {q} questions answered, {f} right at the first attempt, {h} with help · {p} predictions ({r} right) · {s} simulations · {c} clicks',
+                  { m: logSum.minutes, q: logSum.questions, f: logSum.firstRight, h: logSum.helped, p: logSum.predictions, r: logSum.predictionsRight, s: logSum.simulations, c: logSum.clicks }) }}</p>
+          <table>
+            <thead><tr><th>{{ t('Card') }}</th><th>{{ t('minutes') }}</th><th>{{ t('attempts') }}</th><th>{{ t('help') }}</th></tr></thead>
+            <tbody><tr v-for="c in logSum.cards" :key="c.card"><td :title="c.card">{{ cardTitle(c.card) }}</td><td>{{ minutesOf(c.ms) }}</td>
+              <td>{{ c.attempts ? c.attempts + (c.firstRight ? ' ✓' : '') : '' }}</td><td>{{ c.help.join(', ') }}</td></tr></tbody>
+          </table>
+        </div>
+        <label for="lesson-log-id">{{ t('Identifier for the file (your choice, e.g. the one your teacher asks for):') }}</label>
+        <input id="lesson-log-id" v-model="logId" type="text" />
+        <div class="lesson-actions">
+          <button class="blue-button" id="lesson-log-download" @click="saveLog">⬇ {{ t('Download the record') }}</button>
+          <button class="lesson-small" id="lesson-log-preview" @click="previewLog">{{ t('See its contents') }}</button>
+          <button class="blue-button" @click="showLog = false">{{ t('Close') }}</button>
+        </div>
+        <p v-if="logDownloaded" class="lesson-note">{{ t('Downloaded. Send the file to your teacher if you want to: nothing is sent by itself.') }}</p>
+        <pre v-if="logPreview" class="lesson-log-preview">{{ logPreview }}</pre>
+      </div>
+    </div>
+
     <div v-if="askExit" class="lesson-overlay" @click.self="askExit = false">
       <div class="lesson-dialog">
         <h4>{{ t('Exit the lesson?') }}</h4>
         <p>{{ t('The simulator returns to its state before the lesson. Your completed tasks are kept: if you start the lesson again with the same identifier, you continue where you left it.') }}</p>
         <p v-if="code">{{ t('Completion code:') }} <b>{{ code }}</b></p>
+        <p v-if="lessonLog.active" class="lesson-note">{{ t('Your use of the lesson was recorded: download the record before you exit if you want to send it to your teacher.') }}
+          <button class="lesson-small" id="lesson-exit-log" @click="askExit = false; openLog()">● {{ t('Record…') }}</button></p>
         <div class="lesson-actions">
           <button class="blue-button" id="lesson-exit-confirm" @click="exitLesson">{{ t('Exit') }}</button>
           <button class="blue-button" @click="askExit = false">{{ t('Stay') }}</button>
@@ -475,6 +558,15 @@
   #intro-lesson-offer .lesson-dialog h4 { font-size: 1.2em; }
   #intro-lesson-offer .blue-button { font-size: 1.0625rem; padding: 6px 16px; }
   .lesson-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 14px; }
+  .lesson-consent { margin-top: 10px; padding-top: 8px; border-top: 1px solid #e0e0e0; }
+  .lesson-check { display: flex !important; gap: 6px; align-items: flex-start; font-weight: normal !important; margin: 4px 0 !important; cursor: pointer; }
+  .lesson-check input { width: auto !important; margin-top: 3px; }
+  .lesson-check.off { color: #999; }
+  .lesson-rec { color: #c62828; border-color: #e57373; font-weight: 700; }
+  .lesson-log { width: min(720px, 94vw); max-height: 90vh; overflow-y: auto; }
+  .lesson-log-summary table { border-collapse: collapse; font-size: 0.85em; margin: 6px 0; }
+  .lesson-log-summary th, .lesson-log-summary td { border-bottom: 1px solid #eee; padding: 1px 8px; text-align: left; }
+  .lesson-log-preview { max-height: 240px; overflow: auto; font-size: 0.75em; background: #f6f8fa; padding: 6px; border-radius: 4px; }
 </style>
 
 <style>
