@@ -60,7 +60,8 @@ const SimulationState = reactive({
   clearResultsRequest: null,      // a tutorial card asks to empty the table of stored results
   lessonSimulation:    null,      // simulation options fixed by the card shown (e.g. { speculation })
   lessonTutorial:      null,      // { id, action: start|stop, nonce }: the lesson drives its tutorial
-  lessonExitAsk:       0,         // changed when the tutorial of the lesson is finished: the lesson asks to exit
+  lessonReplayCard:    null,      // { card, kind: answer|help, value|help, nonce }: the replay of a record acts on the card
+  lessonExitAsk:       0,        // changed when the tutorial of the lesson is finished: the lesson asks to exit
   reloadNonce:         0,         // changed to reload the current program and processor from storage
   programSaved:        null,      // { name, nonce }: program saved in the program editor
   simulationSettings:  loadSimulationSettings()

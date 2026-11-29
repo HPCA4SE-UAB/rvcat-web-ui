@@ -13,6 +13,8 @@
   import { lessonLog, startLog, stopLog, downloadLog, logSummary, currentLog } from '@/lessonLog'
   import { textScale }                                  from '@/textScale'
   import LessonLogAnalysis                              from '@/components/LessonLogAnalysis.vue'
+  import LessonReplayBar                                from '@/components/LessonReplayBar.vue'
+  import { replay }                                     from '@/lessonReplay'
   import { locale }                                     from '@/i18n'
 
   const simState = inject('simulationState')
@@ -105,9 +107,16 @@
   async function confirmStart() {
     if (idError.value) return
     const id = startingId.value
-    const lesson = read(lessonKey(id))
     const label = idLabel.value                   // before closing the dialog (it depends on it)
     startingId.value = null
+    const lesson = read(lessonKey(id))
+    if (!lesson) return
+    await startLesson(id, lesson.completion ? studentId.value.trim() : '', label,
+                      logImprove.value ? { improve: true, research: !!logResearch.value } : null)
+  }
+  // start a lesson: for a student (with a record if consent is given), or for the replay of a record
+  async function startLesson(id, student, label, consent, replayOf = null) {
+    const lesson = read(lessonKey(id))
     if (!lesson) return
     const res = lessonResources(lesson, storage)
     if (res.missing.length) { message.value = t('Not found: {list}', { list: res.missing.join(', ') }); showMenu.value = true; return }
@@ -136,7 +145,6 @@
       view:      props.activeView,
       processorConfig: processorDraftFrom(simState.simulatedProcess),
     }
-    const student = lesson.completion ? studentId.value.trim() : ''
     // the cards speak of the letters of the timeline: the detailed view (a card can ask for the
     // compact one with the action timeline:view=compact)
     simState.timelineView = 'detailed'
@@ -152,8 +160,9 @@
       initialHidden: [...(lesson.hidden ?? [])],
       done:       read(progressKey(id, student)) ?? {},
       extraPrograms: [],
-      hasCompletion: !!lesson.completion,
-      logConsent: logImprove.value ? { improve: true, research: !!logResearch.value } : null,
+      hasCompletion: !!lesson.completion && !replayOf,
+      logConsent: consent,
+      ...(replayOf ? { replay: replayOf } : {}),
     }
     beginLog(lesson, simState.lesson.logConsent)
     write(SESSION_KEY, { backup, snapshot })
@@ -318,6 +327,10 @@
   async function exitLesson() {
     askExit.value = false
     stopLog()
+    if (simState.lesson?.replay) {                    // the progress of the replay is not kept
+      try { localStorage.removeItem(progressKey(simState.lesson.id, simState.lesson.studentId)) } catch { /* none */ }
+      replay.log = null
+    }
     const session = read(SESSION_KEY) ?? {}
     clearSnapshot()                                   // the lesson restores, not its tutorial
     simState.lessonTutorial = { action: 'stop', nonce: Date.now() }
@@ -367,6 +380,22 @@
     event.target.value = ''
     if (stepId) simState.lessonTutorial = { id: lesson.value.tutorial, action: 'jump', stepId, nonce: Date.now() }
   }
+
+  // Author mode: the replay of the record of a student. The lesson starts for a student "replay-…"
+  // (its own progress, removed at the end; no record), and the bar of the replay plays the events
+  async function startReplay(log) {
+    showAnalysis.value = false
+    if (!read(lessonKey(log.lessonId))) { message.value = t('Not found: {list}', { list: log.lessonId }); showMenu.value = true; return }
+    if (lesson.value) await exitLesson()
+    const who = `replay-${String(log.studentId || 'anonymous').replace(/[^A-Za-z0-9_-]/g, '_')}`
+    try { localStorage.removeItem(progressKey(log.lessonId, who)) } catch { /* none */ }
+    replay.log = null
+    await startLesson(log.lessonId, who, t('Replay'), null, String(log.studentId || 'anonymous'))
+    replay.log = log
+    replay.nonce = Date.now()
+  }
+  const replaying = computed(() => !!lesson.value?.replay && !!replay.log)
+  function endReplay() { replay.log = null; askExit.value = false; exitLesson() }
 </script>
 
 <template>
@@ -467,7 +496,8 @@
       </div>
     </div>
 
-    <LessonLogAnalysis v-if="showAnalysis" @close="showAnalysis = false" />
+    <LessonLogAnalysis v-if="showAnalysis" @close="showAnalysis = false" @replay="startReplay" />
+    <LessonReplayBar v-if="replaying" :key="replay.nonce" @close="endReplay" />
 
     <div v-if="showLog" class="lesson-overlay" @click.self="showLog = false">
       <div class="lesson-dialog lesson-log" id="lesson-log-dialog">

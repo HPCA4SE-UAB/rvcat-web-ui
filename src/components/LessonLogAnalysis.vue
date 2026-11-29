@@ -6,7 +6,7 @@
   import { ref, computed } from 'vue'
   import { readLogFile, analyzeLogs, toCSV } from '@/logAnalysis'
 
-  const emit = defineEmits(['close'])
+  const emit = defineEmits(['close', 'replay'])
   const logs = ref([])                   // the records loaded
   const errors = ref([])
   const lessonId = ref('')
@@ -211,7 +211,12 @@
             </div>
             <div class="la-col la-events">
               <p v-if="!studentLog" class="la-note">{{ t('Click a student to see the events of the record.') }}</p>
-              <table v-else class="la-table">
+              <p v-else class="la-replay">
+                <button class="blue-button" id="lesson-analysis-replay" :disabled="!lessonDef" @click="emit('replay', studentLog)"
+                        :title="lessonDef ? t('Start the lesson and replay in the simulator what this student did: the cards, the clicks, the changes of the controls and the answers') : t('The lesson is not in this RVCAT: load it to replay the record')">⟲ {{ t('Replay in the simulator') }}</button>
+                <span class="la-note">{{ t('The lesson in progress ends, and the lesson starts for a replay student (its progress is not kept).') }}</span>
+              </p>
+              <table v-if="studentLog" class="la-table">
                 <tbody><tr v-for="(e, i) in studentLog.events" :key="i" :class="'la-ev-' + e.type">
                   <td>{{ mmss(e.t) }}</td><td>{{ e.type }}</td><td>{{ e.card ? cardTitle(e.card) : '' }}</td><td class="la-detail">{{ eventText(e) }}</td></tr></tbody>
               </table>
@@ -257,6 +262,7 @@
   .la-click { cursor: pointer; }
   .la-sel td { background: #e3f2fd; }
   .la-events { max-height: 70vh; overflow: auto; }
+  .la-replay { display: flex; gap: 10px; align-items: center; margin: 0 0 6px; }
   .la-detail { font-size: 0.85em; color: #555; word-break: break-all; }
   .la-ev-card td { background: #f3f6fb; font-weight: 600; }
   .la-ev-answer td, .la-ev-predict td { color: #1a4fb3; }

@@ -1344,6 +1344,29 @@ watch(() => [isActive.value, currentStep.value], () => {
   predictionInput.value = step ? String(taskStates.value[step.id]?.prediction ?? '') : ''
 })
 
+// The replay of the record of a student (author mode): the answer that the student wrote is written
+// and submitted again in the card, and the help that the student used is used again
+watch(() => simState.lessonReplayCard?.nonce, async () => {
+  const r = simState.lessonReplayCard
+  if (r?.kind === 'reset') {                       // going to an event: the card as not seen yet
+    const states = { ...taskStates.value }
+    delete states[r.card]
+    taskStates.value = states
+    return
+  }
+  const step = currentStep.value
+  if (!r || !step || step.id !== r.card) return
+  if (r.kind === 'help') { await useHelp(r.help); return }
+  if (r.kind !== 'answer' || step.type !== 'question') return
+  if (questionAnswered.value) retryQuestion()
+  await nextTick()
+  if (isMultiNumeric.value) numericAnswers.value = [].concat(r.value ?? []).map(String)
+  else if (isNumericQuestion.value) numericAnswer.value = String(r.value ?? '')
+  else selectedAnswers.value = [].concat(r.value ?? []).map(Number)
+  await nextTick()
+  submitAnswer()
+})
+
 // The lesson starts and stops its tutorial
 watch(() => simState.lessonTutorial?.nonce, async () => {
   const request = simState.lessonTutorial
