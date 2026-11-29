@@ -12,6 +12,7 @@
   import { authorMode }                                 from '@/authorMode'
   import { lessonLog, startLog, stopLog, downloadLog, logSummary, currentLog } from '@/lessonLog'
   import { textScale }                                  from '@/textScale'
+  import LessonLogAnalysis                              from '@/components/LessonLogAnalysis.vue'
   import { locale }                                     from '@/i18n'
 
   const simState = inject('simulationState')
@@ -287,6 +288,7 @@
   const askExit = ref(false)
   // the last card of the lesson's tutorial was finished: exit the lesson (after the confirmation)
   watch(() => simState.lessonExitAsk, (nonce) => { if (nonce && simState.lesson) askExit.value = true })
+  const showAnalysis = ref(false)        // (author mode) the analysis of the records of the students
   const showLog = ref(false)
   const logId = ref('')
   const logSum = ref(null)
@@ -388,6 +390,8 @@
         </template>
       </div>
       <button class="blue-button lesson-load" id="lesson-load-button" @click="pickFile">{{ t('Load lesson file…') }}</button>
+      <button v-if="authorMode" class="blue-button lesson-load" id="lesson-analysis-button" @click="showMenu = false; showAnalysis = true"
+              :title="t('Load the records sent by the students and see the statistics of a lesson')">📊 {{ t('Analyse records…') }}</button>
       <input ref="fileInput" type="file" accept=".json,application/json" hidden @change="loadFile" />
       <div v-if="message" class="lesson-message">{{ message }}</div>
     </div>
@@ -462,6 +466,8 @@
         </div>
       </div>
     </div>
+
+    <LessonLogAnalysis v-if="showAnalysis" @close="showAnalysis = false" />
 
     <div v-if="showLog" class="lesson-overlay" @click.self="showLog = false">
       <div class="lesson-dialog lesson-log" id="lesson-log-dialog">
