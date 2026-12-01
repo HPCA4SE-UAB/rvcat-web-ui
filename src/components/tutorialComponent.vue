@@ -884,6 +884,13 @@ const positionCurrentTooltip = async () => {
         : Math.max(HEADER_HEIGHT, window.innerHeight - tooltipRect.height - VIEWPORT_MARGIN)
       return
     }
+    // "bottom-left": at the bottom of the window, at the left side of the simulator
+    if (step.position === 'bottom-left') {
+      const left = document.querySelector('main.container')?.getBoundingClientRect().left ?? 0
+      x.value = clamp(left + VIEWPORT_MARGIN, VIEWPORT_MARGIN, window.innerWidth - tooltipRect.width - VIEWPORT_MARGIN)
+      y.value = Math.max(HEADER_HEIGHT, window.innerHeight - tooltipRect.height - VIEWPORT_MARGIN)
+      return
+    }
 
     const place = cardReference(step)
     if (place) {
@@ -897,7 +904,15 @@ const positionCurrentTooltip = async () => {
     y.value = clamp((window.innerHeight - tooltipRect.height) / 2, HEADER_HEIGHT, window.innerHeight - tooltipRect.height - VIEWPORT_MARGIN)
   } finally {
     measuring.value = false
+    nextTick(requestSideWidth)
   }
+}
+// "sideWidth": "card": the side panel is widened (the gutter moves right) until the card fits in it,
+// so that the card does not cover the panel at the right; the width of before comes back after the card
+function requestSideWidth() {
+  const step = currentStep.value
+  const r = contentRef.value?.getBoundingClientRect()
+  simState.sideWidthRequest = isActive.value && step?.sideWidth === 'card' && r?.width ? Math.ceil(r.right + 8) : null
 }
 
 // The card is placed near an anchor (a selector used only to place it, e.g. a panel), or the
@@ -924,7 +939,7 @@ function replaceIfCovering() {
   const el = contentRef.value
   if (!step || !el || isQuestionStep.value || measuring.value || actionsRunning.value) return
   if (Number.isFinite(step.x_pos) && Number.isFinite(step.y_pos)) return
-  if (step.position === 'center' || step.position === 'bottom-center') return   // a fixed place in the window
+  if (['center', 'bottom-center', 'bottom-left'].includes(step.position)) return   // a fixed place in the window
   const place = cardReference(step)
   if (!place) return
   const r = el.getBoundingClientRect()
@@ -1341,8 +1356,21 @@ watch(() => [isActive.value, currentStep.value], () => {
   // options of the simulation fixed while the card is shown (e.g. { "speculation": "wrong-path" })
   simState.lessonLock = isActive.value && step ? [...(step.lock ?? [])] : []
   simState.lessonSimulation = isActive.value && step?.simulation ? { ...step.simulation } : null
+  // "focus": the panels of the simulator are blurred and cannot be used: only the card is read
+  document.body.classList.toggle('tutorial-focus', isActive.value && !!step?.focus)
+  if (!(isActive.value && step?.sideWidth === 'card')) simState.sideWidthRequest = null
   predictionInput.value = step ? String(taskStates.value[step.id]?.prediction ?? '') : ''
 })
+
+// A "focus" card: the keys do not reach the panels of the simulator (only the card and the header)
+function focusKeys(e) {
+  if (!document.body.classList.contains('tutorial-focus')) return
+  if (e.target?.closest?.('.tutorial-overlay, .question-overlay, header, #lesson-bar-slot, .lesson-overlay')) return
+  if (e.key === 'Tab') return
+  e.stopImmediatePropagation()
+}
+window.addEventListener('keydown', focusKeys, true)
+onUnmounted(() => { window.removeEventListener('keydown', focusKeys, true); document.body.classList.remove('tutorial-focus') })
 
 // The replay of the record of a student (author mode): the answer that the student wrote is written
 // and submitted again in the card, and the help that the student used is used again
@@ -2378,6 +2406,15 @@ onUnmounted(() => {
 </script>
 
 <style>
+  /* "focus" card: the panels of the simulator blurred, and not usable (the header and the bar of the
+     lesson stay: language, text size, exit) */
+  body.tutorial-focus #process-panel, body.tutorial-focus #right-panel, body.tutorial-focus #panels-gutter,
+  body.tutorial-focus #side-panel-expand {
+    filter: blur(3px) grayscale(0.4); opacity: 0.55; pointer-events: none; user-select: none;
+    transition: filter 0.3s, opacity 0.3s;
+  }
+  body.tutorial-focus #timeline-button, body.tutorial-focus #simulation-button, body.tutorial-focus #analysis-button,
+  body.tutorial-focus #cache-trace-button { opacity: 0.45; pointer-events: none; }
   .predict-score { margin: 0.3em 0; }
   .predict-kinds { border-collapse: collapse; margin: 0.3em 0; font-size: 0.92em; }
   .predict-kinds th, .predict-kinds td { padding: 1px 10px; text-align: center; border-bottom: 1px solid #e0e0e0; }

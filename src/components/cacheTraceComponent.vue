@@ -80,10 +80,12 @@
   function applyRequest() {
     const r = simState.cacheTraceRequest
     if (!r || !trace.value) return
+    if (loading.value || signature.value !== requested) return      // a new trace is coming: applied to it
     if (quizActive.value) { simState.cacheTraceRequest = null; return }      // (a task is going on)
-    if (r.mode !== undefined) { if (r.mode === 'global') toGlobal(); else mode.value = 'trace' }
+    if (r.mode !== undefined) { if (r.mode === 'global') toGlobal(true); else mode.value = 'trace' }
     if (r.predict !== undefined) setPredict(r.predict)
     if (r.grid !== undefined) opts.grid = r.grid
+    if (r.hex !== undefined) opts.hex = r.hex
     if (r.step !== undefined) { mode.value = 'trace'; go(r.step === 'end' ? total.value : Number(r.step) || 0) }
     simState.cacheTraceRequest = null
   }
@@ -106,7 +108,10 @@
     playing.value = true
     playTimer = setInterval(() => { if (step.value >= total.value) stop(); else go(step.value + 1) }, 1000 / opts.speed)
   }
-  function toGlobal() { stop(); opts.predict = false; mode.value = 'global' }
+  function toGlobal(byCard = false) { if (byCard !== true && cardLock('cacheTotals')) return; stop(); opts.predict = false; mode.value = 'global' }
+  // the card of a lesson can lock the totals (Σ) and the prediction mode ("lock": ["cacheTotals", "cachePredict"])
+  const cardLock = (what) => !!simState.lesson && (simState.lessonLock ?? []).includes(what)
+  watch(() => cardLock('cachePredict'), (locked) => { if (locked && opts.predict && !quizActive.value) setPredict(false) })
   watch(() => opts.speed, () => { if (playing.value) { stop(); play() } })
 
   // ---- A prediction task of a lesson (card cachePredict): simState.cachePredictTask =
@@ -473,12 +478,13 @@
       <span class="info-icon" @click="showHelp = true" :title="t('Show Help')"><img src="/img/info.png" class="info-img"></span>
       <span class="ct-title">{{ t('Cache trace') }}: <strong>{{ proc.name }}</strong></span>
       <span class="ct-model" :title="t('Sequential execution, without time: only the LOADs and STOREs, in program order. The cache is fully associative with LRU replacement.')">
-        <template v-if="hasCache">{{ t('Cache: {n} lines × blocks of {b} B, fully associative, LRU · sequential, no time: LOADs and STOREs only', { n: proc.nBlocks, b: proc.blkSize }) }}</template>
+        <template v-if="hasCache">{{ Number(proc.nBlocks) === 1 ? t('Cache: 1 line of {b} B, LRU · sequential, no time: LOADs and STOREs only', { b: proc.blkSize })
+                                       : t('Cache: {n} lines × blocks of {b} B, fully associative, LRU · sequential, no time: LOADs and STOREs only', { n: proc.nBlocks, b: proc.blkSize }) }}</template>
       </span>
       <button v-if="limited && sideOpen" class="ct-room" id="ct-more-room" @click="foldSide"
               :title="t('The text of this panel is smaller than the size chosen (A+): fold the Processor and Program panels to give it room')">⇤ A+</button>
       <span class="ct-options">
-        <label v-if="authorMode && !quiz" :title="t('Before each access, say whether it will hit or miss (author mode: the lessons ask for it in their prediction tasks)')"><input type="checkbox" id="ct-predict" :checked="opts.predict" @change="setPredict($event.target.checked)"> {{ t('Predict') }}</label>
+        <label v-if="authorMode && !quiz && !cardLock('cachePredict')" :title="t('Before each access, say whether it will hit or miss (author mode: the lessons ask for it in their prediction tasks)')"><input type="checkbox" id="ct-predict" :checked="opts.predict" @change="setPredict($event.target.checked)"> {{ t('Predict') }}</label>
         <label v-if="gridOk" :title="t('The lines of the cache in the last steps (a column per access), instead of the table of the accesses')"><input type="checkbox" id="ct-grid" v-model="opts.grid"> {{ t('Grid') }}</label>
         <label :title="t('Addresses in hexadecimal')"><input type="checkbox" id="ct-hex" v-model="opts.hex"> hex</label>
       </span>
@@ -491,7 +497,8 @@
     <template v-else>
       <!-- 2: controls (dimmed in the global mode: any of them starts the trace) -->
       <div class="ct-controls" id="ct-controls" :class="{ 'ct-dimmed': !tracing }">
-        <button v-if="!quizActive" id="ct-global" class="ct-sigma" :class="{ on: !tracing }" @click="toGlobal" :title="t('Whole program: the totals (leave the trace)')">Σ</button>
+        <button v-if="!quizActive" id="ct-global" class="ct-sigma" :class="{ on: !tracing }" @click="toGlobal" :disabled="cardLock('cacheTotals')"
+                :title="cardLock('cacheTotals') ? t('The totals of the whole program are not available in this card') : t('Whole program: the totals (leave the trace)')">Σ</button>
         <button id="ct-first" :disabled="quizActive" @click="toStart" :title="t('Back to the start (empty cache)')">⏮</button>
         <button id="ct-prev-miss" @click="toMiss(-1)" :disabled="opts.predict || quizActive" :title="t('Previous miss')">◀F</button>
         <button id="ct-prev" :disabled="quizActive" @click="stepBy(-1)" :title="t('Previous access (←)')">◀</button>

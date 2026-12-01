@@ -10,7 +10,7 @@
     "es": "<p>Los accesos de cinco programas a la cache, uno a uno y sin tiempo: fallos en frío y de capacidad, localidad espacial y temporal, strides, y una matriz guardada por filas o por columnas.</p>",
     "ca": "<p>Els accessos de cinc programes a la cache, un a un i sense temps: fallades en fred i de capacitat, localitat espacial i temporal, strides, i una matriu desada per files o per columnes.</p>"
   },
-  "version": 3,
+  "version": 4,
   "programs": [
     {
       "name": "Base",
@@ -157,7 +157,8 @@
         "en": "two vectors read forward, one element per iteration",
         "es": "dos vectores leídos hacia adelante, un elemento por iteración",
         "ca": "dos vectors llegits cap endavant, un element per iteració"
-      }
+      },
+      "compile": "gcc -O2 sum.c -o Base"
     },
     {
       "name": "REVCOPY",
@@ -916,17 +917,20 @@
         ],
         "next": [
           "tour"
-        ]
+        ],
+        "focus": true
       },
       {
         "id": "tour",
         "type": "step",
-        "position": "left",
+        "position": "bottom-left",
         "wWidth": 460,
         "lock": [
           "program",
           "N",
-          "Rep"
+          "Rep",
+          "cacheTotals",
+          "cachePredict"
         ],
         "explore": "required",
         "title": {
@@ -935,14 +939,14 @@
           "ca": "El panell Cache"
         },
         "description": {
-          "en": "<p>The program <b>Base</b> adds V[i] and W[i]. The <b>Cache</b> panel shows its accesses one by one:</p><p>&bull; the <b>memory map</b>: the elements of V and W, with a mark │ where each block starts;<br>&bull; the <b>lines</b> of the cache: the block that each one holds, and its order of use (LRU);<br>&bull; the <b>table</b>: each access with its address, its block and the result;<br>&bull; the line above the map explains the last access.</p><p>Move with ▶ and ◀ (or the arrow keys) through the first 20 accesses.</p>",
-          "es": "<p>El programa <b>Base</b> suma V[i] y W[i]. El panel <b>Cache</b> muestra sus accesos uno a uno:</p><p>&bull; el <b>mapa de memoria</b>: los elementos de V y W, con una marca │ donde empieza cada bloque;<br>&bull; las <b>líneas</b> de la cache: el bloque que guarda cada una, y su orden de uso (LRU);<br>&bull; la <b>tabla</b>: cada acceso con su dirección, su bloque y el resultado;<br>&bull; la línea encima del mapa explica el último acceso.</p><p>Muévete con ▶ y ◀ (o las flechas del teclado) por los 20 primeros accesos.</p>",
-          "ca": "<p>El programa <b>Base</b> suma V[i] i W[i]. El panell <b>Cache</b> mostra els seus accessos un a un:</p><p>&bull; el <b>mapa de memòria</b>: els elements de V i W, amb una marca │ on comença cada bloc;<br>&bull; les <b>línies</b> de la cache: el bloc que desa cadascuna, i el seu ordre d'ús (LRU);<br>&bull; la <b>taula</b>: cada accés amb la seva adreça, el seu bloc i el resultat;<br>&bull; la línia damunt del mapa explica l'últim accés.</p><p>Mou-te amb ▶ i ◀ (o les fletxes del teclat) pels 20 primers accessos.</p>"
+          "en": "<p>The program <b>Base</b> adds V[i] and W[i]. The <b>Cache</b> panel shows the accesses done by the program to V and W, one by one:</p><p>&bull; the <b>memory map</b>: the elements of V and W, with a mark │ where each block starts;<br>&bull; the <b>lines</b> of the cache: the block held by each line, and its order of use (LRU);<br>&bull; the <b>table</b>: each access with its address, its block and the result;<br>&bull; the line above the map explains the last access.</p><p>Move with ▶ and ◀ (or the arrow keys) through the accesses.</p>",
+          "es": "<p>El programa <b>Base</b> suma V[i] y W[i]. El panel <b>Cache</b> muestra los accesos que hace el programa a V y W, uno a uno:</p><p>&bull; el <b>mapa de memoria</b>: los elementos de V y W, con una marca │ donde empieza cada bloque;<br>&bull; las <b>líneas</b> de la cache: el bloque que guarda cada línea, y su orden de uso (LRU);<br>&bull; la <b>tabla</b>: cada acceso con su dirección, su bloque y el resultado;<br>&bull; la línea encima del mapa explica el último acceso.</p><p>Muévete con ▶ y ◀ (o las flechas del teclado) por los accesos.</p>",
+          "ca": "<p>El programa <b>Base</b> suma V[i] i W[i]. El panell <b>Cache</b> mostra els accessos que fa el programa a V i W, un a un:</p><p>&bull; el <b>mapa de memòria</b>: els elements de V i W, amb una marca │ on comença cada bloc;<br>&bull; les <b>línies</b> de la cache: el bloc que desa cada línia, i el seu ordre d'ús (LRU);<br>&bull; la <b>taula</b>: cada accés amb la seva adreça, el seu bloc i el resultat;<br>&bull; la línia damunt del mapa explica l'últim accés.</p><p>Mou-te amb ▶ i ◀ (o les fletxes del teclat) pels accessos.</p>"
         },
         "exploreHint": {
-          "en": "<p>Step forward and backward, and read the explanation of each access. When you are done, click here.</p>",
-          "es": "<p>Avanza y retrocede, y lee la explicación de cada acceso. Cuando acabes, pulsa aquí.</p>",
-          "ca": "<p>Avança i retrocedeix, i llegeix l'explicació de cada accés. Quan acabis, prem aquí.</p>"
+          "en": "<p>Explore the trace of the accesses: step forward and backward (▶ ◀), jump to the previous or next miss (◀F F▶), to the start or the end (⏮ ⏭), play it (▶▶, at the speed you choose) or move the slider. Try also the options <b>Grid</b> and <b>hex</b>, and read the explanation of each access. To have the most room for the Cache panel, fold the Program panel (« on the bar between the panels). When you are done, click here.</p>",
+          "es": "<p>Explora la traza de los accesos: avanza y retrocede (▶ ◀), salta al fallo anterior o siguiente (◀F F▶), al principio o al final (⏮ ⏭), reprodúcela (▶▶, a la velocidad que elijas) o mueve el deslizador. Prueba también las opciones <b>Rejilla</b> y <b>hex</b>, y lee la explicación de cada acceso. Para tener el máximo espacio en el panel Cache, pliega el panel del programa (« en la barra entre los paneles). Cuando acabes, haz clic aquí.</p>",
+          "ca": "<p>Explora la traça dels accessos: avança i retrocedeix (▶ ◀), salta a la fallada anterior o següent (◀F F▶), al principi o al final (⏮ ⏭), reprodueix-la (▶▶, a la velocitat que triïs) o mou el lliscador. Prova també les opcions <b>Graella</b> i <b>hex</b>, i llegeix l'explicació de cada accés. Per tenir el màxim espai al panell Cache, plega el panell del programa (« a la barra entre els panells). Quan acabis, fes clic aquí.</p>"
         },
         "actions": [
           "revertProcessor",
@@ -951,56 +955,16 @@
           "setRep:1",
           "switchTo:cacheTraceComponent",
           "sidePanel:show",
+          "hide:processor",
           "cacheTrace:predict=off",
-          "cacheTrace:step=0"
-        ],
-        "next": [
-          "predict-base"
-        ]
-      },
-      {
-        "id": "predict-base",
-        "type": "cachePredict",
-        "position": "inside-top-left",
-        "wWidth": 430,
-        "lock": [
-          "program",
-          "N",
-          "Rep"
-        ],
-        "anchor": "#process-panel",
-        "segments": [
-          [
-            1,
-            32
-          ]
-        ],
-        "title": {
-          "en": "Predict before you look",
-          "es": "Predice antes de mirar",
-          "ca": "Prediu abans de mirar"
-        },
-        "description": {
-          "en": "<p>A <b>prediction task</b>: before each access, say whether it will <b>hit</b> or <b>miss</b>. Predict the first 32 accesses of Base. The map does not show the colours of the blocks: think of the block of each element (a block holds 8 floats) and look at the table of the cache.</p><p>Answer with the buttons <b>Hit</b> / <b>Miss</b> of the Cache panel (or the keys A and F). If you prefer, <b>skip</b> the task: you will see only the results and the summary.</p>",
-          "es": "<p>Una <b>tarea de predicción</b>: antes de cada acceso, di si <b>acertará</b> o <b>fallará</b>. Predice los 32 primeros accesos de Base. El mapa no muestra los colores de los bloques: piensa en el bloque de cada elemento (un bloque guarda 8 floats) y mira la tabla de la cache.</p><p>Responde con los botones <b>Acierto</b> / <b>Fallo</b> del panel Cache (o las teclas A y F). Si lo prefieres, <b>salta</b> la tarea: verás solo los resultados y el resumen.</p>",
-          "ca": "<p>Una <b>tasca de predicció</b>: abans de cada accés, digues si <b>encertarà</b> o <b>fallarà</b>. Prediu els 32 primers accessos de Base. El mapa no mostra els colors dels blocs: pensa en el bloc de cada element (un bloc desa 8 floats) i mira la taula de la cache.</p><p>Respon amb els botons <b>Encert</b> / <b>Fallada</b> del panell Cache (o les tecles E i F). Si ho prefereixes, <b>salta</b> la tasca: veuràs només els resultats i el resum.</p>"
-        },
-        "conclusions": {
-          "en": "<p><b>Conclusions.</b> A block brings 8 floats: the first access to a block misses (a cold miss), and the next 7 hit (<b>spatial locality</b>). V and W alternate, but each one keeps its block in its own line: no access evicts a block that is still needed.</p>",
-          "es": "<p><b>Conclusiones.</b> Un bloque trae 8 floats: el primer acceso a un bloque falla (fallo en frío), y los 7 siguientes aciertan (<b>localidad espacial</b>). V y W se alternan, pero cada uno tiene su bloque en su propia línea: ningún acceso expulsa un bloque que aún se necesita.</p>",
-          "ca": "<p><b>Conclusions.</b> Un bloc porta 8 floats: el primer accés a un bloc falla (fallada en fred), i els 7 següents encerten (<b>localitat espacial</b>). V i W s'alternen, però cadascun té el seu bloc a la seva pròpia línia: cap accés no expulsa un bloc que encara es necessita.</p>"
-        },
-        "actions": [
-          "revertProcessor",
-          "selectProgram:Base",
-          "setN:64",
-          "setRep:1",
-          "switchTo:cacheTraceComponent",
-          "sidePanel:show"
+          "cacheTrace:step=0",
+          "cacheTrace:grid=off",
+          "cacheTrace:hex=off"
         ],
         "next": [
           "q-base"
-        ]
+        ],
+        "sideWidth": "card"
       },
       {
         "id": "q-base",
@@ -1020,11 +984,30 @@
           "ca": "Totes les fallades de Base"
         },
         "questionText": {
-          "en": "<p>Base with N = 64 makes 128 accesses. How many <b>misses</b> are there in total? What is the <b>miss rate</b> (misses / accesses)?</p><p>Predict it first, then check it with <b>Σ</b> (the totals of the whole program).</p>",
-          "es": "<p>Base con N = 64 hace 128 accesos. ¿Cuántos <b>fallos</b> hay en total? ¿Cuál es la <b>tasa de fallos</b> (fallos / accesos)?</p><p>Predícelo primero, y después compruébalo con <b>Σ</b> (los totales de todo el programa).</p>",
-          "ca": "<p>Base amb N = 64 fa 128 accessos. Quantes <b>fallades</b> hi ha en total? Quina és la <b>taxa de fallades</b> (fallades / accessos)?</p><p>Prediu-ho primer, i després comprova-ho amb <b>Σ</b> (els totals de tot el programa).</p>"
+          "en": "<p>Base with N = 64 makes 128 accesses. Which cache block is <b>evicted</b> from the cache on access 65? How many <b>misses</b> are there in total? What is the <b>miss rate</b> (misses / accesses)?</p><p>Predict it first, then check it by navigating and with <b>Σ</b> (now enabled on the left of the access trace navigation controls, providing the totals of the whole program).</p>",
+          "es": "<p>Base con N = 64 hace 128 accesos. ¿Qué bloque se <b>expulsa</b> de la cache en el acceso 65? ¿Cuántos <b>fallos</b> hay en total? ¿Cuál es la <b>tasa de fallos</b> (fallos / accesos)?</p><p>Predícelo primero, y después compruébalo navegando por la traza y con <b>Σ</b> (ahora activado, a la izquierda de los controles de navegación por la traza de accesos: da los totales de todo el programa).</p>",
+          "ca": "<p>Base amb N = 64 fa 128 accessos. Quin bloc s'<b>expulsa</b> de la cache a l'accés 65? Quantes <b>fallades</b> hi ha en total? Quina és la <b>taxa de fallades</b> (fallades / accessos)?</p><p>Prediu-ho primer, i després comprova-ho navegant per la traça i amb <b>Σ</b> (ara activat, a l'esquerra dels controls de navegació per la traça d'accessos: dona els totals de tot el programa).</p>"
         },
         "numericFields": [
+          {
+            "label": {
+              "en": "Block evicted on access 65: B",
+              "es": "Bloque expulsado en el acceso 65: B",
+              "ca": "Bloc expulsat a l'accés 65: B"
+            },
+            "value": 2,
+            "tolerance": 0,
+            "correct": {
+              "en": "Right: B2 (V[16]–V[23]). Before access 65 the 4 lines hold B2, B10, B3 and B11; V[32] needs a line, and B2 is the least recently used (its last access was 47). B2 is not needed any more.",
+              "es": "Correcto: B2 (V[16]–V[23]). Antes del acceso 65 las 4 líneas guardan B2, B10, B3 y B11; V[32] necesita una línea, y B2 es el usado hace más tiempo (su último acceso fue el 47). B2 ya no se necesita.",
+              "ca": "Correcte: B2 (V[16]–V[23]). Abans de l'accés 65 les 4 línies desen B2, B10, B3 i B11; V[32] necessita una línia, i B2 és el que es va fer servir fa més temps (el seu últim accés va ser el 47). B2 ja no es necessita."
+            },
+            "wrong": {
+              "en": "Go to access 65 (▶, or move the slider): the line above the map says which block is evicted.",
+              "es": "Ve al acceso 65 (▶, o mueve el deslizador): la línea encima del mapa dice qué bloque se expulsa.",
+              "ca": "Ves a l'accés 65 (▶, o mou el lliscador): la línia damunt del mapa diu quin bloc s'expulsa."
+            }
+          },
           {
             "label": {
               "en": "Misses",
@@ -1193,7 +1176,7 @@
       {
         "id": "q-one-line",
         "type": "question",
-        "position": "bottom-right",
+        "position": "left",
         "wWidth": 440,
         "lock": [
           "program",
@@ -1202,18 +1185,15 @@
         ],
         "answerMode": "numbers",
         "answers": [],
-        "allow": [
-          "processor.cache"
-        ],
         "title": {
           "en": "A cache of one line",
           "es": "Una cache de una línea",
           "ca": "Una cache d'una línia"
         },
         "questionText": {
-          "en": "<p>Change the cache to <b>1 line</b> (click the Memory box of the Processor panel, then Configure the cache…, and change Blocks (the lines)). How many misses does Base have now?</p>",
-          "es": "<p>Cambia la cache a <b>1 línea</b> (haz clic en la caja Memoria del panel del procesador, después en Configurar la cache…, y cambia Bloques (las líneas)). ¿Cuántos fallos tiene Base ahora?</p>",
-          "ca": "<p>Canvia la cache a <b>1 línia</b> (fes clic a la caixa Memòria del panell del processador, després a Configura la cache…, i canvia Blocs (les línies)). Quantes fallades té Base ara?</p>"
+          "en": "<p>The lesson has changed the cache to <b>1 line</b> (of 32 bytes). How many misses does Base have now?</p><p>Try to answer without using the Cache panel or, at most, looking at what happens with the first two accesses.</p>",
+          "es": "<p>La lección ha cambiado la cache a <b>1 línea</b> (de 32 bytes). ¿Cuántos fallos tiene Base ahora?</p><p>Intenta contestar sin usar el panel Cache o, como mucho, mirando qué ocurre con los dos primeros accesos.</p>",
+          "ca": "<p>La lliçó ha canviat la cache a <b>1 línia</b> (de 32 bytes). Quantes fallades té Base ara?</p><p>Intenta contestar sense fer servir el panell Cache o, com a molt, mirant què passa amb els dos primers accessos.</p>"
         },
         "numericFields": [
           {
@@ -1235,30 +1215,28 @@
               "ca": "Correcte: els 128. V[i] i W[i] s'alternen, i cadascun expulsa el bloc de l'altre: tots els accessos fallen (16 en fred, 112 de capacitat)."
             },
             "wrong": {
-              "en": "Click Σ (the first control of the Cache panel): it shows the totals of the whole program.",
-              "es": "Pulsa Σ (el primer control del panel Cache): muestra los totales de todo el programa.",
-              "ca": "Prem Σ (el primer control del panell Cache): mostra els totals de tot el programa."
+              "en": "Think of the first accesses, V[0], W[0], V[1]…: what does each one find in the only line of the cache?",
+              "es": "Piensa en los primeros accesos, V[0], W[0], V[1]…: ¿qué encuentra cada uno en la única línea de la cache?",
+              "ca": "Pensa en els primers accessos, V[0], W[0], V[1]…: què troba cadascun a l'única línia de la cache?"
             }
           }
         ],
         "help": {
           "hint": {
-            "en": "With one line, what is in the cache when W[0] arrives? And when V[1] arrives?",
-            "es": "Con una línea, ¿qué hay en la cache cuando llega W[0]? ¿Y cuando llega V[1]?",
-            "ca": "Amb una línia, què hi ha a la cache quan arriba W[0]? I quan arriba V[1]?"
+            "en": "With one line, what is in the cache when W[0] is accessed? And when V[1] is accessed?",
+            "es": "Con una línea, ¿qué hay en la cache cuando se accede a W[0]? ¿Y cuando se accede a V[1]?",
+            "ca": "Amb una línia, què hi ha a la cache quan s'accedeix a W[0]? I quan s'accedeix a V[1]?"
           },
           "show": {
             "text": {
-              "en": "<p>The cache has now 1 line: look at the first accesses; Σ shows the totals.</p>",
-              "es": "<p>La cache tiene ahora 1 línea: mira los primeros accesos; Σ muestra los totales.</p>",
-              "ca": "<p>La cache té ara 1 línia: mira els primers accessos; Σ mostra els totals.</p>"
+              "en": "<p>The totals of the whole program (Σ): look at the cold and the capacity misses.</p>",
+              "es": "<p>Los totales de todo el programa (Σ): mira los fallos en frío y los de capacidad.</p>",
+              "ca": "<p>Els totals de tot el programa (Σ): mira les fallades en fred i les de capacitat.</p>"
             },
             "actions": [
-              "setProcessor:nBlocks=1",
-              "cacheTrace:predict=off",
-              "cacheTrace:step=4"
+              "cacheTrace:mode=global"
             ],
-            "selector": "#ct-table"
+            "selector": "#ct-total-cold, #ct-total-capacity"
           }
         },
         "actions": [
@@ -1268,40 +1246,8 @@
           "setRep:1",
           "switchTo:cacheTraceComponent",
           "sidePanel:show",
-          "cacheTrace:predict=off"
-        ],
-        "next": [
-          "rep-intro"
-        ]
-      },
-      {
-        "id": "rep-intro",
-        "type": "step",
-        "position": "left",
-        "wWidth": 460,
-        "lock": [
-          "program",
-          "N",
-          "Rep"
-        ],
-        "title": {
-          "en": "Using the data again",
-          "es": "Volver a usar los datos",
-          "ca": "Tornar a fer servir les dades"
-        },
-        "description": {
-          "en": "<p>Now the function is called twice (<b>Rep = 2</b>) with the same vectors: the second call reads again the 16 blocks of the first one. The cache has 4 lines again.</p><p>Will the second call find its blocks in the cache? Use F▶ to jump from miss to miss, and look at the accesses of the second call (Call = 1).</p>",
-          "es": "<p>Ahora la función se llama dos veces (<b>Rep = 2</b>) con los mismos vectores: la segunda llamada vuelve a leer los 16 bloques de la primera. La cache vuelve a tener 4 líneas.</p><p>¿Encontrará la segunda llamada sus bloques en la cache? Usa F▶ para saltar de fallo en fallo, y mira los accesos de la segunda llamada (Llamada = 1).</p>",
-          "ca": "<p>Ara la funció es crida dues vegades (<b>Rep = 2</b>) amb els mateixos vectors: la segona crida torna a llegir els 16 blocs de la primera. La cache torna a tenir 4 línies.</p><p>Trobarà la segona crida els seus blocs a la cache? Fes servir F▶ per saltar de fallada en fallada, i mira els accessos de la segona crida (Crida = 1).</p>"
-        },
-        "actions": [
-          "revertProcessor",
-          "selectProgram:Base",
-          "setN:64",
-          "setRep:2",
-          "switchTo:cacheTraceComponent",
-          "sidePanel:show",
           "cacheTrace:predict=off",
+          "setProcessor:nBlocks=1",
           "cacheTrace:step=0"
         ],
         "next": [
@@ -1311,7 +1257,7 @@
       {
         "id": "q-rep",
         "type": "question",
-        "position": "bottom-right",
+        "position": "left",
         "wWidth": 440,
         "lock": [
           "program",
@@ -1320,18 +1266,15 @@
         ],
         "answerMode": "numbers",
         "answers": [],
-        "allow": [
-          "processor.cache"
-        ],
         "title": {
-          "en": "Temporal locality",
-          "es": "Localidad temporal",
-          "ca": "Localitat temporal"
+          "en": "Using the data again",
+          "es": "Volver a usar los datos",
+          "ca": "Tornar a fer servir les dades"
         },
         "questionText": {
-          "en": "<p>With 4 lines, how many <b>capacity misses</b> does Rep = 2 have? Then change the number of lines (click the Memory box of the Processor panel, then Configure the cache…, and change Blocks (the lines)): what is the <b>smallest number of lines</b> with which the second call only hits?</p>",
-          "es": "<p>Con 4 líneas, ¿cuántos <b>fallos de capacidad</b> tiene Rep = 2? Después cambia el número de líneas (haz clic en la caja Memoria del panel del procesador, después en Configurar la cache…, y cambia Bloques (las líneas)): ¿cuál es el <b>número mínimo de líneas</b> con el que la segunda llamada solo acierta?</p>",
-          "ca": "<p>Amb 4 línies, quantes <b>fallades de capacitat</b> té Rep = 2? Després canvia el nombre de línies (fes clic a la caixa Memòria del panell del processador, després a Configura la cache…, i canvia Blocs (les línies)): quin és el <b>nombre mínim de línies</b> amb què la segona crida només encerta?</p>"
+          "en": "<p>Now the function is called twice (<b>Rep = 2</b>) with the same vectors: the second call reads again the 16 blocks of the first one. The cache has 4 lines again.</p><p>Will the second call find its blocks in the cache? Use F▶ to jump from miss to miss, and look at the accesses of the second call (in the table, It.(call) ends in (1)). How many <b>capacity misses</b> does Rep = 2 have? What is the <b>smallest number of lines</b> with which the second call would only hit?</p>",
+          "es": "<p>Ahora la función se llama dos veces (<b>Rep = 2</b>) con los mismos vectores: la segunda llamada vuelve a leer los 16 bloques de la primera. La cache vuelve a tener 4 líneas.</p><p>¿Encontrará la segunda llamada sus bloques en la cache? Usa F▶ para saltar de fallo en fallo, y mira los accesos de la segunda llamada (en la tabla, It.(llam.) acaba en (1)). ¿Cuántos <b>fallos de capacidad</b> tiene Rep = 2? ¿Cuál es el <b>número mínimo de líneas</b> con el que la segunda llamada solo acertaría?</p>",
+          "ca": "<p>Ara la funció es crida dues vegades (<b>Rep = 2</b>) amb els mateixos vectors: la segona crida torna a llegir els 16 blocs de la primera. La cache torna a tenir 4 línies.</p><p>Trobarà la segona crida els seus blocs a la cache? Fes servir F▶ per saltar de fallada en fallada, i mira els accessos de la segona crida (a la taula, It.(crida) acaba en (1)). Quantes <b>fallades de capacitat</b> té Rep = 2? Quin és el <b>nombre mínim de línies</b> amb què la segona crida només encertaria?</p>"
         },
         "numericFields": [
           {
@@ -1353,9 +1296,9 @@
               "ca": "Correcte: la segona crida torna a fallar als seus 16 blocs: van ser expulsats."
             },
             "wrong": {
-              "en": "Click Σ (the first control of the Cache panel): it shows the totals of the whole program.",
-              "es": "Pulsa Σ (el primer control del panel Cache): muestra los totales de todo el programa.",
-              "ca": "Prem Σ (el primer control del panell Cache): mostra els totals de tot el programa."
+              "en": "Jump from miss to miss with F▶ through the second call, or click Σ: the totals of the whole program.",
+              "es": "Salta de fallo en fallo con F▶ por la segunda llamada, o pulsa Σ: los totales de todo el programa.",
+              "ca": "Salta de fallada en fallada amb F▶ per la segona crida, o prem Σ: els totals de tot el programa."
             }
           },
           {
@@ -1377,9 +1320,9 @@
               "ca": "Correcte: 16 línies desen els 16 blocs de V i W, i la segona crida només encerta (<b>localitat temporal</b>: dades que es tornen a fer servir aviat). Amb 15, el reemplaçament LRU expulsa cada bloc just abans de tornar-lo a necessitar: una altra vegada 16 fallades de capacitat."
             },
             "wrong": {
-              "en": "Try with more lines until the capacity misses are 0.",
-              "es": "Prueba con más líneas hasta que los fallos de capacidad sean 0.",
-              "ca": "Prova amb més línies fins que les fallades de capacitat siguin 0."
+              "en": "How many different blocks does one call use? All of them must still be in the cache when the second call starts.",
+              "es": "¿Cuántos bloques distintos usa una llamada? Todos deben seguir en la cache cuando empieza la segunda llamada.",
+              "ca": "Quants blocs diferents fa servir una crida? Tots han de ser encara a la cache quan comença la segona crida."
             }
           }
         ],
@@ -1391,9 +1334,9 @@
           },
           "show": {
             "text": {
-              "en": "<p>The cache has now 16 lines: look at the capacity misses.</p>",
-              "es": "<p>La cache tiene ahora 16 líneas: mira los fallos de capacidad.</p>",
-              "ca": "<p>La cache té ara 16 línies: mira les fallades de capacitat.</p>"
+              "en": "<p>The lesson has changed the cache to 16 lines: look at the capacity misses.</p>",
+              "es": "<p>La lección ha cambiado la cache a 16 líneas: mira los fallos de capacidad.</p>",
+              "ca": "<p>La lliçó ha canviat la cache a 16 línies: mira les fallades de capacitat.</p>"
             },
             "actions": [
               "setProcessor:nBlocks=16",
@@ -1407,6 +1350,82 @@
           "selectProgram:Base",
           "setN:64",
           "setRep:2",
+          "switchTo:cacheTraceComponent",
+          "sidePanel:show",
+          "cacheTrace:predict=off",
+          "cacheTrace:step=0"
+        ],
+        "next": [
+          "conclusions-base"
+        ]
+      },
+      {
+        "id": "conclusions-base",
+        "type": "step",
+        "position": "center",
+        "wWidth": 620,
+        "style": "takeaway",
+        "lock": [
+          "program",
+          "N",
+          "Rep"
+        ],
+        "title": {
+          "en": "Conclusions",
+          "es": "Conclusiones",
+          "ca": "Conclusions"
+        },
+        "description": {
+          "en": "<p>A block brings 8 floats: the first access to a block misses (a <b>cold miss</b>), and the next 7 hit (<b>spatial locality</b>). V and W alternate, but each one keeps its block in its own line: no access evicts a block that is still needed.</p><p>There will be as many cold misses as memory blocks are needed to store V and W. There will be no capacity misses in the first call if the cache can hold at least 2 blocks (one of V and one of W), and none in the second call (Rep = 2) if it can hold all the blocks of V and W (8 + 8): then the second call only hits, taking advantage of <b>temporal locality</b>.</p>",
+          "es": "<p>Un bloque trae 8 floats: el primer acceso a un bloque falla (un <b>fallo en frío</b>), y los 7 siguientes aciertan (<b>localidad espacial</b>). V y W se alternan, pero cada uno tiene su bloque en su propia línea: ningún acceso expulsa un bloque que aún se necesita.</p><p>Habrá tantos fallos en frío como bloques de memoria se necesitan para guardar V y W. No habrá fallos de capacidad en la primera llamada si la cache puede guardar al menos 2 bloques (uno de V y otro de W), ni en la segunda llamada (Rep = 2) si puede guardar todos los bloques de V y W (8 + 8): entonces la segunda llamada solo acierta, aprovechando la <b>localidad temporal</b>.</p>",
+          "ca": "<p>Un bloc porta 8 floats: el primer accés a un bloc falla (una <b>fallada en fred</b>), i els 7 següents encerten (<b>localitat espacial</b>). V i W s'alternen, però cadascun té el seu bloc a la seva pròpia línia: cap accés no expulsa un bloc que encara es necessita.</p><p>Hi haurà tantes fallades en fred com blocs de memòria calen per desar V i W. No hi haurà fallades de capacitat a la primera crida si la cache pot desar com a mínim 2 blocs (un de V i un de W), ni a la segona crida (Rep = 2) si pot desar tots els blocs de V i W (8 + 8): aleshores la segona crida només encerta, aprofitant la <b>localitat temporal</b>.</p>"
+        },
+        "actions": [
+          "switchTo:cacheTraceComponent",
+          "sidePanel:show"
+        ],
+        "next": [
+          "predict-base"
+        ]
+      },
+      {
+        "id": "predict-base",
+        "type": "cachePredict",
+        "position": "inside-top-left",
+        "wWidth": 430,
+        "lock": [
+          "program",
+          "N",
+          "Rep"
+        ],
+        "anchor": "#process-panel",
+        "segments": [
+          [
+            1,
+            32
+          ]
+        ],
+        "title": {
+          "en": "Predict before you look",
+          "es": "Predice antes de mirar",
+          "ca": "Prediu abans de mirar"
+        },
+        "description": {
+          "en": "<p>A <b>prediction task</b>: before each access, say whether it will <b>hit</b> or <b>miss</b>. Predict the first 32 accesses of Base. The map does not show the colours of the blocks: think of the block of each element (a block holds 8 floats) and look at the table of the cache.</p><p>Answer with the buttons <b>Hit</b> / <b>Miss</b> of the Cache panel (or the keys A and F). If you prefer, <b>skip</b> the task: you will see only the results and the summary.</p>",
+          "es": "<p>Una <b>tarea de predicción</b>: antes de cada acceso, di si <b>acertará</b> o <b>fallará</b>. Predice los 32 primeros accesos de Base. El mapa no muestra los colores de los bloques: piensa en el bloque de cada elemento (un bloque guarda 8 floats) y mira la tabla de la cache.</p><p>Responde con los botones <b>Acierto</b> / <b>Fallo</b> del panel Cache (o las teclas A y F). Si lo prefieres, <b>salta</b> la tarea: verás solo los resultados y el resumen.</p>",
+          "ca": "<p>Una <b>tasca de predicció</b>: abans de cada accés, digues si <b>encertarà</b> o <b>fallarà</b>. Prediu els 32 primers accessos de Base. El mapa no mostra els colors dels blocs: pensa en el bloc de cada element (un bloc desa 8 floats) i mira la taula de la cache.</p><p>Respon amb els botons <b>Encert</b> / <b>Fallada</b> del panell Cache (o les tecles E i F). Si ho prefereixes, <b>salta</b> la tasca: veuràs només els resultats i el resum.</p>"
+        },
+        "conclusions": {
+          "en": "<p><b>Conclusions.</b> A block brings 8 floats: the first access to a block misses (a cold miss), and the next 7 hit (<b>spatial locality</b>). V and W alternate, but each one keeps its block in its own line: no access evicts a block that is still needed.</p>",
+          "es": "<p><b>Conclusiones.</b> Un bloque trae 8 floats: el primer acceso a un bloque falla (fallo en frío), y los 7 siguientes aciertan (<b>localidad espacial</b>). V y W se alternan, pero cada uno tiene su bloque en su propia línea: ningún acceso expulsa un bloque que aún se necesita.</p>",
+          "ca": "<p><b>Conclusions.</b> Un bloc porta 8 floats: el primer accés a un bloc falla (fallada en fred), i els 7 següents encerten (<b>localitat espacial</b>). V i W s'alternen, però cadascun té el seu bloc a la seva pròpia línia: cap accés no expulsa un bloc que encara es necessita.</p>"
+        },
+        "actions": [
+          "reveal:processor",
+          "revertProcessor",
+          "selectProgram:Base",
+          "setN:64",
+          "setRep:1",
           "switchTo:cacheTraceComponent",
           "sidePanel:show"
         ],

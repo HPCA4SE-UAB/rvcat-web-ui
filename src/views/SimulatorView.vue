@@ -108,12 +108,30 @@ const { importRVCAT }               = useRVCAT_Api();
       window.removeEventListener('pointermove', move)
       window.removeEventListener('pointerup', up)
       document.body.classList.remove('dragging-gutter')
+      widthBefore = null
       try { localStorage.setItem(WIDTH_KEY, String(sideWidth.value)) } catch { /* ignore */ }
       notifyResize()
     }
     window.addEventListener('pointermove', move)
     window.addEventListener('pointerup', up)
   }
+  // A card of a lesson asks for a side panel wide enough to hold it ("sideWidth": "card"): the
+  // gutter moves right to the x asked (simState.sideWidthRequest, in px of the window) while the card
+  // is shown; the width of before comes back after it (unless the student moved the gutter)
+  let widthBefore = null
+  watch(() => simState.sideWidthRequest, (x) => {
+    const container = document.getElementById('panels-gutter')?.parentElement
+    if (x && container) {
+      const rect = container.getBoundingClientRect()
+      if (widthBefore === null) widthBefore = sideWidth.value
+      const pct = Math.round(10 * Math.min(MAX_SIDE_PCT, 100 * (x - rect.left) / rect.width)) / 10
+      sideWidth.value = Math.max(widthBefore, pct)
+    } else if (!x && widthBefore !== null) {
+      sideWidth.value = widthBefore
+      widthBefore = null
+    }
+    notifyResize()
+  })
   // keyboard: arrows on the gutter change the width
   function gutterKey(e) {
     const step = e.key === 'ArrowLeft' ? -2 : e.key === 'ArrowRight' ? 2 : 0

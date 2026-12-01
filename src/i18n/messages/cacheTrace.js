@@ -1,5 +1,7 @@
 // Translations: Cache panel (cache trace: hits and misses in a sequential execution, without time)
 export default {
+  "Cache: 1 line of {b} B, LRU · sequential, no time: LOADs and STOREs only": { es: "Cache: 1 línea de {b} B, LRU · secuencial, sin tiempo: solo LOAD y STORE", ca: "Cache: 1 línia de {b} B, LRU · seqüencial, sense temps: només LOAD i STORE" },
+  "The totals of the whole program are not available in this card": { es: "Los totales de todo el programa no están disponibles en esta tarjeta", ca: "Els totals de tot el programa no estan disponibles en aquesta targeta" },
   "The block {b} was in line L{l}, since access {n}.": { es: "El bloque {b} estaba en la línea L{l}, desde el acceso {n}.", ca: "El bloc {b} era a la línia L{l}, des de l'accés {n}." },
   "The block {b} had never been used: the first access to a block misses.": { es: "El bloque {b} no se había usado nunca: el primer acceso a un bloque falla.", ca: "El bloc {b} no s'havia fet servir mai: el primer accés a un bloc falla." },
   "The block {b} had been evicted at access {n}.": { es: "El bloque {b} había sido expulsado en el acceso {n}.", ca: "El bloc {b} havia estat expulsat a l'accés {n}." },

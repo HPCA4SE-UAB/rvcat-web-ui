@@ -2,7 +2,7 @@
   "lesson": "L0-intro",
   "title": {"en": "Lesson 0: how a processor runs a loop", "es": "Lección 0: cómo ejecuta un procesador un bucle", "ca": "Lliçó 0: com executa un processador un bucle"},
   "description": {"en": "<p>A short guided tour of RVCAT with one example, a loop that adds all the elements of two vectors (<b>vector summation</b>):<br>from the C code to machine instructions, latency, overlapped execution, dependences and performance bounds.</p><p>About 30 to 60 minutes; optional cards go deeper.</p>", "es": "<p>Un recorrido guiado y breve por RVCAT con un ejemplo, un bucle que suma todos los elementos de dos vectores (<b>suma de vectores</b>):<br>del código C a las instrucciones máquina, la latencia, la ejecución solapada, las dependencias y las cotas de rendimiento.</p><p>Entre 30 y 60 minutos; las tarjetas opcionales profundizan más.</p>", "ca": "<p>Un recorregut guiat i breu per RVCAT amb un exemple, un bucle que suma tots els elements de dos vectors (<b>suma de vectors</b>):<br>del codi C a les instruccions màquina, la latència, l'execució solapada, les dependències i les cotes de rendiment.</p><p>Entre 30 i 60 minuts; les targetes opcionals aprofundeixen més.</p>"},
-  "version": 15,
+  "version": 16,
   "intro": true,
   "programs": ["Base", "V1", "V2"],
   "processors": [
@@ -23,7 +23,7 @@
   "start": { "program": "Base", "processor": "L0-CPU", "N": 1000 },
   "hidden": ["processor", "programColumns", "timeline", "timelineCritical", "timelineResources", "analysis",
              "usage", "cacheStats", "simOptions", "storedResults", "criticalPattern", "programPorts", "timelineCycles",
-             "programCritical", "timelineCache", "programRep"],
+             "programCritical", "timelineCache", "programRep", "cacheTrace"],
   "locks": {
     "programEditor": true, "tutorialEditor": true, "loopTransforms": true, "upload": true, "remove": true,
     "processor": "all",
