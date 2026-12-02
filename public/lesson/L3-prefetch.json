@@ -10,7 +10,7 @@
     "es": "<p>Una búsqueda binaria cuyos LOAD dependen unos de otros: por qué no ayudan el ROB ni el prefetcher por hardware, y qué gana y qué cuesta el prefetch por software (distancia, fill buffers, contaminación).</p>",
     "ca": "<p>Una cerca binària els LOAD de la qual depenen els uns dels altres: per què no ajuden ni el ROB ni el prefetcher per maquinari, i què guanya i què costa el prefetch per programari (distància, fill buffers, contaminació).</p>"
   },
-  "version": 4,
+  "version": 6,
   "programs": [
     {
       "name": "BSEARCH",
@@ -774,7 +774,7 @@
               },
               "minutes": "15–20",
               "first": "chain",
-              "last": "q-last-hits"
+              "last": "conclusions-chain"
             },
             {
               "label": {
@@ -784,7 +784,7 @@
               },
               "minutes": "15–25",
               "first": "pf-intro",
-              "last": "q-pf2-fb"
+              "last": "conclusions-pf"
             },
             {
               "label": {
@@ -794,7 +794,7 @@
               },
               "minutes": "10–20",
               "first": "many",
-              "last": "q-pollution"
+              "last": "conclusions-many"
             }
           ],
           "end": "summary",
@@ -920,74 +920,7 @@
           "openGraph"
         ],
         "next": [
-          "sim-auto"
-        ]
-      },
-      {
-        "id": "sim-auto",
-        "type": "step",
-        "anchor": "#right-panel",
-        "position": "inside-top-left",
-        "wWidth": 640,
-        "title": {
-          "en": "Automatic simulation?",
-          "es": "¿Simulación automática?",
-          "ca": "Simulació automàtica?"
-        },
-        "description": {
-          "en": "<p>From now on you will simulate. RVCAT can simulate <b>automatically</b> every time you change something of the program or of the processor: the results are always up to date, but each change may take a moment longer. Or it can simulate only when you click <b>Run Simulation</b>.</p><p>Choose one. You can change it at any time in <b>⚙ Options</b>, next to Run Simulation: <i>Simulate automatically after every change</i>. (The changes made by the cards of the lesson never start a simulation by themselves.)</p>",
-          "es": "<p>A partir de ahora vas a simular. RVCAT puede simular <b>automáticamente</b> cada vez que cambias algo del programa o del procesador: los resultados están siempre al día, pero cada cambio puede tardar un poco más. O puede simular solo cuando pulsas <b>Simular</b>.</p><p>Elige una opción. Puedes cambiarla cuando quieras en <b>⚙ Opciones</b>, junto a Simular: <i>Simular automáticamente después de cada cambio</i>. (Los cambios que hacen las tarjetas de la lección nunca lanzan una simulación por sí solos.)</p>",
-          "ca": "<p>A partir d'ara simularàs. RVCAT pot simular <b>automàticament</b> cada vegada que canvies alguna cosa del programa o del processador: els resultats estan sempre al dia, però cada canvi pot trigar una mica més. O pot simular només quan prems <b>Simula</b>.</p><p>Tria una opció. La pots canviar quan vulguis a <b>⚙ Opcions</b>, al costat de Simula: <i>Simular automàticament després de cada canvi</i>. (Els canvis que fan les targetes de la lliçó mai no llancen una simulació per si sols.)</p>"
-        },
-        "choices": [
-          {
-            "label": {
-              "en": "Simulate automatically",
-              "es": "Simular automáticamente",
-              "ca": "Simular automàticament"
-            },
-            "title": {
-              "en": "Every change of the program or of the processor runs the simulation",
-              "es": "Cada cambio del programa o del procesador lanza la simulación",
-              "ca": "Cada canvi del programa o del processador llança la simulació"
-            },
-            "actions": [
-              "autorun:on"
-            ]
-          },
-          {
-            "label": {
-              "en": "With the Run Simulation button",
-              "es": "Con el botón Simular",
-              "ca": "Amb el botó Simula"
-            },
-            "title": {
-              "en": "The simulation runs only when you click Run Simulation",
-              "es": "La simulación solo se lanza cuando pulsas Simular",
-              "ca": "La simulació només es llança quan prems Simula"
-            },
-            "actions": [
-              "autorun:off"
-            ]
-          }
-        ],
-        "actions": [
-          "closeGraph",
-          "reveal:simulation,simulationPanel",
-          "revertProcessor",
-          "selectProgram:BSEARCH",
-          "setN:16",
-          "setRep:1",
-          "sidePanel:show",
-          "switchTo:simulationComponent"
-        ],
-        "next": [
           "q-base"
-        ],
-        "lock": [
-          "program",
-          "N",
-          "Rep"
         ]
       },
       {
@@ -1008,33 +941,33 @@
           "ca": "Una cerca"
         },
         "questionText": {
-          "en": "<p>Simulate one search (Rep = 1) of BSEARCH. How many <b>clock cycles</b> does it take, and how many <b>primary misses</b> does it have?</p>",
-          "es": "<p>Simula una búsqueda (Rep = 1) de BSEARCH. ¿Cuántos <b>ciclos de reloj</b> tarda, y cuántos <b>fallos primarios</b> tiene?</p>",
-          "ca": "<p>Simula una cerca (Rep = 1) de BSEARCH. Quants <b>cicles de rellotge</b> triga, i quantes <b>fallades primàries</b> té?</p>"
+          "en": "<p>One search (Rep = 1) of BSEARCH runs 16 iterations. If every LOAD hit, an iteration would take 7 cycles (the chain); each cache miss adds <b>12 cycles</b> (the latency of main memory). How many <b>cycles per iteration</b> does a search take, and how many <b>primary misses</b> does it have?</p><p>Answer first without simulating; if your answer is wrong, simulate. When you have answered, simulate one search (<b>Run Simulation</b>) to see it.</p>",
+          "es": "<p>Una búsqueda (Rep = 1) de BSEARCH ejecuta 16 iteraciones. Si todos los LOAD acertaran, una iteración tardaría 7 ciclos (la cadena); cada fallo de cache añade <b>12 ciclos</b> (la latencia de la memoria principal). ¿Cuántos <b>ciclos por iteración</b> tarda una búsqueda, y cuántos <b>fallos primarios</b> tiene?</p><p>Responde primero sin simular; si tu respuesta es errónea, simula. Cuando hayas respondido, simula una búsqueda (<b>Simular</b>) para verlo.</p>",
+          "ca": "<p>Una cerca (Rep = 1) de BSEARCH executa 16 iteracions. Si tots els LOAD encertessin, una iteració trigaria 7 cicles (la cadena); cada fallada de cache afegeix <b>12 cicles</b> (la latència de la memòria principal). Quants <b>cicles per iteració</b> triga una cerca, i quantes <b>fallades primàries</b> té?</p><p>Respon primer sense simular; si la teva resposta és errònia, simula. Quan hagis respost, simula una cerca (<b>Simula</b>) per veure-ho.</p>"
         },
         "numericFields": [
           {
             "label": {
-              "en": "Clock cycles",
-              "es": "Ciclos de reloj",
-              "ca": "Cicles de rellotge"
+              "en": "Cycles per iteration",
+              "es": "Ciclos por iteración",
+              "ca": "Cicles per iteració"
             },
-            "value": 260,
-            "tolerance": 3,
+            "value": 16.25,
+            "tolerance": 0.3,
             "unit": {
               "en": "cycles",
               "es": "ciclos",
               "ca": "cicles"
             },
             "correct": {
-              "en": "Right: 260 cycles, more than twice the 112 of the chain with hits.",
-              "es": "Correcto: 260 ciclos, más del doble de los 112 de la cadena con aciertos.",
-              "ca": "Correcte: 260 cicles, més del doble dels 112 de la cadena amb encerts."
+              "en": "Right: about 16.25 cycles per iteration (260 cycles for the 16 iterations): 7 of the chain, and 12 misses × 12 cycles = 144 more for the whole search, 9 per iteration. Simulate it now (Run Simulation) to see it.",
+              "es": "Correcto: unos 16,25 ciclos por iteración (260 ciclos para las 16 iteraciones): 7 de la cadena, y 12 fallos × 12 ciclos = 144 más para toda la búsqueda, 9 por iteración. Simúlalo ahora (Simular) para verlo.",
+              "ca": "Correcte: uns 16,25 cicles per iteració (260 cicles per a les 16 iteracions): 7 de la cadena, i 12 fallades × 12 cicles = 144 més per a tota la cerca, 9 per iteració. Simula-ho ara (Simula) per veure-ho."
             },
             "wrong": {
-              "en": "Simulate, and read Clock cycles in the Simulation panel.",
-              "es": "Simula, y lee Ciclos de reloj en el panel de simulación.",
-              "ca": "Simula, i llegeix Cicles de rellotge al panell de simulació."
+              "en": "Maybe not every access misses in the cache: could some LOADs read an element of a block already brought? Simulate one search (Run Simulation) and read Cycles/iter.",
+              "es": "Quizás no todos los accesos fallan en la cache: ¿podría algún LOAD leer un elemento de un bloque ya traído? Simula una búsqueda (Simular) y lee Ciclos/iter.",
+              "ca": "Potser no tots els accessos fallen a la cache: podria algun LOAD llegir un element d'un bloc ja portat? Simula una cerca (Simula) i llegeix Cicles/iter."
             }
           },
           {
@@ -1051,22 +984,22 @@
               "ca": "fallades"
             },
             "correct": {
-              "en": "Right: 12 of the 16 LOADs miss, and each one adds about 12 cycles: (260 − 112) / 12 ≈ 12, the latency of main memory.",
-              "es": "Correcto: fallan 12 de los 16 LOAD, y cada uno añade unos 12 ciclos: (260 − 112) / 12 ≈ 12, la latencia de la memoria principal.",
-              "ca": "Correcte: fallen 12 dels 16 LOAD, i cadascun afegeix uns 12 cicles: (260 − 112) / 12 ≈ 12, la latència de la memòria principal."
+              "en": "Right: 12 of the 16 LOADs miss, and each one adds the 12 cycles of main memory: 112 + 12 × 12 = 256 ≈ 260 cycles.",
+              "es": "Correcto: fallan 12 de los 16 LOAD, y cada uno añade los 12 ciclos de la memoria principal: 112 + 12 × 12 = 256 ≈ 260 ciclos.",
+              "ca": "Correcte: fallen 12 dels 16 LOAD, i cadascun afegeix els 12 cicles de la memòria principal: 112 + 12 × 12 = 256 ≈ 260 cicles."
             },
             "wrong": {
-              "en": "Read Primary misses in the Simulation panel.",
-              "es": "Lee Fallos primarios en el panel de simulación.",
-              "ca": "Llegeix Fallades primàries al panell de simulació."
+              "en": "Maybe not every access misses in the cache: could some LOADs read an element of a block already brought? Simulate one search (Run Simulation) and read Primary misses.",
+              "es": "Quizás no todos los accesos fallan en la cache: ¿podría algún LOAD leer un elemento de un bloque ya traído? Simula una búsqueda (Simular) y lee Fallos primarios.",
+              "ca": "Potser no tots els accessos fallen a la cache: podria algun LOAD llegir un element d'un bloc ja portat? Simula una cerca (Simula) i llegeix Fallades primàries."
             }
           }
         ],
         "help": {
           "hint": {
-            "en": "Click <b>Run Simulation</b>, and read <b>Clock cycles</b> and <b>Primary misses</b>.",
-            "es": "Pulsa <b>Simular</b>, y lee <b>Ciclos de reloj</b> y <b>Fallos primarios</b>.",
-            "ca": "Prem <b>Simula</b>, i llegeix <b>Cicles de rellotge</b> i <b>Fallades primàries</b>."
+            "en": "The 16 LOADs read 16 different elements, but a block holds 16 ints: in the last iterations, is the element read far from the ones read before?",
+            "es": "Los 16 LOAD leen 16 elementos distintos, pero un bloque guarda 16 ints: en las últimas iteraciones, ¿está lejos el elemento leído de los leídos antes?",
+            "ca": "Els 16 LOAD llegeixen 16 elements diferents, però un bloc desa 16 ints: a les últimes iteracions, és lluny l'element llegit dels llegits abans?"
           },
           "show": {
             "text": {
@@ -1077,10 +1010,12 @@
             "actions": [
               "runSimulation"
             ],
-            "selector": "#cycles-output, #PrimaryMiss-output"
+            "selector": "#cycles-per-iteration-output, #PrimaryMiss-output"
           }
         },
         "actions": [
+          "closeGraph",
+          "reveal:simulation,simulationPanel",
           "revertProcessor",
           "selectProgram:BSEARCH",
           "setN:16",
@@ -1255,6 +1190,35 @@
               "ca": "<p>64 bytes / 4 bytes = 16 ints per bloc. Amb h ≤ 8, l'element nou és a menys de 16 posicions d'un de llegit abans.</p>"
             }
           }
+        },
+        "actions": [
+          "sidePanel:show",
+          "switchTo:simulationComponent"
+        ],
+        "next": [
+          "conclusions-chain"
+        ]
+      },
+      {
+        "id": "conclusions-chain",
+        "type": "step",
+        "position": "center",
+        "wWidth": 680,
+        "style": "takeaway",
+        "lock": [
+          "program",
+          "N",
+          "Rep"
+        ],
+        "title": {
+          "en": "Conclusions",
+          "es": "Conclusiones",
+          "ca": "Conclusions"
+        },
+        "description": {
+          "en": "<p>In BSEARCH the address of each LOAD depends on the data read by the previous LOAD: a <b>chain through memory</b>. If every LOAD hit, a search would take 7 cycles per iteration (112 cycles); with the cache empty it takes <b>260 cycles</b>: 12 of the 16 LOADs miss, and each miss adds the whole latency of main memory (about 12 cycles).</p><p>Neither the ROB nor the hardware prefetcher can hide these misses: no LOAD can go ahead of the previous one, and the addresses do not follow a stride. Only the last LOADs hit, when the interval is so small that their element is in a block already brought (a block holds 16 ints).</p>",
+          "es": "<p>En BSEARCH la dirección de cada LOAD depende del dato leído por el LOAD anterior: una <b>cadena a través de la memoria</b>. Si todos los LOAD acertaran, una búsqueda tardaría 7 ciclos por iteración (112 ciclos); con la cache vacía tarda <b>260 ciclos</b>: 12 de los 16 LOAD fallan, y cada fallo suma toda la latencia de la memoria principal (unos 12 ciclos).</p><p>Ni el ROB ni el prefetcher por hardware pueden ocultar estos fallos: ningún LOAD puede adelantarse al anterior, y las direcciones no siguen un stride. Solo aciertan los últimos LOAD, cuando el intervalo es tan pequeño que su elemento está en un bloque ya traído (un bloque guarda 16 ints).</p>",
+          "ca": "<p>A BSEARCH l'adreça de cada LOAD depèn de la dada llegida pel LOAD anterior: una <b>cadena a través de la memòria</b>. Si tots els LOAD encertessin, una cerca trigaria 7 cicles per iteració (112 cicles); amb la cache buida triga <b>260 cicles</b>: 12 dels 16 LOAD fallen, i cada fallada suma tota la latència de la memòria principal (uns 12 cicles).</p><p>Ni el ROB ni el prefetcher per maquinari poden amagar aquestes fallades: cap LOAD no es pot avançar a l'anterior, i les adreces no segueixen un stride. Només encerten els últims LOAD, quan l'interval és tan petit que el seu element és en un bloc ja portat (un bloc desa 16 ints).</p>"
         },
         "actions": [
           "sidePanel:show",
@@ -1729,6 +1693,37 @@
           "switchTo:simulationComponent"
         ],
         "next": [
+          "conclusions-pf"
+        ]
+      },
+      {
+        "id": "conclusions-pf",
+        "type": "step",
+        "position": "center",
+        "wWidth": 680,
+        "style": "takeaway",
+        "lock": [
+          "program",
+          "N",
+          "Rep"
+        ],
+        "title": {
+          "en": "Conclusions",
+          "es": "Conclusiones",
+          "ca": "Conclusions"
+        },
+        "description": {
+          "en": "<p>The program itself knows the possible addresses of the next iterations, and can request them with <b>PREFETCH</b> instructions, which do not wait for their block. One iteration ahead (BSEARCH-pf1), a search goes from 260 to <b>156 cycles</b>, but most prefetches are late: the 7 cycles of an iteration are less than the 12 of memory. Two iterations ahead (BSEARCH-pf2), the blocks arrive in time: <b>141 cycles</b>, close to the 112 of the chain with hits.</p><p>The rule: iterations ahead × time per iteration ≥ latency of memory. But k iterations ahead there are 2<sup>k</sup> candidates and only one is right: 3 of every 4 requests of BSEARCH-pf2 are not used, and they take the fill buffers. With 4 fill buffers it takes 173 cycles, and with 2, <b>279</b>: worse than without prefetching.</p>",
+          "es": "<p>El propio programa conoce las direcciones posibles de las iteraciones siguientes, y puede pedirlas con instrucciones <b>PREFETCH</b>, que no esperan a su bloque. Una iteración por delante (BSEARCH-pf1), una búsqueda pasa de 260 a <b>156 ciclos</b>, pero la mayoría de los prefetch llegan tarde: los 7 ciclos de una iteración son menos que los 12 de la memoria. Dos iteraciones por delante (BSEARCH-pf2), los bloques llegan a tiempo: <b>141 ciclos</b>, cerca de los 112 de la cadena con aciertos.</p><p>La regla: iteraciones por delante × tiempo por iteración ≥ latencia de la memoria. Pero k iteraciones por delante hay 2<sup>k</sup> candidatos y solo uno es el bueno: 3 de cada 4 peticiones de BSEARCH-pf2 no se usan, y ocupan los fill buffers. Con 4 fill buffers tarda 173 ciclos, y con 2, <b>279</b>: peor que sin prefetch.</p>",
+          "ca": "<p>El mateix programa coneix les adreces possibles de les iteracions següents, i les pot demanar amb instruccions <b>PREFETCH</b>, que no esperen el seu bloc. Una iteració per davant (BSEARCH-pf1), una cerca passa de 260 a <b>156 cicles</b>, però la majoria dels prefetch arriben tard: els 7 cicles d'una iteració són menys que els 12 de la memòria. Dues iteracions per davant (BSEARCH-pf2), els blocs arriben a temps: <b>141 cicles</b>, a prop dels 112 de la cadena amb encerts.</p><p>La regla: iteracions per davant × temps per iteració ≥ latència de la memòria. Però k iteracions per davant hi ha 2<sup>k</sup> candidats i només un és el bo: 3 de cada 4 peticions de BSEARCH-pf2 no es fan servir, i ocupen els fill buffers. Amb 4 fill buffers triga 173 cicles, i amb 2, <b>279</b>: pitjor que sense prefetch.</p>"
+        },
+        "actions": [
+          "hide:processor",
+          "revertProcessor",
+          "sidePanel:show",
+          "switchTo:simulationComponent"
+        ],
+        "next": [
           "welcome"
         ],
         "nextLabels": [
@@ -2093,6 +2088,35 @@
           "selectProgram:BSEARCH-pf2",
           "setN:16",
           "setRep:20",
+          "sidePanel:show",
+          "switchTo:simulationComponent"
+        ],
+        "next": [
+          "conclusions-many"
+        ]
+      },
+      {
+        "id": "conclusions-many",
+        "type": "step",
+        "position": "center",
+        "wWidth": 680,
+        "style": "takeaway",
+        "lock": [
+          "program",
+          "N",
+          "Rep"
+        ],
+        "title": {
+          "en": "Conclusions",
+          "es": "Conclusiones",
+          "ca": "Conclusions"
+        },
+        "description": {
+          "en": "<p>With <b>20 searches</b> in the same vector, the top of the tree (the first elements that every search reads) stays in the cache, and the ROB overlaps the end of a search with the start of the next one: without prefetching, the time per iteration goes from 16.25 to <b>8.93</b> cycles.</p><p>Prefetching still helps, but less: BSEARCH-pf1 takes 6.37 cycles per iteration (1.4 times faster; with one search it was 1.67). And BSEARCH-pf2 is now <b>slower</b> (7.27): its prefetched blocks that are never used <b>pollute the cache</b> and evict the top of the tree, so every search misses again in its first iterations. The best prefetch distance depends on the context.</p>",
+          "es": "<p>Con <b>20 búsquedas</b> en el mismo vector, la parte de arriba del árbol (los primeros elementos que lee cada búsqueda) se queda en la cache, y el ROB solapa el final de una búsqueda con el principio de la siguiente: sin prefetch, el tiempo por iteración pasa de 16,25 a <b>8,93</b> ciclos.</p><p>El prefetch sigue ayudando, pero menos: BSEARCH-pf1 tarda 6,37 ciclos por iteración (1,4 veces más rápido; con una búsqueda era 1,67). Y BSEARCH-pf2 ahora es <b>más lento</b> (7,27): sus bloques traídos que nunca se usan <b>contaminan la cache</b> y expulsan la parte de arriba del árbol, así que cada búsqueda vuelve a fallar en sus primeras iteraciones. La mejor distancia de prefetch depende del contexto.</p>",
+          "ca": "<p>Amb <b>20 cerques</b> al mateix vector, la part de dalt de l'arbre (els primers elements que llegeix cada cerca) es queda a la cache, i el ROB solapa el final d'una cerca amb el principi de la següent: sense prefetch, el temps per iteració passa de 16,25 a <b>8,93</b> cicles.</p><p>El prefetch continua ajudant, però menys: BSEARCH-pf1 triga 6,37 cicles per iteració (1,4 vegades més ràpid; amb una cerca era 1,67). I BSEARCH-pf2 ara és <b>més lent</b> (7,27): els seus blocs portats que no es fan servir mai <b>contaminen la cache</b> i expulsen la part de dalt de l'arbre, així que cada cerca torna a fallar a les seves primeres iteracions. La millor distància de prefetch depèn del context.</p>"
+        },
+        "actions": [
           "sidePanel:show",
           "switchTo:simulationComponent"
         ],
