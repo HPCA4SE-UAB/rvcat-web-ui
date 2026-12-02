@@ -362,6 +362,12 @@
     if (snap.view) emit('requestSwitchPanel', snap.view)
   }
 
+  // the part of the lesson of the card shown (tutorialComponent), and the card with its contents
+  const part = computed(() => simState.lessonPart ?? null)
+  function showContents() {
+    simState.lessonTutorial = { id: lesson.value.tutorial, action: 'contents', nonce: Date.now() }
+  }
+
   // the card of the lesson where the student left it (or the first card)
   function resumeTutorial() {
     simState.lessonTutorial = { id: lesson.value.tutorial, action: 'resume', nonce: Date.now() }
@@ -440,7 +446,10 @@
         <button class="lesson-small" @click="copyCode">{{ copied ? t('copied') : t('copy') }}</button>
       </span>
       <span v-else-if="completed" class="lesson-code">{{ t('✔ Completed') }}</span>
+      <span v-if="part && part.k !== null" class="lesson-part" id="lesson-part" :title="t('The part of the lesson of the card shown')">{{ t('Part {k} of {n}', { k: part.k + 1, n: part.n }) }}</span>
       <button class="lesson-small" id="lesson-tutorial-button" :title="t('Show the tutorial of the lesson where you left it')" @click="resumeTutorial">▶ tutorial</button>
+      <button v-if="part && !part.onContents" class="lesson-small" id="lesson-contents-button" @click="showContents"
+              :title="t('Show the contents of the lesson (its parts); from there you can go back to this card')">☰ {{ t('Contents') }}</button>
       <label v-if="jumpCards.length" class="lesson-jump"
              :title="t('Author mode: go to a card of the lesson, as if the cards before it had been done (questions answered, explorations and tasks done)')">
         {{ t('Jump to:') }}
@@ -607,6 +616,7 @@
 
 <style>
   /* Parts of the simulator hidden by the lesson in progress (lesson "hidden", actions reveal/hide) */
+  .lesson-part { font-size: 0.9em; color: #1a4fb3; font-weight: 600; }
   .lesson-hide-timeline #timeline-button,
   .lesson-hide-timelineCritical #timeline-critical-only,
   .lesson-hide-simulation #simulation-button,

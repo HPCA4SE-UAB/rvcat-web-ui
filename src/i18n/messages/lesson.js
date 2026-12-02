@@ -1,5 +1,12 @@
 // Translations: lesson (generated from the review texts; English text = key)
 export default {
+  "Part done: click to review it": { es: "Parte hecha: haz clic para repasarla", ca: "Part feta: fes clic per repassar-la" },
+  "Back to: {c}": { es: "Volver a: {c}", ca: "Tornar a: {c}" },
+  "Go back to the card you left to see the contents": { es: "Volver a la tarjeta que dejaste para ver el contenido", ca: "Tornar a la targeta que vas deixar per veure el contingut" },
+  "The part of the lesson of the card shown": { es: "La parte de la lección de la tarjeta que se muestra", ca: "La part de la lliçó de la targeta que es mostra" },
+  "Part {k} of {n}": { es: "Parte {k} de {n}", ca: "Part {k} de {n}" },
+  "Show the contents of the lesson (its parts); from there you can go back to this card": { es: "Muestra el contenido de la lección (sus partes); desde allí puedes volver a esta tarjeta", ca: "Mostra el contingut de la lliçó (les seves parts); des d'allà pots tornar a aquesta targeta" },
+  "Contents": { es: "Contenido", ca: "Contingut" },
   "card: {c}": { es: "tarjeta: {c}", ca: "targeta: {c}" },
   "click: {x}": { es: "clic: {x}", ca: "clic: {x}" },
   "(disabled)": { es: "(desactivado)", ca: "(desactivat)" },

@@ -10,7 +10,7 @@
     "es": "<p>Los accesos de cinco programas a la cache, uno a uno y sin tiempo: fallos en frío y de capacidad, localidad espacial y temporal, strides, y una matriz guardada por filas o por columnas.</p>",
     "ca": "<p>Els accessos de cinc programes a la cache, un a un i sense temps: fallades en fred i de capacitat, localitat espacial i temporal, strides, i una matriu desada per files o per columnes.</p>"
   },
-  "version": 9,
+  "version": 11,
   "programs": [
     {
       "name": "Base",
@@ -1017,9 +1017,9 @@
           "ca": "Lliçó 1: quan falla la cache?"
         },
         "description": {
-          "en": "<p>A <b>cache</b> keeps copies of recently used blocks of memory. An access <b>hits</b> if its block is in the cache, and <b>misses</b> if it must be brought from main memory: that is slow, and it is what this lesson is about.</p><p>Here we forget about time: the program runs <b>one instruction after another</b>, and we only look at its LOADs and STOREs. The cache of the processor has <b>4 lines of 32 bytes</b>: each line holds one block of 8 floats.</p>",
-          "es": "<p>Una <b>cache</b> guarda copias de bloques de memoria usados hace poco. Un acceso <b>acierta</b> si su bloque está en la cache, y <b>falla</b> si hay que traerlo de la memoria principal: eso es lento, y de eso trata esta lección.</p><p>Aquí nos olvidamos del tiempo: el programa se ejecuta <b>una instrucción después de otra</b>, y solo miramos sus LOAD y STORE. La cache del procesador tiene <b>4 líneas de 32 bytes</b>: cada línea guarda un bloque de 8 floats.</p>",
-          "ca": "<p>Una <b>cache</b> desa còpies de blocs de memòria usats fa poc. Un accés <b>encerta</b> si el seu bloc és a la cache, i <b>falla</b> si cal portar-lo de la memòria principal: això és lent, i d'això tracta aquesta lliçó.</p><p>Aquí ens oblidem del temps: el programa s'executa <b>una instrucció després de l'altra</b>, i només mirem els seus LOAD i STORE. La cache del processador té <b>4 línies de 32 bytes</b>: cada línia desa un bloc de 8 floats.</p>"
+          "en": "<p>A <b>cache</b> keeps copies of recently used blocks of memory. An access <b>hits</b> if its block is in the cache, and <b>misses</b> if it must be brought from main memory: that is slow, and it is what this lesson is about.</p><p>Here we forget about time: the program runs <b>one instruction after another</b>, and we only look at its LOADs and STOREs. The cache of the processor has <b>4 lines of 32 bytes</b>: each line holds one block of 8 floats.</p><p><b>Contents</b> of the lesson: do its three parts in order. At the end of each part you come back to this card.</p>",
+          "es": "<p>Una <b>cache</b> guarda copias de bloques de memoria usados hace poco. Un acceso <b>acierta</b> si su bloque está en la cache, y <b>falla</b> si hay que traerlo de la memoria principal: eso es lento, y de eso trata esta lección.</p><p>Aquí nos olvidamos del tiempo: el programa se ejecuta <b>una instrucción después de otra</b>, y solo miramos sus LOAD y STORE. La cache del procesador tiene <b>4 líneas de 32 bytes</b>: cada línea guarda un bloque de 8 floats.</p><p><b>Contenido</b> de la lección: haz sus tres partes en orden. Al final de cada parte vuelves a esta tarjeta.</p>",
+          "ca": "<p>Una <b>cache</b> desa còpies de blocs de memòria usats fa poc. Un accés <b>encerta</b> si el seu bloc és a la cache, i <b>falla</b> si cal portar-lo de la memòria principal: això és lent, i d'això tracta aquesta lliçó.</p><p>Aquí ens oblidem del temps: el programa s'executa <b>una instrucció després de l'altra</b>, i només mirem els seus LOAD i STORE. La cache del processador té <b>4 línies de 32 bytes</b>: cada línia desa un bloc de 8 floats.</p><p><b>Contingut</b> de la lliçó: fes les seves tres parts en ordre. Al final de cada part tornes a aquesta targeta.</p>"
         },
         "actions": [
           "revertProcessor",
@@ -1032,7 +1032,47 @@
         "next": [
           "tour"
         ],
-        "focus": true
+        "focus": true,
+        "contents": {
+          "parts": [
+            {
+              "label": {
+                "en": "Initial example: consecutive reads of two vectors",
+                "es": "Ejemplo inicial: lecturas consecutivas de dos vectores",
+                "ca": "Exemple inicial: lectures consecutives de dos vectors"
+              },
+              "minutes": "15–25",
+              "first": "tour",
+              "last": "conclusions-base"
+            },
+            {
+              "label": {
+                "en": "Accesses in the opposite direction and with jumps",
+                "es": "Accesos en sentido contrario y con saltos",
+                "ca": "Accessos en sentit contrari i amb salts"
+              },
+              "minutes": "10–20",
+              "first": "rev-intro",
+              "last": "conclusions-rev"
+            },
+            {
+              "label": {
+                "en": "Accesses to a matrix, by rows and by columns",
+                "es": "Accesos a una matriz, por filas y por columnas",
+                "ca": "Accessos a una matriu, per files i per columnes"
+              },
+              "minutes": "15–25",
+              "first": "q-mv-rows",
+              "last": "conclusions-cols"
+            }
+          ],
+          "end": "summary",
+          "endLabel": {
+            "en": "Summary of the lesson",
+            "es": "Resumen de la lección",
+            "ca": "Resum de la lliçó"
+          }
+        }
       },
       {
         "id": "tour",
@@ -1493,7 +1533,14 @@
           "sidePanel:show"
         ],
         "next": [
-          "rev-intro"
+          "welcome"
+        ],
+        "nextLabels": [
+          {
+            "en": "Back to the contents",
+            "es": "Volver al contenido",
+            "ca": "Tornar al contingut"
+          }
         ]
       },
       {
@@ -1784,7 +1831,43 @@
           "cacheTrace:step=0"
         ],
         "next": [
-          "q-mv-rows"
+          "conclusions-rev"
+        ]
+      },
+      {
+        "id": "conclusions-rev",
+        "type": "step",
+        "position": "center",
+        "wWidth": 620,
+        "style": "takeaway",
+        "lock": [
+          "program",
+          "N",
+          "Rep"
+        ],
+        "title": {
+          "en": "Conclusions",
+          "es": "Conclusiones",
+          "ca": "Conclusions"
+        },
+        "description": {
+          "en": "<p>Backward, the first access to each block of V is its <b>last</b> element (V[63], then V[55]): it misses, and the other 7 hit. The direction does not change the number of misses. A write behaves like a read: its first access to a block misses and brings it; the block becomes <b>modified</b>, and when it leaves the cache it is written back to memory (✎ → MM).</p><p>With a <b>stride</b>, fewer elements of each block are used: with a stride of 3, 3 of every 8 accesses miss; with a stride of 8 or more (the size of a block), every access misses, and the cache brings 8 floats to use only one.</p>",
+          "es": "<p>Hacia atrás, el primer acceso a cada bloque de V es su <b>último</b> elemento (V[63], después V[55]): falla, y los otros 7 aciertan. El sentido no cambia el número de fallos. Una escritura se comporta como una lectura: su primer acceso a un bloque falla y lo trae; el bloque queda <b>modificado</b>, y cuando sale de la cache se escribe en la memoria (✎ → MM).</p><p>Con un <b>stride</b>, se usan menos elementos de cada bloque: con un stride de 3, fallan 3 de cada 8 accesos; con un stride de 8 o más (el tamaño de un bloque), fallan todos los accesos, y la cache trae 8 floats para usar solo uno.</p>",
+          "ca": "<p>Cap enrere, el primer accés a cada bloc de V és el seu <b>últim</b> element (V[63], després V[55]): falla, i els altres 7 encerten. El sentit no canvia el nombre de fallades. Una escriptura es comporta com una lectura: el seu primer accés a un bloc falla i el porta; el bloc queda <b>modificat</b>, i quan surt de la cache s'escriu a la memòria (✎ → MM).</p><p>Amb un <b>stride</b>, es fan servir menys elements de cada bloc: amb un stride de 3, fallen 3 de cada 8 accessos; amb un stride de 8 o més (la mida d'un bloc), fallen tots els accessos, i la cache porta 8 floats per fer-ne servir només un.</p>"
+        },
+        "actions": [
+          "switchTo:cacheTraceComponent",
+          "sidePanel:show"
+        ],
+        "next": [
+          "welcome"
+        ],
+        "nextLabels": [
+          {
+            "en": "Back to the contents",
+            "es": "Volver al contenido",
+            "ca": "Tornar al contingut"
+          }
         ]
       },
       {
@@ -2039,35 +2122,6 @@
           "cacheTrace:step=0"
         ],
         "next": [
-          "conclusions-cols"
-        ]
-      },
-      {
-        "id": "conclusions-cols",
-        "type": "step",
-        "position": "center",
-        "wWidth": 620,
-        "style": "takeaway",
-        "lock": [
-          "program",
-          "N",
-          "Rep"
-        ],
-        "title": {
-          "en": "Conclusions",
-          "es": "Conclusiones",
-          "ca": "Conclusions"
-        },
-        "description": {
-          "en": "<p>In the first call every access to A misses: 8 blocks, one per column (<b>cold misses</b>). In the second call they <b>miss again</b>: each call uses the same 8 blocks of A, but 4 lines cannot keep them from one call to the next, and LRU evicts each block just before it is needed (<b>capacity misses</b>). Accesses to X always hit (after the first one), since X is used in every iteration and stays in the cache.</p>",
-          "es": "<p>En la primera llamada todos los accesos a A fallan: 8 bloques, uno por columna (<b>fallos en frío</b>). En la segunda llamada <b>vuelven a fallar</b>: cada llamada usa los mismos 8 bloques de A, pero 4 líneas no pueden guardarlos de una llamada a la siguiente, y LRU expulsa cada bloque justo antes de que se necesite (<b>fallos de capacidad</b>). Los accesos a X siempre aciertan (después del primero), porque X se usa en cada iteración y se queda en la cache.</p>",
-          "ca": "<p>A la primera crida tots els accessos a A fallen: 8 blocs, un per columna (<b>fallades en fred</b>). A la segona crida <b>tornen a fallar</b>: cada crida fa servir els mateixos 8 blocs d'A, però 4 línies no els poden desar d'una crida a la següent, i LRU expulsa cada bloc just abans que es necessiti (<b>fallades de capacitat</b>). Els accessos a X sempre encerten (després del primer), perquè X es fa servir a cada iteració i es queda a la cache.</p>"
-        },
-        "actions": [
-          "switchTo:cacheTraceComponent",
-          "sidePanel:show"
-        ],
-        "next": [
           "q-mv-lines"
         ]
       },
@@ -2176,7 +2230,43 @@
           "cacheTrace:grid=off"
         ],
         "next": [
-          "summary"
+          "conclusions-cols"
+        ]
+      },
+      {
+        "id": "conclusions-cols",
+        "type": "step",
+        "position": "center",
+        "wWidth": 680,
+        "style": "takeaway",
+        "lock": [
+          "program",
+          "N",
+          "Rep"
+        ],
+        "title": {
+          "en": "Conclusions",
+          "es": "Conclusiones",
+          "ca": "Conclusions"
+        },
+        "description": {
+          "en": "<p>In the first call every access to A misses: 8 blocks, one per column (<b>cold misses</b>). In the second call they <b>miss again</b>: each call uses the same 8 blocks of A, but 4 lines cannot keep them from one call to the next, and LRU evicts each block just before it is needed (<b>capacity misses</b>). Accesses to X always hit (after the first one), since X is used in every iteration and stays in the cache.</p><p>With <b>10 lines</b> the cache keeps the 8 blocks of A, the block of X and the block of Y: after the first call <b>every access hits</b> (<b>temporal locality</b>). With 9 lines nothing improves: LRU evicts each block just before it is needed again, and the 63 capacity misses remain (all or nothing). The order of the data matters, and so does the size of the cache: by columns, the data used in one call must fit until the next one.</p>",
+          "es": "<p>En la primera llamada todos los accesos a A fallan: 8 bloques, uno por columna (<b>fallos en frío</b>). En la segunda llamada <b>vuelven a fallar</b>: cada llamada usa los mismos 8 bloques de A, pero 4 líneas no pueden guardarlos de una llamada a la siguiente, y LRU expulsa cada bloque justo antes de que se necesite (<b>fallos de capacidad</b>). Los accesos a X siempre aciertan (después del primero), porque X se usa en cada iteración y se queda en la cache.</p><p>Con <b>10 líneas</b> la cache guarda los 8 bloques de A, el bloque de X y el de Y: después de la primera llamada <b>todos los accesos aciertan</b> (<b>localidad temporal</b>). Con 9 líneas no mejora nada: LRU expulsa cada bloque justo antes de que se vuelva a necesitar, y siguen los 63 fallos de capacidad (todo o nada). Importa el orden de los datos, y también el tamaño de la cache: por columnas, los datos usados en una llamada deben caber hasta la siguiente.</p>",
+          "ca": "<p>A la primera crida tots els accessos a A fallen: 8 blocs, un per columna (<b>fallades en fred</b>). A la segona crida <b>tornen a fallar</b>: cada crida fa servir els mateixos 8 blocs d'A, però 4 línies no els poden desar d'una crida a la següent, i LRU expulsa cada bloc just abans que es necessiti (<b>fallades de capacitat</b>). Els accessos a X sempre encerten (després del primer), perquè X es fa servir a cada iteració i es queda a la cache.</p><p>Amb <b>10 línies</b> la cache desa els 8 blocs d'A, el bloc d'X i el d'Y: després de la primera crida <b>tots els accessos encerten</b> (<b>localitat temporal</b>). Amb 9 línies no millora res: LRU expulsa cada bloc just abans que es torni a necessitar, i continuen les 63 fallades de capacitat (tot o res). Importa l'ordre de les dades, i també la mida de la cache: per columnes, les dades usades en una crida han de cabre fins a la següent.</p>"
+        },
+        "actions": [
+          "switchTo:cacheTraceComponent",
+          "sidePanel:show"
+        ],
+        "next": [
+          "welcome"
+        ],
+        "nextLabels": [
+          {
+            "en": "Back to the contents",
+            "es": "Volver al contenido",
+            "ca": "Tornar al contingut"
+          }
         ]
       },
       {

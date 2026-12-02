@@ -40,6 +40,23 @@
           <div v-if="currentStep?.todoDescription && !validationMet && !taskState.solved" class="step-description step-todo-description"
                v-html="rt(currentStep.todoDescription)"></div>
           <!-- second part of the card, shown when its validation is met (e.g. the results of the simulation) -->
+          <!-- the contents of the lesson ("contents"): its parts, one after the other -->
+          <ol v-if="contents" class="card-contents" id="tutorial-contents">
+            <li v-for="(p, k) in contents.parts" :key="k" :class="{ done: p.done, now: k === contents.next }">
+              <button class="tutorial-btn card-part" :id="`tutorial-part-${k}`" :disabled="!p.done && k !== contents.next" @click="startPart(k)"
+                      :title="p.done ? t('Part done: click to review it') : k === contents.next ? t('Start this part') : t('Do the parts in order: first the previous ones')">
+                <span class="card-part-mark">{{ p.done ? '✓' : k + 1 }}</span>
+                <span class="card-part-text">{{ rt(p.label) }}<span v-if="p.minutes" class="card-part-time"> · {{ t('approx. {m} minutes', { m: p.minutes }) }}</span></span>
+              </button>
+            </li>
+            <li v-if="contents.back" class="card-contents-end">
+              <button class="tutorial-btn" id="tutorial-contents-back" @click="backFromContents"
+                      :title="t('Go back to the card you left to see the contents')">↩ {{ t('Back to: {c}', { c: rt(contents.back.title) }) }}</button>
+            </li>
+            <li v-if="contents.end" class="card-contents-end">
+              <button class="tutorial-btn tutorial-btn-primary" id="tutorial-contents-end" @click="startPart('end')">{{ rt(contents.endLabel ?? contents.end.title) }}</button>
+            </li>
+          </ol>
           <!-- a choice of the card ("choices"): each button runs its actions; the card needs one -->
           <div v-if="currentStep?.choices?.length" class="card-choices" id="tutorial-choices">
             <button v-for="(c, k) in currentStep.choices" :key="k" class="tutorial-btn card-choice" :id="`tutorial-choice-${k}`"
@@ -115,14 +132,14 @@
                     :title="t('Hide this card to explore the simulator; a button at the bottom right brings it back')">
               🔍 {{ t('Explore') }}
             </button>
-            <button v-for="target in successorSteps" :key="target.id" data-track="tutorial-next"
+            <button v-for="target in (contents ? [] : successorSteps)" :key="target.id" data-track="tutorial-next"
                     @click="nextStep(target.id)"
                     :title="target.id === 'end' ? t('Finish tutorial') : t('Continue to {title}', { title: rt(target.title) })"
                     :disabled="!canProceed"
                     :class="['tutorial-btn', canProceed ? 'tutorial-btn-primary' : 'tutorial-btn-disabled']">
               {{ rt(target.label) }}
             </button>
-            <button v-if="successorSteps.length === 0" data-track="tutorial-finish"
+            <button v-if="successorSteps.length === 0 && !contents" data-track="tutorial-finish"
                     @click="completeTutorial"
                     :title="t('Finish tutorial; disabled if an action must be done first')"
                     :disabled="!canProceed"
@@ -1077,6 +1094,63 @@ async function runCardActions(list) {
   }
 }
 
+// The contents of a lesson ("contents": { "parts": [{ "label", "minutes", "first", "last" }], "end" }):
+// the card shows its parts in order; only the first part not done can be started (a part is done when
+// the student went on from its last card, which goes back to this card). When all of them are done,
+// a button goes to the card "end" (e.g. the summary of the lesson)
+const contents = computed(() => {
+  const c = currentStep.value?.contents
+  if (!isActive.value || !Array.isArray(c?.parts) || !c.parts.length) return null
+  const passed = new Set(tutorialOptions.progressHistory ?? [])
+  const parts = c.parts.map(p => ({ ...p, done: passed.has(p.last) }))
+  const next = parts.findIndex(p => !p.done)
+  const end = next === -1 && c.end ? (currentTutorial.value?.steps ?? []).find(s => s.id === c.end) ?? null : null
+  const back = contentsReturn.value ? (currentTutorial.value?.steps ?? []).find(s => s.id === contentsReturn.value) ?? null : null
+  return { parts, next, end, endLabel: c.endLabel, back }
+})
+async function startPart(k) {
+  const c = contents.value
+  const id = k === 'end' ? c?.end?.id : c?.parts?.[k]?.first
+  const index = (currentTutorial.value?.steps ?? []).findIndex(s => s.id === id)
+  if (index < 0 || (k !== 'end' && k !== c.next && !c.parts[k].done)) return
+  logRecord('part', { k })
+  contentsReturn.value = null
+  setTask(currentStep.value.id, { solved: true })
+  await goToStep(index)
+}
+// The part of each card (the parts of the card with contents, by the order of the file), for the bar
+// of the lesson: { k, n } (k: 0-based; null outside the parts), and whether the contents can be shown
+const contentsStepIndex = computed(() => (currentTutorial.value?.steps ?? []).findIndex(s => Array.isArray(s.contents?.parts) && s.contents.parts.length))
+function partOf(stepId) {
+  const steps = currentTutorial.value?.steps ?? [], at = steps.findIndex(s => s.id === stepId)
+  const parts = steps[contentsStepIndex.value]?.contents?.parts ?? []
+  for (let k = 0; k < parts.length; k++) {
+    const a = steps.findIndex(s => s.id === parts[k].first), b = steps.findIndex(s => s.id === parts[k].last)
+    if (a >= 0 && b >= a && at >= a && at <= b) return k
+  }
+  return null
+}
+watch(() => [isActive.value, currentStep.value?.id, contentsStepIndex.value, !!simState.lesson], () => {
+  const step = currentStep.value
+  simState.lessonPart = isActive.value && simState.lesson && step && contentsStepIndex.value >= 0
+    ? { k: partOf(step.id), n: currentTutorial.value.steps[contentsStepIndex.value].contents.parts.length, onContents: stepIndex.value === contentsStepIndex.value }
+    : null
+}, { immediate: true })
+// "Contents" in the bar of the lesson: the card with the contents, and a way back to the card left (the
+// history is not changed: going to the contents is not going on from the card)
+const contentsReturn = ref(null)
+watch(() => simState.lessonTutorial?.nonce, () => {
+  if (simState.lessonTutorial?.action !== 'contents' || !isActive.value || contentsStepIndex.value < 0) return
+  if (stepIndex.value === contentsStepIndex.value) return
+  contentsReturn.value = currentStep.value?.id ?? null
+  goToStep(contentsStepIndex.value, { recordHistory: false })
+})
+async function backFromContents() {
+  const index = (currentTutorial.value?.steps ?? []).findIndex(s => s.id === contentsReturn.value)
+  contentsReturn.value = null
+  if (index >= 0) await goToStep(index, { recordHistory: false })
+}
+
 // A choice of the card: its actions, and the choice kept with the state of the card
 async function choose(k) {
   const step = currentStep.value
@@ -1337,7 +1411,7 @@ watch(() => simState.lessonReplayCard?.nonce, async () => {
 // The lesson starts and stops its tutorial
 watch(() => simState.lessonTutorial?.nonce, async () => {
   const request = simState.lessonTutorial
-  if (!request) return
+  if (!request || request.action === 'contents') return          // (the contents: see below)
   if (request.action === 'stop') {
     if (currentTutorial.value) await endTutorial(true)
     return
@@ -2468,6 +2542,16 @@ onUnmounted(() => {
   .question-text p { margin: 0 0 6px; }
   .question-text p:last-child { margin-bottom: 0; }
   .step-done-description    { margin-top: 0.6em; padding-top: 0.6em; border-top: 1px solid #e5e7eb; }
+  .card-contents { list-style: none; margin: 0.4em 0 0.6em; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+  .card-part { display: flex; align-items: baseline; gap: 10px; width: 100%; text-align: left; border: 1.5px solid #c9d6ea; background: #f7f9fc; color: #607d8b; }
+  .card-contents .now .card-part { border-color: #1a4fb3; background: #eef4ff; color: #1a4fb3; font-weight: 600; animation: explore-pulse 1.6s ease-in-out infinite; }
+  .card-contents .done .card-part { border-color: #81c784; background: #f1f8f1; color: #2e7d32; }
+  .card-part:disabled { cursor: default; opacity: 1; }
+  .card-part-mark { flex: 0 0 1.6em; height: 1.6em; line-height: 1.6em; border-radius: 50%; text-align: center; color: #fff; background: #90a4ae; }
+  .card-contents .now .card-part-mark { background: #1a4fb3; }
+  .card-contents .done .card-part-mark { background: #2e7d32; }
+  .card-part-time { font-weight: 400; color: #78909c; }
+  .card-contents-end { align-self: flex-end; }
   .card-choices { display: flex; flex-wrap: wrap; gap: 8px; margin: 0.2em 0 0.8em; }
   .help-box { margin: 10px 0 4px; padding: 8px 10px; border: 1px dashed #c9a227; border-radius: 8px; background: #fffbea; }
   .help-buttons { display: flex; flex-wrap: wrap; gap: 6px; }

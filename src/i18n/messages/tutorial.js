@@ -1,5 +1,9 @@
 // Translations: tutorial (generated from the review texts; English text = key)
 export default {
+  "Part done": { es: "Parte hecha", ca: "Part feta" },
+  "Start this part": { es: "Empezar esta parte", ca: "Començar aquesta part" },
+  "Do the parts in order: first the previous ones": { es: "Haz las partes en orden: primero las anteriores", ca: "Fes les parts en ordre: primer les anteriors" },
+  "approx. {m} minutes": { es: "aprox. {m} minutos", ca: "aprox. {m} minuts" },
   "Understood": { es: "Entendido", ca: "Entesos" },
   "Predict in the Cache panel whether each access hits or misses: {k} of {n} answered.": { es: "Predice en el panel Cache si cada acceso acierta o falla: {k} de {n} respondidos.", ca: "Prediu al panell Cache si cada accés encerta o falla: {k} de {n} responsos." },
   "Skip the task: the trace is not asked, and the results and the summary are shown": { es: "Saltar la tarea: no se pregunta la traza, y se muestran los resultados y el resumen", ca: "Salta la tasca: no es pregunta la traça, i es mostren els resultats i el resum" },
