@@ -729,6 +729,7 @@ const canProceed = computed(() => {
   if (type === 'goal'    && !taskState.value.done)   return false
   if (exploreNeeded.value) return false
   if (cacheStopNeeded.value) return false
+  if (currentStep.value?.demo?.required && !taskState.value.demoDone) return false      // the animation must be watched
   if (currentStep.value?.choices?.length && taskState.value.choice === undefined) return false
   return validationMet.value || !!taskState.value.solved
 })
@@ -1578,6 +1579,7 @@ async function startDemo() {
         if (el) {
           if (s.cursor !== false) await demoPress()
           el.value = String(s.value)
+          el.dispatchEvent(new Event('input', { bubbles: true }))
           el.dispatchEvent(new Event('change', { bubbles: true }))
         }
       } else if (s.do === 'waitPlay') {
@@ -1588,6 +1590,7 @@ async function startDemo() {
       await demoSleep(s.ms ?? 500)
     }
     finished = true
+    setTask(step.id, { demoDone: true })
   } catch { /* stopped */ } finally {
     for (const el of [...demoMarked]) el.classList.remove('demo-mark')
     demoMarked.clear()
@@ -2249,7 +2252,7 @@ async function jumpToCard(stepId) {
   if (target < 0) return
   rememberLayout()
   for (const step of steps.slice(0, target)) {
-    const data = { solved: true, explored: true, cacheStopped: true }
+    const data = { solved: true, explored: true, cacheStopped: true, demoDone: true }
     if (step.type === 'question') {
       const answer = step.answerMode === 'numbers' ? (step.numericFields ?? []).map(f => tutorialNumber(f.value, simState))
                    : step.answerMode === 'number'  ? tutorialNumber(step.numericValue, simState)
