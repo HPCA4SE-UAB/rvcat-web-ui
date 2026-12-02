@@ -10,7 +10,7 @@
     "es": "<p>Una búsqueda binaria cuyos LOAD dependen unos de otros: por qué no ayudan el ROB ni el prefetcher por hardware, y qué gana y qué cuesta el prefetch por software (distancia, fill buffers, contaminación).</p>",
     "ca": "<p>Una cerca binària els LOAD de la qual depenen els uns dels altres: per què no ajuden ni el ROB ni el prefetcher per maquinari, i què guanya i què costa el prefetch per programari (distància, fill buffers, contaminació).</p>"
   },
-  "version": 2,
+  "version": 3,
   "programs": [
     {
       "name": "BSEARCH",
@@ -1460,7 +1460,7 @@
           "ca": "<p>El <b>Timeline</b> mostra BSEARCH-pf1. Cada PREFETCH s'executa com un LOAD (E), espera un fill buffer si cal (!), i acaba (W, R) <b>sense esperar el seu bloc</b>. Desplega <b>▸ Memòria</b>: <b>P</b> a la fila MM és un bloc demanat per un prefetch.</p><p>Mira els LOAD: encara esperen el seu bloc (<b>:</b>)? Quants cicles, comparat amb la primera iteració?</p>"
         },
         "exploreHint": {
-          "en": "<p>Click a cell of a PREFETCH row and of a LOAD row to read their details; the arrow keys move along the row. When you are done, click here.</p>",
+          "en": "<p>Click a cell of a PREFETCH row and of a LOAD row to read their details; the arrow keys move along the row. When you are done, close this window and click ✔ Continue.</p>",
           "es": "<p>Haz clic en una celda de una fila PREFETCH y de una fila LOAD para leer sus detalles; las flechas del teclado mueven por la fila. Cuando acabes, pulsa aquí.</p>",
           "ca": "<p>Fes clic a una cel·la d'una fila PREFETCH i d'una fila LOAD per llegir-ne els detalls; les fletxes del teclat mouen per la fila. Quan acabis, prem aquí.</p>"
         },

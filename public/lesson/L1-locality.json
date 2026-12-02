@@ -10,7 +10,7 @@
     "es": "<p>Los accesos de cinco programas a la cache, uno a uno y sin tiempo: fallos en frío y de capacidad, localidad espacial y temporal, strides, y una matriz guardada por filas o por columnas.</p>",
     "ca": "<p>Els accessos de cinc programes a la cache, un a un i sense temps: fallades en fred i de capacitat, localitat espacial i temporal, strides, i una matriu desada per files o per columnes.</p>"
   },
-  "version": 15,
+  "version": 16,
   "programs": [
     {
       "name": "Base",
@@ -1097,9 +1097,9 @@
           "ca": "<p>El programa <b>Base</b> suma V[i] i W[i]. El panell <b>Cache</b> mostra els accessos que fa el programa a V i W, un a un:</p><p>&bull; el <b>mapa de memòria</b>, a dalt a l'esquerra: els elements de V i W, amb una marca │ on comença cada bloc;<br>&bull; la <b>cache</b>, a dalt a la dreta: el bloc que desa cada línia, i el seu ordre d'ús (LRU);<br>&bull; la <b>taula d'accessos</b>, a baix: cada accés amb la seva adreça, el seu bloc i el resultat;<br>&bull; la línia damunt del mapa explica l'últim accés.</p>"
         },
         "exploreHint": {
-          "es": "<p>Pulsa el símbolo ⓘ de cada apartado para obtener explicaciones. Para tener el máximo espacio en el panel Cache, pliega el panel del programa (« en la barra entre los paneles).</p><p>Explora la traza de los accesos: avanza y retrocede (▶ ◀), salta al fallo anterior o siguiente (◀F F▶), al principio o al final (⏮ ⏭), reprodúcela (▶▶, a la velocidad que elijas) o mueve el deslizador.</p><p>Prueba las opciones <b>Rejilla</b> y <b>hex</b>, y lee la explicación de cada acceso.</p><p>Cuando acabes, haz clic aquí.</p>",
-          "en": "<p>Click the symbol ⓘ of each part for explanations. To have the most room for the Cache panel, fold the Program panel (« on the bar between the panels).</p><p>Explore the trace of the accesses: step forward and backward (▶ ◀), jump to the previous or next miss (◀F F▶), to the start or the end (⏮ ⏭), play it (▶▶, at the speed you choose) or move the slider.</p><p>Try the options <b>Grid</b> and <b>hex</b>, and read the explanation of each access.</p><p>When you are done, click here.</p>",
-          "ca": "<p>Prem el símbol ⓘ de cada apartat per obtenir explicacions. Per tenir el màxim espai al panell Cache, plega el panell del programa (« a la barra entre els panells).</p><p>Explora la traça dels accessos: avança i retrocedeix (▶ ◀), salta a la fallada anterior o següent (◀F F▶), al principi o al final (⏮ ⏭), reprodueix-la (▶▶, a la velocitat que triïs) o mou el lliscador.</p><p>Prova les opcions <b>Graella</b> i <b>hex</b>, i llegeix l'explicació de cada accés.</p><p>Quan acabis, fes clic aquí.</p>"
+          "es": "<p>Pulsa el símbolo ⓘ de cada apartado para obtener explicaciones. Para tener el máximo espacio en el panel Cache, pliega el panel del programa (« en la barra entre los paneles).</p><p>Explora la traza de los accesos: avanza y retrocede (▶ ◀), salta al fallo anterior o siguiente (◀F F▶), al principio o al final (⏮ ⏭), reprodúcela (▶▶, a la velocidad que elijas) o mueve el deslizador.</p><p>Prueba las opciones <b>Rejilla</b> y <b>hex</b>, y lee la explicación de cada acceso.</p><p>Cuando acabes, cierra esta ventana y pulsa ✔ Continuar.</p>",
+          "en": "<p>Click the symbol ⓘ of each part for explanations. To have the most room for the Cache panel, fold the Program panel (« on the bar between the panels).</p><p>Explore the trace of the accesses: step forward and backward (▶ ◀), jump to the previous or next miss (◀F F▶), to the start or the end (⏮ ⏭), play it (▶▶, at the speed you choose) or move the slider.</p><p>Try the options <b>Grid</b> and <b>hex</b>, and read the explanation of each access.</p><p>When you are done, close this window and click ✔ Continue.</p>",
+          "ca": "<p>Prem el símbol ⓘ de cada apartat per obtenir explicacions. Per tenir el màxim espai al panell Cache, plega el panell del programa (« a la barra entre els panells).</p><p>Explora la traça dels accessos: avança i retrocedeix (▶ ◀), salta a la fallada anterior o següent (◀F F▶), al principi o al final (⏮ ⏭), reprodueix-la (▶▶, a la velocitat que triïs) o mou el lliscador.</p><p>Prova les opcions <b>Graella</b> i <b>hex</b>, i llegeix l'explicació de cada accés.</p><p>Quan acabis, tanca aquesta finestra i prem ✔ Continua.</p>"
         },
         "actions": [
           "revertProcessor",
@@ -1578,9 +1578,9 @@
         ],
         "explore": "required",
         "exploreHint": {
-          "en": "<p>Fold the Program panel (« on the bar between the panels) and go through the accesses (▶, or F▶ from miss to miss). When you are done, click here.</p>",
-          "es": "<p>Pliega el panel del programa (« en la barra entre los paneles) y recorre los accesos (▶, o F▶ de fallo en fallo). Cuando acabes, haz clic aquí.</p>",
-          "ca": "<p>Plega el panell del programa (« a la barra entre els panells) i recorre els accessos (▶, o F▶ de fallada en fallada). Quan acabis, fes clic aquí.</p>"
+          "en": "<p>Fold the Program panel (« on the bar between the panels) and go through the accesses (▶, or F▶ from miss to miss). When you are done, close this window and click ✔ Continue.</p>",
+          "es": "<p>Pliega el panel del programa (« en la barra entre los paneles) y recorre los accesos (▶, o F▶ de fallo en fallo). Cuando acabes, cierra esta ventana y pulsa ✔ Continuar.</p>",
+          "ca": "<p>Plega el panell del programa (« a la barra entre els panells) i recorre els accessos (▶, o F▶ de fallada en fallada). Quan acabis, tanca aquesta finestra i prem ✔ Continua.</p>"
         },
         "cacheStop": {
           "step": 34,

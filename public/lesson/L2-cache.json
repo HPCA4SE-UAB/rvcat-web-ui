@@ -10,7 +10,7 @@
     "es": "<p>Cuatro versiones de un bucle que suma los elementos de un vector (escalar, SIMD y desenrollado con varios acumuladores) en un procesador como el núcleo Golden Cove: latencia y throughput.</p>",
     "ca": "<p>Quatre versions d'un bucle que suma els elements d'un vector (escalar, SIMD i desenrotllat amb diversos acumuladors) en un processador com el nucli Golden Cove: latència i throughput.</p>"
   },
-  "version": 22,
+  "version": 23,
   "programs": [
     {
       "name": "SUM-scalar",
@@ -1346,7 +1346,7 @@
         },
         "explore": "required",
         "exploreHint": {
-          "en": "<p>The <b>Processor</b> panel shows the configuration of GC-base (it cannot be changed in this lesson). Each port shows its types of operations (a click on it, their latencies): check that the columns <b>Latency</b> and <b>Ports</b> of the Program panel (<b>perf</b>) match it: e.g. FLOAT.ADD and VFLOAT.ADD in P1 and P5, the loads in P2 and P3. When you are done, click here.</p>",
+          "en": "<p>The <b>Processor</b> panel shows the configuration of GC-base (it cannot be changed in this lesson). Each port shows its types of operations (a click on it, their latencies): check that the columns <b>Latency</b> and <b>Ports</b> of the Program panel (<b>perf</b>) match it: e.g. FLOAT.ADD and VFLOAT.ADD in P1 and P5, the loads in P2 and P3. When you are done, close this window and click ✔ Continue.</p>",
           "es": "<p>El panel del <b>procesador</b> muestra la configuración de GC-base (en esta lección no se puede cambiar). Cada puerto muestra sus tipos de operación (un clic en él, sus latencias): comprueba que las columnas <b>Latencia</b> y <b>Puertos</b> del panel del programa (<b>perf</b>) coinciden con ella: p. ej., FLOAT.ADD y VFLOAT.ADD en P1 y P5, los loads en P2 y P3. Cuando acabes, pulsa aquí.</p>",
           "ca": "<p>El panell del <b>processador</b> mostra la configuració de GC-base (en aquesta lliçó no es pot canviar). Cada port mostra els seus tipus d'operació (un clic a sobre, les seves latències): comprova que les columnes <b>Latència</b> i <b>Ports</b> del panell del programa (<b>perf</b>) hi coincideixen: p. ex., FLOAT.ADD i VFLOAT.ADD a P1 i P5, els loads a P2 i P3. Quan acabis, prem aquí.</p>"
         },
@@ -1625,7 +1625,7 @@
         },
         "explore": true,
         "exploreHint": {
-          "en": "<p>Scroll down (wheel, or Page Down) to the end of the first call: the last <i>if c go back</i>, the instructions of the wrong path (x) and the first instructions of the second call. Click a cell, or an instruction (the first column), to pin it and read its details; the minimap (the strip at the right) shows the whole timeline: click it to go there. When you are done, click here.</p>",
+          "en": "<p>Scroll down (wheel, or Page Down) to the end of the first call: the last <i>if c go back</i>, the instructions of the wrong path (x) and the first instructions of the second call. Click a cell, or an instruction (the first column), to pin it and read its details; the minimap (the strip at the right) shows the whole timeline: click it to go there. When you are done, close this window and click ✔ Continue.</p>",
           "es": "<p>Baja (rueda, o Av Pág) hasta el final de la primera llamada: el último <i>if c go back</i>, las instrucciones del camino equivocado (x) y las primeras instrucciones de la segunda llamada. Haz clic en una celda, o en una instrucción (la primera columna), para fijarla y leer sus detalles; el minimapa (la franja de la derecha) muestra todo el timeline: haz clic en él para ir allí. Cuando acabes, pulsa aquí.</p>",
           "ca": "<p>Baixa (roda, o Av Pàg) fins al final de la primera crida: l'últim <i>if c go back</i>, les instruccions del camí equivocat (x) i les primeres instruccions de la segona crida. Fes clic en una cel·la, o en una instrucció (la primera columna), per fixar-la i llegir-ne els detalls; el minimapa (la franja de la dreta) mostra tot el timeline: fes-hi clic per anar-hi. Quan acabis, prem aquí.</p>"
         },
@@ -1671,7 +1671,7 @@
         },
         "explore": true,
         "exploreHint": {
-          "en": "<p>Branch penalty 0: scroll down to the end of the first call and compare it with the previous card. When you are done, click here.</p>",
+          "en": "<p>Branch penalty 0: scroll down to the end of the first call and compare it with the previous card. When you are done, close this window and click ✔ Continue.</p>",
           "es": "<p>Penalización del salto 0: baja hasta el final de la primera llamada y compáralo con la tarjeta anterior. Cuando acabes, pulsa aquí.</p>",
           "ca": "<p>Penalització del salt 0: baixa fins al final de la primera crida i compara-ho amb la targeta anterior. Quan acabis, prem aquí.</p>"
         },
@@ -1712,7 +1712,7 @@
         },
         "explore": true,
         "exploreHint": {
-          "en": "<p>Compact view: find where the additions of the second call start while those of the first call have not finished. The second call starts at iteration 100: click near the bottom of the minimap (the strip at the right). When you are done, click here.</p>",
+          "en": "<p>Compact view: find where the additions of the second call start while those of the first call have not finished. The second call starts at iteration 100: click near the bottom of the minimap (the strip at the right). When you are done, close this window and click ✔ Continue.</p>",
           "es": "<p>Vista compacta: busca dónde empiezan las sumas de la segunda llamada cuando las de la primera todavía no han acabado. La segunda llamada empieza en la iteración 100: haz clic cerca del final del minimapa (la franja de la derecha). Cuando acabes, pulsa aquí.</p>",
           "ca": "<p>Vista compacta: busca on comencen les sumes de la segona crida quan les de la primera encara no han acabat. La segona crida comença a la iteració 100: fes clic a prop del final del minimapa (la franja de la dreta). Quan acabis, prem aquí.</p>"
         },
@@ -1968,7 +1968,7 @@
         },
         "explore": true,
         "exploreHint": {
-          "en": "<p>Unfold <b>▸ Memory</b>, <b>▸ Cache</b> and <b>▸ Fill</b>. Click the cells <b>!</b> and <b>:</b> of a LOAD that misses, and the cells of the rows <b>MM</b>, <b>C0</b> and <b>F0</b> in the same cycles, to read their details. The arrow keys (← → ↑ ↓) move along the timeline. When you are done, click here.</p>",
+          "en": "<p>Unfold <b>▸ Memory</b>, <b>▸ Cache</b> and <b>▸ Fill</b>. Click the cells <b>!</b> and <b>:</b> of a LOAD that misses, and the cells of the rows <b>MM</b>, <b>C0</b> and <b>F0</b> in the same cycles, to read their details. The arrow keys (← → ↑ ↓) move along the timeline. When you are done, close this window and click ✔ Continue.</p>",
           "es": "<p>Despliega <b>▸ Memoria</b>, <b>▸ Cache</b> y <b>▸ Fill</b>. Haz clic en las celdas <b>!</b> y <b>:</b> de un LOAD que falla, y en las celdas de las filas <b>MM</b>, <b>C0</b> y <b>F0</b> en los mismos ciclos, para leer sus detalles. Las flechas del teclado (← → ↑ ↓) mueven por el timeline. Cuando acabes, pulsa aquí.</p>",
           "ca": "<p>Desplega <b>▸ Memòria</b>, <b>▸ Cache</b> i <b>▸ Fill</b>. Fes clic a les cel·les <b>!</b> i <b>:</b> d'un LOAD que falla, i a les cel·les de les files <b>MM</b>, <b>C0</b> i <b>F0</b> als mateixos cicles, per llegir-ne els detalls. Les fletxes del teclat (← → ↑ ↓) mouen pel timeline. Quan acabis, prem aquí.</p>"
         },
@@ -2575,7 +2575,7 @@
           "ca": "<p>El <b>Timeline</b> mostra les primeres 40 iteracions. Explora'l amb aquestes preguntes:</p><p>&bull; Baixa fins a la iteració 20 més o menys (Av Pàg), passades les primeres iteracions, i busca un LOAD <i>t0 = V[i]</i> que falli (<b>!</b>). Quan arriba la seva dada (<b>W</b>), i quan s'executa la suma de la mateixa iteració (<b>E</b>)?<br>&bull; A què espera aquesta suma (<b>·</b>): al seu LOAD, o a la suma anterior?<br>&bull; Quantes iteracions hi ha en curs alhora?</p>"
         },
         "exploreHint": {
-          "en": "<p>Around iteration 20 (Page Down), click the cell <b>W</b> of a LOAD that misses, and then a cell <b>·</b> of the addition of the same iteration: the arrows and the panel of details show what it waits for. Use the arrow keys to move along the row. When you are done, click here.</p>",
+          "en": "<p>Around iteration 20 (Page Down), click the cell <b>W</b> of a LOAD that misses, and then a cell <b>·</b> of the addition of the same iteration: the arrows and the panel of details show what it waits for. Use the arrow keys to move along the row. When you are done, close this window and click ✔ Continue.</p>",
           "es": "<p>Hacia la iteración 20 (Av Pág), haz clic en la celda <b>W</b> de un LOAD que falle, y después en una celda <b>·</b> de la suma de la misma iteración: las flechas y el panel de detalles muestran a qué espera. Usa las flechas del teclado para moverte por la fila. Cuando acabes, pulsa aquí.</p>",
           "ca": "<p>Cap a la iteració 20 (Av Pàg), fes clic a la cel·la <b>W</b> d'un LOAD que falli, i després a una cel·la <b>·</b> de la suma de la mateixa iteració: les fletxes i el panell de detalls mostren a què espera. Fes servir les fletxes del teclat per moure't per la fila. Quan acabis, prem aquí.</p>"
         },
@@ -2908,7 +2908,7 @@
           "ca": "<p>Explora el <b>Timeline</b>. Desplega <b>▸ Memòria</b> i després <b>▸ Fill</b>, i mira els fill buffers <b>F0</b> i <b>F1</b> i els LOAD:</p><p>&bull; Quant de temps està ocupat un fill buffer amb cada bloc?<br>&bull; A què esperen els LOAD abans que la seva fallada pugui anar a la MM (<b>f</b>)?<br>&bull; Aleshores, cada quant pot arribar un bloc nou?</p>"
         },
         "exploreHint": {
-          "en": "<p>Unfold <b>▸ Memory</b> and <b>▸ Fill</b>. Click a cell of <b>F0</b> and a cell <b>f</b> of a LOAD to read their details; the arrow keys move along the row. When you are done, click here.</p>",
+          "en": "<p>Unfold <b>▸ Memory</b> and <b>▸ Fill</b>. Click a cell of <b>F0</b> and a cell <b>f</b> of a LOAD to read their details; the arrow keys move along the row. When you are done, close this window and click ✔ Continue.</p>",
           "es": "<p>Despliega <b>▸ Memoria</b> y <b>▸ Fill</b>. Haz clic en una celda de <b>F0</b> y en una celda <b>f</b> de un LOAD para leer sus detalles; las flechas del teclado mueven por la fila. Cuando acabes, pulsa aquí.</p>",
           "ca": "<p>Desplega <b>▸ Memòria</b> i <b>▸ Fill</b>. Fes clic a una cel·la de <b>F0</b> i a una cel·la <b>f</b> d'un LOAD per llegir-ne els detalls; les fletxes del teclat mouen per la fila. Quan acabis, prem aquí.</p>"
         },
@@ -3148,7 +3148,7 @@
           "ca": "<p>Amb 4 fill buffers o més, SUM-simd es queda a 0,83 cicles per suma. Una fallada també necessita una <b>línia de la cache</b>, on s'escriu el seu bloc quan arriba: la línia està ocupada (<b>r</b>) mentre el bloc està en camí.</p><p>El processador té ara <b>8 fill buffers</b>. Explora el <b>Timeline</b>: desplega <b>▸ Memòria</b>, <b>▸ Cache</b> i <b>▸ Fill</b>.</p><p>&bull; Quants fill buffers estan ocupats, i quantes línies estan rebent un bloc?<br>&bull; A què esperen ara els LOAD (<b>!</b>)?<br>&bull; Cada quant rep una línia un bloc nou?</p>"
         },
         "exploreHint": {
-          "en": "<p>Unfold <b>▸ Memory</b>, <b>▸ Cache</b> and <b>▸ Fill</b>. Click a cell <b>!</b> of a LOAD, and the cells of a line (<b>C0</b>) while it receives its block, to read their details; the arrow keys move along the row. When you are done, click here.</p>",
+          "en": "<p>Unfold <b>▸ Memory</b>, <b>▸ Cache</b> and <b>▸ Fill</b>. Click a cell <b>!</b> of a LOAD, and the cells of a line (<b>C0</b>) while it receives its block, to read their details; the arrow keys move along the row. When you are done, close this window and click ✔ Continue.</p>",
           "es": "<p>Despliega <b>▸ Memoria</b>, <b>▸ Cache</b> y <b>▸ Fill</b>. Haz clic en una celda <b>!</b> de un LOAD, y en las celdas de una línea (<b>C0</b>) mientras recibe su bloque, para leer sus detalles; las flechas del teclado mueven por la fila. Cuando acabes, pulsa aquí.</p>",
           "ca": "<p>Desplega <b>▸ Memòria</b>, <b>▸ Cache</b> i <b>▸ Fill</b>. Fes clic a una cel·la <b>!</b> d'un LOAD, i a les cel·les d'una línia (<b>C0</b>) mentre rep el seu bloc, per llegir-ne els detalls; les fletxes del teclat mouen per la fila. Quan acabis, prem aquí.</p>"
         },
@@ -3771,7 +3771,7 @@
           "ca": "<p>El <b>Timeline</b> mostra SUM-scalar amb D = 2. Desplega <b>▸ Memòria</b>, <b>▸ Cache</b> i <b>▸ Fill</b>:</p><p>&bull; A la fila <b>MM</b>, <b>P</b> és un bloc llegit per un prefetch; a les línies de la cache, <b>p</b> és un bloc de prefetch arribant, i <b>P</b> un bloc que ja ha arribat i espera que el facin servir.<br>&bull; Els LOAD dels primers blocs encara fallen (! i :). Quina és la primera iteració el LOAD de la qual encerta? A partir d'aquí, esperen els LOAD la memòria?</p>"
         },
         "exploreHint": {
-          "en": "<p>Unfold <b>▸ Memory</b>, <b>▸ Cache</b> and <b>▸ Fill</b>. Click a cell <b>P</b> of MM and a cell <b>P</b> of a line to read their details; the arrow keys move along the row. When you are done, click here.</p>",
+          "en": "<p>Unfold <b>▸ Memory</b>, <b>▸ Cache</b> and <b>▸ Fill</b>. Click a cell <b>P</b> of MM and a cell <b>P</b> of a line to read their details; the arrow keys move along the row. When you are done, close this window and click ✔ Continue.</p>",
           "es": "<p>Despliega <b>▸ Memoria</b>, <b>▸ Cache</b> y <b>▸ Fill</b>. Haz clic en una celda <b>P</b> de MM y en una celda <b>P</b> de una línea para leer sus detalles; las flechas del teclado mueven por la fila. Cuando acabes, pulsa aquí.</p>",
           "ca": "<p>Desplega <b>▸ Memòria</b>, <b>▸ Cache</b> i <b>▸ Fill</b>. Fes clic a una cel·la <b>P</b> de MM i a una cel·la <b>P</b> d'una línia per llegir-ne els detalls; les fletxes del teclat mouen per la fila. Quan acabis, prem aquí.</p>"
         },

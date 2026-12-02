@@ -25,13 +25,13 @@
     <!-- Tutorial Overlay for Steps -->
     <div v-if="currentTutorial && isActive && !isQuestionStep" class="tutorial-overlay"
          :class="{ 'overlay-takeaway': isTakeaway && !exploring && !demo.running }">
-      <div v-if="exploring && !cacheStopShown" class="explore-done" :class="{ compact: exploreCompact }" :style="explorePlace">
+      <div v-if="exploring && !cacheStopShown" class="explore-done" :class="{ compact: exploreCompact, 'explore-intro': exploreIntro, 'explore-moving': exploreMoving }" :style="explorePlace">
         <div v-if="exploreHint" class="explore-hint">
           <button class="explore-hint-close" data-track="explore-hint-close" @click="exploreHint = false" :title="t('Close')">✕</button>
           <div v-if="currentStep?.exploreHint" class="explore-hint-text" v-html="rt(currentStep.exploreHint)"></div>
-          <div v-else>{{ t('Explore the simulator freely. When you are done, click here to continue the lesson.') }}</div>
+          <div v-else>{{ t('Explore the simulator freely. When you are done, close this window and click ✔ Continue to go on with the lesson.') }}</div>
         </div>
-        <button class="explore-done-btn" id="tutorial-explore-done" @click="exploreDoneClick" @pointerdown="exploreDragStart"
+        <button v-if="!exploreHint" class="explore-done-btn" id="tutorial-explore-done" @click="exploreDoneClick" @pointerdown="exploreDragStart"
                 :title="t('Show the tutorial card again (drag it to move it)')">✔ {{ t('Continue') }}</button>
       </div>
       <div v-if="placing" class="tutorial-acting">⏳ {{ t('The tutorial is acting on the simulator…') }}</div>
@@ -1654,13 +1654,46 @@ const exploreNeeded = computed(() => ['required', 'auto'].includes(currentStep.v
 // While exploring, a click anywhere else closes the hint and makes the button Continue smaller; the
 // button can be dragged to another place (kept for the next explorations)
 const exploreCompact = ref(false)
-const explorePos = ref(null)            // { left, top } (px) of the button, when it was moved
+const explorePos = ref(null)            // { left, top } (px) of the button, once it is placed (or moved)
+const exploreIntro = ref(false)         // the button appears large…
+const exploreMoving = ref(false)        // …and glides to its place, getting smaller
 const explorePlace = computed(() => (explorePos.value ? { left: `${explorePos.value.left}px`, top: `${explorePos.value.top}px`, right: 'auto', bottom: 'auto' } : {}))
 function exploreOutside(e) {
-  if (!exploring.value || e.target?.closest?.('.explore-done')) return
+  if (!exploring.value || !exploreHint.value || e.target?.closest?.('.explore-done')) return
   exploreHint.value = false
-  exploreCompact.value = true
 }
+// When the hint of the exploration closes, the button Continue appears, large, at its usual place
+// (bottom right) and glides to the corner of the window farthest from the panel that the card is about
+// (the one that covers the least of the simulator, among the corners outside that panel), getting smaller
+async function placeExploreButton() {
+  exploreCompact.value = false
+  explorePos.value = null
+  exploreIntro.value = true
+  await nextTick()
+  const box = document.querySelector('.explore-done')
+  if (!box || !exploring.value) { exploreIntro.value = false; return }
+  const start = box.getBoundingClientRect()
+  explorePos.value = { left: start.left, top: start.top }
+  await delay(450)
+  if (!exploring.value) return
+  const step = currentStep.value
+  const ref0 = step ? cardReference(step)?.refRect : null
+  const w = 120, h = 34, m = VIEWPORT_MARGIN
+  const corners = [{ left: m, top: HEADER_HEIGHT + m }, { left: window.innerWidth - w - m, top: HEADER_HEIGHT + m },
+                   { left: m, top: window.innerHeight - h - m }, { left: window.innerWidth - w - m, top: window.innerHeight - h - m }]
+  const obstacles = contentObstacles(null)
+  const cx = ref0 ? (ref0.left + ref0.right) / 2 : window.innerWidth / 2, cy = ref0 ? (ref0.top + ref0.bottom) / 2 : window.innerHeight / 2
+  const inside = (c) => !!ref0 && c.left < ref0.right && c.left + w > ref0.left && c.top < ref0.bottom && c.top + h > ref0.top
+  const best = corners.map(c => ({ ...c, inside: inside(c), covered: coveredArea(obstacles, c.left, c.top, w, h), far: Math.hypot(c.left + w / 2 - cx, c.top + h / 2 - cy) }))
+    .sort((a, b) => (a.inside - b.inside) || (a.covered - b.covered) || (b.far - a.far))[0]
+  exploreMoving.value = true
+  exploreIntro.value = false
+  exploreCompact.value = true
+  explorePos.value = { left: best.left, top: best.top }
+  await delay(1000)
+  exploreMoving.value = false
+}
+watch(exploreHint, (open, before) => { if (exploring.value && before && !open) placeExploreButton() })
 document.addEventListener('pointerdown', exploreOutside, true)
 onUnmounted(() => document.removeEventListener('pointerdown', exploreOutside, true))
 let exploreDragged = false
@@ -1673,8 +1706,8 @@ function exploreDragStart(e) {
   const move = (ev) => {
     if (!exploreDragged && Math.hypot(ev.clientX - x0, ev.clientY - y0) < 5) return
     exploreDragged = true
-    exploreHint.value = false
     exploreCompact.value = true
+    exploreMoving.value = false
     explorePos.value = { left: clamp(ev.clientX - dx, 0, window.innerWidth - btn.width / 2), top: clamp(ev.clientY - dy, HEADER_HEIGHT, window.innerHeight - btn.height / 2) }
   }
   const up = () => { window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up) }
@@ -2699,6 +2732,11 @@ onUnmounted(() => {
   }
   .explore-done-btn:hover { background: #ef6c00; }
   .explore-done.compact .explore-done-btn { padding: 7px 13px; font-size: 0.8rem; }
+  /* the button appears large and glides to its place, getting smaller */
+  .explore-done.explore-moving { transition: left 0.9s cubic-bezier(.45,.05,.3,1), top 0.9s cubic-bezier(.45,.05,.3,1); }
+  .explore-done-btn { transition: padding 0.9s, font-size 0.9s, transform 0.9s; }
+  .explore-done.explore-intro .explore-done-btn { transform: scale(1.6); transform-origin: bottom right; animation: explore-pop 0.45s ease-out; }
+  @keyframes explore-pop { from { transform: scale(0.6); opacity: 0; } to { transform: scale(1.6); opacity: 1; } }
   .explore-done-btn { touch-action: none; }
   @keyframes explore-pulse {
     0%, 100% { box-shadow: 0 0 0 0 rgba(245, 124, 0, 0.6); }
