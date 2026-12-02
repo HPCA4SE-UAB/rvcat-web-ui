@@ -10,7 +10,7 @@
     "es": "<p>Los accesos de cinco programas a la cache, uno a uno y sin tiempo: fallos en frío y de capacidad, localidad espacial y temporal, strides, y una matriz guardada por filas o por columnas.</p>",
     "ca": "<p>Els accessos de cinc programes a la cache, un a un i sense temps: fallades en fred i de capacitat, localitat espacial i temporal, strides, i una matriu desada per files o per columnes.</p>"
   },
-  "version": 12,
+  "version": 15,
   "programs": [
     {
       "name": "Base",
@@ -401,7 +401,7 @@
       "mapWidth": {
         "A": 8
       },
-      "description": "// A: 8×8 floats stored by rows\nvoid mv(float A[8][8], float X[8], float Y[8])\n{\n  for (int i=0; i<8; i++) {   // Rep: one call per row\n    float s = 0;\n    for (int j=0; j<8; j++)\n      s = s + A[i][j] * X[j];\n    Y[i] = s;\n  }\n}",
+      "description": "// A: 8×8 floats stored by rows\nvoid mv(float A[8][8], float X[8], float Y[8])\n{\n  for (int i=0; i<8; i++) {   // outer loop: Rep = 8 in RVCAT\n    float s = 0;\n    for (int j=0; j<8; j++)\n      s = s + A[i][j] * X[j];\n    Y[i] = s;\n  }\n}",
       "declarations": [
         {
           "name": "s",
@@ -626,7 +626,7 @@
       "mapWidth": {
         "A": 8
       },
-      "description": "// A: 8×8 floats stored by columns: A[j][i] is the element (i, j)\nvoid mv(float A[8][8], float X[8], float Y[8])\n{\n  for (int i=0; i<8; i++) {   // Rep: one call per row\n    float s = 0;\n    for (int j=0; j<8; j++)\n      s = s + A[j][i] * X[j];\n    Y[i] = s;\n  }\n}",
+      "description": "// A: 8×8 floats stored by columns: A[j][i] is the element (i, j)\nvoid mv(float A[8][8], float X[8], float Y[8])\n{\n  for (int i=0; i<8; i++) {   // outer loop: Rep = 8 in RVCAT\n    float s = 0;\n    for (int j=0; j<8; j++)\n      s = s + A[j][i] * X[j];\n    Y[i] = s;\n  }\n}",
       "declarations": [
         {
           "name": "s",
@@ -1092,14 +1092,14 @@
           "ca": "El panell Cache"
         },
         "description": {
-          "en": "<p>The program <b>Base</b> adds V[i] and W[i]. The <b>Cache</b> panel shows the accesses done by the program to V and W, one by one:</p><p>&bull; the <b>memory map</b>: the elements of V and W, with a mark │ where each block starts;<br>&bull; the <b>lines</b> of the cache: the block held by each line, and its order of use (LRU);<br>&bull; the <b>table</b>: each access with its address, its block and the result;<br>&bull; the line above the map explains the last access.</p><p>Move with ▶ and ◀ (or the arrow keys) through the accesses.</p>",
-          "es": "<p>El programa <b>Base</b> suma V[i] y W[i]. El panel <b>Cache</b> muestra los accesos que hace el programa a V y W, uno a uno:</p><p>&bull; el <b>mapa de memoria</b>: los elementos de V y W, con una marca │ donde empieza cada bloque;<br>&bull; las <b>líneas</b> de la cache: el bloque que guarda cada línea, y su orden de uso (LRU);<br>&bull; la <b>tabla</b>: cada acceso con su dirección, su bloque y el resultado;<br>&bull; la línea encima del mapa explica el último acceso.</p><p>Muévete con ▶ y ◀ (o las flechas del teclado) por los accesos.</p>",
-          "ca": "<p>El programa <b>Base</b> suma V[i] i W[i]. El panell <b>Cache</b> mostra els accessos que fa el programa a V i W, un a un:</p><p>&bull; el <b>mapa de memòria</b>: els elements de V i W, amb una marca │ on comença cada bloc;<br>&bull; les <b>línies</b> de la cache: el bloc que desa cada línia, i el seu ordre d'ús (LRU);<br>&bull; la <b>taula</b>: cada accés amb la seva adreça, el seu bloc i el resultat;<br>&bull; la línia damunt del mapa explica l'últim accés.</p><p>Mou-te amb ▶ i ◀ (o les fletxes del teclat) pels accessos.</p>"
+          "en": "<p>The program <b>Base</b> adds V[i] and W[i]. The <b>Cache</b> panel shows the accesses done by the program to V and W, one by one:</p><p>&bull; the <b>memory map</b>, at the top left: the elements of V and W, with a mark │ where each block starts;<br>&bull; the <b>cache</b>, at the top right: the block held by each line, and its order of use (LRU);<br>&bull; the <b>table of accesses</b>, at the bottom: each access with its address, its block and the result;<br>&bull; the line above the map explains the last access.</p>",
+          "es": "<p>El programa <b>Base</b> suma V[i] y W[i]. El panel <b>Cache</b> muestra los accesos que hace el programa a V y W, uno a uno:</p><p>&bull; el <b>mapa de memoria</b>, arriba a la izquierda: los elementos de V y W, con una marca │ donde empieza cada bloque;<br>&bull; la <b>cache</b>, arriba a la derecha: el bloque que guarda cada línea, y su orden de uso (LRU);<br>&bull; la <b>tabla de accesos</b>, abajo: cada acceso con su dirección, su bloque y el resultado;<br>&bull; la línea encima del mapa explica el último acceso.</p>",
+          "ca": "<p>El programa <b>Base</b> suma V[i] i W[i]. El panell <b>Cache</b> mostra els accessos que fa el programa a V i W, un a un:</p><p>&bull; el <b>mapa de memòria</b>, a dalt a l'esquerra: els elements de V i W, amb una marca │ on comença cada bloc;<br>&bull; la <b>cache</b>, a dalt a la dreta: el bloc que desa cada línia, i el seu ordre d'ús (LRU);<br>&bull; la <b>taula d'accessos</b>, a baix: cada accés amb la seva adreça, el seu bloc i el resultat;<br>&bull; la línia damunt del mapa explica l'últim accés.</p>"
         },
         "exploreHint": {
-          "en": "<p>Explore the trace of the accesses: step forward and backward (▶ ◀), jump to the previous or next miss (◀F F▶), to the start or the end (⏮ ⏭), play it (▶▶, at the speed you choose) or move the slider. Try also the options <b>Grid</b> and <b>hex</b>, and read the explanation of each access. To have the most room for the Cache panel, fold the Program panel (« on the bar between the panels). When you are done, click here.</p>",
-          "es": "<p>Explora la traza de los accesos: avanza y retrocede (▶ ◀), salta al fallo anterior o siguiente (◀F F▶), al principio o al final (⏮ ⏭), reprodúcela (▶▶, a la velocidad que elijas) o mueve el deslizador. Prueba también las opciones <b>Rejilla</b> y <b>hex</b>, y lee la explicación de cada acceso. Para tener el máximo espacio en el panel Cache, pliega el panel del programa (« en la barra entre los paneles). Cuando acabes, haz clic aquí.</p>",
-          "ca": "<p>Explora la traça dels accessos: avança i retrocedeix (▶ ◀), salta a la fallada anterior o següent (◀F F▶), al principi o al final (⏮ ⏭), reprodueix-la (▶▶, a la velocitat que triïs) o mou el lliscador. Prova també les opcions <b>Graella</b> i <b>hex</b>, i llegeix l'explicació de cada accés. Per tenir el màxim espai al panell Cache, plega el panell del programa (« a la barra entre els panells). Quan acabis, fes clic aquí.</p>"
+          "es": "<p>Pulsa el símbolo ⓘ de cada apartado para obtener explicaciones. Para tener el máximo espacio en el panel Cache, pliega el panel del programa (« en la barra entre los paneles).</p><p>Explora la traza de los accesos: avanza y retrocede (▶ ◀), salta al fallo anterior o siguiente (◀F F▶), al principio o al final (⏮ ⏭), reprodúcela (▶▶, a la velocidad que elijas) o mueve el deslizador.</p><p>Prueba las opciones <b>Rejilla</b> y <b>hex</b>, y lee la explicación de cada acceso.</p><p>Cuando acabes, haz clic aquí.</p>",
+          "en": "<p>Click the symbol ⓘ of each part for explanations. To have the most room for the Cache panel, fold the Program panel (« on the bar between the panels).</p><p>Explore the trace of the accesses: step forward and backward (▶ ◀), jump to the previous or next miss (◀F F▶), to the start or the end (⏮ ⏭), play it (▶▶, at the speed you choose) or move the slider.</p><p>Try the options <b>Grid</b> and <b>hex</b>, and read the explanation of each access.</p><p>When you are done, click here.</p>",
+          "ca": "<p>Prem el símbol ⓘ de cada apartat per obtenir explicacions. Per tenir el màxim espai al panell Cache, plega el panell del programa (« a la barra entre els panells).</p><p>Explora la traça dels accessos: avança i retrocedeix (▶ ◀), salta a la fallada anterior o següent (◀F F▶), al principi o al final (⏮ ⏭), reprodueix-la (▶▶, a la velocitat que triïs) o mou el lliscador.</p><p>Prova les opcions <b>Graella</b> i <b>hex</b>, i llegeix l'explicació de cada accés.</p><p>Quan acabis, fes clic aquí.</p>"
         },
         "actions": [
           "revertProcessor",
@@ -1420,9 +1420,9 @@
           "ca": "Tornar a fer servir les dades"
         },
         "questionText": {
-          "en": "<p>Now the function is called twice (<b>Rep = 2</b>) with the same vectors: the second call reads again the 16 blocks of the first one. The cache has 4 lines again.</p><p>Will the second call find its blocks in the cache? Use F▶ to jump from miss to miss, and look at the accesses of the second call (in the table, It.(call) ends in (1)). How many <b>capacity misses</b> does Rep = 2 have? What is the <b>smallest number of lines</b> with which the second call would only hit?</p>",
-          "es": "<p>Ahora la función se llama dos veces (<b>Rep = 2</b>) con los mismos vectores: la segunda llamada vuelve a leer los 16 bloques de la primera. La cache vuelve a tener 4 líneas.</p><p>¿Encontrará la segunda llamada sus bloques en la cache? Usa F▶ para saltar de fallo en fallo, y mira los accesos de la segunda llamada (en la tabla, It.(llam.) acaba en (1)). ¿Cuántos <b>fallos de capacidad</b> tiene Rep = 2? ¿Cuál es el <b>número mínimo de líneas</b> con el que la segunda llamada solo acertaría?</p>",
-          "ca": "<p>Ara la funció es crida dues vegades (<b>Rep = 2</b>) amb els mateixos vectors: la segona crida torna a llegir els 16 blocs de la primera. La cache torna a tenir 4 línies.</p><p>Trobarà la segona crida els seus blocs a la cache? Fes servir F▶ per saltar de fallada en fallada, i mira els accessos de la segona crida (a la taula, It.(crida) acaba en (1)). Quantes <b>fallades de capacitat</b> té Rep = 2? Quin és el <b>nombre mínim de línies</b> amb què la segona crida només encertaria?</p>"
+          "en": "<p>Now the function is called twice (<b>Rep = 2</b>) with the same vectors: the second call reads again the 16 blocks of the first one. The cache has 4 lines again.</p><p>Will the second call find its blocks in the cache? Use F▶ to jump from miss to miss, and look at the accesses of the second call (in the table of accesses, It.(rep.) ends in (1)). How many <b>capacity misses</b> does Rep = 2 have? What is the <b>smallest number of lines</b> with which the second call would only hit?</p>",
+          "es": "<p>Ahora la función se llama dos veces (<b>Rep = 2</b>) con los mismos vectores: la segunda llamada vuelve a leer los 16 bloques de la primera. La cache vuelve a tener 4 líneas.</p><p>¿Encontrará la segunda llamada sus bloques en la cache? Usa F▶ para saltar de fallo en fallo, y mira los accesos de la segunda llamada (en la tabla de accesos, It.(rep.) acaba en (1)). ¿Cuántos <b>fallos de capacidad</b> tiene Rep = 2? ¿Cuál es el <b>número mínimo de líneas</b> con el que la segunda llamada solo acertaría?</p>",
+          "ca": "<p>Ara la funció es crida dues vegades (<b>Rep = 2</b>) amb els mateixos vectors: la segona crida torna a llegir els 16 blocs de la primera. La cache torna a tenir 4 línies.</p><p>Trobarà la segona crida els seus blocs a la cache? Fes servir F▶ per saltar de fallada en fallada, i mira els accessos de la segona crida (a la taula d'accessos, It.(rep.) acaba en (1)). Quantes <b>fallades de capacitat</b> té Rep = 2? Quin és el <b>nombre mínim de línies</b> amb què la segona crida només encertaria?</p>"
         },
         "numericFields": [
           {
@@ -1591,9 +1591,9 @@
             "ca": "Un bloc modificat torna a la memòria"
           },
           "text": {
-            "en": "<p>Access 34 (W[16] = t) misses, and the line it needs holds B8 (W[0]–W[7]), a <b>modified</b> block: before it is replaced, it is written back to main memory. This is the first <b>update of main memory</b>. Three places of the Cache panel tell it (they blink):</p><p>&bull; the line above the map, with its badge <b>✎ → MM: B8</b>;<br>&bull; the table of accesses (below): the column <b>Evicted</b> shows <b>B8 ✎</b>;<br>&bull; the counter <b>MM updates</b>, above the table of the cache.</p>",
-            "es": "<p>El acceso 34 (W[16] = t) falla, y la línea que necesita guarda B8 (W[0]–W[7]), un bloque <b>modificado</b>: antes de reemplazarlo, se escribe en la memoria principal. Es la primera <b>actualización de la memoria principal</b>. Tres lugares del panel Cache lo indican (parpadean):</p><p>&bull; la línea encima del mapa, con su distintivo <b>✎ → MM: B8</b>;<br>&bull; la tabla de accesos (abajo): la columna <b>Expulsado</b> muestra <b>B8 ✎</b>;<br>&bull; el contador <b>Actualizaciones de MM</b>, encima de la tabla de la cache.</p>",
-            "ca": "<p>L'accés 34 (W[16] = t) falla, i la línia que necessita desa B8 (W[0]–W[7]), un bloc <b>modificat</b>: abans de reemplaçar-lo, s'escriu a la memòria principal. És la primera <b>actualització de la memòria principal</b>. Tres llocs del panell Cache ho indiquen (parpellegen):</p><p>&bull; la línia damunt del mapa, amb el distintiu <b>✎ → MM: B8</b>;<br>&bull; la taula d'accessos (a sota): la columna <b>Expulsat</b> mostra <b>B8 ✎</b>;<br>&bull; el comptador <b>Actualitzacions de MM</b>, damunt de la taula de la cache.</p>"
+            "en": "<p>Access 34 (W[16] = t) misses, and the line it needs holds B8 (W[0]–W[7]), a <b>modified</b> block: before it is replaced, it is written back to main memory. This is the first <b>update of main memory</b>. Three places of the Cache panel tell it (they blink):</p><p>&bull; the line above the map, with its badge <b>✎ → MM: B8</b>;<br>&bull; the table of accesses (below): the column <b>Evicted</b> shows <b>B8 ✎</b>;<br>&bull; the counter <b>MM updates</b>, above the cache (at the top right).</p>",
+            "es": "<p>El acceso 34 (W[16] = t) falla, y la línea que necesita guarda B8 (W[0]–W[7]), un bloque <b>modificado</b>: antes de reemplazarlo, se escribe en la memoria principal. Es la primera <b>actualización de la memoria principal</b>. Tres lugares del panel Cache lo indican (parpadean):</p><p>&bull; la línea encima del mapa, con su distintivo <b>✎ → MM: B8</b>;<br>&bull; la tabla de accesos (abajo): la columna <b>Expulsado</b> muestra <b>B8 ✎</b>;<br>&bull; el contador <b>Actualizaciones de MM</b>, encima de la cache (arriba a la derecha).</p>",
+            "ca": "<p>L'accés 34 (W[16] = t) falla, i la línia que necessita desa B8 (W[0]–W[7]), un bloc <b>modificat</b>: abans de reemplaçar-lo, s'escriu a la memòria principal. És la primera <b>actualització de la memòria principal</b>. Tres llocs del panell Cache ho indiquen (parpellegen):</p><p>&bull; la línia damunt del mapa, amb el distintiu <b>✎ → MM: B8</b>;<br>&bull; la taula d'accessos (a sota): la columna <b>Expulsat</b> mostra <b>B8 ✎</b>;<br>&bull; el comptador <b>Actualitzacions de MM</b>, damunt de la cache (a dalt a la dreta).</p>"
           }
         }
       },
@@ -1887,9 +1887,9 @@
           "ca": "Una matriu per un vector"
         },
         "questionText": {
-          "en": "<p><b>MV-rows</b> computes Y = A·X with an 8×8 matrix A of floats. The inner loop (j) computes one element of Y: it walks through <b>a row of A</b> and through X. The outer loop (i) is simulated with <b>Rep = 8</b>: each call is one row i, and A advances 8 elements (a row) from one call to the next; after each call, the block of instructions 6–10 writes Y[i] and goes on with the outer loop.</p><p>A is stored <b>by rows</b>: a row has 8 contiguous floats, exactly one block. In the map, each row of A is one row of the drawing.</p><p>How many <b>misses</b> are there in the accesses to A? And in the accesses to X, and to Y? How many blocks are <b>written back</b> to main memory during the program?</p><p>Try to answer without looking at the Cache panel; if your first answer is wrong, use the panel to find the answer.</p>",
-          "es": "<p><b>MV-rows</b> calcula Y = A·X con una matriz A de 8×8 floats. El bucle interno (j) calcula un elemento de Y: recorre <b>una fila de A</b> y X. El bucle externo (i) se simula con <b>Rep = 8</b>: cada llamada es una fila i, y A avanza 8 elementos (una fila) de una llamada a la siguiente; después de cada llamada, el bloque de las instrucciones 6–10 escribe Y[i] y sigue con el bucle externo.</p><p>A está guardada <b>por filas</b>: una fila son 8 floats contiguos, justo un bloque. En el mapa, cada fila de A es una fila del dibujo.</p><p>¿Cuántos <b>fallos</b> hay en los accesos a A? ¿Y en los accesos a X, y a Y? ¿Cuántos bloques se <b>escriben</b> en la memoria principal durante el programa?</p><p>Intenta responder sin mirar el panel Cache; si tu primera respuesta es errónea, usa el panel para encontrar la respuesta.</p>",
-          "ca": "<p><b>MV-rows</b> calcula Y = A·X amb una matriu A de 8×8 floats. El bucle intern (j) calcula un element de Y: recorre <b>una fila d'A</b> i X. El bucle extern (i) se simula amb <b>Rep = 8</b>: cada crida és una fila i, i A avança 8 elements (una fila) d'una crida a la següent; després de cada crida, el bloc de les instruccions 6–10 escriu Y[i] i continua amb el bucle extern.</p><p>A està desada <b>per files</b>: una fila són 8 floats contigus, just un bloc. Al mapa, cada fila d'A és una fila del dibuix.</p><p>Quantes <b>fallades</b> hi ha als accessos a A? I als accessos a X, i a Y? Quants blocs s'<b>escriuen</b> a la memòria principal durant el programa?</p><p>Intenta respondre sense mirar el panell Cache; si la teva primera resposta és errònia, fes servir el panell per trobar la resposta.</p>"
+          "en": "<p><b>MV-rows</b> computes Y = A·X with an 8×8 matrix A of floats, with two nested loops. The inner loop (j) computes one element of Y: it walks through <b>a row of A</b> and through X. Each iteration of the outer loop (i) is one row: A advances 8 elements (a row) from one iteration to the next, and after the inner loop, instructions 6–10 write Y[i] and go on with the outer loop. (RVCAT repeats the inner loop with <b>Rep = 8</b>: in the table of accesses, the number in parentheses is the iteration of the outer loop.)</p><p>A is stored <b>by rows</b>: a row has 8 contiguous floats, exactly one block. In the map, each row of A is one row of the drawing.</p><p>How many <b>misses</b> are there in the accesses to A? And in the accesses to X, and to Y? How many blocks are <b>written back</b> to main memory during the program?</p><p>Try to answer without looking at the Cache panel; if your first answer is wrong, use the panel to find the answer.</p>",
+          "es": "<p><b>MV-rows</b> calcula Y = A·X con una matriz A de 8×8 floats, con dos bucles anidados. El bucle interno (j) calcula un elemento de Y: recorre <b>una fila de A</b> y X. Cada iteración del bucle externo (i) es una fila: A avanza 8 elementos (una fila) de una iteración a la siguiente, y después del bucle interno, las instrucciones 6–10 escriben Y[i] y siguen con el bucle externo. (RVCAT repite el bucle interno con <b>Rep = 8</b>: en la tabla de accesos, el número entre paréntesis es la iteración del bucle externo.)</p><p>A está guardada <b>por filas</b>: una fila son 8 floats contiguos, justo un bloque. En el mapa, cada fila de A es una fila del dibujo.</p><p>¿Cuántos <b>fallos</b> hay en los accesos a A? ¿Y en los accesos a X, y a Y? ¿Cuántos bloques se <b>escriben</b> en la memoria principal durante el programa?</p><p>Intenta responder sin mirar el panel Cache; si tu primera respuesta es errónea, usa el panel para encontrar la respuesta.</p>",
+          "ca": "<p><b>MV-rows</b> calcula Y = A·X amb una matriu A de 8×8 floats, amb dos bucles niats. El bucle intern (j) calcula un element de Y: recorre <b>una fila d'A</b> i X. Cada iteració del bucle extern (i) és una fila: A avança 8 elements (una fila) d'una iteració a la següent, i després del bucle intern, les instruccions 6–10 escriuen Y[i] i continuen amb el bucle extern. (RVCAT repeteix el bucle intern amb <b>Rep = 8</b>: a la taula d'accessos, el número entre parèntesis és la iteració del bucle extern.)</p><p>A està desada <b>per files</b>: una fila són 8 floats contigus, just un bloc. Al mapa, cada fila d'A és una fila del dibuix.</p><p>Quantes <b>fallades</b> hi ha als accessos a A? I als accessos a X, i a Y? Quants blocs s'<b>escriuen</b> a la memòria principal durant el programa?</p><p>Intenta respondre sense mirar el panell Cache; si la teva primera resposta és errònia, fes servir el panell per trobar la resposta.</p>"
         },
         "numericFields": [
           {
@@ -1930,9 +1930,9 @@
               "ca": "fallades"
             },
             "correct": {
-              "en": "Right: 1. X has 8 floats, one block: it misses once, and it is used again in every call, so it stays in the cache.",
-              "es": "Correcto: 1. X tiene 8 floats, un bloque: falla una vez, y se vuelve a usar en cada llamada, así que se queda en la cache.",
-              "ca": "Correcte: 1. X té 8 floats, un bloc: falla una vegada, i es torna a fer servir a cada crida, així que es queda a la cache."
+              "en": "Right: 1. X has 8 floats, one block: it misses once, and it is used again in every iteration of the outer loop, so it stays in the cache.",
+              "es": "Correcto: 1. X tiene 8 floats, un bloque: falla una vez, y se vuelve a usar en cada iteración del bucle externo, así que se queda en la cache.",
+              "ca": "Correcte: 1. X té 8 floats, un bloc: falla una vegada, i es torna a fer servir a cada iteració del bucle extern, així que es queda a la cache."
             },
             "wrong": {
               "en": "Click Σ (the first control of the Cache panel), and read the row of x = X[j] in the table of instructions.",
@@ -1983,17 +1983,17 @@
               "ca": "Correcte: cap. Els STORE de Y[i] modifiquen B9, el bloc d'Y, però B9 no s'expulsa mai durant el programa: es queda a la cache, marcat com a modificat (M). S'escriurà a la memòria principal més tard, quan el processador continuï executant altres instruccions els accessos de les quals reemplacin B9."
             },
             "wrong": {
-              "en": "Look at the counter MM updates (above the table of the cache) at the end of the program, and at the column M of the cache.",
-              "es": "Mira el contador Actualizaciones de MM (encima de la tabla de la cache) al final del programa, y la columna M de la cache.",
-              "ca": "Mira el comptador Actualitzacions de MM (damunt de la taula de la cache) al final del programa, i la columna M de la cache."
+              "en": "Look at the counter MM updates (above the cache) at the end of the program, and at the column M of the cache.",
+              "es": "Mira el contador Actualizaciones de MM (encima de la cache) al final del programa, y la columna M de la cache.",
+              "ca": "Mira el comptador Actualitzacions de MM (damunt de la cache) al final del programa, i la columna M de la cache."
             }
           }
         ],
         "help": {
           "hint": {
-            "en": "How many blocks does A have? Is any block of A used in two different calls?",
-            "es": "¿Cuántos bloques tiene A? ¿Se usa algún bloque de A en dos llamadas distintas?",
-            "ca": "Quants blocs té A? Es fa servir algun bloc d'A en dues crides diferents?"
+            "en": "How many blocks does A have? Is any block of A used in two different iterations of the outer loop?",
+            "es": "¿Cuántos bloques tiene A? ¿Se usa algún bloque de A en dos iteraciones distintas del bucle externo?",
+            "ca": "Quants blocs té A? Es fa servir algun bloc d'A en dues iteracions diferents del bucle extern?"
           },
           "show": {
             "text": {
@@ -2081,9 +2081,9 @@
               "ca": "fallades"
             },
             "correct": {
-              "en": "Right: 63. 56 of A: every access to A after the first call misses, since each call uses the 8 blocks of A again (one element of each), but 4 lines cannot keep them from one call to the next. And 7 of Y: its block is evicted in every call (and, modified, written back to memory).",
-              "es": "Correcto: 63. 56 de A: todos los accesos a A después de la primera llamada fallan, porque cada llamada vuelve a usar los 8 bloques de A (un elemento de cada uno), pero 4 líneas no pueden guardarlos de una llamada a la siguiente. Y 7 de Y: su bloque se expulsa en cada llamada (y, modificado, se escribe en la memoria).",
-              "ca": "Correcte: 63. 56 d'A: tots els accessos a A després de la primera crida fallen, perquè cada crida torna a fer servir els 8 blocs d'A (un element de cadascun), però 4 línies no els poden desar d'una crida a la següent. I 7 d'Y: el seu bloc s'expulsa a cada crida (i, modificat, s'escriu a la memòria)."
+              "en": "Right: 63. 56 of A: every access to A after the first iteration of the outer loop misses, since each iteration uses the 8 blocks of A again (one element of each), but 4 lines cannot keep them from one iteration to the next. And 7 of Y: its block is evicted in every iteration (and, modified, written back to memory).",
+              "es": "Correcto: 63. 56 de A: todos los accesos a A después de la primera iteración del bucle externo fallan, porque cada iteración vuelve a usar los 8 bloques de A (un elemento de cada uno), pero 4 líneas no pueden guardarlos de una iteración a la siguiente. Y 7 de Y: su bloque se expulsa en cada iteración (y, modificado, se escribe en la memoria).",
+              "ca": "Correcte: 63. 56 d'A: tots els accessos a A després de la primera iteració del bucle extern fallen, perquè cada iteració torna a fer servir els 8 blocs d'A (un element de cadascun), però 4 línies no els poden desar d'una iteració a la següent. I 7 d'Y: el seu bloc s'expulsa a cada iteració (i, modificat, s'escriu a la memòria)."
             },
             "wrong": {
               "en": "Click Σ (the first control of the Cache panel): it shows the totals of the whole program.",
@@ -2094,9 +2094,9 @@
         ],
         "help": {
           "hint": {
-            "en": "The second call reads A[1], A[9], A[17]...: the same 8 blocks as the first call. Are they still in the cache?",
-            "es": "La segunda llamada lee A[1], A[9], A[17]...: los mismos 8 bloques que la primera llamada. ¿Siguen en la cache?",
-            "ca": "La segona crida llegeix A[1], A[9], A[17]...: els mateixos 8 blocs que la primera crida. Són encara a la cache?"
+            "en": "The second iteration of the outer loop reads A[1], A[9], A[17]...: the same 8 blocks as the first one. Are they still in the cache?",
+            "es": "La segunda iteración del bucle externo lee A[1], A[9], A[17]...: los mismos 8 bloques que la primera. ¿Siguen en la cache?",
+            "ca": "La segona iteració del bucle extern llegeix A[1], A[9], A[17]...: els mateixos 8 blocs que la primera. Són encara a la cache?"
           },
           "show": {
             "text": {
@@ -2136,18 +2136,15 @@
         ],
         "answerMode": "numbers",
         "answers": [],
-        "allow": [
-          "processor.cache"
-        ],
         "title": {
           "en": "How many lines?",
           "es": "¿Cuántas líneas?",
           "ca": "Quantes línies?"
         },
         "questionText": {
-          "en": "<p>Change the number of lines (click the Memory box of the Processor panel, then Configure the cache…, and change Blocks (the lines)). How many capacity misses are there with <b>9 lines</b>? What is the <b>smallest number of lines</b> without capacity misses?</p>",
-          "es": "<p>Cambia el número de líneas (haz clic en la caja Memoria del panel del procesador, después en Configurar la cache…, y cambia Bloques (las líneas)). ¿Cuántos fallos de capacidad hay con <b>9 líneas</b>? ¿Cuál es el <b>número mínimo de líneas</b> sin fallos de capacidad?</p>",
-          "ca": "<p>Canvia el nombre de línies (fes clic a la caixa Memòria del panell del processador, després a Configura la cache…, i canvia Blocs (les línies)). Quantes fallades de capacitat hi ha amb <b>9 línies</b>? Quin és el <b>nombre mínim de línies</b> sense fallades de capacitat?</p>"
+          "en": "<p>The lesson has changed the cache to <b>9 lines</b>. How many <b>capacity misses</b> does MV-cols have now? What is the <b>smallest number of lines</b> without capacity misses?</p><p>Try to answer without looking at the Cache panel; if your first answer is wrong, use the panel to find the answer.</p>",
+          "es": "<p>La lección ha cambiado la cache a <b>9 líneas</b>. ¿Cuántos <b>fallos de capacidad</b> tiene ahora MV-cols? ¿Cuál es el <b>número mínimo de líneas</b> sin fallos de capacidad?</p><p>Intenta responder sin mirar el panel Cache; si tu primera respuesta es errónea, usa el panel para encontrar la respuesta.</p>",
+          "ca": "<p>La lliçó ha canviat la cache a <b>9 línies</b>. Quantes <b>fallades de capacitat</b> té ara MV-cols? Quin és el <b>nombre mínim de línies</b> sense fallades de capacitat?</p><p>Intenta respondre sense mirar el panell Cache; si la teva primera resposta és errònia, fes servir el panell per trobar la resposta.</p>"
         },
         "numericFields": [
           {
@@ -2193,23 +2190,23 @@
               "ca": "Correcte: 10 línies: els 8 blocs d'A (les 8 columnes), el bloc d'X i el bloc d'Y. Amb una línia menys, el LRU sempre expulsa el bloc que es necessitarà abans: tot o res."
             },
             "wrong": {
-              "en": "Count the blocks that one call uses: those of A, of X and of Y.",
-              "es": "Cuenta los bloques que usa una llamada: los de A, de X y de Y.",
-              "ca": "Compta els blocs que fa servir una crida: els d'A, d'X i d'Y."
+              "en": "Count the blocks that one iteration of the outer loop uses: those of A, of X and of Y.",
+              "es": "Cuenta los bloques que usa una iteración del bucle externo: los de A, de X y de Y.",
+              "ca": "Compta els blocs que fa servir una iteració del bucle extern: els d'A, d'X i d'Y."
             }
           }
         ],
         "help": {
           "hint": {
-            "en": "Count the blocks that one call uses. They must all stay in the cache until the next call.",
-            "es": "Cuenta los bloques que usa una llamada. Tienen que seguir todos en la cache hasta la llamada siguiente.",
-            "ca": "Compta els blocs que fa servir una crida. Han de continuar tots a la cache fins a la crida següent."
+            "en": "Count the blocks that one iteration of the outer loop uses. They must all stay in the cache until the next iteration.",
+            "es": "Cuenta los bloques que usa una iteración del bucle externo. Tienen que seguir todos en la cache hasta la iteración siguiente.",
+            "ca": "Compta els blocs que fa servir una iteració del bucle extern. Han de continuar tots a la cache fins a la iteració següent."
           },
           "show": {
             "text": {
-              "en": "<p>The cache has now 10 lines: look at the capacity misses.</p>",
-              "es": "<p>La cache tiene ahora 10 líneas: mira los fallos de capacidad.</p>",
-              "ca": "<p>La cache té ara 10 línies: mira les fallades de capacitat.</p>"
+              "en": "<p>The lesson has changed the cache to 10 lines: look at the capacity misses.</p>",
+              "es": "<p>La lección ha cambiado la cache a 10 líneas: mira los fallos de capacidad.</p>",
+              "ca": "<p>La lliçó ha canviat la cache a 10 línies: mira les fallades de capacitat.</p>"
             },
             "actions": [
               "setProcessor:nBlocks=10",
@@ -2219,14 +2216,15 @@
           }
         },
         "actions": [
-          "reveal:processor",
           "revertProcessor",
           "selectProgram:MV-cols",
           "setN:8",
           "setRep:8",
           "switchTo:cacheTraceComponent",
           "sidePanel:show",
-          "cacheTrace:grid=off"
+          "cacheTrace:grid=off",
+          "setProcessor:nBlocks=9",
+          "cacheTrace:step=0"
         ],
         "next": [
           "conclusions-cols"
@@ -2249,9 +2247,9 @@
           "ca": "Conclusions"
         },
         "description": {
-          "en": "<p>In the first call every access to A misses: 8 blocks, one per column (<b>cold misses</b>). In the second call they <b>miss again</b>: each call uses the same 8 blocks of A, but 4 lines cannot keep them from one call to the next, and LRU evicts each block just before it is needed (<b>capacity misses</b>). Accesses to X always hit (after the first one), since X is used in every iteration and stays in the cache.</p><p>With <b>10 lines</b> the cache keeps the 8 blocks of A, the block of X and the block of Y: after the first call <b>every access hits</b> (<b>temporal locality</b>). With 9 lines nothing improves: LRU evicts each block just before it is needed again, and the 63 capacity misses remain (all or nothing). The order of the data matters, and so does the size of the cache: by columns, the data used in one call must fit until the next one.</p>",
-          "es": "<p>En la primera llamada todos los accesos a A fallan: 8 bloques, uno por columna (<b>fallos en frío</b>). En la segunda llamada <b>vuelven a fallar</b>: cada llamada usa los mismos 8 bloques de A, pero 4 líneas no pueden guardarlos de una llamada a la siguiente, y LRU expulsa cada bloque justo antes de que se necesite (<b>fallos de capacidad</b>). Los accesos a X siempre aciertan (después del primero), porque X se usa en cada iteración y se queda en la cache.</p><p>Con <b>10 líneas</b> la cache guarda los 8 bloques de A, el bloque de X y el de Y: después de la primera llamada <b>todos los accesos aciertan</b> (<b>localidad temporal</b>). Con 9 líneas no mejora nada: LRU expulsa cada bloque justo antes de que se vuelva a necesitar, y siguen los 63 fallos de capacidad (todo o nada). Importa el orden de los datos, y también el tamaño de la cache: por columnas, los datos usados en una llamada deben caber hasta la siguiente.</p>",
-          "ca": "<p>A la primera crida tots els accessos a A fallen: 8 blocs, un per columna (<b>fallades en fred</b>). A la segona crida <b>tornen a fallar</b>: cada crida fa servir els mateixos 8 blocs d'A, però 4 línies no els poden desar d'una crida a la següent, i LRU expulsa cada bloc just abans que es necessiti (<b>fallades de capacitat</b>). Els accessos a X sempre encerten (després del primer), perquè X es fa servir a cada iteració i es queda a la cache.</p><p>Amb <b>10 línies</b> la cache desa els 8 blocs d'A, el bloc d'X i el d'Y: després de la primera crida <b>tots els accessos encerten</b> (<b>localitat temporal</b>). Amb 9 línies no millora res: LRU expulsa cada bloc just abans que es torni a necessitar, i continuen les 63 fallades de capacitat (tot o res). Importa l'ordre de les dades, i també la mida de la cache: per columnes, les dades usades en una crida han de cabre fins a la següent.</p>"
+          "en": "<p>In the first iteration of the outer loop every access to A misses: 8 blocks, one per column (<b>cold misses</b>). In the second iteration they <b>miss again</b>: each iteration uses the same 8 blocks of A, but 4 lines cannot keep them from one iteration to the next, and LRU evicts each block just before it is needed (<b>capacity misses</b>). Accesses to X always hit (after the first one), since X is used in every iteration and stays in the cache.</p><p>With <b>10 lines</b> the cache keeps the 8 blocks of A, the block of X and the block of Y: after the first iteration of the outer loop <b>every access hits</b> (<b>temporal locality</b>). With 9 lines nothing improves: LRU evicts each block just before it is needed again, and the 63 capacity misses remain (all or nothing). The order of the data matters, and so does the size of the cache: by columns, the data used in one iteration of the outer loop must fit until the next one.</p>",
+          "es": "<p>En la primera iteración del bucle externo todos los accesos a A fallan: 8 bloques, uno por columna (<b>fallos en frío</b>). En la segunda iteración <b>vuelven a fallar</b>: cada iteración usa los mismos 8 bloques de A, pero 4 líneas no pueden guardarlos de una iteración a la siguiente, y LRU expulsa cada bloque justo antes de que se necesite (<b>fallos de capacidad</b>). Los accesos a X siempre aciertan (después del primero), porque X se usa en cada iteración y se queda en la cache.</p><p>Con <b>10 líneas</b> la cache guarda los 8 bloques de A, el bloque de X y el de Y: después de la primera iteración del bucle externo <b>todos los accesos aciertan</b> (<b>localidad temporal</b>). Con 9 líneas no mejora nada: LRU expulsa cada bloque justo antes de que se vuelva a necesitar, y siguen los 63 fallos de capacidad (todo o nada). Importa el orden de los datos, y también el tamaño de la cache: por columnas, los datos usados en una iteración del bucle externo deben caber hasta la siguiente.</p>",
+          "ca": "<p>A la primera iteració del bucle extern tots els accessos a A fallen: 8 blocs, un per columna (<b>fallades en fred</b>). A la segona iteració <b>tornen a fallar</b>: cada iteració fa servir els mateixos 8 blocs d'A, però 4 línies no els poden desar d'una iteració a la següent, i LRU expulsa cada bloc just abans que es necessiti (<b>fallades de capacitat</b>). Els accessos a X sempre encerten (després del primer), perquè X es fa servir a cada iteració i es queda a la cache.</p><p>Amb <b>10 línies</b> la cache desa els 8 blocs d'A, el bloc d'X i el d'Y: després de la primera iteració del bucle extern <b>tots els accessos encerten</b> (<b>localitat temporal</b>). Amb 9 línies no millora res: LRU expulsa cada bloc just abans que es torni a necessitar, i continuen les 63 fallades de capacitat (tot o res). Importa l'ordre de les dades, i també la mida de la cache: per columnes, les dades usades en una iteració del bucle extern han de cabre fins a la següent.</p>"
         },
         "actions": [
           "switchTo:cacheTraceComponent",
@@ -2266,7 +2264,158 @@
             "es": "Volver al contenido",
             "ca": "Tornar al contingut"
           }
-        ]
+        ],
+        "demo": {
+          "label": {
+            "en": "See the animation of the accesses with 10 lines of cache",
+            "es": "Ver animación de los accesos con 10 líneas de cache",
+            "ca": "Veure l'animació dels accessos amb 10 línies de cache"
+          },
+          "steps": [
+            {
+              "do": "actions",
+              "actions": [
+                "revertProcessor",
+                "selectProgram:MV-cols",
+                "setN:8",
+                "setRep:8",
+                "setProcessor:nBlocks=10",
+                "switchTo:cacheTraceComponent",
+                "sidePanel:show",
+                "cacheTrace:grid=off",
+                "cacheTrace:step=0"
+              ]
+            },
+            {
+              "do": "select",
+              "target": "#ct-speed",
+              "value": "4",
+              "cursor": false,
+              "ms": 0
+            },
+            {
+              "do": "wait",
+              "ms": 2200,
+              "say": {
+                "en": "MV-cols with a cache of <b>10 lines</b>.",
+                "es": "MV-cols con una cache de <b>10 líneas</b>.",
+                "ca": "MV-cols amb una cache de <b>10 línies</b>."
+              }
+            },
+            {
+              "do": "click",
+              "target": "#side-panel-toggle",
+              "ms": 1400,
+              "say": {
+                "en": "Fold the side panel: the Cache panel takes the whole width.",
+                "es": "Pliega el panel lateral: el panel Cache ocupa toda la anchura.",
+                "ca": "Plega el panell lateral: el panell Cache ocupa tota l'amplada."
+              }
+            },
+            {
+              "do": "highlight",
+              "target": "#ct-play",
+              "ms": 1600,
+              "say": {
+                "en": "<b>▶▶</b> plays the accesses, one after another.",
+                "es": "<b>▶▶</b> reproduce los accesos, uno tras otro.",
+                "ca": "<b>▶▶</b> reprodueix els accessos, un darrere l'altre."
+              }
+            },
+            {
+              "do": "click",
+              "target": "#ct-play",
+              "ms": 300,
+              "say": {
+                "en": "<b>▶▶</b> plays the accesses, one after another.",
+                "es": "<b>▶▶</b> reproduce los accesos, uno tras otro.",
+                "ca": "<b>▶▶</b> reprodueix els accessos, un darrere l'altre."
+              }
+            },
+            {
+              "do": "wait",
+              "ms": 6000,
+              "say": {
+                "en": "4 accesses per second. In the first iteration of the outer loop, every block of A misses once (cold misses).",
+                "es": "4 accesos por segundo. En la primera iteración del bucle externo, cada bloque de A falla una vez (fallos en frío).",
+                "ca": "4 accessos per segon. A la primera iteració del bucle extern, cada bloc d'A falla una vegada (fallades en fred)."
+              }
+            },
+            {
+              "do": "select",
+              "target": "#ct-speed",
+              "value": "16",
+              "ms": 600,
+              "say": {
+                "en": "Faster: 16 accesses per second.",
+                "es": "Más rápido: 16 accesos por segundo.",
+                "ca": "Més ràpid: 16 accessos per segon."
+              }
+            },
+            {
+              "do": "waitPlay",
+              "ms": 2500,
+              "say": {
+                "en": "From the second iteration, every access hits: the 10 blocks stay in the cache.",
+                "es": "Desde la segunda iteración, todos los accesos aciertan: los 10 bloques se quedan en la cache.",
+                "ca": "Des de la segona iteració, tots els accessos encerten: els 10 blocs es queden a la cache."
+              }
+            },
+            {
+              "do": "click",
+              "target": "#ct-global",
+              "ms": 1200,
+              "say": {
+                "en": "<b>Σ</b>: the totals of the whole program.",
+                "es": "<b>Σ</b>: los totales de todo el programa.",
+                "ca": "<b>Σ</b>: els totals de tot el programa."
+              }
+            },
+            {
+              "do": "highlight",
+              "target": "#ct-total-cold",
+              "ms": 2600,
+              "say": {
+                "en": "<b>10 cold misses</b>: the first use of each block (8 of A, 1 of X and 1 of Y).",
+                "es": "<b>10 fallos en frío</b>: el primer uso de cada bloque (8 de A, 1 de X y 1 de Y).",
+                "ca": "<b>10 fallades en fred</b>: el primer ús de cada bloc (8 d'A, 1 d'X i 1 d'Y)."
+              }
+            },
+            {
+              "do": "highlight",
+              "target": "#ct-total-capacity",
+              "ms": 2600,
+              "say": {
+                "en": "<b>0 capacity misses</b>: the blocks used in one iteration fit until the next one.",
+                "es": "<b>0 fallos de capacidad</b>: los bloques usados en una iteración caben hasta la siguiente.",
+                "ca": "<b>0 fallades de capacitat</b>: els blocs usats en una iteració caben fins a la següent."
+              }
+            },
+            {
+              "do": "highlight",
+              "target": "#ct-total-hits",
+              "ms": 2400,
+              "say": {
+                "en": "<b>126 hits</b> of 136 accesses.",
+                "es": "<b>126 aciertos</b> de 136 accesos.",
+                "ca": "<b>126 encerts</b> de 136 accessos."
+              }
+            },
+            {
+              "do": "highlight",
+              "target": "#ct-miss-rate",
+              "ms": 2600,
+              "say": {
+                "en": "The miss rate: 10 / 136 = 7.4 %. With 4 or 9 lines it was 73 / 136 = 53.7 %.",
+                "es": "La tasa de fallos: 10 / 136 = 7,4 %. Con 4 o 9 líneas era 73 / 136 = 53,7 %.",
+                "ca": "La taxa de fallades: 10 / 136 = 7,4 %. Amb 4 o 9 línies era 73 / 136 = 53,7 %."
+              }
+            }
+          ],
+          "after": [
+            "sidePanel:show"
+          ]
+        }
       },
       {
         "id": "summary",

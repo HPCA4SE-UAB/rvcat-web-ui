@@ -53,6 +53,11 @@ describe('analysis of the records of a lesson', () => {
     expect(x.rage).toEqual([{ target: 'ct-next', bursts: 1, students: 1 }])
   })
 
+  it('lists the comments of the students for the teacher', () => {
+    const C = { lessonId: 'L', studentId: 'c', events: [ev(0, 'session'), ev(1000, 'card', 'q1'), ev(5000, 'comment', 'q1', { kind: 'lesson', text: 'Not clear' }), ev(9000, 'end')] }
+    expect(analyzeLogs([C], lesson).comments).toEqual([{ student: 'c', card: 'q1', kind: 'lesson', text: 'Not clear', t: 5000 }])
+  })
+
   it('writes CSV', () => {
     expect(toCSV([{ a: 1, b: 'x;y' }], [{ key: 'a' }, { key: 'b', label: 'B' }])).toBe('a;B\n1;"x;y"')
   })

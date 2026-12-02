@@ -2,7 +2,8 @@
 // (cards, answers, help, tasks, simulations) and the actions on the interface (clicks and
 // changes on its controls), and, aggregated, where the pointer rests (elements with an id, 300 ms or
 // more), where the student clicks (a grid of 20 × 20 cells per zone of the screen) and the keys used.
-// No position of the pointer is kept, and no text written except the answers.
+// No position of the pointer is kept, and no text written except the answers and the comments that the
+// student adds for the teacher (event comment: kind simulator | lesson, text).
 // The record is kept in localStorage (a reload does not lose it) and the student downloads it as a
 // file (JSON compressed with gzip) to send it to the teacher, with an identifier of their choice.
 import { reactive } from 'vue'
@@ -203,6 +204,7 @@ export function logSummary(data = log) {
     firstRight: questions.filter(c => c.firstRight).length,
     helped: questions.filter(c => c.help.length).length,
     simulations: ev.filter(e => e.type === 'simulate').length,
+    comments: ev.filter(e => e.type === 'comment').map(e => ({ card: e.card ?? null, kind: e.kind, text: e.text, t: e.t })),
     clicks: ev.filter(e => e.type === 'click').length,
   }
 }

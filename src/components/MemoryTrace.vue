@@ -86,13 +86,13 @@
     t('{oper} of array {array}, {size}-byte elements, lanes {lanes}, stride {stride}, offset {c}',
       { oper: col.oper, array: col.array, size: col.size, lanes: col.lanes, stride: col.stride, c: col.constant }) + '\n' +
     t('Advances {n} elements = {b} bytes per iteration', { n: col.lanes * Math.abs(col.stride), b: col.lanes * Math.abs(col.stride) * col.size }) +
-    (view.value?.rep > 1 ? '\n' + t('Advances {n} elements in each call of the loop', { n: col.repStride }) : '') +
+    (view.value?.rep > 1 ? '\n' + t('Advances {n} elements in each repetition of the loop', { n: col.repStride }) : '') +
     (props.rowIssues[col.index] ? `\n\n${props.rowIssues[col.index].text.join('\n')}` : '')
 
-  const callText = (rep) => t('Call {r} of {n}', { r: rep + 1, n: view.value?.rep ?? 1 })
+  const callText = (rep) => t('Repetition {r} of {n}', { r: rep + 1, n: view.value?.rep ?? 1 })
   const blockTitle = (b) =>
     t('Instruction {i}: {text}', { i: b.index, text: props.epilogue[b.index - props.program.length]?.text ?? '' }) + '\n' +
-    t('Accessed once after each call: {elements}, bytes {bytes}', { elements: elementRange(b.array, b.cell), bytes: byteRange(b.cell, false) })
+    t('Accessed once after each repetition: {elements}, bytes {bytes}', { elements: elementRange(b.array, b.cell), bytes: byteRange(b.cell, false) })
 
   const cellTitle = (col, cell, k, rep) =>
     (view.value?.rep > 1 ? callText(rep) + ', ' : '') +
@@ -135,7 +135,7 @@
         </label>
         <span v-if="view && !blocked" class="trace-summary">
           N = {{ view.N }} alg opers · S = {{ view.S }} · {{ view.iterations }} {{ t('iterations') }}<template v-if="view.rep > 1">
-          × {{ view.rep }} {{ t('calls') }} ({{ t('1st and 2nd shown') }})</template>
+          × {{ view.rep }} {{ t('repetitions') }} ({{ t('1st and 2nd shown') }})</template>
         </span>
         <button v-if="view && !blocked" class="trace-copy" id="memory-trace-copy" @click="copyTrace"
                 :title="t('Copy the trace as tab-separated text')">
@@ -191,7 +191,7 @@
                 </tr>
                 <tr v-if="row.callEnd && view.blocks[row.rep]?.length" class="trace-block">
                   <td :colspan="view.columns.length + 1">
-                    {{ t('After the call:') }}
+                    {{ t('After the repetition:') }}
                     <span v-for="b in view.blocks[row.rep]" :key="b.index" class="trace-block-access" :title="blockTitle(b)">
                       #{{ b.index }} {{ b.oper }} <span class="trace-elem">{{ elementRange(b.array, b.cell) }}</span>
                       <span class="trace-bytes">{{ byteRange(b.cell, options.hex) }}</span>

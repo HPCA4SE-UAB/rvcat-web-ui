@@ -105,6 +105,7 @@
   // the card of a lesson can lock the totals (Σ): "lock": ["cacheTotals"]
   const cardLock = (what) => !!simState.lesson && (simState.lessonLock ?? []).includes(what)
   watch(() => opts.speed, () => { if (playing.value) { stop(); play() } })
+  watch(playing, (p) => { simState.cacheTracePlaying = p })        // (for the demos of the cards)
 
   // the initials of hit and miss in the language of the interface (the row Result of the grid)
   const hitKey  = computed(() => t('key: hit'))
@@ -154,6 +155,11 @@
   const resultBadge = (r) => (r === 'hit' ? '✓ ' : '✗ ') + resultUpper(r)
   const isHit = (r) => r === 'hit'
   const elemText = (s) => `${s.array}[${s.elem}]`
+  // the kind of access: R (LOAD), W (STORE), P (PREFETCH: it brings the block, as a LOAD, for a later access)
+  const kindOf = (s) => (s.oper === 'STORE' ? 'W' : s.oper === 'PREFETCH' ? 'P' : 'R')
+  const kindBadge = (s) => ({ W: t('WRITE'), P: t('PREFETCH'), R: t('READ') })[kindOf(s)]
+  const kindTitle = (s) => ({ W: t('A write (STORE): the block becomes modified'), P: t('A prefetch (PREFETCH): it brings the block for a later access'),
+                              R: t('A read (LOAD)') })[kindOf(s)]
 
   // 3: the explanation of the last access
   const message = computed(() => {
@@ -348,8 +354,8 @@
   const showHelp = ref(false)
   const helpPosition = ref({ top: '0%', left: '0%' })
   const subHelp = ref(null)
-  const SUB_HELP = { map: ['help.cacheTrace.map', 'Memory map'], cache: ['help.cacheTrace.cache', 'Lines of the cache'],
-                     accesses: ['help.cacheTrace.accesses', 'Table of the accesses and grid'] }
+  const SUB_HELP = { map: ['help.cacheTrace.map', 'Memory map'], cache: ['help.cacheTrace.cache', 'The cache'],
+                     accesses: ['help.cacheTrace.accesses', 'Table of accesses and grid'] }
   function openSubHelp(k) { showHelp.value = false; subHelp.value = k }
 
   // ---- the sizes of the parts: the height of the upper part (map and cache) and the width of the
@@ -434,8 +440,8 @@
       <span class="info-icon" @click="showHelp = true" :title="t('Show Help')"><img src="/img/info.png" class="info-img"></span>
       <span class="ct-title">{{ t('Cache trace') }}: <strong>{{ proc.name }}</strong></span>
       <span class="ct-model" :title="t('Sequential execution, without time: only the LOADs and STOREs, in program order. The cache is fully associative with LRU replacement.')">
-        <template v-if="hasCache">{{ Number(proc.nBlocks) === 1 ? t('Cache: 1 line of {b} B, LRU · sequential, no time: LOADs and STOREs only', { b: proc.blkSize })
-                                       : t('Cache: {n} lines × blocks of {b} B, fully associative, LRU · sequential, no time: LOADs and STOREs only', { n: proc.nBlocks, b: proc.blkSize }) }}</template>
+        <template v-if="hasCache">{{ Number(proc.nBlocks) === 1 ? t('Cache: 1 line of {b} B, LRU · sequential, no time: LOADs, STOREs and PREFETCHes', { b: proc.blkSize })
+                                       : t('Cache: {n} lines × blocks of {b} B, fully associative, LRU · sequential, no time: LOADs, STOREs and PREFETCHes', { n: proc.nBlocks, b: proc.blkSize }) }}</template>
       </span>
       <button v-if="limited && sideOpen" class="ct-room" id="ct-more-room" @click="foldSide"
               :title="t('The text of this panel is smaller than the size chosen (A+): fold the Processor and Program panels to give it room')">⇤ A+</button>
@@ -461,7 +467,7 @@
         <button id="ct-next-miss" @click="toMiss(1)" :title="t('Next miss')">F▶</button>
         <button id="ct-last" @click="toEnd" :title="t('To the end')">⏭</button>
         <button id="ct-play" class="ct-play" @click="play" :title="t('Play the accesses')">{{ playing ? '⏸' : '▶▶' }}</button>
-        <select v-model.number="opts.speed" @change="enter" :title="t('Accesses per second')"><option v-for="v in [1, 2, 4, 8, 16]" :key="v" :value="v">{{ v }}/s</option></select>
+        <select id="ct-speed" v-model.number="opts.speed" @change="enter" :title="t('Accesses per second')"><option v-for="v in [1, 2, 4, 8, 16]" :key="v" :value="v">{{ v }}/s</option></select>
         <input type="range" class="ct-range" min="0" :max="total" :value="step" @input="enter(); stop(); go(Number($event.target.value))">
         <span class="ct-pos" id="ct-step">{{ t('Access {n} of {t}', { n: shownStep, t: total }) }}</span>
       </div>
@@ -469,8 +475,8 @@
       <!-- 3: the last access (one line) -->
       <div v-if="tracing" class="ct-message" id="ct-message" :class="marked ? (isHit(marked.result) ? 'ct-msg-hit' : 'ct-msg-miss') : ''">
         <span v-if="marked" :key="step" class="ct-badge" id="ct-badge" :class="isHit(marked.result) ? 'ct-badge-hit' : 'ct-badge-miss'">{{ resultBadge(marked.result) }}</span>
-        <span v-if="marked" class="ct-badge ct-badge-rw" :class="marked.oper === 'STORE' ? 'ct-badge-w' : 'ct-badge-r'"
-              :title="marked.oper === 'STORE' ? t('A write (STORE): the block becomes modified') : t('A read (LOAD)')">{{ marked.oper === 'STORE' ? t('WRITE') : t('READ') }}</span>
+        <span v-if="marked" class="ct-badge ct-badge-rw" :class="'ct-badge-' + kindOf(marked).toLowerCase()"
+              :title="kindTitle(marked)">{{ kindBadge(marked) }}</span>
         <span v-if="marked && marked.dirty" :key="'wb' + step" class="ct-badge ct-badge-wb" id="ct-badge-wb"
               :title="t('The block evicted was modified: it is written back to main memory')">✎ → MM: {{ bId(marked.victim) }}</span>
         <button v-show="msgScroll.left" class="ct-msg-arrow" @click="scrollMsg(-1)" :title="t('Scroll the text')">◀</button>
@@ -536,7 +542,7 @@
         <div class="ct-vsplit" id="ct-split-cache" @pointerdown="dragSplit($event, 'cache')" @dblclick="resetSplit('cache')"
              :title="t('Drag to change the width of the table of the cache; double click: automatic')"></div>
         <div class="ct-cache" id="ct-cache" ref="cacheEl" :style="cacheStyle" data-help-area>
-          <span class="info-icon ct-subhelp" @click="openSubHelp('cache')" :title="t('Help: {w}', { w: t('Lines of the cache') })"><img src="/img/info.png" class="info-img"></span>
+          <span class="info-icon ct-subhelp" @click="openSubHelp('cache')" :title="t('Help: {w}', { w: t('The cache') })"><img src="/img/info.png" class="info-img"></span>
           <div class="ct-counters" id="ct-sofar">
             <div>{{ t('Hits') }} <b :class="{ 'ct-zoom': z('count-hit') }">{{ sofar.hit }}</b> · {{ t('cold') }} <b :class="{ 'ct-zoom': z('count-cold') }">{{ sofar.cold }}</b> · {{ t('capacity') }} <b :class="{ 'ct-zoom': z('count-capacity') }">{{ sofar.capacity }}</b></div>
             <div v-if="hasStores" id="ct-sofar-mm" :class="{ 'ct-mm-now': current?.dirty }"
@@ -565,7 +571,7 @@
       <div v-if="tracing" class="ct-hsplit" id="ct-split-top" @pointerdown="dragSplit($event, 'top')" @dblclick="resetSplit('top')"
            :title="t('Drag to change the height of the map and of the table of the cache; double click: automatic')"></div>
       <div v-if="tracing" class="ct-bottom" ref="bottomEl" data-help-area>
-        <span class="info-icon ct-subhelp" @click="openSubHelp('accesses')" :title="t('Help: {w}', { w: t('Table of the accesses and grid') })"><img src="/img/info.png" class="info-img"></span>
+        <span class="info-icon ct-subhelp" @click="openSubHelp('accesses')" :title="t('Help: {w}', { w: t('Table of accesses and grid') })"><img src="/img/info.png" class="info-img"></span>
         <div v-if="showGrid" class="ct-grid" id="ct-grid">
           <table>
             <thead><tr><th>{{ t('Access') }}</th><th v-for="c in gridCols" :key="c.n" :class="{ 'ct-g-now': c.n === step, 'ct-g-now-hit': c.n === step && isHit(c.s.result), 'ct-g-now-miss': c.n === step && !isHit(c.s.result), 'ct-future': c.future }">{{ c.n }}</th></tr>
@@ -579,18 +585,19 @@
         </div>
         <div v-else class="ct-table" id="ct-table" @wheel.prevent="onTableWheel" :title="t('Click a row to go to that access; the wheel moves one access.')">
           <table>
-            <colgroup><col style="width: calc(10ch + 18px)"><col style="width: 6.5ch"><col><col style="width: 12ch"><col style="width: 19ch"><col style="width: 21ch"><col style="width: 7ch"><col style="width: 11ch"></colgroup>
-            <thead><tr><th :title="t('Iteration (call of the loop)')">{{ t('It.(call)') }}</th><th :title="t('R: read (LOAD) · W: write (STORE)')">R/W</th>
-              <th>{{ t('Instruction') }}</th><th>{{ t('Element') }}</th><th>{{ t('Address – block') }}</th>
+            <colgroup><col style="width: calc(10ch + 18px)"><col style="width: 6.5ch"><col><col style="width: 12ch"><col style="width: 10ch"><col style="width: 8ch"><col style="width: 21ch"><col style="width: 7ch"><col style="width: 11ch"></colgroup>
+            <thead><tr><th :title="t('Iteration of the loop and, in parentheses, the repetition (a call of the function, or an iteration of an outer loop)')">{{ t('It.(rep.)') }}</th><th :title="t('R: read (LOAD) · W: write (STORE) · P: prefetch (PREFETCH)')">R/W</th>
+              <th>{{ t('Instruction') }}</th><th>{{ t('Element') }}</th><th>{{ t('Address') }}</th><th>{{ t('Block') }}</th>
               <th>{{ t('Result') }}</th><th>{{ t('Line') }}</th><th :title="t('The block evicted; ✎: it was modified, and it is written back to main memory')">{{ t('Evicted') }}</th></tr></thead>
             <tbody>
               <tr v-for="r in tableRows" :key="r.i" :class="{ 'ct-row-zoom': z('row') && r.i === step - 1, 'ct-row-now': r.i === step - 1, 'ct-row-hit': r.i === step - 1 && isHit(r.s.result), 'ct-row-miss': r.i === step - 1 && !isHit(r.s.result), 'ct-future': r.i >= step }"
                   @click="stop(); go(r.i + 1)" @mouseenter="hoverRow(r.s)" @mouseleave="hoverRow(null)">
                 <td :title="t('access {n}', { n: r.i + 1 })">{{ r.s.k }}({{ r.s.rep }})</td>
-                <td :class="r.s.oper === 'STORE' ? 'ct-w' : 'ct-r'">{{ r.s.oper === 'STORE' ? 'W' : 'R' }}</td>
+                <td :class="'ct-' + kindOf(r.s).toLowerCase()">{{ kindOf(r.s) }}</td>
                 <td class="ct-instr">{{ instrText(r.s.index) }}</td>
                 <td>{{ elemText(r.s) }}</td>
-                <td :title="bText(r.s.block)">{{ addr(r.s.addr) }} – {{ bId(r.s.block) }}</td>
+                <td>{{ addr(r.s.addr) }}</td>
+                <td :title="t('Memory addresses {a} to {b}', { a: blockAddress(r.s.block), b: blockAddress(r.s.block + Number(proc.blkSize) - 1) })">{{ bId(r.s.block) }}</td>
                 <td :class="r.i < step ? 'ct-res-' + r.s.result : ''">{{ r.i < step ? resultText(r.s.result) : '·' }}</td>
                 <td>{{ r.i < step ? 'L' + r.s.line : '' }}</td>
                 <td :class="{ 'ct-evicted-dirty': r.i < step && r.s.dirty }"
@@ -646,6 +653,7 @@
   .ct-badge-rw { animation: none; font-weight: 700; }
   .ct-badge-r { background: #607d8b; }
   .ct-badge-w { background: #ef6c00; }
+  .ct-badge-p { background: #00838f; }
   .ct-badge-wb { background: #6a1b9a; }
   /* the block evicted by the last access: a thick strong lilac rectangle; hatched if it was dirty */
   .ct-cell.ct-vic { border-top: 3px solid #7b1fa2 !important; border-bottom: 3px solid #7b1fa2 !important; opacity: 1; }
@@ -740,7 +748,7 @@
   .ct-table { font-size: 0.85em; overflow-x: auto; overflow-y: hidden; flex: 1 1 0; min-height: 0; }
   .ct-table table { width: 100%; table-layout: fixed; }
   .ct-table td, .ct-table th { overflow: hidden; text-overflow: ellipsis; }
-  .ct-r { color: #455a64; } .ct-w { color: #ef6c00; font-weight: 700; }
+  .ct-r { color: #455a64; } .ct-w { color: #ef6c00; font-weight: 700; } .ct-p { color: #00838f; font-weight: 700; }
   .ct-evicted-dirty { background: #ede7f6; color: #6a1b9a; font-weight: 700; }
   .ct-table th, .ct-table td { border-bottom: 1px solid #eee; padding: 1px 6px; text-align: center; white-space: nowrap; height: 1.45em; }
   .ct-table thead th { background: #eceff1; }

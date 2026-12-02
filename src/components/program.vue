@@ -700,13 +700,13 @@
             S={{ programOptions.stride }}
           </span>
           <span class="iters-label rep-part" id="program-rep-label"
-                :title="t('Rep = calls of the loop (the whole function), 1 - {max}: the simulator runs Rep × N/S iterations, at most {limit} instructions in all.', { max: maxRep, limit: MAX_REP_INSTRUCTIONS.toLocaleString('en-US') }) +
-                        (simState.simulatedProcess?.epilogue?.length ? ' ' + t('After each call, the block of instructions below the loop.') : '')">
+                :title="t('Rep = repetitions of the whole loop (calls of the function, or iterations of an outer loop), 1 - {max}: the simulator runs Rep × N/S iterations, at most {limit} instructions in all.', { max: maxRep, limit: MAX_REP_INSTRUCTIONS.toLocaleString('en-US') }) +
+                        (simState.simulatedProcess?.epilogue?.length ? ' ' + t('After each repetition of the loop, the block of instructions below it.') : '')">
             Rep:
           </span>
           <input type="number" min="1" :max="maxRep" step="1" v-model.lazy.number="repModel"
                  class="rep-input rep-part" id="program-rep" :disabled="cardLocked('Rep')"
-                 :title="cardLocked('Rep') ? lockTitle : t('Calls of the loop (set in the program editor; here, for this session)')" />
+                 :title="cardLocked('Rep') ? lockTitle : t('Repetitions of the loop: calls of the function, or iterations of an outer loop (set in the program editor; here, for this session)')" />
         </div>
       </div>
     </div>
@@ -788,8 +788,8 @@
             <template v-if="epilogue.length">
               <tr class="epilogue-separator">
                 <td :colspan="shownView === 0 ? 5 : 4"
-                    :title="t('These instructions run once after each call of the loop (Rep calls)')">
-                  {{ t('After each call') }}{{ (programOptions.rep ?? 1) > 1 ? ` (×${programOptions.rep})` : '' }}
+                    :title="t('These instructions run once after each repetition of the loop (Rep times): at the end of each call, or in each iteration of the outer loop')">
+                  {{ t('After each repetition') }}{{ (programOptions.rep ?? 1) > 1 ? ` (×${programOptions.rep})` : '' }}
                 </td>
               </tr>
               <tr v-for="(inst, j) in epilogue" :key="'e' + j" class="epilogue-row"

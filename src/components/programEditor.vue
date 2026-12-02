@@ -976,22 +976,22 @@ function snapshotProgram() {
         </div>
       </div>
       <details class="repetitions-section" id="editor-repetitions" :open="editedRep > 1 || editedEpilogue.length > 0">
-        <summary :title="t('Run the whole loop several times (calls of the function), and a block of instructions after each call. help: Repetitions')">
-          {{ t('Repetitions of the loop and block after each call') }}
+        <summary :title="t('Run the whole loop several times (calls of the function, or iterations of an outer loop), and a block of instructions after each repetition. help: Repetitions')">
+          {{ t('Repetitions of the loop and block after each repetition') }}
         </summary>
         <div class="rep-fields">
-          <label :title="t('Calls of the loop: the simulator runs Rep × N/S iterations (at most {limit} instructions in all). The Program panel can change it for a session.', { limit: MAX_REP_INSTRUCTIONS.toLocaleString('en-US') })">
-            {{ t('Calls (Rep):') }}
+          <label :title="t('Repetitions of the loop (calls of the function, or iterations of an outer loop): the simulator runs Rep × N/S iterations (at most {limit} instructions in all). The Program panel can change it for a session.', { limit: MAX_REP_INSTRUCTIONS.toLocaleString('en-US') })">
+            {{ t('Repetitions (Rep):') }}
             <input type="number" min="1" step="1" v-model.number="editedRep" id="editor-rep" class="rep-number" />
           </label>
-          <label :title="t('Independent: a call does not use the results of the previous one (every recurrence starts again), so the processor can overlap them. Not independent: the chains of dependences go on from one call to the next.')">
+          <label :title="t('Independent: a repetition does not use the results of the previous one (every recurrence starts again), so the processor can overlap them. Not independent: the chains of dependences go on from one repetition to the next.')">
             <input type="checkbox" v-model="editedRepIndependent" id="editor-rep-independent" />
-            {{ t('Independent calls (they can overlap)') }}
+            {{ t('Independent repetitions (they can overlap)') }}
           </label>
         </div>
         <div v-if="programArrays.length" class="rep-fields"
-             :title="t('Elements that the accesses to each array advance in each call: 0 = the same data in every call (they can be found in the cache); the size of a row = the next row of a matrix.')">
-          <span>{{ t('Elements that each array advances per call:') }}</span>
+             :title="t('Elements that the accesses to each array advance in each repetition: 0 = the same data in every repetition (they can be found in the cache); the size of a row = the next row of a matrix.')">
+          <span>{{ t('Elements that each array advances per repetition:') }}</span>
           <label v-for="array in programArrays" :key="array">
             {{ array }}
             <input type="number" min="0" step="1" :value="editedRepStrides[array] ?? 0" class="rep-number"
@@ -1002,7 +1002,7 @@ function snapshotProgram() {
           <thead>
             <tr>
               <th style="width: 20px;"> # </th>
-              <th style="width: 400px;"> {{ t('After each call') }} </th>
+              <th style="width: 400px;"> {{ t('After each repetition') }} </th>
               <th> {{ t('Type') }} </th> <th> {{ t('Oper') }} </th> <th> {{ t('Size') }} </th>
               <th> Destin </th> <th> Source1 </th> <th> Source2 </th> <th> Source3 </th> <th> Constant </th>
               <th> {{ t('Actions') }} </th>
@@ -1045,8 +1045,8 @@ function snapshotProgram() {
           </tbody>
         </table>
         <button class="blue-button add-margin" id="editor-add-epilogue" @click="addEpilogue(editedEpilogue.length)"
-                :title="t('Add an instruction to the block executed once after each call of the loop')">
-          {{ t('+ instruction after each call') }}
+                :title="t('Add an instruction to the block executed once after each repetition of the loop')">
+          {{ t('+ instruction after each repetition') }}
         </button>
         <div v-for="(issue, k) in epilogueIssues" :key="'ep' + k" class="coherence-error">✖ {{ issue }}</div>
       </details>

@@ -1,5 +1,17 @@
 <template>
   <div class="tutorial-system">
+    <!-- A demo running: a shield (the student does not act meanwhile), the large cursor, its caption, Stop -->
+    <Teleport to="body">
+      <template v-if="demo.running">
+        <div class="demo-shield" @pointerdown.prevent.stop @click.prevent.stop></div>
+        <div class="demo-cursor" :class="{ pressing: demo.pressing }" :style="{ left: demo.x + 'px', top: demo.y + 'px' }">
+          <svg viewBox="0 0 32 32" width="46" height="46"><path d="M5 2 L5 26 L11 20 L15 29 L19 27 L15 18 L23 18 Z" fill="#fff" stroke="#1a1a1a" stroke-width="2" stroke-linejoin="round"/></svg>
+          <span class="demo-ripple"></span>
+        </div>
+        <div v-if="demo.caption" class="demo-caption" :style="demoCaptionStyle" v-html="demo.caption"></div>
+        <button class="demo-stop" id="tutorial-demo-stop" @click="stopDemo">⏹ {{ t('Stop the animation') }}</button>
+      </template>
+    </Teleport>
     <!-- A stop of the card at an access of the Cache panel ("cacheStop"): a message to read before going on -->
     <Teleport to="body">
       <div v-if="cacheStopShown" class="cache-stop-backdrop" @click.self="flashCacheStop">
@@ -12,7 +24,7 @@
     </Teleport>
     <!-- Tutorial Overlay for Steps -->
     <div v-if="currentTutorial && isActive && !isQuestionStep" class="tutorial-overlay"
-         :class="{ 'overlay-takeaway': isTakeaway && !exploring }">
+         :class="{ 'overlay-takeaway': isTakeaway && !exploring && !demo.running }">
       <div v-if="exploring && !cacheStopShown" class="explore-done" :class="{ compact: exploreCompact }" :style="explorePlace">
         <div v-if="exploreHint" class="explore-hint">
           <button class="explore-hint-close" data-track="explore-hint-close" @click="exploreHint = false" :title="t('Close')">✕</button>
@@ -25,7 +37,7 @@
       <div v-if="placing" class="tutorial-acting">⏳ {{ t('The tutorial is acting on the simulator…') }}</div>
       <!-- Tooltip -->
       <div class="tutorial-tooltip" ref="contentRef"
-        :class="{ 'tooltip-hidden': measuring || placing || exploring, 'card-takeaway': isTakeaway }"
+        :class="{ 'tooltip-hidden': measuring || placing || exploring || demo.running, 'card-takeaway': isTakeaway }"
         :style="tooltipStyle">
         <div class="tutorial-header" ref="headerRef">
           <span v-if="isTakeaway" class="takeaway-badge">★ {{ t('Takeaway') }}</span>
@@ -40,6 +52,8 @@
           <div v-if="currentStep?.todoDescription && !validationMet && !taskState.solved" class="step-description step-todo-description"
                v-html="rt(currentStep.todoDescription)"></div>
           <!-- second part of the card, shown when its validation is met (e.g. the results of the simulation) -->
+          <!-- a demo of the card ("demo"): an animation on the simulator, with a large cursor -->
+          <button v-if="currentStep?.demo" class="tutorial-btn card-demo" id="tutorial-demo" :disabled="demo.running" @click="startDemo">🎬 {{ rt(currentStep.demo.label) }}</button>
           <!-- the contents of the lesson ("contents"): its parts, one after the other -->
           <ol v-if="contents" class="card-contents" id="tutorial-contents">
             <li v-for="(p, k) in contents.parts" :key="k" :class="{ done: p.done, now: k === contents.next }">
@@ -1490,6 +1504,109 @@ function restoreAnswer() {
   questionAnswered.value = true
 }
 
+// DEMO of a card: "demo": { "label", "steps": [...], "after": [actions] }. The card hides, a large cursor
+// moves over the simulator and acts on it, with a caption; the student only watches (Stop ends it).
+// Steps: { "do": "actions", "actions" } | { "do": "click", "target" } | { "do": "highlight", "target", "ms" }
+// | { "do": "select", "target", "value", "cursor": false } | { "do": "wait", "ms" } | { "do": "waitPlay" }
+// (until the Cache panel stops playing); each step can have "say" (the caption) and "ms" (a pause after it)
+const demo = reactive({ running: false, x: 0, y: 0, pressing: false, caption: '' })
+let demoStopped = false
+const demoMarked = new Set()
+const demoCaptionStyle = computed(() => {
+  const w = 380
+  const left = Math.min(window.innerWidth - w - 12, demo.x + 34), top = Math.min(window.innerHeight - 120, demo.y + 34)
+  return { left: `${Math.max(12, left)}px`, top: `${Math.max(HEADER_HEIGHT, top)}px`, maxWidth: `${w}px` }
+})
+async function demoSleep(ms) {
+  const end = performance.now() + ms
+  while (performance.now() < end) {
+    if (demoStopped) throw new Error('demo stopped')
+    await delay(Math.min(100, end - performance.now()))
+  }
+  if (demoStopped) throw new Error('demo stopped')
+}
+async function demoElement(selector, ms = 4000) {
+  const end = performance.now() + ms
+  for (;;) {
+    let el = null
+    try { el = [...document.querySelectorAll(selector)].find(e => e.getClientRects().length > 0) ?? null } catch { return null }
+    if (el || performance.now() > end) return el
+    await demoSleep(100)
+  }
+}
+async function demoMove(selector) {
+  const el = await demoElement(selector)
+  if (!el) return null
+  const r = el.getBoundingClientRect()
+  demo.x = r.left + r.width / 2
+  demo.y = r.top + r.height / 2
+  await demoSleep(850)
+  return el
+}
+function demoMark(selector, on) {
+  let els = []
+  try { els = [...document.querySelectorAll(selector)] } catch { return }
+  for (const el of els) {
+    el.classList.toggle('demo-mark', on)
+    if (on) demoMarked.add(el); else demoMarked.delete(el)
+  }
+}
+async function demoPress() { demo.pressing = true; await demoSleep(220); demo.pressing = false }
+async function startDemo() {
+  const step = currentStep.value, d = step?.demo
+  if (!d || demo.running) return
+  demoStopped = false
+  demo.x = window.innerWidth / 2; demo.y = window.innerHeight / 2; demo.caption = ''
+  demo.running = true
+  logRecord('demo', { start: true })
+  let finished = false
+  try {
+    for (const s of d.steps ?? []) {
+      demo.caption = s.say ? rt(s.say) : ''
+      if (s.do === 'actions') await runCardActions(s.actions)
+      else if (s.do === 'click') {
+        const el = await demoMove(s.target)
+        if (el) { await demoPress(); el.click() }
+      } else if (s.do === 'highlight') {
+        if (s.cursor !== false) await demoMove(s.target)
+        demoMark(s.target, true)
+        await demoSleep(s.ms ?? 1500)
+        demoMark(s.target, false)
+        continue
+      } else if (s.do === 'select') {
+        const el = s.cursor === false ? await demoElement(s.target) : await demoMove(s.target)
+        if (el) {
+          if (s.cursor !== false) await demoPress()
+          el.value = String(s.value)
+          el.dispatchEvent(new Event('change', { bubbles: true }))
+        }
+      } else if (s.do === 'waitPlay') {
+        const end = performance.now() + (s.max ?? 60000)
+        await demoSleep(300)
+        while (simState.cacheTracePlaying && performance.now() < end) await demoSleep(200)
+      } else if (s.do === 'wait') { await demoSleep(s.ms ?? 1000); continue }
+      await demoSleep(s.ms ?? 500)
+    }
+    finished = true
+  } catch { /* stopped */ } finally {
+    for (const el of [...demoMarked]) el.classList.remove('demo-mark')
+    demoMarked.clear()
+    demo.caption = ''
+    demo.running = false
+    logRecord('demo', { end: true, finished })
+    if (d.after?.length) await runCardActions(d.after)
+  }
+}
+function stopDemo() { demoStopped = true }
+function demoKeys(e) {
+  if (!demo.running) return
+  if (e.key === 'Escape') stopDemo()
+  if (e.key !== 'Tab') { e.preventDefault(); e.stopImmediatePropagation() }
+}
+window.addEventListener('keydown', demoKeys, true)
+onUnmounted(() => { window.removeEventListener('keydown', demoKeys, true); demoStopped = true })
+watch(currentStep, () => { if (demo.running) stopDemo() })
+
 // STOP AT AN ACCESS of the Cache panel: "cacheStop": { "step": N, "selector": "...", "title", "text" }.
 // When the student reaches the access N (or passes it: the panel goes back to N), the elements of
 // "selector" blink and a message is shown; the card cannot be left until it is closed (Understood)
@@ -2500,6 +2617,23 @@ onUnmounted(() => {
     filter: blur(3px) grayscale(0.4); opacity: 0.55; pointer-events: none; user-select: none;
     transition: filter 0.3s, opacity 0.3s;
   }
+  /* a demo of a card: the large cursor (it glides), its caption, a shield and Stop */
+  .card-demo { display: block; margin: 0.5em 0 0.2em; border: 1.5px solid #6a1b9a; background: #f6effa; color: #6a1b9a; font-weight: 600; }
+  .demo-mark { outline: 3px solid #f57c00 !important; outline-offset: 3px; border-radius: 4px; background-color: #fff3c4 !important;
+               animation: demo-mark 1s ease-in-out infinite; position: relative; z-index: 5; }
+  @keyframes demo-mark { 0%, 100% { box-shadow: 0 0 0 0 rgba(245, 124, 0, 0.55); } 50% { box-shadow: 0 0 0 10px rgba(245, 124, 0, 0); } }
+  .demo-shield { position: fixed; inset: 0; z-index: 3450; background: transparent; cursor: default; }
+  .demo-cursor { position: fixed; z-index: 3470; pointer-events: none; transform: translate(-6px, -3px);
+                 transition: left 0.8s cubic-bezier(.45,.05,.3,1), top 0.8s cubic-bezier(.45,.05,.3,1); filter: drop-shadow(0 3px 5px rgba(0,0,0,0.45)); }
+  .demo-cursor svg { transition: transform 0.15s; }
+  .demo-cursor.pressing svg { transform: scale(0.8); }
+  .demo-ripple { position: absolute; left: -14px; top: -14px; width: 36px; height: 36px; border-radius: 50%; border: 3px solid #f57c00; opacity: 0; }
+  .demo-cursor.pressing .demo-ripple { animation: demo-ripple 0.5s ease-out; }
+  @keyframes demo-ripple { from { transform: scale(0.4); opacity: 1; } to { transform: scale(1.8); opacity: 0; } }
+  .demo-caption { position: fixed; z-index: 3460; pointer-events: none; background: #263238; color: #fff; border-radius: 8px; padding: 8px 12px;
+                  font-size: 0.95rem; line-height: 1.35; box-shadow: 0 6px 18px rgba(0,0,0,0.3); transition: left 0.8s, top 0.8s; }
+  .demo-stop { position: fixed; right: 24px; bottom: 24px; z-index: 3480; border: none; border-radius: 20px; padding: 8px 16px;
+               background: #6a1b9a; color: #fff; font-weight: 700; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.3); }
   /* "cacheStop": the message at an access of the Cache panel (the panel stays visible behind it) */
   .cache-stop-backdrop { position: fixed; inset: 0; z-index: 3400; background: rgba(0, 0, 0, 0.08); }
   .cache-stop { position: fixed; left: 50%; top: 46%; transform: translateX(-50%); width: min(560px, 92vw);

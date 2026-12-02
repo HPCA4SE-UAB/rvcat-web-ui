@@ -77,8 +77,12 @@
       { key: 'firstPct' }, { key: 'attempts' }, { key: 'hint' }, { key: 'show' }, { key: 'solution' },
       { key: 'wrong', value: q => q.wrong.map(w => `${w.value} (${w.n})`).join(' | ') }]))
   }
+  function csvComments() {
+    download('comments', toCSV(r.value.comments, [{ key: 'student' }, { key: 'card' }, { key: 'title', value: c => cardTitle(c.card) }, { key: 'kind' },
+      { key: 'time', value: c => mmss(c.t) }, { key: 'text' }]))
+  }
   const TABS = computed(() => [['summary', t('Summary')], ['cards', t('Cards')], ['questions', t('Questions')],
-                               ['controls', t('Controls')], ['ui', t('Interface')], ['students', t('Students')]])
+                               ['controls', t('Controls')], ['ui', t('Interface')], ['comments', t('Comments')], ['students', t('Students')]])
 </script>
 
 <template>
@@ -183,6 +187,19 @@
             </div>
           </div>
 
+          <!-- comments -->
+          <div v-if="tab === 'comments'" id="lesson-analysis-comments">
+            <p v-if="!r.comments.length" class="la-note">{{ t('No comments in these records.') }}</p>
+            <template v-else>
+              <div class="la-csv"><button class="la-small" @click="csvComments">⬇ CSV {{ t('comments') }}</button></div>
+              <table class="la-table">
+                <thead><tr><th>{{ t('student') }}</th><th>{{ t('Card') }}</th><th>{{ t('about') }}</th><th>{{ t('time') }}</th><th>{{ t('Comment') }}</th></tr></thead>
+                <tbody><tr v-for="(c, k) in r.comments" :key="k"><td>{{ c.student }}</td><td>{{ cardTitle(c.card) }}</td>
+                  <td>{{ c.kind === 'simulator' ? t('simulator') : t('lesson') }}</td><td>{{ mmss(c.t) }}</td><td class="la-comment">{{ c.text }}</td></tr></tbody>
+              </table>
+            </template>
+          </div>
+
           <!-- students -->
           <div v-if="tab === 'students'" id="lesson-analysis-students" class="la-ui">
             <div class="la-col">
@@ -248,6 +265,7 @@
   .la-sel td { background: #e3f2fd; }
   .la-events { max-height: 70vh; overflow: auto; }
   .la-replay { display: flex; gap: 10px; align-items: center; margin: 0 0 6px; }
+  .la-comment { white-space: pre-wrap; max-width: 50em; }
   .la-detail { font-size: 0.85em; color: #555; word-break: break-all; }
   .la-ev-card td { background: #f3f6fb; font-weight: 600; }
   .la-ev-answer td { color: #1a4fb3; }

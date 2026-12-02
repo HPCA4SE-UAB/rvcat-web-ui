@@ -10,7 +10,7 @@
   import { processorDraftFrom, processorSignature }     from '@/editDrafts'
   import { downloadJSON, RVCAT_VERSION }                from '@/common'
   import { authorMode }                                 from '@/authorMode'
-  import { lessonLog, startLog, stopLog, downloadLog, logSummary, currentLog } from '@/lessonLog'
+  import { lessonLog, startLog, stopLog, downloadLog, logSummary, currentLog, record as logRecord } from '@/lessonLog'
   import { textScale }                                  from '@/textScale'
   import LessonLogAnalysis                              from '@/components/LessonLogAnalysis.vue'
   import LessonReplayBar                                from '@/components/LessonReplayBar.vue'
@@ -165,6 +165,7 @@
       ...(replayOf ? { replay: replayOf } : {}),
     }
     beginLog(lesson, simState.lesson.logConsent)
+    if (consent?.improve && !replayOf) showCommentHint.value = true
     write(SESSION_KEY, { backup, snapshot })
     await nextTick()
 
@@ -299,6 +300,23 @@
   watch(() => simState.lessonExitAsk, (nonce) => { if (nonce && simState.lesson) askExit.value = true })
   const showAnalysis = ref(false)        // (author mode) the analysis of the records of the students
   const showLog = ref(false)
+  // Comments of the student for the teacher (only with the record of the lesson): about the use of the
+  // simulator or about the contents of the lesson, kept in the record with the card shown
+  const showCommentHint = ref(false)
+  const showComment = ref(false)
+  const commentKind = ref('lesson')
+  const commentText = ref('')
+  const commentSaved = ref(0)
+  const comments = ref([])
+  function openComment() { commentText.value = ''; commentSaved.value = 0; showComment.value = true }
+  function saveComment() {
+    const text = commentText.value.trim()
+    if (!text) return
+    logRecord('comment', { kind: commentKind.value, text })
+    commentText.value = ''
+    commentSaved.value = (logSummary()?.comments ?? []).length
+  }
+  const currentCard = computed(() => (simState.lessonTutorial && lessonLog.active ? cardTitle(currentLog()?.events?.filter(e => e.type === 'card').pop()?.card ?? '') : ''))
   const logId = ref('')
   const logSum = ref(null)
   const logPreview = ref('')
@@ -310,6 +328,7 @@
   }
   function openLog() {
     logSum.value = logSummary()
+    comments.value = logSum.value?.comments ?? []
     logId.value ||= lesson.value?.studentId ?? ''
     logPreview.value = ''
     showLog.value = true
@@ -458,6 +477,8 @@
           <option v-for="c in jumpCards" :key="c.id" :value="c.id">{{ c.label }}</option>
         </select>
       </label>
+      <button v-if="lessonLog.active" class="lesson-small" id="lesson-comment-button" @click="openComment"
+              :title="t('Add a comment for your teacher, on the use of the simulator or on the contents of the lesson (kept in the record)')">💬 {{ t('Comment') }}</button>
       <button v-if="lessonLog.active" class="lesson-small lesson-rec" id="lesson-log-button" @click="openLog"
               :title="t('Your use of the lesson is being recorded (you agreed). Click to see your summary and to download the record for your teacher.')">● REC</button>
       <button class="lesson-exit" id="lesson-exit-button" @click="askExit = true">{{ t('Exit lesson') }}</button>
@@ -480,9 +501,11 @@
             {{ t('Record my use of the lesson, to help to improve it (voluntary).') }}</label>
           <label class="lesson-check" :class="{ off: !logImprove }"><input type="checkbox" id="lesson-log-research" v-model="logResearch" :disabled="!logImprove">
             {{ t('I also agree that the record is used, anonymously, for research in teaching.') }}</label>
+          <p v-if="logImprove" class="lesson-note" id="lesson-comment-note">💬 {{ t('During the lesson you can add comments for your teacher, on the use of the simulator or on the contents of the lesson, with the button 💬 Comment of the bar of the lesson: they are kept in the record, and you send them with it at the end.') }}</p>
           <details class="lesson-note">
             <summary>{{ t('What is recorded?') }}</summary>
-            <p>{{ t('The cards you see and how long, your answers and the help you use, the simulations, the buttons and controls you use, and, in summary, where the pointer rests and where you click. Not recorded: the position of the pointer, your name, or any text you write except the answers.') }}</p>
+            <p>{{ t('The cards you see and how long, your answers and the help you use, the simulations, the buttons and controls you use, the comments you add, and, in summary, where the pointer rests and where you click. Not recorded: the position of the pointer, your name, or any text you write except the answers and the comments.') }}</p>
+            <p>{{ t('During the lesson you can add comments for your teacher, on the use of the simulator or on the contents of the lesson, with the button 💬 Comment of the bar of the lesson: they are kept in the record, and you send them with it at the end.') }}</p>
             <p>{{ t('Nothing leaves your computer by itself: at the end you download a file, with an identifier of your choice, and you decide whether to send it to your teacher. You can see your summary and the contents of the file before.') }}</p>
           </details>
         </div>
@@ -508,6 +531,32 @@
     <LessonLogAnalysis v-if="showAnalysis" @close="showAnalysis = false" @replay="startReplay" />
     <LessonReplayBar v-if="replaying" :key="replay.nonce" @close="endReplay" />
 
+    <div v-if="showCommentHint" class="lesson-overlay" id="lesson-comment-hint" @click.self="showCommentHint = false">
+      <div class="lesson-dialog">
+        <h4>💬 {{ t('Comments for your teacher') }}</h4>
+        <p>{{ t('During the lesson you can add comments for your teacher, on the use of the simulator or on the contents of the lesson, with the button 💬 Comment of the bar of the lesson: they are kept in the record, and you send them with it at the end.') }}</p>
+        <div class="lesson-actions"><button class="blue-button" id="lesson-comment-hint-ok" @click="showCommentHint = false">{{ t('Understood') }}</button></div>
+      </div>
+    </div>
+
+    <div v-if="showComment" class="lesson-overlay" id="lesson-comment-dialog" @click.self="showComment = false">
+      <div class="lesson-dialog">
+        <h4>💬 {{ t('A comment for your teacher') }}</h4>
+        <p v-if="currentCard" class="lesson-note">{{ t('Card: {c}', { c: currentCard }) }}</p>
+        <div class="lesson-comment-kinds">
+          <label><input type="radio" id="lesson-comment-lesson" value="lesson" v-model="commentKind"> {{ t('On the contents of the lesson') }}</label>
+          <label><input type="radio" id="lesson-comment-simulator" value="simulator" v-model="commentKind"> {{ t('On the use of the simulator') }}</label>
+        </div>
+        <textarea id="lesson-comment-text" v-model="commentText" rows="5" maxlength="2000"
+                  :placeholder="t('What was not clear, what did not work as you expected, a suggestion…')"></textarea>
+        <p v-if="commentSaved" class="lesson-note">✓ {{ t('Saved in the record ({n} comments). You can write another one.', { n: commentSaved }) }}</p>
+        <div class="lesson-actions">
+          <button class="blue-button" id="lesson-comment-save" :disabled="!commentText.trim()" @click="saveComment">{{ t('Save the comment') }}</button>
+          <button class="blue-button" @click="showComment = false">{{ t('Close') }}</button>
+        </div>
+      </div>
+    </div>
+
     <div v-if="showLog" class="lesson-overlay" @click.self="showLog = false">
       <div class="lesson-dialog lesson-log" id="lesson-log-dialog">
         <h4>● {{ t('Record of your use of the lesson') }}</h4>
@@ -519,6 +568,10 @@
             <tbody><tr v-for="c in logSum.cards" :key="c.card"><td :title="c.card">{{ cardTitle(c.card) }}</td><td>{{ minutesOf(c.ms) }}</td>
               <td>{{ c.attempts ? c.attempts + (c.firstRight ? ' ✓' : '') : '' }}</td><td>{{ c.help.join(', ') }}</td></tr></tbody>
           </table>
+        </div>
+        <div v-if="comments.length" class="lesson-log-comments" id="lesson-log-comments">
+          <b>💬 {{ t('Your comments ({n})', { n: comments.length }) }}</b>
+          <ul><li v-for="(c, k) in comments" :key="k"><i>{{ cardTitle(c.card ?? '') }} · {{ c.kind === 'simulator' ? t('simulator') : t('lesson') }}:</i> {{ c.text }}</li></ul>
         </div>
         <label for="lesson-log-id">{{ t('Identifier for the file (your choice, e.g. the one your teacher asks for):') }}</label>
         <input id="lesson-log-id" v-model="logId" type="text" />
@@ -603,6 +656,10 @@
   #intro-lesson-offer .lesson-dialog h4 { font-size: 1.2em; }
   #intro-lesson-offer .blue-button { font-size: 1.0625rem; padding: 6px 16px; }
   .lesson-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 14px; }
+  .lesson-comment-kinds { display: flex; gap: 16px; margin: 6px 0; }
+  #lesson-comment-text { width: 100%; box-sizing: border-box; font: inherit; }
+  .lesson-log-comments { margin: 8px 0; font-size: 0.9em; }
+  .lesson-log-comments ul { margin: 4px 0 0 1.2em; padding: 0; max-height: 9em; overflow: auto; }
   .lesson-consent { margin-top: 10px; padding-top: 8px; border-top: 1px solid #e0e0e0; }
   .lesson-check { display: flex !important; gap: 6px; align-items: flex-start; font-weight: normal !important; margin: 4px 0 !important; cursor: pointer; }
   .lesson-check input { width: auto !important; margin-top: 3px; }

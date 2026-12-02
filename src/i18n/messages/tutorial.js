@@ -1,5 +1,6 @@
 // Translations: tutorial (generated from the review texts; English text = key)
 export default {
+  "Stop the animation": { es: "Parar la animación", ca: "Aturar l'animació" },
   "Show the tutorial card again (drag it to move it)": { es: "Volver a mostrar la tarjeta del tutorial (arrástralo para moverlo)", ca: "Tornar a mostrar la targeta del tutorial (arrossega'l per moure'l)" },
   "Part done": { es: "Parte hecha", ca: "Part feta" },
   "Start this part": { es: "Empezar esta parte", ca: "Començar aquesta part" },

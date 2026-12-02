@@ -910,9 +910,9 @@
             <span id="iterations-output" :title="t('Total loop iterations')">{{ formattedResults.iters }}</span>
           </div>
           <div v-if="repetitions" class="simulation-inline-item" id="calls-item">
-            <label>{{ t('Calls:') }}</label>
+            <label>{{ t('Repetitions:') }}</label>
             <span id="calls-output"
-                  :title="t('The loop runs {r} times (calls of the function), {i} iterations each; {kind}', { r: repetitions.reps, i: (repetitions.itersPerRep ?? 0).toLocaleString('en-US'), kind: simState.simulatedProcess?.repIndependent === false ? t('each call uses the results of the previous one') : t('independent calls: they can overlap') })">
+                  :title="t('The loop runs {r} times (calls of the function, or iterations of an outer loop), {i} iterations each; {kind}', { r: repetitions.reps, i: (repetitions.itersPerRep ?? 0).toLocaleString('en-US'), kind: simState.simulatedProcess?.repIndependent === false ? t('each repetition uses the results of the previous one') : t('independent repetitions: they can overlap') })">
               {{ repetitions.reps }} × {{ (repetitions.itersPerRep ?? 0).toLocaleString('en-US') }}
             </span>
           </div>
@@ -936,7 +936,7 @@
           <div class="simulation-inline-item stat-branch" id="mispredicted-branches-item">
             <label>{{ t('Mispredicted branches:') }}</label>
             <span id="mispredicted-branches-output"
-                  :title="t('Mispredicted branches: the conditional branches inside the loop, and the final branch when it leaves the loop (once at the end of each call)')">
+                  :title="t('Mispredicted branches: the conditional branches inside the loop, and the final branch when it leaves the loop (once at the end of each repetition)')">
               {{ simState.executionResults.branch.mispredictions.toLocaleString('en-US') }}
               ({{ t('inside the loop') }} {{ (simState.executionResults.branch.mispredictions - (simState.executionResults.branch.exit_mispredictions ?? 0)).toLocaleString('en-US') }} ·
               {{ t('exit of the loop') }} {{ (simState.executionResults.branch.exit_mispredictions ?? 0).toLocaleString('en-US') }})
@@ -946,7 +946,7 @@
             <label>{{ t('Mispredictions/iter:') }}</label>
             <span id="mispredictions-output"
                   :title="t('{m} mispredicted of {n} conditional branches. Branch penalty {p} cycles; after a misprediction: {s}', { m: (simState.executionResults.branch.mispredictions - (simState.executionResults.branch.exit_mispredictions ?? 0)).toLocaleString('en-US'), n: simState.executionResults.branch.branches.toLocaleString('en-US'), p: simState.executionResults.branch.penalty, s: simState.executionResults.branch.speculation }) +
-                          (simState.executionResults.branch.exit_mispredictions ? ' ' + t('Also {x} mispredicted exits of the loop, one at the end of each call.', { x: simState.executionResults.branch.exit_mispredictions }) : '')">
+                          (simState.executionResults.branch.exit_mispredictions ? ' ' + t('Also {x} mispredicted exits of the loop, one at the end of each repetition.', { x: simState.executionResults.branch.exit_mispredictions }) : '')">
               {{ simState.executionResults.branch.mispredictions_per_iteration.toFixed(3) }}
             </span>
           </div>
@@ -994,9 +994,9 @@
                   :title="(formattedResults.secondaryTitle ? formattedResults.secondaryTitle + '. ' : '') + t('Secondary misses join an existing or queued fill of the same block: LD = caused by a LOAD, ST = caused by a STORE.')">{{ formattedResults.secondary }}</span>
           </div>
           <div v-if="repetitions && repetitions.firstMisses !== null" class="simulation-inline-item stat-cache" id="misses-per-call-item">
-            <label>{{ t('Misses per call:') }}</label>
+            <label>{{ t('Misses per repetition:') }}</label>
             <span id="misses-per-call-output"
-                  :title="t('Primary misses of each call: {list}', { list: repetitions.missesList.slice(0, 40).map(m => m.toLocaleString('en-US')).join(', ') + (repetitions.missesList.length > 40 ? ', …' : '') })">
+                  :title="t('Primary misses of each repetition: {list}', { list: repetitions.missesList.slice(0, 40).map(m => m.toLocaleString('en-US')).join(', ') + (repetitions.missesList.length > 40 ? ', …' : '') })">
               {{ t('1st') }} {{ repetitions.firstMisses.toLocaleString('en-US') }} ·
               {{ t('next') }} {{ repetitions.nextMisses === null ? '—' : Number(repetitions.nextMisses.toFixed(1)).toLocaleString('en-US') }}
             </span>
