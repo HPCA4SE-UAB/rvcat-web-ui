@@ -10,7 +10,7 @@
     "es": "<p>Una búsqueda binaria cuyos LOAD dependen unos de otros: por qué no ayudan el ROB ni el prefetcher por hardware, y qué gana y qué cuesta el prefetch por software (distancia, fill buffers, contaminación).</p>",
     "ca": "<p>Una cerca binària els LOAD de la qual depenen els uns dels altres: per què no ajuden ni el ROB ni el prefetcher per maquinari, i què guanya i què costa el prefetch per programari (distància, fill buffers, contaminació).</p>"
   },
-  "version": 3,
+  "version": 4,
   "programs": [
     {
       "name": "BSEARCH",
@@ -732,10 +732,8 @@
       {
         "id": "welcome",
         "type": "step",
-        "anchor": "#right-panel",
-        "position": "inside-top-left",
+        "position": "center",
         "wWidth": 700,
-        "selector": "#program-source",
         "lock": [
           "program",
           "N",
@@ -746,19 +744,10 @@
           "es": "Lección 3: prefetch por software en una búsqueda binaria",
           "ca": "Lliçó 3: prefetch per programari en una cerca binària"
         },
-        "validation": {
-          "type": "button_clicked",
-          "selector": "#program-source-toggle",
-          "message": {
-            "en": "Click ▸ C, above the table, to see the C code",
-            "es": "Haz clic en ▸ C, encima de la tabla, para ver el código C",
-            "ca": "Fes clic a ▸ C, damunt de la taula, per veure el codi C"
-          }
-        },
         "description": {
-          "en": "<p>The function <b>search</b> looks for a key in a sorted vector A of <b>2<sup>16</sup> = 65,536 ints</b> (256 KB): each iteration compares the key with the middle element of the interval, and keeps one half. After N = 16 iterations, b is the position of the key.</p><p>The cache of the processor has 32 lines of 64 bytes (2 KB): almost all the vector is in main memory. Each iteration reads <b>one element far from the previous one</b>, so most of the reads miss, and nobody can guess the next address... except the program itself.</p>",
-          "es": "<p>La función <b>search</b> busca una clave en un vector ordenado A de <b>2<sup>16</sup> = 65.536 ints</b> (256 KB): cada iteración compara la clave con el elemento central del intervalo y se queda con una mitad. Después de N = 16 iteraciones, b es la posición de la clave.</p><p>La cache del procesador tiene 32 líneas de 64 bytes (2 KB): casi todo el vector está en la memoria principal. Cada iteración lee <b>un elemento lejos del anterior</b>, así que la mayoría de las lecturas fallan, y nadie puede adivinar la dirección siguiente... salvo el propio programa.</p>",
-          "ca": "<p>La funció <b>search</b> busca una clau en un vector ordenat A de <b>2<sup>16</sup> = 65.536 ints</b> (256 KB): cada iteració compara la clau amb l'element central de l'interval i es queda amb una meitat. Després de N = 16 iteracions, b és la posició de la clau.</p><p>La cache del processador té 32 línies de 64 bytes (2 KB): gairebé tot el vector és a la memòria principal. Cada iteració llegeix <b>un element lluny de l'anterior</b>, així que la majoria de les lectures fallen, i ningú no pot endevinar l'adreça següent... tret del mateix programa.</p>"
+          "en": "<p>The function <b>search</b> looks for a key in a sorted vector A of <b>2<sup>16</sup> = 65,536 ints</b> (256 KB): each iteration compares the key with the middle element of the interval, and keeps one half. After N = 16 iterations, b is the position of the key.</p><p>The cache of the processor has 32 lines of 64 bytes (2 KB): almost all the vector is in main memory. Each iteration reads <b>one element far from the previous one</b>, so most of the reads miss, and nobody can guess the next address... except the program itself.</p><p><b>Contents</b> of the lesson: do its three parts in order. At the end of each part you come back to this card.</p>",
+          "es": "<p>La función <b>search</b> busca una clave en un vector ordenado A de <b>2<sup>16</sup> = 65.536 ints</b> (256 KB): cada iteración compara la clave con el elemento central del intervalo y se queda con una mitad. Después de N = 16 iteraciones, b es la posición de la clave.</p><p>La cache del procesador tiene 32 líneas de 64 bytes (2 KB): casi todo el vector está en la memoria principal. Cada iteración lee <b>un elemento lejos del anterior</b>, así que la mayoría de las lecturas fallan, y nadie puede adivinar la dirección siguiente... salvo el propio programa.</p><p><b>Contenido</b> de la lección: haz sus tres partes en orden. Al final de cada parte vuelves a esta tarjeta.</p>",
+          "ca": "<p>La funció <b>search</b> busca una clau en un vector ordenat A de <b>2<sup>16</sup> = 65.536 ints</b> (256 KB): cada iteració compara la clau amb l'element central de l'interval i es queda amb una meitat. Després de N = 16 iteracions, b és la posició de la clau.</p><p>La cache del processador té 32 línies de 64 bytes (2 KB): gairebé tot el vector és a la memòria principal. Cada iteració llegeix <b>un element lluny de l'anterior</b>, així que la majoria de les lectures fallen, i ningú no pot endevinar l'adreça següent... tret del mateix programa.</p><p><b>Contingut</b> de la lliçó: fes les seves tres parts en ordre. Al final de cada part tornes a aquesta targeta.</p>"
         },
         "actions": [
           "revertProcessor",
@@ -766,12 +755,55 @@
           "setN:16",
           "setRep:1",
           "sidePanel:show",
+          "hide:processor",
           "switchTo:simulationComponent",
-          "programView:type"
+          "programView:type",
+          "sourceCode:open"
         ],
         "next": [
           "chain"
-        ]
+        ],
+        "focus": true,
+        "contents": {
+          "parts": [
+            {
+              "label": {
+                "en": "Analysis without prefetch",
+                "es": "Análisis sin prefetch",
+                "ca": "Anàlisi sense prefetch"
+              },
+              "minutes": "15–20",
+              "first": "chain",
+              "last": "q-last-hits"
+            },
+            {
+              "label": {
+                "en": "Performance with software prefetch",
+                "es": "Rendimiento con prefetch por software",
+                "ca": "Rendiment amb prefetch per programari"
+              },
+              "minutes": "15–25",
+              "first": "pf-intro",
+              "last": "q-pf2-fb"
+            },
+            {
+              "label": {
+                "en": "Multiple searches",
+                "es": "Múltiples búsquedas",
+                "ca": "Múltiples cerques"
+              },
+              "minutes": "10–20",
+              "first": "many",
+              "last": "q-pollution"
+            }
+          ],
+          "end": "summary",
+          "endLabel": {
+            "en": "Summary of the lesson",
+            "es": "Resumen de la lección",
+            "ca": "Resum de la lliçó"
+          }
+        }
       },
       {
         "id": "chain",
@@ -801,7 +833,8 @@
           "setRep:1",
           "sidePanel:show",
           "switchTo:simulationComponent",
-          "programView:type"
+          "programView:type",
+          "sourceCode:open"
         ],
         "next": [
           "q-chain"
@@ -1228,7 +1261,14 @@
           "switchTo:simulationComponent"
         ],
         "next": [
-          "pf-intro"
+          "welcome"
+        ],
+        "nextLabels": [
+          {
+            "en": "Back to the contents",
+            "es": "Volver al contenido",
+            "ca": "Tornar al contingut"
+          }
         ]
       },
       {
@@ -1248,9 +1288,9 @@
           "ca": "Prefetch per programari"
         },
         "description": {
-          "en": "<p>The program knows the two possible addresses of the next iteration before the comparison: <b>A[b + h/2]</b> if the key is in the lower half, <b>A[b + h + h/2]</b> if it is in the upper half. <b>BSEARCH-pf1</b> asks for both with <b>__builtin_prefetch</b> (open ▸ C).</p><p>The compiler turns each one into a <b>PREFETCH</b> instruction: it runs in a LOAD port, and if its block is not in the cache nor on the way, it requests it like a miss. It <b>does not wait for the block</b>: it finishes as soon as its request gets a fill buffer, and nobody waits for it. Only one of the two prefetches is the right one.</p>",
-          "es": "<p>El programa conoce las dos direcciones posibles de la iteración siguiente antes de la comparación: <b>A[b + h/2]</b> si la clave está en la mitad inferior, <b>A[b + h + h/2]</b> si está en la superior. <b>BSEARCH-pf1</b> pide las dos con <b>__builtin_prefetch</b> (abre ▸ C).</p><p>El compilador convierte cada una en una instrucción <b>PREFETCH</b>: se ejecuta en un puerto de LOAD, y si su bloque no está en la cache ni en camino, lo pide como un fallo. <b>No espera al bloque</b>: acaba en cuanto su petición obtiene un fill buffer, y nadie la espera. Solo uno de los dos prefetches es el bueno.</p>",
-          "ca": "<p>El programa coneix les dues adreces possibles de la iteració següent abans de la comparació: <b>A[b + h/2]</b> si la clau és a la meitat inferior, <b>A[b + h + h/2]</b> si és a la superior. <b>BSEARCH-pf1</b> demana les dues amb <b>__builtin_prefetch</b> (obre ▸ C).</p><p>El compilador converteix cadascuna en una instrucció <b>PREFETCH</b>: s'executa en un port de LOAD, i si el seu bloc no és a la cache ni en camí, el demana com una fallada. <b>No espera el bloc</b>: acaba tan aviat com la seva petició obté un fill buffer, i ningú no l'espera. Només un dels dos prefetches és el bo.</p>"
+          "en": "<p>The program knows the two possible addresses of the next iteration before the comparison: <b>A[b + h/2]</b> if the key is in the lower half, <b>A[b + h + h/2]</b> if it is in the upper half. <b>BSEARCH-pf1</b> asks for both with <b>__builtin_prefetch</b> (its C code is in the Program panel).</p><p>The compiler turns each one into a <b>PREFETCH</b> instruction: it runs in a LOAD port, and if its block is not in the cache nor on the way, it requests it like a miss. It <b>does not wait for the block</b>: it finishes as soon as its request gets a fill buffer, and nobody waits for it. Only one of the two prefetches is the right one.</p>",
+          "es": "<p>El programa conoce las dos direcciones posibles de la iteración siguiente antes de la comparación: <b>A[b + h/2]</b> si la clave está en la mitad inferior, <b>A[b + h + h/2]</b> si está en la superior. <b>BSEARCH-pf1</b> pide las dos con <b>__builtin_prefetch</b> (su código C está en el panel del programa).</p><p>El compilador convierte cada una en una instrucción <b>PREFETCH</b>: se ejecuta en un puerto de LOAD, y si su bloque no está en la cache ni en camino, lo pide como un fallo. <b>No espera al bloque</b>: acaba en cuanto su petición obtiene un fill buffer, y nadie la espera. Solo uno de los dos prefetches es el bueno.</p>",
+          "ca": "<p>El programa coneix les dues adreces possibles de la iteració següent abans de la comparació: <b>A[b + h/2]</b> si la clau és a la meitat inferior, <b>A[b + h + h/2]</b> si és a la superior. <b>BSEARCH-pf1</b> demana les dues amb <b>__builtin_prefetch</b> (el seu codi C és al panell del programa).</p><p>El compilador converteix cadascuna en una instrucció <b>PREFETCH</b>: s'executa en un port de LOAD, i si el seu bloc no és a la cache ni en camí, el demana com una fallada. <b>No espera el bloc</b>: acaba tan aviat com la seva petició obté un fill buffer, i ningú no l'espera. Només un dels dos prefetches és el bo.</p>"
         },
         "actions": [
           "revertProcessor",
@@ -1259,7 +1299,8 @@
           "setRep:1",
           "sidePanel:show",
           "switchTo:simulationComponent",
-          "programView:type"
+          "programView:type",
+          "sourceCode:open"
         ],
         "next": [
           "q-pf1"
@@ -1679,6 +1720,7 @@
           }
         },
         "actions": [
+          "reveal:processor",
           "revertProcessor",
           "selectProgram:BSEARCH-pf2",
           "setN:16",
@@ -1687,7 +1729,14 @@
           "switchTo:simulationComponent"
         ],
         "next": [
-          "many"
+          "welcome"
+        ],
+        "nextLabels": [
+          {
+            "en": "Back to the contents",
+            "es": "Volver al contenido",
+            "ca": "Tornar al contingut"
+          }
         ]
       },
       {
@@ -1712,6 +1761,7 @@
           "ca": "<p>Un programa sol cercar moltes claus en el mateix vector. Ara <b>Rep = 20</b>: 20 crides a search, cadascuna amb una clau diferent (el processador torna a tenir 8 fill buffers).</p><p>Canvien dues coses. Les primeres iteracions de totes les cerques llegeixen els mateixos elements (el centre del vector, després un dels dos quarts...): <b>els seus blocs es queden a la cache</b>. I les cerques són independents: mentre una cerca espera una fallada, el ROB ja pot contenir la cerca següent.</p>"
         },
         "actions": [
+          "hide:processor",
           "revertProcessor",
           "selectProgram:BSEARCH",
           "setN:16",
@@ -2047,7 +2097,14 @@
           "switchTo:simulationComponent"
         ],
         "next": [
-          "summary"
+          "welcome"
+        ],
+        "nextLabels": [
+          {
+            "en": "Back to the contents",
+            "es": "Volver al contenido",
+            "ca": "Tornar al contingut"
+          }
         ]
       },
       {
