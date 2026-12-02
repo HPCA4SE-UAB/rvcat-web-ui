@@ -10,7 +10,7 @@
     "es": "<p>Los accesos de cinco programas a la cache, uno a uno y sin tiempo: fallos en frío y de capacidad, localidad espacial y temporal, strides, y una matriz guardada por filas o por columnas.</p>",
     "ca": "<p>Els accessos de cinc programes a la cache, un a un i sense temps: fallades en fred i de capacitat, localitat espacial i temporal, strides, i una matriu desada per files o per columnes.</p>"
   },
-  "version": 7,
+  "version": 8,
   "programs": [
     {
       "name": "Base",
@@ -387,7 +387,8 @@
         "en": "one element out of every 3",
         "es": "un elemento de cada 3",
         "ca": "un element de cada 3"
-      }
+      },
+      "compile": "gcc -O2 sum_stride3.c -o STRIDE3"
     },
     {
       "name": "MV-rows",
@@ -453,6 +454,12 @@
         {
           "name": "N",
           "role": "read-only",
+          "type": "INT",
+          "size": "word"
+        },
+        {
+          "name": "i",
+          "role": "index",
           "type": "INT",
           "size": "word"
         }
@@ -550,13 +557,63 @@
           "stride": 0,
           "lanes": 1,
           "cLine": 8
+        },
+        {
+          "text": "j = 0",
+          "type": "INT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "j",
+          "source1": "",
+          "source2": "",
+          "source3": "",
+          "constant": "0",
+          "cLine": 6
+        },
+        {
+          "text": "i = i + 1",
+          "type": "INT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "i",
+          "source1": "i",
+          "source2": "",
+          "source3": "",
+          "constant": "1",
+          "cLine": 4
+        },
+        {
+          "text": "c = i != N",
+          "type": "INT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "c",
+          "source1": "i",
+          "source2": "N",
+          "source3": "",
+          "constant": "",
+          "cLine": 4
+        },
+        {
+          "text": "if c go back",
+          "type": "BRANCH",
+          "oper": "",
+          "size": "",
+          "destin": "",
+          "source1": "c",
+          "source2": "",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "cLine": 4
         }
       ],
       "sourceNote": {
         "en": "A stored by rows: the inner loop walks along a row (contiguous elements)",
         "es": "A guardada por filas: el bucle interno recorre una fila (elementos contiguos)",
         "ca": "A desada per files: el bucle intern recorre una fila (elements contigus)"
-      }
+      },
+      "compile": "gcc -O2 mv_rows.c -o MV-rows"
     },
     {
       "name": "MV-cols",
@@ -622,6 +679,12 @@
         {
           "name": "N",
           "role": "read-only",
+          "type": "INT",
+          "size": "word"
+        },
+        {
+          "name": "i",
+          "role": "index",
           "type": "INT",
           "size": "word"
         }
@@ -719,13 +782,63 @@
           "stride": 0,
           "lanes": 1,
           "cLine": 8
+        },
+        {
+          "text": "j = 0",
+          "type": "INT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "j",
+          "source1": "",
+          "source2": "",
+          "source3": "",
+          "constant": "0",
+          "cLine": 6
+        },
+        {
+          "text": "i = i + 1",
+          "type": "INT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "i",
+          "source1": "i",
+          "source2": "",
+          "source3": "",
+          "constant": "1",
+          "cLine": 4
+        },
+        {
+          "text": "c = i != N",
+          "type": "INT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "c",
+          "source1": "i",
+          "source2": "N",
+          "source3": "",
+          "constant": "",
+          "cLine": 4
+        },
+        {
+          "text": "if c go back",
+          "type": "BRANCH",
+          "oper": "",
+          "size": "",
+          "destin": "",
+          "source1": "c",
+          "source2": "",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "cLine": 4
         }
       ],
       "sourceNote": {
         "en": "A stored by columns: the inner loop jumps 8 elements at each access",
         "es": "A guardada por columnas: el bucle interno salta 8 elementos en cada acceso",
         "ca": "A desada per columnes: el bucle intern salta 8 elements a cada accés"
-      }
+      },
+      "compile": "gcc -O2 mv_cols.c -o MV-cols"
     }
   ],
   "processors": [
@@ -1583,40 +1696,6 @@
           "sidePanel:show"
         ],
         "next": [
-          "stride-intro"
-        ]
-      },
-      {
-        "id": "stride-intro",
-        "type": "step",
-        "position": "left",
-        "wWidth": 460,
-        "lock": [
-          "program",
-          "N",
-          "Rep"
-        ],
-        "title": {
-          "en": "Jumping through a vector",
-          "es": "Saltando por un vector",
-          "ca": "Saltant per un vector"
-        },
-        "description": {
-          "en": "<p><b>STRIDE3</b> adds one element of every three: V[0], V[3], V[6]... (a <b>stride</b> of 3). Look at the map: how many elements of each block does the program use?</p>",
-          "es": "<p><b>STRIDE3</b> suma un elemento de cada tres: V[0], V[3], V[6]... (un <b>stride</b> de 3). Mira el mapa: ¿cuántos elementos de cada bloque usa el programa?</p>",
-          "ca": "<p><b>STRIDE3</b> suma un element de cada tres: V[0], V[3], V[6]... (un <b>stride</b> de 3). Mira el mapa: quants elements de cada bloc fa servir el programa?</p>"
-        },
-        "actions": [
-          "revertProcessor",
-          "selectProgram:STRIDE3",
-          "setN:64",
-          "setRep:1",
-          "switchTo:cacheTraceComponent",
-          "sidePanel:show",
-          "cacheTrace:predict=off",
-          "cacheTrace:step=0"
-        ],
-        "next": [
           "q-stride"
         ]
       },
@@ -1633,14 +1712,14 @@
         "answerMode": "numbers",
         "answers": [],
         "title": {
-          "en": "The cost of a stride",
-          "es": "El coste de un stride",
-          "ca": "El cost d'un stride"
+          "en": "Jumping through a vector",
+          "es": "Saltando por un vector",
+          "ca": "Saltant per un vector"
         },
         "questionText": {
-          "en": "<p>What is the miss rate of STRIDE3? And if the stride were 8 (V[0], V[8], V[16]...)?</p>",
-          "es": "<p>¿Cuál es la tasa de fallos de STRIDE3? ¿Y si el stride fuera 8 (V[0], V[8], V[16]...)?</p>",
-          "ca": "<p>Quina és la taxa de fallades de STRIDE3? I si l'stride fos 8 (V[0], V[8], V[16]...)?</p>"
+          "en": "<p><b>STRIDE3</b> adds one element of every three: V[0], V[3], V[6]... (a <b>stride</b> of 3). How many elements of each block does the program use?</p><p>What is the <b>miss rate</b> of STRIDE3? And if the stride were 8 (V[0], V[8], V[16]...)?</p><p>Try to answer without looking at the Cache panel; if your first answer is wrong, use the panel to find the answer.</p>",
+          "es": "<p><b>STRIDE3</b> suma un elemento de cada tres: V[0], V[3], V[6]... (un <b>stride</b> de 3). ¿Cuántos elementos de cada bloque usa el programa?</p><p>¿Cuál es la <b>tasa de fallos</b> de STRIDE3? ¿Y si el stride fuera 8 (V[0], V[8], V[16]...)?</p><p>Intenta responder sin mirar el panel Cache; si tu primera respuesta es errónea, usa el panel para encontrar la respuesta.</p>",
+          "ca": "<p><b>STRIDE3</b> suma un element de cada tres: V[0], V[3], V[6]... (un <b>stride</b> de 3). Quants elements de cada bloc fa servir el programa?</p><p>Quina és la <b>taxa de fallades</b> de STRIDE3? I si l'stride fos 8 (V[0], V[8], V[16]...)?</p><p>Intenta respondre sense mirar el panell Cache; si la teva primera resposta és errònia, fes servir el panell per trobar la resposta.</p>"
         },
         "numericFields": [
           {
@@ -1703,38 +1782,10 @@
           }
         },
         "actions": [
-          "switchTo:cacheTraceComponent",
-          "sidePanel:show"
-        ],
-        "next": [
-          "mv-intro"
-        ]
-      },
-      {
-        "id": "mv-intro",
-        "type": "step",
-        "position": "left",
-        "wWidth": 460,
-        "lock": [
-          "program",
-          "N",
-          "Rep"
-        ],
-        "title": {
-          "en": "A matrix times a vector",
-          "es": "Una matriz por un vector",
-          "ca": "Una matriu per un vector"
-        },
-        "description": {
-          "en": "<p><b>MV-rows</b> computes Y = A·X with an 8×8 matrix A of floats. The inner loop (j) computes one element of Y: it walks through <b>a row of A</b> and through X. The outer loop is simulated with <b>Rep = 8</b>: each call is one row i, and A advances 8 elements (a row) from one call to the next.</p><p>A is stored <b>by rows</b>: a row has 8 contiguous floats, exactly one block. In the map, each row of A is one row of the drawing.</p>",
-          "es": "<p><b>MV-rows</b> calcula Y = A·X con una matriz A de 8×8 floats. El bucle interno (j) calcula un elemento de Y: recorre <b>una fila de A</b> y X. El bucle externo se simula con <b>Rep = 8</b>: cada llamada es una fila i, y A avanza 8 elementos (una fila) de una llamada a la siguiente.</p><p>A está guardada <b>por filas</b>: una fila son 8 floats contiguos, justo un bloque. En el mapa, cada fila de A es una fila del dibujo.</p>",
-          "ca": "<p><b>MV-rows</b> calcula Y = A·X amb una matriu A de 8×8 floats. El bucle intern (j) calcula un element de Y: recorre <b>una fila d'A</b> i X. El bucle extern se simula amb <b>Rep = 8</b>: cada crida és una fila i, i A avança 8 elements (una fila) d'una crida a la següent.</p><p>A està desada <b>per files</b>: una fila són 8 floats contigus, just un bloc. Al mapa, cada fila d'A és una fila del dibuix.</p>"
-        },
-        "actions": [
           "revertProcessor",
-          "selectProgram:MV-rows",
-          "setN:8",
-          "setRep:8",
+          "selectProgram:STRIDE3",
+          "setN:64",
+          "setRep:1",
           "switchTo:cacheTraceComponent",
           "sidePanel:show",
           "cacheTrace:predict=off",
@@ -1747,7 +1798,7 @@
       {
         "id": "q-mv-rows",
         "type": "question",
-        "position": "left",
+        "position": "bottom-right",
         "wWidth": 440,
         "lock": [
           "program",
@@ -1757,33 +1808,29 @@
         "answerMode": "numbers",
         "answers": [],
         "title": {
-          "en": "By rows",
-          "es": "Por filas",
-          "ca": "Per files"
+          "en": "A matrix times a vector",
+          "es": "Una matriz por un vector",
+          "ca": "Una matriu per un vector"
         },
         "questionText": {
-          "en": "<p>How many misses does the LOAD of A have? And the whole program (A, X and Y)?</p>",
-          "es": "<p>¿Cuántos fallos tiene el LOAD de A? ¿Y todo el programa (A, X e Y)?</p>",
-          "ca": "<p>Quantes fallades té el LOAD d'A? I tot el programa (A, X i Y)?</p>"
+          "en": "<p><b>MV-rows</b> computes Y = A·X with an 8×8 matrix A of floats. The inner loop (j) computes one element of Y: it walks through <b>a row of A</b> and through X. The outer loop (i) is simulated with <b>Rep = 8</b>: each call is one row i, and A advances 8 elements (a row) from one call to the next; after each call, the block of instructions 6–10 writes Y[i] and goes on with the outer loop.</p><p>A is stored <b>by rows</b>: a row has 8 contiguous floats, exactly one block. In the map, each row of A is one row of the drawing.</p><p>What is the <b>miss rate</b> of the LOAD of A? And of the whole program (A, X and Y)? How many blocks are <b>written back</b> to main memory during the program?</p><p>Try to answer without looking at the Cache panel; if your first answer is wrong, use the panel to find the answer.</p>",
+          "es": "<p><b>MV-rows</b> calcula Y = A·X con una matriz A de 8×8 floats. El bucle interno (j) calcula un elemento de Y: recorre <b>una fila de A</b> y X. El bucle externo (i) se simula con <b>Rep = 8</b>: cada llamada es una fila i, y A avanza 8 elementos (una fila) de una llamada a la siguiente; después de cada llamada, el bloque de las instrucciones 6–10 escribe Y[i] y sigue con el bucle externo.</p><p>A está guardada <b>por filas</b>: una fila son 8 floats contiguos, justo un bloque. En el mapa, cada fila de A es una fila del dibujo.</p><p>¿Cuál es la <b>tasa de fallos</b> del LOAD de A? ¿Y la de todo el programa (A, X e Y)? ¿Cuántos bloques se <b>escriben</b> en la memoria principal durante el programa?</p><p>Intenta responder sin mirar el panel Cache; si tu primera respuesta es errónea, usa el panel para encontrar la respuesta.</p>",
+          "ca": "<p><b>MV-rows</b> calcula Y = A·X amb una matriu A de 8×8 floats. El bucle intern (j) calcula un element de Y: recorre <b>una fila d'A</b> i X. El bucle extern (i) se simula amb <b>Rep = 8</b>: cada crida és una fila i, i A avança 8 elements (una fila) d'una crida a la següent; després de cada crida, el bloc de les instruccions 6–10 escriu Y[i] i continua amb el bucle extern.</p><p>A està desada <b>per files</b>: una fila són 8 floats contigus, just un bloc. Al mapa, cada fila d'A és una fila del dibuix.</p><p>Quina és la <b>taxa de fallades</b> del LOAD d'A? I la de tot el programa (A, X i Y)? Quants blocs s'<b>escriuen</b> a la memòria principal durant el programa?</p><p>Intenta respondre sense mirar el panell Cache; si la teva primera resposta és errònia, fes servir el panell per trobar la resposta.</p>"
         },
         "numericFields": [
           {
             "label": {
-              "en": "Misses of A",
-              "es": "Fallos de A",
-              "ca": "Fallades d'A"
+              "en": "Miss rate of A",
+              "es": "Tasa de fallos de A",
+              "ca": "Taxa de fallades d'A"
             },
-            "value": 8,
-            "tolerance": 0,
-            "unit": {
-              "en": "misses",
-              "es": "fallos",
-              "ca": "fallades"
-            },
+            "value": 12.5,
+            "tolerance": 0.1,
+            "unit": "%",
             "correct": {
-              "en": "Right: one per row: each row is one block, used completely and then never again.",
-              "es": "Correcto: uno por fila: cada fila es un bloque, que se usa entero y después nunca más.",
-              "ca": "Correcte: una per fila: cada fila és un bloc, que es fa servir sencer i després mai més."
+              "en": "Right: 8 misses of 64 accesses, one per row: each row is one block, used completely and then never again.",
+              "es": "Correcto: 8 fallos de 64 accesos, uno por fila: cada fila es un bloque, que se usa entero y después nunca más.",
+              "ca": "Correcte: 8 fallades de 64 accessos, una per fila: cada fila és un bloc, que es fa servir sencer i després mai més."
             },
             "wrong": {
               "en": "Click Σ, and read the row of a = A[i][j] in the table of instructions.",
@@ -1793,26 +1840,46 @@
           },
           {
             "label": {
-              "en": "Total misses",
-              "es": "Fallos en total",
-              "ca": "Fallades en total"
+              "en": "Miss rate of the program",
+              "es": "Tasa de fallos del programa",
+              "ca": "Taxa de fallades del programa"
             },
-            "value": 10,
-            "tolerance": 0,
-            "unit": {
-              "en": "misses",
-              "es": "fallos",
-              "ca": "fallades"
-            },
+            "value": 7.35,
+            "tolerance": 0.1,
+            "unit": "%",
             "correct": {
-              "en": "Right: 8 of A, 1 of X (its block is used again in every call, and stays in the cache) and 1 of Y. All of them are cold misses.",
-              "es": "Correcto: 8 de A, 1 de X (su bloque se vuelve a usar en cada llamada, y se queda en la cache) y 1 de Y. Todos son fallos en frío.",
-              "ca": "Correcte: 8 d'A, 1 d'X (el seu bloc es torna a fer servir a cada crida, i es queda a la cache) i 1 d'Y. Totes són fallades en fred."
+              "en": "Right: 10 misses of 136 accesses (64 of A, 64 of X and 8 of Y): 8 of A, 1 of X (its block is used again in every call, and stays in the cache) and 1 of Y. All of them are cold misses.",
+              "es": "Correcto: 10 fallos de 136 accesos (64 de A, 64 de X y 8 de Y): 8 de A, 1 de X (su bloque se vuelve a usar en cada llamada, y se queda en la cache) y 1 de Y. Todos son fallos en frío.",
+              "ca": "Correcte: 10 fallades de 136 accessos (64 d'A, 64 d'X i 8 d'Y): 8 d'A, 1 d'X (el seu bloc es torna a fer servir a cada crida, i es queda a la cache) i 1 d'Y. Totes són fallades en fred."
             },
             "wrong": {
               "en": "Click Σ (the first control of the Cache panel): it shows the totals of the whole program.",
               "es": "Pulsa Σ (el primer control del panel Cache): muestra los totales de todo el programa.",
               "ca": "Prem Σ (el primer control del panell Cache): mostra els totals de tot el programa."
+            }
+          },
+          {
+            "label": {
+              "en": "Blocks written back to MM",
+              "es": "Bloques escritos en la MM",
+              "ca": "Blocs escrits a la MM"
+            },
+            "value": 0,
+            "tolerance": 0,
+            "unit": {
+              "en": "blocks",
+              "es": "bloques",
+              "ca": "blocs"
+            },
+            "correct": {
+              "en": "Right: none. The STOREs of Y[i] modify B9, the block of Y, but B9 is never evicted during the program: it stays in the cache, marked as modified (M). It will be written back to main memory later, when the processor goes on executing other instructions whose accesses replace B9.",
+              "es": "Correcto: ninguno. Los STORE de Y[i] modifican B9, el bloque de Y, pero B9 no se expulsa nunca durante el programa: se queda en la cache, marcado como modificado (M). Se escribirá en la memoria principal más tarde, cuando el procesador siga ejecutando otras instrucciones cuyos accesos reemplacen B9.",
+              "ca": "Correcte: cap. Els STORE de Y[i] modifiquen B9, el bloc d'Y, però B9 no s'expulsa mai durant el programa: es queda a la cache, marcat com a modificat (M). S'escriurà a la memòria principal més tard, quan el processador continuï executant altres instruccions els accessos de les quals reemplacin B9."
+            },
+            "wrong": {
+              "en": "Look at the counter MM updates (above the table of the cache) at the end of the program, and at the column M of the cache.",
+              "es": "Mira el contador Actualizaciones de MM (encima de la tabla de la cache) al final del programa, y la columna M de la cache.",
+              "ca": "Mira el comptador Actualitzacions de MM (damunt de la taula de la cache) al final del programa, i la columna M de la cache."
             }
           }
         ],
@@ -1835,8 +1902,14 @@
           }
         },
         "actions": [
+          "revertProcessor",
+          "selectProgram:MV-rows",
+          "setN:8",
+          "setRep:8",
           "switchTo:cacheTraceComponent",
-          "sidePanel:show"
+          "sidePanel:show",
+          "cacheTrace:predict=off",
+          "cacheTrace:step=0"
         ],
         "next": [
           "mv-cols-intro"
