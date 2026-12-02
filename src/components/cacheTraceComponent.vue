@@ -126,7 +126,13 @@
   const mem = computed(() => (trace.value ? memoryStateAt(trace.value, shownStep.value) : { blocks: new Map(), used: new Set() }))
   // the access shown, for the cards of the lessons (0: none, or the global mode)
   watch([step, mode], () => { simState.cacheTraceStep = tracing.value ? step.value : 0 }, { immediate: true })
-  onUnmounted(() => { simState.cacheTraceStep = 0 })
+  // the instruction of the access shown, marked in the Program panel; at access 0, the one of the
+  // first access, marked faintly (the next one); nothing in the global mode
+  watch([step, mode, trace], () => {
+    const s = tracing.value ? (step.value > 0 ? steps.value[step.value - 1] : steps.value[0]) : null
+    simState.cacheTraceInstr = s ? { index: s.index, next: step.value === 0 } : null
+  }, { immediate: true })
+  onUnmounted(() => { simState.cacheTraceStep = 0; simState.cacheTraceInstr = null })
   // the program writes (STOREs): the updates of main memory are counted
   const hasStores = computed(() => (trace.value?.steps ?? []).some(s => s.oper === 'STORE'))
   const sofar = computed(() => (trace.value ? countsUpTo(trace.value, shownStep.value) : { accesses: 0, hit: 0, cold: 0, capacity: 0 }))
@@ -270,9 +276,11 @@
     const name = Math.max(6, trace.value ? longestBlockLabel(trace.value) : 0)
     const top = Math.max(0, ...arrays.map(a => a.base + a.bytes))
     const id = 1 + digits(top / (Number(proc.value.blkSize) || 1))
-    return { line: 5, block: name + 3 + id, lru: 4, m: 3 }
+    return { line: 5, tag: Math.max(id, t('Tag').length) + 1, block: name + 1, lru: 4, m: 3 }
   })
-  const cacheWidth = computed(() => { const c = cacheCols.value; return `calc(${c.line + c.block + c.lru + c.m}ch + 60px)` })
+  const cacheWidth = computed(() => { const c = cacheCols.value; return `calc(${c.line + c.tag + c.block + c.lru + c.m}ch + 70px)` })
+  // an address of a block (its first or last byte), for the tooltip of its tag
+  const blockAddress = (block) => (opts.hex ? '0x' + Number(block).toString(16).toUpperCase() : String(block))
   // the tooltip of a cell of the map: the element and its block, and the state of the block (the line
   // and the access that brought it, or the access that evicted it)
   const blockLines = computed(() => new Map(lines.value.filter(l => l.block !== null).map(l => [l.block, l])))
@@ -473,13 +481,14 @@
           </div>
           <div class="ct-cache-rows" ref="cacheBox">
             <table class="ct-cache-table">
-              <colgroup><col :style="{ width: cacheCols.line + 2 + 'ch' }"><col><col :style="{ width: cacheCols.lru + 2 + 'ch' }"><col :style="{ width: cacheCols.m + 2 + 'ch' }"></colgroup>
-              <thead><tr><th>{{ t('Line') }}</th><th>{{ t('Block') }}</th><th :title="t('Order of use: 1 = the most recently used')">LRU</th><th :title="t('Modified (dirty)')">M</th></tr></thead>
+              <colgroup><col :style="{ width: cacheCols.line + 2 + 'ch' }"><col :style="{ width: cacheCols.tag + 2 + 'ch' }"><col><col :style="{ width: cacheCols.lru + 2 + 'ch' }"><col :style="{ width: cacheCols.m + 2 + 'ch' }"></colgroup>
+              <thead><tr><th>{{ t('Line') }}</th><th :title="t('The identifier of the block held by the line')">{{ t('Tag') }}</th><th :title="t('The elements held by the block')">{{ t('Contents') }}</th><th :title="t('Order of use: 1 = the most recently used')">LRU</th><th :title="t('Modified (dirty)')">M</th></tr></thead>
               <tbody>
                 <tr v-for="l in lines" :key="l.line" :id="'ct-line-' + l.line"
                     :class="{ 'ct-line-now': marked && marked.line === l.line, ['ct-line-' + (marked?.result ?? '')]: marked && marked.line === l.line }">
                   <td>L{{ l.line }}</td>
-                  <td :title="l.block === null ? '' : bText(l.block)"><template v-if="l.block === null">—</template><template v-else><b>{{ bId(l.block) }}</b> · {{ label(l.block).label }}</template></td>
+                  <td :title="l.block === null ? '' : t('Memory addresses {a} to {b}', { a: blockAddress(l.block), b: blockAddress(l.block + Number(proc.blkSize) - 1) })"><b v-if="l.block !== null">{{ bId(l.block) }}</b><template v-else>—</template></td>
+                  <td :title="l.block === null ? '' : bText(l.block)">{{ l.block === null ? '' : label(l.block).label }}</td>
                   <td>{{ l.rank ?? '' }}</td>
                   <td>{{ l.dirty ? 'M' : '' }}</td>
                 </tr>

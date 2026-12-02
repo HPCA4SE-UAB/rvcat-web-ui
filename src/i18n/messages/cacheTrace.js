@@ -1,5 +1,9 @@
 // Translations: Cache panel (cache trace: hits and misses in a sequential execution, without time)
 export default {
+  "Tag": { es: "Etiqueta", ca: "Etiqueta" },
+  "The identifier of the block held by the line": { es: "El identificador del bloque que guarda la línea", ca: "L'identificador del bloc que desa la línia" },
+  "The elements held by the block": { es: "Los elementos que guarda el bloque", ca: "Els elements que desa el bloc" },
+  "Memory addresses {a} to {b}": { es: "Direcciones de memoria {a} a {b}", ca: "Adreces de memòria {a} a {b}" },
   "MM updates": { es: "Actualizaciones de MM", ca: "Actualitzacions de MM" },
   "Updates of main memory so far: modified blocks evicted from the cache (✎ → MM)": { es: "Actualizaciones de la memoria principal hasta ahora: bloques modificados expulsados de la cache (✎ → MM)", ca: "Actualitzacions de la memòria principal fins ara: blocs modificats expulsats de la cache (✎ → MM)" },
   "Cache: 1 line of {b} B, LRU · sequential, no time: LOADs and STOREs only": { es: "Cache: 1 línea de {b} B, LRU · secuencial, sin tiempo: solo LOAD y STORE", ca: "Cache: 1 línia de {b} B, LRU · seqüencial, sense temps: només LOAD i STORE" },

@@ -43,6 +43,11 @@
   }
   const leaveRow = () => { if (cHover.from === 'row') Object.assign(cHover, { from: null, lines: [] }) }
   const cLinked = (inst) => cHover.from === 'source' && instrLines(inst).some(n => cHover.lines.includes(n))
+  // the instruction of the access shown by the Cache panel (simState.cacheTraceInstr)
+  const cacheAccessClass = (index) => {
+    const c = simState.cacheTraceInstr
+    return c && c.index === index ? { [c.next ? 'ct-access-next' : 'ct-access']: true } : {}
+  }
   const markedLines = computed(() => cHover.from === 'row' ? cHover.lines : [])
   // how each program was compiled (sourceNote): tooltip of its name in the list
   const programNote = (name) => {
@@ -737,7 +742,7 @@
               :key="index"
               :style="rowStyle(index)"
               @mouseenter="hoverRow(inst)" @mouseleave="leaveRow"
-              :class="{ highlighted: index === tl.idx, 'c-linked': cLinked(inst),
+              :class="{ highlighted: index === tl.idx, 'c-linked': cLinked(inst), ...cacheAccessClass(index),
                         'dep-producer': tl.dep?.kind !== 'port' && tl.dep?.producers?.includes(index),
                         'dep-consumer': tl.dep?.consumers?.includes(index),
                         'port-conflict': tl.dep?.kind === 'port' && tl.dep?.producers?.includes(index) }"
@@ -790,7 +795,7 @@
               <tr v-for="(inst, j) in epilogue" :key="'e' + j" class="epilogue-row"
                   :style="rowStyle(bodyCount + j)"
                   @mouseenter="hoverRow(inst)" @mouseleave="leaveRow"
-                  :class="{ highlighted: bodyCount + j === tl.idx, 'c-linked': cLinked(inst) }"
+                  :class="{ highlighted: bodyCount + j === tl.idx, 'c-linked': cLinked(inst), ...cacheAccessClass(bodyCount + j) }"
                   :data-instr="bodyCount + j">
                 <td v-if="getCriticalPercentage(bodyCount + j) != null" class="critical-cell">
                   <input v-if="compactTimeline" type="checkbox" class="tl-show" :checked="shownInTimeline(bodyCount + j)" @click.stop
@@ -968,6 +973,11 @@
     background-color: #f0f5ff;
   }
 
+  /* the instruction of the access shown by the Cache panel (faint: the next one, at access 0) */
+  .ct-access td { background-color: #dbe7fb; }
+  .ct-access { outline: 2px solid #1a4fb3; outline-offset: -2px; }
+  .ct-access-next td { background-color: #eef3fc; }
+  .ct-access-next { outline: 1px dashed #7aa2e3; outline-offset: -1px; }
   .highlighted {
     background-color: rgba(255, 0, 0, 0.15);
     transition:       background-color 0.05s linear;

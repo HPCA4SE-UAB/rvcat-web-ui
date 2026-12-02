@@ -10,7 +10,7 @@
     "es": "<p>Los accesos de cinco programas a la cache, uno a uno y sin tiempo: fallos en frío y de capacidad, localidad espacial y temporal, strides, y una matriz guardada por filas o por columnas.</p>",
     "ca": "<p>Els accessos de cinc programes a la cache, un a un i sense temps: fallades en fred i de capacitat, localitat espacial i temporal, strides, i una matriu desada per files o per columnes.</p>"
   },
-  "version": 11,
+  "version": 12,
   "programs": [
     {
       "name": "Base",
@@ -1077,7 +1077,7 @@
       {
         "id": "tour",
         "type": "step",
-        "position": "bottom-left",
+        "position": "bottom-right",
         "wWidth": 460,
         "lock": [
           "program",
@@ -1115,8 +1115,7 @@
         ],
         "next": [
           "q-base"
-        ],
-        "sideWidth": "card"
+        ]
       },
       {
         "id": "q-base",

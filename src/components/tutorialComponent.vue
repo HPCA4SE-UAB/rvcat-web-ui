@@ -13,14 +13,14 @@
     <!-- Tutorial Overlay for Steps -->
     <div v-if="currentTutorial && isActive && !isQuestionStep" class="tutorial-overlay"
          :class="{ 'overlay-takeaway': isTakeaway && !exploring }">
-      <div v-if="exploring && !cacheStopShown" class="explore-done">
+      <div v-if="exploring && !cacheStopShown" class="explore-done" :class="{ compact: exploreCompact }" :style="explorePlace">
         <div v-if="exploreHint" class="explore-hint">
           <button class="explore-hint-close" data-track="explore-hint-close" @click="exploreHint = false" :title="t('Close')">✕</button>
           <div v-if="currentStep?.exploreHint" class="explore-hint-text" v-html="rt(currentStep.exploreHint)"></div>
           <div v-else>{{ t('Explore the simulator freely. When you are done, click here to continue the lesson.') }}</div>
         </div>
-        <button class="explore-done-btn" id="tutorial-explore-done" @click="endExplore"
-                :title="t('Show the tutorial card again')">✔ {{ t('Continue') }}</button>
+        <button class="explore-done-btn" id="tutorial-explore-done" @click="exploreDoneClick" @pointerdown="exploreDragStart"
+                :title="t('Show the tutorial card again (drag it to move it)')">✔ {{ t('Continue') }}</button>
       </div>
       <div v-if="placing" class="tutorial-acting">⏳ {{ t('The tutorial is acting on the simulator…') }}</div>
       <!-- Tooltip -->
@@ -887,10 +887,12 @@ const positionCurrentTooltip = async () => {
         : Math.max(HEADER_HEIGHT, window.innerHeight - tooltipRect.height - VIEWPORT_MARGIN)
       return
     }
-    // "bottom-left": at the bottom of the window, at the left side of the simulator
-    if (step.position === 'bottom-left') {
-      const left = document.querySelector('main.container')?.getBoundingClientRect().left ?? 0
-      x.value = clamp(left + VIEWPORT_MARGIN, VIEWPORT_MARGIN, window.innerWidth - tooltipRect.width - VIEWPORT_MARGIN)
+    // "bottom-left" / "bottom-right": at the bottom of the window, at the left / right side of the simulator
+    if (step.position === 'bottom-left' || step.position === 'bottom-right') {
+      const main = document.querySelector('main.container')?.getBoundingClientRect()
+      const left = step.position === 'bottom-left' ? (main?.left ?? 0) + VIEWPORT_MARGIN
+                                                   : (main?.right ?? window.innerWidth) - tooltipRect.width - VIEWPORT_MARGIN
+      x.value = clamp(left, VIEWPORT_MARGIN, window.innerWidth - tooltipRect.width - VIEWPORT_MARGIN)
       y.value = Math.max(HEADER_HEIGHT, window.innerHeight - tooltipRect.height - VIEWPORT_MARGIN)
       return
     }
@@ -942,7 +944,7 @@ function replaceIfCovering() {
   const el = contentRef.value
   if (!step || !el || isQuestionStep.value || measuring.value || actionsRunning.value) return
   if (Number.isFinite(step.x_pos) && Number.isFinite(step.y_pos)) return
-  if (['center', 'bottom-center', 'bottom-left'].includes(step.position)) return   // a fixed place in the window
+  if (['center', 'bottom-center', 'bottom-left', 'bottom-right'].includes(step.position)) return   // a fixed place in the window
   const place = cardReference(step)
   if (!place) return
   const r = el.getBoundingClientRect()
@@ -1532,11 +1534,47 @@ const exploring   = ref(false)
 const exploreHint = ref(false)
 let exploreHintTimer = null
 const exploreNeeded = computed(() => ['required', 'auto'].includes(currentStep.value?.explore) && !taskState.value.explored)
+// While exploring, a click anywhere else closes the hint and makes the button Continue smaller; the
+// button can be dragged to another place (kept for the next explorations)
+const exploreCompact = ref(false)
+const explorePos = ref(null)            // { left, top } (px) of the button, when it was moved
+const explorePlace = computed(() => (explorePos.value ? { left: `${explorePos.value.left}px`, top: `${explorePos.value.top}px`, right: 'auto', bottom: 'auto' } : {}))
+function exploreOutside(e) {
+  if (!exploring.value || e.target?.closest?.('.explore-done')) return
+  exploreHint.value = false
+  exploreCompact.value = true
+}
+document.addEventListener('pointerdown', exploreOutside, true)
+onUnmounted(() => document.removeEventListener('pointerdown', exploreOutside, true))
+let exploreDragged = false
+function exploreDragStart(e) {
+  if (e.button !== 0) return
+  const box = e.currentTarget.closest('.explore-done').getBoundingClientRect()
+  const btn = e.currentTarget.getBoundingClientRect()
+  const dx = e.clientX - box.left, dy = e.clientY - box.top, x0 = e.clientX, y0 = e.clientY
+  exploreDragged = false
+  const move = (ev) => {
+    if (!exploreDragged && Math.hypot(ev.clientX - x0, ev.clientY - y0) < 5) return
+    exploreDragged = true
+    exploreHint.value = false
+    exploreCompact.value = true
+    explorePos.value = { left: clamp(ev.clientX - dx, 0, window.innerWidth - btn.width / 2), top: clamp(ev.clientY - dy, HEADER_HEIGHT, window.innerHeight - btn.height / 2) }
+  }
+  const up = () => { window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up) }
+  window.addEventListener('pointermove', move)
+  window.addEventListener('pointerup', up)
+}
+function exploreDoneClick() {
+  if (exploreDragged) { exploreDragged = false; return }     // the end of a drag, not a click
+  endExplore()
+}
+
 async function startExplore() {
   const step = currentStep.value
   if (!step) return
   rememberLayout()
   exploring.value = true
+  exploreCompact.value = false
   exploreHint.value = true
   clearTimeout(exploreHintTimer)
   // a hint written by the card (how to explore) stays until it is closed; the general one, 10 s
@@ -2526,6 +2564,8 @@ onUnmounted(() => {
     animation: explore-pulse 1.6s ease-in-out infinite;
   }
   .explore-done-btn:hover { background: #ef6c00; }
+  .explore-done.compact .explore-done-btn { padding: 7px 13px; font-size: 0.8rem; }
+  .explore-done-btn { touch-action: none; }
   @keyframes explore-pulse {
     0%, 100% { box-shadow: 0 0 0 0 rgba(245, 124, 0, 0.6); }
     50%      { box-shadow: 0 0 0 14px rgba(245, 124, 0, 0); }
