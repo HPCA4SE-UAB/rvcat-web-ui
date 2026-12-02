@@ -262,6 +262,7 @@
       ...vic,
       'ct-in': st === 'in', 'ct-out': st === 'out', 'ct-used': mem.value.used.has(`${name}:${cell.elem}`),
       'ct-now': !!s && s.array === name && s.elem === cell.elem,
+      'ct-zoom': z('map') && !!s && s.array === name && s.elem === cell.elem,
       'ct-now-hit': !!s && s.array === name && s.elem === cell.elem && isHit(s.result),
       'ct-now-miss': !!s && s.array === name && s.elem === cell.elem && !isHit(s.result),
       'ct-nowblock': !!s && s.block === cell.block && !(s.array === name && s.elem === cell.elem),
@@ -343,9 +344,67 @@
   // highlight of the instruction in the Program panel while the pointer is on a row
   function hoverRow(s) { simState.instrHighlightedIdx = s ? s.index : -1 }
 
-  // help
+  // help: of the panel, and of each of its parts (the map, the cache, the accesses or the grid)
   const showHelp = ref(false)
   const helpPosition = ref({ top: '0%', left: '0%' })
+  const subHelp = ref(null)
+  const SUB_HELP = { map: ['help.cacheTrace.map', 'Memory map'], cache: ['help.cacheTrace.cache', 'Lines of the cache'],
+                     accesses: ['help.cacheTrace.accesses', 'Table of the accesses and grid'] }
+  function openSubHelp(k) { showHelp.value = false; subHelp.value = k }
+
+  // ---- the sizes of the parts: the height of the upper part (map and cache) and the width of the
+  // table of the cache, set by dragging the separators (double click: automatic again) -----------------
+  const split = reactive({ top: null, cacheW: null })
+  try { Object.assign(split, JSON.parse(localStorage.getItem('cacheTraceSplit') ?? '{}')) } catch { /* automatic */ }
+  watch(split, () => { try { localStorage.setItem('cacheTraceSplit', JSON.stringify(split)) } catch { /* ignore */ } })
+  const middleStyle = computed(() => (tracing.value && split.top ? { flex: `0 0 ${split.top}px` } : {}))
+  const cacheStyle = computed(() => (split.cacheW ? { width: `${split.cacheW}px`, maxWidth: '70%' } : { width: cacheWidth.value }))
+  const middleEl = ref(null), cacheEl = ref(null)
+  function dragSplit(e, which) {
+    if (e.button !== 0) return
+    e.preventDefault()
+    const y0 = e.clientY, x0 = e.clientX
+    const h0 = middleEl.value?.getBoundingClientRect().height ?? 200, w0 = cacheEl.value?.getBoundingClientRect().width ?? 250
+    const total = rootEl.value?.getBoundingClientRect() ?? { height: 600, width: 800 }
+    document.body.classList.add('ct-dragging')
+    const move = (ev) => {
+      if (which === 'top') split.top = Math.round(Math.max(90, Math.min(total.height - 160, h0 + ev.clientY - y0)))
+      else split.cacheW = Math.round(Math.max(170, Math.min(total.width * 0.7, w0 - (ev.clientX - x0))))
+    }
+    const up = () => { window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); document.body.classList.remove('ct-dragging'); nextTick(measure) }
+    window.addEventListener('pointermove', move)
+    window.addEventListener('pointerup', up)
+  }
+  function resetSplit(which) { if (which === 'top') split.top = null; else split.cacheW = null; nextTick(measure) }
+
+  // ---- the zoom of what changed in a step: the element of the access, the cells of the cache that
+  // changed, the row of the table and the counters that changed grow for a moment. Not when the steps
+  // come quickly (playing at more than 2 accesses per second, a key held): only the result is shown --
+  const zoom = ref(new Set())
+  let lastStepAt = 0, zoomTimer = null
+  const linesAt = (n) => (trace.value ? cacheStateAt(trace.value, n) : [])
+  watch(shownStep, (n, before) => {
+    const now = performance.now(), quick = now - lastStepAt < 350 || (playing.value && opts.speed > 2)
+    lastStepAt = now
+    clearTimeout(zoomTimer)
+    zoom.value = new Set()
+    if (quick || !tracing.value || before === undefined || n === before) return
+    const keys = new Set(['map', 'row'])
+    const a = linesAt(before), b = linesAt(n), s = current.value
+    for (const l of b) {
+      const o = a.find(x => x.line === l.line) ?? {}
+      if (o.block !== l.block) { keys.add(`L${l.line}-tag`); keys.add(`L${l.line}-contents`) }
+      if (!!o.dirty !== !!l.dirty) keys.add(`L${l.line}-m`)
+      if (s && s.line === l.line && o.rank !== l.rank) keys.add(`L${l.line}-lru`)
+    }
+    const c0 = countsUpTo(trace.value, before), c1 = countsUpTo(trace.value, n)
+    for (const k of ['hit', 'cold', 'capacity', 'writebacks']) if (c0[k] !== c1[k]) keys.add(`count-${k}`)
+    nextTick(() => {
+      zoom.value = keys
+      zoomTimer = setTimeout(() => { zoom.value = new Set() }, 650)
+    })
+  })
+  const z = (key) => zoom.value.has(key)
 
   let cleanup = null, observer = null
   onMounted(() => {
@@ -448,8 +507,9 @@
         <span><i class="ct-sw ct-now"></i>{{ t('element accessed') }}</span>
         <span>│ {{ t('start of a block') }}</span>
       </div>
-      <div class="ct-middle">
-        <div class="ct-mapcol">
+      <div class="ct-middle" ref="middleEl" :style="middleStyle">
+        <div class="ct-mapcol" data-help-area>
+          <span class="info-icon ct-subhelp" @click="openSubHelp('map')" :title="t('Help: {w}', { w: t('Memory map') })"><img src="/img/info.png" class="info-img"></span>
           <div class="ct-map" id="ct-map" ref="mapEl">
             <div v-for="lay in layouts" :key="lay.name" class="ct-array" :class="{ 'ct-array-active': lay.name === activeArray }">
               <div class="ct-array-name" :title="t('{n} elements', { n: lay.count })">{{ lay.name }}</div>
@@ -473,11 +533,14 @@
           </div>
         </div>
 
-        <div class="ct-cache" id="ct-cache" :style="{ width: cacheWidth }">
+        <div class="ct-vsplit" id="ct-split-cache" @pointerdown="dragSplit($event, 'cache')" @dblclick="resetSplit('cache')"
+             :title="t('Drag to change the width of the table of the cache; double click: automatic')"></div>
+        <div class="ct-cache" id="ct-cache" ref="cacheEl" :style="cacheStyle" data-help-area>
+          <span class="info-icon ct-subhelp" @click="openSubHelp('cache')" :title="t('Help: {w}', { w: t('Lines of the cache') })"><img src="/img/info.png" class="info-img"></span>
           <div class="ct-counters" id="ct-sofar">
-            <div>{{ t('Hits') }} <b>{{ sofar.hit }}</b> · {{ t('cold') }} <b>{{ sofar.cold }}</b> · {{ t('capacity') }} <b>{{ sofar.capacity }}</b></div>
+            <div>{{ t('Hits') }} <b :class="{ 'ct-zoom': z('count-hit') }">{{ sofar.hit }}</b> · {{ t('cold') }} <b :class="{ 'ct-zoom': z('count-cold') }">{{ sofar.cold }}</b> · {{ t('capacity') }} <b :class="{ 'ct-zoom': z('count-capacity') }">{{ sofar.capacity }}</b></div>
             <div v-if="hasStores" id="ct-sofar-mm" :class="{ 'ct-mm-now': current?.dirty }"
-                 :title="t('Updates of main memory so far: modified blocks evicted from the cache (✎ → MM)')">{{ t('MM updates') }} <b>{{ sofar.writebacks }}</b></div>
+                 :title="t('Updates of main memory so far: modified blocks evicted from the cache (✎ → MM)')">{{ t('MM updates') }} <b :class="{ 'ct-zoom': z('count-writebacks') }">{{ sofar.writebacks }}</b></div>
           </div>
           <div class="ct-cache-rows" ref="cacheBox">
             <table class="ct-cache-table">
@@ -487,10 +550,10 @@
                 <tr v-for="l in lines" :key="l.line" :id="'ct-line-' + l.line"
                     :class="{ 'ct-line-now': marked && marked.line === l.line, ['ct-line-' + (marked?.result ?? '')]: marked && marked.line === l.line }">
                   <td>L{{ l.line }}</td>
-                  <td :title="l.block === null ? '' : t('Memory addresses {a} to {b}', { a: blockAddress(l.block), b: blockAddress(l.block + Number(proc.blkSize) - 1) })"><b v-if="l.block !== null">{{ bId(l.block) }}</b><template v-else>—</template></td>
-                  <td :title="l.block === null ? '' : bText(l.block)">{{ l.block === null ? '' : label(l.block).label }}</td>
-                  <td>{{ l.rank ?? '' }}</td>
-                  <td>{{ l.dirty ? 'M' : '' }}</td>
+                  <td :class="{ 'ct-zoom': z(`L${l.line}-tag`) }" :title="l.block === null ? '' : t('Memory addresses {a} to {b}', { a: blockAddress(l.block), b: blockAddress(l.block + Number(proc.blkSize) - 1) })"><b v-if="l.block !== null">{{ bId(l.block) }}</b><template v-else>—</template></td>
+                  <td :class="{ 'ct-zoom': z(`L${l.line}-contents`) }" :title="l.block === null ? '' : bText(l.block)">{{ l.block === null ? '' : label(l.block).label }}</td>
+                  <td :class="{ 'ct-zoom': z(`L${l.line}-lru`) }">{{ l.rank ?? '' }}</td>
+                  <td :class="{ 'ct-zoom': z(`L${l.line}-m`) }">{{ l.dirty ? 'M' : '' }}</td>
                 </tr>
               </tbody>
             </table>
@@ -499,7 +562,10 @@
       </div>
 
       <!-- 6 or 7: the grid, or the table of the accesses (trace mode) -->
-      <div v-if="tracing" class="ct-bottom" ref="bottomEl">
+      <div v-if="tracing" class="ct-hsplit" id="ct-split-top" @pointerdown="dragSplit($event, 'top')" @dblclick="resetSplit('top')"
+           :title="t('Drag to change the height of the map and of the table of the cache; double click: automatic')"></div>
+      <div v-if="tracing" class="ct-bottom" ref="bottomEl" data-help-area>
+        <span class="info-icon ct-subhelp" @click="openSubHelp('accesses')" :title="t('Help: {w}', { w: t('Table of the accesses and grid') })"><img src="/img/info.png" class="info-img"></span>
         <div v-if="showGrid" class="ct-grid" id="ct-grid">
           <table>
             <thead><tr><th>{{ t('Access') }}</th><th v-for="c in gridCols" :key="c.n" :class="{ 'ct-g-now': c.n === step, 'ct-g-now-hit': c.n === step && isHit(c.s.result), 'ct-g-now-miss': c.n === step && !isHit(c.s.result), 'ct-future': c.future }">{{ c.n }}</th></tr>
@@ -513,12 +579,12 @@
         </div>
         <div v-else class="ct-table" id="ct-table" @wheel.prevent="onTableWheel" :title="t('Click a row to go to that access; the wheel moves one access.')">
           <table>
-            <colgroup><col style="width: 10ch"><col style="width: 6.5ch"><col><col style="width: 12ch"><col style="width: 19ch"><col style="width: 21ch"><col style="width: 7ch"><col style="width: 11ch"></colgroup>
+            <colgroup><col style="width: calc(10ch + 18px)"><col style="width: 6.5ch"><col><col style="width: 12ch"><col style="width: 19ch"><col style="width: 21ch"><col style="width: 7ch"><col style="width: 11ch"></colgroup>
             <thead><tr><th :title="t('Iteration (call of the loop)')">{{ t('It.(call)') }}</th><th :title="t('R: read (LOAD) · W: write (STORE)')">R/W</th>
               <th>{{ t('Instruction') }}</th><th>{{ t('Element') }}</th><th>{{ t('Address – block') }}</th>
               <th>{{ t('Result') }}</th><th>{{ t('Line') }}</th><th :title="t('The block evicted; ✎: it was modified, and it is written back to main memory')">{{ t('Evicted') }}</th></tr></thead>
             <tbody>
-              <tr v-for="r in tableRows" :key="r.i" :class="{ 'ct-row-now': r.i === step - 1, 'ct-row-hit': r.i === step - 1 && isHit(r.s.result), 'ct-row-miss': r.i === step - 1 && !isHit(r.s.result), 'ct-future': r.i >= step }"
+              <tr v-for="r in tableRows" :key="r.i" :class="{ 'ct-row-zoom': z('row') && r.i === step - 1, 'ct-row-now': r.i === step - 1, 'ct-row-hit': r.i === step - 1 && isHit(r.s.result), 'ct-row-miss': r.i === step - 1 && !isHit(r.s.result), 'ct-future': r.i >= step }"
                   @click="stop(); go(r.i + 1)" @mouseenter="hoverRow(r.s)" @mouseleave="hoverRow(null)">
                 <td :title="t('access {n}', { n: r.i + 1 })">{{ r.s.k }}({{ r.s.rep }})</td>
                 <td :class="r.s.oper === 'STORE' ? 'ct-w' : 'ct-r'">{{ r.s.oper === 'STORE' ? 'W' : 'R' }}</td>
@@ -539,6 +605,7 @@
 
   <Teleport to="body">
     <HelpComponent v-if="showHelp" :position="helpPosition" :text="t('help.cacheTrace')" :title="t('Cache trace')" @close="showHelp = false"/>
+    <HelpComponent v-if="subHelp" :key="subHelp" :position="helpPosition" :text="t(SUB_HELP[subHelp][0])" :title="t(SUB_HELP[subHelp][1])" @close="subHelp = null"/>
   </Teleport>
 </template>
 
@@ -594,7 +661,30 @@
   .ct-per th, .ct-per td { border-bottom: 1px solid #eee; padding: 0.15em 0.8em; text-align: center; white-space: nowrap; }
   .ct-hint { font-size: 0.82em; margin-top: 0.6em; text-align: center; }
   /* 4 and 5 */
-  .ct-middle { flex: 1 1 0; min-height: 90px; display: flex; gap: 10px; min-width: 0; }
+  .ct-middle { flex: 1 1 0; min-height: 90px; display: flex; gap: 0; min-width: 0; }
+  /* the parts: a thin border and a light background of their own */
+  .ct-mapcol { border: 1px solid #dfe6ef; border-radius: 5px; background: #fbfcfe; padding: 2px 4px; }
+  .ct-cache  { border: 1px solid #e6e0d0; border-radius: 5px; background: #fdfcf7; padding: 2px 4px; }
+  .ct-bottom { border: 1px solid #d9e8da; border-radius: 5px; background: #fbfdfb; }
+  /* the separators: dragged to resize the parts */
+  .ct-vsplit { flex: 0 0 8px; cursor: col-resize; position: relative; }
+  .ct-hsplit { flex: 0 0 6px; cursor: row-resize; position: relative; margin: -2px 0; }
+  .ct-vsplit::after, .ct-hsplit::after { content: ''; position: absolute; background: #cfd8e3; border-radius: 2px; }
+  .ct-vsplit::after { left: 3px; width: 2px; top: 30%; height: 40%; }
+  .ct-hsplit::after { top: 2px; height: 2px; left: 45%; width: 10%; }
+  .ct-vsplit:hover::after, .ct-hsplit:hover::after { background: #1a4fb3; }
+  /* what changed in a step grows for a moment */
+  .ct-zoom { animation: ct-zoom 0.6s ease-out; position: relative; z-index: 4; }
+  .ct-row-zoom td { animation: ct-zoom-row 0.6s ease-out; }
+  @keyframes ct-zoom { 0% { transform: scale(1); } 30% { transform: scale(1.7); box-shadow: 0 0 0 4px rgba(255, 193, 7, 0.7); background-color: #fff3c4; } 100% { transform: scale(1); } }
+  @keyframes ct-zoom-row { 0% { transform: scale(1); } 30% { transform: scale(1.18); background-color: #fff3c4; } 100% { transform: scale(1); } }
+  /* the help of each part: an icon at its top left corner */
+  .ct-subhelp { position: absolute; left: 0; top: 0; z-index: 3; opacity: 0.75; }
+  .ct-subhelp:hover { opacity: 1; }
+  .ct-subhelp .info-img { width: 14px; height: 14px; }
+  .ct-cache, .ct-bottom { position: relative; }
+  .ct-bottom .ct-subhelp { top: 3px; left: 2px; }
+  .ct-bottom thead th:first-child, .ct-bottom .ct-grid th:first-child { padding-left: 18px; }
   .ct-mapcol { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; min-height: 0; position: relative; }
   .ct-swatches { flex: 1 1 0; min-width: 1em; overflow: hidden; display: flex; flex-direction: column; align-items: center; gap: 0.35em; padding-top: 1.6em; }
   .ct-swatches .ct-sw { margin: 0; cursor: help; flex: 0 0 auto; }

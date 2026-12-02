@@ -15,6 +15,8 @@
   //  - full-screen editors: none (the help is centered)
   export function describedArea(icon) {
     if (!icon?.isConnected) return null
+    const part = icon.closest('[data-help-area]')          // a part of a panel (e.g. the map of the Cache panel)
+    if (part) return part.getBoundingClientRect()
     const right = icon.closest('#right-panel')
     if (right) return right.getBoundingClientRect()
     const column = icon.closest('#process-panel')
