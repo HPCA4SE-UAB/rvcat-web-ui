@@ -1,9 +1,19 @@
 <template>
   <div class="tutorial-system">
+    <!-- A stop of the card at an access of the Cache panel ("cacheStop"): a message to read before going on -->
+    <Teleport to="body">
+      <div v-if="cacheStopShown" class="cache-stop-backdrop" @click.self="flashCacheStop">
+        <div class="cache-stop" id="tutorial-cache-stop" role="dialog">
+          <div v-if="currentStep?.cacheStop?.title" class="cache-stop-title">{{ localized(currentStep.cacheStop.title) }}</div>
+          <div class="cache-stop-text" v-html="rt(currentStep?.cacheStop?.text)"></div>
+          <button class="tutorial-btn tutorial-btn-primary" id="tutorial-cache-stop-ok" data-track="tutorial-cache-stop-ok" @click="closeCacheStop()">{{ t('Understood') }}</button>
+        </div>
+      </div>
+    </Teleport>
     <!-- Tutorial Overlay for Steps -->
     <div v-if="currentTutorial && isActive && !isQuestionStep" class="tutorial-overlay"
          :class="{ 'overlay-takeaway': isTakeaway && !exploring }">
-      <div v-if="exploring" class="explore-done">
+      <div v-if="exploring && !cacheStopShown" class="explore-done">
         <div v-if="exploreHint" class="explore-hint">
           <button class="explore-hint-close" data-track="explore-hint-close" @click="exploreHint = false" :title="t('Close')">✕</button>
           <div v-if="currentStep?.exploreHint" class="explore-hint-text" v-html="rt(currentStep.exploreHint)"></div>
@@ -712,6 +722,7 @@ const canProceed = computed(() => {
   if (type === 'goal'    && !taskState.value.done)   return false
   if (type === 'cachePredict' && !taskState.value.done) return false
   if (exploreNeeded.value) return false
+  if (cacheStopNeeded.value) return false
   if (currentStep.value?.choices?.length && taskState.value.choice === undefined) return false
   return validationMet.value || !!taskState.value.solved
 })
@@ -1475,6 +1486,42 @@ function restoreAnswer() {
   questionAnswered.value = true
 }
 
+// STOP AT AN ACCESS of the Cache panel: "cacheStop": { "step": N, "selector": "...", "title", "text" }.
+// When the student reaches the access N (or passes it: the panel goes back to N), the elements of
+// "selector" blink and a message is shown; the card cannot be left until it is closed (Understood)
+const cacheStopShown = ref(false)
+let cacheStopEls = []
+const cacheStopNeeded = computed(() => !!currentStep.value?.cacheStop && !taskState.value.cacheStopped)
+watch(() => simState.cacheTraceStep, async (n) => {
+  const step = currentStep.value, stop = step?.cacheStop
+  if (!isActive.value || !stop || taskState.value.cacheStopped || cacheStopShown.value || !(n >= stop.step)) return
+  if (n > stop.step) { simState.cacheTraceRequest = { ...(simState.cacheTraceRequest ?? {}), step: stop.step }; await delay(300) }
+  if (currentStep.value !== step) return
+  cacheStopShown.value = true
+  await nextTick()
+  try { cacheStopEls = stop.selector ? [...document.querySelectorAll(stop.selector)] : [] } catch { cacheStopEls = [] }
+  for (const el of cacheStopEls) el.classList.add('tutorial-highlighted', 'tutorial-highlight-pulse', 'cache-stop-target')
+})
+function flashCacheStop() {
+  const box = document.getElementById('tutorial-cache-stop')
+  box?.classList.remove('cache-stop-shake'); void box?.offsetWidth; box?.classList.add('cache-stop-shake')
+}
+function closeCacheStop(done = true) {
+  for (const el of cacheStopEls) el.classList.remove('tutorial-highlighted', 'tutorial-highlight-pulse', 'cache-stop-target')
+  cacheStopEls = []
+  cacheStopShown.value = false
+  if (done && currentStep.value) setTask(currentStep.value.id, { cacheStopped: true })
+}
+// while the message is shown, the keys only close it (Enter, Escape)
+function cacheStopKeys(e) {
+  if (!cacheStopShown.value) return
+  if (e.key === 'Enter' || e.key === 'Escape') closeCacheStop()
+  if (e.key !== 'Tab') { e.preventDefault(); e.stopImmediatePropagation() }
+}
+window.addEventListener('keydown', cacheStopKeys, true)
+onUnmounted(() => window.removeEventListener('keydown', cacheStopKeys, true))
+watch(currentStep, () => { if (cacheStopShown.value) closeCacheStop(false) })
+
 // EXPLORATION MODE: a card with "explore" (true, or "required" to continue) has an Explore button
 // that hides the card so that the student can explore the simulator; a button at the bottom right
 // (with a message at first) shows the card again. exploreActions run when the exploration starts
@@ -2012,7 +2059,7 @@ async function jumpToCard(stepId) {
   if (target < 0) return
   rememberLayout()
   for (const step of steps.slice(0, target)) {
-    const data = { solved: true, explored: true }
+    const data = { solved: true, explored: true, cacheStopped: true }
     if (step.type === 'question') {
       const answer = step.answerMode === 'numbers' ? (step.numericFields ?? []).map(f => tutorialNumber(f.value, simState))
                    : step.answerMode === 'number'  ? tutorialNumber(step.numericValue, simState)
@@ -2413,6 +2460,18 @@ onUnmounted(() => {
     filter: blur(3px) grayscale(0.4); opacity: 0.55; pointer-events: none; user-select: none;
     transition: filter 0.3s, opacity 0.3s;
   }
+  /* "cacheStop": the message at an access of the Cache panel (the panel stays visible behind it) */
+  .cache-stop-backdrop { position: fixed; inset: 0; z-index: 3400; background: rgba(0, 0, 0, 0.08); }
+  .cache-stop { position: fixed; left: 50%; top: 46%; transform: translateX(-50%); width: min(560px, 92vw);
+                background: #fffdf5; border: 2px solid #b26a00; border-radius: 10px; box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+                padding: 12px 16px; font-size: 0.95rem; }
+  .cache-stop-title { font-weight: 700; color: #8a4f00; margin-bottom: 6px; font-size: 1.05em; }
+  .cache-stop-text p { margin: 0 0 8px; }
+  .cache-stop button { float: right; }
+  .cache-stop::after { content: ''; display: block; clear: both; }
+  .cache-stop-shake { animation: cache-stop-shake 0.4s; }
+  @keyframes cache-stop-shake { 0%, 100% { transform: translateX(-50%); } 25% { transform: translateX(calc(-50% - 8px)); } 75% { transform: translateX(calc(-50% + 8px)); } }
+  .cache-stop-target { position: relative; z-index: 3401; outline: 3px solid #b26a00; outline-offset: 1px; }
   body.tutorial-focus #timeline-button, body.tutorial-focus #simulation-button, body.tutorial-focus #analysis-button,
   body.tutorial-focus #cache-trace-button { opacity: 0.45; pointer-events: none; }
   .predict-score { margin: 0.3em 0; }

@@ -1,5 +1,7 @@
 // Translations: Cache panel (cache trace: hits and misses in a sequential execution, without time)
 export default {
+  "MM updates": { es: "Actualizaciones de MM", ca: "Actualitzacions de MM" },
+  "Updates of main memory so far: modified blocks evicted from the cache (✎ → MM)": { es: "Actualizaciones de la memoria principal hasta ahora: bloques modificados expulsados de la cache (✎ → MM)", ca: "Actualitzacions de la memòria principal fins ara: blocs modificats expulsats de la cache (✎ → MM)" },
   "Cache: 1 line of {b} B, LRU · sequential, no time: LOADs and STOREs only": { es: "Cache: 1 línea de {b} B, LRU · secuencial, sin tiempo: solo LOAD y STORE", ca: "Cache: 1 línia de {b} B, LRU · seqüencial, sense temps: només LOAD i STORE" },
   "The totals of the whole program are not available in this card": { es: "Los totales de todo el programa no están disponibles en esta tarjeta", ca: "Els totals de tot el programa no estan disponibles en aquesta targeta" },
   "The block {b} was in line L{l}, since access {n}.": { es: "El bloque {b} estaba en la línea L{l}, desde el acceso {n}.", ca: "El bloc {b} era a la línia L{l}, des de l'accés {n}." },

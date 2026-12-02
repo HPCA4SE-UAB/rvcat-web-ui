@@ -36,7 +36,7 @@ describe('cache trace', () => {
   })
 
   it('counts the hits and misses up to a step, and finds the misses', () => {
-    expect(countsUpTo(trace, 4)).toEqual({ accesses: 4, hit: 2, cold: 2, capacity: 0 })
+    expect(countsUpTo(trace, 4)).toEqual({ accesses: 4, hit: 2, cold: 2, capacity: 0, writebacks: 0 })
     expect(countsUpTo(trace, 7).capacity).toBe(1)
     expect(nextMiss(trace, 2)).toBe(5)
     expect(nextMiss(trace, 5, -1)).toBe(2)

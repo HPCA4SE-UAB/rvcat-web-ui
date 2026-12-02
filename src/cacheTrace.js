@@ -73,8 +73,9 @@ export function cacheStateAt(trace, n) {
 
 // Accesses, hits and misses of the first n steps
 export function countsUpTo(trace, n) {
-  const c = { accesses: 0, hit: 0, cold: 0, capacity: 0 }
-  for (const s of (trace.steps ?? []).slice(0, n)) { c.accesses++; c[s.result]++ }
+  // (writebacks: the updates of main memory, a modified block evicted)
+  const c = { accesses: 0, hit: 0, cold: 0, capacity: 0, writebacks: 0 }
+  for (const s of (trace.steps ?? []).slice(0, n)) { c.accesses++; c[s.result]++; if (s.dirty) c.writebacks++ }
   return c
 }
 

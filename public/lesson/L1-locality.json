@@ -10,7 +10,7 @@
     "es": "<p>Los accesos de cinco programas a la cache, uno a uno y sin tiempo: fallos en frío y de capacidad, localidad espacial y temporal, strides, y una matriz guardada por filas o por columnas.</p>",
     "ca": "<p>Els accessos de cinc programes a la cache, un a un i sense temps: fallades en fred i de capacitat, localitat espacial i temporal, strides, i una matriu desada per files o per columnes.</p>"
   },
-  "version": 6,
+  "version": 7,
   "programs": [
     {
       "name": "Base",
@@ -1406,9 +1406,9 @@
           "ca": "Cap enrere i cap endavant"
         },
         "description": {
-          "en": "<p><b>REVCOPY</b> copies V into W in reverse order: <b>W[i] = V[N-1-i]</b> (its C code is in the Program panel). It reads V <b>backward</b>, from V[63] to V[0], and writes W forward. A STORE that misses also brings its block to the cache, and writes in it: the block is <b>modified</b>, and when it leaves the cache it is written back to memory (✎ → MM).</p><p>Click <b>Explore</b>, fold the Program panel (« on the bar between the panels) to have more room, and go through the accesses (▶, or F▶ from miss to miss): which elements of V miss? When is a block written back to memory?</p>",
-          "es": "<p><b>REVCOPY</b> copia V en W en orden inverso: <b>W[i] = V[N-1-i]</b> (su código C está en el panel del programa). Lee V <b>hacia atrás</b>, de V[63] a V[0], y escribe W hacia adelante. Un STORE que falla también trae su bloque a la cache, y escribe en él: el bloque queda <b>modificado</b>, y cuando sale de la cache se escribe en la memoria (✎ → MM).</p><p>Pulsa <b>Explorar</b>, pliega el panel del programa (« en la barra entre los paneles) para tener más espacio, y recorre los accesos (▶, o F▶ de fallo en fallo): ¿qué elementos de V fallan? ¿Cuándo se escribe un bloque en la memoria?</p>",
-          "ca": "<p><b>REVCOPY</b> copia V a W en ordre invers: <b>W[i] = V[N-1-i]</b> (el seu codi C és al panell del programa). Llegeix V <b>cap enrere</b>, de V[63] a V[0], i escriu W cap endavant. Un STORE que falla també porta el seu bloc a la cache, i hi escriu: el bloc queda <b>modificat</b>, i quan surt de la cache s'escriu a la memòria (✎ → MM).</p><p>Prem <b>Explora</b>, plega el panell del programa (« a la barra entre els panells) per tenir més espai, i recorre els accessos (▶, o F▶ de fallada en fallada): quins elements de V fallen? Quan s'escriu un bloc a la memòria?</p>"
+          "en": "<p><b>REVCOPY</b> copies V into W in reverse order: <b>W[i] = V[N-1-i]</b> (its C code is in the Program panel). It reads V <b>backward</b>, from V[63] to V[0], and writes W forward. A STORE that misses also brings its block to the cache, and writes in it: the block is <b>modified</b>, and when it leaves the cache it is written back to memory (✎ → MM).</p><p>Click <b>Explore</b>, fold the Program panel (« on the bar between the panels) to have more room, and go through the accesses (▶, or F▶ from miss to miss): which elements of V miss? When is a block written back to memory? Go at least to access 34: something new happens there.</p>",
+          "es": "<p><b>REVCOPY</b> copia V en W en orden inverso: <b>W[i] = V[N-1-i]</b> (su código C está en el panel del programa). Lee V <b>hacia atrás</b>, de V[63] a V[0], y escribe W hacia adelante. Un STORE que falla también trae su bloque a la cache, y escribe en él: el bloque queda <b>modificado</b>, y cuando sale de la cache se escribe en la memoria (✎ → MM).</p><p>Pulsa <b>Explorar</b>, pliega el panel del programa (« en la barra entre los paneles) para tener más espacio, y recorre los accesos (▶, o F▶ de fallo en fallo): ¿qué elementos de V fallan? ¿Cuándo se escribe un bloque en la memoria? Llega al menos hasta el acceso 34: allí ocurre algo nuevo.</p>",
+          "ca": "<p><b>REVCOPY</b> copia V a W en ordre invers: <b>W[i] = V[N-1-i]</b> (el seu codi C és al panell del programa). Llegeix V <b>cap enrere</b>, de V[63] a V[0], i escriu W cap endavant. Un STORE que falla també porta el seu bloc a la cache, i hi escriu: el bloc queda <b>modificat</b>, i quan surt de la cache s'escriu a la memòria (✎ → MM).</p><p>Prem <b>Explora</b>, plega el panell del programa (« a la barra entre els panells) per tenir més espai, i recorre els accessos (▶, o F▶ de fallada en fallada): quins elements de V fallen? Quan s'escriu un bloc a la memòria? Arriba com a mínim fins a l'accés 34: allà passa una cosa nova.</p>"
         },
         "actions": [
           "revertProcessor",
@@ -1428,6 +1428,20 @@
           "en": "<p>Fold the Program panel (« on the bar between the panels) and go through the accesses (▶, or F▶ from miss to miss). When you are done, click here.</p>",
           "es": "<p>Pliega el panel del programa (« en la barra entre los paneles) y recorre los accesos (▶, o F▶ de fallo en fallo). Cuando acabes, haz clic aquí.</p>",
           "ca": "<p>Plega el panell del programa (« a la barra entre els panells) i recorre els accessos (▶, o F▶ de fallada en fallada). Quan acabis, fes clic aquí.</p>"
+        },
+        "cacheStop": {
+          "step": 34,
+          "selector": "#ct-message, #ct-table .ct-row-now .ct-evicted-dirty, #ct-sofar-mm",
+          "title": {
+            "en": "A modified block goes back to memory",
+            "es": "Un bloque modificado vuelve a la memoria",
+            "ca": "Un bloc modificat torna a la memòria"
+          },
+          "text": {
+            "en": "<p>Access 34 (W[16] = t) misses, and the line it needs holds B8 (W[0]–W[7]), a <b>modified</b> block: before it is replaced, it is written back to main memory. This is the first <b>update of main memory</b>. Three places of the Cache panel tell it (they blink):</p><p>&bull; the line above the map, with its badge <b>✎ → MM: B8</b>;<br>&bull; the table of accesses (below): the column <b>Evicted</b> shows <b>B8 ✎</b>;<br>&bull; the counter <b>MM updates</b>, above the table of the cache.</p>",
+            "es": "<p>El acceso 34 (W[16] = t) falla, y la línea que necesita guarda B8 (W[0]–W[7]), un bloque <b>modificado</b>: antes de reemplazarlo, se escribe en la memoria principal. Es la primera <b>actualización de la memoria principal</b>. Tres lugares del panel Cache lo indican (parpadean):</p><p>&bull; la línea encima del mapa, con su distintivo <b>✎ → MM: B8</b>;<br>&bull; la tabla de accesos (abajo): la columna <b>Expulsado</b> muestra <b>B8 ✎</b>;<br>&bull; el contador <b>Actualizaciones de MM</b>, encima de la tabla de la cache.</p>",
+            "ca": "<p>L'accés 34 (W[16] = t) falla, i la línia que necessita desa B8 (W[0]–W[7]), un bloc <b>modificat</b>: abans de reemplaçar-lo, s'escriu a la memòria principal. És la primera <b>actualització de la memòria principal</b>. Tres llocs del panell Cache ho indiquen (parpellegen):</p><p>&bull; la línia damunt del mapa, amb el distintiu <b>✎ → MM: B8</b>;<br>&bull; la taula d'accessos (a sota): la columna <b>Expulsat</b> mostra <b>B8 ✎</b>;<br>&bull; el comptador <b>Actualitzacions de MM</b>, damunt de la taula de la cache.</p>"
+          }
         }
       },
       {
@@ -1448,9 +1462,9 @@
           "ca": "Fallades cap enrere"
         },
         "questionText": {
-          "en": "<p>Go through the accesses, then answer. Which element of V misses <b>second</b> (after V[63])? How many misses are there in total? How many blocks are <b>written back</b> to memory?</p>",
-          "es": "<p>Recorre los accesos, y después responde. ¿Qué elemento de V falla en <b>segundo</b> lugar (después de V[63])? ¿Cuántos fallos hay en total? ¿Cuántos bloques se <b>escriben</b> en la memoria?</p>",
-          "ca": "<p>Recorre els accessos, i després respon. Quin element de V falla en <b>segon</b> lloc (després de V[63])? Quantes fallades hi ha en total? Quants blocs s'<b>escriuen</b> a la memòria?</p>"
+          "en": "<p>Try to answer without looking at the Cache panel; if you make a mistake, use the panel to find the answer. Which element of V misses <b>second</b> (after V[63])? How many misses are there in total? How many blocks are <b>written back</b> to memory? In which access is main memory updated for the <b>second</b> time?</p>",
+          "es": "<p>Intenta responder sin mirar el panel Cache; si te equivocas, usa el panel para encontrar la respuesta. ¿Qué elemento de V falla en <b>segundo</b> lugar (después de V[63])? ¿Cuántos fallos hay en total? ¿Cuántos bloques se <b>escriben</b> en la memoria? ¿En qué acceso se actualiza la memoria principal por <b>segunda</b> vez?</p>",
+          "ca": "<p>Intenta respondre sense mirar el panell Cache; si t'equivoques, fes servir el panell per trobar la resposta. Quin element de V falla en <b>segon</b> lloc (després de V[63])? Quantes fallades hi ha en total? Quants blocs s'<b>escriuen</b> a la memòria? A quin accés s'actualitza la memòria principal per <b>segona</b> vegada?</p>"
         },
         "numericFields": [
           {
@@ -1523,6 +1537,25 @@
               "en": "Click Σ (the first control of the Cache panel): it shows the totals of the whole program.",
               "es": "Pulsa Σ (el primer control del panel Cache): muestra los totales de todo el programa.",
               "ca": "Prem Σ (el primer control del panell Cache): mostra els totals de tot el programa."
+            }
+          },
+          {
+            "label": {
+              "en": "Access of the second MM update",
+              "es": "Acceso de la segunda actualización de MM",
+              "ca": "Accés de la segona actualització de MM"
+            },
+            "value": 50,
+            "tolerance": 0,
+            "correct": {
+              "en": "Right: access 50 (W[24] = t) evicts B9 (W[8]–W[15]), modified: the second update of main memory.",
+              "es": "Correcto: el acceso 50 (W[24] = t) expulsa B9 (W[8]–W[15]), modificado: la segunda actualización de la memoria principal.",
+              "ca": "Correcte: l'accés 50 (W[24] = t) expulsa B9 (W[8]–W[15]), modificat: la segona actualització de la memòria principal."
+            },
+            "wrong": {
+              "en": "Go on from access 34 (F▶ from miss to miss) and watch the counter MM updates and the column Evicted.",
+              "es": "Sigue desde el acceso 34 (F▶ de fallo en fallo) y mira el contador Actualizaciones de MM y la columna Expulsado.",
+              "ca": "Continua des de l'accés 34 (F▶ de fallada en fallada) i mira el comptador Actualitzacions de MM i la columna Expulsat."
             }
           }
         ],

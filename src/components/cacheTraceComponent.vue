@@ -86,7 +86,7 @@
     if (r.predict !== undefined) setPredict(r.predict)
     if (r.grid !== undefined) opts.grid = r.grid
     if (r.hex !== undefined) opts.hex = r.hex
-    if (r.step !== undefined) { mode.value = 'trace'; go(r.step === 'end' ? total.value : Number(r.step) || 0) }
+    if (r.step !== undefined) { mode.value = 'trace'; stop(); go(r.step === 'end' ? total.value : Number(r.step) || 0) }
     simState.cacheTraceRequest = null
   }
   watch(() => simState.cacheTraceRequest, applyRequest, { deep: true })
@@ -231,6 +231,11 @@
   const next = computed(() => (opts.predict && tracing.value ? steps.value[shownStep.value] ?? null : null))
   const lines = computed(() => (trace.value ? cacheStateAt(trace.value, shownStep.value) : []))
   const mem = computed(() => (trace.value ? memoryStateAt(trace.value, shownStep.value) : { blocks: new Map(), used: new Set() }))
+  // the access shown, for the cards of the lessons (0: none, or the global mode)
+  watch([step, mode], () => { simState.cacheTraceStep = tracing.value ? step.value : 0 }, { immediate: true })
+  onUnmounted(() => { simState.cacheTraceStep = 0 })
+  // the program writes (STOREs): the updates of main memory are counted
+  const hasStores = computed(() => (trace.value?.steps ?? []).some(s => s.oper === 'STORE'))
   const sofar = computed(() => (trace.value ? countsUpTo(trace.value, shownStep.value) : { accesses: 0, hit: 0, cold: 0, capacity: 0 }))
   const label = (block) => (trace.value ? blockLabel(trace.value, block) : { label: '', short: '' })
   // the name of a block (B6), and with its addresses (B6 (384–447)); what = its elements (V[16–23])
@@ -597,6 +602,8 @@
         <div class="ct-cache" id="ct-cache" :style="{ width: cacheWidth }">
           <div class="ct-counters" id="ct-sofar">
             <div>{{ t('Hits') }} <b>{{ sofar.hit }}</b> · {{ t('cold') }} <b>{{ sofar.cold }}</b> · {{ t('capacity') }} <b>{{ sofar.capacity }}</b></div>
+            <div v-if="hasStores" id="ct-sofar-mm" :class="{ 'ct-mm-now': current?.dirty && !opts.predict }"
+                 :title="t('Updates of main memory so far: modified blocks evicted from the cache (✎ → MM)')">{{ t('MM updates') }} <b>{{ sofar.writebacks }}</b></div>
           </div>
           <div class="ct-cache-rows" ref="cacheBox">
             <table class="ct-cache-table">
@@ -767,6 +774,7 @@
   .ct-cache-table { table-layout: fixed; width: 100%; }
   .ct-counters > div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .ct-counters { flex: 0 0 auto; line-height: 1.25; text-align: center; }
+  .ct-counters .ct-mm-now b { color: #fff; background: #b26a00; border-radius: 3px; padding: 0 4px; }
   .ct-cache-rows { flex: 1 1 0; min-height: 0; overflow-y: auto; }
   .ct-cache table, .ct-table table, .ct-grid table { border-collapse: collapse; }
   .ct-cache th, .ct-cache td { border: 1px solid #ddd; padding: 1px 4px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
