@@ -10,7 +10,7 @@
     "es": "<p>Los accesos de cinco programas a la cache, uno a uno y sin tiempo: fallos en frío y de capacidad, localidad espacial y temporal, strides, y una matriz guardada por filas o por columnas.</p>",
     "ca": "<p>Els accessos de cinc programes a la cache, un a un i sense temps: fallades en fred i de capacitat, localitat espacial i temporal, strides, i una matriu desada per files o per columnes.</p>"
   },
-  "version": 5,
+  "version": 6,
   "programs": [
     {
       "name": "Base",
@@ -273,7 +273,8 @@
         "en": "V read backward, W written forward",
         "es": "V leído hacia atrás, W escrito hacia adelante",
         "ca": "V llegit cap enrere, W escrit cap endavant"
-      }
+      },
+      "compile": "gcc -O2 revcopy.c -o REVCOPY"
     },
     {
       "name": "STRIDE3",
@@ -1390,7 +1391,7 @@
       },
       {
         "id": "rev-intro",
-        "type": "cachePredict",
+        "type": "step",
         "position": "inside-bottom",
         "wWidth": 600,
         "lock": [
@@ -1399,26 +1400,15 @@
           "Rep"
         ],
         "anchor": "#right-panel",
-        "segments": [
-          [
-            1,
-            24
-          ]
-        ],
         "title": {
           "en": "Backward and forward",
           "es": "Hacia atrás y hacia adelante",
           "ca": "Cap enrere i cap endavant"
         },
         "description": {
-          "en": "<p><b>REVCOPY</b> copies V into W in reverse order: <b>W[i] = V[N-1-i]</b> (its C code is in the Program panel). It reads V <b>backward</b>, from V[63] to V[0], and writes W forward. A STORE that misses also brings its block to the cache, and writes in it: the block is <b>modified</b>.</p><p>A <b>prediction task</b>: before each access, say whether it will <b>hit</b> or <b>miss</b>. Click <b>Explore</b>, fold the Program panel (« on the bar between the panels) to have more room, and predict the first 24 accesses (12 reads and 12 writes) with the buttons <b>Hit</b> / <b>Miss</b> of the Cache panel (or the keys A and F). The map does not show the colours of the blocks: think of the block of each element (a block holds 8 floats).</p><p>You can come back to this card at any moment, and <b>skip</b> the task: you will see only the results and the summary.</p>",
-          "es": "<p><b>REVCOPY</b> copia V en W en orden inverso: <b>W[i] = V[N-1-i]</b> (su código C está en el panel del programa). Lee V <b>hacia atrás</b>, de V[63] a V[0], y escribe W hacia adelante. Un STORE que falla también trae su bloque a la cache, y escribe en él: el bloque queda <b>modificado</b>.</p><p>Una <b>tarea de predicción</b>: antes de cada acceso, di si <b>acertará</b> o <b>fallará</b>. Pulsa <b>Explorar</b>, pliega el panel del programa (« en la barra entre los paneles) para tener más espacio, y predice los 24 primeros accesos (12 lecturas y 12 escrituras) con los botones <b>Acierto</b> / <b>Fallo</b> del panel Cache (o las teclas A y F). El mapa no muestra los colores de los bloques: piensa en el bloque de cada elemento (un bloque guarda 8 floats).</p><p>Puedes volver a esta tarjeta en cualquier momento, y <b>saltar</b> la tarea: verás solo los resultados y el resumen.</p>",
-          "ca": "<p><b>REVCOPY</b> copia V a W en ordre invers: <b>W[i] = V[N-1-i]</b> (el seu codi C és al panell del programa). Llegeix V <b>cap enrere</b>, de V[63] a V[0], i escriu W cap endavant. Un STORE que falla també porta el seu bloc a la cache, i hi escriu: el bloc queda <b>modificat</b>.</p><p>Una <b>tasca de predicció</b>: abans de cada accés, digues si <b>encertarà</b> o <b>fallarà</b>. Prem <b>Explora</b>, plega el panell del programa (« a la barra entre els panells) per tenir més espai, i prediu els 24 primers accessos (12 lectures i 12 escriptures) amb els botons <b>Encert</b> / <b>Fallada</b> del panell Cache (o les tecles A i F). El mapa no mostra els colors dels blocs: pensa en el bloc de cada element (un bloc desa 8 floats).</p><p>Pots tornar a aquesta targeta en qualsevol moment, i <b>saltar</b> la tasca: veuràs només els resultats i el resum.</p>"
-        },
-        "conclusions": {
-          "en": "<p><b>Conclusions.</b> Backward, the first access to each block of V is its <b>last</b> element (V[63], then V[55]): it misses, and the other 7 hit. The direction does not change the number of misses. A write behaves like a read: its first access to a block misses and brings it; the block becomes modified, and when it leaves the cache it is written back to memory (✎ → MM).</p>",
-          "es": "<p><b>Conclusiones.</b> Hacia atrás, el primer acceso a cada bloque de V es su <b>último</b> elemento (V[63], después V[55]): falla, y los otros 7 aciertan. El sentido no cambia el número de fallos. Una escritura se comporta como una lectura: su primer acceso a un bloque falla y lo trae; el bloque queda modificado, y cuando sale de la cache se escribe en la memoria (✎ → MM).</p>",
-          "ca": "<p><b>Conclusions.</b> Cap enrere, el primer accés a cada bloc de V és el seu <b>últim</b> element (V[63], després V[55]): falla, i els altres 7 encerten. El sentit no canvia el nombre de fallades. Una escriptura es comporta com una lectura: el seu primer accés a un bloc falla i el porta; el bloc queda modificat, i quan surt de la cache s'escriu a la memòria (✎ → MM).</p>"
+          "en": "<p><b>REVCOPY</b> copies V into W in reverse order: <b>W[i] = V[N-1-i]</b> (its C code is in the Program panel). It reads V <b>backward</b>, from V[63] to V[0], and writes W forward. A STORE that misses also brings its block to the cache, and writes in it: the block is <b>modified</b>, and when it leaves the cache it is written back to memory (✎ → MM).</p><p>Click <b>Explore</b>, fold the Program panel (« on the bar between the panels) to have more room, and go through the accesses (▶, or F▶ from miss to miss): which elements of V miss? When is a block written back to memory?</p>",
+          "es": "<p><b>REVCOPY</b> copia V en W en orden inverso: <b>W[i] = V[N-1-i]</b> (su código C está en el panel del programa). Lee V <b>hacia atrás</b>, de V[63] a V[0], y escribe W hacia adelante. Un STORE que falla también trae su bloque a la cache, y escribe en él: el bloque queda <b>modificado</b>, y cuando sale de la cache se escribe en la memoria (✎ → MM).</p><p>Pulsa <b>Explorar</b>, pliega el panel del programa (« en la barra entre los paneles) para tener más espacio, y recorre los accesos (▶, o F▶ de fallo en fallo): ¿qué elementos de V fallan? ¿Cuándo se escribe un bloque en la memoria?</p>",
+          "ca": "<p><b>REVCOPY</b> copia V a W en ordre invers: <b>W[i] = V[N-1-i]</b> (el seu codi C és al panell del programa). Llegeix V <b>cap enrere</b>, de V[63] a V[0], i escriu W cap endavant. Un STORE que falla també porta el seu bloc a la cache, i hi escriu: el bloc queda <b>modificat</b>, i quan surt de la cache s'escriu a la memòria (✎ → MM).</p><p>Prem <b>Explora</b>, plega el panell del programa (« a la barra entre els panells) per tenir més espai, i recorre els accessos (▶, o F▶ de fallada en fallada): quins elements de V fallen? Quan s'escriu un bloc a la memòria?</p>"
         },
         "actions": [
           "revertProcessor",
@@ -1427,16 +1417,17 @@
           "setRep:1",
           "switchTo:cacheTraceComponent",
           "sidePanel:show",
-          "sourceCode:open"
+          "sourceCode:open",
+          "cacheTrace:step=0"
         ],
         "next": [
           "q-rev"
         ],
-        "explore": true,
+        "explore": "required",
         "exploreHint": {
-          "en": "<p>Fold the Program panel (« on the bar between the panels) and predict the first 24 accesses with <b>Hit</b> / <b>Miss</b> (or the keys A and F). When you are done, or to skip the task, click here.</p>",
-          "es": "<p>Pliega el panel del programa (« en la barra entre los paneles) y predice los 24 primeros accesos con <b>Acierto</b> / <b>Fallo</b> (o las teclas A y F). Cuando acabes, o para saltar la tarea, haz clic aquí.</p>",
-          "ca": "<p>Plega el panell del programa (« a la barra entre els panells) i prediu els 24 primers accessos amb <b>Encert</b> / <b>Fallada</b> (o les tecles A i F). Quan acabis, o per saltar la tasca, fes clic aquí.</p>"
+          "en": "<p>Fold the Program panel (« on the bar between the panels) and go through the accesses (▶, or F▶ from miss to miss). When you are done, click here.</p>",
+          "es": "<p>Pliega el panel del programa (« en la barra entre los paneles) y recorre los accesos (▶, o F▶ de fallo en fallo). Cuando acabes, haz clic aquí.</p>",
+          "ca": "<p>Plega el panell del programa (« a la barra entre els panells) i recorre els accessos (▶, o F▶ de fallada en fallada). Quan acabis, fes clic aquí.</p>"
         }
       },
       {
@@ -1457,9 +1448,9 @@
           "ca": "Fallades cap enrere"
         },
         "questionText": {
-          "en": "<p>Predict some accesses, then answer. Which element of V misses <b>second</b> (after V[63])? How many misses are there in total? How many blocks are <b>written back</b> to memory?</p>",
-          "es": "<p>Predice algunos accesos, y después responde. ¿Qué elemento de V falla en <b>segundo</b> lugar (después de V[63])? ¿Cuántos fallos hay en total? ¿Cuántos bloques se <b>escriben</b> en la memoria?</p>",
-          "ca": "<p>Prediu alguns accessos, i després respon. Quin element de V falla en <b>segon</b> lloc (després de V[63])? Quantes fallades hi ha en total? Quants blocs s'<b>escriuen</b> a la memòria?</p>"
+          "en": "<p>Go through the accesses, then answer. Which element of V misses <b>second</b> (after V[63])? How many misses are there in total? How many blocks are <b>written back</b> to memory?</p>",
+          "es": "<p>Recorre los accesos, y después responde. ¿Qué elemento de V falla en <b>segundo</b> lugar (después de V[63])? ¿Cuántos fallos hay en total? ¿Cuántos bloques se <b>escriben</b> en la memoria?</p>",
+          "ca": "<p>Recorre els accessos, i després respon. Quin element de V falla en <b>segon</b> lloc (després de V[63])? Quantes fallades hi ha en total? Quants blocs s'<b>escriuen</b> a la memòria?</p>"
         },
         "numericFields": [
           {
@@ -1855,14 +1846,14 @@
       {
         "id": "predict-cols-4",
         "type": "cachePredict",
-        "position": "inside-top-left",
-        "wWidth": 430,
+        "position": "inside-bottom",
+        "wWidth": 600,
         "lock": [
           "program",
           "N",
           "Rep"
         ],
-        "anchor": "#process-panel",
+        "anchor": "#right-panel",
         "segments": [
           [
             1,
@@ -1879,9 +1870,9 @@
           "ca": "Prediu: per columnes, 4 línies"
         },
         "description": {
-          "en": "<p>Predict the accesses of the <b>first call</b> (row i = 0 of Y) and of the <b>seventh</b> one (i = 6): 17 accesses each (8 of A, 8 of X and the write of Y[i]). The five calls in between run by themselves. Will the accesses to A hit in the seventh call?</p><p>Answer with the buttons <b>Hit</b> / <b>Miss</b> of the Cache panel (or the keys A and F). If you prefer, <b>skip</b> the task: you will see only the results and the summary.</p>",
-          "es": "<p>Predice los accesos de la <b>primera llamada</b> (fila i = 0 de Y) y de la <b>séptima</b> (i = 6): 17 accesos cada una (8 de A, 8 de X y la escritura de Y[i]). Las cinco llamadas de en medio se ejecutan solas. ¿Acertarán los accesos a A en la séptima llamada?</p><p>Responde con los botones <b>Acierto</b> / <b>Fallo</b> del panel Cache (o las teclas A y F). Si lo prefieres, <b>salta</b> la tarea: verás solo los resultados y el resumen.</p>",
-          "ca": "<p>Prediu els accessos de la <b>primera crida</b> (fila i = 0 de Y) i de la <b>setena</b> (i = 6): 17 accessos cadascuna (8 d'A, 8 d'X i l'escriptura de Y[i]). Les cinc crides del mig s'executen soles. Encertaran els accessos a A a la setena crida?</p><p>Respon amb els botons <b>Encert</b> / <b>Fallada</b> del panell Cache (o les tecles E i F). Si ho prefereixes, <b>salta</b> la tasca: veuràs només els resultats i el resum.</p>"
+          "en": "<p>A <b>prediction task</b>: before each access, say whether it will <b>hit</b> or <b>miss</b>. Predict the accesses of the <b>first call</b> (row i = 0 of Y) and of the <b>seventh</b> one (i = 6): 17 accesses each (8 of A, 8 of X and the write of Y[i]). The five calls in between run by themselves. Will the accesses to A hit in the seventh call?</p><p>Click <b>Explore</b>, fold the Program panel (« on the bar between the panels) to have more room, and answer with the buttons <b>Hit</b> / <b>Miss</b> of the Cache panel (or the keys A and F). The map does not show the colours of the blocks: think of the block of each element (a block holds 8 floats).</p><p>You can come back to this card at any moment, and <b>skip</b> the task: you will see only the results and the summary.</p>",
+          "es": "<p>Una <b>tarea de predicción</b>: antes de cada acceso, di si <b>acertará</b> o <b>fallará</b>. Predice los accesos de la <b>primera llamada</b> (fila i = 0 de Y) y de la <b>séptima</b> (i = 6): 17 accesos cada una (8 de A, 8 de X y la escritura de Y[i]). Las cinco llamadas de en medio se ejecutan solas. ¿Acertarán los accesos a A en la séptima llamada?</p><p>Pulsa <b>Explorar</b>, pliega el panel del programa (« en la barra entre los paneles) para tener más espacio, y responde con los botones <b>Acierto</b> / <b>Fallo</b> del panel Cache (o las teclas A y F). El mapa no muestra los colores de los bloques: piensa en el bloque de cada elemento (un bloque guarda 8 floats).</p><p>Puedes volver a esta tarjeta en cualquier momento, y <b>saltar</b> la tarea: verás solo los resultados y el resumen.</p>",
+          "ca": "<p>Una <b>tasca de predicció</b>: abans de cada accés, digues si <b>encertarà</b> o <b>fallarà</b>. Prediu els accessos de la <b>primera crida</b> (fila i = 0 de Y) i de la <b>setena</b> (i = 6): 17 accessos cadascuna (8 d'A, 8 d'X i l'escriptura de Y[i]). Les cinc crides del mig s'executen soles. Encertaran els accessos a A a la setena crida?</p><p>Prem <b>Explora</b>, plega el panell del programa (« a la barra entre els panells) per tenir més espai, i respon amb els botons <b>Encert</b> / <b>Fallada</b> del panell Cache (o les tecles E i F). El mapa no mostra els colors dels blocs: pensa en el bloc de cada element (un bloc desa 8 floats).</p><p>Pots tornar a aquesta targeta en qualsevol moment, i <b>saltar</b> la tasca: veuràs només els resultats i el resum.</p>"
         },
         "conclusions": {
           "en": "<p><b>Conclusions.</b> In the first call every access to A misses: 8 blocks, one per column (cold misses). In the seventh call they <b>miss again</b>: each call uses the same 8 blocks of A, but 4 lines cannot keep them from one call to the next, and LRU evicts each block just before it is needed (capacity misses). X hits: it is used in every iteration and stays in the cache.</p>",
@@ -1895,11 +1886,18 @@
           "setRep:8",
           "switchTo:cacheTraceComponent",
           "sidePanel:show",
-          "cacheTrace:grid=off"
+          "cacheTrace:grid=off",
+          "sourceCode:open"
         ],
         "next": [
           "q-mv-cols"
-        ]
+        ],
+        "explore": true,
+        "exploreHint": {
+          "en": "<p>Fold the Program panel (« on the bar between the panels) and predict with <b>Hit</b> / <b>Miss</b> (or the keys A and F). When you are done, or to skip the task, click here.</p>",
+          "es": "<p>Pliega el panel del programa (« en la barra entre los paneles) y predice con <b>Acierto</b> / <b>Fallo</b> (o las teclas A y F). Cuando acabes, o para saltar la tarea, haz clic aquí.</p>",
+          "ca": "<p>Plega el panell del programa (« a la barra entre els panells) i prediu amb <b>Encert</b> / <b>Fallada</b> (o les tecles E i F). Quan acabis, o per saltar la tasca, fes clic aquí.</p>"
+        }
       },
       {
         "id": "q-mv-cols",
