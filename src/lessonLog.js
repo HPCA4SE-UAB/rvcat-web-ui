@@ -1,5 +1,5 @@
 // Record of the use of a lesson (voluntary, with the consent of the student): the events of the lesson
-// (cards, answers, help, tasks, predictions, simulations) and the actions on the interface (clicks and
+// (cards, answers, help, tasks, simulations) and the actions on the interface (clicks and
 // changes on its controls), and, aggregated, where the pointer rests (elements with an id, 300 ms or
 // more), where the student clicks (a grid of 20 × 20 cells per zone of the screen) and the keys used.
 // No position of the pointer is kept, and no text written except the answers.
@@ -169,7 +169,7 @@ export async function downloadLog(studentId) {
 
 // ---- the summary for the student (also in the file) --------------------------------------------
 // time on each card (without the time away from the page), the questions (attempts, right at the first
-// one, help), the prediction tasks and the number of actions
+// one, help) and the number of actions
 export function logSummary(data = log) {
   if (!data) return null
   const ev = data.events
@@ -196,15 +196,12 @@ export function logSummary(data = log) {
   if (cur && ev.length) close(ev[ev.length - 1].t)
   const list = [...cards.values()]
   const questions = list.filter(c => c.attempts > 0)
-  const predictions = ev.filter(e => e.type === 'predict')
   return {
     minutes: Math.round(list.reduce((s, c) => s + c.ms, 0) / 60000),
     cards: list.map(c => ({ ...c, ms: Math.round(c.ms) })),
     questions: questions.length,
     firstRight: questions.filter(c => c.firstRight).length,
     helped: questions.filter(c => c.help.length).length,
-    predictions: predictions.length,
-    predictionsRight: predictions.filter(e => e.ok).length,
     simulations: ev.filter(e => e.type === 'simulate').length,
     clicks: ev.filter(e => e.type === 'click').length,
   }

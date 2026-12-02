@@ -15,9 +15,7 @@
   import { useRVCAT_Api } from '@/rvcatAPI'
   import { getLogicalElementCount } from '@/common'
   import { textScale } from '@/textScale'
-  import { authorMode } from '@/authorMode'
-  import { record as logRecord } from '@/lessonLog'
-  import { blockLabel, blockId, blockText, longestBlockLabel, cacheStateAt, countsUpTo, nextMiss, memoryStateAt, arrayLayout, isMiss } from '@/cacheTrace'
+  import { blockLabel, blockId, blockText, longestBlockLabel, cacheStateAt, countsUpTo, nextMiss, memoryStateAt, arrayLayout } from '@/cacheTrace'
 
   const simState = inject('simulationState')
   const { registerHandler, isReady } = inject('worker')
@@ -29,9 +27,8 @@
   const step = ref(0)                 // accesses done: the cache after them
   const mode = ref('global')          // 'global' (totals) or 'trace' (step by step)
   const tracing = computed(() => mode.value === 'trace')
-  const opts = reactive({ hex: false, grid: false, predict: false, speed: 4 })
+  const opts = reactive({ hex: false, grid: false, speed: 4 })
   try { Object.assign(opts, JSON.parse(localStorage.getItem('cacheTraceOptions') ?? '{}')) } catch { /* defaults */ }
-  opts.predict = false
   watch(opts, () => { try { localStorage.setItem('cacheTraceOptions', JSON.stringify({ hex: opts.hex, grid: opts.grid, speed: opts.speed })) } catch { /* ignore */ } })
 
   const proc = computed(() => simState.simulatedProcess ?? {})
@@ -66,8 +63,6 @@
       step.value = 0
       mode.value = 'global'                // a new program or cache: its totals first
       stop()
-      opts.predict = false
-      prediction.right = 0; prediction.total = 0; prediction.last = null; prediction.streak = 0; prediction.best = 0
       simState.cacheTraceReady = (simState.cacheTraceReady ?? 0) + 1
       applyRequest()
       nextTick(measure)
@@ -81,9 +76,7 @@
     const r = simState.cacheTraceRequest
     if (!r || !trace.value) return
     if (loading.value || signature.value !== requested) return      // a new trace is coming: applied to it
-    if (quizActive.value) { simState.cacheTraceRequest = null; return }      // (a task is going on)
     if (r.mode !== undefined) { if (r.mode === 'global') toGlobal(true); else mode.value = 'trace' }
-    if (r.predict !== undefined) setPredict(r.predict)
     if (r.grid !== undefined) opts.grid = r.grid
     if (r.hex !== undefined) opts.hex = r.hex
     if (r.step !== undefined) { mode.value = 'trace'; stop(); go(r.step === 'end' ? total.value : Number(r.step) || 0) }
@@ -96,7 +89,7 @@
   let playTimer = null
   function go(n) { step.value = Math.max(0, Math.min(total.value, Math.round(n))) }
   function enter() { mode.value = 'trace' }
-  function stepBy(d) { if (quizActive.value) return; enter(); if (opts.predict && d > 0) return; stop(); go(step.value + d) }
+  function stepBy(d) { enter(); stop(); go(step.value + d) }
   function toMiss(dir) { enter(); stop(); const n = nextMiss(trace.value ?? {}, step.value, dir); if (n !== null) go(n) }
   function toStart() { enter(); stop(); go(0) }
   function toEnd() { enter(); stop(); go(total.value) }
@@ -108,106 +101,12 @@
     playing.value = true
     playTimer = setInterval(() => { if (step.value >= total.value) stop(); else go(step.value + 1) }, 1000 / opts.speed)
   }
-  function toGlobal(byCard = false) { if (byCard !== true && cardLock('cacheTotals')) return; stop(); opts.predict = false; mode.value = 'global' }
-  // the card of a lesson can lock the totals (Σ) and the prediction mode ("lock": ["cacheTotals", "cachePredict"])
+  function toGlobal(byCard = false) { if (byCard !== true && cardLock('cacheTotals')) return; stop(); mode.value = 'global' }
+  // the card of a lesson can lock the totals (Σ): "lock": ["cacheTotals"]
   const cardLock = (what) => !!simState.lesson && (simState.lessonLock ?? []).includes(what)
-  watch(() => cardLock('cachePredict'), (locked) => { if (locked && opts.predict && !quizActive.value) setPredict(false) })
   watch(() => opts.speed, () => { if (playing.value) { stop(); play() } })
 
-  // ---- A prediction task of a lesson (card cachePredict): simState.cachePredictTask =
-  // { id, segments: [[from, to], ...] (accesses, from 1), answers: [], finished, skipped, counts }.
-  // While it is going on the panel is in the prediction mode and locked: it only advances by answering,
-  // and the accesses between two segments run by themselves. counts: the actual results of the
-  // accesses of the segments (for the summary, also when the task is skipped) ----------------------
-  const quiz = computed(() => simState.cachePredictTask ?? null)
-  const quizList = computed(() => {
-    const q = quiz.value
-    if (!q || !trace.value) return []
-    const set = new Set()
-    for (const [a, b] of (q.segments?.length ? q.segments : [[1, total.value]]))
-      for (let i = Math.max(1, a); i <= Math.min(total.value, b); i++) set.add(i - 1)
-    return [...set].sort((x, y) => x - y)
-  })
-  const quizActive = computed(() => !!quiz.value && !quiz.value.finished && !quiz.value.skipped && quizList.value.length > 0)
-  const quizPos = computed(() => quiz.value?.answers?.length ?? 0)
-  function syncQuiz() {
-    const q = quiz.value
-    if (!q) { if (quizWasActive) { opts.predict = false; quizWasActive = false } return }
-    if (!trace.value) return
-    if (!q.finished && !q.skipped) {       // (again with each trace: the program of the card may arrive later)
-      const c = { hit: 0, cold: 0, capacity: 0 }
-      for (const i of quizList.value) c[steps.value[i].result]++
-      q.counts = c
-      q.questions = quizList.value.length
-    }
-    if (quizActive.value) {
-      if (!quizWasActive && !q.answers.length) { prediction.right = 0; prediction.total = 0; prediction.streak = 0; prediction.best = 0 }
-      quizWasActive = true
-      stop(); mode.value = 'trace'; opts.predict = true
-      const target = quizList.value[quizPos.value]
-      if (target !== undefined && step.value !== target) go(target)
-    } else if (q.skipped && quizWasActive) {
-      quizWasActive = false
-      opts.predict = false; mode.value = 'global'
-    }
-  }
-  let quizWasActive = false
-  watch(() => [quiz.value, quiz.value?.skipped, quiz.value?.answers?.length, trace.value, quizList.value.length], syncQuiz)
-  // why an access hit or missed: the line and the access that brought the block, or the access that
-  // evicted it
-  function whyText(s, i) {
-    const b = bText(s.block)
-    if (s.result === 'hit') {
-      const l = cacheStateAt(trace.value, i).find(x => x.block === s.block)
-      return t('The block {b} was in line L{l}, since access {n}.', { b, l: s.line, n: (l?.since ?? 0) + 1 })
-    }
-    if (s.result === 'cold') return t('The block {b} had never been used: the first access to a block misses.', { b })
-    let at = null
-    for (let k = i - 1; k >= 0; k--) if (steps.value[k].victim === s.block) { at = k + 1; break }
-    return t('The block {b} had been evicted at access {n}.', { b, n: at ?? '?' })
-  }
-
-  // ---- prediction ----------------------------------------------------------------------------
-  const prediction = reactive({ right: 0, total: 0, last: null, streak: 0, best: 0 })
-  // the answer to a prediction, large over the map for 1.5 s: right or wrong, the result and why
-  const answer = ref(null)
-  let answerTimer = null
-  function setPredict(on) {
-    stop(); opts.predict = !!on; prediction.right = 0; prediction.total = 0; prediction.last = null
-    prediction.streak = 0; prediction.best = 0; answer.value = null
-    if (on) enter()
-  }
-  function predict(miss) {
-    const s = steps.value[step.value]
-    if (!s) return
-    const ok = isMiss(s) === miss
-    prediction.total++
-    if (ok) { prediction.right++; prediction.streak++; prediction.best = Math.max(prediction.best, prediction.streak) }
-    else prediction.streak = 0
-    prediction.last = { ok, miss }
-    logRecord('predict', { access: step.value + 1, predicted: miss ? 'miss' : 'hit', actual: s.result, ok, task: quiz.value?.id ?? null })
-    const why = whyText(s, step.value)
-    let skipped = ''
-    let target = step.value + 1
-    if (quizActive.value) {                       // a task: the answer is recorded; the next question
-      const q = quiz.value
-      q.answers.push({ i: step.value, elem: elemText(s), addr: s.addr, block: s.block, predicted: miss ? 'miss' : 'hit',
-                       actual: s.result, ok, why })
-      const nextQ = quizList.value[q.answers.length]
-      if (nextQ === undefined) { q.finished = true; opts.predict = false; quizWasActive = false }
-      else if (nextQ > target) { skipped = t('Accesses {a} to {b} run without a question.', { a: target + 1, b: nextQ }); target = nextQ }
-    }
-    answer.value = {
-      ok, n: prediction.total, why, skipped,
-      title: ok ? t('Right! {r}', { r: resultUpper(s.result) })
-                : s.result === 'hit' ? t('No: it was a hit') : s.result === 'cold' ? t('No: it was a cold miss') : t('No: it was a capacity miss'),
-    }
-    clearTimeout(answerTimer)
-    answerTimer = setTimeout(() => { answer.value = null }, skipped ? 2500 : 1500)
-    go(target)
-  }
-
-  // the keys of the prediction: the initials of hit and miss in the language of the interface
+  // the initials of hit and miss in the language of the interface (the row Result of the grid)
   const hitKey  = computed(() => t('key: hit'))
   const missKey = computed(() => t('key: miss'))
   function onKey(e) {
@@ -215,20 +114,14 @@
     if (!trace.value || e.target?.closest?.('input:not([type=checkbox]), select, textarea, [contenteditable]')) return
     if (!document.getElementById('cache-trace-root')) return
     const k = e.key
-    const key = k.length === 1 ? k.toUpperCase() : k
-    if (opts.predict && (key === hitKey.value || key === 'H' || key === 'A')) { predict(false); e.preventDefault() }
-    else if (opts.predict && (key === missKey.value || key === 'M' || key === 'F')) { predict(true); e.preventDefault() }
-    else if (k === 'ArrowRight') { stepBy(1); e.preventDefault() }
+    if (k === 'ArrowRight') { stepBy(1); e.preventDefault() }
     else if (k === 'ArrowLeft') { stepBy(-1); e.preventDefault() }
   }
 
   // ---- what is shown (in the global mode: the map and the cache empty) ---------------------------
   const shownStep = computed(() => (tracing.value ? step.value : 0))
   const current = computed(() => (shownStep.value > 0 ? steps.value[shownStep.value - 1] : null))   // the last access done
-  // In the prediction mode nothing tells the result of the last access (the answer did): only the
-  // access to predict is marked (next), and the state of the cache after the previous ones
-  const marked = computed(() => (opts.predict ? null : current.value))
-  const next = computed(() => (opts.predict && tracing.value ? steps.value[shownStep.value] ?? null : null))
+  const marked = current             // the last access, marked in the map, the cache and the table
   const lines = computed(() => (trace.value ? cacheStateAt(trace.value, shownStep.value) : []))
   const mem = computed(() => (trace.value ? memoryStateAt(trace.value, shownStep.value) : { blocks: new Map(), used: new Set() }))
   // the access shown, for the cards of the lessons (0: none, or the global mode)
@@ -258,10 +151,6 @@
 
   // 3: the explanation of the last access
   const message = computed(() => {
-    if (opts.predict) {
-      const q = next.value
-      return q ? t('Will {e} (address {a}) hit or miss?', { e: elemText(q), a: addr(q.addr) }) : t('There are no more accesses.')
-    }
     const s = current.value
     if (!s) return t('The cache is empty. Step forward (▶ or →) to execute the first access.')
     const where = t('{e} (address {a}) is in the block {b}, which holds {blk}.', { e: elemText(s), a: addr(s.addr), b: bText(s.block), blk: label(s.block).label })
@@ -358,10 +247,8 @@
     return { 'ct-vic': true, 'ct-vic-dirty': !!s.dirty, 'ct-vic-first': cell.blockStart, 'ct-vic-last': cell.blockEnd }
   }
   function cellClass(name, cell) {
-    // (in the prediction mode the map has no colours of the state of the blocks: they would tell
-    // the answer; the student reasons with the address and the table of the cache)
-    const st = opts.predict ? undefined : mem.value.blocks.get(cell.block)
-    const s = marked.value, n = next.value
+    const st = mem.value.blocks.get(cell.block)
+    const s = marked.value
     const vic = victimClasses(cell)
     if (cell.pad) return { ...vic, 'ct-pad': true, 'ct-in': st === 'in', 'ct-out': st === 'out', 'ct-bstart': cell.blockStart,
                            'ct-nowblock': !!s && s.block === cell.block }
@@ -373,7 +260,6 @@
       'ct-now-miss': !!s && s.array === name && s.elem === cell.elem && !isHit(s.result),
       'ct-nowblock': !!s && s.block === cell.block && !(s.array === name && s.elem === cell.elem),
       'ct-bstart': cell.blockStart,
-      'ct-next': !!n && n.array === name && n.elem === cell.elem,
     }
   }
   // 5: the table of the cache has a fixed width (its widest possible contents), so that the map does
@@ -396,8 +282,6 @@
     return at
   })
   function cellTitle(name, c) {
-    const n = next.value
-    if (n && !c.pad && n.array === name && n.elem === c.elem) return t('{e}: the access to predict', { e: `${name}[${c.elem}]` })
     const blk = label(c.block).label
     const what = c.pad ? t('A position of the block {b}, which holds {blk}, outside {a}', { b: bText(c.block), blk, a: name })
                        : `${name}[${c.elem}] · ${t('block')} ${bText(c.block)}: ${blk}`
@@ -415,8 +299,8 @@
     else if (r.bottom > b.bottom) box.scrollTop += r.bottom - b.bottom + 4
   }
   const cacheBox = ref(null)
-  watch(() => [shownStep.value, mode.value, opts.predict], () => nextTick(() => {
-    for (const box of document.querySelectorAll('#ct-map .ct-array-rows')) keepInView(box, box.querySelector('.ct-now, .ct-next'))
+  watch(() => [shownStep.value, mode.value], () => nextTick(() => {
+    for (const box of document.querySelectorAll('#ct-map .ct-array-rows')) keepInView(box, box.querySelector('.ct-now'))
     keepInView(cacheBox.value, cacheBox.value?.querySelector('.ct-line-now'))
   }))
 
@@ -425,7 +309,7 @@
   // (the current row at 75 % of the rows shown: most of them are accesses already done)
   const windowStart = computed(() => Math.max(0, Math.min(total.value - rowsFit.value, step.value - Math.round(rowsFit.value * 0.75))))
   const tableRows = computed(() => steps.value.slice(windowStart.value, windowStart.value + rowsFit.value).map((s, j) => ({ s, i: windowStart.value + j })))
-  function onTableWheel(e) { if (quizActive.value || (opts.predict && e.deltaY > 0)) return; enter(); stop(); go(step.value + (e.deltaY > 0 ? 1 : -1)) }
+  function onTableWheel(e) { enter(); stop(); go(step.value + (e.deltaY > 0 ? 1 : -1)) }
 
   // ---- 6: grid: lines × the steps that fit in the width (the current one at the right) --------------
   const gridOk = computed(() => (trace.value?.nBlocks ?? 0) <= 16)
@@ -489,7 +373,6 @@
       <button v-if="limited && sideOpen" class="ct-room" id="ct-more-room" @click="foldSide"
               :title="t('The text of this panel is smaller than the size chosen (A+): fold the Processor and Program panels to give it room')">⇤ A+</button>
       <span class="ct-options">
-        <label v-if="authorMode && !quiz && !cardLock('cachePredict')" :title="t('Before each access, say whether it will hit or miss (author mode: the lessons ask for it in their prediction tasks)')"><input type="checkbox" id="ct-predict" :checked="opts.predict" @change="setPredict($event.target.checked)"> {{ t('Predict') }}</label>
         <label v-if="gridOk" :title="t('The lines of the cache in the last steps (a column per access), instead of the table of the accesses')"><input type="checkbox" id="ct-grid" v-model="opts.grid"> {{ t('Grid') }}</label>
         <label :title="t('Addresses in hexadecimal')"><input type="checkbox" id="ct-hex" v-model="opts.hex"> hex</label>
       </span>
@@ -502,35 +385,25 @@
     <template v-else>
       <!-- 2: controls (dimmed in the global mode: any of them starts the trace) -->
       <div class="ct-controls" id="ct-controls" :class="{ 'ct-dimmed': !tracing }">
-        <button v-if="!quizActive" id="ct-global" class="ct-sigma" :class="{ on: !tracing }" @click="toGlobal" :disabled="cardLock('cacheTotals')"
+        <button id="ct-global" class="ct-sigma" :class="{ on: !tracing }" @click="toGlobal" :disabled="cardLock('cacheTotals')"
                 :title="cardLock('cacheTotals') ? t('The totals of the whole program are not available in this card') : t('Whole program: the totals (leave the trace)')">Σ</button>
-        <button id="ct-first" :disabled="quizActive" @click="toStart" :title="t('Back to the start (empty cache)')">⏮</button>
-        <button id="ct-prev-miss" @click="toMiss(-1)" :disabled="opts.predict || quizActive" :title="t('Previous miss')">◀F</button>
-        <button id="ct-prev" :disabled="quizActive" @click="stepBy(-1)" :title="t('Previous access (←)')">◀</button>
-        <template v-if="!opts.predict">
-          <button id="ct-next" @click="stepBy(1)" :title="t('Next access (→)')">▶</button>
-          <button id="ct-next-miss" @click="toMiss(1)" :title="t('Next miss')">F▶</button>
-          <button id="ct-last" @click="toEnd" :title="t('To the end')">⏭</button>
-          <button id="ct-play" class="ct-play" @click="play" :title="t('Play the accesses')">{{ playing ? '⏸' : '▶▶' }}</button>
-          <select v-model.number="opts.speed" @change="enter" :title="t('Accesses per second')"><option v-for="v in [1, 2, 4, 8, 16]" :key="v" :value="v">{{ v }}/s</option></select>
-        </template>
-        <template v-else>
-          <span class="ct-ask">{{ t('Next access:') }} <b v-if="steps[step]">{{ elemText(steps[step]) }}</b></span>
-          <button id="ct-predict-hit" class="ct-hitbtn" :disabled="step >= total" @click="predict(false)" :title="t('Key {k}', { k: hitKey })">{{ t('Hit') }} ({{ hitKey }})</button>
-          <button id="ct-predict-miss" class="ct-missbtn" :disabled="step >= total" @click="predict(true)" :title="t('Key {k}', { k: missKey })">{{ t('Miss') }} ({{ missKey }})</button>
-          <span class="ct-score" id="ct-score"><template v-if="quizActive"><b>{{ t('Question {k} of {n}', { k: quizPos + 1, n: quizList.length }) }}</b> · </template>{{ t('Right: {r} of {n}', { r: prediction.right, n: prediction.total }) }} · {{ t('streak {s} (best {b})', { s: prediction.streak, b: prediction.best }) }}
-            <span v-if="prediction.last" :class="prediction.last.ok ? 'ct-ok' : 'ct-ko'">{{ prediction.last.ok ? '✓' : '✗' }}</span></span>
-        </template>
-        <input type="range" class="ct-range" min="0" :max="total" :value="step" :disabled="opts.predict || quizActive" @input="enter(); stop(); go(Number($event.target.value))">
+        <button id="ct-first" @click="toStart" :title="t('Back to the start (empty cache)')">⏮</button>
+        <button id="ct-prev-miss" @click="toMiss(-1)" :title="t('Previous miss')">◀F</button>
+        <button id="ct-prev" @click="stepBy(-1)" :title="t('Previous access (←)')">◀</button>
+        <button id="ct-next" @click="stepBy(1)" :title="t('Next access (→)')">▶</button>
+        <button id="ct-next-miss" @click="toMiss(1)" :title="t('Next miss')">F▶</button>
+        <button id="ct-last" @click="toEnd" :title="t('To the end')">⏭</button>
+        <button id="ct-play" class="ct-play" @click="play" :title="t('Play the accesses')">{{ playing ? '⏸' : '▶▶' }}</button>
+        <select v-model.number="opts.speed" @change="enter" :title="t('Accesses per second')"><option v-for="v in [1, 2, 4, 8, 16]" :key="v" :value="v">{{ v }}/s</option></select>
+        <input type="range" class="ct-range" min="0" :max="total" :value="step" @input="enter(); stop(); go(Number($event.target.value))">
         <span class="ct-pos" id="ct-step">{{ t('Access {n} of {t}', { n: shownStep, t: total }) }}</span>
       </div>
 
       <!-- 3: the last access (one line) -->
-      <div v-if="tracing" class="ct-message" id="ct-message" :class="opts.predict ? 'ct-msg-ask' : marked ? (isHit(marked.result) ? 'ct-msg-hit' : 'ct-msg-miss') : ''">
+      <div v-if="tracing" class="ct-message" id="ct-message" :class="marked ? (isHit(marked.result) ? 'ct-msg-hit' : 'ct-msg-miss') : ''">
         <span v-if="marked" :key="step" class="ct-badge" id="ct-badge" :class="isHit(marked.result) ? 'ct-badge-hit' : 'ct-badge-miss'">{{ resultBadge(marked.result) }}</span>
-        <span v-else-if="next" class="ct-badge ct-badge-ask">?</span>
-        <span v-if="marked || next" class="ct-badge ct-badge-rw" :class="(marked ?? next).oper === 'STORE' ? 'ct-badge-w' : 'ct-badge-r'"
-              :title="(marked ?? next).oper === 'STORE' ? t('A write (STORE): the block becomes modified') : t('A read (LOAD)')">{{ (marked ?? next).oper === 'STORE' ? t('WRITE') : t('READ') }}</span>
+        <span v-if="marked" class="ct-badge ct-badge-rw" :class="marked.oper === 'STORE' ? 'ct-badge-w' : 'ct-badge-r'"
+              :title="marked.oper === 'STORE' ? t('A write (STORE): the block becomes modified') : t('A read (LOAD)')">{{ marked.oper === 'STORE' ? t('WRITE') : t('READ') }}</span>
         <span v-if="marked && marked.dirty" :key="'wb' + step" class="ct-badge ct-badge-wb" id="ct-badge-wb"
               :title="t('The block evicted was modified: it is written back to main memory')">✎ → MM: {{ bId(marked.victim) }}</span>
         <button v-show="msgScroll.left" class="ct-msg-arrow" @click="scrollMsg(-1)" :title="t('Scroll the text')">◀</button>
@@ -569,13 +442,6 @@
       </div>
       <div class="ct-middle">
         <div class="ct-mapcol">
-          <transition name="ct-answer">
-            <div v-if="answer" :key="answer.n" class="ct-answer" id="ct-answer" :class="answer.ok ? 'ct-answer-ok' : 'ct-answer-ko'">
-              <div class="ct-answer-title">{{ answer.ok ? '✓' : '✗' }} {{ answer.title }}</div>
-              <div class="ct-answer-why">{{ answer.why }}</div>
-              <div v-if="answer.skipped" class="ct-answer-skip">⏩ {{ answer.skipped }}</div>
-            </div>
-          </transition>
           <div class="ct-map" id="ct-map" ref="mapEl">
             <div v-for="lay in layouts" :key="lay.name" class="ct-array" :class="{ 'ct-array-active': lay.name === activeArray }">
               <div class="ct-array-name" :title="t('{n} elements', { n: lay.count })">{{ lay.name }}</div>
@@ -602,7 +468,7 @@
         <div class="ct-cache" id="ct-cache" :style="{ width: cacheWidth }">
           <div class="ct-counters" id="ct-sofar">
             <div>{{ t('Hits') }} <b>{{ sofar.hit }}</b> · {{ t('cold') }} <b>{{ sofar.cold }}</b> · {{ t('capacity') }} <b>{{ sofar.capacity }}</b></div>
-            <div v-if="hasStores" id="ct-sofar-mm" :class="{ 'ct-mm-now': current?.dirty && !opts.predict }"
+            <div v-if="hasStores" id="ct-sofar-mm" :class="{ 'ct-mm-now': current?.dirty }"
                  :title="t('Updates of main memory so far: modified blocks evicted from the cache (✎ → MM)')">{{ t('MM updates') }} <b>{{ sofar.writebacks }}</b></div>
           </div>
           <div class="ct-cache-rows" ref="cacheBox">
@@ -627,7 +493,7 @@
       <div v-if="tracing" class="ct-bottom" ref="bottomEl">
         <div v-if="showGrid" class="ct-grid" id="ct-grid">
           <table>
-            <thead><tr><th>{{ t('Access') }}</th><th v-for="c in gridCols" :key="c.n" :class="{ 'ct-g-now': !opts.predict && c.n === step, 'ct-g-now-hit': !opts.predict && c.n === step && isHit(c.s.result), 'ct-g-now-miss': !opts.predict && c.n === step && !isHit(c.s.result), 'ct-future': c.future }">{{ c.n }}</th></tr>
+            <thead><tr><th>{{ t('Access') }}</th><th v-for="c in gridCols" :key="c.n" :class="{ 'ct-g-now': c.n === step, 'ct-g-now-hit': c.n === step && isHit(c.s.result), 'ct-g-now-miss': c.n === step && !isHit(c.s.result), 'ct-future': c.future }">{{ c.n }}</th></tr>
               <tr><th></th><th v-for="c in gridCols" :key="'e' + c.n" :class="{ 'ct-future': c.future }" class="ct-g-elem">{{ elemText(c.s) }}</th></tr></thead>
             <tbody>
               <tr v-for="(l, li) in lines" :key="li"><th>L{{ li }}</th>
@@ -643,14 +509,14 @@
               <th>{{ t('Instruction') }}</th><th>{{ t('Element') }}</th><th>{{ t('Address – block') }}</th>
               <th>{{ t('Result') }}</th><th>{{ t('Line') }}</th><th :title="t('The block evicted; ✎: it was modified, and it is written back to main memory')">{{ t('Evicted') }}</th></tr></thead>
             <tbody>
-              <tr v-for="r in tableRows" :key="r.i" :class="{ 'ct-row-now': !opts.predict && r.i === step - 1, 'ct-row-hit': !opts.predict && r.i === step - 1 && isHit(r.s.result), 'ct-row-miss': !opts.predict && r.i === step - 1 && !isHit(r.s.result), 'ct-row-next': opts.predict && r.i === step, 'ct-future': r.i >= step }"
-                  @click="!opts.predict && (stop(), go(r.i + 1))" @mouseenter="hoverRow(r.s)" @mouseleave="hoverRow(null)">
+              <tr v-for="r in tableRows" :key="r.i" :class="{ 'ct-row-now': r.i === step - 1, 'ct-row-hit': r.i === step - 1 && isHit(r.s.result), 'ct-row-miss': r.i === step - 1 && !isHit(r.s.result), 'ct-future': r.i >= step }"
+                  @click="stop(); go(r.i + 1)" @mouseenter="hoverRow(r.s)" @mouseleave="hoverRow(null)">
                 <td :title="t('access {n}', { n: r.i + 1 })">{{ r.s.k }}({{ r.s.rep }})</td>
                 <td :class="r.s.oper === 'STORE' ? 'ct-w' : 'ct-r'">{{ r.s.oper === 'STORE' ? 'W' : 'R' }}</td>
                 <td class="ct-instr">{{ instrText(r.s.index) }}</td>
                 <td>{{ elemText(r.s) }}</td>
-                <td :title="opts.predict && r.i >= step ? '' : bText(r.s.block)">{{ addr(r.s.addr) }}<template v-if="!(opts.predict && r.i >= step)"> – {{ bId(r.s.block) }}</template></td>
-                <td :class="r.i < step ? 'ct-res-' + r.s.result : ''">{{ r.i < step ? resultText(r.s.result) : opts.predict && r.i === step ? '?' : '·' }}</td>
+                <td :title="bText(r.s.block)">{{ addr(r.s.addr) }} – {{ bId(r.s.block) }}</td>
+                <td :class="r.i < step ? 'ct-res-' + r.s.result : ''">{{ r.i < step ? resultText(r.s.result) : '·' }}</td>
                 <td>{{ r.i < step ? 'L' + r.s.line : '' }}</td>
                 <td :class="{ 'ct-evicted-dirty': r.i < step && r.s.dirty }"
                     :title="r.i < step && r.s.victim !== null ? bWith(r.s.victim) + (r.s.dirty ? ' · ' + t('modified: written back to MM') : '') : ''">{{ r.i < step && r.s.victim !== null ? bId(r.s.victim) + (r.s.dirty ? ' ✎' : '') : '' }}</td>
@@ -692,10 +558,6 @@
   .ct-play { font-weight: 700; }
   .ct-range { flex: 1 1 60px; min-width: 50px; }
   .ct-pos { font-size: 0.82em; color: #444; white-space: nowrap; }
-  .ct-hitbtn { border-color: #2e7d32 !important; color: #2e7d32; font-weight: 600; }
-  .ct-missbtn { border-color: #c62828 !important; color: #c62828; font-weight: 600; }
-  .ct-score, .ct-ask { font-size: 0.82em; white-space: nowrap; }
-  .ct-ok { color: #2e7d32; font-weight: 700; } .ct-ko { color: #c62828; font-weight: 700; }
   /* 3 */
   .ct-message { display: flex; align-items: center; flex: 0 0 auto; height: 1.6em; border-left: 4px solid #90a4ae; background: #f5f7f8; border-radius: 4px; min-width: 0; }
   .ct-msg-text { flex: 1 1 0; min-width: 0; overflow: hidden; white-space: nowrap; padding: 0 8px; font-size: 0.9em; }
@@ -705,7 +567,6 @@
   .ct-badge { flex: 0 0 auto; margin-left: 4px; padding: 0 0.6em; border-radius: 4px; font-weight: 800; font-size: 0.85em; color: #fff; letter-spacing: 0.02em; animation: ct-flash 0.6s ease-out; }
   .ct-badge-hit { background: #2e7d32; }
   .ct-badge-miss { background: #c62828; }
-  .ct-badge-ask { background: #1a3e8c; }
   .ct-badge-rw { animation: none; font-weight: 700; }
   .ct-badge-r { background: #607d8b; }
   .ct-badge-w { background: #ef6c00; }
@@ -715,24 +576,7 @@
   .ct-cell.ct-vic-first { border-left: 3px solid #7b1fa2 !important; }
   .ct-cell.ct-vic-last { border-right: 3px solid #7b1fa2 !important; }
   .ct-cell.ct-vic-dirty { background: repeating-linear-gradient(45deg, #ffb74d 0 3px, #d9cdee 3px 6px) !important; }
-  .ct-msg-ask { border-left-color: #1a3e8c; background: #eef2fa; }
-  /* the access to predict: a neutral dashed ring with a question mark that pulses */
-  .ct-next { position: relative; z-index: 2; outline: 3px dashed #1a3e8c; outline-offset: 0; }
-  .ct-next::before { content: '?'; position: absolute; left: 50%; top: -1.15em; transform: translateX(-50%); font-weight: 800; font-size: 0.9em; line-height: 1;
-                     color: #fff; background: #1a3e8c; border-radius: 50%; width: 1.15em; height: 1.15em; text-align: center; animation: ct-ask 1.2s ease-in-out infinite; }
-  @keyframes ct-ask { 0%, 100% { transform: translateX(-50%) scale(1); } 50% { transform: translateX(-50%) scale(1.25); } }
-  .ct-row-next td { background: #eef2fa; color: #1a3e8c !important; font-weight: 700; border-top: 2px dashed #1a3e8c; border-bottom: 2px dashed #1a3e8c; }
   @keyframes ct-flash { 0% { transform: scale(1.35); filter: brightness(1.4); } 100% { transform: scale(1); filter: none; } }
-  .ct-answer { position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%); z-index: 5; pointer-events: none; padding: 0.6em 1.4em; border-radius: 10px; text-align: center; box-shadow: 0 4px 18px rgba(0,0,0,0.25); color: #fff; max-width: 90%; }
-  .ct-answer-ok { background: rgba(46, 125, 50, 0.95); }
-  .ct-answer-ko { background: rgba(198, 40, 40, 0.95); }
-  .ct-answer-title { font-size: 1.4em; font-weight: 800; white-space: nowrap; }
-  .ct-answer-why { font-size: 0.95em; margin-top: 0.2em; }
-  .ct-answer-skip { font-size: 0.9em; margin-top: 0.4em; padding-top: 0.3em; border-top: 1px solid rgba(255,255,255,0.5); }
-  .ct-answer-enter-active { animation: ct-pop 0.25s ease-out; }
-  .ct-answer-leave-active { transition: opacity 0.3s; }
-  .ct-answer-leave-to { opacity: 0; }
-  @keyframes ct-pop { 0% { transform: translate(-50%, -50%) scale(0.7); opacity: 0; } 100% { transform: translate(-50%, -50%) scale(1); opacity: 1; } }
   /* 8 */
   .ct-summary { flex: 0 1 auto; max-height: 50%; display: flex; flex-direction: column; align-items: center; min-height: 0; margin: 0.6em 0; padding: 0.7em 1.2em; border: 1px solid #cfd8dc; border-radius: 6px; background: #fafafa; }
   .ct-totals { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.3em 1.2em; font-size: 0.9em; }

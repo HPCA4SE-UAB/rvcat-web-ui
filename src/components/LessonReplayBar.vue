@@ -102,13 +102,6 @@
         await sleep(fast ? 150 : 100)
         if (!fast) mark(cardEl(), e.type === 'answer' ? (e.correct ? '✓' : '✗') : '?', e.type === 'answer' && !e.correct)
         return
-      case 'predict': {
-        const el = find(`ct-predict-${e.predicted}`)
-        if (!fast) mark(el, e.ok ? '✓' : '✗', !e.ok)
-        if (el && repeat.value && !el.disabled) { el.click(); await sleep(fast ? 120 : 50) }
-        else if (!el) note.value = t('not visible now')
-        return
-      }
       case 'timeline-pin':
         if (!fast) mark(document.getElementById('timeline-panel') ?? find('right-panel'), '📌')
         return
@@ -176,7 +169,7 @@
           <option v-for="s in [1, 2, 4, 8, 16]" :key="s" :value="s">{{ s }}×</option>
         </select>
         <label :title="t('No wait longer than 3 s (the time the student thought, or was away)')"><input type="checkbox" id="replay-shorten" v-model="shorten"> {{ t('waits ≤ 3 s') }}</label>
-        <label :title="t('Repeat on the simulator the clicks on its buttons, the changes of its controls and the predictions; off: only mark them')"><input type="checkbox" id="replay-repeat" v-model="repeat"> {{ t('repeat the actions') }}</label>
+        <label :title="t('Repeat on the simulator the clicks on its buttons and the changes of its controls; off: only mark them')"><input type="checkbox" id="replay-repeat" v-model="repeat"> {{ t('repeat the actions') }}</label>
         <span class="rp-count">{{ pos }} / {{ n }}</span>
         <button id="replay-close" class="rp-close" @click="close" :title="t('End the replay (and the lesson)')">✕</button>
       </div>
@@ -220,7 +213,7 @@
   .rp-time { font-variant-numeric: tabular-nums; color: #666; }
   .rp-card { font-weight: 700; color: #1a4fb3; max-width: 22em; overflow: hidden; text-overflow: ellipsis; }
   .rp-ev { overflow: hidden; text-overflow: ellipsis; }
-  .rp-answer, .rp-predict { color: #1a4fb3; font-weight: 600; }
+  .rp-answer { color: #1a4fb3; font-weight: 600; }
   .rp-note { color: #777; font-size: 0.92em; }
   .rp-ring { position: fixed; z-index: 2600; pointer-events: none; border: 3px solid #b26a00; border-radius: 6px; box-shadow: 0 0 0 4px rgba(178,106,0,0.25);
              animation: rp-pulse 0.7s ease-out; }

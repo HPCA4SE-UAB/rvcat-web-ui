@@ -503,8 +503,8 @@
       <div class="lesson-dialog lesson-log" id="lesson-log-dialog">
         <h4>● {{ t('Record of your use of the lesson') }}</h4>
         <div v-if="logSum" class="lesson-log-summary" id="lesson-log-summary">
-          <p>{{ t('{m} minutes · {q} questions answered, {f} right at the first attempt, {h} with help · {p} predictions ({r} right) · {s} simulations · {c} clicks',
-                  { m: logSum.minutes, q: logSum.questions, f: logSum.firstRight, h: logSum.helped, p: logSum.predictions, r: logSum.predictionsRight, s: logSum.simulations, c: logSum.clicks }) }}</p>
+          <p>{{ t('{m} minutes · {q} questions answered, {f} right at the first attempt, {h} with help · {s} simulations · {c} clicks',
+                  { m: logSum.minutes, q: logSum.questions, f: logSum.firstRight, h: logSum.helped, s: logSum.simulations, c: logSum.clicks }) }}</p>
           <table>
             <thead><tr><th>{{ t('Card') }}</th><th>{{ t('minutes') }}</th><th>{{ t('attempts') }}</th><th>{{ t('help') }}</th></tr></thead>
             <tbody><tr v-for="c in logSum.cards" :key="c.card"><td :title="c.card">{{ cardTitle(c.card) }}</td><td>{{ minutesOf(c.ms) }}</td>

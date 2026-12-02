@@ -131,7 +131,7 @@ export function exportLesson(lesson, storage) {
 }
 
 // ---- Tasks: the question, predict and goal cards of the tutorial ----
-export const TASK_TYPES = ['question', 'predict', 'goal', 'cachePredict']
+export const TASK_TYPES = ['question', 'predict', 'goal']
 export const lessonTasks = (tutorial) =>
   (tutorial?.steps ?? []).filter(s => TASK_TYPES.includes(s.type) && !s.optional).map(s => s.id)
 

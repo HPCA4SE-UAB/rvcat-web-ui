@@ -10,7 +10,7 @@
     "es": "<p>Los accesos de cinco programas a la cache, uno a uno y sin tiempo: fallos en frío y de capacidad, localidad espacial y temporal, strides, y una matriz guardada por filas o por columnas.</p>",
     "ca": "<p>Els accessos de cinc programes a la cache, un a un i sense temps: fallades en fred i de capacitat, localitat espacial i temporal, strides, i una matriu desada per files o per columnes.</p>"
   },
-  "version": 8,
+  "version": 9,
   "programs": [
     {
       "name": "Base",
@@ -1043,8 +1043,7 @@
           "program",
           "N",
           "Rep",
-          "cacheTotals",
-          "cachePredict"
+          "cacheTotals"
         ],
         "explore": "required",
         "title": {
@@ -1070,7 +1069,6 @@
           "switchTo:cacheTraceComponent",
           "sidePanel:show",
           "hide:processor",
-          "cacheTrace:predict=off",
           "cacheTrace:step=0",
           "cacheTrace:grid=off",
           "cacheTrace:hex=off"
@@ -1180,7 +1178,6 @@
               "ca": "<p>Els números marcats són els totals de tot el programa.</p>"
             },
             "actions": [
-              "cacheTrace:predict=off",
               "cacheTrace:mode=global"
             ],
             "selector": "#ct-total-cold, #ct-miss-rate"
@@ -1273,7 +1270,6 @@
               "ca": "<p>El mapa al final: els blocs expulsats (vermell) no es tornen a accedir.</p>"
             },
             "actions": [
-              "cacheTrace:predict=off",
               "cacheTrace:step=end"
             ],
             "selector": "#ct-map"
@@ -1360,7 +1356,6 @@
           "setRep:1",
           "switchTo:cacheTraceComponent",
           "sidePanel:show",
-          "cacheTrace:predict=off",
           "setProcessor:nBlocks=1",
           "cacheTrace:step=0"
         ],
@@ -1466,7 +1461,6 @@
           "setRep:2",
           "switchTo:cacheTraceComponent",
           "sidePanel:show",
-          "cacheTrace:predict=off",
           "cacheTrace:step=0"
         ],
         "next": [
@@ -1685,7 +1679,6 @@
               "ca": "<p>L'accés marcat és la segona fallada de V; Σ mostra els totals (fallades, blocs escrits a memòria).</p>"
             },
             "actions": [
-              "cacheTrace:predict=off",
               "cacheTrace:step=17"
             ],
             "selector": "#ct-message"
@@ -1788,7 +1781,6 @@
           "setRep:1",
           "switchTo:cacheTraceComponent",
           "sidePanel:show",
-          "cacheTrace:predict=off",
           "cacheTrace:step=0"
         ],
         "next": [
@@ -1813,49 +1805,81 @@
           "ca": "Una matriu per un vector"
         },
         "questionText": {
-          "en": "<p><b>MV-rows</b> computes Y = A·X with an 8×8 matrix A of floats. The inner loop (j) computes one element of Y: it walks through <b>a row of A</b> and through X. The outer loop (i) is simulated with <b>Rep = 8</b>: each call is one row i, and A advances 8 elements (a row) from one call to the next; after each call, the block of instructions 6–10 writes Y[i] and goes on with the outer loop.</p><p>A is stored <b>by rows</b>: a row has 8 contiguous floats, exactly one block. In the map, each row of A is one row of the drawing.</p><p>What is the <b>miss rate</b> of the LOAD of A? And of the whole program (A, X and Y)? How many blocks are <b>written back</b> to main memory during the program?</p><p>Try to answer without looking at the Cache panel; if your first answer is wrong, use the panel to find the answer.</p>",
-          "es": "<p><b>MV-rows</b> calcula Y = A·X con una matriz A de 8×8 floats. El bucle interno (j) calcula un elemento de Y: recorre <b>una fila de A</b> y X. El bucle externo (i) se simula con <b>Rep = 8</b>: cada llamada es una fila i, y A avanza 8 elementos (una fila) de una llamada a la siguiente; después de cada llamada, el bloque de las instrucciones 6–10 escribe Y[i] y sigue con el bucle externo.</p><p>A está guardada <b>por filas</b>: una fila son 8 floats contiguos, justo un bloque. En el mapa, cada fila de A es una fila del dibujo.</p><p>¿Cuál es la <b>tasa de fallos</b> del LOAD de A? ¿Y la de todo el programa (A, X e Y)? ¿Cuántos bloques se <b>escriben</b> en la memoria principal durante el programa?</p><p>Intenta responder sin mirar el panel Cache; si tu primera respuesta es errónea, usa el panel para encontrar la respuesta.</p>",
-          "ca": "<p><b>MV-rows</b> calcula Y = A·X amb una matriu A de 8×8 floats. El bucle intern (j) calcula un element de Y: recorre <b>una fila d'A</b> i X. El bucle extern (i) se simula amb <b>Rep = 8</b>: cada crida és una fila i, i A avança 8 elements (una fila) d'una crida a la següent; després de cada crida, el bloc de les instruccions 6–10 escriu Y[i] i continua amb el bucle extern.</p><p>A està desada <b>per files</b>: una fila són 8 floats contigus, just un bloc. Al mapa, cada fila d'A és una fila del dibuix.</p><p>Quina és la <b>taxa de fallades</b> del LOAD d'A? I la de tot el programa (A, X i Y)? Quants blocs s'<b>escriuen</b> a la memòria principal durant el programa?</p><p>Intenta respondre sense mirar el panell Cache; si la teva primera resposta és errònia, fes servir el panell per trobar la resposta.</p>"
+          "en": "<p><b>MV-rows</b> computes Y = A·X with an 8×8 matrix A of floats. The inner loop (j) computes one element of Y: it walks through <b>a row of A</b> and through X. The outer loop (i) is simulated with <b>Rep = 8</b>: each call is one row i, and A advances 8 elements (a row) from one call to the next; after each call, the block of instructions 6–10 writes Y[i] and goes on with the outer loop.</p><p>A is stored <b>by rows</b>: a row has 8 contiguous floats, exactly one block. In the map, each row of A is one row of the drawing.</p><p>How many <b>misses</b> are there in the accesses to A? And in the accesses to X, and to Y? How many blocks are <b>written back</b> to main memory during the program?</p><p>Try to answer without looking at the Cache panel; if your first answer is wrong, use the panel to find the answer.</p>",
+          "es": "<p><b>MV-rows</b> calcula Y = A·X con una matriz A de 8×8 floats. El bucle interno (j) calcula un elemento de Y: recorre <b>una fila de A</b> y X. El bucle externo (i) se simula con <b>Rep = 8</b>: cada llamada es una fila i, y A avanza 8 elementos (una fila) de una llamada a la siguiente; después de cada llamada, el bloque de las instrucciones 6–10 escribe Y[i] y sigue con el bucle externo.</p><p>A está guardada <b>por filas</b>: una fila son 8 floats contiguos, justo un bloque. En el mapa, cada fila de A es una fila del dibujo.</p><p>¿Cuántos <b>fallos</b> hay en los accesos a A? ¿Y en los accesos a X, y a Y? ¿Cuántos bloques se <b>escriben</b> en la memoria principal durante el programa?</p><p>Intenta responder sin mirar el panel Cache; si tu primera respuesta es errónea, usa el panel para encontrar la respuesta.</p>",
+          "ca": "<p><b>MV-rows</b> calcula Y = A·X amb una matriu A de 8×8 floats. El bucle intern (j) calcula un element de Y: recorre <b>una fila d'A</b> i X. El bucle extern (i) se simula amb <b>Rep = 8</b>: cada crida és una fila i, i A avança 8 elements (una fila) d'una crida a la següent; després de cada crida, el bloc de les instruccions 6–10 escriu Y[i] i continua amb el bucle extern.</p><p>A està desada <b>per files</b>: una fila són 8 floats contigus, just un bloc. Al mapa, cada fila d'A és una fila del dibuix.</p><p>Quantes <b>fallades</b> hi ha als accessos a A? I als accessos a X, i a Y? Quants blocs s'<b>escriuen</b> a la memòria principal durant el programa?</p><p>Intenta respondre sense mirar el panell Cache; si la teva primera resposta és errònia, fes servir el panell per trobar la resposta.</p>"
         },
         "numericFields": [
           {
             "label": {
-              "en": "Miss rate of A",
-              "es": "Tasa de fallos de A",
-              "ca": "Taxa de fallades d'A"
+              "en": "Misses of A",
+              "es": "Fallos de A",
+              "ca": "Fallades d'A"
             },
-            "value": 12.5,
-            "tolerance": 0.1,
-            "unit": "%",
+            "value": 8,
+            "tolerance": 0,
+            "unit": {
+              "en": "misses",
+              "es": "fallos",
+              "ca": "fallades"
+            },
             "correct": {
-              "en": "Right: 8 misses of 64 accesses, one per row: each row is one block, used completely and then never again.",
-              "es": "Correcto: 8 fallos de 64 accesos, uno por fila: cada fila es un bloque, que se usa entero y después nunca más.",
-              "ca": "Correcte: 8 fallades de 64 accessos, una per fila: cada fila és un bloc, que es fa servir sencer i després mai més."
+              "en": "Right: 8, one per row: each row is one block, used completely and then never again.",
+              "es": "Correcto: 8, uno por fila: cada fila es un bloque, que se usa entero y después nunca más.",
+              "ca": "Correcte: 8, una per fila: cada fila és un bloc, que es fa servir sencer i després mai més."
             },
             "wrong": {
-              "en": "Click Σ, and read the row of a = A[i][j] in the table of instructions.",
-              "es": "Pulsa Σ, y lee la fila de a = A[i][j] en la tabla de instrucciones.",
-              "ca": "Prem Σ, i llegeix la fila d'a = A[i][j] a la taula d'instruccions."
+              "en": "Click Σ (the first control of the Cache panel), and read the row of a = A[i][j] in the table of instructions.",
+              "es": "Pulsa Σ (el primer control del panel Cache), y lee la fila de a = A[i][j] en la tabla de instrucciones.",
+              "ca": "Prem Σ (el primer control del panell Cache), i llegeix la fila de a = A[i][j] a la taula d'instruccions."
             }
           },
           {
             "label": {
-              "en": "Miss rate of the program",
-              "es": "Tasa de fallos del programa",
-              "ca": "Taxa de fallades del programa"
+              "en": "Misses of X",
+              "es": "Fallos de X",
+              "ca": "Fallades d'X"
             },
-            "value": 7.35,
-            "tolerance": 0.1,
-            "unit": "%",
+            "value": 1,
+            "tolerance": 0,
+            "unit": {
+              "en": "misses",
+              "es": "fallos",
+              "ca": "fallades"
+            },
             "correct": {
-              "en": "Right: 10 misses of 136 accesses (64 of A, 64 of X and 8 of Y): 8 of A, 1 of X (its block is used again in every call, and stays in the cache) and 1 of Y. All of them are cold misses.",
-              "es": "Correcto: 10 fallos de 136 accesos (64 de A, 64 de X y 8 de Y): 8 de A, 1 de X (su bloque se vuelve a usar en cada llamada, y se queda en la cache) y 1 de Y. Todos son fallos en frío.",
-              "ca": "Correcte: 10 fallades de 136 accessos (64 d'A, 64 d'X i 8 d'Y): 8 d'A, 1 d'X (el seu bloc es torna a fer servir a cada crida, i es queda a la cache) i 1 d'Y. Totes són fallades en fred."
+              "en": "Right: 1. X has 8 floats, one block: it misses once, and it is used again in every call, so it stays in the cache.",
+              "es": "Correcto: 1. X tiene 8 floats, un bloque: falla una vez, y se vuelve a usar en cada llamada, así que se queda en la cache.",
+              "ca": "Correcte: 1. X té 8 floats, un bloc: falla una vegada, i es torna a fer servir a cada crida, així que es queda a la cache."
             },
             "wrong": {
-              "en": "Click Σ (the first control of the Cache panel): it shows the totals of the whole program.",
-              "es": "Pulsa Σ (el primer control del panel Cache): muestra los totales de todo el programa.",
-              "ca": "Prem Σ (el primer control del panell Cache): mostra els totals de tot el programa."
+              "en": "Click Σ (the first control of the Cache panel), and read the row of x = X[j] in the table of instructions.",
+              "es": "Pulsa Σ (el primer control del panel Cache), y lee la fila de x = X[j] en la tabla de instrucciones.",
+              "ca": "Prem Σ (el primer control del panell Cache), i llegeix la fila de x = X[j] a la taula d'instruccions."
+            }
+          },
+          {
+            "label": {
+              "en": "Misses of Y",
+              "es": "Fallos de Y",
+              "ca": "Fallades d'Y"
+            },
+            "value": 1,
+            "tolerance": 0,
+            "unit": {
+              "en": "misses",
+              "es": "fallos",
+              "ca": "fallades"
+            },
+            "correct": {
+              "en": "Right: 1. Y has 8 floats, one block: the first STORE misses and brings it; the next 7 hit.",
+              "es": "Correcto: 1. Y tiene 8 floats, un bloque: el primer STORE falla y lo trae; los 7 siguientes aciertan.",
+              "ca": "Correcte: 1. Y té 8 floats, un bloc: el primer STORE falla i el porta; els 7 següents encerten."
+            },
+            "wrong": {
+              "en": "Click Σ (the first control of the Cache panel), and read the row of Y[i] = s in the table of instructions.",
+              "es": "Pulsa Σ (el primer control del panel Cache), y lee la fila de Y[i] = s en la tabla de instrucciones.",
+              "ca": "Prem Σ (el primer control del panell Cache), i llegeix la fila de Y[i] = s a la taula d'instruccions."
             }
           },
           {
@@ -1908,107 +1932,16 @@
           "setRep:8",
           "switchTo:cacheTraceComponent",
           "sidePanel:show",
-          "cacheTrace:predict=off",
           "cacheTrace:step=0"
-        ],
-        "next": [
-          "mv-cols-intro"
-        ]
-      },
-      {
-        "id": "mv-cols-intro",
-        "type": "step",
-        "position": "left",
-        "wWidth": 460,
-        "lock": [
-          "program",
-          "N",
-          "Rep"
-        ],
-        "title": {
-          "en": "The same matrix, by columns",
-          "es": "La misma matriz, por columnas",
-          "ca": "La mateixa matriu, per columnes"
-        },
-        "description": {
-          "en": "<p><b>MV-cols</b> makes the same computation, but A is stored <b>by columns</b>: the element (i, j) is at position j·8 + i. Now the inner loop jumps <b>8 elements</b> at each access (a stride of 8): each access of a row of the matrix falls into a different block.</p><p>In the map, each row of the drawing is now a <b>column</b> of the matrix (8 contiguous floats, one block). Will the accesses to A hit in the next calls?</p>",
-          "es": "<p><b>MV-cols</b> hace el mismo cálculo, pero A está guardada <b>por columnas</b>: el elemento (i, j) está en la posición j·8 + i. Ahora el bucle interno salta <b>8 elementos</b> en cada acceso (un stride de 8): cada acceso de una fila de la matriz cae en un bloque distinto.</p><p>En el mapa, cada fila del dibujo es ahora una <b>columna</b> de la matriz (8 floats contiguos, un bloque). ¿Acertarán los accesos a A en las llamadas siguientes?</p>",
-          "ca": "<p><b>MV-cols</b> fa el mateix càlcul, però A està desada <b>per columnes</b>: l'element (i, j) és a la posició j·8 + i. Ara el bucle intern salta <b>8 elements</b> a cada accés (un stride de 8): cada accés d'una fila de la matriu cau en un bloc diferent.</p><p>Al mapa, cada fila del dibuix és ara una <b>columna</b> de la matriu (8 floats contigus, un bloc). Encertaran els accessos a A a les crides següents?</p>"
-        },
-        "actions": [
-          "revertProcessor",
-          "selectProgram:MV-cols",
-          "setN:8",
-          "setRep:8",
-          "switchTo:cacheTraceComponent",
-          "sidePanel:show",
-          "cacheTrace:grid=off",
-          "cacheTrace:step=0"
-        ],
-        "next": [
-          "predict-cols-4"
-        ]
-      },
-      {
-        "id": "predict-cols-4",
-        "type": "cachePredict",
-        "position": "inside-bottom",
-        "wWidth": 600,
-        "lock": [
-          "program",
-          "N",
-          "Rep"
-        ],
-        "anchor": "#right-panel",
-        "segments": [
-          [
-            1,
-            17
-          ],
-          [
-            103,
-            119
-          ]
-        ],
-        "title": {
-          "en": "Predict: by columns, 4 lines",
-          "es": "Predice: por columnas, 4 líneas",
-          "ca": "Prediu: per columnes, 4 línies"
-        },
-        "description": {
-          "en": "<p>A <b>prediction task</b>: before each access, say whether it will <b>hit</b> or <b>miss</b>. Predict the accesses of the <b>first call</b> (row i = 0 of Y) and of the <b>seventh</b> one (i = 6): 17 accesses each (8 of A, 8 of X and the write of Y[i]). The five calls in between run by themselves. Will the accesses to A hit in the seventh call?</p><p>Click <b>Explore</b>, fold the Program panel (« on the bar between the panels) to have more room, and answer with the buttons <b>Hit</b> / <b>Miss</b> of the Cache panel (or the keys A and F). The map does not show the colours of the blocks: think of the block of each element (a block holds 8 floats).</p><p>You can come back to this card at any moment, and <b>skip</b> the task: you will see only the results and the summary.</p>",
-          "es": "<p>Una <b>tarea de predicción</b>: antes de cada acceso, di si <b>acertará</b> o <b>fallará</b>. Predice los accesos de la <b>primera llamada</b> (fila i = 0 de Y) y de la <b>séptima</b> (i = 6): 17 accesos cada una (8 de A, 8 de X y la escritura de Y[i]). Las cinco llamadas de en medio se ejecutan solas. ¿Acertarán los accesos a A en la séptima llamada?</p><p>Pulsa <b>Explorar</b>, pliega el panel del programa (« en la barra entre los paneles) para tener más espacio, y responde con los botones <b>Acierto</b> / <b>Fallo</b> del panel Cache (o las teclas A y F). El mapa no muestra los colores de los bloques: piensa en el bloque de cada elemento (un bloque guarda 8 floats).</p><p>Puedes volver a esta tarjeta en cualquier momento, y <b>saltar</b> la tarea: verás solo los resultados y el resumen.</p>",
-          "ca": "<p>Una <b>tasca de predicció</b>: abans de cada accés, digues si <b>encertarà</b> o <b>fallarà</b>. Prediu els accessos de la <b>primera crida</b> (fila i = 0 de Y) i de la <b>setena</b> (i = 6): 17 accessos cadascuna (8 d'A, 8 d'X i l'escriptura de Y[i]). Les cinc crides del mig s'executen soles. Encertaran els accessos a A a la setena crida?</p><p>Prem <b>Explora</b>, plega el panell del programa (« a la barra entre els panells) per tenir més espai, i respon amb els botons <b>Encert</b> / <b>Fallada</b> del panell Cache (o les tecles E i F). El mapa no mostra els colors dels blocs: pensa en el bloc de cada element (un bloc desa 8 floats).</p><p>Pots tornar a aquesta targeta en qualsevol moment, i <b>saltar</b> la tasca: veuràs només els resultats i el resum.</p>"
-        },
-        "conclusions": {
-          "en": "<p><b>Conclusions.</b> In the first call every access to A misses: 8 blocks, one per column (cold misses). In the seventh call they <b>miss again</b>: each call uses the same 8 blocks of A, but 4 lines cannot keep them from one call to the next, and LRU evicts each block just before it is needed (capacity misses). X hits: it is used in every iteration and stays in the cache.</p>",
-          "es": "<p><b>Conclusiones.</b> En la primera llamada todos los accesos a A fallan: 8 bloques, uno por columna (fallos en frío). En la séptima <b>vuelven a fallar</b>: cada llamada usa los mismos 8 bloques de A, pero 4 líneas no pueden guardarlos de una llamada a la siguiente, y el LRU expulsa cada bloque justo antes de necesitarlo (fallos de capacidad). X acierta: se usa en cada iteración y se queda en la cache.</p>",
-          "ca": "<p><b>Conclusions.</b> A la primera crida tots els accessos a A fallen: 8 blocs, un per columna (fallades en fred). A la setena <b>tornen a fallar</b>: cada crida fa servir els mateixos 8 blocs d'A, però 4 línies no els poden desar d'una crida a la següent, i el LRU expulsa cada bloc just abans de necessitar-lo (fallades de capacitat). X encerta: es fa servir a cada iteració i es queda a la cache.</p>"
-        },
-        "actions": [
-          "revertProcessor",
-          "selectProgram:MV-cols",
-          "setN:8",
-          "setRep:8",
-          "switchTo:cacheTraceComponent",
-          "sidePanel:show",
-          "cacheTrace:grid=off",
-          "sourceCode:open"
         ],
         "next": [
           "q-mv-cols"
-        ],
-        "explore": true,
-        "exploreHint": {
-          "en": "<p>Fold the Program panel (« on the bar between the panels) and predict with <b>Hit</b> / <b>Miss</b> (or the keys A and F). When you are done, or to skip the task, click here.</p>",
-          "es": "<p>Pliega el panel del programa (« en la barra entre los paneles) y predice con <b>Acierto</b> / <b>Fallo</b> (o las teclas A y F). Cuando acabes, o para saltar la tarea, haz clic aquí.</p>",
-          "ca": "<p>Plega el panell del programa (« a la barra entre els panells) i prediu amb <b>Encert</b> / <b>Fallada</b> (o les tecles E i F). Quan acabis, o per saltar la tasca, fes clic aquí.</p>"
-        }
+        ]
       },
       {
         "id": "q-mv-cols",
         "type": "question",
-        "position": "left",
+        "position": "bottom-right",
         "wWidth": 440,
         "lock": [
           "program",
@@ -2018,14 +1951,14 @@
         "answerMode": "numbers",
         "answers": [],
         "title": {
-          "en": "By columns",
-          "es": "Por columnas",
-          "ca": "Per columnes"
+          "en": "The same matrix, by columns",
+          "es": "La misma matriz, por columnas",
+          "ca": "La mateixa matriu, per columnes"
         },
         "questionText": {
-          "en": "<p>With 4 lines, how many <b>cold</b> and how many <b>capacity</b> misses does MV-cols have?</p>",
-          "es": "<p>Con 4 líneas, ¿cuántos fallos <b>en frío</b> y cuántos <b>de capacidad</b> tiene MV-cols?</p>",
-          "ca": "<p>Amb 4 línies, quantes fallades <b>en fred</b> i quantes <b>de capacitat</b> té MV-cols?</p>"
+          "en": "<p><b>MV-cols</b> makes the same computation, but A is stored <b>by columns</b>: the element (i, j) is at position j·8 + i. Now the inner loop jumps <b>8 elements</b> at each access (a stride of 8): each access of a row of the matrix falls into a different block.</p><p>In the map, each row of the drawing is now a <b>column</b> of the matrix (8 contiguous floats, one block).</p><p>With 4 lines, how many <b>cold</b> and how many <b>capacity</b> misses does MV-cols have?</p><p>Try to answer without looking at the Cache panel; if your first answer is wrong, use the panel to find the answer.</p>",
+          "es": "<p><b>MV-cols</b> hace el mismo cálculo, pero A está guardada <b>por columnas</b>: el elemento (i, j) está en la posición j·8 + i. Ahora el bucle interno salta <b>8 elementos</b> en cada acceso (un stride de 8): cada acceso de una fila de la matriz cae en un bloque distinto.</p><p>En el mapa, cada fila del dibujo es ahora una <b>columna</b> de la matriz (8 floats contiguos, un bloque).</p><p>Con 4 líneas, ¿cuántos fallos <b>en frío</b> y cuántos <b>de capacidad</b> tiene MV-cols?</p><p>Intenta responder sin mirar el panel Cache; si tu primera respuesta es errónea, usa el panel para encontrar la respuesta.</p>",
+          "ca": "<p><b>MV-cols</b> fa el mateix càlcul, però A està desada <b>per columnes</b>: l'element (i, j) és a la posició j·8 + i. Ara el bucle intern salta <b>8 elements</b> a cada accés (un stride de 8): cada accés d'una fila de la matriu cau en un bloc diferent.</p><p>Al mapa, cada fila del dibuix és ara una <b>columna</b> de la matriu (8 floats contigus, un bloc).</p><p>Amb 4 línies, quantes fallades <b>en fred</b> i quantes <b>de capacitat</b> té MV-cols?</p><p>Intenta respondre sense mirar el panell Cache; si la teva primera resposta és errònia, fes servir el panell per trobar la resposta.</p>"
         },
         "numericFields": [
           {
@@ -2066,9 +1999,9 @@
               "ca": "fallades"
             },
             "correct": {
-              "en": "Right: 63: every access to A after the first call misses. Each call uses the 8 blocks of A again (one element of each), but 4 lines cannot keep them from one call to the next.",
-              "es": "Correcto: 63: todos los accesos a A después de la primera llamada fallan. Cada llamada vuelve a usar los 8 bloques de A (un elemento de cada uno), pero 4 líneas no pueden guardarlos de una llamada a la siguiente.",
-              "ca": "Correcte: 63: tots els accessos a A després de la primera crida fallen. Cada crida torna a fer servir els 8 blocs d'A (un element de cadascun), però 4 línies no els poden desar d'una crida a la següent."
+              "en": "Right: 63. 56 of A: every access to A after the first call misses, since each call uses the 8 blocks of A again (one element of each), but 4 lines cannot keep them from one call to the next. And 7 of Y: its block is evicted in every call (and, modified, written back to memory).",
+              "es": "Correcto: 63. 56 de A: todos los accesos a A después de la primera llamada fallan, porque cada llamada vuelve a usar los 8 bloques de A (un elemento de cada uno), pero 4 líneas no pueden guardarlos de una llamada a la siguiente. Y 7 de Y: su bloque se expulsa en cada llamada (y, modificado, se escribe en la memoria).",
+              "ca": "Correcte: 63. 56 d'A: tots els accessos a A després de la primera crida fallen, perquè cada crida torna a fer servir els 8 blocs d'A (un element de cadascun), però 4 línies no els poden desar d'una crida a la següent. I 7 d'Y: el seu bloc s'expulsa a cada crida (i, modificat, s'escriu a la memòria)."
             },
             "wrong": {
               "en": "Click Σ (the first control of the Cache panel): it shows the totals of the whole program.",
@@ -2094,6 +2027,41 @@
             ],
             "selector": "#ct-total-cold, #ct-total-capacity"
           }
+        },
+        "actions": [
+          "revertProcessor",
+          "selectProgram:MV-cols",
+          "setN:8",
+          "setRep:8",
+          "switchTo:cacheTraceComponent",
+          "sidePanel:show",
+          "cacheTrace:grid=off",
+          "cacheTrace:step=0"
+        ],
+        "next": [
+          "conclusions-cols"
+        ]
+      },
+      {
+        "id": "conclusions-cols",
+        "type": "step",
+        "position": "center",
+        "wWidth": 620,
+        "style": "takeaway",
+        "lock": [
+          "program",
+          "N",
+          "Rep"
+        ],
+        "title": {
+          "en": "Conclusions",
+          "es": "Conclusiones",
+          "ca": "Conclusions"
+        },
+        "description": {
+          "en": "<p>In the first call every access to A misses: 8 blocks, one per column (<b>cold misses</b>). In the second call they <b>miss again</b>: each call uses the same 8 blocks of A, but 4 lines cannot keep them from one call to the next, and LRU evicts each block just before it is needed (<b>capacity misses</b>). Accesses to X always hit (after the first one), since X is used in every iteration and stays in the cache.</p>",
+          "es": "<p>En la primera llamada todos los accesos a A fallan: 8 bloques, uno por columna (<b>fallos en frío</b>). En la segunda llamada <b>vuelven a fallar</b>: cada llamada usa los mismos 8 bloques de A, pero 4 líneas no pueden guardarlos de una llamada a la siguiente, y LRU expulsa cada bloque justo antes de que se necesite (<b>fallos de capacidad</b>). Los accesos a X siempre aciertan (después del primero), porque X se usa en cada iteración y se queda en la cache.</p>",
+          "ca": "<p>A la primera crida tots els accessos a A fallen: 8 blocs, un per columna (<b>fallades en fred</b>). A la segona crida <b>tornen a fallar</b>: cada crida fa servir els mateixos 8 blocs d'A, però 4 línies no els poden desar d'una crida a la següent, i LRU expulsa cada bloc just abans que es necessiti (<b>fallades de capacitat</b>). Els accessos a X sempre encerten (després del primer), perquè X es fa servir a cada iteració i es queda a la cache.</p>"
         },
         "actions": [
           "switchTo:cacheTraceComponent",
@@ -2203,56 +2171,6 @@
           "selectProgram:MV-cols",
           "setN:8",
           "setRep:8",
-          "switchTo:cacheTraceComponent",
-          "sidePanel:show",
-          "cacheTrace:grid=off"
-        ],
-        "next": [
-          "predict-cols-10"
-        ]
-      },
-      {
-        "id": "predict-cols-10",
-        "type": "cachePredict",
-        "position": "inside-top-left",
-        "wWidth": 430,
-        "lock": [
-          "program",
-          "N",
-          "Rep"
-        ],
-        "anchor": "#process-panel",
-        "segments": [
-          [
-            1,
-            17
-          ],
-          [
-            103,
-            119
-          ]
-        ],
-        "title": {
-          "en": "Predict: by columns, 10 lines",
-          "es": "Predice: por columnas, 10 líneas",
-          "ca": "Prediu: per columnes, 10 línies"
-        },
-        "description": {
-          "en": "<p>The same accesses (the first call and the seventh), now with <b>10 lines</b>: the 8 blocks of A, the block of X and the block of Y fit. Predict them.</p><p>Answer with the buttons <b>Hit</b> / <b>Miss</b> of the Cache panel (or the keys A and F). If you prefer, <b>skip</b> the task: you will see only the results and the summary.</p>",
-          "es": "<p>Los mismos accesos (la primera llamada y la séptima), ahora con <b>10 líneas</b>: caben los 8 bloques de A, el bloque de X y el de Y. Predícelos.</p><p>Responde con los botones <b>Acierto</b> / <b>Fallo</b> del panel Cache (o las teclas A y F). Si lo prefieres, <b>salta</b> la tarea: verás solo los resultados y el resumen.</p>",
-          "ca": "<p>Els mateixos accessos (la primera crida i la setena), ara amb <b>10 línies</b>: hi caben els 8 blocs d'A, el bloc d'X i el d'Y. Prediu-los.</p><p>Respon amb els botons <b>Encert</b> / <b>Fallada</b> del panell Cache (o les tecles E i F). Si ho prefereixes, <b>salta</b> la tasca: veuràs només els resultats i el resum.</p>"
-        },
-        "conclusions": {
-          "en": "<p><b>Conclusions.</b> The first call is the same: the 10 blocks miss once (cold misses). From then on <b>every access hits</b>: the cache keeps all the blocks that each call uses (<b>temporal locality</b>). The order of the data matters, and so does the size of the cache: by columns, the data used in one call must fit until the next one.</p>",
-          "es": "<p><b>Conclusiones.</b> La primera llamada es igual: los 10 bloques fallan una vez (fallos en frío). A partir de ahí <b>todos los accesos aciertan</b>: la cache guarda todos los bloques que usa cada llamada (<b>localidad temporal</b>). Importa el orden de los datos, y también el tamaño de la cache: por columnas, los datos usados en una llamada deben caber hasta la siguiente.</p>",
-          "ca": "<p><b>Conclusions.</b> La primera crida és igual: els 10 blocs fallen un cop (fallades en fred). A partir d'aquí <b>tots els accessos encerten</b>: la cache desa tots els blocs que fa servir cada crida (<b>localitat temporal</b>). Importa l'ordre de les dades, i també la mida de la cache: per columnes, les dades usades en una crida han de cabre fins a la següent.</p>"
-        },
-        "actions": [
-          "revertProcessor",
-          "selectProgram:MV-cols",
-          "setN:8",
-          "setRep:8",
-          "setProcessor:nBlocks=10",
           "switchTo:cacheTraceComponent",
           "sidePanel:show",
           "cacheTrace:grid=off"

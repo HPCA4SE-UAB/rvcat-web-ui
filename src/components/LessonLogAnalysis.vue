@@ -1,7 +1,7 @@
 <script setup>
   // Analysis of the records of a lesson (author mode): the teacher loads the files sent by the students
   // (rvcat-LESSON-ID.json.gz) and sees the statistics of the lesson: per card, per question, per
-  // prediction task, the use of the interface and each student. Everything stays in this browser.
+  // the use of the interface and each student. Everything stays in this browser.
   import { t, localized } from '@/i18n'
   import { ref, computed } from 'vue'
   import { readLogFile, analyzeLogs, toCSV } from '@/logAnalysis'
@@ -65,7 +65,7 @@
     setTimeout(() => URL.revokeObjectURL(a.href), 2000)
   }
   function csvStudents() {
-    download('students', toCSV(r.value.students, ['student', 'minutes', 'cards', 'tasks', 'questions', 'firstRight', 'helped', 'predictions', 'predictionsRight',
+    download('students', toCSV(r.value.students, ['student', 'minutes', 'cards', 'tasks', 'questions', 'firstRight', 'helped',
       'simulations', 'clicks', 'finished', 'stop', 'sessions', 'version'].map(key => ({ key })).concat([{ key: 'research', value: s => !!s.consent?.research }])))
   }
   function csvCards() {
@@ -77,7 +77,7 @@
       { key: 'firstPct' }, { key: 'attempts' }, { key: 'hint' }, { key: 'show' }, { key: 'solution' },
       { key: 'wrong', value: q => q.wrong.map(w => `${w.value} (${w.n})`).join(' | ') }]))
   }
-  const TABS = computed(() => [['summary', t('Summary')], ['cards', t('Cards')], ['questions', t('Questions')], ['predictions', t('Predictions')],
+  const TABS = computed(() => [['summary', t('Summary')], ['cards', t('Cards')], ['questions', t('Questions')],
                                ['controls', t('Controls')], ['ui', t('Interface')], ['students', t('Students')]])
 </script>
 
@@ -132,7 +132,7 @@
 
           <!-- controls of each card -->
           <div v-if="tab === 'controls'" id="lesson-analysis-controls">
-            <p class="la-note">{{ t('For each card: the controls that the students used, how many, and the seconds until their first use (median). ★ a control that the card expects (its validation, what it allows, the answers of a prediction task, Explore).') }}</p>
+            <p class="la-note">{{ t('For each card: the controls that the students used, how many, and the seconds until their first use (median). ★ a control that the card expects (its validation, what it allows, Explore).') }}</p>
             <div v-for="c in r.controls" :key="c.id" class="la-block">
               <h4>{{ title(c) }} <span class="la-note">· {{ t('{n} students', { n: c.students }) }}</span></h4>
               <p v-if="c.missing.length" class="la-hot">{{ t('Expected, but not used by:') }}
@@ -154,21 +154,6 @@
               <td>{{ q.hint || '' }}</td><td>{{ q.show || '' }}</td><td>{{ q.solution || '' }}</td>
               <td class="la-wrong">{{ q.wrong.map(w => `${w.value} (${w.n})`).join(' · ') }}</td></tr></tbody>
           </table>
-
-          <!-- prediction tasks -->
-          <div v-if="tab === 'predictions'" id="lesson-analysis-predictions">
-            <p v-if="!r.predictions.length">{{ t('No prediction tasks in these records.') }}</p>
-            <div v-for="p in r.predictions" :key="p.id" class="la-block">
-              <h4>{{ title(p) }} <span class="la-note">· {{ t('{n} students, {s} skipped it', { n: p.students, s: p.skipped }) }}</span></h4>
-              <table class="la-table">
-                <thead><tr><th>{{ t('actual result') }}</th><th>{{ t('answers') }}</th><th>{{ t('right answers') }}</th></tr></thead>
-                <tbody><tr v-for="k in p.kinds" :key="k.kind"><td>{{ k.kind === 'hit' ? t('hits') : k.kind === 'cold' ? t('cold misses') : t('capacity misses') }}</td>
-                  <td>{{ k.n }}</td><td :class="{ 'la-hot': k.pct !== null && k.pct < 60 }">{{ pctText(k.pct) }}</td></tr></tbody>
-              </table>
-              <p v-if="p.hardest.length" class="la-note">{{ t('Accesses most often wrong:') }}
-                <span v-for="h in p.hardest" :key="h.access" class="la-chip">{{ t('access {n}', { n: h.access }) }} ({{ h.actual }}): {{ h.wrong }}/{{ h.n }}</span></p>
-            </div>
-          </div>
 
           <!-- interface -->
           <div v-if="tab === 'ui'" id="lesson-analysis-ui" class="la-ui">
@@ -203,10 +188,10 @@
             <div class="la-col">
               <table class="la-table">
                 <thead><tr><th>{{ t('student') }}</th><th>{{ t('minutes') }}</th><th>{{ t('tasks') }}</th><th>{{ t('right at the first attempt') }}</th>
-                  <th>{{ t('help') }}</th><th>{{ t('predictions') }}</th><th>{{ t('end') }}</th></tr></thead>
+                  <th>{{ t('help') }}</th><th>{{ t('end') }}</th></tr></thead>
                 <tbody><tr v-for="s in r.students" :key="s.student" :class="{ 'la-sel': student === s.student }" @click="student = s.student" class="la-click">
                   <td>{{ s.student }}</td><td>{{ s.minutes }}</td><td>{{ s.tasks }}</td><td>{{ s.firstRight }}/{{ s.questions }}</td><td>{{ s.helped || '' }}</td>
-                  <td>{{ s.predictions ? `${s.predictionsRight}/${s.predictions}` : '' }}</td><td>{{ s.finished ? '✓' : cardTitle(s.stop) }}</td></tr></tbody>
+                  <td>{{ s.finished ? '✓' : cardTitle(s.stop) }}</td></tr></tbody>
               </table>
             </div>
             <div class="la-col la-events">
@@ -265,5 +250,5 @@
   .la-replay { display: flex; gap: 10px; align-items: center; margin: 0 0 6px; }
   .la-detail { font-size: 0.85em; color: #555; word-break: break-all; }
   .la-ev-card td { background: #f3f6fb; font-weight: 600; }
-  .la-ev-answer td, .la-ev-predict td { color: #1a4fb3; }
+  .la-ev-answer td { color: #1a4fb3; }
 </style>

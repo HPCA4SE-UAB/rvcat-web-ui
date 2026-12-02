@@ -33,7 +33,7 @@ export const TUTORIAL_ACTIONS = [
   ['sourceCode:open|close',    'unfold or fold the source code (C) of the program, above the table of instructions'],
   ['autorun:on|off',           'turn the automatic simulation (after every change of the student) on or off'],
   ['clearStoredResults',       'remove the results of the last simulation and all the stored results (table of the Simulation panel)'],
-  ['cacheTrace:step=N',        'Cache panel: step=N (the cache after N accesses; end: all of them), predict=on|off (prediction mode), grid=on|off, mode=global|trace (the totals, or step by step)'],
+  ['cacheTrace:step=N',        'Cache panel: step=N (the cache after N accesses; end: all of them), grid=on|off, hex=on|off, mode=global|trace (the totals, or step by step)'],
   ['processorPanel:fold|unfold', 'fold the Processor panel to one line (more room for the program) or show its diagram'],
 ]
 

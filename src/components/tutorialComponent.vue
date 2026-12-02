@@ -89,30 +89,6 @@
             <div v-if="taskState.done && currentStep.best" class="task-status task-ok">
               {{ t('Best') }} {{ currentStep.best }}: {{ formatNumber(taskState.best) }}</div>
           </div>
-          <!-- A prediction task in the Cache panel: its progress (and skip it), then its summary -->
-          <div v-if="isCachePredict" class="task-box" id="tutorial-cache-predict">
-            <template v-if="!taskState.done">
-              <div class="task-row">{{ t('Predict in the Cache panel whether each access hits or misses: {k} of {n} answered.', { k: predictProgress.k, n: predictProgress.n }) }}</div>
-              <button class="tutorial-btn" id="tutorial-predict-skip" @click="skipCachePredict"
-                      :title="t('Skip the task: the trace is not asked, and the results and the summary are shown')">⏭ {{ t('Skip: show only the results') }}</button>
-            </template>
-            <template v-else-if="predictSummary">
-              <div class="task-row predict-score" id="tutorial-predict-score">
-                <template v-if="predictSummary.skipped">{{ t('Task skipped. The accesses asked: {h} hits, {c} cold misses, {p} capacity misses.', { h: predictSummary.counts.hit, c: predictSummary.counts.cold, p: predictSummary.counts.capacity }) }}</template>
-                <template v-else><b>{{ t('{r} of {n} right ({p})', { r: predictSummary.right, n: predictSummary.total, p: predictSummary.pct }) }}</b></template>
-              </div>
-              <table v-if="!predictSummary.skipped" class="predict-kinds">
-                <tr><th></th><th>{{ t('accesses') }}</th><th>{{ t('right answers') }}</th></tr>
-                <tr v-for="k in predictSummary.kinds" :key="k.kind" :class="'predict-' + k.kind"><td>{{ k.label }}</td><td>{{ k.n }}</td><td>{{ k.ok }}</td></tr>
-              </table>
-              <div v-for="g in predictSummary.groups" :key="g.key" class="predict-errors">
-                <div class="predict-errors-title">✗ {{ g.title }} ({{ g.items.length }})</div>
-                <ul><li v-for="a in g.items" :key="a.i"><a href="#" @click.prevent="showAccess(a.i)">{{ t('access {n}', { n: a.i + 1 }) }}: {{ a.elem }}</a> · {{ a.why }}</li></ul>
-              </div>
-              <div v-if="currentStep.conclusions" class="step-description predict-conclusions" v-html="rt(currentStep.conclusions)"></div>
-              <button class="tutorial-btn" id="tutorial-predict-repeat" @click="repeatCachePredict">↺ {{ t('Repeat the task') }}</button>
-            </template>
-          </div>
           <div v-if="currentStep?.image" class="step-image"
             @click="openLightbox(currentStep.image)">
             <img :src="currentStep.image" alt="Step image">
@@ -720,7 +696,6 @@ const canProceed = computed(() => {
   const type = currentStep.value?.type
   if (type === 'predict' && !taskState.value.result) return false
   if (type === 'goal'    && !taskState.value.done)   return false
-  if (type === 'cachePredict' && !taskState.value.done) return false
   if (exploreNeeded.value) return false
   if (cacheStopNeeded.value) return false
   if (currentStep.value?.choices?.length && taskState.value.choice === undefined) return false
@@ -1262,57 +1237,10 @@ function keepQuestionInside() {
 window.addEventListener('resize', keepQuestionInside)
 const formatNumber = (v) => (typeof v === 'number' ? Number(v.toFixed(3)).toLocaleString('en-US') : String(v ?? '…'))
 
-// ---- A prediction task (card cachePredict): the student predicts, in the Cache panel, whether each
-// access of the segments of the card hits or misses (simState.cachePredictTask, see the panel). The task
-// is done when every access asked is answered, or when the student skips it (only the results). Its
-// summary: the right answers by kind of access, the errors grouped (with why) and the conclusions ----
-const isCachePredict = computed(() => currentStep.value?.type === 'cachePredict')
 // the card shown, for the record of the lesson
 watch(() => [isActive.value, currentStep.value?.id], () => {
   if (isActive.value && currentStep.value) setLogCard(currentStep.value.id, currentStep.value.type ?? 'step')
 }, { immediate: true })
-function startCachePredict(step) {
-  simState.cachePredictTask = { id: step.id, segments: JSON.parse(JSON.stringify(step.segments ?? [])), answers: [], finished: false, skipped: false }
-}
-watch(() => [isActive.value, currentStep.value?.id], () => {
-  const step = currentStep.value
-  if (isActive.value && step?.type === 'cachePredict' && !taskStates.value[step.id]?.done) startCachePredict(step)
-  else simState.cachePredictTask = null
-})
-watch(() => [simState.cachePredictTask?.finished, simState.cachePredictTask?.skipped], () => {
-  const q = simState.cachePredictTask, step = currentStep.value
-  if (!q || !step || q.id !== step.id || !(q.finished || q.skipped)) return
-  const answers = JSON.parse(JSON.stringify(q.answers ?? []))
-  setTask(step.id, { done: true, skipped: !!q.skipped && !q.finished, answers, counts: { ...(q.counts ?? {}) }, questions: q.questions })
-  markTask(step.id, { skipped: !!q.skipped && !q.finished, right: answers.filter(a => a.ok).length, total: answers.length, questions: q.questions })
-})
-function skipCachePredict() { if (simState.cachePredictTask) simState.cachePredictTask.skipped = true }
-function repeatCachePredict() {
-  const step = currentStep.value
-  setTask(step.id, { done: false, answers: [], skipped: false })
-  startCachePredict(step)
-}
-function showAccess(i) {           // a wrong answer: the trace at that access (once the task is over)
-  simState.cacheTraceRequest = { mode: 'trace', step: i + 1 }
-}
-const predictProgress = computed(() => ({ k: simState.cachePredictTask?.answers?.length ?? 0, n: simState.cachePredictTask?.questions ?? 0 }))
-const predictSummary = computed(() => {
-  const st = taskState.value
-  if (!isCachePredict.value || !st.done) return null
-  const answers = st.answers ?? []
-  const right = answers.filter(a => a.ok).length
-  const KINDS = [['hit', t('hits')], ['cold', t('cold misses')], ['capacity', t('capacity misses')]]
-  const kinds = KINDS.map(([kind, label]) => ({ kind, label, n: answers.filter(a => a.actual === kind).length,
-                                                ok: answers.filter(a => a.actual === kind && a.ok).length }))
-  const wrong = answers.filter(a => !a.ok)
-  const groups = [
-    { key: 'cold', title: t('You said hit, and it was a cold miss'), items: wrong.filter(a => a.actual === 'cold') },
-    { key: 'capacity', title: t('You said hit, and it was a capacity miss'), items: wrong.filter(a => a.actual === 'capacity') },
-    { key: 'hit', title: t('You said miss, and it was a hit'), items: wrong.filter(a => a.actual === 'hit') },
-  ].filter(g => g.items.length)
-  return { skipped: !!st.skipped, right, total: answers.length, pct: answers.length ? Math.round(100 * right / answers.length) + ' %' : '—',
-           counts: st.counts ?? { hit: 0, cold: 0, capacity: 0 }, kinds, groups }
-})
 
 function markTask(id, data = {}) {
   logRecord('task', { task: id, ...data })
@@ -2474,15 +2402,6 @@ onUnmounted(() => {
   .cache-stop-target { position: relative; z-index: 3401; outline: 3px solid #b26a00; outline-offset: 1px; }
   body.tutorial-focus #timeline-button, body.tutorial-focus #simulation-button, body.tutorial-focus #analysis-button,
   body.tutorial-focus #cache-trace-button { opacity: 0.45; pointer-events: none; }
-  .predict-score { margin: 0.3em 0; }
-  .predict-kinds { border-collapse: collapse; margin: 0.3em 0; font-size: 0.92em; }
-  .predict-kinds th, .predict-kinds td { padding: 1px 10px; text-align: center; border-bottom: 1px solid #e0e0e0; }
-  .predict-kinds td:first-child { text-align: left; }
-  .predict-hit td:first-child { color: #2e7d32; } .predict-cold td:first-child, .predict-capacity td:first-child { color: #c62828; }
-  .predict-errors { margin-top: 0.4em; font-size: 0.92em; }
-  .predict-errors-title { font-weight: 700; color: #c62828; }
-  .predict-errors ul { margin: 0.2em 0 0 1.2em; padding: 0; max-height: 9em; overflow-y: auto; }
-  .predict-conclusions { margin-top: 0.5em; padding-top: 0.4em; border-top: 1px solid #e0e0e0; }
 
 
   /* description of a card (HTML): paragraphs <p> are separated by a small space */

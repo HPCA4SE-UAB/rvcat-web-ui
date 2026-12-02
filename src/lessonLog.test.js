@@ -13,8 +13,6 @@ const log = {
     { t: 90000, type: 'hidden', card: 'q1' },
     { t: 150000, type: 'visible', card: 'q1' },
     { t: 160000, type: 'answer', card: 'q1', correct: true },
-    { t: 170000, type: 'predict', card: 'q1', ok: true },
-    { t: 175000, type: 'predict', card: 'q1', ok: false },
     { t: 180000, type: 'simulate', card: 'q1' },
     { t: 180000, type: 'end' },
   ],
@@ -32,6 +30,6 @@ describe('the record of a lesson', () => {
     const s = logSummary(log)
     const q1 = s.cards.find(c => c.card === 'q1')
     expect(q1).toMatchObject({ attempts: 2, firstRight: false, help: ['hint'] })
-    expect(s).toMatchObject({ questions: 1, firstRight: 0, helped: 1, predictions: 2, predictionsRight: 1, simulations: 1, clicks: 1 })
+    expect(s).toMatchObject({ questions: 1, firstRight: 0, helped: 1, simulations: 1, clicks: 1 })
   })
 })
