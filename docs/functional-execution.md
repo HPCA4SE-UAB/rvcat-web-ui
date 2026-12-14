@@ -1,0 +1,189 @@
+# Functional execution: the semantics of executable programs (design draft)
+
+Status: **design draft, not implemented.** Decisions agreed with the author on 2026-12-14 and 2026-12-15 (§10).
+
+## 1. Goal and scope
+
+Today RVCAT does not compute values: addresses come from strides and offsets (and the `search` access), and branches from probabilities (`prob`, `mispredict`). An **executable program** is also run functionally, with real values in registers and memory:
+
+- memory access patterns and branch outcomes come from the data;
+- programs can have `while` loops, `if-then-else` and nested loops (no calls, no recursion);
+- students can check that two versions of a program (for example scalar and SIMD) compute the same result.
+
+**Architecture.** A functional interpreter runs the program in program order and produces a dynamic trace: for each instruction, its values, its address and, for a branch, its outcome. The current timing model (dispatch, ROB, ports, cache) consumes that trace instead of the strides and probabilities. The timing model barely changes.
+
+**Opt-in per program.** A program is executable only if it declares data for its arrays (§5). The other programs, and the lessons L0–L3, keep the current model and their numbers.
+
+**Who edits.** Students usually complete or modify programs that are half done; they rarely write one from scratch. The syntax is that of RVCAT's instruction texts (`t1 = t2 + t3`), and it is not strict: errors are reported when the program runs, with clear messages (§9).
+
+## 2. The state
+
+| Part | What it holds | Shown as |
+|---|---|---|
+| Registers | the scalar variables of the program (`sum`, `i`, `tmp`, `p`), each with a type (§3) | a table titled **Registers**: the names are register names, not C variables |
+| Vector registers | variables with lanes (`x[0:7]`), §8 | the same table, one cell per lane |
+| Memory | the arrays and scalar variables in memory, each with a single element type (§4) | the memory map of the Cache panel, with values |
+| Control | the current instruction, and the counter of each branch predictor | the Program panel and the branch strips |
+
+- A register exists because the program names it. It starts at 0 unless the program gives it an initial value (for example `N = 1000`, `key = 37`).
+- The visualization shows two states:
+  - the **architectural** state: registers and memory after the retirement of an instruction, in program order;
+  - the **in-flight** values: the value written by each instruction at its W, before it retires.
+
+  Register renaming and physical registers stay hidden.
+
+## 3. Types and operations
+
+| Type | Sizes | Values |
+|---|---|---|
+| INT signed | byte, half, word, long (1, 2, 4, 8 bytes) | two's complement (signedness declared for each variable) |
+| INT unsigned | byte, half, word, long | 0 … 2^bits − 1 |
+| FLOAT | single, double (4, 8 bytes) | IEEE 754 |
+| ADDRESS | 8 bytes | a byte address (§4) |
+
+`half` is a new size: RVCAT has byte, word and long today.
+
+**Integers**
+- Overflow **wraps around** (two's complement), as in the hardware; it is not an error.
+- Division by zero is an **error**.
+- Shifts:
+  - `>>` is arithmetic for signed and logical for unsigned;
+  - the shift amount is taken modulo the width, as in RISC-V and x86.
+- Comparisons (`== != < <= > >=`) give an INT word, 1 or 0. Their result is signed or unsigned according to the operands.
+
+**Floats**
+- Real IEEE arithmetic: every operation of a single is rounded to single (round to nearest, ties to even). This lets lessons show that reordering a sum changes the result.
+- An FMA rounds once.
+- Division by zero gives ±∞ and 0/0 gives NaN, as IEEE says; they are not errors, and they are shown as values.
+
+**One type per operation.** The operands and the result of an operation have the same type and size. Mixing them is an error: conversions are explicit (§6).
+
+## 4. Memory, arrays and addresses
+
+**Byte addresses.** Memory is addressed by bytes.
+- Pointer arithmetic is in bytes, as in assembly: `p = p + 4`.
+- An array index is in elements, as in C: `A[i]` is the byte address `A + i × size`.
+
+The two forms coexist because both appear in real code and in RVCAT's current texts.
+
+**Arrays**
+
+| Property | Rule |
+|---|---|
+| Element type | a single one per array (§3); memory is never read with another type (no type punning) |
+| Dimensions | 1D or 2D. A 2D array is always stored **by rows**, as in C: `A[i][j]` is element `i × columns + j`. The program decides whether it walks it by rows or by columns. |
+| Base address | automatic: aligned to the cache block size, after the previous array, in declaration order |
+| Out of range | an access outside its array is an **error** |
+| Alignment | an access at an address that is not a multiple of the element size is an error |
+| Scalars in memory | a variable in memory is an array of one element (`sum` kept in memory, a global) |
+| Endianness | little-endian, implicit: it is never observable, because memory has a single type per array |
+
+**Addresses as values.**
+- `p = &A[0]`, or simply `p = A`, gives the base address of A (ADDRESS).
+- `p = &A[i]` gives the address of element i.
+- `x = *p` and `*p = x` read and write the element at address p. Its type is that of the array that contains p.
+- `x = *(p + 8)` reads with a byte offset. An address outside every array is an error.
+
+**Aliasing.** An array can be declared as a **view** of another one, with a byte offset: `W = V + 4`, for example. It has the same element type, and it is how C pointers that overlap are modeled. It matters for vectorization (§8).
+
+## 5. Initial data
+
+Each array (and each register that needs one) declares how it is filled. These are the generators:
+
+| Generator | Example | Used for |
+|---|---|---|
+| list | `[3, 1, 4, 1, 5]` | small examples |
+| constant | `0`, `1.5` | accumulators, outputs |
+| range | `start, step` → 0, 1, 2, … | indexes, sorted data |
+| random | `min, max`, uniform | data-dependent branches |
+| random sorted | `min, max` | binary search, sorted vs unsorted |
+| permutation | a random cycle over the elements | pointer chasing (linked lists) |
+| random indexes | in `0 … n−1` | indirect accesses `A[B[i]]` |
+
+- Every random generator uses a **seed**, stored in the program or set by the lesson, so results are reproducible.
+- 2D arrays are filled by rows.
+
+## 6. Conversions
+
+Conversions are explicit instructions. They have a latency, as in a real processor. The forms are those of RVCAT today (`x = double(y)`, `single`, `word`, `long`, `byte`), plus `half` and the unsigned sizes:
+
+| From → to | Rule |
+|---|---|
+| INT → wider INT | sign extension (signed) or zero extension (unsigned) |
+| INT → narrower INT | truncation: the low bits are kept |
+| INT → FLOAT | rounded to nearest |
+| FLOAT → INT | truncation toward zero, as in C. Out of range: an error. |
+| single ↔ double | rounded to nearest; exact from single to double |
+| INT word/long ↔ ADDRESS | allowed (address arithmetic computed with integers) |
+
+## 7. Control flow
+
+Labels mark instructions: `L1:`. These are the branches:
+
+| Text | Meaning | Maps to |
+|---|---|---|
+| `if x < y go to L` (any comparison of `== != < <= > >=`) | compare and branch | RISC-V `blt`, `beq`…; ARM `cmp` + `b.lt` |
+| `if c go to L` | branch if c ≠ 0: the particular case `if c != 0 go to L` | RISC-V `bnez`; x86 `test` + `jnz` |
+| `go to L` | unconditional jump | `j`, `jmp`, `b` |
+| `if c go back`, `if c skip k` | today's forms: kept, equivalent to `if c go to` the first instruction, or to the instruction k + 1 places below | — |
+
+Both styles can be used in a program: a separate comparison and `if c go to`, as in x86 and ARM, or compare-and-branch, as in RISC-V. So RVCAT's instructions can be mapped to real instruction sets.
+
+- **Structures.** `while`, `for` and `if-then-else` are written with labels and branches. A wizard in the editor can insert a structure (a loop, or `if-then-else` with its labels), but nothing forbids other control flow.
+- **No calls.** Calls and recursion are not modeled. A program is a function body; an outer repetition is an explicit loop (today's Rep becomes optional).
+- **The algorithmic operation.** N is a register like any other. The count of algorithmic operations (for cycles per algorithmic operation) comes from a declared counter: by default, the iterations of the innermost loop.
+
+**Prediction.** The outcome of each branch comes from the data.
+- The predictor is a **2-bit saturating counter** for each static branch (the current default), shown with its state.
+- A predictor with global history is an optional, advanced mode.
+- The current fields `prob` and `mispredict` do not apply to executable programs.
+
+**The wrong path** (speculation). Instructions after a mispredicted branch need addresses.
+- In the mode `stall` (the default), they are not executed.
+- In the mode `wrong-path`, they are executed functionally on a copy of the state, at most a ROB's worth of instructions, and then discarded. They can change the cache: pollution or prefetching.
+
+## 8. SIMD (semantics now, implementation later)
+
+Defining it now lets students write or complete a SIMD version from the scalar one and **check that both give the same result**.
+
+- **Vector registers.** `x[0:7]` has 8 lanes, all of the same element type. A vector register is a set of lanes; its total width (128, 256, 512 bits) follows from its lanes and element size.
+- **Memory.**
+  - `x[0:7] = A[i:i+7]` reads consecutive elements.
+  - `A[i:i+7] = x[0:7]` writes them.
+  - The same out-of-range and alignment rules as §4 apply. Alignment to the vector width is not required, but it can be reported as a warning.
+- **Lane-wise operations.** `x[0:7] = y[0:7] + z[0:7]` applies the scalar semantics (§3) to each lane, with the same rounding.
+- **Broadcast.** `x[0:7] = y` copies a scalar into every lane.
+- **Reductions.** `s = sum(x[0:7])`, `min`, `max` combine the lanes in a fixed tree order: (0+1)+(2+3)… The order changes the rounding of floats, which lessons can show.
+- **Shuffle and permute.** The current `shuffle` and `permute` texts take an explicit lane pattern (§10), explained by a help on the instruction.
+- **Masks.** These are the current forms:
+  - a comparison per lane, `m[0:7] = a[0:7] < b[0:7]`;
+  - `any`, `all` and `none`;
+  - the masked store `C[x:x+7] = a[0:7] if m[0:7]`, which writes only the lanes where the mask is true.
+
+**Functional check of two versions.** RVCAT can compare the final state of two programs, for example the scalar and the SIMD version on the same data:
+- the output arrays and the registers named as results;
+- integers must be equal;
+- floats are compared with a relative tolerance, because a different order of the sums gives a different rounding. The tolerance is shown, so students see that the difference exists.
+
+**Aliasing.** With views (§4), a vectorized loop can give a different result from the scalar one. An example is `V[i+1] = V[i] + W[i]` with `W` a view of `V`, or a copy between overlapping arrays: the scalar loop reads values written by the previous iteration, and the vector loop reads the old ones. The functional check shows the difference, and lessons can explain why a compiler does not vectorize such loops without checking the addresses.
+
+## 9. Errors
+
+A program that fails stops with a message that names the instruction, the dynamic iteration and the values involved:
+
+- an access out of the bounds of its array, or at an address outside every array;
+- a misaligned access;
+- integer division by zero, or a float out of range in a conversion to integer;
+- operands of different types without a conversion;
+- a branch to a label that does not exist;
+- the **step limit**: a maximum of dynamic instructions, as today, which catches infinite `while` loops.
+
+## 10. Decisions of 2026-12-15 (former open points)
+
+1. **Pattern of shuffle and permute.** The lane pattern is written in the text: `x[0:3] = shuffle(y[0:3], z[0:3], [0, 4, 1, 5])`. Lanes 0…L−1 are those of the first source, L…2L−1 those of the second. RVCAT explains it with a help on the instruction: pointing to it shows, lane by lane, where each lane of the result comes from (a small diagram).
+2. **Register copies.** `x = y` is a MOVE eliminated at rename, as in current processors. It takes no port and has no latency: the consumers of x read the value of y. It is dispatched and retired like any instruction (it counts towards the dispatch and retire widths and the ROB).
+3. **Metrics with nested loops.** Cycles per algorithmic operation, with a declared counter. By default the counter is the iterations of the innermost loop.
+4. **Static analysis.** The latency and throughput bounds are computed for the innermost loop only, for now.
+5. **Signedness.** Each variable declares whether it is signed or unsigned. The operations (comparisons, `>>`, division, extensions) take it from their operands; operands of different signedness need a conversion.
+
+Related: [docs/program-editor-rules.md](program-editor-rules.md) (current instruction texts, conditional branches and masks).

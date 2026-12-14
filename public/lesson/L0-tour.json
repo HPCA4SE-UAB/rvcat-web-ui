@@ -1,0 +1,1925 @@
+{
+    "lesson": "L0-tour",
+    "title": {
+        "en": "A first look: RVCAT in 4 minutes",
+        "es": "Un primer vistazo: RVCAT en 4 minutos",
+        "ca": "Un primer cop d'ull: RVCAT en 4 minuts"
+    },
+    "description": {
+        "en": "<p>Seven quick experiments: you predict with one click, the simulator answers. The questions that the lessons answer.</p>",
+        "es": "<p>Siete experimentos rápidos: tú predices con un clic, el simulador responde. Las preguntas que responden las lecciones.</p>",
+        "ca": "<p>Set experiments ràpids: tu predius amb un clic, el simulador respon. Les preguntes que responen les lliçons.</p>"
+    },
+    "version": 1,
+    "intro": true,
+    "programs": [
+        "Base",
+        "V1",
+        "V2",
+        {
+            "name": "MV-rows",
+            "N": 8,
+            "rep": 8,
+            "repStrides": {
+                "A": 8,
+                "Y": 1
+            },
+            "mapWidth": {
+                "A": 8
+            },
+            "description": "// A: 8×8 floats stored by rows\nvoid mv(float A[8][8], float X[8], float Y[8])\n{\n  for (int i=0; i<8; i++) {   // outer loop: Rep = 8 in RVCAT\n    float s = 0;\n    for (int j=0; j<8; j++)\n      s = s + A[i][j] * X[j];\n    Y[i] = s;\n  }\n}",
+            "declarations": [
+                {
+                    "name": "s",
+                    "role": "data",
+                    "type": "FLOAT",
+                    "size": "single"
+                },
+                {
+                    "name": "a",
+                    "role": "data",
+                    "type": "FLOAT",
+                    "size": "single"
+                },
+                {
+                    "name": "x",
+                    "role": "data",
+                    "type": "FLOAT",
+                    "size": "single"
+                },
+                {
+                    "name": "A",
+                    "role": "array",
+                    "type": "FLOAT",
+                    "size": "single"
+                },
+                {
+                    "name": "X",
+                    "role": "array",
+                    "type": "FLOAT",
+                    "size": "single"
+                },
+                {
+                    "name": "Y",
+                    "role": "array",
+                    "type": "FLOAT",
+                    "size": "single"
+                },
+                {
+                    "name": "j",
+                    "role": "index",
+                    "type": "INT",
+                    "size": "word"
+                },
+                {
+                    "name": "c",
+                    "role": "condition",
+                    "type": "INT",
+                    "size": "word"
+                },
+                {
+                    "name": "N",
+                    "role": "read-only",
+                    "type": "INT",
+                    "size": "word"
+                },
+                {
+                    "name": "i",
+                    "role": "index",
+                    "type": "INT",
+                    "size": "word"
+                }
+            ],
+            "instruction_list": [
+                {
+                    "text": "a = A[i][j]",
+                    "type": "MEM",
+                    "oper": "LOAD",
+                    "size": "word",
+                    "destin": "a",
+                    "source1": "j",
+                    "source2": "A",
+                    "source3": "",
+                    "constant": "",
+                    "stride": 1,
+                    "lanes": 1,
+                    "cLine": 7
+                },
+                {
+                    "text": "x = X[j]",
+                    "type": "MEM",
+                    "oper": "LOAD",
+                    "size": "word",
+                    "destin": "x",
+                    "source1": "j",
+                    "source2": "X",
+                    "source3": "",
+                    "constant": "",
+                    "stride": 1,
+                    "lanes": 1,
+                    "cLine": 7
+                },
+                {
+                    "text": "s = s + a*x",
+                    "type": "FLOAT",
+                    "oper": "FMA",
+                    "size": "single",
+                    "destin": "s",
+                    "source1": "a",
+                    "source2": "x",
+                    "source3": "s",
+                    "constant": "",
+                    "cLine": 7
+                },
+                {
+                    "text": "j = j + 1",
+                    "type": "INT",
+                    "oper": "ARITH",
+                    "size": "word",
+                    "destin": "j",
+                    "source1": "j",
+                    "source2": "",
+                    "source3": "",
+                    "constant": "1",
+                    "cLine": 6
+                },
+                {
+                    "text": "c = j != N",
+                    "type": "INT",
+                    "oper": "ARITH",
+                    "size": "word",
+                    "destin": "c",
+                    "source1": "j",
+                    "source2": "N",
+                    "source3": "",
+                    "constant": "",
+                    "cLine": 6
+                },
+                {
+                    "text": "if c go back",
+                    "type": "BRANCH",
+                    "oper": "",
+                    "size": "",
+                    "destin": "",
+                    "source1": "c",
+                    "source2": "",
+                    "source3": "",
+                    "constant": "",
+                    "stride": 1,
+                    "cLine": 6
+                }
+            ],
+            "epilogue": [
+                {
+                    "text": "Y[i] = s",
+                    "type": "MEM",
+                    "oper": "STORE",
+                    "size": "word",
+                    "destin": "",
+                    "source1": "s",
+                    "source2": "Y",
+                    "source3": "i",
+                    "constant": "",
+                    "stride": 0,
+                    "lanes": 1,
+                    "cLine": 8
+                },
+                {
+                    "text": "j = 0",
+                    "type": "INT",
+                    "oper": "ARITH",
+                    "size": "word",
+                    "destin": "j",
+                    "source1": "",
+                    "source2": "",
+                    "source3": "",
+                    "constant": "0",
+                    "cLine": 6
+                },
+                {
+                    "text": "i = i + 1",
+                    "type": "INT",
+                    "oper": "ARITH",
+                    "size": "word",
+                    "destin": "i",
+                    "source1": "i",
+                    "source2": "",
+                    "source3": "",
+                    "constant": "1",
+                    "cLine": 4
+                },
+                {
+                    "text": "c = i != N",
+                    "type": "INT",
+                    "oper": "ARITH",
+                    "size": "word",
+                    "destin": "c",
+                    "source1": "i",
+                    "source2": "N",
+                    "source3": "",
+                    "constant": "",
+                    "cLine": 4
+                },
+                {
+                    "text": "if c go back",
+                    "type": "BRANCH",
+                    "oper": "",
+                    "size": "",
+                    "destin": "",
+                    "source1": "c",
+                    "source2": "",
+                    "source3": "",
+                    "constant": "",
+                    "stride": 1,
+                    "cLine": 4
+                }
+            ],
+            "sourceNote": {
+                "en": "A stored by rows: the inner loop walks along a row (contiguous elements)",
+                "es": "A guardada por filas: el bucle interno recorre una fila (elementos contiguos)",
+                "ca": "A desada per files: el bucle intern recorre una fila (elements contigus)"
+            },
+            "compile": "gcc -O2 mv_rows.c -o MV-rows"
+        },
+        {
+            "name": "MV-cols",
+            "N": 8,
+            "rep": 8,
+            "repStrides": {
+                "A": 1,
+                "Y": 1
+            },
+            "mapWidth": {
+                "A": 8
+            },
+            "description": "// A: 8×8 floats stored by columns: A[j][i] is the element (i, j)\nvoid mv(float A[8][8], float X[8], float Y[8])\n{\n  for (int i=0; i<8; i++) {   // outer loop: Rep = 8 in RVCAT\n    float s = 0;\n    for (int j=0; j<8; j++)\n      s = s + A[j][i] * X[j];\n    Y[i] = s;\n  }\n}",
+            "declarations": [
+                {
+                    "name": "s",
+                    "role": "data",
+                    "type": "FLOAT",
+                    "size": "single"
+                },
+                {
+                    "name": "a",
+                    "role": "data",
+                    "type": "FLOAT",
+                    "size": "single"
+                },
+                {
+                    "name": "x",
+                    "role": "data",
+                    "type": "FLOAT",
+                    "size": "single"
+                },
+                {
+                    "name": "A",
+                    "role": "array",
+                    "type": "FLOAT",
+                    "size": "single"
+                },
+                {
+                    "name": "X",
+                    "role": "array",
+                    "type": "FLOAT",
+                    "size": "single"
+                },
+                {
+                    "name": "Y",
+                    "role": "array",
+                    "type": "FLOAT",
+                    "size": "single"
+                },
+                {
+                    "name": "j",
+                    "role": "index",
+                    "type": "INT",
+                    "size": "word"
+                },
+                {
+                    "name": "c",
+                    "role": "condition",
+                    "type": "INT",
+                    "size": "word"
+                },
+                {
+                    "name": "N",
+                    "role": "read-only",
+                    "type": "INT",
+                    "size": "word"
+                },
+                {
+                    "name": "i",
+                    "role": "index",
+                    "type": "INT",
+                    "size": "word"
+                }
+            ],
+            "instruction_list": [
+                {
+                    "text": "a = A[j][i]",
+                    "type": "MEM",
+                    "oper": "LOAD",
+                    "size": "word",
+                    "destin": "a",
+                    "source1": "j",
+                    "source2": "A",
+                    "source3": "",
+                    "constant": "",
+                    "stride": 8,
+                    "lanes": 1,
+                    "cLine": 7
+                },
+                {
+                    "text": "x = X[j]",
+                    "type": "MEM",
+                    "oper": "LOAD",
+                    "size": "word",
+                    "destin": "x",
+                    "source1": "j",
+                    "source2": "X",
+                    "source3": "",
+                    "constant": "",
+                    "stride": 1,
+                    "lanes": 1,
+                    "cLine": 7
+                },
+                {
+                    "text": "s = s + a*x",
+                    "type": "FLOAT",
+                    "oper": "FMA",
+                    "size": "single",
+                    "destin": "s",
+                    "source1": "a",
+                    "source2": "x",
+                    "source3": "s",
+                    "constant": "",
+                    "cLine": 7
+                },
+                {
+                    "text": "j = j + 1",
+                    "type": "INT",
+                    "oper": "ARITH",
+                    "size": "word",
+                    "destin": "j",
+                    "source1": "j",
+                    "source2": "",
+                    "source3": "",
+                    "constant": "1",
+                    "cLine": 6
+                },
+                {
+                    "text": "c = j != N",
+                    "type": "INT",
+                    "oper": "ARITH",
+                    "size": "word",
+                    "destin": "c",
+                    "source1": "j",
+                    "source2": "N",
+                    "source3": "",
+                    "constant": "",
+                    "cLine": 6
+                },
+                {
+                    "text": "if c go back",
+                    "type": "BRANCH",
+                    "oper": "",
+                    "size": "",
+                    "destin": "",
+                    "source1": "c",
+                    "source2": "",
+                    "source3": "",
+                    "constant": "",
+                    "stride": 1,
+                    "cLine": 6
+                }
+            ],
+            "epilogue": [
+                {
+                    "text": "Y[i] = s",
+                    "type": "MEM",
+                    "oper": "STORE",
+                    "size": "word",
+                    "destin": "",
+                    "source1": "s",
+                    "source2": "Y",
+                    "source3": "i",
+                    "constant": "",
+                    "stride": 0,
+                    "lanes": 1,
+                    "cLine": 8
+                },
+                {
+                    "text": "j = 0",
+                    "type": "INT",
+                    "oper": "ARITH",
+                    "size": "word",
+                    "destin": "j",
+                    "source1": "",
+                    "source2": "",
+                    "source3": "",
+                    "constant": "0",
+                    "cLine": 6
+                },
+                {
+                    "text": "i = i + 1",
+                    "type": "INT",
+                    "oper": "ARITH",
+                    "size": "word",
+                    "destin": "i",
+                    "source1": "i",
+                    "source2": "",
+                    "source3": "",
+                    "constant": "1",
+                    "cLine": 4
+                },
+                {
+                    "text": "c = i != N",
+                    "type": "INT",
+                    "oper": "ARITH",
+                    "size": "word",
+                    "destin": "c",
+                    "source1": "i",
+                    "source2": "N",
+                    "source3": "",
+                    "constant": "",
+                    "cLine": 4
+                },
+                {
+                    "text": "if c go back",
+                    "type": "BRANCH",
+                    "oper": "",
+                    "size": "",
+                    "destin": "",
+                    "source1": "c",
+                    "source2": "",
+                    "source3": "",
+                    "constant": "",
+                    "stride": 1,
+                    "cLine": 4
+                }
+            ],
+            "sourceNote": {
+                "en": "A stored by columns: the inner loop jumps 8 elements at each access",
+                "es": "A guardada por columnas: el bucle interno salta 8 elementos en cada acceso",
+                "ca": "A desada per columnes: el bucle intern salta 8 elements a cada accés"
+            },
+            "compile": "gcc -O2 mv_cols.c -o MV-cols"
+        },
+        {
+            "name": "BSEARCH",
+            "description": "int search ( int A[], int n, int key ) {\n  int b = 0;\n  while ( n > 1 ) {\n    int h = n / 2;\n    int t = A[b+h];\n    b = (t < key) ? b+h : b;\n    n = n - h;\n  }\n  return b;\n}",
+            "N": 16,
+            "declarations": [
+                {
+                    "name": "A",
+                    "role": "array",
+                    "type": "INT",
+                    "size": "word"
+                },
+                {
+                    "name": "b",
+                    "role": "data",
+                    "type": "INT",
+                    "size": "word"
+                },
+                {
+                    "name": "h",
+                    "role": "data",
+                    "type": "INT",
+                    "size": "word"
+                },
+                {
+                    "name": "n",
+                    "role": "data",
+                    "type": "INT",
+                    "size": "word"
+                },
+                {
+                    "name": "t",
+                    "role": "data",
+                    "type": "INT",
+                    "size": "word"
+                },
+                {
+                    "name": "key",
+                    "role": "read-only",
+                    "type": "INT",
+                    "size": "word"
+                },
+                {
+                    "name": "lt",
+                    "role": "condition",
+                    "type": "INT",
+                    "size": "word"
+                },
+                {
+                    "name": "c",
+                    "role": "condition",
+                    "type": "INT",
+                    "size": "word"
+                },
+                {
+                    "name": "b_new",
+                    "role": "data",
+                    "type": "INT",
+                    "size": "word"
+                }
+            ],
+            "instruction_list": [
+                {
+                    "text": "h = n >> 1",
+                    "type": "INT",
+                    "oper": "SHIFT",
+                    "size": "word",
+                    "destin": "h",
+                    "source1": "n",
+                    "source2": "",
+                    "source3": "",
+                    "constant": "1",
+                    "cLine": 4
+                },
+                {
+                    "text": "t = A[b+h]",
+                    "type": "MEM",
+                    "oper": "LOAD",
+                    "size": "word",
+                    "destin": "t",
+                    "source1": "b",
+                    "source2": "A",
+                    "source3": "h",
+                    "constant": "",
+                    "stride": 0,
+                    "lanes": 1,
+                    "access": "search",
+                    "cLine": 5
+                },
+                {
+                    "text": "lt = t < key",
+                    "type": "INT",
+                    "oper": "ARITH",
+                    "size": "word",
+                    "destin": "lt",
+                    "source1": "t",
+                    "source2": "key",
+                    "source3": "",
+                    "constant": "",
+                    "cLine": 6
+                },
+                {
+                    "text": "b_new = b+h",
+                    "type": "INT",
+                    "oper": "ARITH",
+                    "size": "word",
+                    "destin": "b_new",
+                    "source1": "b",
+                    "source2": "h",
+                    "source3": "",
+                    "constant": "",
+                    "cLine": 6
+                },
+                {
+                    "text": "b = lt ? b_new : b",
+                    "type": "INT",
+                    "oper": "ARITH",
+                    "size": "word",
+                    "destin": "b",
+                    "source1": "lt",
+                    "source2": "b_new",
+                    "source3": "b",
+                    "constant": "",
+                    "cLine": 6
+                },
+                {
+                    "text": "n = n - h",
+                    "type": "INT",
+                    "oper": "ARITH",
+                    "size": "word",
+                    "destin": "n",
+                    "source1": "n",
+                    "source2": "h",
+                    "source3": "",
+                    "constant": "",
+                    "cLine": 7
+                },
+                {
+                    "text": "c = n > 1",
+                    "type": "INT",
+                    "oper": "ARITH",
+                    "size": "word",
+                    "destin": "c",
+                    "source1": "n",
+                    "source2": "",
+                    "source3": "",
+                    "constant": "1",
+                    "cLine": 3
+                },
+                {
+                    "text": "if c go back",
+                    "type": "BRANCH",
+                    "oper": "",
+                    "size": "",
+                    "destin": "",
+                    "source1": "c",
+                    "source2": "",
+                    "source3": "",
+                    "constant": "",
+                    "stride": 1,
+                    "cLine": 3
+                }
+            ],
+            "sourceNote": {
+                "en": "branchless binary search: the LOAD of each iteration needs b, computed from the LOAD of the previous one",
+                "es": "búsqueda binaria sin saltos: el LOAD de cada iteración necesita b, calculado a partir del LOAD de la anterior",
+                "ca": "cerca binària sense salts: el LOAD de cada iteració necessita b, calculat a partir del LOAD de l'anterior"
+            },
+            "compile": "gcc -O3 -march=native SEARCH.c -o BSEARCH"
+        },
+        {
+            "name": "BSEARCH-pf1",
+            "description": "int search ( int A[], int n, int key ) {\n  int b = 0;\n  while ( n > 1 ) {\n    int h = n / 2;\n    int t = A[b+h];\n    __builtin_prefetch(&A[b + h/2]);      // next probe if the key is in the lower half\n    __builtin_prefetch(&A[b + h + h/2]);  // next probe if it is in the upper half\n    b = (t < key) ? b+h : b;\n    n = n - h;\n  }\n  return b;\n}",
+            "N": 16,
+            "declarations": [
+                {
+                    "name": "A",
+                    "role": "array",
+                    "type": "INT",
+                    "size": "word"
+                },
+                {
+                    "name": "b",
+                    "role": "data",
+                    "type": "INT",
+                    "size": "word"
+                },
+                {
+                    "name": "h",
+                    "role": "data",
+                    "type": "INT",
+                    "size": "word"
+                },
+                {
+                    "name": "n",
+                    "role": "data",
+                    "type": "INT",
+                    "size": "word"
+                },
+                {
+                    "name": "t",
+                    "role": "data",
+                    "type": "INT",
+                    "size": "word"
+                },
+                {
+                    "name": "key",
+                    "role": "read-only",
+                    "type": "INT",
+                    "size": "word"
+                },
+                {
+                    "name": "lt",
+                    "role": "condition",
+                    "type": "INT",
+                    "size": "word"
+                },
+                {
+                    "name": "c",
+                    "role": "condition",
+                    "type": "INT",
+                    "size": "word"
+                },
+                {
+                    "name": "b_new",
+                    "role": "data",
+                    "type": "INT",
+                    "size": "word"
+                }
+            ],
+            "instruction_list": [
+                {
+                    "text": "h = n >> 1",
+                    "type": "INT",
+                    "oper": "SHIFT",
+                    "size": "word",
+                    "destin": "h",
+                    "source1": "n",
+                    "source2": "",
+                    "source3": "",
+                    "constant": "1",
+                    "cLine": 4
+                },
+                {
+                    "text": "t = A[b+h]",
+                    "type": "MEM",
+                    "oper": "LOAD",
+                    "size": "word",
+                    "destin": "t",
+                    "source1": "b",
+                    "source2": "A",
+                    "source3": "h",
+                    "constant": "",
+                    "stride": 0,
+                    "lanes": 1,
+                    "access": "search",
+                    "cLine": 5
+                },
+                {
+                    "text": "prefetch A[b+h/2]",
+                    "type": "MEM",
+                    "oper": "PREFETCH",
+                    "size": "word",
+                    "destin": "",
+                    "source1": "b",
+                    "source2": "A",
+                    "source3": "h",
+                    "constant": "",
+                    "stride": 0,
+                    "lanes": 1,
+                    "access": "search",
+                    "ahead": 1,
+                    "path": "L",
+                    "cLine": 6
+                },
+                {
+                    "text": "prefetch A[b+h+h/2]",
+                    "type": "MEM",
+                    "oper": "PREFETCH",
+                    "size": "word",
+                    "destin": "",
+                    "source1": "b",
+                    "source2": "A",
+                    "source3": "h",
+                    "constant": "",
+                    "stride": 0,
+                    "lanes": 1,
+                    "access": "search",
+                    "ahead": 1,
+                    "path": "R",
+                    "cLine": 7
+                },
+                {
+                    "text": "lt = t < key",
+                    "type": "INT",
+                    "oper": "ARITH",
+                    "size": "word",
+                    "destin": "lt",
+                    "source1": "t",
+                    "source2": "key",
+                    "source3": "",
+                    "constant": "",
+                    "cLine": 8
+                },
+                {
+                    "text": "b_new = b+h",
+                    "type": "INT",
+                    "oper": "ARITH",
+                    "size": "word",
+                    "destin": "b_new",
+                    "source1": "b",
+                    "source2": "h",
+                    "source3": "",
+                    "constant": "",
+                    "cLine": 8
+                },
+                {
+                    "text": "b = lt ? b_new : b",
+                    "type": "INT",
+                    "oper": "ARITH",
+                    "size": "word",
+                    "destin": "b",
+                    "source1": "lt",
+                    "source2": "b_new",
+                    "source3": "b",
+                    "constant": "",
+                    "cLine": 8
+                },
+                {
+                    "text": "n = n - h",
+                    "type": "INT",
+                    "oper": "ARITH",
+                    "size": "word",
+                    "destin": "n",
+                    "source1": "n",
+                    "source2": "h",
+                    "source3": "",
+                    "constant": "",
+                    "cLine": 9
+                },
+                {
+                    "text": "c = n > 1",
+                    "type": "INT",
+                    "oper": "ARITH",
+                    "size": "word",
+                    "destin": "c",
+                    "source1": "n",
+                    "source2": "",
+                    "source3": "",
+                    "constant": "1",
+                    "cLine": 3
+                },
+                {
+                    "text": "if c go back",
+                    "type": "BRANCH",
+                    "oper": "",
+                    "size": "",
+                    "destin": "",
+                    "source1": "c",
+                    "source2": "",
+                    "source3": "",
+                    "constant": "",
+                    "stride": 1,
+                    "cLine": 3
+                }
+            ],
+            "sourceNote": {
+                "en": "2 software prefetches: the probes of the next iteration, one for each half (only one is right)",
+                "es": "2 prefetches por software: las consultas de la iteración siguiente, una por cada mitad (solo una es la buena)",
+                "ca": "2 prefetches per programari: les consultes de la iteració següent, una per cada meitat (només una és la bona)"
+            },
+            "compile": "gcc -O3 -march=native SEARCH.c -o BSEARCH-pf1"
+        }
+    ],
+    "processors": [
+        {
+            "name": "L0-CPU",
+            "dispatch": 4,
+            "retire": 4,
+            "ROBsize": 100,
+            "bPenalty": 5,
+            "nBlocks": 0,
+            "blkSize": 64,
+            "mPenalty": 10,
+            "mIssueTime": 1,
+            "nFillBuffers": 2,
+            "nWriteBuffers": 2,
+            "rThru": 1,
+            "nStoreBuffers": 16,
+            "latencies": {
+                "INT": 1,
+                "BRANCH": 1,
+                "FLOAT": 2,
+                "MEM": 4,
+                "MEM.LOAD": 4,
+                "MEM.STORE": 1,
+                "VINT": 1,
+                "VFLOAT": 2,
+                "VMEM": 4,
+                "VMEM.LOAD": 4,
+                "VMEM.STORE": 1
+            },
+            "ports": {
+                "0": [
+                    "INT",
+                    "BRANCH"
+                ],
+                "1": [
+                    "MEM",
+                    "VMEM"
+                ],
+                "2": [
+                    "INT",
+                    "VINT"
+                ],
+                "3": [
+                    "FLOAT",
+                    "INT",
+                    "VFLOAT"
+                ]
+            }
+        },
+        {
+            "name": "GC-small",
+            "dispatch": 6,
+            "retire": 6,
+            "ROBsize": 64,
+            "bPenalty": 10,
+            "nBlocks": 4,
+            "blkSize": 32,
+            "mPenalty": 12,
+            "mIssueTime": 1,
+            "nFillBuffers": 2,
+            "nWriteBuffers": 2,
+            "nStoreBuffers": 2,
+            "rThru": 2,
+            "latencies": {
+                "INT": 1,
+                "INT.ARITH": 1,
+                "INT.LOGIC": 1,
+                "INT.SHIFT": 1,
+                "INT.CVT": 6,
+                "VINT": 1,
+                "VINT.ARITH": 1,
+                "VINT.LOGIC": 1,
+                "VINT.SHIFT": 1,
+                "VINT.CVT": 4,
+                "VINT.SHUFFLE": 1,
+                "VINT.PERMUTE": 3,
+                "MEM.STORE": 1,
+                "MEM.LOAD": 5,
+                "VMEM.STORE": 1,
+                "VMEM.LOAD": 6,
+                "FLOAT.ADD": 2,
+                "FLOAT.MUL": 4,
+                "FLOAT.FMA": 4,
+                "FLOAT.DIV": 11,
+                "FLOAT.DIV.double": 14,
+                "FLOAT.SQRT": 12,
+                "FLOAT.SQRT.double": 16,
+                "FLOAT.CVT": 4,
+                "FLOAT.CVT.single": 5,
+                "VFLOAT.ADD": 2,
+                "VFLOAT.MUL": 4,
+                "VFLOAT.FMA": 4,
+                "VFLOAT.DIV": 11,
+                "VFLOAT.DIV.double": 14,
+                "VFLOAT.SQRT": 12,
+                "VFLOAT.SQRT.double": 16,
+                "VFLOAT.CVT": 4,
+                "VFLOAT.CVT.single": 5,
+                "VFLOAT.SHUFFLE": 1,
+                "VFLOAT.PERMUTE": 3,
+                "BRANCH": 1
+            },
+            "ports": {
+                "0": [
+                    "INT.ARITH",
+                    "INT.LOGIC",
+                    "INT.SHIFT",
+                    "INT.CVT",
+                    "FLOAT.MUL",
+                    "FLOAT.FMA",
+                    "FLOAT.DIV",
+                    "FLOAT.SQRT",
+                    "FLOAT.CVT",
+                    "VFLOAT.MUL",
+                    "VFLOAT.FMA",
+                    "VFLOAT.DIV",
+                    "VFLOAT.SQRT",
+                    "VFLOAT.CVT",
+                    "VINT.ARITH",
+                    "VINT.LOGIC",
+                    "VINT.SHIFT",
+                    "VINT.CVT"
+                ],
+                "1": [
+                    "INT.ARITH",
+                    "INT.LOGIC",
+                    "INT.CVT",
+                    "FLOAT.ADD",
+                    "FLOAT.MUL",
+                    "FLOAT.FMA",
+                    "FLOAT.CVT",
+                    "VFLOAT.ADD",
+                    "VFLOAT.MUL",
+                    "VFLOAT.FMA",
+                    "VFLOAT.CVT",
+                    "VINT.ARITH",
+                    "VINT.LOGIC",
+                    "VINT.SHIFT",
+                    "VINT.CVT",
+                    "VINT.SHUFFLE",
+                    "VFLOAT.SHUFFLE"
+                ],
+                "2": [
+                    "MEM.LOAD",
+                    "VMEM.LOAD"
+                ],
+                "3": [
+                    "MEM.LOAD",
+                    "VMEM.LOAD"
+                ],
+                "5": [
+                    "INT.ARITH",
+                    "INT.LOGIC",
+                    "FLOAT.ADD",
+                    "VFLOAT.ADD",
+                    "VINT.ARITH",
+                    "VINT.LOGIC",
+                    "VINT.SHUFFLE",
+                    "VINT.PERMUTE",
+                    "VFLOAT.SHUFFLE",
+                    "VFLOAT.PERMUTE"
+                ],
+                "6": [
+                    "INT.ARITH",
+                    "INT.LOGIC",
+                    "INT.SHIFT",
+                    "BRANCH"
+                ],
+                "7": [
+                    "MEM.STORE",
+                    "VMEM.STORE"
+                ]
+            }
+        },
+        {
+            "name": "GC-search",
+            "dispatch": 6,
+            "retire": 6,
+            "ROBsize": 64,
+            "bPenalty": 10,
+            "nBlocks": 32,
+            "blkSize": 64,
+            "mPenalty": 12,
+            "mIssueTime": 1,
+            "nFillBuffers": 8,
+            "nWriteBuffers": 2,
+            "nStoreBuffers": 2,
+            "rThru": 2,
+            "latencies": {
+                "INT": 1,
+                "INT.ARITH": 1,
+                "INT.LOGIC": 1,
+                "INT.SHIFT": 1,
+                "INT.CVT": 6,
+                "VINT": 1,
+                "VINT.ARITH": 1,
+                "VINT.LOGIC": 1,
+                "VINT.SHIFT": 1,
+                "VINT.CVT": 4,
+                "VINT.SHUFFLE": 1,
+                "VINT.PERMUTE": 3,
+                "MEM.STORE": 1,
+                "MEM.LOAD": 5,
+                "VMEM.STORE": 1,
+                "VMEM.LOAD": 6,
+                "FLOAT.ADD": 2,
+                "FLOAT.MUL": 4,
+                "FLOAT.FMA": 4,
+                "FLOAT.DIV": 11,
+                "FLOAT.DIV.double": 14,
+                "FLOAT.SQRT": 12,
+                "FLOAT.SQRT.double": 16,
+                "FLOAT.CVT": 4,
+                "FLOAT.CVT.single": 5,
+                "VFLOAT.ADD": 2,
+                "VFLOAT.MUL": 4,
+                "VFLOAT.FMA": 4,
+                "VFLOAT.DIV": 11,
+                "VFLOAT.DIV.double": 14,
+                "VFLOAT.SQRT": 12,
+                "VFLOAT.SQRT.double": 16,
+                "VFLOAT.CVT": 4,
+                "VFLOAT.CVT.single": 5,
+                "VFLOAT.SHUFFLE": 1,
+                "VFLOAT.PERMUTE": 3,
+                "BRANCH": 1
+            },
+            "ports": {
+                "0": [
+                    "INT.ARITH",
+                    "INT.LOGIC",
+                    "INT.SHIFT",
+                    "INT.CVT",
+                    "FLOAT.MUL",
+                    "FLOAT.FMA",
+                    "FLOAT.DIV",
+                    "FLOAT.SQRT",
+                    "FLOAT.CVT",
+                    "VFLOAT.MUL",
+                    "VFLOAT.FMA",
+                    "VFLOAT.DIV",
+                    "VFLOAT.SQRT",
+                    "VFLOAT.CVT",
+                    "VINT.ARITH",
+                    "VINT.LOGIC",
+                    "VINT.SHIFT",
+                    "VINT.CVT"
+                ],
+                "1": [
+                    "INT.ARITH",
+                    "INT.LOGIC",
+                    "INT.CVT",
+                    "FLOAT.ADD",
+                    "FLOAT.MUL",
+                    "FLOAT.FMA",
+                    "FLOAT.CVT",
+                    "VFLOAT.ADD",
+                    "VFLOAT.MUL",
+                    "VFLOAT.FMA",
+                    "VFLOAT.CVT",
+                    "VINT.ARITH",
+                    "VINT.LOGIC",
+                    "VINT.SHIFT",
+                    "VINT.CVT",
+                    "VINT.SHUFFLE",
+                    "VFLOAT.SHUFFLE"
+                ],
+                "2": [
+                    "MEM.LOAD",
+                    "VMEM.LOAD"
+                ],
+                "3": [
+                    "MEM.LOAD",
+                    "VMEM.LOAD"
+                ],
+                "5": [
+                    "INT.ARITH",
+                    "INT.LOGIC",
+                    "FLOAT.ADD",
+                    "VFLOAT.ADD",
+                    "VINT.ARITH",
+                    "VINT.LOGIC",
+                    "VINT.SHUFFLE",
+                    "VINT.PERMUTE",
+                    "VFLOAT.SHUFFLE",
+                    "VFLOAT.PERMUTE"
+                ],
+                "6": [
+                    "INT.ARITH",
+                    "INT.LOGIC",
+                    "INT.SHIFT",
+                    "BRANCH"
+                ],
+                "7": [
+                    "MEM.STORE",
+                    "VMEM.STORE"
+                ]
+            },
+            "prefetchDistance": 0
+        }
+    ],
+    "start": {
+        "program": "Base",
+        "processor": "L0-CPU",
+        "N": 1000
+    },
+    "hidden": [
+        "processor",
+        "processorRevert",
+        "programColumns",
+        "programPorts",
+        "programCritical",
+        "programRep",
+        "analysis",
+        "usage",
+        "cacheStats",
+        "simOptions",
+        "storedResults",
+        "criticalPattern",
+        "timeline",
+        "timelineResources",
+        "timelineCache",
+        "cacheTrace"
+    ],
+    "locks": {
+        "programEditor": true,
+        "tutorialEditor": true,
+        "loopTransforms": true,
+        "upload": true,
+        "remove": true,
+        "processor": "all",
+        "simulation": {
+            "sched": "optimal",
+            "speculation": "stall"
+        }
+    },
+    "tutorial": {
+        "id": "L0-tour",
+        "name": {
+            "en": "RVCAT in 4 minutes",
+            "es": "RVCAT en 4 minutos",
+            "ca": "RVCAT en 4 minuts"
+        },
+        "description": {
+            "en": "A first look",
+            "es": "Un primer vistazo",
+            "ca": "Un primer cop d'ull"
+        },
+        "flowVersion": 2,
+        "steps": [
+            {
+                "id": "welcome",
+                "type": "step",
+                "style": "big",
+                "focus": true,
+                "position": "center",
+                "wWidth": 560,
+                "title": {
+                    "en": "RVCAT in 4 minutes",
+                    "es": "RVCAT en 4 minutos",
+                    "ca": "RVCAT en 4 minuts"
+                },
+                "description": {
+                    "en": "<p>The same computation can take <b>twice the time</b>… or half.</p><p>7 experiments: you predict with one click, the simulator answers.</p>",
+                    "es": "<p>El mismo cálculo puede tardar <b>el doble</b>… o la mitad.</p><p>7 experimentos: tú predices con un clic, el simulador responde.</p>",
+                    "ca": "<p>El mateix càlcul pot trigar <b>el doble</b>… o la meitat.</p><p>7 experiments: tu predius amb un clic, el simulador respon.</p>"
+                },
+                "actions": [
+                    "selectProcessor:L0-CPU",
+                    "selectProgram:Base",
+                    "setN:1000",
+                    "setRep:1",
+                    "sidePanel:show",
+                    "switchTo:simulationComponent",
+                    "sourceCode:open"
+                ],
+                "next": [
+                    "base",
+                    "map"
+                ],
+                "nextLabels": [
+                    {
+                        "en": "Start ▶",
+                        "es": "Empezar ▶",
+                        "ca": "Comença ▶"
+                    },
+                    {
+                        "en": "Skip to the end",
+                        "es": "Saltar al final",
+                        "ca": "Salta al final"
+                    }
+                ]
+            },
+            {
+                "id": "base",
+                "type": "step",
+                "style": "big",
+                "selector": "#run-simulation-button",
+                "anchor": "#right-panel",
+                "position": "inside-bottom",
+                "wWidth": 460,
+                "title": {
+                    "en": "1. A loop that adds two vectors",
+                    "es": "1. Un bucle que suma dos vectores",
+                    "ca": "1. Un bucle que suma dos vectors"
+                },
+                "description": {
+                    "en": "<p>1,000 elements. Click <b>Run Simulation</b>.</p>",
+                    "es": "<p>1.000 elementos. Pulsa <b>Simular</b>.</p>",
+                    "ca": "<p>1.000 elements. Fes clic a <b>Simula</b>.</p>"
+                },
+                "doneDescription": {
+                    "en": "<p><b>Base: {{cycles}} cycles.</b></p>",
+                    "es": "<p><b>Base: {{cycles}} ciclos.</b></p>",
+                    "ca": "<p><b>Base: {{cycles}} cicles.</b></p>"
+                },
+                "actions": [
+                    "selectProcessor:L0-CPU",
+                    "selectProgram:Base",
+                    "setN:1000",
+                    "setRep:1",
+                    "sidePanel:show",
+                    "switchTo:simulationComponent",
+                    "sourceCode:open"
+                ],
+                "showMe": [
+                    "runSimulation"
+                ],
+                "validation": {
+                    "type": "simulation_done",
+                    "message": {
+                        "en": "Click Run Simulation",
+                        "es": "Pulsa Simular",
+                        "ca": "Fes clic a Simula"
+                    }
+                },
+                "next": [
+                    "v1"
+                ],
+                "nextLabels": [
+                    {
+                        "en": "Continue ▶",
+                        "es": "Continuar ▶",
+                        "ca": "Continua ▶"
+                    }
+                ]
+            },
+            {
+                "id": "v1",
+                "type": "step",
+                "style": "big",
+                "anchor": "#right-panel",
+                "position": "inside-bottom",
+                "wWidth": 520,
+                "title": {
+                    "en": "2. The version V1",
+                    "es": "2. La versión V1",
+                    "ca": "2. La versió V1"
+                },
+                "description": {
+                    "en": "<p><b>V1</b> computes the same, with as many instructions, in another order.</p><p>How long will it take?</p>",
+                    "es": "<p><b>V1</b> calcula lo mismo, con tantas instrucciones como Base, en otro orden.</p><p>¿Cuánto tardará?</p>",
+                    "ca": "<p><b>V1</b> calcula el mateix, amb tantes instruccions com Base, en un altre ordre.</p><p>Quant trigarà?</p>"
+                },
+                "actions": [
+                    "selectProcessor:L0-CPU",
+                    "selectProgram:V1",
+                    "setN:1000",
+                    "switchTo:simulationComponent",
+                    "sourceCode:open"
+                ],
+                "choices": [
+                    {
+                        "label": {
+                            "en": "The same",
+                            "es": "Lo mismo",
+                            "ca": "El mateix"
+                        },
+                        "actions": [
+                            "runSimulation"
+                        ],
+                        "reply": {
+                            "en": "✗ Surprise!",
+                            "es": "✗ ¡Sorpresa!",
+                            "ca": "✗ Sorpresa!"
+                        }
+                    },
+                    {
+                        "label": {
+                            "en": "Half",
+                            "es": "La mitad",
+                            "ca": "La meitat"
+                        },
+                        "actions": [
+                            "runSimulation"
+                        ],
+                        "reply": {
+                            "en": "✓ Well spotted!",
+                            "es": "✓ ¡Bien visto!",
+                            "ca": "✓ Ben vist!"
+                        }
+                    },
+                    {
+                        "label": {
+                            "en": "Twice",
+                            "es": "El doble",
+                            "ca": "El doble"
+                        },
+                        "actions": [
+                            "runSimulation"
+                        ],
+                        "reply": {
+                            "en": "✗ Surprise!",
+                            "es": "✗ ¡Sorpresa!",
+                            "ca": "✗ Sorpresa!"
+                        }
+                    }
+                ],
+                "doneDescription": {
+                    "en": "<p><b>V1: {{cycles}} cycles</b>, half of Base. Why? 🤔</p>",
+                    "es": "<p><b>V1: {{cycles}} ciclos</b>, la mitad que Base. ¿Por qué? 🤔</p>",
+                    "ca": "<p><b>V1: {{cycles}} cicles</b>, la meitat que Base. Per què? 🤔</p>"
+                },
+                "next": [
+                    "v2"
+                ],
+                "nextLabels": [
+                    {
+                        "en": "Continue ▶",
+                        "es": "Continuar ▶",
+                        "ca": "Continua ▶"
+                    }
+                ]
+            },
+            {
+                "id": "v2",
+                "type": "step",
+                "style": "big",
+                "anchor": "#right-panel",
+                "position": "inside-bottom",
+                "wWidth": 520,
+                "title": {
+                    "en": "3. The version V2",
+                    "es": "3. La versión V2",
+                    "ca": "3. La versió V2"
+                },
+                "description": {
+                    "en": "<p><b>V2</b> handles 2 elements per iteration: it runs <b>20% fewer</b> instructions.</p><p>And the time, compared with Base?</p>",
+                    "es": "<p><b>V2</b> trata 2 elementos por iteración: ejecuta un <b>20% menos</b> de instrucciones.</p><p>¿Y el tiempo, comparado con Base?</p>",
+                    "ca": "<p><b>V2</b> tracta 2 elements per iteració: executa un <b>20% menys</b> d'instruccions.</p><p>I el temps, comparat amb Base?</p>"
+                },
+                "actions": [
+                    "selectProcessor:L0-CPU",
+                    "selectProgram:V2",
+                    "setN:1000",
+                    "switchTo:simulationComponent",
+                    "sourceCode:open"
+                ],
+                "choices": [
+                    {
+                        "label": {
+                            "en": "Less",
+                            "es": "Menos",
+                            "ca": "Menys"
+                        },
+                        "actions": [
+                            "runSimulation"
+                        ],
+                        "reply": {
+                            "en": "✗ Surprise!",
+                            "es": "✗ ¡Sorpresa!",
+                            "ca": "✗ Sorpresa!"
+                        }
+                    },
+                    {
+                        "label": {
+                            "en": "The same",
+                            "es": "Igual",
+                            "ca": "Igual"
+                        },
+                        "actions": [
+                            "runSimulation"
+                        ],
+                        "reply": {
+                            "en": "✓ Well spotted!",
+                            "es": "✓ ¡Bien visto!",
+                            "ca": "✓ Ben vist!"
+                        }
+                    },
+                    {
+                        "label": {
+                            "en": "More",
+                            "es": "Más",
+                            "ca": "Més"
+                        },
+                        "actions": [
+                            "runSimulation"
+                        ],
+                        "reply": {
+                            "en": "✗ Surprise!",
+                            "es": "✗ ¡Sorpresa!",
+                            "ca": "✗ Sorpresa!"
+                        }
+                    }
+                ],
+                "doneDescription": {
+                    "en": "<p><b>V2: {{cycles}} cycles</b>, the same as Base. Fewer instructions… and not faster.</p>",
+                    "es": "<p><b>V2: {{cycles}} ciclos</b>, igual que Base. Menos instrucciones… y no va más rápido.</p>",
+                    "ca": "<p><b>V2: {{cycles}} cicles</b>, igual que Base. Menys instruccions… i no va més de pressa.</p>"
+                },
+                "next": [
+                    "inside"
+                ],
+                "nextLabels": [
+                    {
+                        "en": "Continue ▶",
+                        "es": "Continuar ▶",
+                        "ca": "Continua ▶"
+                    }
+                ]
+            },
+            {
+                "id": "inside",
+                "type": "step",
+                "style": "big",
+                "position": "bottom-right",
+                "wWidth": 440,
+                "title": {
+                    "en": "Inside the processor: Base",
+                    "es": "Dentro del procesador: Base",
+                    "ca": "Dins del processador: Base"
+                },
+                "description": {
+                    "en": "<p>Each row is an instruction, each column a cycle: many instructions at a time.</p><p>The <b style=\"color:#c62828\">red E</b> make a staircase: each addition waits for the previous one. That chain sets the pace.</p>",
+                    "es": "<p>Cada fila, una instrucción; cada columna, un ciclo: muchas instrucciones a la vez.</p><p>Las <b style=\"color:#c62828\">E rojas</b> forman una escalera: cada suma espera a la anterior. Esa cadena marca el ritmo.</p>",
+                    "ca": "<p>Cada fila, una instrucció; cada columna, un cicle: moltes instruccions alhora.</p><p>Les <b style=\"color:#c62828\">E vermelles</b> formen una escala: cada suma espera l'anterior. Aquesta cadena marca el ritme.</p>"
+                },
+                "actions": [
+                    "selectProcessor:L0-CPU",
+                    "selectProgram:Base",
+                    "setN:1000",
+                    "setRep:1",
+                    "reveal:timeline,timelineCritical",
+                    "sidePanel:hide",
+                    "switchTo:timelineComponent",
+                    "timeline:view=detailed",
+                    "timeline:details=off",
+                    "timeline:critical=on",
+                    "timeline:cycles=36",
+                    "timeline:width=0.62"
+                ],
+                "next": [
+                    "rows"
+                ],
+                "nextLabels": [
+                    {
+                        "en": "Continue ▶",
+                        "es": "Continuar ▶",
+                        "ca": "Continua ▶"
+                    }
+                ]
+            },
+            {
+                "id": "rows",
+                "type": "step",
+                "style": "big",
+                "position": "bottom-center",
+                "xShift": 0.06,
+                "wWidth": 460,
+                "title": {
+                    "en": "4. A matrix by a vector",
+                    "es": "4. Una matriz por un vector",
+                    "ca": "4. Una matriu per un vector"
+                },
+                "description": {
+                    "en": "<p>An 8×8 matrix, stored <b>by rows</b>, with a small cache: <b>{{cycles}} cycles</b>.</p><p>How does it go through the memory? 🎬</p>",
+                    "es": "<p>Una matriz 8×8, guardada <b>por filas</b>, con una cache pequeña: <b>{{cycles}} ciclos</b>.</p><p>¿Cómo recorre la memoria? 🎬</p>",
+                    "ca": "<p>Una matriu 8×8, desada <b>per files</b>, amb una cache petita: <b>{{cycles}} cicles</b>.</p><p>Com recorre la memòria? 🎬</p>"
+                },
+                "actions": [
+                    "selectProcessor:GC-small",
+                    "selectProgram:MV-rows",
+                    "setN:8",
+                    "setRep:8",
+                    "reveal:cacheTrace",
+                    "sidePanel:hide",
+                    "runSimulation",
+                    "switchTo:cacheTraceComponent",
+                    "cacheTrace:grid=off",
+                    "cacheTrace:step=0"
+                ],
+                "demo": {
+                    "caption": "bottom",
+                    "label": {
+                        "en": "See the accesses to the memory",
+                        "es": "Ver los accesos a la memoria",
+                        "ca": "Veure els accessos a la memòria"
+                    },
+                    "steps": [
+                        {
+                            "do": "actions",
+                            "actions": [
+                                "switchTo:cacheTraceComponent",
+                                "cacheTrace:grid=off",
+                                "cacheTrace:step=0"
+                            ]
+                        },
+                        {
+                            "do": "select",
+                            "target": "#ct-speed",
+                            "value": "16",
+                            "cursor": false,
+                            "ms": 0
+                        },
+                        {
+                            "do": "click",
+                            "target": "#ct-play",
+                            "ms": 1500,
+                            "say": {
+                                "en": "By rows: contiguous elements of A, one after another.",
+                                "es": "Por filas: elementos contiguos de A, uno tras otro.",
+                                "ca": "Per files: elements contigus d'A, l'un darrere l'altre."
+                            }
+                        },
+                        {
+                            "do": "waitPlay",
+                            "ms": 1200,
+                            "say": {
+                                "en": "A miss brings a block of 8 elements: the next 7 hit.",
+                                "es": "Un fallo trae un bloque de 8 elementos: los 7 siguientes aciertan.",
+                                "ca": "Una fallada porta un bloc de 8 elements: els 7 següents encerten."
+                            }
+                        },
+                        {
+                            "do": "click",
+                            "target": "#ct-global",
+                            "ms": 300,
+                            "say": {
+                                "en": "<b>Σ</b>: the miss rate of the whole program.",
+                                "es": "<b>Σ</b>: la tasa de fallos de todo el programa.",
+                                "ca": "<b>Σ</b>: la taxa de fallades de tot el programa."
+                            }
+                        },
+                        {
+                            "do": "highlight",
+                            "target": "#ct-miss-rate",
+                            "ms": 3000,
+                            "cursor": false,
+                            "say": {
+                                "en": "<b>Σ</b>: the miss rate of the whole program.",
+                                "es": "<b>Σ</b>: la tasa de fallos de todo el programa.",
+                                "ca": "<b>Σ</b>: la taxa de fallades de tot el programa."
+                            }
+                        }
+                    ]
+                },
+                "next": [
+                    "cols"
+                ],
+                "nextLabels": [
+                    {
+                        "en": "Continue ▶",
+                        "es": "Continuar ▶",
+                        "ca": "Continua ▶"
+                    }
+                ]
+            },
+            {
+                "id": "cols",
+                "type": "step",
+                "style": "big",
+                "position": "bottom-center",
+                "xShift": 0.06,
+                "wWidth": 460,
+                "title": {
+                    "en": "5. The same matrix, by columns",
+                    "es": "5. La misma matriz, por columnas",
+                    "ca": "5. La mateixa matriu, per columnes"
+                },
+                "description": {
+                    "en": "<p>Same instructions, same computation: only the order of the data in memory changes.</p><p>The time?</p>",
+                    "es": "<p>Mismas instrucciones, mismo cálculo: solo cambia el orden de los datos en memoria.</p><p>¿El tiempo?</p>",
+                    "ca": "<p>Mateixes instruccions, mateix càlcul: només canvia l'ordre de les dades a la memòria.</p><p>El temps?</p>"
+                },
+                "actions": [
+                    "selectProcessor:GC-small",
+                    "selectProgram:MV-cols",
+                    "setN:8",
+                    "setRep:8",
+                    "sidePanel:hide",
+                    "switchTo:cacheTraceComponent",
+                    "cacheTrace:grid=off",
+                    "cacheTrace:step=0"
+                ],
+                "choices": [
+                    {
+                        "label": {
+                            "en": "Less",
+                            "es": "Menos",
+                            "ca": "Menys"
+                        },
+                        "actions": [
+                            "runSimulation",
+                            "switchTo:cacheTraceComponent",
+                            "cacheTrace:step=0"
+                        ],
+                        "reply": {
+                            "en": "✗ Surprise!",
+                            "es": "✗ ¡Sorpresa!",
+                            "ca": "✗ Sorpresa!"
+                        }
+                    },
+                    {
+                        "label": {
+                            "en": "The same",
+                            "es": "Igual",
+                            "ca": "Igual"
+                        },
+                        "actions": [
+                            "runSimulation",
+                            "switchTo:cacheTraceComponent",
+                            "cacheTrace:step=0"
+                        ],
+                        "reply": {
+                            "en": "✗ Surprise!",
+                            "es": "✗ ¡Sorpresa!",
+                            "ca": "✗ Sorpresa!"
+                        }
+                    },
+                    {
+                        "label": {
+                            "en": "More",
+                            "es": "Más",
+                            "ca": "Més"
+                        },
+                        "actions": [
+                            "runSimulation",
+                            "switchTo:cacheTraceComponent",
+                            "cacheTrace:step=0"
+                        ],
+                        "reply": {
+                            "en": "✓ Well spotted!",
+                            "es": "✓ ¡Bien visto!",
+                            "ca": "✓ Ben vist!"
+                        }
+                    }
+                ],
+                "doneDescription": {
+                    "en": "<p><b>{{cycles}} cycles: 40% more.</b> The cache misses more. Why? 🎬</p>",
+                    "es": "<p><b>{{cycles}} ciclos: un 40% más.</b> La cache falla más. ¿Por qué? 🎬</p>",
+                    "ca": "<p><b>{{cycles}} cicles: un 40% més.</b> La cache falla més. Per què? 🎬</p>"
+                },
+                "demo": {
+                    "caption": "bottom",
+                    "label": {
+                        "en": "See the accesses by columns",
+                        "es": "Ver los accesos por columnas",
+                        "ca": "Veure els accessos per columnes"
+                    },
+                    "steps": [
+                        {
+                            "do": "actions",
+                            "actions": [
+                                "switchTo:cacheTraceComponent",
+                                "cacheTrace:grid=off",
+                                "cacheTrace:step=0"
+                            ]
+                        },
+                        {
+                            "do": "select",
+                            "target": "#ct-speed",
+                            "value": "16",
+                            "cursor": false,
+                            "ms": 0
+                        },
+                        {
+                            "do": "click",
+                            "target": "#ct-play",
+                            "ms": 1500,
+                            "say": {
+                                "en": "By columns: each access jumps 8 elements, to another block.",
+                                "es": "Por columnas: cada acceso salta 8 elementos, a otro bloque.",
+                                "ca": "Per columnes: cada accés salta 8 elements, a un altre bloc."
+                            }
+                        },
+                        {
+                            "do": "waitPlay",
+                            "ms": 1200,
+                            "say": {
+                                "en": "Only 4 blocks fit: when the loop comes back to a block, it is gone.",
+                                "es": "Solo caben 4 bloques: cuando el bucle vuelve a un bloque, ya no está.",
+                                "ca": "Només hi caben 4 blocs: quan el bucle torna a un bloc, ja no hi és."
+                            }
+                        },
+                        {
+                            "do": "click",
+                            "target": "#ct-global",
+                            "ms": 300,
+                            "say": {
+                                "en": "<b>Σ</b>: many more misses.",
+                                "es": "<b>Σ</b>: muchos más fallos.",
+                                "ca": "<b>Σ</b>: moltes més fallades."
+                            }
+                        },
+                        {
+                            "do": "highlight",
+                            "target": "#ct-miss-rate",
+                            "ms": 3000,
+                            "cursor": false,
+                            "say": {
+                                "en": "<b>Σ</b>: many more misses.",
+                                "es": "<b>Σ</b>: muchos más fallos.",
+                                "ca": "<b>Σ</b>: moltes més fallades."
+                            }
+                        }
+                    ]
+                },
+                "next": [
+                    "search"
+                ],
+                "nextLabels": [
+                    {
+                        "en": "Continue ▶",
+                        "es": "Continuar ▶",
+                        "ca": "Continua ▶"
+                    }
+                ]
+            },
+            {
+                "id": "search",
+                "type": "step",
+                "style": "big",
+                "anchor": "#right-panel",
+                "position": "inside-bottom",
+                "wWidth": 520,
+                "title": {
+                    "en": "6. A binary search",
+                    "es": "6. Una búsqueda binaria",
+                    "ca": "6. Una cerca binària"
+                },
+                "description": {
+                    "en": "<p>Each step needs the data of the previous one: <b>{{cycles}} cycles</b>, mostly waiting for the memory.</p>",
+                    "es": "<p>Cada paso necesita el dato del anterior: <b>{{cycles}} ciclos</b>, casi siempre esperando a la memoria.</p>",
+                    "ca": "<p>Cada pas necessita la dada de l'anterior: <b>{{cycles}} cicles</b>, gairebé sempre esperant la memòria.</p>"
+                },
+                "actions": [
+                    "selectProcessor:GC-search",
+                    "selectProgram:BSEARCH",
+                    "setN:16",
+                    "setRep:1",
+                    "hide:cacheTrace",
+                    "sidePanel:show",
+                    "switchTo:simulationComponent",
+                    "sourceCode:open",
+                    "runSimulation"
+                ],
+                "next": [
+                    "prefetch"
+                ],
+                "nextLabels": [
+                    {
+                        "en": "Continue ▶",
+                        "es": "Continuar ▶",
+                        "ca": "Continua ▶"
+                    }
+                ]
+            },
+            {
+                "id": "prefetch",
+                "type": "step",
+                "style": "big",
+                "anchor": "#right-panel",
+                "position": "inside-bottom",
+                "wWidth": 520,
+                "title": {
+                    "en": "7. Two more instructions",
+                    "es": "7. Dos instrucciones más",
+                    "ca": "7. Dues instruccions més"
+                },
+                "description": {
+                    "en": "<p>We add 2 <b>PREFETCH</b> per step: “bring this data now, I may need it”.</p><p>The time?</p>",
+                    "es": "<p>Añadimos 2 <b>PREFETCH</b> por paso: «trae ya este dato, que quizá lo necesite».</p><p>¿El tiempo?</p>",
+                    "ca": "<p>Afegim 2 <b>PREFETCH</b> per pas: «porta ja aquesta dada, que potser la necessitaré».</p><p>El temps?</p>"
+                },
+                "actions": [
+                    "selectProcessor:GC-search",
+                    "selectProgram:BSEARCH-pf1",
+                    "setN:16",
+                    "switchTo:simulationComponent",
+                    "sourceCode:open"
+                ],
+                "choices": [
+                    {
+                        "label": {
+                            "en": "More",
+                            "es": "Más",
+                            "ca": "Més"
+                        },
+                        "actions": [
+                            "runSimulation"
+                        ],
+                        "reply": {
+                            "en": "✗ Surprise!",
+                            "es": "✗ ¡Sorpresa!",
+                            "ca": "✗ Sorpresa!"
+                        }
+                    },
+                    {
+                        "label": {
+                            "en": "The same",
+                            "es": "Igual",
+                            "ca": "Igual"
+                        },
+                        "actions": [
+                            "runSimulation"
+                        ],
+                        "reply": {
+                            "en": "✗ Surprise!",
+                            "es": "✗ ¡Sorpresa!",
+                            "ca": "✗ Sorpresa!"
+                        }
+                    },
+                    {
+                        "label": {
+                            "en": "Less",
+                            "es": "Menos",
+                            "ca": "Menys"
+                        },
+                        "actions": [
+                            "runSimulation"
+                        ],
+                        "reply": {
+                            "en": "✓ Well spotted!",
+                            "es": "✓ ¡Bien visto!",
+                            "ca": "✓ Ben vist!"
+                        }
+                    }
+                ],
+                "doneDescription": {
+                    "en": "<p><b>{{cycles}} cycles: 40% less.</b> More instructions… and faster.</p>",
+                    "es": "<p><b>{{cycles}} ciclos: un 40% menos.</b> Más instrucciones… y más rápido.</p>",
+                    "ca": "<p><b>{{cycles}} cicles: un 40% menys.</b> Més instruccions… i més de pressa.</p>"
+                },
+                "next": [
+                    "map"
+                ],
+                "nextLabels": [
+                    {
+                        "en": "Continue ▶",
+                        "es": "Continuar ▶",
+                        "ca": "Continua ▶"
+                    }
+                ]
+            },
+            {
+                "id": "map",
+                "type": "step",
+                "style": "big",
+                "focus": true,
+                "position": "center",
+                "wWidth": 620,
+                "title": {
+                    "en": "What you have seen… and where you will understand it",
+                    "es": "Lo que has visto… y dónde lo entenderás",
+                    "ca": "El que has vist… i on ho entendràs"
+                },
+                "description": {
+                    "en": "<ul><li>V1 twice as fast, V2 not: <b>Lesson 0</b></li><li>Rows or columns: <b>Lesson 1</b></li><li>4 times faster with SIMD: <b>Lesson 2</b></li><li>PREFETCH: <b>Lesson 3</b></li></ul><p>Start with Lesson 0, in the menu <b>📘 Lessons</b>.</p>",
+                    "es": "<ul><li>V1 el doble de rápido, V2 no: <b>Lección 0</b></li><li>Filas o columnas: <b>Lección 1</b></li><li>4 veces más rápido con SIMD: <b>Lección 2</b></li><li>PREFETCH: <b>Lección 3</b></li></ul><p>Empieza por la Lección 0, en el menú <b>📘 Lecciones</b>.</p>",
+                    "ca": "<ul><li>V1 el doble de ràpid, V2 no: <b>Lliçó 0</b></li><li>Files o columnes: <b>Lliçó 1</b></li><li>4 vegades més ràpid amb SIMD: <b>Lliçó 2</b></li><li>PREFETCH: <b>Lliçó 3</b></li></ul><p>Comença per la Lliçó 0, al menú <b>📘 Lliçons</b>.</p>"
+                },
+                "actions": [
+                    "selectProcessor:L0-CPU",
+                    "selectProgram:Base",
+                    "setN:1000",
+                    "setRep:1",
+                    "hide:timeline,cacheTrace",
+                    "sidePanel:show",
+                    "switchTo:simulationComponent"
+                ],
+                "next": []
+            }
+        ]
+    }
+}

@@ -1,0 +1,213 @@
+# RVCAT lessons: reference
+
+Tables for [SKILL.md](SKILL.md). The source of truth is the code: `src/lessons.js`,
+`src/tutorialActions.js`, `src/tutorialValues.js`, `src/components/tutorialComponent.vue`, and
+`docs/lessons.md` (every card field, explained). Texts marked *T* can be a string or
+`{ "en", "es", "ca" }`; HTML is allowed in descriptions, question texts and feedback.
+
+## 1. Lesson file (top level)
+
+| Field | Meaning |
+|---|---|
+| `lesson` | id: letters, digits, `-` (≤ 40). Part of the completion code and of the stored progress. |
+| `title`, `description` *T* | Shown in the Lessons menu and when the lesson starts. |
+| `version` | Integer; increase it when a published lesson changes. |
+| `programs`, `processors` | Names of RVCAT files, or embedded objects (with `name`). At least one each. |
+| `tutorial` | Embedded object `{ id, name, flowVersion: 2, steps: [cards] }` (or the name of a stored tutorial). |
+| `start` | `{ program, processor, N }` selected when the lesson starts (must be in the lists). |
+| `hidden` | Parts hidden at the start (§4). |
+| `locks` | §2. |
+| `completion` | Optional: `{ secret, idLabel, idPattern }`: a code per student ID when every task is done. |
+| `intro` | `true`: offered when RVCAT starts for the first time (only L0-intro). |
+
+## 2. Locks
+
+Lesson `locks` (what the student cannot change during the lesson):
+
+| Lock | Values |
+|---|---|
+| `programEditor`, `tutorialEditor`, `loopTransforms`, `upload`, `remove` | `true` / `false` (the published lessons set all to `true`) |
+| `processor` | `"all"`, or a list of `dispatch`, `retire`, `rob`, `cache`, `bPenalty`, `ports`, `latencies` |
+| `N` | `{ "fixed": 1000 }` or `{ "min": 100, "max": 5000 }` |
+| `simulation` | `{ "sched": "optimal"|"greedy", "speculation": "stall"|"wrong-path" }` (fixed options) |
+
+Card `lock` (only while the card is shown): `program`, `N`, `Rep`, `processorPanel` (the fold
+button of the Processor panel), `cacheTotals` (the Σ button of the Cache panel).
+
+Card `allow` (locks lifted while the card is shown): `processor` (all fields), `processor.rob`,
+`processor.dispatch`, `processor.cache`, `processor.latencies`, `processor.ports`, `N`,
+`programEditor`, `simulation.sched`, `simulation.speculation`.
+
+## 3. Cards
+
+Common fields:
+
+| Field | Meaning |
+|---|---|
+| `id` | Unique, stable (stored progress refers to it). |
+| `type` | `step`, `question`, `predict`, `goal`. |
+| `title` *T*, `description` *T* | Header and body (HTML). |
+| `next` | List of ids of the next cards (`[]`: the end). Two or more: buttons, with `nextLabels` *T* (one per id). |
+| `actions` | Actions run when the card is shown (§5). |
+| `showMe` | Actions of the ▶ Show me button. |
+| `position` | `bottom`, `top`, `left`, `right`, `center`, `bottom-center` (+ `xShift`), `bottom-left`, `bottom-right`, `inside-top`, `inside-bottom`, `inside-left`, `inside-right`, `inside-top-left`. A question with `right` / `left` is a side panel. |
+| `anchor` | Selector used to place the card (e.g. `#right-panel`). |
+| `selector` | Element highlighted while the card is shown. |
+| `wWidth`, `wHeight` | Size in px (`wWidth: "rightPanel"`: as wide as the right panel). |
+| `lock`, `allow` | §2. |
+| `simulation` | Options fixed while the card is shown, e.g. `{ "speculation": "wrong-path" }`. |
+| `validation` | Condition to go on: `{type: "simulation_done"}`, `{type: "button_clicked", selector}`, `{type: "results_stored", value: ["Base","V1"]}`, `{type: "program_selected", value}`, `{type: "architecture_selected", value}`, `{type: "chain_selected", value: "sum"}`, `{type: "graph_open"}`, `{type: "element_closed", selector}`, `{type: "input_value", selector, value}`, `{type: "input_value_min", selector, minValue}`. |
+| `todoDescription` *T*, `doneDescription` *T* | Shown while the validation is not met / once it is met. |
+| `style` | `"takeaway"`: a summary card to remember; `"big"`: large print, for cards with little text (a first look). |
+| `focus` | `true`: the simulator is blurred and disabled while the card is shown. |
+| `explore` | `true`, `"required"`, `"auto"`: an Explore button hides the card; `exploreHint` *T*, `exploreActions`, `exploreEndActions`. |
+| `choices` | `[{ label, title, actions, reply }]`: buttons; one must be chosen. With `reply` *T* (a one-click prediction) the choice is final, its reply is shown after its actions, and then the `doneDescription` of the card. |
+| `contents` | `{ parts: [{ label, minutes, first, last }], end, endLabel }`: table of contents; each part's `last` card has `next: [the contents card]`. |
+| `demo` | `{ label, steps: [{do: actions|click|highlight|select|wait|waitPlay, ...}], after, required, caption }`: an animation; `caption: "bottom"` puts its captions at the bottom of the window. In a card with `choices`, its button appears after the choice. |
+| `chain` | `[1, 2, 4]`: instructions of a cyclic chain, marked in the Program panel. |
+| `graphWindow` | `top-right` / `bottom-left`: place of the dependence graph window. |
+| `sideWidth` | `"card"`: widen the side panel until the card fits. |
+| `cacheStop` | `{ step, selector, title, text }`: a message when the Cache panel reaches access `step`. |
+| `optional` | `true`: a question / predict / goal that is not a task of the lesson. |
+
+**question**: `questionText` *T*, `answerMode`, `answers`, `help`.
+
+- `single` / `multiple`: `answers: [{ "text" T, "isCorrect": bool, "explanation" T }]` (single: exactly one correct).
+- `number`: `answers: []`, `numericValue` (number or `"{{liveValue}}"`), `tolerance`, `numericUnit` *T*, `numericCorrect` *T*, `numericWrong` *T*.
+- `numbers`: `answers: []`, `numericFields: [{ label T, value, tolerance, unit T, correct T, wrong T }]`. With `predictOnly: true` the numbers are only saved (`savedText` *T*); `prefillFrom: "id"` starts the inputs with another question's answers. Texts can show `{{answer.ID.K}}` and `{{answerCheck.ID.K}}` (the K-th number answered in question ID).
+- `help`: `{ "hint": T, "show": { "text": T, "actions": [...], "selector": "..." } }`: after a wrong answer, 💡 Hint, then 👁 Show me how, then ✔ See the solution.
+
+**predict**: `predictValue` (a live value, usually `cyclesPerIter`), `predictUnit` *T*, `tolerance`,
+`predictGood` *T*, `predictFar` *T*, `resultDescription` *T*. Done after the next simulation.
+
+**goal**: `goal` (condition, shown to the student), `program` (the simulated program must be this
+one), `allow`, `best` (a live value recorded at each success), `bestMode` (`min` / `max`).
+Conditions: live value names, numbers, strings (`"V2"`), `+ - * /`, `< <= > >= == !=`, `&& || !`,
+parentheses (`{{resource.P1+P3}}` for names with `+`).
+
+## 4. Hideable parts (`hidden`, `reveal:`, `hide:`)
+
+| Part | What |
+|---|---|
+| `processor` | Processor panel |
+| `processorRevert` | the button that discards the processor changes |
+| `programColumns` | columns of type and latency of the Program panel |
+| `programPorts` | column of execution ports of the Program panel |
+| `programCritical` | % of the critical path and colours of the Program panel |
+| `programRep` | the Rep field |
+| `analysis` | Static Analysis panel |
+| `simulation` | Simulation panel (its button) |
+| `simulationPanel` | contents of the Simulation panel (Run Simulation, results, stored results) |
+| `usage` | diagram of resource usage of the Simulation panel |
+| `cacheStats` | cache misses and MM transfers of the Simulation panel |
+| `simOptions` | Scheduler and Mispredictions options |
+| `storedResults` | stored results |
+| `criticalPattern` | repeated critical-path pattern |
+| `timeline` | Timeline panel |
+| `timelineCritical` | critical path of the timeline |
+| `timelineResources` | rows of the ports (and cache) of the timeline |
+| `timelineCache` | rows of the cache of the timeline (MM, lines, buffers, SB) |
+| `timelineCycles` | (no effect) |
+| `cacheTrace` | Cache panel |
+
+## 5. Actions (`"type:argument"`)
+
+| Action | Effect |
+|---|---|
+| `switchTo:PANEL` | `simulationComponent`, `staticAnalysisComponent`, `timelineComponent`, `cacheTraceComponent`, `aboutComponent` |
+| `selectProgram:NAME`, `selectProcessor:NAME` | select (must be in the lesson) |
+| `setN:NUMBER`, `setRep:NUMBER` | N (algorithmic operations), Rep (repetitions of the loop) |
+| `setOption:KEY=VALUE` | `sched=optimal|greedy`, `speculation=stall|wrong-path` |
+| `setProcessor:FIELD=VALUE` | `dispatch`, `retire`, `ROBsize`, `bPenalty`, `nBlocks`, `blkSize`, `mPenalty`, `mIssueTime`, `nFillBuffers`, `nWriteBuffers`, `nStoreBuffers`, `rThru`, `prefetchDistance` |
+| `setLatency:TYPE.OPER=N` | a latency (all sizes) |
+| `revertProcessor` | discard the changes of the processor |
+| `runSimulation` | simulate and wait for the results |
+| `clearStoredResults` | empty the stored results |
+| `autorun:on|off` | automatic simulation after each change of the student |
+| `clickChain:VAR`, `openGraph`, `closeGraph`, `graphOption:KEY=on|off` | Static Analysis: select the chain of VAR; the dependence graph (`iters=1..7`, `nonCyclic`, `latencies`, `text`, `inputs`) |
+| `timeline:KEY=VALUE` | `view=compact|critical|detailed`, `critical`, `ports`, `cache`, `cacheRows` = `on|off`, `cycles=N`, `width=FRACTION`, `details=on|off` |
+| `cacheTrace:KEY=VALUE` | `step=N|end`, `grid=on|off`, `hex=on|off`, `mode=global|trace` |
+| `reveal:P1,P2`, `hide:P1,P2` | parts of §4 |
+| `sidePanel:hide|show`, `processorPanel:fold|unfold` | layout |
+| `programView:type|perf` | columns of the Program panel (operation types / latencies and ports) |
+| `sourceCode:open|close` | the C source above the instructions |
+| `click:SELECTOR`, `waitFor:SELECTOR`, `wait:MS` | generic |
+| `restoreState` | program, processor, N and options of before the tutorial |
+
+## 6. Live values (`{{name}}`, `{{name|d}}` = d decimals)
+
+| Name | Value |
+|---|---|
+| `program`, `processor`, `N`, `iterations`, `stride` | current program, processor, N, loop iterations (N/S), S |
+| `dispatch`, `retire`, `rob`, `bPenalty`, `latency.TYPE.OPER` | processor |
+| `instr.K` | text of instruction K |
+| `latencyBound`, `throughputBound`, `minTime`, `boundType` | static analysis (cycles/iter) |
+| `chain.VAR`, `resource.NAME` | bound of the chain of VAR; of `Dispatch`, `Retire`, `P0`, `P1+P3`... |
+| `cycles`, `instructions`, `simIterations`, `cyclesPerIter`, `cyclesPerAlgOp`, `instrPerAlgOp`, `ipc` | last simulation |
+| `dispatchUsage`, `retireUsage`, `port.P0` | usage % |
+| `critical.K` | % of the critical path of instruction K |
+| `patternFrom`, `patternTo`, `patternCycles`, `mispredPerIter` | critical pattern, branches |
+| `answer.ID.K`, `answerCheck.ID.K` | the K-th number answered in question ID (with its check) |
+
+## 7. Selectors of the interface
+
+| Zone | Selectors |
+|---|---|
+| Layout | `#right-panel`, `#process-panel`, `#side-panel-toggle`, `#lesson-bar` |
+| Tabs | `#simulation-button`, `#analysis-button`, `#timeline-button`, `#cache-trace-button`, `#program-button` |
+| Program panel | `.program-container`, `#programs-list`, `#program-iterations` (N), `#program-rep`, `#show-instr-operands`, `#program-source` (C code), `[data-instr="K"]` (row of instruction K), `#critical-header` |
+| Processor panel | `#process-panel .processor-container`, `#pd-dispatch`, `#pd-rob`, `#pd-retire`, `#pd-port-K`, `#pd-memory`, `#revert-processor-button` |
+| Simulation | `#run-simulation-button`, `#simulation-results-info`, `#cycles-per-iteration-output`, `#cycles-per-alg-op-output`, `#IPC-output`, `#cycles-output`, `#instructions-output`, `#PrimaryMiss-output`, `#SecondaryMiss-output`, `#MM-output`, `#sw-prefetch-output`, `#store-results-button`, `#simulation-options` |
+| Static Analysis | `#latency-bounds` (`[data-chain="VAR"]`), `#throughput-bounds`, `#performance-bound`, `#best-limit`, `#open-dependence-graph` |
+| Timeline | `#canvas-container`, `#timeline-status`, `#timeline-view-compact`, `#timeline-critical-only`, `#timeline-prefetch` |
+| Cache | `#ct-map`, `#ct-cache`, `#ct-table`, `#ct-controls`, `#ct-step`, `#ct-next`, `#ct-play`, `#ct-message`, `#ct-sofar`, `#ct-sofar-mm`, `#ct-total-accesses`, `#ct-total-hits`, `#ct-total-cold`, `#ct-total-capacity`, `#ct-miss-rate`, `#ct-total-writebacks` |
+
+## 8. Program and processor files
+
+Program (`public/program/NAME.json`; see `docs/program-editor-rules.md`):
+
+```json
+{ "name": "Base", "description": "C source of the function", "N": 1000,
+  "declarations": [{ "name": "V", "role": "array", "type": "FLOAT", "size": "single" }, ...],
+  "instruction_list": [
+    { "text": "tmp = V[i]", "cLine": 5, "type": "MEM", "oper": "LOAD", "size": "word",
+      "destin": "tmp", "source1": "i", "source2": "V", "source3": "", "constant": "", "stride": 1, "lanes": 1 },
+    { "text": "sum = sum + tmp", "type": "FLOAT", "oper": "ADD", "size": "single",
+      "destin": "sum", "source1": "sum", "source2": "tmp", "source3": "", "constant": "" },
+    ...,
+    { "text": "if c go back", "type": "BRANCH", "oper": "", "size": "", "destin": "", "source1": "c",
+      "source2": "", "source3": "", "constant": "", "stride": 1 } ] }
+```
+
+- Types and operations: `INT` (ARITH, LOGIC, SHIFT, CVT), `FLOAT` (ADD, MUL, FMA, DIV, SQRT, CVT, CMP),
+  `MEM` (LOAD, STORE, PREFETCH), `VINT` / `VFLOAT` / `VMEM` (vector, with `lanes`), `BRANCH` (the last
+  instruction, exactly one; its `stride` is S). Sizes: `byte`, `word`, `long` (INT, MEM),
+  `single`, `double` (FLOAT).
+- Memory: `source2` is the array; `stride` (elements per iteration, × lanes; 0: fixed address; < 0:
+  backward), `constant` (offset in elements). `access: "search"` (+ `ahead`, `path`) for the binary
+  search. Optional: `rep`, `repStrides`, `epilogue`, `mapWidth`, `vlen`, `sourceNote`.
+- Latencies and ports are not in the program: they come from the processor.
+
+Processor (`public/processor/NAME.json`):
+
+```json
+{ "name": "My-CPU", "dispatch": 4, "retire": 5, "ROBsize": 64, "bPenalty": 8,
+  "nBlocks": 0, "blkSize": 64, "mPenalty": 12, "mIssueTime": 1, "nFillBuffers": 8, "nWriteBuffers": 2,
+  "nStoreBuffers": 16, "rThru": 2, "prefetchDistance": 0,
+  "latencies": { "INT": 1, "FLOAT.ADD": 2, "MEM.LOAD": 4, "FLOAT.DIV.double": 14, ... },
+  "ports": { "0": ["MEM.LOAD", "VMEM.LOAD"], "1": ["INT.ARITH", "FLOAT.ADD", ...], ... } }
+```
+
+`nBlocks: 0` = no cache (every access hits). A latency key can be `TYPE`, `TYPE.OPER` or
+`TYPE.OPER.size` (the most specific wins). An instruction whose operation type no port executes
+cannot be simulated.
+
+## 9. `scripts/rvcat-sim.py` output (JSON)
+
+```text
+static:  latencyBound, throughputBound, minTime, boundType, chains {VAR: c/iter}, resources {NAME: c/iter}
+results: cycles, instructions, iterations, cyclesPerIter, cyclesPerAlgOp, ipc, ports {P: %},
+         critical {"K text": %}, pattern, cache {reads, read_misses, read_primary_misses, ...},
+         branch, sw_prefetch {executed, issued, useful, late, cancelled, unused}, prefetch
+timeline (with --timeline ROWS): "[iteration,instruction] text   DEEEmmmmWR" (the letters of the web)
+```

@@ -1,0 +1,275 @@
+{
+  "lesson": "EX-rob",
+  "title": {
+    "en": "Example: the latency bound and the ROB",
+    "es": "Ejemplo: la cota de latencia y el ROB",
+    "ca": "Exemple: la cota de latència i el ROB"
+  },
+  "description": {
+    "en": "<p>A short lesson: the latency bound of a reduction, how the order of the additions changes it, and how large the ROB must be to reach it.</p>",
+    "es": "<p>Una lección corta: la cota de latencia de una reducción, cómo la cambia el orden de las sumas, y qué tamaño de ROB hace falta para alcanzarla.</p>",
+    "ca": "<p>Una lliçó curta: la cota de latència d'una reducció, com la canvia l'ordre de les sumes, i quina mida de ROB cal per arribar-hi.</p>"
+  },
+  "version": 1,
+  "programs": [
+    "Base",
+    "V1"
+  ],
+  "processors": [
+    "B4"
+  ],
+  "start": {
+    "program": "Base",
+    "processor": "B4",
+    "N": 1000
+  },
+  "hidden": [
+    "analysis",
+    "simulation",
+    "simulationPanel",
+    "timeline",
+    "processor",
+    "processorRevert"
+  ],
+  "locks": {
+    "programEditor": true,
+    "tutorialEditor": true,
+    "loopTransforms": true,
+    "upload": true,
+    "remove": true,
+    "processor": "all",
+    "N": {
+      "fixed": 1000
+    },
+    "simulation": {
+      "sched": "optimal",
+      "speculation": "stall"
+    }
+  },
+  "tutorial": {
+    "id": "EX-rob-tutorial",
+    "name": "EX-rob",
+    "flowVersion": 2,
+    "steps": [
+      {
+        "id": "welcome",
+        "type": "step",
+        "position": "center",
+        "wWidth": 620,
+        "focus": true,
+        "lock": [
+          "program",
+          "N",
+          "Rep"
+        ],
+        "title": {
+          "en": "The sum of two vectors",
+          "es": "La suma de dos vectores",
+          "ca": "La suma de dos vectors"
+        },
+        "description": {
+          "en": "<p>The program <b>Base</b> adds the elements of two vectors V and W into <b>sum</b>, N = 1000 times. Look at its instructions in the Program panel.</p><p>In this lesson you will find what limits its speed, and how a small change of the code makes it twice as fast.</p>",
+          "es": "<p>El programa <b>Base</b> suma los elementos de dos vectores V y W en <b>sum</b>, N = 1000 veces. Mira sus instrucciones en el panel del programa.</p><p>En esta lección encontrarás qué limita su velocidad, y cómo un pequeño cambio del código la hace el doble de rápida.</p>",
+          "ca": "<p>El programa <b>Base</b> suma els elements de dos vectors V i W a <b>sum</b>, N = 1000 vegades. Mira les seves instruccions al panell del programa.</p><p>En aquesta lliçó trobaràs què limita la seva velocitat, i com un petit canvi del codi la fa el doble de ràpida.</p>"
+        },
+        "actions": [
+          "selectProgram:Base",
+          "setN:1000",
+          "setRep:1",
+          "revertProcessor",
+          "programView:perf"
+        ],
+        "next": [
+          "q-bound"
+        ]
+      },
+      {
+        "id": "q-bound",
+        "type": "question",
+        "position": "right",
+        "wWidth": 440,
+        "lock": [
+          "program",
+          "N",
+          "Rep"
+        ],
+        "title": {
+          "en": "The latency bound",
+          "es": "La cota de latencia",
+          "ca": "La cota de latència"
+        },
+        "questionText": {
+          "en": "<p>Each iteration adds two elements to <b>sum</b>: sum = sum + tmp, twice, and an addition takes {{latency.FLOAT.ADD}} cycles. How many <b>cycles per iteration</b>, at least, does the chain of <b>sum</b> take?</p>",
+          "es": "<p>Cada iteración suma dos elementos a <b>sum</b>: sum = sum + tmp, dos veces, y una suma tarda {{latency.FLOAT.ADD}} ciclos. ¿Cuántos <b>ciclos por iteración</b>, como mínimo, tarda la cadena de <b>sum</b>?</p>",
+          "ca": "<p>Cada iteració suma dos elements a <b>sum</b>: sum = sum + tmp, dues vegades, i una suma triga {{latency.FLOAT.ADD}} cicles. Quants <b>cicles per iteració</b>, com a mínim, triga la cadena de <b>sum</b>?</p>"
+        },
+        "answerMode": "numbers",
+        "answers": [],
+        "numericFields": [
+          {
+            "label": {
+              "en": "Chain of sum",
+              "es": "Cadena de sum",
+              "ca": "Cadena de sum"
+            },
+            "value": 4,
+            "tolerance": 0.01,
+            "unit": {
+              "en": "cycles/iter",
+              "es": "ciclos/iter",
+              "ca": "cicles/iter"
+            },
+            "correct": {
+              "en": "Right: two additions of 2 cycles, one after the other: 4 cycles per iteration. It is the latency bound of the program.",
+              "es": "Correcto: dos sumas de 2 ciclos, una detrás de otra: 4 ciclos por iteración. Es la cota de latencia del programa.",
+              "ca": "Correcte: dues sumes de 2 cicles, una darrere l'altra: 4 cicles per iteració. És la cota de latència del programa."
+            },
+            "wrong": {
+              "en": "Each addition needs the result of the previous one: add their latencies.",
+              "es": "Cada suma necesita el resultado de la anterior: suma sus latencias.",
+              "ca": "Cada suma necessita el resultat de l'anterior: suma les seves latències."
+            }
+          }
+        ],
+        "help": {
+          "hint": {
+            "en": "The second addition of an iteration needs the sum of the first one, and the first addition of the next iteration needs the second one.",
+            "es": "La segunda suma de una iteración necesita la suma de la primera, y la primera suma de la iteración siguiente necesita la segunda.",
+            "ca": "La segona suma d'una iteració necessita la suma de la primera, i la primera suma de la iteració següent necessita la segona."
+          },
+          "show": {
+            "text": {
+              "en": "<p>The Static Analysis panel gives the latency bound of each chain: the one of sum is the largest.</p>",
+              "es": "<p>El panel de Análisis estático da la cota de latencia de cada cadena: la de sum es la mayor.</p>",
+              "ca": "<p>El panell d'Anàlisi estàtica dona la cota de latència de cada cadena: la de sum és la més gran.</p>"
+            },
+            "actions": [
+              "reveal:analysis",
+              "switchTo:staticAnalysisComponent",
+              "clickChain:sum"
+            ],
+            "selector": "#latency-bounds"
+          }
+        },
+        "next": [
+          "predict-v1"
+        ]
+      },
+      {
+        "id": "predict-v1",
+        "type": "predict",
+        "anchor": "#right-panel",
+        "position": "inside-top-left",
+        "selector": "#run-simulation-button",
+        "wWidth": 560,
+        "lock": [
+          "program",
+          "N",
+          "Rep"
+        ],
+        "title": {
+          "en": "Predict: version V1",
+          "es": "Predice: la versión V1",
+          "ca": "Prediu: la versió V1"
+        },
+        "description": {
+          "en": "<p>The program <b>V1</b> adds V[i] + W[i] first, and then adds the result to sum: only one addition of each iteration is in the chain of sum.</p><p><b>How many cycles per iteration will V1 take?</b> Write your prediction, save it, and simulate.</p>",
+          "es": "<p>El programa <b>V1</b> suma primero V[i] + W[i], y después suma el resultado a sum: solo una suma de cada iteración está en la cadena de sum.</p><p><b>¿Cuántos ciclos por iteración tardará V1?</b> Escribe tu predicción, guárdala y simula.</p>",
+          "ca": "<p>El programa <b>V1</b> suma primer V[i] + W[i], i després suma el resultat a sum: només una suma de cada iteració és a la cadena de sum.</p><p><b>Quants cicles per iteració trigarà V1?</b> Escriu la teva predicció, desa-la i simula.</p>"
+        },
+        "predictValue": "cyclesPerIter",
+        "predictUnit": {
+          "en": "cycles/iter",
+          "es": "ciclos/iter",
+          "ca": "cicles/iter"
+        },
+        "tolerance": 0.3,
+        "predictGood": {
+          "en": "Right: one addition of 2 cycles per iteration in the chain: 2 cycles per iteration.",
+          "es": "Correcto: una suma de 2 ciclos por iteración en la cadena: 2 ciclos por iteración.",
+          "ca": "Correcte: una suma de 2 cicles per iteració a la cadena: 2 cicles per iteració."
+        },
+        "predictFar": {
+          "en": "The chain of sum has now one addition per iteration: 2 cycles. The other addition is out of the chain, and runs in parallel.",
+          "es": "La cadena de sum tiene ahora una suma por iteración: 2 ciclos. La otra suma está fuera de la cadena, y se ejecuta en paralelo.",
+          "ca": "La cadena de sum té ara una suma per iteració: 2 cicles. L'altra suma és fora de la cadena, i s'executa en paral·lel."
+        },
+        "actions": [
+          "selectProgram:V1",
+          "reveal:simulation,simulationPanel",
+          "switchTo:simulationComponent"
+        ],
+        "showMe": [
+          "runSimulation"
+        ],
+        "next": [
+          "goal-rob"
+        ]
+      },
+      {
+        "id": "goal-rob",
+        "type": "goal",
+        "selector": "#process-panel .processor-container",
+        "anchor": "#right-panel",
+        "position": "inside-top-left",
+        "wWidth": 560,
+        "lock": [
+          "program",
+          "N",
+          "Rep"
+        ],
+        "title": {
+          "en": "How large a ROB?",
+          "es": "¿Qué tamaño de ROB?",
+          "ca": "Quina mida de ROB?"
+        },
+        "description": {
+          "en": "<p>To run 2 cycles per iteration, the processor must keep many iterations in flight: their loads and additions wait in the ROB. With a ROB of {{rob}} entries, V1 is slower: simulate it.</p><p><b>Find the smallest ROB that keeps V1 below 2.1 cycles per iteration.</b> Change the ROB in the Processor panel and simulate, as many times as you need.</p>",
+          "es": "<p>Para ir a 2 ciclos por iteración, el procesador debe tener muchas iteraciones en vuelo: sus lecturas y sumas esperan en el ROB. Con un ROB de {{rob}} entradas, V1 va más lento: simúlalo.</p><p><b>Encuentra el ROB más pequeño que mantiene V1 por debajo de 2,1 ciclos por iteración.</b> Cambia el ROB en el panel del procesador y simula, tantas veces como necesites.</p>",
+          "ca": "<p>Per anar a 2 cicles per iteració, el processador ha de tenir moltes iteracions en vol: les seves lectures i sumes esperen al ROB. Amb un ROB de {{rob}} entrades, V1 va més lent: simula'l.</p><p><b>Troba el ROB més petit que manté V1 per sota de 2,1 cicles per iteració.</b> Canvia el ROB al panell del processador i simula, tantes vegades com calgui.</p>"
+        },
+        "goal": "cyclesPerIter < 2.1",
+        "program": "V1",
+        "allow": [
+          "processor.rob"
+        ],
+        "best": "rob",
+        "bestMode": "min",
+        "actions": [
+          "reveal:processor",
+          "selectProgram:V1",
+          "setProcessor:ROBsize=16"
+        ],
+        "next": [
+          "summary"
+        ]
+      },
+      {
+        "id": "summary",
+        "type": "step",
+        "position": "center",
+        "wWidth": 620,
+        "style": "takeaway",
+        "lock": [
+          "program",
+          "N",
+          "Rep"
+        ],
+        "title": {
+          "en": "To remember",
+          "es": "Para recordar",
+          "ca": "Per recordar"
+        },
+        "description": {
+          "en": "<ul><li>A chain of dependences through the iterations limits the time: its <b>latency bound</b>.</li><li>Changing the order of the operations can shorten the chain (Base: 4 → V1: 2 cycles per iteration).</li><li>To reach the bound, the <b>ROB</b> must hold the instructions of the iterations in flight (33 entries for V1 on B4).</li></ul>",
+          "es": "<ul><li>Una cadena de dependencias entre iteraciones limita el tiempo: su <b>cota de latencia</b>.</li><li>Cambiar el orden de las operaciones puede acortar la cadena (Base: 4 → V1: 2 ciclos por iteración).</li><li>Para alcanzar la cota, el <b>ROB</b> debe contener las instrucciones de las iteraciones en vuelo (33 entradas para V1 en B4).</li></ul>",
+          "ca": "<ul><li>Una cadena de dependències entre iteracions limita el temps: la seva <b>cota de latència</b>.</li><li>Canviar l'ordre de les operacions pot escurçar la cadena (Base: 4 → V1: 2 cicles per iteració).</li><li>Per arribar a la cota, el <b>ROB</b> ha de contenir les instruccions de les iteracions en vol (33 entrades per a V1 a B4).</li></ul>"
+        },
+        "actions": [
+          "revertProcessor"
+        ],
+        "next": []
+      }
+    ]
+  }
+}

@@ -37,7 +37,7 @@
       <div v-if="placing" class="tutorial-acting">⏳ {{ t('The tutorial is acting on the simulator…') }}</div>
       <!-- Tooltip -->
       <div class="tutorial-tooltip" ref="contentRef"
-        :class="{ 'tooltip-hidden': measuring || placing || exploring || demo.running, 'card-takeaway': isTakeaway }"
+        :class="{ 'tooltip-hidden': measuring || placing || exploring || demo.running, 'card-takeaway': isTakeaway, 'card-big': isBig }"
         :style="tooltipStyle">
         <div class="tutorial-header" ref="headerRef">
           <span v-if="isTakeaway" class="takeaway-badge">★ {{ t('Takeaway') }}</span>
@@ -53,7 +53,7 @@
                v-html="rt(currentStep.todoDescription)"></div>
           <!-- second part of the card, shown when its validation is met (e.g. the results of the simulation) -->
           <!-- a demo of the card ("demo"): an animation on the simulator, with a large cursor -->
-          <button v-if="currentStep?.demo" class="tutorial-btn card-demo" id="tutorial-demo" :disabled="demo.running" @click="startDemo">🎬 {{ rt(currentStep.demo.label) }}</button>
+          <button v-if="currentStep?.demo && !currentStep.choices?.length" class="tutorial-btn card-demo" id="tutorial-demo" :disabled="demo.running" @click="startDemo">🎬 {{ rt(currentStep.demo.label) }}</button>
           <!-- the contents of the lesson ("contents"): its parts, one after the other -->
           <ol v-if="contents" class="card-contents" id="tutorial-contents">
             <li v-for="(p, k) in contents.parts" :key="k" :class="{ done: p.done, now: k === contents.next }">
@@ -71,15 +71,21 @@
               <button class="tutorial-btn tutorial-btn-primary" id="tutorial-contents-end" @click="startPart('end')">{{ rt(contents.endLabel ?? contents.end.title) }}</button>
             </li>
           </ol>
-          <!-- a choice of the card ("choices"): each button runs its actions; the card needs one -->
+          <!-- a choice of the card ("choices"): each button runs its actions; the card needs one.
+               With replies (a one-click prediction), the choice is final and its reply is shown -->
           <div v-if="currentStep?.choices?.length" class="card-choices" id="tutorial-choices">
             <button v-for="(c, k) in currentStep.choices" :key="k" class="tutorial-btn card-choice" :id="`tutorial-choice-${k}`"
-                    :class="{ chosen: taskState.choice === k }" :title="rt(c.title) || ''" @click="choose(k)">
+                    :class="{ chosen: taskState.choice === k }" :title="rt(c.title) || ''"
+                    :disabled="choosing || (choiceFinal && taskState.choice !== undefined)" @click="choose(k)">
               {{ taskState.choice === k ? '✓ ' : '' }}{{ rt(c.label) }}
             </button>
+            <span v-if="chosenReply" class="step-choice-reply" id="tutorial-choice-reply" v-html="chosenReply"></span>
           </div>
-          <div v-if="currentStep?.doneDescription && validationMet" class="step-description step-done-description"
+          <div v-if="currentStep?.doneDescription && validationMet && choiceMade" class="step-description step-done-description"
                v-html="rt(currentStep.doneDescription)"></div>
+          <!-- in a card with choices, its demo comes after the choice (e.g. it shows the answer of a prediction) -->
+          <button v-if="currentStep?.demo && currentStep.choices?.length && choiceMade" class="tutorial-btn card-demo" id="tutorial-demo"
+                  :disabled="demo.running" @click="startDemo">🎬 {{ rt(currentStep.demo.label) }}</button>
           <div v-if="actionsRunning" class="tutorial-running">⏳ {{ t('The tutorial is acting on the simulator…') }}</div>
 
           <!-- Prediction: written before simulating, compared with the result of the next simulation -->
@@ -88,7 +94,7 @@
               <label for="tutorial-prediction">{{ t('Your prediction:') }}</label>
               <input id="tutorial-prediction" v-model="predictionInput" type="text" inputmode="decimal"
                      :disabled="!!taskState.result" @keyup.enter="savePrediction" />
-              <span v-if="currentStep.predictUnit">{{ currentStep.predictUnit }}</span>
+              <span v-if="currentStep.predictUnit">{{ localized(currentStep.predictUnit) }}</span>
               <button class="tutorial-btn" :disabled="!!taskState.result || !validPrediction" @click="savePrediction">{{ t('Save') }}</button>
             </div>
             <div v-if="taskState.prediction !== undefined && !taskState.result" class="task-status">
@@ -870,6 +876,8 @@ const positionCurrentTooltip = async () => {
   const layout = taskStates.value[step.id]?.layout ?? {}
   if (Number.isFinite(layout.x) && Number.isFinite(layout.y)) { step.x_pos = layout.x; step.y_pos = layout.y }
   const w = layout.w ?? size.w, h = layout.h ?? size.h
+  step.wWidth  = w
+  step.wHeight = h
   contentRef.value.style.width  = w ? `${w}px` : ''
   contentRef.value.style.height = h ? `${h}px` : ''
   // the card is measured out of sight: it appears only at its final place
@@ -1020,6 +1028,8 @@ watch(contentRef, (el) => {
 const measuring = ref(false)
 // "style": "takeaway": a card with a message to remember (centered, larger text, a dark background)
 const isTakeaway = computed(() => currentStep.value?.style === 'takeaway')
+// a card in large print, with little text (the first look at the simulator)
+const isBig = computed(() => currentStep.value?.style === 'big')
 // Style of the card: width and height only when the card fixes them. A key given as undefined
 // would be cleared by Vue at every redraw (e.g. while the card is moved), undoing a manual resize
 const tooltipStyle = computed(() => {
@@ -1036,6 +1046,30 @@ watch(currentStep, (step) => {
     y.value = step.y_pos
   }
 }, { flush: 'sync' })
+
+// A card resized by the student (by its bottom right corner): its new size becomes the size of
+// the card, or the next redraw (e.g. after a choice) would give it back the size of the file
+let pressedOnCard = false
+function cardPointerDown(e) { pressedOnCard = !!contentRef.value?.contains(e.target) }
+function cardPointerUp() {
+  if (!pressedOnCard) return
+  pressedOnCard = false
+  const step = currentStep.value, el = contentRef.value
+  if (!step || !el || measuring.value) return
+  const w = parseFloat(el.style.width), h = parseFloat(el.style.height)
+  let changed = false
+  if (Number.isFinite(w) && w !== step.wWidth)  { step.wWidth = Math.round(w); changed = true }
+  if (Number.isFinite(h) && h !== step.wHeight) { step.wHeight = Math.round(h); changed = true }
+  if (changed) rememberLayout()
+}
+window.addEventListener('pointerdown', cardPointerDown, true)
+window.addEventListener('pointerup', cardPointerUp, true)
+window.addEventListener('mouseup', cardPointerUp, true)
+onUnmounted(() => {
+  window.removeEventListener('pointerdown', cardPointerDown, true)
+  window.removeEventListener('pointerup', cardPointerUp, true)
+  window.removeEventListener('mouseup', cardPointerUp, true)
+})
 
 // The place and size that the student gives to a card are kept with its state (layout): the
 // card is shown the same way when the student comes back to it
@@ -1168,13 +1202,23 @@ async function backFromContents() {
   if (index >= 0) await goToStep(index, { recordHistory: false })
 }
 
-// A choice of the card: its actions, and the choice kept with the state of the card
+// A choice of the card: its actions, and the choice kept with the state of the card.
+// When the choices have a reply (a one-click prediction), the choice is final: its reply and the
+// doneDescription of the card are shown once its actions (e.g. a simulation) are done
+const choosing = ref(false)
+const choiceFinal = computed(() => !!currentStep.value?.choices?.some(c => c.reply))
+const choiceMade = computed(() => !currentStep.value?.choices?.length || taskState.value.choice !== undefined)
+const chosenReply = computed(() => {
+  const c = currentStep.value?.choices?.[taskState.value.choice]
+  return c?.reply ? rt(c.reply) : ''
+})
 async function choose(k) {
   const step = currentStep.value
   const c = step?.choices?.[k]
-  if (!c) return
+  if (!c || choosing.value) return
   logRecord('choice', { k })
-  await runCardActions(c.actions)
+  choosing.value = true
+  try { await runCardActions(c.actions) } finally { choosing.value = false }
   setTask(step.id, { choice: k })
 }
 
@@ -1516,6 +1560,10 @@ const demo = reactive({ running: false, x: 0, y: 0, pressing: false, caption: ''
 let demoStopped = false
 const demoMarked = new Set()
 const demoCaptionStyle = computed(() => {
+  if (currentStep.value?.demo?.caption === 'bottom') {
+    const w = Math.min(640, window.innerWidth - 24)
+    return { left: `${(window.innerWidth - w) / 2}px`, bottom: '16px', width: `${w}px`, fontSize: '1.15rem', textAlign: 'center' }
+  }
   const w = 380
   const left = Math.min(window.innerWidth - w - 12, demo.x + 34), top = Math.min(window.innerHeight - 120, demo.y + 34)
   return { left: `${Math.max(12, left)}px`, top: `${Math.max(HEADER_HEIGHT, top)}px`, maxWidth: `${w}px` }
@@ -2777,6 +2825,17 @@ onUnmounted(() => {
   .help-text { margin-top: 6px; color: #333; line-height: 1.45; }
   .card-choice  { border: 1.5px solid #7aa2e3; background: #f4f8ff; color: #1a4fb3; }
   .card-choice.chosen { background: #1a4fb3; color: #fff; border-color: #1a4fb3; }
+  .card-choice:disabled:not(.chosen) { opacity: 0.55; cursor: default; }
+  .card-choice.chosen:disabled { opacity: 1; cursor: default; }
+  .step-choice-reply { align-self: center; margin-left: 0.4em; font-weight: 600; color: #1a4fb3; }
+  .tutorial-tooltip.card-big .step-choice-reply { font-size: clamp(1rem, 2.4vh, 1.35rem); }
+  /* style "big": large print and little text */
+  .tutorial-tooltip.card-big .tutorial-header h3 { font-size: clamp(1.05rem, 3.4vh, 1.75rem); }
+  .tutorial-tooltip.card-big .step-description { font-size: clamp(0.95rem, 2.6vh, 1.5rem); line-height: 1.4; color: #333; }
+  .tutorial-tooltip.card-big .step-description p { font-size: inherit; line-height: inherit; color: inherit; }
+  .tutorial-tooltip.card-big .card-choice { font-size: clamp(0.95rem, 2.4vh, 1.35rem); padding: 0.3em 0.9em; }
+  .tutorial-tooltip.card-big .card-demo { font-size: clamp(0.95rem, 2.1vh, 1.2rem); }
+  .tutorial-tooltip.card-big .tutorial-actions .tutorial-btn { font-size: clamp(0.95rem, 2vh, 1.15rem); }
   #tutorial-predict .task-row { display: flex; align-items: center; flex-wrap: wrap; gap: 0.4em 1em; }
   #tutorial-predict #tutorial-prediction { width: 6em; }
   #tutorial-predict { margin-bottom: 0.8em; }
