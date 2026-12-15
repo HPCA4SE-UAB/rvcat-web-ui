@@ -10,7 +10,7 @@
         "es": "<p>Siete experimentos rápidos: tú predices con un clic, el simulador responde. Las preguntas que responden las lecciones.</p>",
         "ca": "<p>Set experiments ràpids: tu predius amb un clic, el simulador respon. Les preguntes que responen les lliçons.</p>"
     },
-    "version": 4,
+    "version": 5,
     "intro": true,
     "programs": [
         "Base",
@@ -1234,19 +1234,13 @@
                     "sourceCode:open"
                 ],
                 "next": [
-                    "base",
-                    "map"
+                    "base"
                 ],
                 "nextLabels": [
                     {
                         "en": "Start ▶",
                         "es": "Empezar ▶",
                         "ca": "Comença ▶"
-                    },
-                    {
-                        "en": "Skip to the end",
-                        "es": "Saltar al final",
-                        "ca": "Salta al final"
                     }
                 ]
             },
@@ -1326,9 +1320,9 @@
                                 "tr[data-instr=\"0\"]"
                             ],
                             "text": {
-                                "en": "<p><b>Each row is 1 machine instruction</b>, written in a readable way. The first one:</p><div class=\"asm\"><code>tmp = V[i]</code> ⟷ <code>movss xmm1, [rdi+rax*4]</code></div>",
-                                "es": "<p><b>Cada fila es 1 instrucción máquina</b>, escrita de forma legible. La primera:</p><div class=\"asm\"><code>tmp = V[i]</code> ⟷ <code>movss xmm1, [rdi+rax*4]</code></div>",
-                                "ca": "<p><b>Cada fila és 1 instrucció màquina</b>, escrita de manera llegible. La primera:</p><div class=\"asm\"><code>tmp = V[i]</code> ⟷ <code>movss xmm1, [rdi+rax*4]</code></div>"
+                                "en": "<p><b>Each row is one machine instruction</b>, written in a readable way. The first one:</p><div class=\"asm\"><code>tmp = V[i]</code> ⟷ <code>movss xmm1, [rdi+rax*4]</code></div>",
+                                "es": "<p><b>Cada fila es una instrucción máquina</b>, escrita de forma legible. La primera:</p><div class=\"asm\"><code>tmp = V[i]</code> ⟷ <code>movss xmm1, [rdi+rax*4]</code></div>",
+                                "ca": "<p><b>Cada fila és una instrucció màquina</b>, escrita de manera llegible. La primera:</p><div class=\"asm\"><code>tmp = V[i]</code> ⟷ <code>movss xmm1, [rdi+rax*4]</code></div>"
                             },
                             "pick": {
                                 "question": {
@@ -1383,9 +1377,9 @@
                             ],
                             "click": true,
                             "text": {
-                                "en": "<p>7 instructions × 1,000 iterations = 7,000 instructions. <b>How many cycles will they take?</b></p><p>Click <b>Run Simulation</b>.</p>",
-                                "es": "<p>7 instrucciones × 1.000 iteraciones = 7.000 instrucciones. <b>¿Cuántos ciclos tardarán?</b></p><p>Pulsa <b>Simular</b>.</p>",
-                                "ca": "<p>7 instruccions × 1.000 iteracions = 7.000 instruccions. <b>Quants cicles trigaran?</b></p><p>Fes clic a <b>Simula</b>.</p>"
+                                "en": "<p>7 instructions × 1,000 loop iterations = 7,000 instructions. <b>How many cycles will they take?</b></p><p>Click <b>Run Simulation</b>.</p>",
+                                "es": "<p>7 instrucciones × 1.000 iteraciones del bucle = 7.000 instrucciones. <b>¿Cuántos ciclos tardarán?</b></p><p>Pulsa <b>Simular</b>.</p>",
+                                "ca": "<p>7 instruccions × 1.000 iteracions del bucle = 7.000 instruccions. <b>Quants cicles trigaran?</b></p><p>Fes clic a <b>Simula</b>.</p>"
                             }
                         }
                     ]
@@ -1421,9 +1415,9 @@
                     "ca": "2. La versió V1"
                 },
                 "description": {
-                    "en": "<p><b>V1</b> does the same sums in another order: first V[i] + W[i], and then it adds the result to sum.</p><p>It also has <b>7 instructions</b>.</p><p><b>How long will it take, compared with Base?</b></p>",
-                    "es": "<p><b>V1</b> hace las mismas sumas en otro orden: primero V[i] + W[i], y después añade el resultado a sum.</p><p>También tiene <b>7 instrucciones</b>.</p><p><b>¿Cuánto tardará, comparado con Base?</b></p>",
-                    "ca": "<p><b>V1</b> fa les mateixes sumes en un altre ordre: primer V[i] + W[i], i després afegeix el resultat a sum.</p><p>També té <b>7 instruccions</b>.</p><p><b>Quant trigarà, comparat amb Base?</b></p>"
+                    "en": "<p><b>V1</b> does the same sums in another order: first V[i] + W[i], and then it adds the result to sum.</p><p>The V1 loop also has <b>7 instructions</b>.</p><p><b>How long will it take, compared with Base?</b></p>",
+                    "es": "<p><b>V1</b> hace las mismas sumas en otro orden: primero V[i] + W[i], y después añade el resultado a sum.</p><p>El bucle de V1 también tiene <b>7 instrucciones</b>.</p><p><b>¿Cuánto tardará, comparado con Base?</b></p>",
+                    "ca": "<p><b>V1</b> fa les mateixes sumes en un altre ordre: primer V[i] + W[i], i després afegeix el resultat a sum.</p><p>El bucle de V1 també té <b>7 instruccions</b>.</p><p><b>Quant trigarà, comparat amb Base?</b></p>"
                 },
                 "actions": [
                     "selectProcessor:L0-CPU",

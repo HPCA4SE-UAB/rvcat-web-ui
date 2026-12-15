@@ -31,7 +31,7 @@
             <div v-if="currentStep.doneDescription && validationMet && choiceMade" v-html="rt(currentStep.doneDescription)"></div>
           </div>
           <button v-if="guidePhase === 'card' && choiceMade && ((currentStep.guide && taskState.guideDone) || (currentStep.doneGuide && taskState.doneGuideDone))" class="guide-again" id="tutorial-guide-again"
-                  @click="guideAgain">👁 {{ t('See the explanation again') }}</button>
+                  :disabled="actionsRunning" @click="guideAgain">👁 {{ t('See the explanation again') }}</button>
         </template>
         <template #buttons>
           <span v-if="actionsRunning">⏳</span>
@@ -1256,7 +1256,9 @@ const choiceFinal = computed(() => !!currentStep.value?.choices?.some(c => c.rep
 const choiceMade = computed(() => !currentStep.value?.choices?.length || taskState.value.choice !== undefined)
 const chosenReply = computed(() => {
   const c = currentStep.value?.choices?.[taskState.value.choice]
-  return c?.reply ? rt(c.reply) : ''
+  if (!c?.reply) return ''
+  const html = rt(c.reply), mark = html.trim()[0]        // ✓ in green, ✗ in red
+  return mark === '✓' || mark === '✗' ? `<span class="${mark === '✓' ? 'reply-right' : 'reply-wrong'}">${html}</span>` : html
 })
 async function choose(k) {
   const step = currentStep.value
@@ -1757,8 +1759,11 @@ function guideBack() {
   if (guidePhase.value === 'card' && guideToCard.value) startGuide(currentStep.value.guide.stops.length - 1)
   else previousStep()
 }
-function guideAgain() {
+async function guideAgain() {
   const step = currentStep.value
+  // (the results of a prediction are simulated again: coming back to the card, they are not there)
+  const chosen = asGuide.value && step.doneGuide ? step.choices?.[taskState.value.choice] : null
+  if (chosen) { await runCardActions(chosen.actions); if (currentStep.value !== step) return }
   setTask(step.id, { doneGuideDone: false })
   if (step.guide) startGuide()
 }
@@ -2405,7 +2410,8 @@ const nextStep = async (targetId) => {
     await completeTutorial()
     return
   }
-  if (currentStep.value.type !== 'question' && currentStep.value.validation) {
+  // (a card already done, seen again: what it asked for is not asked again)
+  if (currentStep.value.type !== 'question' && currentStep.value.validation && !taskState.value.solved) {
     if (!await validateCurrentStep()) return
   }
   const targetIndex = currentTutorial.value.steps.findIndex(step => step.id === targetId)
@@ -2919,6 +2925,8 @@ onUnmounted(() => {
   }
   .tutorial-btn-explore { background: #fff3e0; border-color: #f57c00; color: #e65100; font-weight: bold; }
   .tutorial-btn-explore.explore-needed { animation: explore-pulse 1.6s ease-in-out infinite; }
+  .reply-right { color: #2e7d32; }
+  .reply-wrong { color: #c62828; }
   .guide-veil { position: fixed; inset: 0; z-index: 3290; background: rgba(15, 23, 42, 0.72); }
   .tutorial-guide.guide-replay { z-index: 2400; }      /* (under the bar of the replay) */
   .tutorial-acting {
