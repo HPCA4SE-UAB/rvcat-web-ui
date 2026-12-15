@@ -283,4 +283,7 @@ export default {
   "redundant": { es: "redundantes", ca: "redundants" },
   "light: a LOAD off the critical path": { es: "claro: LOAD fuera del camino crítico", ca: "clar: LOAD fora del camí crític" },
   "PREFETCH → its LOAD": { es: "PREFETCH → su LOAD", ca: "PREFETCH → el seu LOAD" },
+  "Values:": { es: "Valores:", ca: "Valors:" },
+  "the branch is taken": { es: "el salto se toma", ca: "el salt es pren" },
+  "the branch is not taken": { es: "el salto no se toma", ca: "el salt no es pren" },
 }

@@ -1,7 +1,18 @@
 {
   "name": "BSEARCH-data",
   "description": "int search ( int A[], int n, int key ) {\n  int b = 0;\n  while ( n > 1 ) {\n    int h = n / 2;\n    int t = A[b+h];\n    b = (t < key) ? b+h : b;\n    n = n - h;\n  }\n  return b;\n}",
+  "sourceNote": {
+    "en": "executable: A has 2^N sorted values; the search of key gives b",
+    "es": "ejecutable: A tiene 2^N valores ordenados; la búsqueda de key da b",
+    "ca": "executable: A té 2^N valors ordenats; la cerca de key dona b"
+  },
+  "compile": "gcc -O3 -march=native SEARCH.c -o BSEARCH",
   "N": 16,
+  "vlen": null,
+  "rep": 1,
+  "repIndependent": true,
+  "repStrides": {},
+  "mapWidth": {},
   "declarations": [
     {
       "name": "A",
@@ -58,6 +69,23 @@
       "size": "word"
     }
   ],
+  "data": {
+    "seed": 5,
+    "arrays": {
+      "A": {
+        "length": "1 << N",
+        "init": {
+          "kind": "range",
+          "start": 0,
+          "step": 2
+        }
+      }
+    },
+    "registers": {
+      "n": "1 << N",
+      "key": 37771
+    }
+  },
   "instruction_list": [
     {
       "text": "h = n >> 1",
@@ -160,27 +188,5 @@
       "cLine": 3
     }
   ],
-  "sourceNote": {
-    "en": "executable: A has 2^N sorted values; the search of key gives b",
-    "es": "ejecutable: A tiene 2^N valores ordenados; la búsqueda de key da b",
-    "ca": "executable: A té 2^N valors ordenats; la cerca de key dona b"
-  },
-  "compile": "gcc -O3 -march=native SEARCH.c -o BSEARCH",
-  "data": {
-    "seed": 5,
-    "arrays": {
-      "A": {
-        "length": "1 << N",
-        "init": {
-          "kind": "range",
-          "start": 0,
-          "step": 2
-        }
-      }
-    },
-    "registers": {
-      "n": "1 << N",
-      "key": 37771
-    }
-  }
+  "epilogue": []
 }

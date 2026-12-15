@@ -14,6 +14,7 @@
   import HelpComponent from '@/components/helpComponent.vue'
   import { useRVCAT_Api } from '@/rvcatAPI'
   import { getLogicalElementCount, executionFields } from '@/common'
+  import { registersAt, writesAt, elementValue, accessValue } from '@/values'
   import { textScale } from '@/textScale'
   import { blockLabel, blockId, blockText, longestBlockLabel, cacheStateAt, countsUpTo, nextMiss, memoryStateAt, arrayLayout } from '@/cacheTrace'
 
@@ -156,6 +157,10 @@
   const resultBadge = (r) => (r === 'hit' ? '✓ ' : '✗ ') + resultUpper(r)
   const isHit = (r) => r === 'hit'
   const elemText = (s) => `${s.array}[${s.elem}]`
+  // the values (an executable program): the registers after the access shown, and the memory
+  const registers = computed(() => (tracing.value ? registersAt(trace.value, shownStep.value) : null))
+  const writes = computed(() => writesAt(trace.value, shownStep.value))
+  const valueOf = (s) => accessValue(trace.value, s)
   // the kind of access: R (LOAD), W (STORE), P (PREFETCH: it brings the block, as a LOAD, for a later access)
   const kindOf = (s) => (s.oper === 'STORE' ? 'W' : s.oper === 'PREFETCH' ? 'P' : 'R')
   const kindBadge = (s) => ({ W: t('WRITE'), P: t('PREFETCH'), R: t('READ') })[kindOf(s)]
@@ -166,7 +171,9 @@
   const message = computed(() => {
     const s = current.value
     if (!s) return t('The cache is empty. Step forward (▶ or →) to execute the first access.')
-    const where = t('{e} (address {a}) is in the block {b}, which holds {blk}.', { e: elemText(s), a: addr(s.addr), b: bText(s.block), blk: label(s.block).label })
+    const v = valueOf(s)
+    const value = v === null ? '' : (s.oper === 'STORE' ? t('It writes {v}.', { v }) : t('It reads {v}.', { v })) + ' '
+    const where = value + t('{e} (address {a}) is in the block {b}, which holds {blk}.', { e: elemText(s), a: addr(s.addr), b: bText(s.block), blk: label(s.block).label })
     if (s.result === 'hit') return `${where} ${t('The block is in line L{l}: hit.', { l: s.line })}`
     const why = s.result === 'cold' ? t('The block was never in the cache: cold miss.')
                                     : t('The block was in the cache, but it was evicted: capacity miss.')
@@ -305,7 +312,8 @@
     const state = st === 'in' && l ? t('in the cache, line L{l}, since access {n}', { l: l.line, n: l.since + 1 })
                 : st === 'out' ? t('evicted at access {n}', { n: evictedAt.value.get(c.block) ?? '?' })
                 : t('never in the cache')
-    return `${what}: ${state}`
+    const v = c.pad ? null : elementValue(trace.value, writes.value, name, c.elem)
+    return `${v === null ? '' : `${name}[${c.elem}] = ${v}\n`}${what}: ${state}`
   }
   // a scroll box shows its marked element (inside the box only)
   function keepInView(box, el) {
@@ -485,6 +493,13 @@
         <button v-show="msgScroll.right" class="ct-msg-arrow" @click="scrollMsg(1)" :title="t('Scroll the text')">▶</button>
       </div>
 
+      <!-- the registers after the access (an executable program) -->
+      <div v-if="registers" class="ct-registers" id="ct-registers"
+           :title="t('The registers after this access, executing the instructions in program order; marked: written since the previous access')">
+        <span class="ct-dim">{{ t('Registers') }}:</span>
+        <span v-for="r in registers" :key="r.name" :class="{ 'ct-reg-new': r.changed }">{{ r.name }} = {{ r.value }}</span>
+      </div>
+
       <!-- 8: totals of the whole program (global mode) -->
       <div v-if="!tracing" class="ct-summary" id="ct-summary">
         <div class="ct-totals">
@@ -586,9 +601,9 @@
         </div>
         <div v-else class="ct-table" id="ct-table" @wheel.prevent="onTableWheel" :title="t('Click a row to go to that access; the wheel moves one access.')">
           <table>
-            <colgroup><col style="width: calc(10ch + 18px)"><col style="width: 6.5ch"><col><col style="width: 12ch"><col style="width: 10ch"><col style="width: 8ch"><col style="width: 21ch"><col style="width: 7ch"><col style="width: 11ch"></colgroup>
+            <colgroup><col style="width: calc(10ch + 18px)"><col style="width: 6.5ch"><col><col style="width: 12ch"><col v-if="trace.registers" style="width: 12ch"><col style="width: 10ch"><col style="width: 8ch"><col style="width: 21ch"><col style="width: 7ch"><col style="width: 11ch"></colgroup>
             <thead><tr><th :title="t('Iteration of the loop and, in parentheses, the repetition (a call of the function, or an iteration of an outer loop)')">{{ t('It.(rep.)') }}</th><th :title="t('R: read (LOAD) · W: write (STORE) · P: prefetch (PREFETCH)')">R/W</th>
-              <th>{{ t('Instruction') }}</th><th>{{ t('Element') }}</th><th>{{ t('Address') }}</th><th>{{ t('Block') }}</th>
+              <th>{{ t('Instruction') }}</th><th>{{ t('Element') }}</th><th v-if="trace.registers" :title="t('The value read (LOAD) or written (STORE)')">{{ t('Value') }}</th><th>{{ t('Address') }}</th><th>{{ t('Block') }}</th>
               <th>{{ t('Result') }}</th><th>{{ t('Line') }}</th><th :title="t('The block evicted; ✎: it was modified, and it is written back to main memory')">{{ t('Evicted') }}</th></tr></thead>
             <tbody>
               <tr v-for="r in tableRows" :key="r.i" :class="{ 'ct-row-zoom': z('row') && r.i === step - 1, 'ct-row-now': r.i === step - 1, 'ct-row-hit': r.i === step - 1 && isHit(r.s.result), 'ct-row-miss': r.i === step - 1 && !isHit(r.s.result), 'ct-future': r.i >= step }"
@@ -597,6 +612,7 @@
                 <td :class="'ct-' + kindOf(r.s).toLowerCase()">{{ kindOf(r.s) }}</td>
                 <td class="ct-instr">{{ instrText(r.s.index) }}</td>
                 <td>{{ elemText(r.s) }}</td>
+                <td v-if="trace.registers" class="ct-value">{{ r.i < step ? valueOf(r.s) ?? '' : '·' }}</td>
                 <td>{{ addr(r.s.addr) }}</td>
                 <td :title="t('Memory addresses {a} to {b}', { a: blockAddress(r.s.block), b: blockAddress(r.s.block + Number(proc.blkSize) - 1) })">{{ bId(r.s.block) }}</td>
                 <td :class="r.i < step ? 'ct-res-' + r.s.result : ''">{{ r.i < step ? resultText(r.s.result) : '·' }}</td>
@@ -646,6 +662,8 @@
   .ct-message { display: flex; align-items: center; flex: 0 0 auto; height: 1.6em; border-left: 4px solid #90a4ae; background: #f5f7f8; border-radius: 4px; min-width: 0; }
   .ct-msg-text { flex: 1 1 0; min-width: 0; overflow: hidden; white-space: nowrap; padding: 0 8px; font-size: 0.9em; }
   .ct-msg-arrow { flex: 0 0 auto; border: none; background: transparent; cursor: pointer; color: #37474f; padding: 0 4px; font-size: 0.8em; }
+  .ct-registers { flex: 0 0 auto; display: flex; flex-wrap: wrap; gap: 0 1.1em; padding: 0 8px; font-family: monospace; font-size: 0.85em; }
+  .ct-reg-new { font-weight: 700; color: #1565c0; }
   .ct-msg-hit { border-left-color: #2e7d32; background: #eef7ee; }
   .ct-msg-miss { border-left-color: #c62828; background: #fcefee; }
   .ct-badge { flex: 0 0 auto; margin-left: 4px; padding: 0 0.6em; border-radius: 4px; font-weight: 800; font-size: 0.85em; color: #fff; letter-spacing: 0.02em; animation: ct-flash 0.6s ease-out; }

@@ -30,21 +30,37 @@ In both, the latencies and ports are **not** in the program: they come from the 
   "name": "MyLoop",
   "description": "C source of the function, with \n between lines",
   "sourceNote": { "en": "one line about the program", "es": "...", "ca": "..." },
+  "compile": "gcc -O2 myloop.c -o MyLoop",
   "N": 200,
+  "vlen": null,
+  "rep": 1,
+  "repIndependent": true,
+  "repStrides": {},
+  "mapWidth": {},
   "declarations": [ { "name": "x", "role": "data", "type": "FLOAT", "size": "double" } ],
+  "data": { ... },
   "instruction_list": [ ... ],
-  "data": { ... }
+  "epilogue": []
 }
 ```
+
+**Write all the fields, also the empty ones** (the empty value of each one is in the table): then the
+file says everything about the program, and nothing depends on what RVCAT had loaded before.
 
 | Field | Content |
 |---|---|
 | `name` | required; letters, digits, `-` (the file is `NAME.json`) |
-| `description` | the C source, shown with the program |
-| `N` | size of the problem: the original loop does N operations (an integer ≥ 1). The user can change it in RVCAT. |
+| `description` | the C source, shown with the program (`""`: none) |
+| `sourceNote` | one line: how the source became this program (unrolled, vectorized, what the data are), a text or one per language (`""`: none) |
+| `compile` | the command that compiled it; do not invent it (`""`: unknown, or not compiled) |
+| `N` | size of the problem: the original loop does N operations (an integer ≥ 1). The user can change it in RVCAT. `null`: RVCAT keeps the N that it has. |
+| `vlen` | bytes of the vector registers: 16, 32 or 64 (`null`: no vector instructions) |
+| `rep`, `repIndependent`, `repStrides` | calls of the loop (1), whether they can overlap (true), and the elements that each array advances in each call, e.g. `{ "A": 8 }` (`{}`) |
+| `mapWidth` | elements in each row of an array in the memory map of the Cache panel, e.g. `{ "A": 8 }` (`{}`: automatic) |
 | `declarations` | the type of every variable and array: `type` INT or FLOAT; `size` byte, word, long (INT: 1, 4, 8 bytes) or single, double (FLOAT: 4, 8 bytes); `role` array, index, counter, condition, data or read-only (information only); `"signed": false` for an unsigned INT |
 | `instruction_list` | the instructions (§3) |
-| `data` | only in an executable program (§4) |
+| `data` | only in an executable program (§4); `null` in a pattern program |
+| `epilogue` | instructions executed after each call of the loop (`[]`: none) |
 
 ## 3. Instructions
 

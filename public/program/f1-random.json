@@ -1,6 +1,18 @@
 {
   "name": "f1-random",
   "description": "void f1( float A[], float B[], float C[], int X, float L)\n{\n  for (int x=0; x<X; x++) {\n    if ( A[x] < B[x] )\n      C[x] = A[x];\n  }\n}",
+  "sourceNote": {
+    "en": "executable: A has random values in [0,1): the branch is unpredictable",
+    "es": "ejecutable: A tiene valores aleatorios en [0,1): el salto es impredecible",
+    "ca": "executable: A té valors aleatoris a [0,1): el salt és impredictible"
+  },
+  "compile": "",
+  "N": null,
+  "vlen": null,
+  "rep": 1,
+  "repIndependent": true,
+  "repStrides": {},
+  "mapWidth": {},
   "declarations": [
     {
       "name": "a",
@@ -57,6 +69,32 @@
       "size": "word"
     }
   ],
+  "data": {
+    "seed": 3,
+    "arrays": {
+      "A": {
+        "length": "N",
+        "init": {
+          "kind": "random",
+          "min": 0,
+          "max": 1
+        }
+      },
+      "B": {
+        "length": "N",
+        "init": {
+          "kind": "constant",
+          "value": 0.5
+        }
+      },
+      "C": {
+        "length": "N"
+      }
+    },
+    "registers": {
+      "X": "N"
+    }
+  },
   "instruction_list": [
     {
       "text": "a = A[x]",
@@ -165,35 +203,5 @@
       "lanes": 1
     }
   ],
-  "data": {
-    "seed": 3,
-    "arrays": {
-      "A": {
-        "length": "N",
-        "init": {
-          "kind": "random",
-          "min": 0,
-          "max": 1
-        }
-      },
-      "B": {
-        "length": "N",
-        "init": {
-          "kind": "constant",
-          "value": 0.5
-        }
-      },
-      "C": {
-        "length": "N"
-      }
-    },
-    "registers": {
-      "X": "N"
-    }
-  },
-  "sourceNote": {
-    "en": "executable: A has random values in [0,1): the branch is unpredictable",
-    "es": "ejecutable: A tiene valores aleatorios en [0,1): el salto es impredecible",
-    "ca": "executable: A té valors aleatoris a [0,1): el salt és impredictible"
-  }
+  "epilogue": []
 }

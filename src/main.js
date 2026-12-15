@@ -71,6 +71,8 @@ const SimulationState = reactive({
   lessonPart:          null,      // { k, n, onContents }: the part of the lesson of the card shown (a card with "contents")
   lessonReplayCard:    null,      // { card, kind: answer|help, value|help, nonce }: the replay of a record acts on the card
   lessonExitAsk:       0,        // changed when the tutorial of the lesson is finished: the lesson asks to exit
+  panelsOff:           false,     // the right panel is not mounted: a lesson starts or ends (then it is made again)
+  panelNonce:          0,         // changed when a lesson starts or ends: the side panel reads its stored options again
   reloadNonce:         0,         // changed to reload the current program and processor from storage
   programSaved:        null,      // { name, nonce }: program saved in the program editor
   simulationSettings:  loadSimulationSettings()

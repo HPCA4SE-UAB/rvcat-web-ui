@@ -198,6 +198,7 @@ Done in the simulator (`RVCAT/functional.py`, with `program.py` and `scheduler.p
 - The cache trace uses the addresses of the execution.
 - The results carry `execution` (final registers and arrays, outcomes per branch, iterations) and the errors (`ExecError`) stop the simulation with a message.
 - The web sends `data` and `declarations` (`executionFields` of `src/common.js`) to the simulation, the timeline and the cache trace; the panel Simulation shows the final state (`ExecutionState.vue`: registers, branches taken, first elements of the arrays); an error of the execution is shown as a failed simulation; the program editor keeps `data` (not edited yet) and the unsigned declarations.
+- The Timeline shows the values that each instruction reads and writes (status line and Details), and the Cache panel the value of each access and the registers at that step (`src/values.js`); the values of an array are sent when it has at most 1024 elements.
 - Examples (public/program, listed in index.json): `f1-random`, `f1-sorted` (the same values, sorted: the branch is predictable), `BSEARCH-data` (2^N sorted values), `LIST` (a linked list in random order, s = 0+1+...+(N-1)).
 - Not yet: vector instructions, Rep > 1 and the epilogue (they raise an error); the memory trace of the program editor and the static analysis still use the strides.
 - There is no editor of the data, by decision of the author: programs are written by an AI with the instructions of `.claude/skills/rvcat-lessons/programs.md`, and checked with `src/programFiles.test.js`.
@@ -207,6 +208,6 @@ Done in the simulator (`RVCAT/functional.py`, with `program.py` and `scheduler.p
 1. **Control flow (§7)**: labels, `go to L`, compare-and-branch with labels, nested loops; the declared counter of algorithmic operations (cycles per algorithmic operation); Rep and the epilogue, or their replacement by an outer loop; the bounds of the inner loop.
 2. **SIMD (§8)**: vector registers and memory, broadcast, reductions, masks, shuffle and permute with their lane pattern and its help; then the functional comparison of two versions of a program.
 3. **Addresses (§4)**: pointers (`p = &A[i]`, `x = *p`, byte arithmetic), views (aliasing), the size `half`, misaligned accesses.
-4. **Values in the interface (§2)**: the values of each instruction in the Timeline and in the Cache panel, step by step; the state of the branch predictor.
+4. **Values in the interface (§2)**: done in the Timeline and in the Cache panel (§11); pending, the state of the branch predictor.
 5. **Timing details**: `x = y` eliminated at rename (today it is an INT ARITH); the wrong path of executable programs (today, always stall).
 6. **Finishing**: error messages in Spanish and Catalan, help texts, the memory trace of the editor with the real addresses, and a lesson that uses executable programs.

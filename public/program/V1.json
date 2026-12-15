@@ -1,17 +1,69 @@
 {
   "name": "V1",
   "description": "float V1(float V[], float W[], int N)\n{\n  float sum = 0;\n  for (int i=0; i<N; i++)\n    sum = sum + (V[i] + W[i]);\n  return sum;\n}",
+  "sourceNote": {
+    "en": "like Base, with other parentheses: V[i] and W[i] are added first, and then their sum to sum",
+    "es": "como Base, con otros paréntesis: primero se suman V[i] y W[i], y después su suma a sum",
+    "ca": "com Base, amb altres parèntesis: primer se sumen V[i] i W[i], i després la seva suma a sum"
+  },
   "compile": "gcc -O2 sum_v1.c -o V1",
+  "N": null,
+  "vlen": null,
+  "rep": 1,
+  "repIndependent": true,
+  "repStrides": {},
+  "mapWidth": {},
   "declarations": [
-    {"name": "tmp", "role": "data", "type": "FLOAT", "size": "single"},
-    {"name": "V", "role": "array", "type": "FLOAT", "size": "single"},
-    {"name": "i", "role": "index", "type": "INT", "size": "word"},
-    {"name": "tmp2", "role": "data", "type": "FLOAT", "size": "single"},
-    {"name": "W", "role": "array", "type": "FLOAT", "size": "single"},
-    {"name": "sum", "role": "data", "type": "FLOAT", "size": "single"},
-    {"name": "c", "role": "condition", "type": "INT", "size": "word"},
-    {"name": "N", "role": "read-only", "type": "INT", "size": "word"}
+    {
+      "name": "tmp",
+      "role": "data",
+      "type": "FLOAT",
+      "size": "single"
+    },
+    {
+      "name": "V",
+      "role": "array",
+      "type": "FLOAT",
+      "size": "single"
+    },
+    {
+      "name": "i",
+      "role": "index",
+      "type": "INT",
+      "size": "word"
+    },
+    {
+      "name": "tmp2",
+      "role": "data",
+      "type": "FLOAT",
+      "size": "single"
+    },
+    {
+      "name": "W",
+      "role": "array",
+      "type": "FLOAT",
+      "size": "single"
+    },
+    {
+      "name": "sum",
+      "role": "data",
+      "type": "FLOAT",
+      "size": "single"
+    },
+    {
+      "name": "c",
+      "role": "condition",
+      "type": "INT",
+      "size": "word"
+    },
+    {
+      "name": "N",
+      "role": "read-only",
+      "type": "INT",
+      "size": "word"
+    }
   ],
+  "data": null,
   "instruction_list": [
     {
       "text": "tmp = V[i]",
@@ -102,5 +154,6 @@
       "constant": "",
       "stride": 1
     }
-  ]
+  ],
+  "epilogue": []
 }

@@ -6,6 +6,13 @@
     "es": "ejecutable: una lista enlazada en orden aleatorio (un solo ciclo por los N nodos); s = 0+1+...+(N-1)",
     "ca": "executable: una llista enllaçada en ordre aleatori (un sol cicle pels N nodes); s = 0+1+...+(N-1)"
   },
+  "compile": "",
+  "N": null,
+  "vlen": null,
+  "rep": 1,
+  "repIndependent": true,
+  "repStrides": {},
+  "mapWidth": {},
   "declarations": [
     {
       "name": "NEXT",
@@ -44,6 +51,25 @@
       "size": "word"
     }
   ],
+  "data": {
+    "seed": 7,
+    "arrays": {
+      "NEXT": {
+        "length": "N",
+        "init": {
+          "kind": "permutation"
+        }
+      },
+      "V": {
+        "length": "N",
+        "init": {
+          "kind": "range",
+          "start": 0,
+          "step": 1
+        }
+      }
+    }
+  },
   "instruction_list": [
     {
       "text": "p = NEXT[p]",
@@ -111,23 +137,5 @@
       "lanes": 1
     }
   ],
-  "data": {
-    "seed": 7,
-    "arrays": {
-      "NEXT": {
-        "length": "N",
-        "init": {
-          "kind": "permutation"
-        }
-      },
-      "V": {
-        "length": "N",
-        "init": {
-          "kind": "range",
-          "start": 0,
-          "step": 1
-        }
-      }
-    }
-  }
+  "epilogue": []
 }

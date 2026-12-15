@@ -6,7 +6,13 @@
     "es": "ejecutable: B tiene índices aleatorios de A, que tiene 8N elementos",
     "ca": "executable: B té índexs aleatoris d'A, que té 8N elements"
   },
+  "compile": "",
   "N": 200,
+  "vlen": null,
+  "rep": 1,
+  "repIndependent": true,
+  "repStrides": {},
+  "mapWidth": {},
   "declarations": [
     {
       "name": "B",
@@ -57,6 +63,29 @@
       "size": "word"
     }
   ],
+  "data": {
+    "seed": 1,
+    "arrays": {
+      "B": {
+        "length": "N",
+        "init": {
+          "kind": "indexes",
+          "max": "8*N"
+        }
+      },
+      "A": {
+        "length": "8*N",
+        "init": {
+          "kind": "random",
+          "min": 0,
+          "max": 1
+        }
+      }
+    },
+    "registers": {
+      "s": 0
+    }
+  },
   "instruction_list": [
     {
       "text": "j = B[i]",
@@ -136,27 +165,5 @@
       "stride": 1
     }
   ],
-  "data": {
-    "seed": 1,
-    "arrays": {
-      "B": {
-        "length": "N",
-        "init": {
-          "kind": "indexes",
-          "max": "8*N"
-        }
-      },
-      "A": {
-        "length": "8*N",
-        "init": {
-          "kind": "random",
-          "min": 0,
-          "max": 1
-        }
-      }
-    },
-    "registers": {
-      "s": 0
-    }
-  }
+  "epilogue": []
 }

@@ -7,6 +7,7 @@ import { join, resolve, dirname, basename } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import process from 'node:process'
 import { checkProgramFile } from './programFileCheck'
+import { missingProgramFields, missingProcessorFields } from './resourceFields'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const PUBLIC = join(ROOT, 'public', 'program')
@@ -20,6 +21,21 @@ describe('program files', () => {
     const { errors, warnings } = checkProgramFile(read(file))
     if (warnings.length) console.warn(`${file}: ${warnings.length} warnings\n  ${warnings.join('\n  ')}`)
     expect(errors).toEqual([])
+  })
+})
+
+// the files of the distribution write all their fields, also the empty ones
+describe('fields of the distributed files', () => {
+  const index = read(join(ROOT, 'public', 'index.json'))
+  const lessons = index.lesson.map(n => read(join(ROOT, 'public', 'lesson', `${n}.json`)))
+  const embedded = (kind) => lessons.flatMap(l => l[kind].filter(r => typeof r === 'object'))
+  it('programs', () => {
+    for (const p of [...index.program.map(n => read(join(PUBLIC, `${n}.json`))), ...embedded('programs')])
+      expect([p.name, ...missingProgramFields(p)]).toEqual([p.name])
+  })
+  it('processors', () => {
+    for (const p of [...index.processor.map(n => read(join(ROOT, 'public', 'processor', `${n}.json`))), ...embedded('processors')])
+      expect([p.name, ...missingProcessorFields(p)]).toEqual([p.name])
   })
 })
 

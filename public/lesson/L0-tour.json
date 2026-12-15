@@ -10,7 +10,7 @@
         "es": "<p>Siete experimentos rápidos: tú predices con un clic, el simulador responde. Las preguntas que responden las lecciones.</p>",
         "ca": "<p>Set experiments ràpids: tu predius amb un clic, el simulador respon. Les preguntes que responen les lliçons.</p>"
     },
-    "version": 1,
+    "version": 2,
     "intro": true,
     "programs": [
         "Base",
@@ -18,8 +18,17 @@
         "V2",
         {
             "name": "MV-rows",
+            "description": "// A: 8×8 floats stored by rows\nvoid mv(float A[8][8], float X[8], float Y[8])\n{\n  for (int i=0; i<8; i++) {   // outer loop: Rep = 8 in RVCAT\n    float s = 0;\n    for (int j=0; j<8; j++)\n      s = s + A[i][j] * X[j];\n    Y[i] = s;\n  }\n}",
+            "sourceNote": {
+                "en": "A stored by rows: the inner loop walks along a row (contiguous elements)",
+                "es": "A guardada por filas: el bucle interno recorre una fila (elementos contiguos)",
+                "ca": "A desada per files: el bucle intern recorre una fila (elements contigus)"
+            },
+            "compile": "gcc -O2 mv_rows.c -o MV-rows",
             "N": 8,
+            "vlen": null,
             "rep": 8,
+            "repIndependent": true,
             "repStrides": {
                 "A": 8,
                 "Y": 1
@@ -27,7 +36,6 @@
             "mapWidth": {
                 "A": 8
             },
-            "description": "// A: 8×8 floats stored by rows\nvoid mv(float A[8][8], float X[8], float Y[8])\n{\n  for (int i=0; i<8; i++) {   // outer loop: Rep = 8 in RVCAT\n    float s = 0;\n    for (int j=0; j<8; j++)\n      s = s + A[i][j] * X[j];\n    Y[i] = s;\n  }\n}",
             "declarations": [
                 {
                     "name": "s",
@@ -90,6 +98,7 @@
                     "size": "word"
                 }
             ],
+            "data": null,
             "instruction_list": [
                 {
                     "text": "a = A[i][j]",
@@ -233,18 +242,21 @@
                     "stride": 1,
                     "cLine": 4
                 }
-            ],
-            "sourceNote": {
-                "en": "A stored by rows: the inner loop walks along a row (contiguous elements)",
-                "es": "A guardada por filas: el bucle interno recorre una fila (elementos contiguos)",
-                "ca": "A desada per files: el bucle intern recorre una fila (elements contigus)"
-            },
-            "compile": "gcc -O2 mv_rows.c -o MV-rows"
+            ]
         },
         {
             "name": "MV-cols",
+            "description": "// A: 8×8 floats stored by columns: A[j][i] is the element (i, j)\nvoid mv(float A[8][8], float X[8], float Y[8])\n{\n  for (int i=0; i<8; i++) {   // outer loop: Rep = 8 in RVCAT\n    float s = 0;\n    for (int j=0; j<8; j++)\n      s = s + A[j][i] * X[j];\n    Y[i] = s;\n  }\n}",
+            "sourceNote": {
+                "en": "A stored by columns: the inner loop jumps 8 elements at each access",
+                "es": "A guardada por columnas: el bucle interno salta 8 elementos en cada acceso",
+                "ca": "A desada per columnes: el bucle intern salta 8 elements a cada accés"
+            },
+            "compile": "gcc -O2 mv_cols.c -o MV-cols",
             "N": 8,
+            "vlen": null,
             "rep": 8,
+            "repIndependent": true,
             "repStrides": {
                 "A": 1,
                 "Y": 1
@@ -252,7 +264,6 @@
             "mapWidth": {
                 "A": 8
             },
-            "description": "// A: 8×8 floats stored by columns: A[j][i] is the element (i, j)\nvoid mv(float A[8][8], float X[8], float Y[8])\n{\n  for (int i=0; i<8; i++) {   // outer loop: Rep = 8 in RVCAT\n    float s = 0;\n    for (int j=0; j<8; j++)\n      s = s + A[j][i] * X[j];\n    Y[i] = s;\n  }\n}",
             "declarations": [
                 {
                     "name": "s",
@@ -315,6 +326,7 @@
                     "size": "word"
                 }
             ],
+            "data": null,
             "instruction_list": [
                 {
                     "text": "a = A[j][i]",
@@ -458,18 +470,23 @@
                     "stride": 1,
                     "cLine": 4
                 }
-            ],
-            "sourceNote": {
-                "en": "A stored by columns: the inner loop jumps 8 elements at each access",
-                "es": "A guardada por columnas: el bucle interno salta 8 elementos en cada acceso",
-                "ca": "A desada per columnes: el bucle intern salta 8 elements a cada accés"
-            },
-            "compile": "gcc -O2 mv_cols.c -o MV-cols"
+            ]
         },
         {
             "name": "BSEARCH",
             "description": "int search ( int A[], int n, int key ) {\n  int b = 0;\n  while ( n > 1 ) {\n    int h = n / 2;\n    int t = A[b+h];\n    b = (t < key) ? b+h : b;\n    n = n - h;\n  }\n  return b;\n}",
+            "sourceNote": {
+                "en": "branchless binary search: the LOAD of each iteration needs b, computed from the LOAD of the previous one",
+                "es": "búsqueda binaria sin saltos: el LOAD de cada iteración necesita b, calculado a partir del LOAD de la anterior",
+                "ca": "cerca binària sense salts: el LOAD de cada iteració necessita b, calculat a partir del LOAD de l'anterior"
+            },
+            "compile": "gcc -O3 -march=native SEARCH.c -o BSEARCH",
             "N": 16,
+            "vlen": null,
+            "rep": 1,
+            "repIndependent": true,
+            "repStrides": {},
+            "mapWidth": {},
             "declarations": [
                 {
                     "name": "A",
@@ -526,6 +543,7 @@
                     "size": "word"
                 }
             ],
+            "data": null,
             "instruction_list": [
                 {
                     "text": "h = n >> 1",
@@ -628,17 +646,23 @@
                     "cLine": 3
                 }
             ],
-            "sourceNote": {
-                "en": "branchless binary search: the LOAD of each iteration needs b, computed from the LOAD of the previous one",
-                "es": "búsqueda binaria sin saltos: el LOAD de cada iteración necesita b, calculado a partir del LOAD de la anterior",
-                "ca": "cerca binària sense salts: el LOAD de cada iteració necessita b, calculat a partir del LOAD de l'anterior"
-            },
-            "compile": "gcc -O3 -march=native SEARCH.c -o BSEARCH"
+            "epilogue": []
         },
         {
             "name": "BSEARCH-pf1",
             "description": "int search ( int A[], int n, int key ) {\n  int b = 0;\n  while ( n > 1 ) {\n    int h = n / 2;\n    int t = A[b+h];\n    __builtin_prefetch(&A[b + h/2]);      // next probe if the key is in the lower half\n    __builtin_prefetch(&A[b + h + h/2]);  // next probe if it is in the upper half\n    b = (t < key) ? b+h : b;\n    n = n - h;\n  }\n  return b;\n}",
+            "sourceNote": {
+                "en": "2 software prefetches: the probes of the next iteration, one for each half (only one is right)",
+                "es": "2 prefetches por software: las consultas de la iteración siguiente, una por cada mitad (solo una es la buena)",
+                "ca": "2 prefetches per programari: les consultes de la iteració següent, una per cada meitat (només una és la bona)"
+            },
+            "compile": "gcc -O3 -march=native SEARCH.c -o BSEARCH-pf1",
             "N": 16,
+            "vlen": null,
+            "rep": 1,
+            "repIndependent": true,
+            "repStrides": {},
+            "mapWidth": {},
             "declarations": [
                 {
                     "name": "A",
@@ -695,6 +719,7 @@
                     "size": "word"
                 }
             ],
+            "data": null,
             "instruction_list": [
                 {
                     "text": "h = n >> 1",
@@ -831,12 +856,7 @@
                     "cLine": 3
                 }
             ],
-            "sourceNote": {
-                "en": "2 software prefetches: the probes of the next iteration, one for each half (only one is right)",
-                "es": "2 prefetches por software: las consultas de la iteración siguiente, una por cada mitad (solo una es la buena)",
-                "ca": "2 prefetches per programari: les consultes de la iteració següent, una per cada meitat (només una és la bona)"
-            },
-            "compile": "gcc -O3 -march=native SEARCH.c -o BSEARCH-pf1"
+            "epilogue": []
         }
     ],
     "processors": [
@@ -854,6 +874,7 @@
             "nWriteBuffers": 2,
             "rThru": 1,
             "nStoreBuffers": 16,
+            "prefetchDistance": 0,
             "latencies": {
                 "INT": 1,
                 "BRANCH": 1,
@@ -901,6 +922,7 @@
             "nWriteBuffers": 2,
             "nStoreBuffers": 2,
             "rThru": 2,
+            "prefetchDistance": 0,
             "latencies": {
                 "INT": 1,
                 "INT.ARITH": 1,

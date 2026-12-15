@@ -63,7 +63,33 @@ Lessons:
 programs are edited with the program editor). To distribute it, the **⬇** button of the lesson in
 the Lessons menu downloads a **self-contained copy**: every name is replaced by the stored object,
 so the lesson does not change if the programs of RVCAT change later. Embedded resources replace
-the ones with the same name only during the lesson.
+the ones with the same name only during the lesson. The name of a program, processor or tutorial of
+RVCAT always means the version of RVCAT, not a copy changed in the browser: save a changed one with
+another name to use it in a lesson. An embedded program or processor writes **all its fields**, also the
+empty ones (the list is `src/resourceFields.js`; the checker of lessons warns about the missing ones).
+
+## State at the start of a lesson
+
+A lesson inherits nothing from what the user was doing. Everything below has a fixed value at the
+start, the cards change it, and the state of before comes back when the lesson ends.
+
+| State | At the start of the lesson |
+|---|---|
+| Program: `name`, `description`, `sourceNote`, `compile`, `N`, `vlen`, `rep`, `repIndependent`, `repStrides`, `mapWidth`, `declarations`, `data`, `instruction_list`, `epilogue` | `start.program` (or the first one); a field that the file does not have is empty |
+| Processor: `dispatch`, `retire`, `ROBsize`, `bPenalty`, `nBlocks`, `blkSize`, `mPenalty`, `mIssueTime`, `nFillBuffers`, `nStoreBuffers`, `nWriteBuffers`, `rThru`, `prefetchDistance`, `latencies`, `ports` | `start.processor` (or the first one), without the unsaved changes of the user |
+| N, Rep | `start.N`, or the N of the program, or 100; Rep of the program |
+| Scheduler, mispredictions | `locks.simulation`, or optimal and stall |
+| Last simulation, stored results, reference, automatic simulation, all the columns | none, off |
+| Timeline: view, critical path only, PREFETCH, instructions shown, zoom, rows unfolded, details | detailed, with the default options |
+| Cache: addresses in hexadecimal, grid, speed, sizes of the parts | default |
+| Static analysis: selected chain, window of the graph (open, place, size) and its options | none, closed, default |
+| Final state of an executable program | default |
+| Panels: the right panel, side panel (shown, width), processor folded, columns of the program, source code | Simulation; shown, 33 %; unfolded; type; folded |
+| Parts hidden, locks, highlights, requests of cards | `hidden` and `locks` of the lesson; none |
+
+**Kept**, because they are choices of the reader: language, size of the text and author mode. The drafts
+of the editors are not touched either. The list is in `src/lessonReset.js`, and a test fails when an
+option stored by the simulator is in neither of its two lists.
 
 ## Locks
 

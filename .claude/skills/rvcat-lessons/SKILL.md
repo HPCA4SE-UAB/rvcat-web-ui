@@ -86,7 +86,11 @@ what is hidden at the start, and locks. Minimal shape (see example-lesson.json f
 
 - `programs` / `processors`: names of the files of RVCAT (`public/program/NAME.json`,
   `public/processor/NAME.json`: Base, V1, V2, B1, B2, B4, GC...) or embedded objects. Embed any
-  program or processor made for the lesson, so that the file is self-contained.
+  program or processor made for the lesson, so that the file is self-contained, with **all its
+  fields**, also the empty ones (programs.md, §2).
+- A lesson starts from a fixed state and inherits nothing from what the user was doing: Simulation
+  panel, no results, automatic simulation off, source code folded, default options in every panel
+  (docs/lessons.md, "State at the start of a lesson"). A card that needs something else asks for it.
 - `hidden`: parts of the simulator hidden at the start; cards show them with `reveal:PART` (and
   hide them with `hide:PART`) when the lesson gets there.
 - `locks`: what the student cannot change; a card can lift some with `allow`.

@@ -132,6 +132,14 @@ const { importRVCAT }               = useRVCAT_Api();
     }
     notifyResize()
   })
+  // a lesson starts (no stored values: the default ones) or ends: the side panel of the storage
+  watch(() => simState.panelNonce, () => {
+    const w = Number(localStorage.getItem(WIDTH_KEY))
+    widthBefore = null
+    sideWidth.value = w >= 15 && w <= MAX_SIDE_PCT ? w : 33
+    sideCollapsed.value = localStorage.getItem(SIDE_KEY) === 'true' || window.innerWidth < NARROW_PX
+    notifyResize()
+  })
   // keyboard: arrows on the gutter change the width
   function gutterKey(e) {
     const step = e.key === 'ArrowLeft' ? -2 : e.key === 'ArrowRight' ? 2 : 0
@@ -413,8 +421,8 @@ onUnmounted(() => {
         class="grid-item results"
         id="right-panel"
         >
-        <component :is="currentComponent" v-if="currentComponent" ref="settingsCompInst"/>
-        <div v-else>Component not found</div>
+        <component :is="currentComponent" v-if="currentComponent && !simState.panelsOff" ref="settingsCompInst"/>
+        <div v-else-if="!currentComponent">Component not found</div>
       </div>
 
       <div v-if="checkOK">

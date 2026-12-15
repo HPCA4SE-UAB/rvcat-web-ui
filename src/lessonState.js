@@ -4,6 +4,7 @@
 // timeline). Nothing has to be stored, so it cannot get out of step with the file: resuming a
 // lesson (or going back to a card) puts the simulator as it should be at that card.
 import { actionList, parseAction } from '@/tutorialActions'
+import { PROCESSOR_DEFAULTS } from '@/resourceFields'
 
 export function cardState(steps, index, initialHidden = []) {
   const hidden = new Set(initialHidden)
@@ -40,7 +41,8 @@ export function restoreActions(state, simState, storedProcessor) {
   // the processor: its stored configuration with the parameters changed by the cards
   if (storedProcessor && simState.simulatedProcess) {
     const expected = { ...storedProcessor, ...state.overrides }
-    const keys = ['dispatch', 'retire', 'ROBsize', 'bPenalty', ...Object.keys(state.overrides)]
+    const keys = [...Object.keys(PROCESSOR_DEFAULTS).filter(k => k !== 'latencies' && k !== 'ports' && storedProcessor[k] !== undefined),
+                  ...Object.keys(state.overrides)]
     const value = (v) => (v === undefined || v === null || v === '' ? null : Number(v))
     const same = keys.every(k => value(simState.simulatedProcess[k]) === value(expected[k])) &&
       JSON.stringify(simState.simulatedProcess.latencies ?? {}) === JSON.stringify(storedProcessor.latencies ?? {}) &&

@@ -7,6 +7,7 @@
   import { uploadJSON, initResource, saveToLocalStorage, removeFromLocalStorage,
            updateProcess, MAX_LOGICAL_ELEMENT_COUNT, MAX_REP_INSTRUCTIONS, maxRepetitions,
            normalizeProgramDefaults }                                     from '@/common'
+  import { replaceProgram }                                       from '@/resourceFields'
   import { checkDeclarations }                                      from '@/instructionText'
   import { conditionalDepth }                                     from '@/branches'
   import { instructionSummary }                                   from '@/instructionSummary'
@@ -127,7 +128,10 @@
   })
 
   // Reload the current program (its stored version may have changed: lessons)
-  watch(() => simState.reloadNonce, () => { if (simState.state > 1) reloadProgram(true) })
+  // (one that is no longer stored, of a lesson that ended, is replaced at once by the caller)
+  watch(() => simState.reloadNonce, () => {
+    if (simState.state > 1 && localStorage.getItem(`program.${programOptions.currentProgram}`)) reloadProgram(true)
+  })
 
   // A program saved in the program editor is added to the list and selected
   watch(() => simState.programSaved?.nonce, () => {
@@ -222,16 +226,10 @@
   watch(() => programOptions.rep, () => { syncRep(); saveOptions() })
   watch(maxRep, syncRep)
 
-  // Program fields copied to the simulated process ('N' and 'declarations' are removed so that a
-  // program without them does not keep the ones of the previous program)
+  // The program replaces the previous one in the simulated process: every field is written, the ones
+  // that the file does not have with their empty value (nothing of the previous program is left)
   function setSimulatedProgram(data) {
-    delete simState.simulatedProcess.N
-    delete simState.simulatedProcess.declarations
-    delete simState.simulatedProcess.data
-    delete simState.simulatedProcess.vlen
-    delete simState.simulatedProcess.description
-    for (const key of ['rep', 'repIndependent', 'repStrides', 'epilogue', 'mapWidth']) delete simState.simulatedProcess[key]
-    Object.assign(simState.simulatedProcess, normalizeProgramDefaults(data))
+    replaceProgram(simState.simulatedProcess, normalizeProgramDefaults(data))
   }
 
   const reloadProgram = async (useProgramN = false) => { // reload program data from localStorage to simState.simulatedProcess, and trigger next initialization step if we are in the right state

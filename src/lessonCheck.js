@@ -4,6 +4,7 @@
 //   LESSON=path/to/lesson.json npx vitest run --reporter=default src/lessonFiles.test.js
 // Returns { errors: [...], warnings: [...] } (texts in English).
 import { validateLesson, LESSON_PARTS } from './lessons'
+import { missingProgramFields, missingProcessorFields } from './resourceFields'
 import { parseAction, actionList, isKnownAction } from './tutorialActions'
 import { TUTORIAL_VALUE_NAMES } from './tutorialValues'
 import { migrateTutorialFlow } from './common'
@@ -35,6 +36,15 @@ export function checkLessonFile(lesson, known = {}) {
   for (const [kind, list, all] of [['program', lesson.programs, known.programs], ['processor', lesson.processors, known.processors]])
     for (const r of list ?? [])
       if (typeof r === 'string' && all && !all.includes(r)) errors.push(`${kind} "${r}" is not in RVCAT (embed it in the lesson)`)
+
+  // the embedded files write all their fields, also the empty ones (src/resourceFields.js)
+  for (const [kind, list, missingFields] of [['program', lesson.programs, missingProgramFields], ['processor', lesson.processors, missingProcessorFields]])
+    for (const r of list ?? []) {
+      const missing = typeof r === 'object' ? missingFields(r) : []
+      if (missing.length) warnings.push(`${kind} "${nameOf(r)}": fields not written (write them all, also the empty ones): ${missing.join(', ')}`)
+    }
+  if (!lesson.start?.N && !(lesson.programs ?? []).find(p => nameOf(p) === (lesson.start?.program ?? programs[0]))?.N)
+    warnings.push('no N at the start (start.N, or N of the program): the lesson starts with N = 100')
 
   // the rules of the flow that the simulator applies when it loads the tutorial (e.g. at most two successors)
   try { migrateTutorialFlow(tutorial) } catch (e) { errors.push(`the tutorial cannot be loaded: ${e.message}`) }

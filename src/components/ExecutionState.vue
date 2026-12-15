@@ -4,6 +4,7 @@
   // each array. RVCAT gives it in results.execution (docs/functional-execution.md).
   import { t } from '@/i18n'
   import { computed, reactive, watch } from 'vue'
+  import { formatValue } from '@/values'
 
   const props = defineProps({
     execution:    { type: Object, required: true },
@@ -15,20 +16,8 @@
   try { Object.assign(options, JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '{}')) } catch { /* defaults */ }
   watch(options, () => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(options)) } catch { /* not saved */ } })
 
-  const isFloat = type => type === 'single' || type === 'double'
-
-  // A value as the program sees it: integers as they are, floats with 6 significant digits
-  function format(value, type) {
-    if (typeof value === 'string') return value                     // NaN, inf, -inf
-    if (typeof value !== 'number') return String(value)
-    if (!isFloat(type)) return String(value)
-    if (value === 0) return '0.0'
-    const text = Number(value.toPrecision(6)).toString()
-    return /[.eE]/.test(text) ? text : text + '.0'
-  }
-
   const registers = computed(() => Object.entries(props.execution.registers ?? {})
-    .map(([name, r]) => ({ name, type: r.type, value: format(r.value, r.type) })))
+    .map(([name, r]) => ({ name, type: r.type, value: formatValue(r.value, r.type) })))
 
   const branches = computed(() => Object.entries(props.execution.branches ?? {})
     .map(([index, b]) => {
@@ -45,7 +34,7 @@
       name: a.name, type: a.type,
       shape: a.dims?.length === 2 ? `${a.dims[0]}×${a.dims[1]}` : String(n ?? a.values.length),
       base: '0x' + Number(a.base).toString(16),
-      values: a.values.slice(0, SHOWN).map(v => format(v, a.type)),
+      values: a.values.slice(0, SHOWN).map(v => formatValue(v, a.type)),
       more: a.truncated || a.values.length > SHOWN,
     }
   }))

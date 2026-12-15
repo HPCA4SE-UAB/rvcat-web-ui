@@ -10,12 +10,23 @@
     "es": "<p>Cuatro versiones de un bucle que suma los elementos de un vector (escalar, SIMD y desenrollado con varios acumuladores) en un procesador como el núcleo Golden Cove: latencia y throughput.</p>",
     "ca": "<p>Quatre versions d'un bucle que suma els elements d'un vector (escalar, SIMD i desenrotllat amb diversos acumuladors) en un processador com el nucli Golden Cove: latència i throughput.</p>"
   },
-  "version": 26,
+  "version": 27,
   "programs": [
     {
       "name": "SUM-scalar",
       "description": "double my_sum ( double V[], int N ) {\n  double sum = 0;\n  for ( int i = 0; i < N; i++ )\n     sum = sum + V[i];\n  return sum;\n}",
+      "sourceNote": {
+        "en": "scalar and not unrolled: 1 element per iteration, one accumulator (sum)",
+        "es": "escalar y sin desenrollar: 1 elemento por iteración y un solo acumulador (sum)",
+        "ca": "escalar i sense desenrotllar: 1 element per iteració i un sol acumulador (sum)"
+      },
+      "compile": "gcc -Ofast -fno-tree-vectorize -fno-unroll-loops -march=native SUM.c -o SUM-scalar",
       "N": 1000,
+      "vlen": null,
+      "rep": 1,
+      "repIndependent": true,
+      "repStrides": {},
+      "mapWidth": {},
       "declarations": [
         {
           "name": "sum",
@@ -54,12 +65,7 @@
           "size": "word"
         }
       ],
-      "sourceNote": {
-        "en": "scalar and not unrolled: 1 element per iteration, one accumulator (sum)",
-        "es": "escalar y sin desenrollar: 1 elemento por iteración y un solo acumulador (sum)",
-        "ca": "escalar i sense desenrotllar: 1 element per iteració i un sol acumulador (sum)"
-      },
-      "compile": "gcc -Ofast -fno-tree-vectorize -fno-unroll-loops -march=native SUM.c -o SUM-scalar",
+      "data": null,
       "instruction_list": [
         {
           "text": "t0 = V[i]",
@@ -124,13 +130,24 @@
           "stride": 1,
           "cLine": 3
         }
-      ]
+      ],
+      "epilogue": []
     },
     {
       "name": "SUM-simd",
       "description": "double my_sum ( double V[], int N ) {\n  double sum = 0;\n  for ( int i = 0; i < N; i++ )\n     sum = sum + V[i];\n  return sum;\n}",
+      "sourceNote": {
+        "en": "vectorized by gcc (AVX2: 4 doubles per 256-bit register): 4 elements per iteration",
+        "es": "vectorizado por gcc (AVX2: 4 doubles por registro de 256 bits): 4 elementos por iteración",
+        "ca": "vectoritzat per gcc (AVX2: 4 doubles per registre de 256 bits): 4 elements per iteració"
+      },
+      "compile": "gcc -Ofast -march=native SUM.c -o SUM-simd",
       "N": 1000,
       "vlen": 32,
+      "rep": 1,
+      "repIndependent": true,
+      "repStrides": {},
+      "mapWidth": {},
       "declarations": [
         {
           "name": "sum",
@@ -171,6 +188,7 @@
           "size": "word"
         }
       ],
+      "data": null,
       "instruction_list": [
         {
           "text": "t0[0:3] = V[i:i+3]",
@@ -237,17 +255,23 @@
           "cLine": 3
         }
       ],
-      "sourceNote": {
-        "en": "vectorized by gcc (AVX2: 4 doubles per 256-bit register): 4 elements per iteration",
-        "es": "vectorizado por gcc (AVX2: 4 doubles por registro de 256 bits): 4 elementos por iteración",
-        "ca": "vectoritzat per gcc (AVX2: 4 doubles per registre de 256 bits): 4 elements per iteració"
-      },
-      "compile": "gcc -Ofast -march=native SUM.c -o SUM-simd"
+      "epilogue": []
     },
     {
       "name": "SUM-scalar4",
       "description": "double my_sum ( double V[], int N ) {\n  double sum = 0;\n  for ( int i = 0; i < N; i++ )\n     sum = sum + V[i];\n  return sum;\n}",
+      "sourceNote": {
+        "en": "scalar, unrolled 4 times with 4 accumulators (sum0 … sum3): 4 elements per iteration",
+        "es": "escalar, desenrollado 4 veces con 4 acumuladores (sum0 … sum3): 4 elementos por iteración",
+        "ca": "escalar, desenrotllat 4 vegades amb 4 acumuladors (sum0 … sum3): 4 elements per iteració"
+      },
+      "compile": "gcc -Ofast -funroll-loops -fvariable-expansion-in-unroller --param max-variable-expansions-in-unroller=3 --param max-unroll-times=4 -fno-tree-vectorize -march=native SUM.c -o SUM-scalar4",
       "N": 1000,
+      "vlen": null,
+      "rep": 1,
+      "repIndependent": true,
+      "repStrides": {},
+      "mapWidth": {},
       "declarations": [
         {
           "name": "sum0",
@@ -322,6 +346,7 @@
           "size": "word"
         }
       ],
+      "data": null,
       "instruction_list": [
         {
           "text": "t0 = V[i]",
@@ -465,18 +490,23 @@
           "cLine": 3
         }
       ],
-      "sourceNote": {
-        "en": "scalar, unrolled 4 times with 4 accumulators (sum0 … sum3): 4 elements per iteration",
-        "es": "escalar, desenrollado 4 veces con 4 acumuladores (sum0 … sum3): 4 elementos por iteración",
-        "ca": "escalar, desenrotllat 4 vegades amb 4 acumuladors (sum0 … sum3): 4 elements per iteració"
-      },
-      "compile": "gcc -Ofast -funroll-loops -fvariable-expansion-in-unroller --param max-variable-expansions-in-unroller=3 --param max-unroll-times=4 -fno-tree-vectorize -march=native SUM.c -o SUM-scalar4"
+      "epilogue": []
     },
     {
       "name": "SUM-simd4",
       "description": "double my_sum ( double V[], int N ) {\n  double sum = 0;\n  for ( int i = 0; i < N; i++ )\n     sum = sum + V[i];\n  return sum;\n}",
+      "sourceNote": {
+        "en": "vectorized (4 doubles) and unrolled 4 times with 4 vector accumulators: 16 elements per iteration",
+        "es": "vectorizado (4 doubles) y desenrollado 4 veces con 4 acumuladores vectoriales: 16 elementos por iteración",
+        "ca": "vectoritzat (4 doubles) i desenrotllat 4 vegades amb 4 acumuladors vectorials: 16 elements per iteració"
+      },
+      "compile": "gcc -Ofast -funroll-loops -fvariable-expansion-in-unroller --param max-variable-expansions-in-unroller=3 --param max-unroll-times=4 -march=native SUM.c -o SUM-simd4",
       "N": 1000,
       "vlen": 32,
+      "rep": 1,
+      "repIndependent": true,
+      "repStrides": {},
+      "mapWidth": {},
       "declarations": [
         {
           "name": "sum0",
@@ -559,6 +589,7 @@
           "size": "word"
         }
       ],
+      "data": null,
       "instruction_list": [
         {
           "text": "t0[0:3] = V[i:i+3]",
@@ -706,12 +737,7 @@
           "cLine": 3
         }
       ],
-      "sourceNote": {
-        "en": "vectorized (4 doubles) and unrolled 4 times with 4 vector accumulators: 16 elements per iteration",
-        "es": "vectorizado (4 doubles) y desenrollado 4 veces con 4 acumuladores vectoriales: 16 elementos por iteración",
-        "ca": "vectoritzat (4 doubles) i desenrotllat 4 vegades amb 4 acumuladors vectorials: 16 elements per iteració"
-      },
-      "compile": "gcc -Ofast -funroll-loops -fvariable-expansion-in-unroller --param max-variable-expansions-in-unroller=3 --param max-unroll-times=4 -march=native SUM.c -o SUM-simd4"
+      "epilogue": []
     }
   ],
   "processors": [
@@ -729,6 +755,7 @@
       "nWriteBuffers": 2,
       "nStoreBuffers": 2,
       "rThru": 2,
+      "prefetchDistance": 0,
       "latencies": {
         "INT": 1,
         "INT.ARITH": 1,

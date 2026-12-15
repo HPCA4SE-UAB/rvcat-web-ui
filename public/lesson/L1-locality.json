@@ -10,11 +10,23 @@
     "es": "<p>Los accesos de cinco programas a la cache, uno a uno y sin tiempo: fallos en frío y de capacidad, localidad espacial y temporal, strides, y una matriz guardada por filas o por columnas.</p>",
     "ca": "<p>Els accessos de cinc programes a la cache, un a un i sense temps: fallades en fred i de capacitat, localitat espacial i temporal, strides, i una matriu desada per files o per columnes.</p>"
   },
-  "version": 18,
+  "version": 19,
   "programs": [
     {
       "name": "Base",
       "description": "float Base(float V[], float W[], int N)\n{\n  float sum = 0;\n  for (int i=0; i<N; i++) {\n    sum = sum + V[i] + W[i];\n  }\n  return sum;\n}",
+      "sourceNote": {
+        "en": "two vectors read forward, one element per iteration",
+        "es": "dos vectores leídos hacia adelante, un elemento por iteración",
+        "ca": "dos vectors llegits cap endavant, un element per iteració"
+      },
+      "compile": "gcc -O2 sum.c -o Base",
+      "N": 64,
+      "vlen": null,
+      "rep": 1,
+      "repIndependent": true,
+      "repStrides": {},
+      "mapWidth": {},
       "declarations": [
         {
           "name": "tmp",
@@ -59,6 +71,7 @@
           "size": "word"
         }
       ],
+      "data": null,
       "instruction_list": [
         {
           "text": "tmp = V[i]",
@@ -152,18 +165,23 @@
           "stride": 1
         }
       ],
-      "N": 64,
-      "sourceNote": {
-        "en": "two vectors read forward, one element per iteration",
-        "es": "dos vectores leídos hacia adelante, un elemento por iteración",
-        "ca": "dos vectors llegits cap endavant, un element per iteració"
-      },
-      "compile": "gcc -O2 sum.c -o Base"
+      "epilogue": []
     },
     {
       "name": "REVCOPY",
-      "N": 64,
       "description": "void revcopy(float V[], float W[], int N)\n{\n  for (int i=0; i<N; i++)\n    W[i] = V[N-1-i];\n}",
+      "sourceNote": {
+        "en": "V read backward, W written forward",
+        "es": "V leído hacia atrás, W escrito hacia adelante",
+        "ca": "V llegit cap enrere, W escrit cap endavant"
+      },
+      "compile": "gcc -O2 revcopy.c -o REVCOPY",
+      "N": 64,
+      "vlen": null,
+      "rep": 1,
+      "repIndependent": true,
+      "repStrides": {},
+      "mapWidth": {},
       "declarations": [
         {
           "name": "t",
@@ -202,6 +220,7 @@
           "size": "word"
         }
       ],
+      "data": null,
       "instruction_list": [
         {
           "text": "t = V[N-1-i]",
@@ -269,17 +288,23 @@
           "cLine": 3
         }
       ],
-      "sourceNote": {
-        "en": "V read backward, W written forward",
-        "es": "V leído hacia atrás, W escrito hacia adelante",
-        "ca": "V llegit cap enrere, W escrit cap endavant"
-      },
-      "compile": "gcc -O2 revcopy.c -o REVCOPY"
+      "epilogue": []
     },
     {
       "name": "STRIDE3",
-      "N": 64,
       "description": "float sum3(float V[], int N)\n{\n  float sum = 0;\n  for (int i=0; i<N; i++)\n    sum = sum + V[3*i];\n  return sum;\n}",
+      "sourceNote": {
+        "en": "one element out of every 3",
+        "es": "un elemento de cada 3",
+        "ca": "un element de cada 3"
+      },
+      "compile": "gcc -O2 sum_stride3.c -o STRIDE3",
+      "N": 64,
+      "vlen": null,
+      "rep": 1,
+      "repIndependent": true,
+      "repStrides": {},
+      "mapWidth": {},
       "declarations": [
         {
           "name": "sum",
@@ -318,6 +343,7 @@
           "size": "word"
         }
       ],
+      "data": null,
       "instruction_list": [
         {
           "text": "t = V[3*i]",
@@ -383,17 +409,21 @@
           "cLine": 4
         }
       ],
-      "sourceNote": {
-        "en": "one element out of every 3",
-        "es": "un elemento de cada 3",
-        "ca": "un element de cada 3"
-      },
-      "compile": "gcc -O2 sum_stride3.c -o STRIDE3"
+      "epilogue": []
     },
     {
       "name": "MV-rows",
+      "description": "// A: 8×8 floats stored by rows\nvoid mv(float A[8][8], float X[8], float Y[8])\n{\n  for (int i=0; i<8; i++) {   // outer loop: Rep = 8 in RVCAT\n    float s = 0;\n    for (int j=0; j<8; j++)\n      s = s + A[i][j] * X[j];\n    Y[i] = s;\n  }\n}",
+      "sourceNote": {
+        "en": "A stored by rows: the inner loop walks along a row (contiguous elements)",
+        "es": "A guardada por filas: el bucle interno recorre una fila (elementos contiguos)",
+        "ca": "A desada per files: el bucle intern recorre una fila (elements contigus)"
+      },
+      "compile": "gcc -O2 mv_rows.c -o MV-rows",
       "N": 8,
+      "vlen": null,
       "rep": 8,
+      "repIndependent": true,
       "repStrides": {
         "A": 8,
         "Y": 1
@@ -401,7 +431,6 @@
       "mapWidth": {
         "A": 8
       },
-      "description": "// A: 8×8 floats stored by rows\nvoid mv(float A[8][8], float X[8], float Y[8])\n{\n  for (int i=0; i<8; i++) {   // outer loop: Rep = 8 in RVCAT\n    float s = 0;\n    for (int j=0; j<8; j++)\n      s = s + A[i][j] * X[j];\n    Y[i] = s;\n  }\n}",
       "declarations": [
         {
           "name": "s",
@@ -464,6 +493,7 @@
           "size": "word"
         }
       ],
+      "data": null,
       "instruction_list": [
         {
           "text": "a = A[i][j]",
@@ -607,18 +637,21 @@
           "stride": 1,
           "cLine": 4
         }
-      ],
-      "sourceNote": {
-        "en": "A stored by rows: the inner loop walks along a row (contiguous elements)",
-        "es": "A guardada por filas: el bucle interno recorre una fila (elementos contiguos)",
-        "ca": "A desada per files: el bucle intern recorre una fila (elements contigus)"
-      },
-      "compile": "gcc -O2 mv_rows.c -o MV-rows"
+      ]
     },
     {
       "name": "MV-cols",
+      "description": "// A: 8×8 floats stored by columns: A[j][i] is the element (i, j)\nvoid mv(float A[8][8], float X[8], float Y[8])\n{\n  for (int i=0; i<8; i++) {   // outer loop: Rep = 8 in RVCAT\n    float s = 0;\n    for (int j=0; j<8; j++)\n      s = s + A[j][i] * X[j];\n    Y[i] = s;\n  }\n}",
+      "sourceNote": {
+        "en": "A stored by columns: the inner loop jumps 8 elements at each access",
+        "es": "A guardada por columnas: el bucle interno salta 8 elementos en cada acceso",
+        "ca": "A desada per columnes: el bucle intern salta 8 elements a cada accés"
+      },
+      "compile": "gcc -O2 mv_cols.c -o MV-cols",
       "N": 8,
+      "vlen": null,
       "rep": 8,
+      "repIndependent": true,
       "repStrides": {
         "A": 1,
         "Y": 1
@@ -626,7 +659,6 @@
       "mapWidth": {
         "A": 8
       },
-      "description": "// A: 8×8 floats stored by columns: A[j][i] is the element (i, j)\nvoid mv(float A[8][8], float X[8], float Y[8])\n{\n  for (int i=0; i<8; i++) {   // outer loop: Rep = 8 in RVCAT\n    float s = 0;\n    for (int j=0; j<8; j++)\n      s = s + A[j][i] * X[j];\n    Y[i] = s;\n  }\n}",
       "declarations": [
         {
           "name": "s",
@@ -689,6 +721,7 @@
           "size": "word"
         }
       ],
+      "data": null,
       "instruction_list": [
         {
           "text": "a = A[j][i]",
@@ -832,13 +865,7 @@
           "stride": 1,
           "cLine": 4
         }
-      ],
-      "sourceNote": {
-        "en": "A stored by columns: the inner loop jumps 8 elements at each access",
-        "es": "A guardada por columnas: el bucle interno salta 8 elementos en cada acceso",
-        "ca": "A desada per columnes: el bucle intern salta 8 elements a cada accés"
-      },
-      "compile": "gcc -O2 mv_cols.c -o MV-cols"
+      ]
     }
   ],
   "processors": [
@@ -856,6 +883,7 @@
       "nWriteBuffers": 2,
       "nStoreBuffers": 2,
       "rThru": 2,
+      "prefetchDistance": 0,
       "latencies": {
         "INT": 1,
         "INT.ARITH": 1,

@@ -1,19 +1,84 @@
 {
   "name": "f1-AVX",
-  "description": "// vectorized by compiler with 8 lanes (AVX2, -march=native): vcmpltps gives a mask, vptest + je\n// skip the masked store (vmaskmovps) when no element satisfies the condition\nvoid f1( float A[], float B[], float C[], int X, float L)\n{\n  for (int x=0; x<X; x++) {\n    if ( A[x] < B[x] )\n      C[x] = A[x];\n  }\n}",
+  "description": "void f1( float A[], float B[], float C[], int X, float L)\n{\n  for (int x=0; x<X; x++) {\n    if ( A[x] < B[x] )\n      C[x] = A[x];\n  }\n}",
+  "sourceNote": {
+    "en": "vectorized by the compiler with 8 lanes (AVX2, -march=native): vcmpltps gives a mask, and vptest + je skip the masked store (vmaskmovps) when no element satisfies the condition",
+    "es": "vectorizado por el compilador con 8 carriles (AVX2, -march=native): vcmpltps da una máscara, y vptest + je se saltan el STORE con máscara (vmaskmovps) cuando ningún elemento cumple la condición",
+    "ca": "vectoritzat pel compilador amb 8 carrils (AVX2, -march=native): vcmpltps dona una màscara, i vptest + je se salten l'STORE amb màscara (vmaskmovps) quan cap element compleix la condició"
+  },
+  "compile": "",
+  "N": null,
   "vlen": 32,
+  "rep": 1,
+  "repIndependent": true,
+  "repStrides": {},
+  "mapWidth": {},
   "declarations": [
-    {"name": "a", "role": "data", "type": "FLOAT", "size": "single", "lanes": 8},
-    {"name": "A", "role": "array", "type": "FLOAT", "size": "single"},
-    {"name": "x", "role": "index", "type": "INT", "size": "word"},
-    {"name": "b", "role": "data", "type": "FLOAT", "size": "single", "lanes": 8},
-    {"name": "B", "role": "array", "type": "FLOAT", "size": "single"},
-    {"name": "m", "role": "condition", "type": "INT", "size": "word", "lanes": 8},
-    {"name": "t", "role": "condition", "type": "INT", "size": "word"},
-    {"name": "C", "role": "array", "type": "FLOAT", "size": "single"},
-    {"name": "c", "role": "condition", "type": "INT", "size": "word"},
-    {"name": "X", "role": "read-only", "type": "INT", "size": "word"}
+    {
+      "name": "a",
+      "role": "data",
+      "type": "FLOAT",
+      "size": "single",
+      "lanes": 8
+    },
+    {
+      "name": "A",
+      "role": "array",
+      "type": "FLOAT",
+      "size": "single"
+    },
+    {
+      "name": "x",
+      "role": "index",
+      "type": "INT",
+      "size": "word"
+    },
+    {
+      "name": "b",
+      "role": "data",
+      "type": "FLOAT",
+      "size": "single",
+      "lanes": 8
+    },
+    {
+      "name": "B",
+      "role": "array",
+      "type": "FLOAT",
+      "size": "single"
+    },
+    {
+      "name": "m",
+      "role": "condition",
+      "type": "INT",
+      "size": "word",
+      "lanes": 8
+    },
+    {
+      "name": "t",
+      "role": "condition",
+      "type": "INT",
+      "size": "word"
+    },
+    {
+      "name": "C",
+      "role": "array",
+      "type": "FLOAT",
+      "size": "single"
+    },
+    {
+      "name": "c",
+      "role": "condition",
+      "type": "INT",
+      "size": "word"
+    },
+    {
+      "name": "X",
+      "role": "read-only",
+      "type": "INT",
+      "size": "word"
+    }
   ],
+  "data": null,
   "instruction_list": [
     {
       "text": "a[0:7] = A[x:x+7]",
@@ -134,5 +199,6 @@
       "stride": 8,
       "lanes": 1
     }
-  ]
+  ],
+  "epilogue": []
 }

@@ -1,20 +1,93 @@
 {
   "name": "f3",
   "description": "void f3( float A[], float B[], float C[], int X, double L)\n{\n  for (int x=0; x<X; x++)\n    C[x] = A[x] + L*B[x];\n}",
+  "sourceNote": {
+    "en": "scalar, not unrolled: one element of each vector per iteration",
+    "es": "escalar, sin desenrollar: un elemento de cada vector por iteración",
+    "ca": "escalar, sense desenrotllar: un element de cada vector per iteració"
+  },
+  "compile": "",
+  "N": null,
+  "vlen": null,
+  "rep": 1,
+  "repIndependent": true,
+  "repStrides": {},
+  "mapWidth": {},
   "declarations": [
-    {"name": "b", "role": "data", "type": "FLOAT", "size": "single"},
-    {"name": "B", "role": "array", "type": "FLOAT", "size": "single"},
-    {"name": "x", "role": "index", "type": "INT", "size": "word"},
-    {"name": "bd", "role": "data", "type": "FLOAT", "size": "double"},
-    {"name": "L", "role": "read-only", "type": "FLOAT", "size": "double"},
-    {"name": "a", "role": "data", "type": "FLOAT", "size": "single"},
-    {"name": "A", "role": "array", "type": "FLOAT", "size": "single"},
-    {"name": "ad", "role": "data", "type": "FLOAT", "size": "double"},
-    {"name": "r", "role": "data", "type": "FLOAT", "size": "single"},
-    {"name": "C", "role": "array", "type": "FLOAT", "size": "single"},
-    {"name": "c", "role": "condition", "type": "INT", "size": "word"},
-    {"name": "X", "role": "read-only", "type": "INT", "size": "word"}
+    {
+      "name": "b",
+      "role": "data",
+      "type": "FLOAT",
+      "size": "single"
+    },
+    {
+      "name": "B",
+      "role": "array",
+      "type": "FLOAT",
+      "size": "single"
+    },
+    {
+      "name": "x",
+      "role": "index",
+      "type": "INT",
+      "size": "word"
+    },
+    {
+      "name": "bd",
+      "role": "data",
+      "type": "FLOAT",
+      "size": "double"
+    },
+    {
+      "name": "L",
+      "role": "read-only",
+      "type": "FLOAT",
+      "size": "double"
+    },
+    {
+      "name": "a",
+      "role": "data",
+      "type": "FLOAT",
+      "size": "single"
+    },
+    {
+      "name": "A",
+      "role": "array",
+      "type": "FLOAT",
+      "size": "single"
+    },
+    {
+      "name": "ad",
+      "role": "data",
+      "type": "FLOAT",
+      "size": "double"
+    },
+    {
+      "name": "r",
+      "role": "data",
+      "type": "FLOAT",
+      "size": "single"
+    },
+    {
+      "name": "C",
+      "role": "array",
+      "type": "FLOAT",
+      "size": "single"
+    },
+    {
+      "name": "c",
+      "role": "condition",
+      "type": "INT",
+      "size": "word"
+    },
+    {
+      "name": "X",
+      "role": "read-only",
+      "type": "INT",
+      "size": "word"
+    }
   ],
+  "data": null,
   "instruction_list": [
     {
       "text": "b = B[x]",
@@ -159,5 +232,6 @@
       "stride": 1,
       "lanes": 1
     }
-  ]
+  ],
+  "epilogue": []
 }

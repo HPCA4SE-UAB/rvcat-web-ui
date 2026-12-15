@@ -7,6 +7,7 @@
 // come from the fields destin and source1..3: a wrong field gives right values and wrong cycles.
 // Returns { errors: [...], warnings: [...] } (texts in English).
 import { validateProgram, isExecutable } from './common'
+import { missingProgramFields } from './resourceFields'
 import { checkProgram } from './programChecks'
 import { analyzeProgramText, checkDeclarations } from './instructionText'
 
@@ -54,6 +55,8 @@ export function checkProgramFile(program) {
   const errors = [...validateProgram(program, { logicalElementCount: program?.N ?? 1000 })]
   const warnings = []
   if (errors.length) return { errors, warnings }
+  const missing = missingProgramFields(program)
+  if (missing.length) warnings.push(`fields not written (write them all, also the empty ones): ${missing.join(', ')}`)
   const list = program.instruction_list
   const executable = isExecutable(program)
   const show = (w) => `${w.code}${w.index >= 0 ? ` instruction ${w.index}` : ''}: ${w.message}`

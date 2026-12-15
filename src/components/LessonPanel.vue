@@ -7,6 +7,7 @@
            completionCode, validStudentId, normalizeId } from '@/lessons'
   import { createActionRunner }                         from '@/tutorialActions'
   import { clearSnapshot }                              from '@/tutorialActions'
+  import { storedState, resetForLesson, restoreAfterLesson, lessonResource } from '@/lessonReset'
   import { processorDraftFrom, processorSignature }     from '@/editDrafts'
   import { downloadJSON, RVCAT_VERSION }                from '@/common'
   import { authorMode }                                 from '@/authorMode'
@@ -30,12 +31,14 @@
   const write = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)) } catch (e) { console.error('📘❌', e) } }
 
   // resources stored by RVCAT: program.NAME, processor.NAME, tutorial.NAME
-  const storage = { get: (type, name) => read(`${type}.${name}`) }
+  // (the version of RVCAT, also when the user has changed its copy)
+  const storage = { get: (type, name) => lessonResource(type, name, read) }
 
   const lessons   = ref(read(INDEX_KEY) ?? [])        // [{ id, title, description }]
   const showMenu  = ref(false)
   const message   = ref('')
   const fileInput = ref(null)
+  const DEFAULT_N = 100                        // N of a lesson that gives none (nor its program)
   const sleep = (ms) => new Promise(r => setTimeout(r, ms))
 
   const runActions = createActionRunner({ simState, switchPanel: (name) => emit('requestSwitchPanel', name) })
@@ -121,20 +124,17 @@
     const res = lessonResources(lesson, storage)
     if (res.missing.length) { message.value = t('Not found: {list}', { list: res.missing.join(', ') }); showMenu.value = true; return }
 
-    // embedded resources replace stored ones with the same name until the lesson ends
-    const backup = {}
+    // the programs and processors of the lesson replace the stored ones with the same name until it ends
+    const backup = storedState(localStorage)
     const install = (type, name, data) => {
       const key = `${type}.${name}`
       if (!(key in backup)) backup[key] = localStorage.getItem(key)
       localStorage.setItem(key, JSON.stringify({ ...data, name: type === 'tutorial' ? data.name : name }))
     }
-    for (const r of res.programs)   if (r.embedded) install('program', r.name, r.data)
-    for (const r of res.processors) if (r.embedded) install('processor', r.name, r.data)
+    for (const r of res.programs)   install('program', r.name, r.data)
+    for (const r of res.processors) install('processor', r.name, r.data)
     const tutorialId = res.tutorial.name
-    if (res.tutorial.embedded) install('tutorial', tutorialId, res.tutorial.data)
-    // the results of the simulations (stored and last one): the ones of before the lesson come back when it ends
-    for (const key of [...Object.keys(localStorage).filter(k => k.startsWith('results.')), 'simulationOptions', 'simResults', 'simProcess'])
-      if (!(key in backup)) backup[key] = localStorage.getItem(key)
+    install('tutorial', tutorialId, res.tutorial.data)
 
     const snapshot = {
       program:   simState.simulatedProcess?.name ?? '',
@@ -143,12 +143,13 @@
       rep:       simState.simulatedProcess?.rep ?? 1,
       settings:  { ...simState.simulationSettings },
       view:      props.activeView,
+      columns:   document.querySelector('#show-instr-operands .on')?.textContent.trim() ?? 'type',
       processorConfig: processorDraftFrom(simState.simulatedProcess),
     }
-    // the cards speak of the letters of the timeline: the detailed view (a card can ask for the
-    // compact one with the action timeline:view=compact)
-    simState.timelineView = 'detailed'
-    simState.processorFolded = false      // the cards speak of the diagram of the processor
+    // everything starts with its default value (the list: src/lessonReset.js); the cards change it
+    simState.panelsOff = true
+    await nextTick()
+    resetForLesson(simState, localStorage)
     simState.lesson = {
       id, title: lesson.title, studentId: student, idLabel: label,
       programs:   res.programs.map(r => r.name),
@@ -164,19 +165,26 @@
       logConsent: consent,
       ...(replayOf ? { replay: replayOf } : {}),
     }
+    Object.assign(simState.simulationSettings, simState.lesson.locks?.simulation ?? {})
     beginLog(lesson, simState.lesson.logConsent)
     if (consent?.improve && !replayOf) showCommentHint.value = true
     write(SESSION_KEY, { backup, snapshot })
     await nextTick()
 
     const start = lesson.start ?? {}
+    const first = start.program ?? res.programs[0].name
+    const startN = start.N ?? res.programs.find(r => r.name === first)?.data?.N ?? DEFAULT_N
     simState.reloadNonce = Date.now()             // stored versions may have been replaced
     await sleep(300)
     await runActions([
       `selectProcessor:${start.processor ?? res.processors[0].name}`,
-      `selectProgram:${start.program ?? res.programs[0].name}`,
-      ...(start.N ? [`setN:${start.N}`] : []),
+      `selectProgram:${first}`,
+      `setN:${startN}`,
+      'programView:type',
     ])
+    emit('requestSwitchPanel', 'simulationComponent')
+    simState.panelsOff = false
+    await nextTick()
     simState.lessonTutorial = { id: tutorialId, action: 'start', nonce: Date.now() }
   }
 
@@ -354,6 +362,8 @@
     clearSnapshot()                                   // the lesson restores, not its tutorial
     simState.lessonTutorial = { action: 'stop', nonce: Date.now() }
     await sleep(500)
+    simState.panelsOff = true
+    await nextTick()
     // the results stored during the lesson are removed (those of before it come back with the backup)
     for (const key of Object.keys(localStorage).filter(k => k.startsWith('results.'))) localStorage.removeItem(key)
     for (const [key, value] of Object.entries(session.backup ?? {})) {
@@ -361,24 +371,23 @@
       else localStorage.setItem(key, value)
     }
     simState.lesson = null
-    simState.lessonAllow = []
-    simState.lessonLock = []
-    simState.lessonSimulation = null
+    if (session.snapshot?.settings) Object.assign(simState.simulationSettings, session.snapshot.settings)
+    restoreAfterLesson(simState, localStorage)
     localStorage.removeItem(SESSION_KEY)
     await nextTick()
     simState.reloadNonce = Date.now()
     await sleep(300)
     const snap = session.snapshot
-    if (!snap) return
+    if (!snap) { simState.panelsOff = false; return }
     await runActions([`selectProcessor:${snap.processor}`])
     if (snap.processorConfig && processorSignature(simState.simulatedProcess) !== processorSignature(snap.processorConfig)) {
       const config = JSON.parse(JSON.stringify(snap.processorConfig))
       delete config.name
       Object.assign(simState.simulatedProcess, config)
     }
-    await runActions([`selectProgram:${snap.program}`, ...(snap.N ? [`setN:${snap.N}`] : []), `setRep:${snap.rep ?? 1}`])
-    if (snap.settings) Object.assign(simState.simulationSettings, snap.settings)
+    await runActions([`selectProgram:${snap.program}`, ...(snap.N ? [`setN:${snap.N}`] : []), `setRep:${snap.rep ?? 1}`, `programView:${snap.columns ?? 'type'}`])
     if (snap.view) emit('requestSwitchPanel', snap.view)
+    simState.panelsOff = false                        // (with everything in its place: nothing to simulate again)
   }
 
   // the part of the lesson of the card shown (tutorialComponent), and the card with its contents

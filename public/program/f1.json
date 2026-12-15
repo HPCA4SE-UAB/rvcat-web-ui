@@ -1,17 +1,75 @@
 {
   "name": "f1",
-  "description": "// jae skips the store when A[x] >= B[x]: 0.299 branch mispredictions per iteration (measured)\nvoid f1( float A[], float B[], float C[], int X, float L)\n{\n  for (int x=0; x<X; x++) {\n    if ( A[x] < B[x] )\n      C[x] = A[x];\n  }\n}",
+  "description": "void f1( float A[], float B[], float C[], int X, float L)\n{\n  for (int x=0; x<X; x++) {\n    if ( A[x] < B[x] )\n      C[x] = A[x];\n  }\n}",
+  "sourceNote": {
+    "en": "jae skips the store when A[x] >= B[x]: 0.299 branch mispredictions per iteration (measured)",
+    "es": "jae se salta el STORE cuando A[x] >= B[x]: 0,299 fallos de predicción por iteración (medidos)",
+    "ca": "jae se salta l'STORE quan A[x] >= B[x]: 0,299 errors de predicció per iteració (mesurats)"
+  },
+  "compile": "",
+  "N": null,
+  "vlen": null,
+  "rep": 1,
+  "repIndependent": true,
+  "repStrides": {},
+  "mapWidth": {},
   "declarations": [
-    {"name": "a", "role": "data", "type": "FLOAT", "size": "single"},
-    {"name": "A", "role": "array", "type": "FLOAT", "size": "single"},
-    {"name": "x", "role": "index", "type": "INT", "size": "word"},
-    {"name": "b", "role": "data", "type": "FLOAT", "size": "single"},
-    {"name": "B", "role": "array", "type": "FLOAT", "size": "single"},
-    {"name": "t", "role": "condition", "type": "INT", "size": "word"},
-    {"name": "C", "role": "array", "type": "FLOAT", "size": "single"},
-    {"name": "c", "role": "condition", "type": "INT", "size": "word"},
-    {"name": "X", "role": "read-only", "type": "INT", "size": "word"}
+    {
+      "name": "a",
+      "role": "data",
+      "type": "FLOAT",
+      "size": "single"
+    },
+    {
+      "name": "A",
+      "role": "array",
+      "type": "FLOAT",
+      "size": "single"
+    },
+    {
+      "name": "x",
+      "role": "index",
+      "type": "INT",
+      "size": "word"
+    },
+    {
+      "name": "b",
+      "role": "data",
+      "type": "FLOAT",
+      "size": "single"
+    },
+    {
+      "name": "B",
+      "role": "array",
+      "type": "FLOAT",
+      "size": "single"
+    },
+    {
+      "name": "t",
+      "role": "condition",
+      "type": "INT",
+      "size": "word"
+    },
+    {
+      "name": "C",
+      "role": "array",
+      "type": "FLOAT",
+      "size": "single"
+    },
+    {
+      "name": "c",
+      "role": "condition",
+      "type": "INT",
+      "size": "word"
+    },
+    {
+      "name": "X",
+      "role": "read-only",
+      "type": "INT",
+      "size": "word"
+    }
   ],
+  "data": null,
   "instruction_list": [
     {
       "text": "a = A[x]",
@@ -119,5 +177,6 @@
       "stride": 1,
       "lanes": 1
     }
-  ]
+  ],
+  "epilogue": []
 }

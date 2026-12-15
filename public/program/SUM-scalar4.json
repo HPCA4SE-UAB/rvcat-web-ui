@@ -1,7 +1,18 @@
 {
   "name": "SUM-scalar4",
-  "description": "// scalar, unrolled 4 times with 4 accumulators (variable expansion): 4 elements per iteration\n// gcc -Ofast -funroll-loops -fvariable-expansion-in-unroller --param max-variable-expansions-in-unroller=3\n//     --param max-unroll-times=4 -fno-tree-vectorize -march=native SUM.c -o SUM-scalar4\ndouble my_sum ( double V[], int N ) {\n  double sum=0;\n  for ( int i=0; i<N; i++ )\n     sum = sum + V[i];\n  return sum;\n}",
+  "description": "double my_sum ( double V[], int N ) {\n  double sum=0;\n  for ( int i=0; i<N; i++ )\n     sum = sum + V[i];\n  return sum;\n}",
+  "sourceNote": {
+    "en": "scalar, unrolled 4 times with 4 accumulators (variable expansion): 4 elements per iteration",
+    "es": "escalar, desenrollado 4 veces con 4 acumuladores (expansión de variables): 4 elementos por iteración",
+    "ca": "escalar, desenrotllat 4 vegades amb 4 acumuladors (expansió de variables): 4 elements per iteració"
+  },
+  "compile": "gcc -Ofast -funroll-loops -fvariable-expansion-in-unroller --param max-variable-expansions-in-unroller=3 --param max-unroll-times=4 -fno-tree-vectorize -march=native SUM.c -o SUM-scalar4",
   "N": 1000,
+  "vlen": null,
+  "rep": 1,
+  "repIndependent": true,
+  "repStrides": {},
+  "mapWidth": {},
   "declarations": [
     {
       "name": "sum0",
@@ -76,6 +87,7 @@
       "size": "word"
     }
   ],
+  "data": null,
   "instruction_list": [
     {
       "text": "t0 = V[i]",
@@ -207,5 +219,6 @@
       "constant": "",
       "stride": 4
     }
-  ]
+  ],
+  "epilogue": []
 }

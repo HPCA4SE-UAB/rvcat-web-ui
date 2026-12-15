@@ -1,19 +1,85 @@
 {
   "name": "f2-SIMD",
-  "description": "// vectorized by compiler with 4 lanes (SSE)\nvoid f2( float A[], float B[], float C[], int X, float L)\n{\n  for (int x=0; x<X; x++)\n    C[x] = A[x*2] + B[x];\n}",
+  "description": "void f2( float A[], float B[], float C[], int X, float L)\n{\n  for (int x=0; x<X; x++)\n    C[x] = A[x*2] + B[x];\n}",
+  "sourceNote": {
+    "en": "vectorized by the compiler with 4 lanes (SSE): 4 elements per iteration",
+    "es": "vectorizado por el compilador con 4 carriles (SSE): 4 elementos por iteración",
+    "ca": "vectoritzat pel compilador amb 4 carrils (SSE): 4 elements per iteració"
+  },
+  "compile": "",
+  "N": null,
   "vlen": 16,
+  "rep": 1,
+  "repIndependent": true,
+  "repStrides": {},
+  "mapWidth": {},
   "declarations": [
-    {"name": "a0", "role": "data", "type": "FLOAT", "size": "single", "lanes": 4},
-    {"name": "A", "role": "array", "type": "FLOAT", "size": "single"},
-    {"name": "x", "role": "index", "type": "INT", "size": "word"},
-    {"name": "a1", "role": "data", "type": "FLOAT", "size": "single", "lanes": 4},
-    {"name": "b", "role": "data", "type": "FLOAT", "size": "single", "lanes": 4},
-    {"name": "B", "role": "array", "type": "FLOAT", "size": "single"},
-    {"name": "a", "role": "data", "type": "FLOAT", "size": "single", "lanes": 4},
-    {"name": "C", "role": "array", "type": "FLOAT", "size": "single"},
-    {"name": "c", "role": "condition", "type": "INT", "size": "word"},
-    {"name": "X", "role": "read-only", "type": "INT", "size": "word"}
+    {
+      "name": "a0",
+      "role": "data",
+      "type": "FLOAT",
+      "size": "single",
+      "lanes": 4
+    },
+    {
+      "name": "A",
+      "role": "array",
+      "type": "FLOAT",
+      "size": "single"
+    },
+    {
+      "name": "x",
+      "role": "index",
+      "type": "INT",
+      "size": "word"
+    },
+    {
+      "name": "a1",
+      "role": "data",
+      "type": "FLOAT",
+      "size": "single",
+      "lanes": 4
+    },
+    {
+      "name": "b",
+      "role": "data",
+      "type": "FLOAT",
+      "size": "single",
+      "lanes": 4
+    },
+    {
+      "name": "B",
+      "role": "array",
+      "type": "FLOAT",
+      "size": "single"
+    },
+    {
+      "name": "a",
+      "role": "data",
+      "type": "FLOAT",
+      "size": "single",
+      "lanes": 4
+    },
+    {
+      "name": "C",
+      "role": "array",
+      "type": "FLOAT",
+      "size": "single"
+    },
+    {
+      "name": "c",
+      "role": "condition",
+      "type": "INT",
+      "size": "word"
+    },
+    {
+      "name": "X",
+      "role": "read-only",
+      "type": "INT",
+      "size": "word"
+    }
   ],
+  "data": null,
   "instruction_list": [
     {
       "text": "a0[0:3] = A[2*x:2*x+3]",
@@ -132,5 +198,6 @@
       "stride": 4,
       "lanes": 1
     }
-  ]
+  ],
+  "epilogue": []
 }

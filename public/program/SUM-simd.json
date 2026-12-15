@@ -1,8 +1,18 @@
 {
   "name": "SUM-simd",
-  "description": "// vectorized by gcc (AVX2, 4 doubles per 256-bit register): 4 elements per iteration\n// gcc -Ofast -march=native SUM.c -o SUM-simd\ndouble my_sum ( double V[], int N ) {\n  double sum=0;\n  for ( int i=0; i<N; i++ )\n     sum = sum + V[i];\n  return sum;\n}",
+  "description": "double my_sum ( double V[], int N ) {\n  double sum=0;\n  for ( int i=0; i<N; i++ )\n     sum = sum + V[i];\n  return sum;\n}",
+  "sourceNote": {
+    "en": "vectorized by gcc (AVX2: 4 doubles per 256-bit register): 4 elements per iteration",
+    "es": "vectorizado por gcc (AVX2: 4 doubles por registro de 256 bits): 4 elementos por iteración",
+    "ca": "vectoritzat per gcc (AVX2: 4 doubles per registre de 256 bits): 4 elements per iteració"
+  },
+  "compile": "gcc -Ofast -march=native SUM.c -o SUM-simd",
   "N": 1000,
   "vlen": 32,
+  "rep": 1,
+  "repIndependent": true,
+  "repStrides": {},
+  "mapWidth": {},
   "declarations": [
     {
       "name": "sum",
@@ -43,6 +53,7 @@
       "size": "word"
     }
   ],
+  "data": null,
   "instruction_list": [
     {
       "text": "t0[0:3] = V[i:i+3]",
@@ -103,5 +114,6 @@
       "constant": "",
       "stride": 4
     }
-  ]
+  ],
+  "epilogue": []
 }

@@ -15,6 +15,7 @@
   import { analyzeProgramText, deriveRowFields, fillFromText, declarationsFromAnalysis,
            declareVariable, checkDeclarations }               from '@/instructionText'
   import { programDraftFrom, isEmptyProgramDraft }           from '@/editDrafts'
+  import { completeProgram }                                from '@/resourceFields'
   import { checkProgram, enforceStructure, VECTOR_TYPES, MEMORY_TYPES,
            VECTOR_WIDTHS, vectorWidth }                       from '@/programChecks'
   import { analyzeLoop, vectorizeLoop, transformLoop }       from '@/loopTransforms'
@@ -162,6 +163,8 @@ const editedVlen = ref(null)
 const editedDescription = ref('')
 const editedSourceNote  = ref('')    // string or { en, es, ca } (programSource.js)
 const editedCompile     = ref('')
+// rows of the arrays in the map of the memory (Cache panel): kept as they are
+const editedMapWidth    = ref({})
 // initial data of an executable program: kept as they are (not edited here yet)
 const editedData        = ref(null)
 // Repetitions of the loop (calls of the function): how many, whether they are independent (they can
@@ -210,6 +213,7 @@ function loadEditedProgram() {
     editedSourceNote.value = data.sourceNote ?? ''
     editedCompile.value = typeof data.compile === 'string' ? data.compile : ''
     editedData.value = data.data && typeof data.data === 'object' ? JSON.parse(JSON.stringify(data.data)) : null
+    editedMapWidth.value = { ...(data.mapWidth ?? {}) }
     editedRep.value = Math.max(1, Math.round(Number(data.rep) || 1))
     editedRepIndependent.value = data.repIndependent !== false
     editedRepStrides.value = { ...(data.repStrides ?? {}) }
@@ -560,6 +564,7 @@ function snapshotProgram() {
     ...(editedRep.value > 1 ? { rep: editedRep.value } : {}),
     ...(editedRepIndependent.value === false ? { repIndependent: false } : {}),
     ...(Object.keys(repStridesToSave()).length ? { repStrides: repStridesToSave() } : {}),
+    ...(Object.keys(editedMapWidth.value).length ? { mapWidth: { ...editedMapWidth.value } } : {}),
     ...(editedEpilogue.value.length ? { epilogue: editedEpilogue.value.map(inst => normalizeInstruction(inst)) } : {}),
     ...(editedData.value ? { data: JSON.parse(JSON.stringify(editedData.value)) } : {}),
     instruction_list: editedProgram.value.map(inst => normalizeInstruction(inst))
@@ -643,8 +648,7 @@ function snapshotProgram() {
     nameError.value = ''
     const stored = localStorage.getItem('programTemp');
     if (stored) {
-      const data = JSON.parse(stored)
-      data.name = name
+      const data = completeProgram({ ...JSON.parse(stored), name })     // every field, also the empty ones
       saveToLocalStorage('program', name, data)
       simState.programSaved = { name, nonce: Date.now() }
       if (download) await downloadJSON(data, name, 'program')
@@ -664,6 +668,7 @@ function snapshotProgram() {
     editedSourceNote.value = ''
     editedCompile.value = ''
     editedData.value = null
+    editedMapWidth.value = {}
     editedRep.value = 1
     editedRepIndependent.value = true
     editedRepStrides.value = {}

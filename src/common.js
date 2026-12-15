@@ -289,7 +289,8 @@ export function validateProgram(program, options = {}) {
     addError(t('Program name must be a non-empty string.'))
   }
 
-  if (program.N !== undefined &&
+  // (a field can be written with its empty value: N, vlen and data are null then, see resourceFields.js)
+  if (program.N !== undefined && program.N !== null &&
       (!Number.isSafeInteger(program.N) || program.N <= 0 || program.N > MAX_LOGICAL_ELEMENT_COUNT)) {
     addError(t('Program N (algorithmic operations) must be an integer between 1 and {1}.', { 1: MAX_LOGICAL_ELEMENT_COUNT }))
   }
@@ -299,7 +300,7 @@ export function validateProgram(program, options = {}) {
   }
   sourceFieldErrors(program, t).forEach(addError)
 
-  if (program.vlen !== undefined && ![8, 16, 32, 64].includes(program.vlen)) {
+  if (program.vlen !== undefined && program.vlen !== null && ![8, 16, 32, 64].includes(program.vlen)) {
     addError(t('Program vlen (vector register width) must be 8, 16, 32 or 64 bytes.'))
   }
 
@@ -325,7 +326,7 @@ export function validateProgram(program, options = {}) {
     }
   }
 
-  if (program.data !== undefined && (!program.data || typeof program.data !== 'object' || Array.isArray(program.data)))
+  if (program.data !== undefined && program.data !== null && (typeof program.data !== 'object' || Array.isArray(program.data)))
     addError(t('Program data (initial values of an executable program) must be an object.'))
 
   if (!Array.isArray(program.instruction_list) || program.instruction_list.length === 0) {
@@ -1027,7 +1028,10 @@ async function refreshDistributionFiles(prefix, files, keys) {
           unmodified = JSON.stringify(JSON.parse(stored).instruction_list) === JSON.stringify(JSON.parse(fresh).instruction_list)
         } catch { unmodified = false }
       }
-      if (!unmodified) continue                     // changed by the user: kept
+      if (!unmodified) {                            // changed by the user: kept (the lessons use the record)
+        localStorage.setItem(recKey, fresh)
+        continue
+      }
       localStorage.setItem(`${prefix}.${name}`, fresh)
       localStorage.setItem(recKey, fresh)
       updated.push(name)

@@ -1,7 +1,18 @@
 {
   "name": "BSEARCH-pf1",
   "description": "int search ( int A[], int n, int key ) {\n  int b = 0;\n  while ( n > 1 ) {\n    int h = n / 2;\n    int t = A[b+h];\n    __builtin_prefetch(&A[b + h/2]);      // next probe if the key is in the lower half\n    __builtin_prefetch(&A[b + h + h/2]);  // next probe if it is in the upper half\n    b = (t < key) ? b+h : b;\n    n = n - h;\n  }\n  return b;\n}",
+  "sourceNote": {
+    "en": "2 software prefetches: the probes of the next iteration, one for each half (only one is right)",
+    "es": "2 prefetches por software: las consultas de la iteración siguiente, una por cada mitad (solo una es la buena)",
+    "ca": "2 prefetches per programari: les consultes de la iteració següent, una per cada meitat (només una és la bona)"
+  },
+  "compile": "gcc -O3 -march=native SEARCH.c -o BSEARCH-pf1",
   "N": 16,
+  "vlen": null,
+  "rep": 1,
+  "repIndependent": true,
+  "repStrides": {},
+  "mapWidth": {},
   "declarations": [
     {
       "name": "A",
@@ -52,6 +63,7 @@
       "size": "word"
     }
   ],
+  "data": null,
   "instruction_list": [
     {
       "text": "h = n >> 1",
@@ -175,5 +187,6 @@
       "stride": 1,
       "cLine": 3
     }
-  ]
+  ],
+  "epilogue": []
 }

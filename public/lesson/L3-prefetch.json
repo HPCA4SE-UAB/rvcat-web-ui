@@ -10,12 +10,23 @@
     "es": "<p>Una búsqueda binaria cuyos LOAD dependen unos de otros: por qué no ayudan el ROB ni el prefetcher por hardware, y qué gana y qué cuesta el prefetch por software (distancia, fill buffers, contaminación).</p>",
     "ca": "<p>Una cerca binària els LOAD de la qual depenen els uns dels altres: per què no ajuden ni el ROB ni el prefetcher per maquinari, i què guanya i què costa el prefetch per programari (distància, fill buffers, contaminació).</p>"
   },
-  "version": 10,
+  "version": 11,
   "programs": [
     {
       "name": "BSEARCH",
       "description": "int search ( int A[], int n, int key ) {\n  int b = 0;\n  while ( n > 1 ) {\n    int h = n / 2;\n    int t = A[b+h];\n    b = (t < key) ? b+h : b;\n    n = n - h;\n  }\n  return b;\n}",
+      "sourceNote": {
+        "en": "branchless binary search: the LOAD of each iteration needs b, computed from the LOAD of the previous one",
+        "es": "búsqueda binaria sin saltos: el LOAD de cada iteración necesita b, calculado a partir del LOAD de la anterior",
+        "ca": "cerca binària sense salts: el LOAD de cada iteració necessita b, calculat a partir del LOAD de l'anterior"
+      },
+      "compile": "gcc -O3 -march=native SEARCH.c -o BSEARCH",
       "N": 16,
+      "vlen": null,
+      "rep": 1,
+      "repIndependent": true,
+      "repStrides": {},
+      "mapWidth": {},
       "declarations": [
         {
           "name": "A",
@@ -72,6 +83,7 @@
           "size": "word"
         }
       ],
+      "data": null,
       "instruction_list": [
         {
           "text": "h = n >> 1",
@@ -174,17 +186,23 @@
           "cLine": 3
         }
       ],
-      "sourceNote": {
-        "en": "branchless binary search: the LOAD of each iteration needs b, computed from the LOAD of the previous one",
-        "es": "búsqueda binaria sin saltos: el LOAD de cada iteración necesita b, calculado a partir del LOAD de la anterior",
-        "ca": "cerca binària sense salts: el LOAD de cada iteració necessita b, calculat a partir del LOAD de l'anterior"
-      },
-      "compile": "gcc -O3 -march=native SEARCH.c -o BSEARCH"
+      "epilogue": []
     },
     {
       "name": "BSEARCH-pf1",
       "description": "int search ( int A[], int n, int key ) {\n  int b = 0;\n  while ( n > 1 ) {\n    int h = n / 2;\n    int t = A[b+h];\n    __builtin_prefetch(&A[b + h/2]);      // next probe if the key is in the lower half\n    __builtin_prefetch(&A[b + h + h/2]);  // next probe if it is in the upper half\n    b = (t < key) ? b+h : b;\n    n = n - h;\n  }\n  return b;\n}",
+      "sourceNote": {
+        "en": "2 software prefetches: the probes of the next iteration, one for each half (only one is right)",
+        "es": "2 prefetches por software: las consultas de la iteración siguiente, una por cada mitad (solo una es la buena)",
+        "ca": "2 prefetches per programari: les consultes de la iteració següent, una per cada meitat (només una és la bona)"
+      },
+      "compile": "gcc -O3 -march=native SEARCH.c -o BSEARCH-pf1",
       "N": 16,
+      "vlen": null,
+      "rep": 1,
+      "repIndependent": true,
+      "repStrides": {},
+      "mapWidth": {},
       "declarations": [
         {
           "name": "A",
@@ -241,6 +259,7 @@
           "size": "word"
         }
       ],
+      "data": null,
       "instruction_list": [
         {
           "text": "h = n >> 1",
@@ -377,17 +396,23 @@
           "cLine": 3
         }
       ],
-      "sourceNote": {
-        "en": "2 software prefetches: the probes of the next iteration, one for each half (only one is right)",
-        "es": "2 prefetches por software: las consultas de la iteración siguiente, una por cada mitad (solo una es la buena)",
-        "ca": "2 prefetches per programari: les consultes de la iteració següent, una per cada meitat (només una és la bona)"
-      },
-      "compile": "gcc -O3 -march=native SEARCH.c -o BSEARCH-pf1"
+      "epilogue": []
     },
     {
       "name": "BSEARCH-pf2",
       "description": "int search ( int A[], int n, int key ) {\n  int b = 0;\n  while ( n > 1 ) {\n    int h = n / 2;\n    int t = A[b+h];\n    __builtin_prefetch(&A[b + h/4]);          // the probes 2 iterations later:\n    __builtin_prefetch(&A[b + h/2 + h/4]);    // one for each of the 4 paths\n    __builtin_prefetch(&A[b + h + h/4]);\n    __builtin_prefetch(&A[b + h + h/2 + h/4]);\n    b = (t < key) ? b+h : b;\n    n = n - h;\n  }\n  return b;\n}",
+      "sourceNote": {
+        "en": "4 software prefetches: the probes 2 iterations later, one for each of the 4 paths (only one is right)",
+        "es": "4 prefetches por software: las consultas 2 iteraciones después, una por cada uno de los 4 caminos (solo una es la buena)",
+        "ca": "4 prefetches per programari: les consultes 2 iteracions després, una per cada un dels 4 camins (només una és la bona)"
+      },
+      "compile": "gcc -O3 -march=native SEARCH.c -o BSEARCH-pf2",
       "N": 16,
+      "vlen": null,
+      "rep": 1,
+      "repIndependent": true,
+      "repStrides": {},
+      "mapWidth": {},
       "declarations": [
         {
           "name": "A",
@@ -444,6 +469,7 @@
           "size": "word"
         }
       ],
+      "data": null,
       "instruction_list": [
         {
           "text": "h = n >> 1",
@@ -614,17 +640,26 @@
           "cLine": 3
         }
       ],
-      "sourceNote": {
-        "en": "4 software prefetches: the probes 2 iterations later, one for each of the 4 paths (only one is right)",
-        "es": "4 prefetches por software: las consultas 2 iteraciones después, una por cada uno de los 4 caminos (solo una es la buena)",
-        "ca": "4 prefetches per programari: les consultes 2 iteracions després, una per cada un dels 4 camins (només una és la bona)"
-      },
-      "compile": "gcc -O3 -march=native SEARCH.c -o BSEARCH-pf2"
+      "epilogue": []
     },
     {
       "name": "BSEARCH20",
       "description": "int search20 ( int A[], int n0, int IN[], int OUT[], int M ) {\n  int i = 0, key = IN[0];\n  do {                            // outer loop: Rep = M = 20 in RVCAT\n    int b = 0, n = n0;\n    while ( n > 1 ) {\n      int h = n / 2;\n      int t = A[b+h];\n      b = (t < key) ? b+h : b;\n      n = n - h;\n    }\n    OUT[i] = b;                   // the position of the key\n    i = i + 1;\n    key = IN[i];                  // the next key\n  } while ( i != M );\n}",
+      "sourceNote": {
+        "en": "20 searches: the keys come from IN, and each position is written in OUT; the outer loop is simulated with Rep = 20; branchless binary search: the LOAD of each iteration needs b, computed from the LOAD of the previous one",
+        "es": "20 búsquedas: las claves vienen de IN, y cada posición se escribe en OUT; el bucle externo se simula con Rep = 20; búsqueda binaria sin saltos: el LOAD de cada iteración necesita b, calculado a partir del LOAD de la anterior",
+        "ca": "20 cerques: les claus vénen d'IN, i cada posició s'escriu a OUT; el bucle extern se simula amb Rep = 20; cerca binària sense salts: el LOAD de cada iteració necessita b, calculat a partir del LOAD de l'anterior"
+      },
+      "compile": "gcc -O3 -march=native SEARCH20.c -o BSEARCH20",
       "N": 16,
+      "vlen": null,
+      "rep": 20,
+      "repIndependent": true,
+      "repStrides": {
+        "IN": 1,
+        "OUT": 1
+      },
+      "mapWidth": {},
       "declarations": [
         {
           "name": "A",
@@ -711,6 +746,7 @@
           "size": "word"
         }
       ],
+      "data": null,
       "instruction_list": [
         {
           "text": "h = n >> 1",
@@ -813,12 +849,6 @@
           "cLine": 5
         }
       ],
-      "sourceNote": {
-        "en": "20 searches: the keys come from IN, and each position is written in OUT; the outer loop is simulated with Rep = 20; branchless binary search: the LOAD of each iteration needs b, computed from the LOAD of the previous one",
-        "es": "20 búsquedas: las claves vienen de IN, y cada posición se escribe en OUT; el bucle externo se simula con Rep = 20; búsqueda binaria sin saltos: el LOAD de cada iteración necesita b, calculado a partir del LOAD de la anterior",
-        "ca": "20 cerques: les claus vénen d'IN, i cada posició s'escriu a OUT; el bucle extern se simula amb Rep = 20; cerca binària sense salts: el LOAD de cada iteració necessita b, calculat a partir del LOAD de l'anterior"
-      },
-      "compile": "gcc -O3 -march=native SEARCH20.c -o BSEARCH20",
       "epilogue": [
         {
           "text": "OUT[i] = b",
@@ -909,17 +939,26 @@
           "stride": 1,
           "cLine": 14
         }
-      ],
-      "repStrides": {
-        "IN": 1,
-        "OUT": 1
-      },
-      "rep": 20
+      ]
     },
     {
       "name": "BSEARCH20-pf1",
       "description": "int search20 ( int A[], int n0, int IN[], int OUT[], int M ) {\n  int i = 0, key = IN[0];\n  do {                            // outer loop: Rep = M = 20 in RVCAT\n    int b = 0, n = n0;\n    while ( n > 1 ) {\n      int h = n / 2;\n      int t = A[b+h];\n      __builtin_prefetch(&A[b + h/2]);      // next probe if the key is in the lower half\n      __builtin_prefetch(&A[b + h + h/2]);  // next probe if it is in the upper half\n      b = (t < key) ? b+h : b;\n      n = n - h;\n    }\n    OUT[i] = b;                   // the position of the key\n    i = i + 1;\n    key = IN[i];                  // the next key\n  } while ( i != M );\n}",
+      "sourceNote": {
+        "en": "20 searches: the keys come from IN, and each position is written in OUT; the outer loop is simulated with Rep = 20; 2 software prefetches: the probes of the next iteration, one for each half (only one is right)",
+        "es": "20 búsquedas: las claves vienen de IN, y cada posición se escribe en OUT; el bucle externo se simula con Rep = 20; 2 prefetches por software: las consultas de la iteración siguiente, una por cada mitad (solo una es la buena)",
+        "ca": "20 cerques: les claus vénen d'IN, i cada posició s'escriu a OUT; el bucle extern se simula amb Rep = 20; 2 prefetches per programari: les consultes de la iteració següent, una per cada meitat (només una és la bona)"
+      },
+      "compile": "gcc -O3 -march=native SEARCH20.c -o BSEARCH20-pf1",
       "N": 16,
+      "vlen": null,
+      "rep": 20,
+      "repIndependent": true,
+      "repStrides": {
+        "IN": 1,
+        "OUT": 1
+      },
+      "mapWidth": {},
       "declarations": [
         {
           "name": "A",
@@ -1006,6 +1045,7 @@
           "size": "word"
         }
       ],
+      "data": null,
       "instruction_list": [
         {
           "text": "h = n >> 1",
@@ -1142,12 +1182,6 @@
           "cLine": 5
         }
       ],
-      "sourceNote": {
-        "en": "20 searches: the keys come from IN, and each position is written in OUT; the outer loop is simulated with Rep = 20; 2 software prefetches: the probes of the next iteration, one for each half (only one is right)",
-        "es": "20 búsquedas: las claves vienen de IN, y cada posición se escribe en OUT; el bucle externo se simula con Rep = 20; 2 prefetches por software: las consultas de la iteración siguiente, una por cada mitad (solo una es la buena)",
-        "ca": "20 cerques: les claus vénen d'IN, i cada posició s'escriu a OUT; el bucle extern se simula amb Rep = 20; 2 prefetches per programari: les consultes de la iteració següent, una per cada meitat (només una és la bona)"
-      },
-      "compile": "gcc -O3 -march=native SEARCH20.c -o BSEARCH20-pf1",
       "epilogue": [
         {
           "text": "OUT[i] = b",
@@ -1238,17 +1272,26 @@
           "stride": 1,
           "cLine": 16
         }
-      ],
-      "repStrides": {
-        "IN": 1,
-        "OUT": 1
-      },
-      "rep": 20
+      ]
     },
     {
       "name": "BSEARCH20-pf2",
       "description": "int search20 ( int A[], int n0, int IN[], int OUT[], int M ) {\n  int i = 0, key = IN[0];\n  do {                            // outer loop: Rep = M = 20 in RVCAT\n    int b = 0, n = n0;\n    while ( n > 1 ) {\n      int h = n / 2;\n      int t = A[b+h];\n      __builtin_prefetch(&A[b + h/4]);          // the probes 2 iterations later:\n      __builtin_prefetch(&A[b + h/2 + h/4]);    // one for each of the 4 paths\n      __builtin_prefetch(&A[b + h + h/4]);\n      __builtin_prefetch(&A[b + h + h/2 + h/4]);\n      b = (t < key) ? b+h : b;\n      n = n - h;\n    }\n    OUT[i] = b;                   // the position of the key\n    i = i + 1;\n    key = IN[i];                  // the next key\n  } while ( i != M );\n}",
+      "sourceNote": {
+        "en": "20 searches: the keys come from IN, and each position is written in OUT; the outer loop is simulated with Rep = 20; 4 software prefetches: the probes 2 iterations later, one for each of the 4 paths (only one is right)",
+        "es": "20 búsquedas: las claves vienen de IN, y cada posición se escribe en OUT; el bucle externo se simula con Rep = 20; 4 prefetches por software: las consultas 2 iteraciones después, una por cada uno de los 4 caminos (solo una es la buena)",
+        "ca": "20 cerques: les claus vénen d'IN, i cada posició s'escriu a OUT; el bucle extern se simula amb Rep = 20; 4 prefetches per programari: les consultes 2 iteracions després, una per cada un dels 4 camins (només una és la bona)"
+      },
+      "compile": "gcc -O3 -march=native SEARCH20.c -o BSEARCH20-pf2",
       "N": 16,
+      "vlen": null,
+      "rep": 20,
+      "repIndependent": true,
+      "repStrides": {
+        "IN": 1,
+        "OUT": 1
+      },
+      "mapWidth": {},
       "declarations": [
         {
           "name": "A",
@@ -1335,6 +1378,7 @@
           "size": "word"
         }
       ],
+      "data": null,
       "instruction_list": [
         {
           "text": "h = n >> 1",
@@ -1505,12 +1549,6 @@
           "cLine": 5
         }
       ],
-      "sourceNote": {
-        "en": "20 searches: the keys come from IN, and each position is written in OUT; the outer loop is simulated with Rep = 20; 4 software prefetches: the probes 2 iterations later, one for each of the 4 paths (only one is right)",
-        "es": "20 búsquedas: las claves vienen de IN, y cada posición se escribe en OUT; el bucle externo se simula con Rep = 20; 4 prefetches por software: las consultas 2 iteraciones después, una por cada uno de los 4 caminos (solo una es la buena)",
-        "ca": "20 cerques: les claus vénen d'IN, i cada posició s'escriu a OUT; el bucle extern se simula amb Rep = 20; 4 prefetches per programari: les consultes 2 iteracions després, una per cada un dels 4 camins (només una és la bona)"
-      },
-      "compile": "gcc -O3 -march=native SEARCH20.c -o BSEARCH20-pf2",
       "epilogue": [
         {
           "text": "OUT[i] = b",
@@ -1601,12 +1639,7 @@
           "stride": 1,
           "cLine": 18
         }
-      ],
-      "repStrides": {
-        "IN": 1,
-        "OUT": 1
-      },
-      "rep": 20
+      ]
     }
   ],
   "processors": [

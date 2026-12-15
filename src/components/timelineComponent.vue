@@ -11,6 +11,7 @@
     validateProgram,
     repetitionFields, executionFields
   } from '@/common'
+  import { readsText, resultText, stepText } from '@/values'
   import {
     computeCriticalCycles,
     computeCriticalSteps,
@@ -3010,6 +3011,21 @@
     }
   }
 
+  // ---- The values of an executable program: what the instruction of a row reads and gives ----
+  const valuesOf = (row) => timeline.value?.values?.[row] ?? null
+  const valueTypes = () => [timeline.value?.value_types ?? {}, timeline.value?.array_types ?? {}]
+  const branchTexts = () => ({ taken: t('the branch is taken'), notTaken: t('the branch is not taken') })
+  const rowReads  = (row) => readsText(valuesOf(row), valueTypes()[0])
+  const rowResult = (row) => resultText(valuesOf(row), ...valueTypes(), branchTexts())
+  const rowValues = (row) => stepText(valuesOf(row), ...valueTypes(), branchTexts())
+  // the ones of a cell, for the status line: what it reads when it starts to execute, its result when it
+  // is written, and both in the first column
+  function cellValues(cell) {
+    if (cell.colIdx < 0) return rowValues(cell.rowIdx)
+    if (cell.char === 'E' && execCycleOf(cell) === 1) return rowReads(cell.rowIdx)
+    return cell.char === 'W' ? rowResult(cell.rowIdx) : ''
+  }
+
   // ---- Texts: a line for the status bar, and the explanation of the panel of details ----
   const rowName = (row) => {
     const h = interactiveCells.find(c => c.rowIdx === row && c.colIdx === -1)
@@ -3150,6 +3166,8 @@
     }
     const header = interactiveCells.find(c => c.rowIdx === cell.rowIdx && c.colIdx === -1) ?? cell
     const lines = []
+    const values = rowValues(cell.rowIdx)
+    if (values) lines.push([{ text: t('Values:') + ' ', kind: 'perf' }, { text: values, kind: 'instr' }])
     const d = cell.waitDetail
     if (cell.char === '.' && d?.reason === 'data')
       for (const r of new Set(d.dependencies ?? []))
@@ -3197,7 +3215,7 @@
         .filter(Boolean).join(STATUS_SEPARATOR)
     const parts = String(h.state).split(' · ')
     if (c && !c.cellType && c.rowIdx >= 0)
-      parts.unshift(isCompact() ? (c.instructionText ?? instrAt(c.instrIdx)?.text ?? '') : instrId(c.rowIdx))
+      parts.unshift(isCompact() ? (c.instructionText ?? instrAt(c.instrIdx)?.text ?? '') : instrId(c.rowIdx), cellValues(c))
     return parts.filter(Boolean).join(STATUS_SEPARATOR)
   })
 

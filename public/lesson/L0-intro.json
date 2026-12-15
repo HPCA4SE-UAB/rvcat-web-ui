@@ -2,14 +2,14 @@
   "lesson": "L0-intro",
   "title": {"en": "Lesson 0: how a processor runs a loop", "es": "Lección 0: cómo ejecuta un procesador un bucle", "ca": "Lliçó 0: com executa un processador un bucle"},
   "description": {"en": "<p>A short guided tour of RVCAT with one example, a loop that adds all the elements of two vectors (<b>vector summation</b>):<br>from the C code to machine instructions, latency, overlapped execution, dependences and performance bounds.</p><p>Three parts, 40 to 60 minutes in all; optional cards go deeper.</p>", "es": "<p>Un recorrido guiado y breve por RVCAT con un ejemplo, un bucle que suma todos los elementos de dos vectores (<b>suma de vectores</b>):<br>del código C a las instrucciones máquina, la latencia, la ejecución solapada, las dependencias y las cotas de rendimiento.</p><p>Tres partes, entre 40 y 60 minutos en total; las tarjetas opcionales profundizan más.</p>", "ca": "<p>Un recorregut guiat i breu per RVCAT amb un exemple, un bucle que suma tots els elements de dos vectors (<b>suma de vectors</b>):<br>del codi C a les instruccions màquina, la latència, l'execució solapada, les dependències i les cotes de rendiment.</p><p>Tres parts, entre 40 i 60 minuts en total; les targetes opcionals aprofundeixen més.</p>"},
-  "version": 18,
+  "version": 19,
   "intro": false,
   "programs": ["Base", "V1", "V2"],
   "processors": [
     {
       "name": "L0-CPU",
       "dispatch": 4, "retire": 4, "ROBsize": 100, "bPenalty": 5,
-      "nBlocks": 0, "blkSize": 64, "mPenalty": 10, "mIssueTime": 1, "nFillBuffers": 2, "nWriteBuffers": 2, "rThru": 1, "nStoreBuffers": 16,
+      "nBlocks": 0, "blkSize": 64, "mPenalty": 10, "mIssueTime": 1, "nFillBuffers": 2, "nWriteBuffers": 2, "rThru": 1, "nStoreBuffers": 16, "prefetchDistance": 0,
       "latencies": { "INT": 1, "BRANCH": 1, "FLOAT": 2, "MEM": 4, "MEM.LOAD": 4, "MEM.STORE": 1,
                      "VINT": 1, "VFLOAT": 2, "VMEM": 4, "VMEM.LOAD": 4, "VMEM.STORE": 1 },
       "ports": {

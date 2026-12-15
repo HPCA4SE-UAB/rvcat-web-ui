@@ -1,21 +1,99 @@
 {
   "name": "f2-AVX",
-  "description": "// vectorized by compiler with 8 lanes (AVX2, -march=native)\nvoid f2( float A[], float B[], float C[], int X, float L)\n{\n  for (int x=0; x<X; x++)\n    C[x] = A[x*2] + B[x];\n}",
+  "description": "void f2( float A[], float B[], float C[], int X, float L)\n{\n  for (int x=0; x<X; x++)\n    C[x] = A[x*2] + B[x];\n}",
+  "sourceNote": {
+    "en": "vectorized by the compiler with 8 lanes (AVX2, -march=native): 8 elements per iteration",
+    "es": "vectorizado por el compilador con 8 carriles (AVX2, -march=native): 8 elementos por iteración",
+    "ca": "vectoritzat pel compilador amb 8 carrils (AVX2, -march=native): 8 elements per iteració"
+  },
+  "compile": "",
+  "N": null,
   "vlen": 32,
+  "rep": 1,
+  "repIndependent": true,
+  "repStrides": {},
+  "mapWidth": {},
   "declarations": [
-    {"name": "a0", "role": "data", "type": "FLOAT", "size": "single", "lanes": 8},
-    {"name": "A", "role": "array", "type": "FLOAT", "size": "single"},
-    {"name": "x", "role": "index", "type": "INT", "size": "word"},
-    {"name": "p0", "role": "data", "type": "FLOAT", "size": "single", "lanes": 8},
-    {"name": "a1", "role": "data", "type": "FLOAT", "size": "single", "lanes": 8},
-    {"name": "p1", "role": "data", "type": "FLOAT", "size": "single", "lanes": 8},
-    {"name": "p", "role": "data", "type": "FLOAT", "size": "single", "lanes": 8},
-    {"name": "b", "role": "data", "type": "FLOAT", "size": "single", "lanes": 8},
-    {"name": "B", "role": "array", "type": "FLOAT", "size": "single"},
-    {"name": "C", "role": "array", "type": "FLOAT", "size": "single"},
-    {"name": "c", "role": "condition", "type": "INT", "size": "word"},
-    {"name": "X", "role": "read-only", "type": "INT", "size": "word"}
+    {
+      "name": "a0",
+      "role": "data",
+      "type": "FLOAT",
+      "size": "single",
+      "lanes": 8
+    },
+    {
+      "name": "A",
+      "role": "array",
+      "type": "FLOAT",
+      "size": "single"
+    },
+    {
+      "name": "x",
+      "role": "index",
+      "type": "INT",
+      "size": "word"
+    },
+    {
+      "name": "p0",
+      "role": "data",
+      "type": "FLOAT",
+      "size": "single",
+      "lanes": 8
+    },
+    {
+      "name": "a1",
+      "role": "data",
+      "type": "FLOAT",
+      "size": "single",
+      "lanes": 8
+    },
+    {
+      "name": "p1",
+      "role": "data",
+      "type": "FLOAT",
+      "size": "single",
+      "lanes": 8
+    },
+    {
+      "name": "p",
+      "role": "data",
+      "type": "FLOAT",
+      "size": "single",
+      "lanes": 8
+    },
+    {
+      "name": "b",
+      "role": "data",
+      "type": "FLOAT",
+      "size": "single",
+      "lanes": 8
+    },
+    {
+      "name": "B",
+      "role": "array",
+      "type": "FLOAT",
+      "size": "single"
+    },
+    {
+      "name": "C",
+      "role": "array",
+      "type": "FLOAT",
+      "size": "single"
+    },
+    {
+      "name": "c",
+      "role": "condition",
+      "type": "INT",
+      "size": "word"
+    },
+    {
+      "name": "X",
+      "role": "read-only",
+      "type": "INT",
+      "size": "word"
+    }
   ],
+  "data": null,
   "instruction_list": [
     {
       "text": "a0[0:7] = A[2*x:2*x+7]",
@@ -160,5 +238,6 @@
       "stride": 8,
       "lanes": 1
     }
-  ]
+  ],
+  "epilogue": []
 }

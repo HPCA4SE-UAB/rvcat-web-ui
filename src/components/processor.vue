@@ -7,6 +7,7 @@
   import { uploadJSON, downloadJSON, saveToLocalStorage, removeFromLocalStorage, initResource,
            resourceUsage }                                                              from '@/common'
   import { processorDraftFrom, processorSignature }                                     from '@/editDrafts'
+  import { PROCESSOR_DEFAULTS }                                                         from '@/resourceFields'
   import { uiLocked }                                                                   from '@/authorMode'
 
   const simState = inject('simulationState');
@@ -167,7 +168,11 @@
     }
   }
 
+  // Every field of the processor is written: the ones that the file does not have get their default
+  // value, not the one of the previous processor
   function normalizeCacheSettings(data) {
+    for (const [key, value] of Object.entries(PROCESSOR_DEFAULTS))
+      if (key !== 'mPenalty' && (data[key] === undefined || data[key] === null)) data[key] = JSON.parse(JSON.stringify(value))
     if (!Number.isInteger(data.mIssueTime) || data.mIssueTime < 1 || data.mIssueTime > 99)
       data.mIssueTime = 1
     if (!Number.isInteger(data.mPenalty) || data.mPenalty < 1 || data.mPenalty > 99)

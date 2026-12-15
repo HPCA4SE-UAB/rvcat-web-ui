@@ -1,15 +1,65 @@
 {
   "name": "BaseSIMD",
-  "description": "// vectorized by compiler with 4 lanes (SSE)\nfloat Base(float V[], float W[], int N)\n{\n  float sum = 0;\n  for (int i=0; i<N; i++) {\n    sum = sum + V[i] + W[i];\n  }\n  return sum;\n}",
+  "description": "float Base(float V[], float W[], int N)\n{\n  float sum = 0;\n  for (int i=0; i<N; i++) {\n    sum = sum + V[i] + W[i];\n  }\n  return sum;\n}",
+  "sourceNote": {
+    "en": "vectorized by the compiler with 4 lanes (SSE): 4 elements per iteration",
+    "es": "vectorizado por el compilador con 4 carriles (SSE): 4 elementos por iteración",
+    "ca": "vectoritzat pel compilador amb 4 carrils (SSE): 4 elements per iteració"
+  },
+  "compile": "",
+  "N": null,
+  "vlen": 16,
+  "rep": 1,
+  "repIndependent": true,
+  "repStrides": {},
+  "mapWidth": {},
   "declarations": [
-    {"name": "tmp", "role": "data", "type": "FLOAT", "size": "single", "lanes": 4},
-    {"name": "V", "role": "array", "type": "FLOAT", "size": "single"},
-    {"name": "i", "role": "index", "type": "INT", "size": "word"},
-    {"name": "sum", "role": "data", "type": "FLOAT", "size": "single", "lanes": 4},
-    {"name": "W", "role": "array", "type": "FLOAT", "size": "single"},
-    {"name": "c", "role": "condition", "type": "INT", "size": "word"},
-    {"name": "N", "role": "read-only", "type": "INT", "size": "word"}
+    {
+      "name": "tmp",
+      "role": "data",
+      "type": "FLOAT",
+      "size": "single",
+      "lanes": 4
+    },
+    {
+      "name": "V",
+      "role": "array",
+      "type": "FLOAT",
+      "size": "single"
+    },
+    {
+      "name": "i",
+      "role": "index",
+      "type": "INT",
+      "size": "word"
+    },
+    {
+      "name": "sum",
+      "role": "data",
+      "type": "FLOAT",
+      "size": "single",
+      "lanes": 4
+    },
+    {
+      "name": "W",
+      "role": "array",
+      "type": "FLOAT",
+      "size": "single"
+    },
+    {
+      "name": "c",
+      "role": "condition",
+      "type": "INT",
+      "size": "word"
+    },
+    {
+      "name": "N",
+      "role": "read-only",
+      "type": "INT",
+      "size": "word"
+    }
   ],
+  "data": null,
   "instruction_list": [
     {
       "text": "tmp[0:3] = V[i:i+3]",
@@ -95,5 +145,6 @@
       "constant": "",
       "stride": 4
     }
-  ]
+  ],
+  "epilogue": []
 }

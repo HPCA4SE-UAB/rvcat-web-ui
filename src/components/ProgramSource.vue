@@ -4,7 +4,7 @@
   // into this program (sourceNote) and the command (compile). Pointing a line of the source marks the
   // instructions that implement it, and pointing an instruction marks its lines (src/programSource.js)
   import { t, localized } from '@/i18n'
-  import { computed, ref, watch } from 'vue'
+  import { computed, inject, ref, watch } from 'vue'
   import { summaryLines, linkedLines } from '@/programSource'
 
   const props = defineProps({
@@ -15,9 +15,13 @@
 
   const STORAGE_KEY = 'programSourceOpen'
   const open = ref(false)
-  try { open.value = localStorage.getItem(STORAGE_KEY) === '1' } catch { /* closed */ }
+  const load = () => { try { open.value = localStorage.getItem(STORAGE_KEY) === '1' } catch { /* closed */ } }
+  load()
   watch(open, (v) => { try { localStorage.setItem(STORAGE_KEY, v ? '1' : '0') } catch { /* not kept */ } })
   const showCompile = ref(false)
+  // a lesson starts or ends: the stored value (none: closed)
+  const simState = inject('simulationState', null)
+  watch(() => simState?.panelNonce, () => { load(); showCompile.value = false })
 
   const code    = computed(() => String(props.process?.description ?? ''))
   const lines   = computed(() => code.value.replace(/\s+$/, '').split('\n'))

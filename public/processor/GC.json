@@ -12,6 +12,7 @@
   "nStoreBuffers": 114,
   "nWriteBuffers": 16,
   "rThru": 2,
+  "prefetchDistance": 0,
   "latencies": {
     "INT": 1,
     "INT.ARITH": 1,

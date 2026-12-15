@@ -1,19 +1,93 @@
 {
   "name": "example",
+  "description": "",
+  "sourceNote": {
+    "en": "example with several data dependences between iterations; it has no source code",
+    "es": "ejemplo con varias dependencias de datos entre iteraciones; no tiene código fuente",
+    "ca": "exemple amb diverses dependències de dades entre iteracions; no té codi font"
+  },
+  "compile": "",
+  "N": null,
+  "vlen": null,
+  "rep": 1,
+  "repIndependent": true,
+  "repStrides": {},
+  "mapWidth": {},
   "declarations": [
-    {"name": "t1", "role": "data", "type": "FLOAT", "size": "double"},
-    {"name": "t7", "role": "read-only", "type": "FLOAT", "size": "double"},
-    {"name": "t0", "role": "data", "type": "FLOAT", "size": "double"},
-    {"name": "t5", "role": "read-only", "type": "FLOAT", "size": "double"},
-    {"name": "t2", "role": "data", "type": "FLOAT", "size": "double"},
-    {"name": "A", "role": "array", "type": "FLOAT", "size": "double"},
-    {"name": "x", "role": "index", "type": "INT", "size": "word"},
-    {"name": "t3", "role": "data", "type": "FLOAT", "size": "double"},
-    {"name": "t4", "role": "read-only", "type": "FLOAT", "size": "double"},
-    {"name": "c", "role": "condition", "type": "INT", "size": "word"},
-    {"name": "N", "role": "read-only", "type": "INT", "size": "word"},
-    {"name": "B", "role": "array", "type": "FLOAT", "size": "double"}
+    {
+      "name": "t1",
+      "role": "data",
+      "type": "FLOAT",
+      "size": "double"
+    },
+    {
+      "name": "t7",
+      "role": "read-only",
+      "type": "FLOAT",
+      "size": "double"
+    },
+    {
+      "name": "t0",
+      "role": "data",
+      "type": "FLOAT",
+      "size": "double"
+    },
+    {
+      "name": "t5",
+      "role": "read-only",
+      "type": "FLOAT",
+      "size": "double"
+    },
+    {
+      "name": "t2",
+      "role": "data",
+      "type": "FLOAT",
+      "size": "double"
+    },
+    {
+      "name": "A",
+      "role": "array",
+      "type": "FLOAT",
+      "size": "double"
+    },
+    {
+      "name": "x",
+      "role": "index",
+      "type": "INT",
+      "size": "word"
+    },
+    {
+      "name": "t3",
+      "role": "data",
+      "type": "FLOAT",
+      "size": "double"
+    },
+    {
+      "name": "t4",
+      "role": "read-only",
+      "type": "FLOAT",
+      "size": "double"
+    },
+    {
+      "name": "c",
+      "role": "condition",
+      "type": "INT",
+      "size": "word"
+    },
+    {
+      "name": "N",
+      "role": "read-only",
+      "type": "INT",
+      "size": "word"
+    },
+    {
+      "name": "B",
+      "role": "array",
+      "type": "FLOAT",
+      "size": "double"
+    }
   ],
+  "data": null,
   "instruction_list": [
     {
       "text": "t1 = t7 * t0",
@@ -158,5 +232,6 @@
       "stride": 1,
       "lanes": 1
     }
-  ]
+  ],
+  "epilogue": []
 }

@@ -1,7 +1,18 @@
 {
   "name": "SUM-scalar",
-  "description": "// scalar, unrolled 2 times by gcc: 2 elements per iteration, one accumulator sum\n// gcc -Ofast -fno-tree-vectorize -march=native SUM.c -o SUM-scalar\ndouble my_sum ( double V[], int N ) {\n  double sum=0;\n  for ( int i=0; i<N; i++ )\n     sum = sum + V[i];\n  return sum;\n}",
+  "description": "double my_sum ( double V[], int N ) {\n  double sum=0;\n  for ( int i=0; i<N; i++ )\n     sum = sum + V[i];\n  return sum;\n}",
+  "sourceNote": {
+    "en": "scalar, unrolled 2 times by gcc: 2 elements per iteration, one accumulator (sum)",
+    "es": "escalar, desenrollado 2 veces por gcc: 2 elementos por iteración y un solo acumulador (sum)",
+    "ca": "escalar, desenrotllat 2 vegades per gcc: 2 elements per iteració i un sol acumulador (sum)"
+  },
+  "compile": "gcc -Ofast -fno-tree-vectorize -march=native SUM.c -o SUM-scalar",
   "N": 1000,
+  "vlen": null,
+  "rep": 1,
+  "repIndependent": true,
+  "repStrides": {},
+  "mapWidth": {},
   "declarations": [
     {
       "name": "sum",
@@ -46,6 +57,7 @@
       "size": "word"
     }
   ],
+  "data": null,
   "instruction_list": [
     {
       "text": "t0 = V[i]",
@@ -129,5 +141,6 @@
       "constant": "",
       "stride": 2
     }
-  ]
+  ],
+  "epilogue": []
 }
