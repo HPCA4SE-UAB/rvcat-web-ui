@@ -26,6 +26,8 @@
   const { getTimeline }     = useRVCAT_Api()
   const { registerHandler } = inject('worker')
   import { blockText } from '@/cacheTrace'
+  import { setGuideTargets } from '@/guideTargets'
+  import { unionRect } from '@/cardGuide'
   import { record as logRecord } from '@/lessonLog'
   const simState            = inject('simulationState')
   // the name of a block with its addresses: B6 (384–447)
@@ -2688,6 +2690,35 @@
   // the instruction numbers (static) of some rows
   const instrIdxOfRows = (rows) => [...new Set(rows.map(r => interactiveCells.find(c => c.rowIdx === r && c.colIdx === -1)?.instrIdx)
                                                    .filter(i => i !== undefined))]
+
+  // The rectangles of the window that the guide of a card lights (src/guideTargets.js)
+  function guideRects({ row, cycle, critical }) {
+    const canvas = timelineCanvas.value?.getBoundingClientRect()
+    if (!canvas) return []
+    const onScreen = (c) => {
+      const label = c.colIdx === -1
+      const x = label ? c.x : c.x - view.scrollX + (view.gap ?? 0), y = c.y - view.scrollY - view.worldTopH + view.topH
+      const w = c.width ?? cellW
+      if (y < view.topH - 1 || y + cellH > view.h + 1 || x + w > view.w + 1 || (!label && x < view.leftW - 1)) return null
+      return { x: canvas.left + x, y: canvas.top + y, w, h: cellH }
+    }
+    const cells = (keep) => interactiveCells.filter(c => !c.cellType && keep(c)).map(onScreen).filter(Boolean)
+    if (row !== undefined) return [unionRect(cells(c => c.rowIdx === row))].filter(Boolean)
+    if (cycle !== undefined) {
+      const r = unionRect(cells(c => c.colIdx === cycle))
+      return r ? [{ ...r, y: canvas.top, h: r.y + r.h - canvas.top }] : []
+    }
+    if (!critical) return []
+    const rows = new Map()                 // the cells of each row, together
+    for (const c of interactiveCells) {
+      if (c.cellType || c.colIdx === -1 || !c.critical || c.char !== critical) continue
+      const r = onScreen(c)
+      if (r) rows.set(c.rowIdx, [...(rows.get(c.rowIdx) ?? []), r])
+    }
+    return [...rows.values()].map(unionRect)
+  }
+  onMounted(() => setGuideTargets('timeline', guideRects))
+  onUnmounted(() => setGuideTargets('timeline', null))
 
   function cellAtEvent(e) {
     const rect = timelineCanvas.value.getBoundingClientRect()

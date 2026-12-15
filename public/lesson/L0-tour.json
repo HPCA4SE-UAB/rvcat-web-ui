@@ -1,16 +1,16 @@
 {
     "lesson": "L0-tour",
     "title": {
-        "en": "A first look: RVCAT in 4 minutes",
-        "es": "Un primer vistazo: RVCAT en 4 minutos",
-        "ca": "Un primer cop d'ull: RVCAT en 4 minuts"
+        "en": "A first look: RVCAT in 6 minutes",
+        "es": "Un primer vistazo: RVCAT en 6 minutos",
+        "ca": "Un primer cop d'ull: RVCAT en 6 minuts"
     },
     "description": {
         "en": "<p>Seven quick experiments: you predict with one click, the simulator answers. The questions that the lessons answer.</p>",
         "es": "<p>Siete experimentos rápidos: tú predices con un clic, el simulador responde. Las preguntas que responden las lecciones.</p>",
         "ca": "<p>Set experiments ràpids: tu predius amb un clic, el simulador respon. Les preguntes que responen les lliçons.</p>"
     },
-    "version": 3,
+    "version": 4,
     "intro": true,
     "programs": [
         "Base",
@@ -1199,9 +1199,9 @@
     "tutorial": {
         "id": "L0-tour",
         "name": {
-            "en": "RVCAT in 4 minutes",
-            "es": "RVCAT en 4 minutos",
-            "ca": "RVCAT en 4 minuts"
+            "en": "RVCAT in 6 minutes",
+            "es": "RVCAT en 6 minutos",
+            "ca": "RVCAT en 6 minuts"
         },
         "description": {
             "en": "A first look",
@@ -1213,14 +1213,11 @@
             {
                 "id": "welcome",
                 "type": "step",
-                "style": "big",
-                "focus": true,
-                "position": "center",
-                "wWidth": 560,
+                "style": "guide",
                 "title": {
-                    "en": "RVCAT in 4 minutes",
-                    "es": "RVCAT en 4 minutos",
-                    "ca": "RVCAT en 4 minuts"
+                    "en": "RVCAT in 6 minutes",
+                    "es": "RVCAT en 6 minutos",
+                    "ca": "RVCAT en 6 minuts"
                 },
                 "description": {
                     "en": "<p>The same computation can take <b>twice the time</b>… or half.</p><p>7 experiments: you predict with one click, the simulator answers.</p>",
@@ -1256,25 +1253,16 @@
             {
                 "id": "base",
                 "type": "step",
-                "style": "big",
-                "selector": "#run-simulation-button",
-                "anchor": "#right-panel",
-                "position": "inside-bottom",
-                "wWidth": 460,
+                "style": "guide",
                 "title": {
                     "en": "1. A loop that adds two vectors",
                     "es": "1. Un bucle que suma dos vectores",
                     "ca": "1. Un bucle que suma dos vectors"
                 },
                 "description": {
-                    "en": "<p>1,000 elements. Click <b>Run Simulation</b>.</p>",
-                    "es": "<p>1.000 elementos. Pulsa <b>Simular</b>.</p>",
-                    "ca": "<p>1.000 elements. Fes clic a <b>Simula</b>.</p>"
-                },
-                "doneDescription": {
-                    "en": "<p><b>Base: {{cycles}} cycles.</b></p>",
-                    "es": "<p><b>Base: {{cycles}} ciclos.</b></p>",
-                    "ca": "<p><b>Base: {{cycles}} cicles.</b></p>"
+                    "en": "<p>1,000 elements of V and W, with a loop of 7 instructions: <b>4 cycles per iteration</b>.</p>",
+                    "es": "<p>1.000 elementos de V y W, con un bucle de 7 instrucciones: <b>4 ciclos por iteración</b>.</p>",
+                    "ca": "<p>1.000 elements de V i W, amb un bucle de 7 instruccions: <b>4 cicles per iteració</b>.</p>"
                 },
                 "actions": [
                     "selectProcessor:L0-CPU",
@@ -1284,9 +1272,6 @@
                     "sidePanel:show",
                     "switchTo:simulationComponent",
                     "sourceCode:open"
-                ],
-                "showMe": [
-                    "runSimulation"
                 ],
                 "validation": {
                     "type": "simulation_done",
@@ -1404,24 +1389,41 @@
                             }
                         }
                     ]
-                }
+                },
+                "doneGuide": {
+                    "stops": [
+                        {
+                            "targets": [
+                                "#cycles-per-iteration-item",
+                                "#iterations-item",
+                                "#cycles-item"
+                            ],
+                            "next": true,
+                            "text": {
+                                "en": "<p><b>{{cycles}} cycles</b> for {{simIterations}} iterations:</p><p><b>{{cyclesPerIter|0}} cycles per iteration</b>.</p><p>With this number we will compare versions of the loop.</p>",
+                                "es": "<p><b>{{cycles}} ciclos</b> para {{simIterations}} iteraciones:</p><p><b>{{cyclesPerIter|0}} ciclos por iteración</b>.</p><p>Con este número compararemos versiones del bucle.</p>",
+                                "ca": "<p><b>{{cycles}} cicles</b> per a {{simIterations}} iteracions:</p><p><b>{{cyclesPerIter|0}} cicles per iteració</b>.</p><p>Amb aquest número compararem versions del bucle.</p>"
+                            }
+                        }
+                    ]
+                },
+                "targets": [
+                    "#program-source-code"
+                ]
             },
             {
                 "id": "v1",
                 "type": "step",
-                "style": "big",
-                "anchor": "#right-panel",
-                "position": "inside-bottom",
-                "wWidth": 520,
+                "style": "guide",
                 "title": {
                     "en": "2. The version V1",
                     "es": "2. La versión V1",
                     "ca": "2. La versió V1"
                 },
                 "description": {
-                    "en": "<p><b>V1</b> computes the same, with as many instructions, in another order.</p><p>How long will it take?</p>",
-                    "es": "<p><b>V1</b> calcula lo mismo, con tantas instrucciones como Base, en otro orden.</p><p>¿Cuánto tardará?</p>",
-                    "ca": "<p><b>V1</b> calcula el mateix, amb tantes instruccions com Base, en un altre ordre.</p><p>Quant trigarà?</p>"
+                    "en": "<p><b>V1</b> does the same sums in another order: first V[i] + W[i], and then it adds the result to sum.</p><p>It also has <b>7 instructions</b>.</p><p><b>How long will it take, compared with Base?</b></p>",
+                    "es": "<p><b>V1</b> hace las mismas sumas en otro orden: primero V[i] + W[i], y después añade el resultado a sum.</p><p>También tiene <b>7 instrucciones</b>.</p><p><b>¿Cuánto tardará, comparado con Base?</b></p>",
+                    "ca": "<p><b>V1</b> fa les mateixes sumes en un altre ordre: primer V[i] + W[i], i després afegeix el resultat a sum.</p><p>També té <b>7 instruccions</b>.</p><p><b>Quant trigarà, comparat amb Base?</b></p>"
                 },
                 "actions": [
                     "selectProcessor:L0-CPU",
@@ -1478,9 +1480,9 @@
                     }
                 ],
                 "doneDescription": {
-                    "en": "<p><b>V1: {{cycles}} cycles</b>, half of Base. Why? 🤔</p>",
-                    "es": "<p><b>V1: {{cycles}} ciclos</b>, la mitad que Base. ¿Por qué? 🤔</p>",
-                    "ca": "<p><b>V1: {{cycles}} cicles</b>, la meitat que Base. Per què? 🤔</p>"
+                    "en": "<p><b>Half the time of Base.</b> Why? 🤔</p>",
+                    "es": "<p><b>La mitad que Base.</b> ¿Por qué? 🤔</p>",
+                    "ca": "<p><b>La meitat que Base.</b> Per què? 🤔</p>"
                 },
                 "next": [
                     "v2"
@@ -1491,24 +1493,43 @@
                         "es": "Continuar ▶",
                         "ca": "Continua ▶"
                     }
-                ]
+                ],
+                "doneGuide": {
+                    "stops": [
+                        {
+                            "targets": [
+                                "#cycles-per-iteration-item",
+                                "#iterations-item",
+                                "#cycles-item"
+                            ],
+                            "next": true,
+                            "text": {
+                                "en": "<p><b>V1: {{cyclesPerIter|0}} cycles per iteration</b>, half of Base.</p><p>The same instructions, in another order… Why? 🤔</p>",
+                                "es": "<p><b>V1: {{cyclesPerIter|0}} ciclos por iteración</b>, la mitad que Base.</p><p>Las mismas instrucciones, en otro orden… ¿Por qué? 🤔</p>",
+                                "ca": "<p><b>V1: {{cyclesPerIter|0}} cicles per iteració</b>, la meitat que Base.</p><p>Les mateixes instruccions, en un altre ordre… Per què? 🤔</p>"
+                            }
+                        }
+                    ]
+                },
+                "targets": [
+                    "#program-source .ps-line:nth-child(5)",
+                    "tr[data-instr=\"0\"], tr[data-instr=\"1\"], tr[data-instr=\"2\"], tr[data-instr=\"3\"]"
+                ],
+                "link": true
             },
             {
                 "id": "v2",
                 "type": "step",
-                "style": "big",
-                "anchor": "#right-panel",
-                "position": "inside-bottom",
-                "wWidth": 520,
+                "style": "guide",
                 "title": {
                     "en": "3. The version V2",
                     "es": "3. La versión V2",
                     "ca": "3. La versió V2"
                 },
                 "description": {
-                    "en": "<p><b>V2</b> handles 2 elements per iteration: it runs <b>20% fewer</b> instructions.</p><p>And the time, compared with Base?</p>",
-                    "es": "<p><b>V2</b> trata 2 elementos por iteración: ejecuta un <b>20% menos</b> de instrucciones.</p><p>¿Y el tiempo, comparado con Base?</p>",
-                    "ca": "<p><b>V2</b> tracta 2 elements per iteració: executa un <b>20% menys</b> d'instruccions.</p><p>I el temps, comparat amb Base?</p>"
+                    "en": "<p>But the 3 instructions that control the loop are not repeated.</p><p>For 2 elements: <b>11 instructions</b> instead of 14, 20% fewer.</p><p><b>And the time, compared with Base?</b></p>",
+                    "es": "<p>Pero las 3 instrucciones que controlan el bucle no se repiten.</p><p>Para 2 elementos: <b>11 instrucciones</b> en vez de 14, un 20% menos.</p><p><b>¿Y el tiempo, comparado con Base?</b></p>",
+                    "ca": "<p>Però les 3 instruccions que controlen el bucle no es repeteixen.</p><p>Per a 2 elements: <b>11 instruccions</b> en comptes de 14, un 20% menys.</p><p><b>I el temps, comparat amb Base?</b></p>"
                 },
                 "actions": [
                     "selectProcessor:L0-CPU",
@@ -1565,9 +1586,9 @@
                     }
                 ],
                 "doneDescription": {
-                    "en": "<p><b>V2: {{cycles}} cycles</b>, the same as Base. Fewer instructions… and not faster.</p>",
-                    "es": "<p><b>V2: {{cycles}} ciclos</b>, igual que Base. Menos instrucciones… y no va más rápido.</p>",
-                    "ca": "<p><b>V2: {{cycles}} cicles</b>, igual que Base. Menys instruccions… i no va més de pressa.</p>"
+                    "en": "<p><b>The same as Base.</b> Fewer instructions… and no faster.</p>",
+                    "es": "<p><b>Igual que Base.</b> Menos instrucciones… y no va más rápido.</p>",
+                    "ca": "<p><b>Igual que Base.</b> Menys instruccions… i no va més ràpid.</p>"
                 },
                 "next": [
                     "inside"
@@ -1578,14 +1599,48 @@
                         "es": "Continuar ▶",
                         "ca": "Continua ▶"
                     }
+                ],
+                "guide": {
+                    "stops": [
+                        {
+                            "targets": [
+                                "#program-source .ps-line:nth-child(4), #program-source .ps-line:nth-child(5), #program-source .ps-line:nth-child(6)",
+                                "tr[data-instr=\"0\"], tr[data-instr=\"1\"], tr[data-instr=\"2\"], tr[data-instr=\"3\"], tr[data-instr=\"4\"], tr[data-instr=\"5\"], tr[data-instr=\"6\"], tr[data-instr=\"7\"]"
+                            ],
+                            "link": true,
+                            "text": {
+                                "en": "<p><b>V2</b> deals with <b>2 elements</b> of V and W in each iteration: twice the loads and the sums.</p>",
+                                "es": "<p><b>V2</b> trata <b>2 elementos</b> de V y W en cada iteración: el doble de lecturas y de sumas.</p>",
+                                "ca": "<p><b>V2</b> tracta <b>2 elements</b> de V i W a cada iteració: el doble de lectures i de sumes.</p>"
+                            }
+                        }
+                    ]
+                },
+                "doneGuide": {
+                    "stops": [
+                        {
+                            "targets": [
+                                "#cycles-per-iteration-item",
+                                "#iterations-item",
+                                "#cycles-item"
+                            ],
+                            "next": true,
+                            "text": {
+                                "en": "<p>Half the iterations ({{simIterations}}), but each one takes twice as long: {{cyclesPerIter|0}} cycles.</p><p><b>V2: {{cycles}} cycles, the same as Base.</b> Fewer instructions… and no faster.</p>",
+                                "es": "<p>La mitad de iteraciones ({{simIterations}}), pero cada una tarda el doble: {{cyclesPerIter|0}} ciclos.</p><p><b>V2: {{cycles}} ciclos, igual que Base.</b> Menos instrucciones… y no va más rápido.</p>",
+                                "ca": "<p>La meitat d'iteracions ({{simIterations}}), però cada una triga el doble: {{cyclesPerIter|0}} cicles.</p><p><b>V2: {{cycles}} cicles, igual que Base.</b> Menys instruccions… i no va més ràpid.</p>"
+                            }
+                        }
+                    ]
+                },
+                "targets": [
+                    "tr[data-instr=\"8\"], tr[data-instr=\"9\"], tr[data-instr=\"10\"]"
                 ]
             },
             {
                 "id": "inside",
                 "type": "step",
-                "style": "big",
-                "position": "bottom-right",
-                "wWidth": 440,
+                "style": "guide",
                 "title": {
                     "en": "Inside the processor: Base",
                     "es": "Dentro del procesador: Base",
@@ -1607,8 +1662,7 @@
                     "timeline:view=detailed",
                     "timeline:details=off",
                     "timeline:critical=on",
-                    "timeline:cycles=36",
-                    "timeline:width=0.62"
+                    "timeline:cycles=all"
                 ],
                 "next": [
                     "rows"
@@ -1619,24 +1673,71 @@
                         "es": "Continuar ▶",
                         "ca": "Continua ▶"
                     }
-                ]
+                ],
+                "guide": {
+                    "stops": [
+                        {
+                            "actions": [
+                                "switchTo:timelineComponent"
+                            ],
+                            "targets": [
+                                {
+                                    "timeline": {
+                                        "row": 1
+                                    }
+                                }
+                            ],
+                            "text": {
+                                "en": "<p>The inside of the processor, cycle by cycle.</p><p>Each <b>row</b> is an <b>instruction</b>: it comes in (<b>D</b>), waits, is executed (<b>E</b>) and leaves (<b>R</b>).</p>",
+                                "es": "<p>El interior del procesador, ciclo a ciclo.</p><p>Cada <b>fila</b> es una <b>instrucción</b>: entra (<b>D</b>), espera, se ejecuta (<b>E</b>) y sale (<b>R</b>).</p>",
+                                "ca": "<p>L'interior del processador, cicle a cicle.</p><p>Cada <b>fila</b> és una <b>instrucció</b>: entra (<b>D</b>), espera, s'executa (<b>E</b>) i surt (<b>R</b>).</p>"
+                            }
+                        },
+                        {
+                            "targets": [
+                                {
+                                    "timeline": {
+                                        "cycle": 10
+                                    }
+                                }
+                            ],
+                            "text": {
+                                "en": "<p>Each <b>column</b> is a <b>cycle</b>: the processor works on many instructions at once.</p>",
+                                "es": "<p>Cada <b>columna</b> es un <b>ciclo</b>: el procesador trabaja en muchas instrucciones a la vez.</p>",
+                                "ca": "<p>Cada <b>columna</b> és un <b>cicle</b>: el processador treballa en moltes instruccions alhora.</p>"
+                            }
+                        },
+                        {
+                            "targets": [
+                                {
+                                    "timeline": {
+                                        "critical": "E"
+                                    }
+                                }
+                            ],
+                            "next": true,
+                            "text": {
+                                "en": "<p>The <b style=\"color:#c62828\">red E</b> make a <b>staircase</b>: each sum waits for the previous one.</p><p>This chain sets the pace, whatever the number of instructions.</p>",
+                                "es": "<p>Las <b style=\"color:#c62828\">E rojas</b> forman una <b>escalera</b>: cada suma espera a la anterior.</p><p>Esa cadena marca el ritmo, tenga las instrucciones que tenga.</p>",
+                                "ca": "<p>Les <b style=\"color:#c62828\">E vermelles</b> formen una <b>escala</b>: cada suma espera l'anterior.</p><p>Aquesta cadena marca el ritme, tingui les instruccions que tingui.</p>"
+                            }
+                        }
+                    ]
+                }
             },
             {
                 "id": "rows",
                 "type": "step",
-                "style": "big",
-                "position": "bottom-center",
-                "xShift": 0.06,
-                "wWidth": 460,
+                "style": "guide",
                 "title": {
                     "en": "4. A matrix by a vector",
                     "es": "4. Una matriz por un vector",
                     "ca": "4. Una matriu per un vector"
                 },
                 "description": {
-                    "en": "<p>An 8×8 matrix, stored <b>by rows</b>, with a small cache: <b>{{cycles}} cycles</b>.</p><p>How does it go through the memory? 🎬</p>",
-                    "es": "<p>Una matriz 8×8, guardada <b>por filas</b>, con una cache pequeña: <b>{{cycles}} ciclos</b>.</p><p>¿Cómo recorre la memoria? 🎬</p>",
-                    "ca": "<p>Una matriu 8×8, desada <b>per files</b>, amb una cache petita: <b>{{cycles}} cicles</b>.</p><p>Com recorre la memòria? 🎬</p>"
+                    "en": "<p>An 8×8 matrix, stored <b>by rows</b>, with a small cache: <b>{{cycles}} cycles</b>.</p><p>Each miss brings 8 contiguous elements: the next 7 accesses hit.</p>",
+                    "es": "<p>Una matriz 8×8, guardada <b>por filas</b>, con una cache pequeña: <b>{{cycles}} ciclos</b>.</p><p>Cada fallo trae 8 elementos contiguos: los 7 accesos siguientes aciertan.</p>",
+                    "ca": "<p>Una matriu 8×8, desada <b>per files</b>, amb una cache petita: <b>{{cycles}} cicles</b>.</p><p>Cada fallada porta 8 elements contigus: els 7 accessos següents encerten.</p>"
                 },
                 "actions": [
                     "selectProcessor:GC-small",
@@ -1650,71 +1751,6 @@
                     "cacheTrace:grid=off",
                     "cacheTrace:step=0"
                 ],
-                "demo": {
-                    "caption": "bottom",
-                    "label": {
-                        "en": "See the accesses to the memory",
-                        "es": "Ver los accesos a la memoria",
-                        "ca": "Veure els accessos a la memòria"
-                    },
-                    "steps": [
-                        {
-                            "do": "actions",
-                            "actions": [
-                                "switchTo:cacheTraceComponent",
-                                "cacheTrace:grid=off",
-                                "cacheTrace:step=0"
-                            ]
-                        },
-                        {
-                            "do": "select",
-                            "target": "#ct-speed",
-                            "value": "16",
-                            "cursor": false,
-                            "ms": 0
-                        },
-                        {
-                            "do": "click",
-                            "target": "#ct-play",
-                            "ms": 1500,
-                            "say": {
-                                "en": "By rows: contiguous elements of A, one after another.",
-                                "es": "Por filas: elementos contiguos de A, uno tras otro.",
-                                "ca": "Per files: elements contigus d'A, l'un darrere l'altre."
-                            }
-                        },
-                        {
-                            "do": "waitPlay",
-                            "ms": 1200,
-                            "say": {
-                                "en": "A miss brings a block of 8 elements: the next 7 hit.",
-                                "es": "Un fallo trae un bloque de 8 elementos: los 7 siguientes aciertan.",
-                                "ca": "Una fallada porta un bloc de 8 elements: els 7 següents encerten."
-                            }
-                        },
-                        {
-                            "do": "click",
-                            "target": "#ct-global",
-                            "ms": 300,
-                            "say": {
-                                "en": "<b>Σ</b>: the miss rate of the whole program.",
-                                "es": "<b>Σ</b>: la tasa de fallos de todo el programa.",
-                                "ca": "<b>Σ</b>: la taxa de fallades de tot el programa."
-                            }
-                        },
-                        {
-                            "do": "highlight",
-                            "target": "#ct-miss-rate",
-                            "ms": 3000,
-                            "cursor": false,
-                            "say": {
-                                "en": "<b>Σ</b>: the miss rate of the whole program.",
-                                "es": "<b>Σ</b>: la tasa de fallos de todo el programa.",
-                                "ca": "<b>Σ</b>: la taxa de fallades de tot el programa."
-                            }
-                        }
-                    ]
-                },
                 "next": [
                     "cols"
                 ],
@@ -1724,24 +1760,64 @@
                         "es": "Continuar ▶",
                         "ca": "Continua ▶"
                     }
-                ]
+                ],
+                "guide": {
+                    "stops": [
+                        {
+                            "actions": [
+                                "cacheTrace:grid=off",
+                                "cacheTrace:step=0",
+                                "cacheTrace:play=8"
+                            ],
+                            "targets": [
+                                "#ct-map .ct-array-name, #ct-map .ct-row",
+                                "#ct-sofar, #ct-cache .ct-cache-table"
+                            ],
+                            "text": {
+                                "en": "<p>Another program: a matrix A (8×8) by a vector X. A is stored in memory <b>by rows</b>. At the right, the <b>cache</b>: only 4 blocks of 8 elements.</p><p>A <b style=\"color:#c62828\">miss</b> brings a whole block: the next 7 elements of A <b style=\"color:#2e7d32\">hit</b>.</p>",
+                                "es": "<p>Otro programa: una matriz A (8×8) por un vector X. A está guardada en memoria <b>por filas</b>. A la derecha, la <b>cache</b>: solo 4 bloques de 8 elementos.</p><p>Un <b style=\"color:#c62828\">fallo</b> trae un bloque entero: los 7 elementos siguientes de A <b style=\"color:#2e7d32\">aciertan</b>.</p>",
+                                "ca": "<p>Un altre programa: una matriu A (8×8) per un vector X. A està desada a la memòria <b>per files</b>. A la dreta, la <b>cache</b>: només 4 blocs de 8 elements.</p><p>Una <b style=\"color:#c62828\">fallada</b> porta un bloc sencer: els 7 elements següents d'A <b style=\"color:#2e7d32\">encerten</b>.</p>"
+                            },
+                            "wide": true
+                        },
+                        {
+                            "actions": [
+                                "cacheTrace:mode=global"
+                            ],
+                            "targets": [
+                                "#ct-summary .ct-totals"
+                            ],
+                            "mark": [
+                                "#ct-miss-rate"
+                            ],
+                            "next": true,
+                            "text": {
+                                "en": "<p>The whole program: almost all the accesses <b>hit</b>, and few miss.</p><p>It takes <b>{{cycles}} cycles</b>.</p>",
+                                "es": "<p>El programa entero: casi todos los accesos <b>aciertan</b>, y pocos fallan.</p><p>Tarda <b>{{cycles}} ciclos</b>.</p>",
+                                "ca": "<p>El programa sencer: gairebé tots els accessos <b>encerten</b>, i pocs fallen.</p><p>Triga <b>{{cycles}} cicles</b>.</p>"
+                            }
+                        }
+                    ]
+                },
+                "targets": [
+                    "#ct-map .ct-array-name, #ct-map .ct-row",
+                    "#ct-sofar, #ct-cache .ct-cache-table"
+                ],
+                "wide": true
             },
             {
                 "id": "cols",
                 "type": "step",
-                "style": "big",
-                "position": "bottom-center",
-                "xShift": 0.06,
-                "wWidth": 460,
+                "style": "guide",
                 "title": {
                     "en": "5. The same matrix, by columns",
                     "es": "5. La misma matriz, por columnas",
                     "ca": "5. La mateixa matriu, per columnes"
                 },
                 "description": {
-                    "en": "<p>Same instructions, same computation: only the order of the data in memory changes.</p><p>The time?</p>",
-                    "es": "<p>Mismas instrucciones, mismo cálculo: solo cambia el orden de los datos en memoria.</p><p>¿El tiempo?</p>",
-                    "ca": "<p>Mateixes instruccions, mateix càlcul: només canvia l'ordre de les dades a la memòria.</p><p>El temps?</p>"
+                    "en": "<p>Same instructions, same computation: only the order of the data in memory changes.</p><p><b>The time?</b></p>",
+                    "es": "<p>Mismas instrucciones, mismo cálculo: solo cambia el orden de los datos en memoria.</p><p><b>¿El tiempo?</b></p>",
+                    "ca": "<p>Mateixes instruccions, mateix càlcul: només canvia l'ordre de les dades a la memòria.</p><p><b>El temps?</b></p>"
                 },
                 "actions": [
                     "selectProcessor:GC-small",
@@ -1807,74 +1883,9 @@
                     }
                 ],
                 "doneDescription": {
-                    "en": "<p><b>{{cycles}} cycles: 40% more.</b> The cache misses more. Why? 🎬</p>",
-                    "es": "<p><b>{{cycles}} ciclos: un 40% más.</b> La cache falla más. ¿Por qué? 🎬</p>",
-                    "ca": "<p><b>{{cycles}} cicles: un 40% més.</b> La cache falla més. Per què? 🎬</p>"
-                },
-                "demo": {
-                    "caption": "bottom",
-                    "label": {
-                        "en": "See the accesses by columns",
-                        "es": "Ver los accesos por columnas",
-                        "ca": "Veure els accessos per columnes"
-                    },
-                    "steps": [
-                        {
-                            "do": "actions",
-                            "actions": [
-                                "switchTo:cacheTraceComponent",
-                                "cacheTrace:grid=off",
-                                "cacheTrace:step=0"
-                            ]
-                        },
-                        {
-                            "do": "select",
-                            "target": "#ct-speed",
-                            "value": "16",
-                            "cursor": false,
-                            "ms": 0
-                        },
-                        {
-                            "do": "click",
-                            "target": "#ct-play",
-                            "ms": 1500,
-                            "say": {
-                                "en": "By columns: each access jumps 8 elements, to another block.",
-                                "es": "Por columnas: cada acceso salta 8 elementos, a otro bloque.",
-                                "ca": "Per columnes: cada accés salta 8 elements, a un altre bloc."
-                            }
-                        },
-                        {
-                            "do": "waitPlay",
-                            "ms": 1200,
-                            "say": {
-                                "en": "Only 4 blocks fit: when the loop comes back to a block, it is gone.",
-                                "es": "Solo caben 4 bloques: cuando el bucle vuelve a un bloque, ya no está.",
-                                "ca": "Només hi caben 4 blocs: quan el bucle torna a un bloc, ja no hi és."
-                            }
-                        },
-                        {
-                            "do": "click",
-                            "target": "#ct-global",
-                            "ms": 300,
-                            "say": {
-                                "en": "<b>Σ</b>: many more misses.",
-                                "es": "<b>Σ</b>: muchos más fallos.",
-                                "ca": "<b>Σ</b>: moltes més fallades."
-                            }
-                        },
-                        {
-                            "do": "highlight",
-                            "target": "#ct-miss-rate",
-                            "ms": 3000,
-                            "cursor": false,
-                            "say": {
-                                "en": "<b>Σ</b>: many more misses.",
-                                "es": "<b>Σ</b>: muchos más fallos.",
-                                "ca": "<b>Σ</b>: moltes més fallades."
-                            }
-                        }
-                    ]
+                    "en": "<p><b>40% more.</b> Each access jumps to another block, and only 4 fit in the cache.</p>",
+                    "es": "<p><b>Un 40% más.</b> Cada acceso salta a otro bloque, y en la cache solo caben 4.</p>",
+                    "ca": "<p><b>Un 40% més.</b> Cada accés salta a un altre bloc, i a la cache només n'hi caben 4.</p>"
                 },
                 "next": [
                     "search"
@@ -1885,15 +1896,55 @@
                         "es": "Continuar ▶",
                         "ca": "Continua ▶"
                     }
-                ]
+                ],
+                "doneGuide": {
+                    "stops": [
+                        {
+                            "actions": [
+                                "cacheTrace:grid=off",
+                                "cacheTrace:step=0",
+                                "cacheTrace:play=8"
+                            ],
+                            "targets": [
+                                "#ct-map .ct-array-name, #ct-map .ct-row",
+                                "#ct-sofar, #ct-cache .ct-cache-table"
+                            ],
+                            "text": {
+                                "en": "<p><b>{{cycles}} cycles: 40% more.</b> By columns, each access to A jumps to <b>another block</b>.</p><p>Only 4 blocks fit: when the loop comes back to a block, it is gone, and it <b style=\"color:#c62828\">misses</b> again.</p>",
+                                "es": "<p><b>{{cycles}} ciclos: un 40% más.</b> Por columnas, cada acceso a A salta a <b>otro bloque</b>.</p><p>Solo caben 4: cuando el bucle vuelve a un bloque, ya no está, y <b style=\"color:#c62828\">falla</b> otra vez.</p>",
+                                "ca": "<p><b>{{cycles}} cicles: un 40% més.</b> Per columnes, cada accés a A salta a <b>un altre bloc</b>.</p><p>Només n'hi caben 4: quan el bucle torna a un bloc, ja no hi és, i <b style=\"color:#c62828\">falla</b> una altra vegada.</p>"
+                            },
+                            "wide": true
+                        },
+                        {
+                            "actions": [
+                                "cacheTrace:mode=global"
+                            ],
+                            "targets": [
+                                "#ct-summary .ct-totals"
+                            ],
+                            "mark": [
+                                "#ct-miss-rate"
+                            ],
+                            "next": true,
+                            "text": {
+                                "en": "<p>The whole program: the same accesses, but <b>many more misses</b>.</p><p>Same computation: only the order of the data changes.</p>",
+                                "es": "<p>El programa entero: los mismos accesos, pero <b>muchos más fallos</b>.</p><p>El mismo cálculo: solo cambia el orden de los datos.</p>",
+                                "ca": "<p>El programa sencer: els mateixos accessos, però <b>moltes més fallades</b>.</p><p>El mateix càlcul: només canvia l'ordre de les dades.</p>"
+                            }
+                        }
+                    ]
+                },
+                "targets": [
+                    "#ct-map .ct-array-name, #ct-map .ct-row",
+                    "#ct-sofar, #ct-cache .ct-cache-table"
+                ],
+                "wide": true
             },
             {
                 "id": "search",
                 "type": "step",
-                "style": "big",
-                "anchor": "#right-panel",
-                "position": "inside-bottom",
-                "wWidth": 520,
+                "style": "guide",
                 "title": {
                     "en": "6. A binary search",
                     "es": "6. Una búsqueda binaria",
@@ -1924,24 +1975,74 @@
                         "es": "Continuar ▶",
                         "ca": "Continua ▶"
                     }
+                ],
+                "guide": {
+                    "stops": [
+                        {
+                            "targets": [
+                                "#program-source .ps-line:nth-child(3), #program-source .ps-line:nth-child(4), #program-source .ps-line:nth-child(5), #program-source .ps-line:nth-child(6), #program-source .ps-line:nth-child(7), #program-source .ps-line:nth-child(8)"
+                            ],
+                            "mark": [
+                                "#program-source .ps-line:nth-child(5), #program-source .ps-line:nth-child(6)"
+                            ],
+                            "text": {
+                                "en": "<p>Searching <b>key</b> in a sorted table.</p><p>Each step looks at the element in the middle, and discards half of the table.</p>",
+                                "es": "<p>Buscar <b>key</b> en una tabla ordenada.</p><p>Cada paso mira el elemento del medio y descarta la mitad de la tabla.</p>",
+                                "ca": "<p>Cercar <b>key</b> en una taula ordenada.</p><p>Cada pas mira l'element del mig i descarta la meitat de la taula.</p>"
+                            }
+                        },
+                        {
+                            "targets": [
+                                "tr[data-instr=\"1\"], tr[data-instr=\"2\"], tr[data-instr=\"3\"], tr[data-instr=\"4\"]"
+                            ],
+                            "text": {
+                                "en": "<p>The first instruction reads the datum; with it, the last one gives the <b>b</b> of the next step.</p><p>The next read cannot start before: it does not know where to look.</p>",
+                                "es": "<p>La primera instrucción lee el dato; con él, la última da la <b>b</b> del paso siguiente.</p><p>La lectura siguiente no puede empezar antes: no sabe dónde mirar.</p>",
+                                "ca": "<p>La primera instrucció llegeix la dada; amb ella, l'última dona la <b>b</b> del pas següent.</p><p>La lectura següent no pot començar abans: no sap on mirar.</p>"
+                            },
+                            "mark": [
+                                "tr[data-instr=\"1\"]",
+                                "tr[data-instr=\"4\"]"
+                            ]
+                        }
+                    ]
+                },
+                "doneGuide": {
+                    "stops": [
+                        {
+                            "targets": [
+                                "#cycles-per-iteration-item",
+                                "#iterations-item",
+                                "#cycles-item"
+                            ],
+                            "next": true,
+                            "text": {
+                                "en": "<p><b>{{cycles}} cycles</b> for {{simIterations}} steps: {{cyclesPerIter|0}} cycles per step, nearly always waiting for the memory.</p>",
+                                "es": "<p><b>{{cycles}} ciclos</b> para {{simIterations}} pasos: {{cyclesPerIter|0}} ciclos por paso, casi siempre esperando a la memoria.</p>",
+                                "ca": "<p><b>{{cycles}} cicles</b> per a {{simIterations}} passos: {{cyclesPerIter|0}} cicles per pas, gairebé sempre esperant la memòria.</p>"
+                            }
+                        }
+                    ]
+                },
+                "targets": [
+                    "#cycles-per-iteration-item",
+                    "#iterations-item",
+                    "#cycles-item"
                 ]
             },
             {
                 "id": "prefetch",
                 "type": "step",
-                "style": "big",
-                "anchor": "#right-panel",
-                "position": "inside-bottom",
-                "wWidth": 520,
+                "style": "guide",
                 "title": {
                     "en": "7. Two more instructions",
                     "es": "7. Dos instrucciones más",
                     "ca": "7. Dues instruccions més"
                 },
                 "description": {
-                    "en": "<p>We add 2 <b>PREFETCH</b> per step: “bring this data now, I may need it”.</p><p>The time?</p>",
-                    "es": "<p>Añadimos 2 <b>PREFETCH</b> por paso: «trae ya este dato, que quizá lo necesite».</p><p>¿El tiempo?</p>",
-                    "ca": "<p>Afegim 2 <b>PREFETCH</b> per pas: «porta ja aquesta dada, que potser la necessitaré».</p><p>El temps?</p>"
+                    "en": "<p>Two new instructions, <b>PREFETCH</b>: “bring this datum now, I may need it”.</p><p>They ask for the <b>two</b> elements that the next step could read. One of them will not be used.</p><p><b>2 more instructions per step. The time?</b></p>",
+                    "es": "<p>Dos instrucciones nuevas, <b>PREFETCH</b>: «trae ya este dato, que quizá lo necesite».</p><p>Piden los <b>dos</b> elementos que podría leer el paso siguiente. Uno de ellos sobrará.</p><p><b>2 instrucciones más por paso. ¿El tiempo?</b></p>",
+                    "ca": "<p>Dues instruccions noves, <b>PREFETCH</b>: «porta ja aquesta dada, que potser la necessitaré».</p><p>Demanen els <b>dos</b> elements que podria llegir el pas següent. Un d'ells sobrarà.</p><p><b>2 instruccions més per pas. El temps?</b></p>"
                 },
                 "actions": [
                     "selectProcessor:GC-search",
@@ -1998,9 +2099,9 @@
                     }
                 ],
                 "doneDescription": {
-                    "en": "<p><b>{{cycles}} cycles: 40% less.</b> More instructions… and faster.</p>",
-                    "es": "<p><b>{{cycles}} ciclos: un 40% menos.</b> Más instrucciones… y más rápido.</p>",
-                    "ca": "<p><b>{{cycles}} cicles: un 40% menys.</b> Més instruccions… i més de pressa.</p>"
+                    "en": "<p><b>40% less.</b> More instructions… and faster.</p>",
+                    "es": "<p><b>Un 40% menos.</b> Más instrucciones… y más rápido.</p>",
+                    "ca": "<p><b>Un 40% menys.</b> Més instruccions… i més ràpid.</p>"
                 },
                 "next": [
                     "map"
@@ -2011,15 +2112,34 @@
                         "es": "Continuar ▶",
                         "ca": "Continua ▶"
                     }
-                ]
+                ],
+                "doneGuide": {
+                    "stops": [
+                        {
+                            "targets": [
+                                "#cycles-per-iteration-item",
+                                "#iterations-item",
+                                "#cycles-item"
+                            ],
+                            "next": true,
+                            "text": {
+                                "en": "<p><b>{{cycles}} cycles: 40% fewer.</b></p><p>More instructions… and faster.</p>",
+                                "es": "<p><b>{{cycles}} ciclos: un 40% menos.</b></p><p>Más instrucciones… y más rápido.</p>",
+                                "ca": "<p><b>{{cycles}} cicles: un 40% menys.</b></p><p>Més instruccions… i més ràpid.</p>"
+                            }
+                        }
+                    ]
+                },
+                "targets": [
+                    "#program-source .ps-line:nth-child(6), #program-source .ps-line:nth-child(7), #program-source .ps-line:nth-child(8), #program-source .ps-line:nth-child(9)",
+                    "tr[data-instr=\"2\"], tr[data-instr=\"3\"]"
+                ],
+                "link": true
             },
             {
                 "id": "map",
                 "type": "step",
-                "style": "big",
-                "focus": true,
-                "position": "center",
-                "wWidth": 620,
+                "style": "guide",
                 "title": {
                     "en": "What you have seen… and where you will understand it",
                     "es": "Lo que has visto… y dónde lo entenderás",

@@ -14,7 +14,35 @@
     </Teleport>
     <!-- The guide of the card ("guide"): what to look at in the simulator, stop by stop -->
     <Teleport to="body">
-      <CardGuide v-if="guiding" :stops="currentStep.guide.stops" :rt="rt" @done="endGuide" @event="e => logRecord('guide', e)" />
+      <!-- (style "guide": also the card itself, and the simulator stays dark while the cards change it) -->
+      <div v-if="asGuide && isActive && !guidePhase && !simulationAwaited" class="guide-veil"></div>
+      <CardGuide v-if="guidePhase" :key="asGuide ? currentStep.id : guiding" :phase="guidePhase" :from="guideFrom" :total="guideTotal"
+                 :class="{ 'guide-replay': simState.lesson?.replay }"
+                 :stops="guidePhase === 'card' ? [cardStop] : currentStep[guiding].stops" :title="asGuide ? rt(currentStep.title) : ''" :back="asGuide && canGoBack"
+                 :rt="rt" :run="runCardActions" :intro="guiding === 'doneGuide' ? chosenReply : ''"
+                 @done="endGuide" @back="guideBack" @event="e => logRecord('guide', { ...e, ...(guiding === 'doneGuide' ? { after: true } : {}) })">
+        <template #card>
+          <div v-if="currentStep.choices?.length" class="guide-choices" id="tutorial-choices">
+            <button v-for="(c, k) in currentStep.choices" :key="k" class="guide-choice" :id="`tutorial-choice-${k}`" :class="{ chosen: taskState.choice === k }"
+                    :disabled="choosing || (choiceFinal && taskState.choice !== undefined)" @click="choose(k)">{{ rt(c.label) }}</button>
+          </div>
+          <div v-if="guidePhase === 'card' && (chosenReply || (currentStep.doneDescription && validationMet && choiceMade))" class="guide-done">
+            <b v-if="chosenReply" id="tutorial-choice-reply" v-html="chosenReply"></b>
+            <div v-if="currentStep.doneDescription && validationMet && choiceMade" v-html="rt(currentStep.doneDescription)"></div>
+          </div>
+          <button v-if="guidePhase === 'card' && choiceMade && ((currentStep.guide && taskState.guideDone) || (currentStep.doneGuide && taskState.doneGuideDone))" class="guide-again" id="tutorial-guide-again"
+                  @click="guideAgain">👁 {{ t('See the explanation again') }}</button>
+        </template>
+        <template #buttons>
+          <span v-if="actionsRunning">⏳</span>
+          <!-- (a question waits for its answer: without a button to go on) -->
+          <template v-else-if="choiceMade">
+            <button v-for="target in successorSteps" :key="target.id" class="guide-next" data-track="tutorial-next" :disabled="!canProceed" @click="nextStep(target.id)">{{ rt(target.label) }}</button>
+            <button v-if="!successorSteps.length" class="guide-next" data-track="tutorial-finish" :disabled="!canProceed" @click="completeTutorial">{{ t('Finish') }}</button>
+          </template>
+          <button v-if="!simState.lesson || previewMode" class="guide-back" :title="t('Close tutorial, but can be resumed later')" @click="closeTutorial">&times;</button>
+        </template>
+      </CardGuide>
     </Teleport>
     <!-- A stop of the card at an access of the Cache panel ("cacheStop"): a message to read before going on -->
     <Teleport to="body">
@@ -40,8 +68,8 @@
       </div>
       <div v-if="placing" class="tutorial-acting">⏳ {{ t('The tutorial is acting on the simulator…') }}</div>
       <!-- Tooltip -->
-      <div class="tutorial-tooltip" ref="contentRef"
-        :class="{ 'tooltip-hidden': measuring || placing || exploring || guiding || demo.running, 'card-takeaway': isTakeaway, 'card-big': isBig }"
+      <div v-if="!asGuide" class="tutorial-tooltip" ref="contentRef"
+        :class="{ 'tooltip-hidden': measuring || placing || exploring || guiding || doneGuideDue || demo.running, 'card-takeaway': isTakeaway, 'card-big': isBig }"
         :style="tooltipStyle">
         <div class="tutorial-header" ref="headerRef">
           <span v-if="isTakeaway" class="takeaway-badge">★ {{ t('Takeaway') }}</span>
@@ -57,7 +85,7 @@
                v-html="rt(currentStep.todoDescription)"></div>
           <!-- second part of the card, shown when its validation is met (e.g. the results of the simulation) -->
           <!-- a demo of the card ("demo"): an animation on the simulator, with a large cursor -->
-          <button v-if="currentStep?.guide && taskState.guideDone" class="tutorial-btn card-demo" id="tutorial-guide-again" @click="startGuide">👁 {{ t('See the explanation again') }}</button>
+          <button v-if="(currentStep?.guide && taskState.guideDone) || (currentStep?.doneGuide && taskState.doneGuideDone)" class="tutorial-btn card-demo" id="tutorial-guide-again" @click="guideAgain">👁 {{ t('See the explanation again') }}</button>
           <button v-if="currentStep?.demo && !currentStep.choices?.length" class="tutorial-btn card-demo" id="tutorial-demo" :disabled="demo.running" @click="startDemo">🎬 {{ rt(currentStep.demo.label) }}</button>
           <!-- the contents of the lesson ("contents"): its parts, one after the other -->
           <ol v-if="contents" class="card-contents" id="tutorial-contents">
@@ -742,6 +770,7 @@ const canProceed = computed(() => {
   if (exploreNeeded.value) return false
   if (cacheStopNeeded.value) return false
   if (currentStep.value?.guide && !taskState.value.guideDone) return false               // what to look at, first
+  if (currentStep.value?.doneGuide && !taskState.value.doneGuideDone && !simState.lesson?.replay) return false
   if (currentStep.value?.demo?.required && !taskState.value.demoDone) return false      // the animation must be watched
   if (currentStep.value?.choices?.length && taskState.value.choice === undefined) return false
   return validationMet.value || !!taskState.value.solved
@@ -917,6 +946,14 @@ const positionCurrentTooltip = async () => {
         : Math.max(HEADER_HEIGHT, window.innerHeight - tooltipRect.height - VIEWPORT_MARGIN)
       return
     }
+    // "top-right": at the right of the simulator, at the top (in the Timeline, under the numbers of the cycles)
+    if (step.position === 'top-right') {
+      const main = document.querySelector('main.container')?.getBoundingClientRect()
+      const canvas = document.querySelector('#canvas-container')?.getBoundingClientRect()
+      x.value = clamp((canvas?.right ?? main?.right ?? window.innerWidth) - tooltipRect.width - VIEWPORT_MARGIN, VIEWPORT_MARGIN, window.innerWidth - tooltipRect.width - VIEWPORT_MARGIN)
+      y.value = clamp(canvas ? canvas.top + 40 : (main?.top ?? 0) + VIEWPORT_MARGIN, HEADER_HEIGHT, Math.max(HEADER_HEIGHT, window.innerHeight - tooltipRect.height - VIEWPORT_MARGIN))
+      return
+    }
     // "bottom-left" / "bottom-right": at the bottom of the window, at the left / right side of the simulator
     if (step.position === 'bottom-left' || step.position === 'bottom-right') {
       const main = document.querySelector('main.container')?.getBoundingClientRect()
@@ -974,7 +1011,7 @@ function replaceIfCovering() {
   const el = contentRef.value
   if (!step || !el || isQuestionStep.value || measuring.value || actionsRunning.value) return
   if (Number.isFinite(step.x_pos) && Number.isFinite(step.y_pos)) return
-  if (['center', 'bottom-center', 'bottom-left', 'bottom-right'].includes(step.position)) return   // a fixed place in the window
+  if (['center', 'bottom-center', 'bottom-left', 'bottom-right', 'top-right'].includes(step.position)) return   // a fixed place in the window
   const place = cardReference(step)
   if (!place) return
   const r = el.getBoundingClientRect()
@@ -1035,6 +1072,8 @@ watch(contentRef, (el) => {
 const measuring = ref(false)
 // "style": "takeaway": a card with a message to remember (centered, larger text, a dark background)
 const isTakeaway = computed(() => currentStep.value?.style === 'takeaway')
+// "style": "guide": the card is shown as one more stop of its guide (CardGuide.vue): the same box, with its buttons
+const asGuide = computed(() => currentStep.value?.style === 'guide' && currentStep.value.type !== 'question')
 // a card in large print, with little text (the first look at the simulator)
 const isBig = computed(() => currentStep.value?.style === 'big')
 // Style of the card: width and height only when the card fixes them. A key given as undefined
@@ -1668,14 +1707,73 @@ onUnmounted(() => { window.removeEventListener('keydown', demoKeys, true); demoS
 watch(currentStep, () => { if (demo.running) stopDemo() })
 
 // GUIDE of a card: "guide": { "stops": [...] } (CardGuide.vue). It starts by itself the first time that
-// the card is shown, and the card appears after the last stop, with a button to see the guide again
-const guiding = ref(false)
-function startGuide() { guiding.value = !!currentStep.value?.guide }
-function endGuide() {
-  guiding.value = false
-  if (currentStep.value) setTask(currentStep.value.id, { guideDone: true })
+// the card is shown, and the card appears after the last stop, with a button to see the guide again.
+// "doneGuide": the same, once the validation of the card is met and its prediction made (e.g. the results)
+const guiding = ref(null)              // null | 'guide' | 'doneGuide'
+const simulationAwaited = ref(false)   // the guide ended clicking Run Simulation: the card waits for the doneGuide
+let awaitTimer = null
+function awaitSimulation(on) {
+  clearTimeout(awaitTimer)
+  simulationAwaited.value = on
+  if (on) awaitTimer = setTimeout(() => { simulationAwaited.value = false }, 10000)     // (e.g. a failed simulation)
 }
-watch([currentStep, isActive], () => { guiding.value = false })
+const doneGuideReady = computed(() => {
+  const step = currentStep.value
+  return !!step?.doneGuide && isActive.value && !taskState.value.doneGuideDone && !simState.lesson?.replay && !guiding.value &&
+         (!step.guide || !!taskState.value.guideDone) && !placing.value && !choosing.value && choiceMade.value && validationMet.value
+})
+const doneGuideDue = computed(() => doneGuideReady.value || simulationAwaited.value)
+watch(doneGuideReady, (ready) => { if (ready) { awaitSimulation(false); guideFrom.value = 0; guiding.value = 'doneGuide' } })
+function startGuide(from = 0) { guideFrom.value = from; guiding.value = 'guide' }
+
+// A card of style "guide": after the stops of its guide, its own stop, with its text, choices and buttons
+const guideFrom = ref(0)               // the stop where the guide starts (the last one, coming back from the card)
+const cardReady = ref(false)           // the actions of the card are done
+const guidePhase = computed(() => {
+  if (guiding.value || !asGuide.value) return guiding.value
+  return isActive.value && cardReady.value && !placing.value && !doneGuideDue.value && (!currentStep.value.guide || taskState.value.guideDone) ? 'card' : null
+})
+// the guide leads to the card (it does not end going on to the next card, or with a click, or with the
+// results already there: then the doneGuide follows)
+const guideToCard = computed(() => {
+  const step = currentStep.value, last = step?.guide?.stops.at(-1)
+  return asGuide.value && !!last && !last.next && !last.click && !(step.doneGuide && !step.choices?.length && !step.validation)
+})
+const guideTotal = computed(() => {
+  const step = currentStep.value
+  if (guiding.value === 'doneGuide') return step.doneGuide.stops.length
+  if (guiding.value === 'guide') return step.guide.stops.length + (guideToCard.value ? 1 : 0)
+  return guideToCard.value ? step.guide.stops.length + 1 : 0
+})
+// what it shows: its "targets", or the ones of the last stop of its guide; once it is done, the results
+const cardStop = computed(() => {
+  const step = currentStep.value, own = step.targets ?? step.guide?.stops.at(-1).targets ?? []
+  const done = taskState.value.doneGuideDone ? step.doneGuide?.stops.at(-1).targets : null
+  // (coming back to a prediction: its result, instead of the question)
+  const result = done && step.choices?.length && step.doneDescription
+  return { card: true, text: result ? '' : step.description, wide: step.wide, targets: done ?? own, otherTargets: own, ...(done ? {} : { mark: step.mark, link: step.link }) }
+})
+function guideBack() {
+  if (guidePhase.value === 'card' && guideToCard.value) startGuide(currentStep.value.guide.stops.length - 1)
+  else previousStep()
+}
+function guideAgain() {
+  const step = currentStep.value
+  setTask(step.id, { doneGuideDone: false })
+  if (step.guide) startGuide()
+}
+function endGuide() {
+  const step = currentStep.value, which = guiding.value
+  if (!step || !which) return
+  const last = step[which].stops.at(-1)
+  if (which === 'guide' && last.click && step.doneGuide) awaitSimulation(true)
+  guiding.value = null
+  guideFrom.value = 0
+  setTask(step.id, { [`${which}Done`]: true })
+  if (last.next && successorSteps.value.length && canProceed.value) nextStep(successorSteps.value[0].id)
+}
+watch([currentStep, isActive], () => { guiding.value = null; guideFrom.value = 0; awaitSimulation(false) })
+watch([currentStep, isActive], () => { cardReady.value = false }, { flush: 'sync' })
 
 // STOP AT AN ACCESS of the Cache panel: "cacheStop": { "step": N, "selector": "...", "title", "text" }.
 // When the student reaches the access N (or passes it: the panel goes back to N), the elements of
@@ -1878,7 +1976,7 @@ const showCurrentStep = async () => {
     if (currentStep.value !== step) return       // the student moved on meanwhile
     await highlightCurrent()
   } finally {
-    if (currentStep.value === step) placing.value = false
+    if (currentStep.value === step) { placing.value = false; cardReady.value = true }
   }
   setupValidationListeners()
   setupButtonClickTracking()
@@ -1887,7 +1985,9 @@ const showCurrentStep = async () => {
   if (step.guide && isActive.value && currentStep.value === step && !taskStates.value[step.id]?.guideDone) {
     if (simState.lesson?.replay) setTask(step.id, { guideDone: true })
     else startGuide()
-  }
+  // (the page was loaded again before the results: back to the stop that asks for the simulation)
+  } else if (asGuide.value && isActive.value && currentStep.value === step && step.guide?.stops.at(-1).click && !validationMet.value && !taskState.value.doneGuideDone && !simState.lesson?.replay)
+    startGuide(step.guide.stops.length - 1)
   // "explore": "auto": the exploration starts by itself (the first time)
   if (step.explore === 'auto' && !taskStates.value[step.id]?.explored) startExplore()
 }
@@ -2324,7 +2424,7 @@ async function jumpToCard(stepId) {
   if (target < 0) return
   rememberLayout()
   for (const step of steps.slice(0, target)) {
-    const data = { solved: true, explored: true, cacheStopped: true, demoDone: true, guideDone: true }
+    const data = { solved: true, explored: true, cacheStopped: true, demoDone: true, guideDone: true, doneGuideDone: true }
     if (step.type === 'question') {
       const answer = step.answerMode === 'numbers' ? (step.numericFields ?? []).map(f => tutorialNumber(f.value, simState))
                    : step.answerMode === 'number'  ? tutorialNumber(step.numericValue, simState)
@@ -2819,6 +2919,8 @@ onUnmounted(() => {
   }
   .tutorial-btn-explore { background: #fff3e0; border-color: #f57c00; color: #e65100; font-weight: bold; }
   .tutorial-btn-explore.explore-needed { animation: explore-pulse 1.6s ease-in-out infinite; }
+  .guide-veil { position: fixed; inset: 0; z-index: 3290; background: rgba(15, 23, 42, 0.72); }
+  .tutorial-guide.guide-replay { z-index: 2400; }      /* (under the bar of the replay) */
   .tutorial-acting {
     position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 10002;
     background: #fff; border: 1px solid #ccc; border-radius: 6px; padding: 6px 14px;

@@ -5,48 +5,79 @@
   //  - with its button (Understood);
   //  - with "pick": the student clicks the right element of "options". Each element has its reply
   //    ("replies", by order); after the right one, the button goes on;
+  //  - with "next": true (last stop): its button goes on to the next card;
   //  - with "click": true: the student clicks the target itself, and the click is passed to it.
+  // "actions" of a stop run when it is shown. While they play the accesses of the Cache panel
+  // (cacheTrace:play), the button is Skip: the student can go on at any moment.
+  // A card with "style": "guide" is shown here too, after its stops: its own stop (phase "card"), with the
+  // contents and the buttons of the slots. The same box and the same dark layer for all the lesson.
   // The panels under the dark layer get no events: the elements to click are covered by buttons. In the
   // record of the student, the click on the target itself has its name (data-track): the replay repeats it.
-  import { ref, computed, onMounted, onUnmounted, nextTick, watch } from 'vue'
+  import { ref, computed, inject, onMounted, onUnmounted, nextTick, watch } from 'vue'
   import { t } from '@/i18n'
-  import { unionRect, placeBox } from '@/cardGuide'
+  import { unionRect, clipRect, placeBox } from '@/cardGuide'
+  import { canvasRects } from '@/guideTargets'
 
   const props = defineProps({
     stops: { type: Array, required: true },
     rt:    { type: Function, required: true },     // text of the card -> HTML in the language
+    intro: { type: String, default: '' },          // HTML before the first stop (the reply to a prediction)
+    phase: { type: String, default: 'guide' },     // 'guide', 'card' (one stop, with the slots) or 'doneGuide'
+    from:  { type: Number, default: 0 },           // the stop where a phase starts
+    total: { type: Number, default: 0 },           // stops for the counter (0: no counter)
+    title: { type: String, default: '' },          // HTML over the text of every stop
+    back:  { type: Boolean, default: false },      // with a button Previous
+    run:   { type: Function, default: async () => {} },   // runs the actions of a stop
   })
-  const emit = defineEmits(['done', 'event'])
+  const emit = defineEmits(['done', 'event', 'back'])
 
+  const simState = inject('simulationState')
   const PAD = 5
-  const k = ref(0)
-  const stop = computed(() => props.stops[k.value] ?? {})
+  const k = ref(props.from)
+  const list = ref(props.stops)  // the stops of the phase shown (the next phase comes with its first stop)
+  const stop = computed(() => list.value[k.value] ?? {})
+  const onCard = computed(() => !!stop.value.card)
   const size = ref({ w: window.innerWidth, h: window.innerHeight, top: 0 })
   const holes = ref([])          // a rectangle for each selector of the stop
   const marks = ref([])          // frames inside the holes ("mark")
   const picks = ref([])          // the elements that can be clicked
   const picked = ref(null)       // { index, right }
-  const started = ref(false)     // the first hole closes in from the whole window
+  const started = ref(!!props.title)   // the first hole closes in from the whole window (style "guide": it is dark before)
   const boxEl = ref(null), rootEl = ref(null)
   const boxPlace = ref({ left: 0, top: 0, side: 'right' })
 
   const visible = (selector) => {
+    if (typeof selector !== 'string') return []
     try { return [...document.querySelectorAll(selector)].filter(e => e.getClientRects().length > 0) } catch { return [] }
   }
   const rectOf = (el) => { const r = el.getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height } }
-  const pad = (r) => ({ x: r.x - PAD, y: r.y - PAD, w: r.w + 2 * PAD, h: r.h + 2 * PAD })
+  // what is seen of it: a list with a scroll bar (e.g. the rows of an array) hides a part
+  const seenRect = (el) => {
+    let r = rectOf(el)
+    for (let p = el.parentElement; p && p !== document.body && r; p = p.parentElement)
+      if (getComputedStyle(p).overflowY !== 'visible') r = clipRect(r, rectOf(p))
+    return r
+  }
+  const pad = (r, p) => ({ x: r.x - p, y: r.y - p, w: r.w + 2 * p, h: r.h + 2 * p })
   const targets = computed(() => [].concat(stop.value.targets ?? []))
 
+  let placed = false             // the box has its place beside the zones of this stop
   // The places are measured all the time: the window, the size of the text or the panels can change
   function measure() {
     const bar = document.getElementById('lesson-bar') ?? document.querySelector('header')
     size.value = { w: window.innerWidth, h: window.innerHeight, top: Math.max(0, bar?.getBoundingClientRect().bottom ?? 0) }
-    holes.value = targets.value.map(s => unionRect(visible(s).map(rectOf))).filter(Boolean).map(pad)
+    // (a target of a canvas, e.g. cells of the timeline, can have many zones: with less room around them)
+    const zones = (list) => list.flatMap(s => typeof s === 'string' ? [unionRect(visible(s).map(seenRect).filter(Boolean))].filter(Boolean).map(r => pad(r, PAD))
+      : canvasRects(s).map(r => pad(r, 2)))
+    holes.value = zones(targets.value)
+    if (!holes.value.length) holes.value = zones([].concat(stop.value.otherTargets ?? []))
     marks.value = [].concat(stop.value.mark ?? []).map(s => unionRect(visible(s).map(rectOf))).filter(Boolean)
     const list = stop.value.pick ? visible(stop.value.pick.options) : stop.value.click ? visible(targets.value[0]).slice(0, 1) : []
     picks.value = list.map(el => ({ ...rectOf(el), id: el.id, text: el.textContent.trim().replace(/\s+/g, ' ') }))
     const b = boxEl.value?.getBoundingClientRect()
-    if (b) boxPlace.value = placeBox(unionRect(holes.value), { w: b.width, h: b.height }, size.value)
+    // (what it speaks of is hidden for a moment, e.g. simulating: the box stays where it was)
+    if (b && (holes.value.length || !placed || !targets.value.length)) boxPlace.value = placeBox(unionRect(holes.value), { w: b.width, h: b.height }, size.value, 64, holes.value)
+    if (b && holes.value.length) placed = true
   }
   const shownHoles = computed(() => started.value ? holes.value
     : holes.value.map(() => ({ x: 0, y: size.value.top, w: size.value.w, h: size.value.h - size.value.top })))
@@ -63,20 +94,39 @@
   // (without anything to click, the button goes on)
   const waiting = computed(() => picks.value.length > 0 && ((!!stop.value.pick && !picked.value?.right) || !!stop.value.click))
 
+  const playing = computed(() => !!stop.value.actions && simState.cacheTracePlaying)
+  let busy = false, closed = false
   async function show(n) {
+    if (busy) return
+    busy = true
+    const stops = props.stops
+    try { if (stops[n].actions) await props.run(stops[n].actions) } finally { busy = false }
+    if (closed) return
+    placed = false
+    list.value = stops
     k.value = n
     picked.value = null
     await nextTick()
-    for (const s of targets.value) visible(s)[0]?.scrollIntoView({ block: 'nearest' })
+    for (const s of targets.value) {          // the whole target in view: its end, and then its start
+      const els = visible(s)
+      for (const el of [els.at(-1), els[0]]) el?.scrollIntoView({ block: 'nearest' })
+    }
     measure()
     await nextTick()
     measure()
-    rootEl.value?.querySelector(waiting.value ? '.guide-pick' : '#guide-next')?.focus({ preventScroll: true })
+    // (a card with a question: no answer is marked)
+    const main = rootEl.value?.querySelector(waiting.value ? '.guide-pick' : onCard.value ? '.guide-next:not(:disabled)' : '#guide-next')
+    ;(main ?? boxEl.value)?.focus({ preventScroll: true })
   }
+  watch(() => props.phase, () => show(props.from))
   function next() {
     if (waiting.value) return
-    if (k.value + 1 < props.stops.length) show(k.value + 1)
+    if (k.value + 1 < list.value.length) show(k.value + 1)
     else emit('done')
+  }
+  function previous() {
+    if (k.value > 0) show(k.value - 1)
+    else emit('back')
   }
   async function choose(index) {
     if (stop.value.click) {
@@ -116,10 +166,10 @@
     window.addEventListener('keydown', keys, true)
     timer = setInterval(measure, 150)
     opening = setTimeout(() => { started.value = true }, 80)
-    await show(0)
+    await show(props.from)
   })
-  onUnmounted(() => { window.removeEventListener('keydown', keys, true); clearInterval(timer); clearTimeout(opening) })
-  watch(k, (n) => emit('event', { stop: n }), { immediate: true })
+  onUnmounted(() => { closed = true; window.removeEventListener('keydown', keys, true); clearInterval(timer); clearTimeout(opening) })
+  watch([k, list], ([n]) => { if (!onCard.value) emit('event', { stop: n }) }, { immediate: true })
 </script>
 
 <template>
@@ -147,7 +197,9 @@
             :class="{ right: picked?.index === i && picked.right, wrong: picked?.index === i && !picked.right }"
             :disabled="!!picked?.right"
             :style="{ left: `${p.x}px`, top: `${p.y}px`, width: `${p.w}px`, height: `${p.h}px` }" @click="choose(i)"></button>
-    <div class="guide-box" id="guide-box" ref="boxEl" :style="{ left: `${boxPlace.left}px`, top: `${boxPlace.top}px` }">
+    <div class="guide-box" id="guide-box" ref="boxEl" :class="{ wide: stop.wide }" tabindex="-1" :style="{ left: `${boxPlace.left}px`, top: `${boxPlace.top}px` }">
+      <div v-if="title" class="guide-title" v-html="title"></div>
+      <div v-if="intro && k === 0 && !onCard" class="guide-intro" v-html="intro"></div>
       <div class="guide-text" id="guide-text" v-html="rt(stop.text)"></div>
       <div v-if="stop.pick" class="guide-question" v-html="rt(stop.pick.question)"></div>
       <div aria-live="polite">
@@ -155,9 +207,12 @@
           {{ picked.right ? '✓' : '✗' }} <span v-html="rt(reply)"></span>
         </div>
       </div>
+      <slot v-if="onCard" name="card"></slot>
       <div class="guide-actions">
-        <span class="guide-count">{{ k + 1 }} / {{ stops.length }}</span>
-        <button v-if="!waiting" class="guide-next" id="guide-next" data-track="guide-next" @click="next">{{ t('Understood') }}</button>
+        <button v-if="back" class="guide-back" :id="onCard ? 'tutorial-previous' : 'guide-previous'" :data-track="onCard ? 'tutorial-previous' : 'guide-previous'" @click="previous">{{ t('Previous') }}</button>
+        <span class="guide-count">{{ total > 1 && (!onCard || phase === 'card') ? `${onCard ? total : k + 1} / ${total}` : '' }}</span>
+        <slot v-if="onCard" name="buttons"></slot>
+        <button v-else-if="!waiting" class="guide-next" id="guide-next" data-track="guide-next" @click="next">{{ playing ? t('Skip') + ' ⏭' : stop.next ? t('Continue') + ' ▶' : t('Understood') }}</button>
       </div>
     </div>
   </div>
@@ -183,7 +238,11 @@
     border: 3px solid #ff9800; border-radius: 10px; padding: 14px 18px; font-size: 1.25rem; line-height: 1.4;
     box-shadow: 0 10px 36px rgba(0, 0, 0, 0.5);
   }
+  .guide-box.wide { width: min(760px, calc(100vw - 24px)); }
   .guide-box :deep(p) { margin: 0 0 8px; }
+  .guide-title { font-weight: 700; color: #1a4fb3; margin-bottom: 6px; }
+  .guide-box:focus { outline: none; }
+  .guide-intro { font-weight: 600; margin-bottom: 6px; }
   .guide-question { margin-top: 6px; padding-top: 8px; border-top: 1px solid #ddd; }
   .guide-box :deep(.asm) {
     display: flex; flex-wrap: wrap; gap: 2px 12px; align-items: center; margin: 6px 0 10px;
@@ -193,13 +252,33 @@
   .guide-reply { margin-top: 8px; padding: 6px 10px; border-radius: 6px; font-size: 1.1rem; }
   .guide-reply.right { background: #e6f4e7; color: #1b5e20; }
   .guide-reply.wrong { background: #fdecea; color: #8e1b1b; }
-  .guide-actions { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; min-height: 2.2em; }
-  .guide-count { color: #666; font-size: 0.9rem; }
-  .guide-next {
+  .guide-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; min-height: 2.2em; }
+  .guide-count { flex: 1 1 auto; color: #666; font-size: 0.9rem; }
+  /* the choices and the buttons of a card (they come in the slots) */
+  .guide-box :deep(.guide-choices) { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0 4px; }
+  .guide-box :deep(.guide-choice) {
+    flex: 1 1 0; padding: 10px 14px; font-size: 1.25rem; font-weight: 600; white-space: nowrap; cursor: pointer;
+    border: 2px solid #1a4fb3; border-radius: 6px; background: #f4f8ff; color: #1a4fb3;
+  }
+  .guide-box :deep(.guide-choice:hover:not(:disabled)) { background: #dbe7fd; }
+  .guide-box :deep(.guide-choice.chosen) { background: #1a4fb3; color: white; }
+  .guide-box :deep(.guide-choice:disabled) { cursor: default; }
+  .guide-box :deep(.guide-choice:disabled:not(.chosen)) { opacity: 0.5; }
+  .guide-box :deep(.guide-choice:focus-visible) { outline: 3px solid #ff9800; outline-offset: 2px; }
+  .guide-box :deep(.guide-done) { margin-top: 10px; }
+  .guide-box :deep(ul) { margin: 0 0 8px; padding-left: 1.2em; }
+  .guide-box :deep(.guide-again) { background: none; border: none; padding: 4px 0; font-size: 1.05rem; color: #1a4fb3; cursor: pointer; text-decoration: underline; }
+  .guide-back {
+    background: white; color: #1a4fb3; border: 1.5px solid #9db8e8; border-radius: 6px; padding: 7px 14px; font-size: 1.1rem; cursor: pointer;
+  }
+  .guide-back:hover { background: #f0f5ff; }
+  .guide-back:focus-visible { outline: 3px solid #ff9800; outline-offset: 2px; }
+  .guide-box :deep(.guide-next:disabled) { background: #cfd8dc; color: #607d8b; cursor: default; }
+  .guide-next, .guide-box :deep(.guide-next) {
     background: #1a4fb3; color: white; border: none; border-radius: 6px; padding: 8px 18px; font-size: 1.1rem;
     font-weight: 600; cursor: pointer;
   }
-  .guide-next:hover { background: #153f8f; }
-  .guide-next:focus-visible { outline: 3px solid #ff9800; outline-offset: 2px; }
+  .guide-next:hover, .guide-box :deep(.guide-next:hover:not(:disabled)) { background: #153f8f; }
+  .guide-next:focus-visible, .guide-box :deep(.guide-next:focus-visible) { outline: 3px solid #ff9800; outline-offset: 2px; }
   @media (prefers-reduced-motion: reduce) { .guide-hole { transition: none; } }
 </style>

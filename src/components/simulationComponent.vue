@@ -881,7 +881,7 @@
       <template v-else>
         <!-- The main metrics, large -->
         <div class="key-metrics">
-          <div class="key-metric" :title="t('Clock cycles per loop iteration')">
+          <div class="key-metric" id="cycles-per-iteration-item" :title="t('Clock cycles per loop iteration')">
             <span class="key-label">Cycles/iter</span>
             <span class="key-value" id="cycles-per-iteration-output">{{ formattedResults.cpi }}</span>
           </div>
@@ -889,13 +889,13 @@
             <span class="key-label">Cycles/Alg Oper</span>
             <span class="key-value" id="cycles-per-alg-op-output">{{ formattedResults.algOp }}</span>
           </div>
-          <div class="key-metric" :title="ipcTooltip">
+          <div class="key-metric" id="IPC-item" :title="ipcTooltip">
             <span class="key-label">IPC</span>
             <span class="key-value" id="IPC-output" :style="{ color: ipcColor }">{{ formattedResults.ipc }}</span>
           </div>
         </div>
         <div class="row">
-          <div class="simulation-inline-item">
+          <div class="simulation-inline-item" id="iterations-item">
             <label>{{ t('Iterations:') }}</label>
             <span id="iterations-output" :title="t('Total loop iterations')">{{ formattedResults.iters }}</span>
           </div>
@@ -906,11 +906,11 @@
               {{ repetitions.reps }} × {{ (repetitions.itersPerRep ?? 0).toLocaleString('en-US') }}
             </span>
           </div>
-          <div class="simulation-inline-item">
+          <div class="simulation-inline-item" id="instructions-item">
             <label>{{ t('Instructions:') }}</label>
             <span id="instructions-output" :title="t('Total executed instructions')">{{ formattedResults.instructions }}</span>
           </div>
-          <div class="simulation-inline-item">
+          <div class="simulation-inline-item" id="cycles-item">
             <label>{{ t('Clock Cycles:') }}</label>
             <span id="cycles-output" :title="t('Total clock cycles')">{{ formattedResults.cycles }}</span>
           </div>

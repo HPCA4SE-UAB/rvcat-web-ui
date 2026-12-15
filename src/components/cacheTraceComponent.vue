@@ -82,6 +82,7 @@
     if (r.grid !== undefined) opts.grid = r.grid
     if (r.hex !== undefined) opts.hex = r.hex
     if (r.step !== undefined) { mode.value = 'trace'; stop(); go(r.step === 'end' ? total.value : Number(r.step) || 0) }
+    if (r.play !== undefined) { stop(); if (r.play) play(r.play) }
     simState.cacheTraceRequest = null
   }
   watch(() => simState.cacheTraceRequest, applyRequest, { deep: true })
@@ -96,12 +97,12 @@
   function toStart() { enter(); stop(); go(0) }
   function toEnd() { enter(); stop(); go(total.value) }
   function stop() { playing.value = false; clearInterval(playTimer) }
-  function play() {
+  function play(perSecond) {               // (a card can ask for its own speed)
     enter()
     if (playing.value) return stop()
     if (step.value >= total.value) go(0)
     playing.value = true
-    playTimer = setInterval(() => { if (step.value >= total.value) stop(); else go(step.value + 1) }, 1000 / opts.speed)
+    playTimer = setInterval(() => { if (step.value >= total.value) stop(); else go(step.value + 1) }, 1000 / (typeof perSecond === 'number' ? perSecond : opts.speed))
   }
   function toGlobal(byCard = false) { if (byCard !== true && cardLock('cacheTotals')) return; stop(); mode.value = 'global' }
   // the card of a lesson can lock the totals (Σ): "lock": ["cacheTotals"]

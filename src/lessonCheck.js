@@ -5,7 +5,7 @@
 // Returns { errors: [...], warnings: [...] } (texts in English).
 import { validateLesson, LESSON_PARTS } from './lessons'
 import { missingProgramFields, missingProcessorFields } from './resourceFields'
-import { guideErrors } from './cardGuide'
+import { guideErrors, guideCardErrors } from './cardGuide'
 import { parseAction, actionList, isKnownAction } from './tutorialActions'
 import { TUTORIAL_VALUE_NAMES } from './tutorialValues'
 import { migrateTutorialFlow } from './common'
@@ -116,7 +116,11 @@ export function checkLessonFile(lesson, known = {}) {
     for (const f of ACTION_FIELDS) if (s[f]) checkActions(s[f], `${w}.${f}`)
     for (const c of s.choices ?? []) checkActions(c.actions, `${w}.choices`)
     if (s.help?.show?.actions) checkActions(s.help.show.actions, `${w}.help.show`)
-    if (s.guide) errors.push(...guideErrors(s.guide).map(e => `${w}: ${e}`))
+    errors.push(...guideCardErrors(s).map(e => `${w}: ${e}`))
+    for (const g of ['guide', 'doneGuide']) if (s[g]) {
+      errors.push(...guideErrors(s[g], g).map(e => `${w}: ${e}`))
+      for (const st of [].concat(s[g].stops ?? [])) checkActions(st.actions, `${w}.${g}`)
+    }
     if (s.demo) {
       checkActions(s.demo.after, `${w}.demo.after`)
       for (const st of s.demo.steps ?? []) if (st.do === 'actions') checkActions(st.actions, `${w}.demo`)

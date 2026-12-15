@@ -50,7 +50,7 @@ Common fields:
 | `next` | List of ids of the next cards (`[]`: the end). Two or more: buttons, with `nextLabels` *T* (one per id). |
 | `actions` | Actions run when the card is shown (§5). |
 | `showMe` | Actions of the ▶ Show me button. |
-| `position` | `bottom`, `top`, `left`, `right`, `center`, `bottom-center` (+ `xShift`), `bottom-left`, `bottom-right`, `inside-top`, `inside-bottom`, `inside-left`, `inside-right`, `inside-top-left`. A question with `right` / `left` is a side panel. |
+| `position` | `bottom`, `top`, `left`, `right`, `center`, `bottom-center` (+ `xShift`), `bottom-left`, `bottom-right`, `top-right`, `inside-top`, `inside-bottom`, `inside-left`, `inside-right`, `inside-top-left`. A question with `right` / `left` is a side panel. |
 | `anchor` | Selector used to place the card (e.g. `#right-panel`). |
 | `selector` | Element highlighted while the card is shown. |
 | `wWidth`, `wHeight` | Size in px (`wWidth: "rightPanel"`: as wide as the right panel). |
@@ -58,12 +58,13 @@ Common fields:
 | `simulation` | Options fixed while the card is shown, e.g. `{ "speculation": "wrong-path" }`. |
 | `validation` | Condition to go on: `{type: "simulation_done"}`, `{type: "button_clicked", selector}`, `{type: "results_stored", value: ["Base","V1"]}`, `{type: "program_selected", value}`, `{type: "architecture_selected", value}`, `{type: "chain_selected", value: "sum"}`, `{type: "graph_open"}`, `{type: "element_closed", selector}`, `{type: "input_value", selector, value}`, `{type: "input_value_min", selector, minValue}`. |
 | `todoDescription` *T*, `doneDescription` *T* | Shown while the validation is not met / once it is met. |
-| `style` | `"takeaway"`: a summary card to remember; `"big"`: large print, for cards with little text (a first look). |
+| `style` | `"takeaway"`: a summary card to remember; `"big"`: large print, for cards with little text. `"guide"`: the card looks like one more stop of its `guide` (dark layer, `targets`, the choices as large buttons), so that the whole lesson has the same style; with `targets`, `mark`, `link`, `wide` in the card; without `demo`, `contents`, `explore`, `help` (example: `L0-tour`). |
 | `focus` | `true`: the simulator is blurred and disabled while the card is shown. |
 | `explore` | `true`, `"required"`, `"auto"`: an Explore button hides the card; `exploreHint` *T*, `exploreActions`, `exploreEndActions`. |
 | `choices` | `[{ label, title, actions, reply }]`: buttons; one must be chosen. With `reply` *T* (a one-click prediction) the choice is final, its reply is shown after its actions, and then the `doneDescription` of the card. |
 | `contents` | `{ parts: [{ label, minutes, first, last }], end, endLabel }`: table of contents; each part's `last` card has `next: [the contents card]`. |
-| `guide` | `{ stops: [{ text, targets: [selectors], mark, link, pick, click }] }`: before the card appears, leads the eyes of the student over the simulator, stop by stop, with all the rest dark. `pick: { question, options: selector, right: k, replies: [...] }`: the student clicks the right element; `click: true` (last stop): the student clicks the target itself. Selectors: `#program-source .ps-line:nth-child(5)` (line 5 of the C code), `tr[data-instr="0"]` (instruction 0), `#run-simulation-button`. Example: card `base` of `L0-tour`. |
+| `guide` | `{ stops: [{ text, targets: [selectors], mark, link, pick, click }] }`: before the card appears, leads the eyes of the student over the simulator, stop by stop, with all the rest dark. `pick: { question, options: selector, right: k, replies: [...] }`: the student clicks the right element; `click: true` (last stop): the student clicks the target itself. Selectors: `#program-source .ps-line:nth-child(5)` (line 5 of the C code), `tr[data-instr="0"]` (instruction 0), `#run-simulation-button`. In the last stop, `next: true` goes on to the next card. `actions: [...]` run when the stop is shown, e.g. `cacheTrace:step=0` and `cacheTrace:play=8` (an animation that starts by itself and can be skipped). In the Timeline (a canvas), a target is `{ timeline: { row: 1 } }`, `{ timeline: { cycle: 10 } }` or `{ timeline: { critical: "E" } }`. Example: cards `base` and `inside` of `L0-tour`. |
+| `doneGuide` | The same as `guide`, after the simulation or the choice of the card: what to look at in the results (`#cycles-per-iteration-item`, `#iterations-item`, `#cycles-item`, `#IPC-item`). |
 | `demo` | `{ label, steps: [{do: actions|click|highlight|select|wait|waitPlay, ...}], after, required, caption }`: an animation; `caption: "bottom"` puts its captions at the bottom of the window. In a card with `choices`, its button appears after the choice. |
 | `chain` | `[1, 2, 4]`: instructions of a cyclic chain, marked in the Program panel. |
 | `graphWindow` | `top-right` / `bottom-left`: place of the dependence graph window. |
@@ -127,7 +128,7 @@ parentheses (`{{resource.P1+P3}}` for names with `+`).
 | `autorun:on|off` | automatic simulation after each change of the student |
 | `clickChain:VAR`, `openGraph`, `closeGraph`, `graphOption:KEY=on|off` | Static Analysis: select the chain of VAR; the dependence graph (`iters=1..7`, `nonCyclic`, `latencies`, `text`, `inputs`) |
 | `timeline:KEY=VALUE` | `view=compact|critical|detailed`, `critical`, `ports`, `cache`, `cacheRows` = `on|off`, `cycles=N`, `width=FRACTION`, `details=on|off` |
-| `cacheTrace:KEY=VALUE` | `step=N|end`, `grid=on|off`, `hex=on|off`, `mode=global|trace` |
+| `cacheTrace:KEY=VALUE` | `step=N|end`, `grid=on|off`, `hex=on|off`, `mode=global|trace`, `play=N|off` (N accesses per second) |
 | `reveal:P1,P2`, `hide:P1,P2` | parts of §4 |
 | `sidePanel:hide|show`, `processorPanel:fold|unfold` | layout |
 | `programView:type|perf` | columns of the Program panel (operation types / latencies and ports) |
