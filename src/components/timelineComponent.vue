@@ -9,7 +9,7 @@
     getLogicalElementCount,
     getUnsupportedInstructions,
     validateProgram,
-    repetitionFields
+    repetitionFields, executionFields
   } from '@/common'
   import {
     computeCriticalCycles,
@@ -263,7 +263,8 @@
         process.prefetchDistance,
         process.instruction_list,
         // the repetitions of the loop (Rep, independent calls, strides between calls, the block after it)
-        JSON.stringify(repetitionFields(process))     // (not toRaw: the watch must track them)
+        JSON.stringify(repetitionFields(process)),    // (not toRaw: the watch must track them)
+        JSON.stringify(executionFields(process))
       ]
     },
     requestTimeline,
@@ -365,6 +366,7 @@
                                     nStoreBuffers: process.nStoreBuffers ?? 16,
                                     rThru: rThru ?? 1,
                                     ...repetitionFields(toRaw(process)),
+                                    ...executionFields(toRaw(process)),
                                     instruction_list: toRaw(instruction_list)}, null, 2),
                   isCompact() ? COMPACT_RETIRE_LIMIT : TIMELINE_RETIRE_LIMIT,
                   rvcatKnowsCacheLines ? !isCompact() : null)   // the compact view does not show the lines of the cache: not asked

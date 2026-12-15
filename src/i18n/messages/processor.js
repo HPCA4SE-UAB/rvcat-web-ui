@@ -38,6 +38,7 @@ export default {
   "Program N (algorithmic operations) must be an integer between 1 and {1}.": { es: "La N del programa (operaciones algorítmicas) debe ser un entero entre 1 y {1}.", ca: "La N del programa (operacions algorísmiques) ha de ser un enter entre 1 i {1}." },
   "Program description (source code of the loop) must be a string.": { es: "La descripción del programa (código fuente del bucle) debe ser un texto.", ca: "La descripció del programa (codi font del bucle) ha de ser un text." },
   "Program vlen (vector register width) must be 8, 16, 32 or 64 bytes.": { es: "El vlen del programa (ancho de los registros vectoriales) debe ser 8, 16, 32 o 64 bytes.", ca: "El vlen del programa (amplada dels registres vectorials) ha de ser 8, 16, 32 o 64 bytes." },
+  "Program data (initial values of an executable program) must be an object.": { es: "Los datos del programa (valores iniciales de un programa ejecutable) deben ser un objeto.", ca: "Les dades del programa (valors inicials d'un programa executable) han de ser un objecte." },
   "Program declarations must be a list.": { es: "Las declaraciones del programa deben ser una lista.", ca: "Les declaracions del programa han de ser una llista." },
   "Declaration {1}: ": { es: "Declaración {1}: ", ca: "Declaració {1}: " },
   "must have a variable name.": { es: "debe tener un nombre de variable.", ca: "ha de tenir un nom de variable." },

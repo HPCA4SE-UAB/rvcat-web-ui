@@ -1,0 +1,203 @@
+# Writing RVCAT programs
+
+This file is enough to write a program for RVCAT, the teaching simulator of an out-of-order
+processor: give it to an AI with C code, assembly, or a description of a loop, and ask for the JSON
+file. A complete program that works is [example-program.json](example-program.json).
+
+## 1. What a program is
+
+A program is **the body of one loop**, as a list of machine-like instructions that ends with the
+branch of the loop. RVCAT simulates its time: dependences, latencies, ports, ROB, cache and branches.
+
+There are two kinds. Decide which one first:
+
+| | Pattern program | **Executable program** |
+|---|---|---|
+| Has `data`? | no | yes |
+| Values | none | real values in registers and arrays |
+| Addresses | from `stride` and `constant` | from the indexes computed by the program |
+| Conditional branches | from a probability (`prob`) | from the data |
+| Iterations | N / S | until the condition of the loop is false |
+| Vector instructions, Rep > 1, epilogue | yes | **not yet** (they give an error) |
+| Use it for | regular loops, SIMD, unrolling | `while` loops, unpredictable branches, linked lists, `A[B[i]]`, searches, checking a result |
+
+In both, the latencies and ports are **not** in the program: they come from the processor.
+
+## 2. The file
+
+```json
+{
+  "name": "MyLoop",
+  "description": "C source of the function, with \n between lines",
+  "sourceNote": { "en": "one line about the program", "es": "...", "ca": "..." },
+  "N": 200,
+  "declarations": [ { "name": "x", "role": "data", "type": "FLOAT", "size": "double" } ],
+  "instruction_list": [ ... ],
+  "data": { ... }
+}
+```
+
+| Field | Content |
+|---|---|
+| `name` | required; letters, digits, `-` (the file is `NAME.json`) |
+| `description` | the C source, shown with the program |
+| `N` | size of the problem: the original loop does N operations (an integer ≥ 1). The user can change it in RVCAT. |
+| `declarations` | the type of every variable and array: `type` INT or FLOAT; `size` byte, word, long (INT: 1, 4, 8 bytes) or single, double (FLOAT: 4, 8 bytes); `role` array, index, counter, condition, data or read-only (information only); `"signed": false` for an unsigned INT |
+| `instruction_list` | the instructions (§3) |
+| `data` | only in an executable program (§4) |
+
+## 3. Instructions
+
+```json
+{ "text": "s = s + x", "type": "FLOAT", "oper": "ADD", "size": "double",
+  "destin": "s", "source1": "s", "source2": "x", "source3": "", "constant": "", "cLine": 4 }
+```
+
+**One text, one machine operation.** Split C expressions with temporary variables:
+`s += A[B[i]]` is `j = B[i]`, `x = A[j]`, `s = s + x`.
+
+| Text | `type` | `oper` | Fields |
+|---|---|---|---|
+| `z = x + y`, `x - y` | INT / FLOAT | ARITH / ADD | source1 x, source2 y |
+| `z = x * y` | INT / FLOAT | ARITH / MUL | " |
+| `i = i + 1` | INT | ARITH | source1 i, constant "1" |
+| `z = x / y`, `z = sqrt(x)` | FLOAT | DIV, SQRT | |
+| `z = a*b + c` | FLOAT | FMA | source1 a, source2 b, source3 c |
+| `z = x & y` (`\|`, `^`) | INT | LOGIC | |
+| `z = x >> 1` (`<<`) | INT | SHIFT | source1 x, constant "1" |
+| `c = x < y` (`== != <= > >=`) | INT / FLOAT | ARITH / CMP | the type of the **operands**; the result is an INT word, 1 or 0 |
+| `z = c ? x : y` | INT | ARITH | conditional move: source1 c, source2 x, source3 y |
+| `z = double(x)`, `single(x)` | FLOAT | CVT | size of the result |
+| `z = word(x)`, `long(x)`, `byte(x)` | INT | CVT | size of the result |
+| `x = A[i]`, `A[i+2]` | MEM | LOAD | destin x, source1 **index**, source2 **array**, constant = offset |
+| `A[i] = x` | MEM | STORE | destin "", source1 **value**, source2 **array**, source3 **index** |
+| `prefetch A[j]` | MEM | PREFETCH | destin "", source1 index, source2 array |
+| `if c skip k` | BRANCH | "" | size "", source1 c, constant "k" |
+| `if c go back` | BRANCH | "" | size "", source1 c, `stride` = S |
+
+- `size` of MEM is in bytes: `byte`, `word` (4: also for a FLOAT single) or `long` (8: also for a
+  double). The size of FLOAT is `single` or `double`. BRANCH has no `oper` and no `size`.
+- All the fields `destin`, `source1..3` and `constant` are strings (`""` when empty).
+- `cLine` (optional): the line of `description` (from 1) that the instruction implements.
+- There is no integer division: use `>>` and `&` with powers of two.
+
+**The fields must agree with the text.** In an executable program the values come from `text`, but the
+**dependences and the time always come from `destin` and `source1..3`**. If a variable read by the text
+is missing in the sources, the result is right and the cycles are wrong, and RVCAT does not say so.
+- Every variable read must be in a source field (at most three), also the ones of an index:
+  `t = A[b+h]` has source1 b, source2 A, source3 h.
+- If there are more than three, use one more instruction: `e = b + h`, then `A[e] = x`.
+
+**Branches.**
+- The last instruction, and only it, is `if c go back`: it repeats the loop while c is not 0. The
+  condition is tested at the end, so **the body runs at least once** (a `do while`).
+- `stride` of this branch is S: original operations per iteration. 1; U if the loop is unrolled U times.
+- `if c skip k` jumps over the next k instructions when c is true. An `if` of C skips its block when
+  the condition is **false**, so compute the opposite one: `if (a < b) C[i] = a;` is
+  `t = a >= b`, `if t skip 1`, `C[i] = a`. It cannot skip the last instruction.
+- `if-then-else`: use a conditional move, or two blocks with opposite conditions.
+
+**Stride of MEM.** Elements that the address advances in each iteration.
+- Pattern program: it decides the address: `constant` + k × `stride`. `A[i]` is stride 1, `A[2*i]` is 2,
+  a fixed element is 0, backward (`A[N-1-i]`) is −1 with constant "1".
+- Executable program: the real index decides the address, but the static analysis and the hardware
+  prefetcher use the stride. Put the real one (1 for `A[i]`), and **0 if it depends on the data**
+  (`A[j]` with j loaded from memory, `NEXT[p]`).
+
+**Pattern programs only.** `prob` of `if c skip k`: probability (0 to 1) that it is taken. `mispredict`:
+misprediction rate, when it was measured (without it, a 2-bit counter predicts). In an executable
+program both come from the execution; `prob` is still useful for the static analysis. For vector
+instructions, `rep`, `epilogue` and masks, see `docs/program-editor-rules.md` in the repository.
+
+## 4. Data of an executable program
+
+```json
+"data": {
+  "seed": 1,
+  "arrays": {
+    "B": { "length": "N",   "init": { "kind": "indexes", "max": "8*N" } },
+    "A": { "length": "8*N", "init": { "kind": "random", "min": 0, "max": 1 } },
+    "C": { "length": "N" }
+  },
+  "registers": { "key": 37, "last": "N-1" }
+}
+```
+
+- **Every array** that the program accesses must be here. `length` (default N) is a number or an
+  expression of N: `"N"`, `"N+1"`, `"2*N"`, `"1 << N"`. An array without `init` is filled with 0.
+- **2D arrays**: `"dims": ["N", 4]` (rows, columns) instead of `length`, stored by rows, accessed as
+  `A[i][j]`. A store of a 2D array needs four sources, one too many: use a 1D array of length
+  `"N*4"` and compute the index (`e = r + j`, with r the start of the row).
+- **registers**: initial values (a number, or an expression of N). The other registers start at 0. `N` is
+  always a register with the value of N.
+- The types of arrays and registers come from `declarations`: declare all of them.
+- The same `seed` gives always the same data.
+
+| `kind` | Fields | Values |
+|---|---|---|
+| `constant` | `value` | all equal |
+| `list` | `values` | the values given; the rest are 0 |
+| `range` | `start`, `step` | start, start + step, ... (also sorted data) |
+| `random` | `min`, `max` | uniform; both ends included for INT |
+| `sorted` | `min`, `max` | the same as `random`, in increasing order |
+| `permutation` | | INT: `p = A[p]` visits every element once and comes back to the first one (a linked list) |
+| `indexes` | `max` | INT: random, from 0 to max − 1 (default: the length of this array) |
+
+**Rules of the execution**
+- INT operations wrap around; `>>` is arithmetic for signed values; FLOAT follows IEEE.
+- INT and FLOAT cannot be mixed in one operation: convert first (`f = double(i)`). A number in the text
+  takes the type of the other operand (`x * 2`), but a copy or a store of a FLOAT needs the decimal
+  point (`A[i] = 0.0`).
+- An index out of its array is an error. Check the first and the last iteration: `A[i+1]` needs
+  length `"N+1"`.
+- Limits: 200,000 instructions executed and 1,048,576 elements in all the arrays. Choose N for them;
+  with `"length": "1 << N"`, N must be at most 20.
+- **Not available**: `A[B[i]]` in one instruction, `&&`, `||`, `!`, `*p`, `&A[i]`, `min()`, `max()`, the size
+  `half`, labels and `go to`, function calls, vector instructions, `rep` > 1, `epilogue`.
+
+**Nested loops** can be written as one loop, with the end of the inner loop as a conditional block. The
+sum of a matrix of N × M by rows, with M = 4 (`"registers": { "M": 4 }`):
+
+```text
+x = A[i][j]      s = s + x      j = j + 1      t = j != M      if t skip 2
+j = 0            i = i + 1                     (end of a row)
+c = i != N       if c go back
+```
+
+`j = 0` is INT ARITH with constant "0" and no sources.
+
+## 5. Steps
+
+1. Write the C code. Decide the kind of program (§1), and what the student must see.
+2. Write the instructions, one operation each, and then their fields.
+3. Declare every variable and array. Add `data` if the program is executable, with a small N (100–1000).
+4. **Execute the first two iterations and the last one by hand**: indexes inside the arrays, the loop
+   ends, the sense of each `skip`.
+5. Say which final value proves that the program is right (for example, `s` = N(N−1)/2 with V = 0, 1, 2...).
+   Data with a known result are the best ones for a first version.
+6. Check it:
+   - With the repository:
+     ```sh
+     PROGRAM=my.json npx vitest run --reporter=default src/programFiles.test.js
+     python scripts/rvcat-sim.py --program my.json --processor B4 --text
+     ```
+     The first one finds errors of format and fields that do not agree with the text. The second one
+     executes and simulates it: look at the final registers.
+   - Without it: tell the user to load the file and simulate, and to compare the value of step 5 with
+     **Functional execution → Registers** in the panel Simulation. An error of the execution names the
+     instruction.
+7. **Do not invent cycles**: the time comes only from a simulation.
+
+**To load the file in RVCAT**: open the app with `?author` at the end of its address, and choose *Add new*
+in the list of programs. To give it to students, embed it in a lesson (`"programs": [ { ...the program... } ]`),
+or, in the repository, copy it to `public/program/` and add its name to `"program"` in `public/index.json`.
+
+## 6. Models
+
+| Program (`public/program`) | Shows |
+|---|---|
+| [example-program.json](example-program.json) | indirect access `A[B[i]]`, FLOAT double, random indexes |
+| `LIST` | linked list: each LOAD depends on the previous one |
+| `f1-random`, `f1-sorted` | the same loop and values: an unpredictable and a predictable `if` |
+| `BSEARCH-data` | binary search in 2^N sorted values, conditional move, `while` |
+| `Base`, `f1`, `f0-AVX` | pattern programs: scalar, with a conditional branch, vector |

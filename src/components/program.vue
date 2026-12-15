@@ -227,6 +227,7 @@
   function setSimulatedProgram(data) {
     delete simState.simulatedProcess.N
     delete simState.simulatedProcess.declarations
+    delete simState.simulatedProcess.data
     delete simState.simulatedProcess.vlen
     delete simState.simulatedProcess.description
     for (const key of ['rep', 'repIndependent', 'repStrides', 'epilogue', 'mapWidth']) delete simState.simulatedProcess[key]

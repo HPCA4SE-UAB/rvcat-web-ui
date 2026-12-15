@@ -13,7 +13,7 @@
   import { ref, reactive, computed, watch, inject, onMounted, onUnmounted, nextTick, toRaw } from 'vue'
   import HelpComponent from '@/components/helpComponent.vue'
   import { useRVCAT_Api } from '@/rvcatAPI'
-  import { getLogicalElementCount } from '@/common'
+  import { getLogicalElementCount, executionFields } from '@/common'
   import { textScale } from '@/textScale'
   import { blockLabel, blockId, blockText, longestBlockLabel, cacheStateAt, countsUpTo, nextMiss, memoryStateAt, arrayLayout } from '@/cacheTrace'
 
@@ -39,7 +39,7 @@
   // ---- request -------------------------------------------------------------------------------
   const signature = computed(() => JSON.stringify({
     list: proc.value.instruction_list, iters: proc.value.iters, rep: proc.value.rep, repStrides: proc.value.repStrides,
-    epilogue: proc.value.epilogue, nBlocks: proc.value.nBlocks, blkSize: proc.value.blkSize }))
+    epilogue: proc.value.epilogue, data: proc.value.data, nBlocks: proc.value.nBlocks, blkSize: proc.value.blkSize }))
   let timer = null, requested = ''
   function request() {
     clearTimeout(timer)
@@ -50,13 +50,14 @@
       requested = signature.value
       loading.value = true
       getCacheTrace(JSON.stringify({ instruction_list: toRaw(p.instruction_list), rep: p.rep ?? 1,
-                                     repStrides: toRaw(p.repStrides ?? {}), epilogue: toRaw(p.epilogue ?? []) }),
+                                     repStrides: toRaw(p.repStrides ?? {}), epilogue: toRaw(p.epilogue ?? []),
+                                     ...executionFields(toRaw(p)) }),
                     N, Number(p.nBlocks), Number(p.blkSize)).catch(() => { loading.value = false })
     }, 150)
   }
   function handleTrace(data, dataType) {
     loading.value = false
-    if (dataType === 'error') { error.value = String(data).split('\n').filter(Boolean).pop() ?? String(data); trace.value = null; return }
+    if (dataType === 'error') { error.value = (String(data).split('\n').filter(Boolean).pop() ?? String(data)).replace(/^[\w.]*Error: /, ''); trace.value = null; return }
     try {
       trace.value = JSON.parse(data)
       error.value = ''

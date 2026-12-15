@@ -325,6 +325,9 @@ export function validateProgram(program, options = {}) {
     }
   }
 
+  if (program.data !== undefined && (!program.data || typeof program.data !== 'object' || Array.isArray(program.data)))
+    addError(t('Program data (initial values of an executable program) must be an object.'))
+
   if (!Array.isArray(program.instruction_list) || program.instruction_list.length === 0) {
     addError(t('Program must contain a non-empty instruction_list.'))
     return errors
@@ -708,6 +711,17 @@ export function repetitionFields(process) {
     repStrides:     { ...(process?.repStrides ?? {}) },
     epilogue:       JSON.parse(JSON.stringify(process?.epilogue ?? [])),
   }
+}
+
+// Fields of an executable program sent to RVCAT: its initial data and the types of its variables
+// (docs/functional-execution.md). A program without data gets nothing (strides and probabilities).
+export function isExecutable(process) {
+  return !!process?.data && typeof process.data === 'object' && !Array.isArray(process.data)
+}
+export function executionFields(process) {
+  if (!isExecutable(process)) return {}
+  return { data:         JSON.parse(JSON.stringify(process.data)),
+           declarations: JSON.parse(JSON.stringify(process.declarations ?? [])) }
 }
 
 export function updateProcess(process) {

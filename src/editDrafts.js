@@ -48,6 +48,7 @@ export function programDraftFrom(process) {
     ...(process.repIndependent === false ? { repIndependent: false } : {}),
     ...(process.repStrides && Object.keys(process.repStrides).length ? { repStrides: { ...process.repStrides } } : {}),
     ...(process.epilogue?.length ? { epilogue: JSON.parse(JSON.stringify(process.epilogue)) } : {}),
+    ...(process.data && typeof process.data === 'object' ? { data: JSON.parse(JSON.stringify(process.data)) } : {}),
     instruction_list: JSON.parse(JSON.stringify(process.instruction_list ?? [])),
   }
 }

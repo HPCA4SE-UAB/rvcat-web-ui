@@ -1,0 +1,162 @@
+{
+  "name": "GATHER-data",
+  "description": "double gather ( double A[], int B[], int N ) {\n  double s = 0.0;\n  for ( int i = 0; i != N; i++ )\n    s = s + A[B[i]];\n  return s;\n}",
+  "sourceNote": {
+    "en": "executable: B has random indexes of A, which has 8N elements",
+    "es": "ejecutable: B tiene índices aleatorios de A, que tiene 8N elementos",
+    "ca": "executable: B té índexs aleatoris d'A, que té 8N elements"
+  },
+  "N": 200,
+  "declarations": [
+    {
+      "name": "B",
+      "role": "array",
+      "type": "INT",
+      "size": "word"
+    },
+    {
+      "name": "A",
+      "role": "array",
+      "type": "FLOAT",
+      "size": "double"
+    },
+    {
+      "name": "i",
+      "role": "index",
+      "type": "INT",
+      "size": "word"
+    },
+    {
+      "name": "j",
+      "role": "index",
+      "type": "INT",
+      "size": "word"
+    },
+    {
+      "name": "x",
+      "role": "data",
+      "type": "FLOAT",
+      "size": "double"
+    },
+    {
+      "name": "s",
+      "role": "data",
+      "type": "FLOAT",
+      "size": "double"
+    },
+    {
+      "name": "c",
+      "role": "condition",
+      "type": "INT",
+      "size": "word"
+    },
+    {
+      "name": "N",
+      "role": "read-only",
+      "type": "INT",
+      "size": "word"
+    }
+  ],
+  "instruction_list": [
+    {
+      "text": "j = B[i]",
+      "cLine": 4,
+      "type": "MEM",
+      "oper": "LOAD",
+      "size": "word",
+      "destin": "j",
+      "source1": "i",
+      "source2": "B",
+      "source3": "",
+      "constant": "",
+      "stride": 1,
+      "lanes": 1
+    },
+    {
+      "text": "x = A[j]",
+      "cLine": 4,
+      "type": "MEM",
+      "oper": "LOAD",
+      "size": "long",
+      "destin": "x",
+      "source1": "j",
+      "source2": "A",
+      "source3": "",
+      "constant": "",
+      "stride": 0,
+      "lanes": 1
+    },
+    {
+      "text": "s = s + x",
+      "cLine": 4,
+      "type": "FLOAT",
+      "oper": "ADD",
+      "size": "double",
+      "destin": "s",
+      "source1": "s",
+      "source2": "x",
+      "source3": "",
+      "constant": ""
+    },
+    {
+      "text": "i = i + 1",
+      "cLine": 3,
+      "type": "INT",
+      "oper": "ARITH",
+      "size": "word",
+      "destin": "i",
+      "source1": "i",
+      "source2": "",
+      "source3": "",
+      "constant": "1"
+    },
+    {
+      "text": "c = i != N",
+      "cLine": 3,
+      "type": "INT",
+      "oper": "ARITH",
+      "size": "word",
+      "destin": "c",
+      "source1": "i",
+      "source2": "N",
+      "source3": "",
+      "constant": ""
+    },
+    {
+      "text": "if c go back",
+      "cLine": 3,
+      "type": "BRANCH",
+      "oper": "",
+      "size": "",
+      "destin": "",
+      "source1": "c",
+      "source2": "",
+      "source3": "",
+      "constant": "",
+      "stride": 1
+    }
+  ],
+  "data": {
+    "seed": 1,
+    "arrays": {
+      "B": {
+        "length": "N",
+        "init": {
+          "kind": "indexes",
+          "max": "8*N"
+        }
+      },
+      "A": {
+        "length": "8*N",
+        "init": {
+          "kind": "random",
+          "min": 0,
+          "max": 1
+        }
+      }
+    },
+    "registers": {
+      "s": 0
+    }
+  }
+}

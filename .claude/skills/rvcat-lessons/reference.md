@@ -164,7 +164,7 @@ parentheses (`{{resource.P1+P3}}` for names with `+`).
 
 ## 8. Program and processor files
 
-Program (`public/program/NAME.json`; see `docs/program-editor-rules.md`):
+Program (`public/program/NAME.json`). This is a summary: to write one, follow [programs.md](programs.md).
 
 ```json
 { "name": "Base", "description": "C source of the function", "N": 1000,

@@ -101,6 +101,9 @@ def build(program, processor, N, rep, sets, lats, sched, speculation):
         "repStrides": program.get("repStrides", {}), "epilogue": instrs[len(body):],
         "instruction_list": body,
     }
+    if isinstance(program.get("data"), dict):        # an executable program: run with real values
+        process["data"] = program["data"]
+        process["declarations"] = program.get("declarations") or []
     return process, stride
 
 
@@ -166,7 +169,7 @@ def main():
             "pattern": (results.get("critical_path") or {}).get("repeating_pattern"),
         },
     }
-    for key in ("cache", "branch", "sw_prefetch", "prefetch", "store_buffer_full_cycles", "speculation"):
+    for key in ("cache", "branch", "sw_prefetch", "prefetch", "store_buffer_full_cycles", "speculation", "execution"):
         if results.get(key) is not None:
             out["results"][key] = results[key]
 
@@ -198,6 +201,16 @@ def main():
               f"{r['cyclesPerAlgOp']:.2f} cycles/alg.op, IPC {r['ipc']:.3f}")
         if "cache" in r:
             print(f"  cache: {json.dumps(r['cache'])}")
+        if "branch" in r and r["branch"].get("branches"):
+            b = r["branch"]
+            print(f"  branches: {b['branches']} executed, {b['mispredictions']} mispredicted "
+                  f"({b['mispredictions_per_iteration']:.3f} per iteration)")
+        if "execution" in r:
+            e = r["execution"]
+            regs = ", ".join(f"{k}={v['value']}" for k, v in e["registers"].items())
+            print(f"  execution: {e['instructions']} instructions, {e['iterations']} iterations; registers: {regs}")
+            for k, v in e["branches"].items():
+                print(f"    branch {k}: taken {v['taken']} of {v['executed']}")
         if "sw_prefetch" in r:
             print(f"  PREFETCH: {json.dumps(r['sw_prefetch'])}")
         for line in out.get("timeline", []):

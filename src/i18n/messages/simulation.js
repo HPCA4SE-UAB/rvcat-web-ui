@@ -1,5 +1,14 @@
 // Translations: simulation (generated from the review texts; English text = key)
 export default {
+  "The values computed by the program (an executable program: its data are real)": { es: "Los valores que calcula el programa (un programa ejecutable: sus datos son reales)", ca: "Els valors que calcula el programa (un programa executable: les seves dades són reals)" },
+  "Functional execution": { es: "Ejecución funcional", ca: "Execució funcional" },
+  "Each named variable is a register of the processor: its value at the end of the loop": { es: "Cada variable con nombre es un registro del procesador: su valor al final del bucle", ca: "Cada variable amb nom és un registre del processador: el seu valor al final del bucle" },
+  "Registers (final values)": { es: "Registros (valores finales)", ca: "Registres (valors finals)" },
+  "Branches": { es: "Saltos", ca: "Salts" },
+  "Times the branch was taken, of the times it was executed": { es: "Veces que se tomó el salto, de las veces que se ejecutó", ca: "Vegades que es va prendre el salt, de les vegades que es va executar" },
+  "taken {taken} of {executed} ({p}%)": { es: "tomado {taken} de {executed} ({p}%)", ca: "pres {taken} de {executed} ({p}%)" },
+  "Arrays in memory (first elements)": { es: "Arrays en memoria (primeros elementos)", ca: "Arrays a memòria (primers elements)" },
+  "Elements {shape} of {type}, from address {base}": { es: "Elementos {shape} de tipo {type}, desde la dirección {base}", ca: "Elements {shape} de tipus {type}, des de l'adreça {base}" },
   "PREFETCH instructions:": { es: "Instrucciones PREFETCH:", ca: "Instruccions PREFETCH:" },
   "requests": { es: "peticiones", ca: "peticions" },
   "PREFETCH instructions executed, and the blocks they requested to MM (the others were in the cache or on the way): useful (a LOAD found the block in the cache), late (the LOAD waited for the block on the way) and not used (replaced before a LOAD used it, or never used); cancelled: a PREFETCH that could not get a fill buffer while a miss of a LOAD or a STORE waited for one (they have priority)": { es: "Instrucciones PREFETCH ejecutadas, y los bloques que pidieron a la MM (los demás estaban en la cache o en camino): útiles (un LOAD encontró el bloque en la cache), tardíos (el LOAD esperó al bloque en camino) y no usados (reemplazados antes de que un LOAD los usara, o nunca usados); anulados: un PREFETCH que no pudo obtener un fill buffer mientras un fallo de un LOAD o un STORE esperaba uno (tienen prioridad)", ca: "Instruccions PREFETCH executades, i els blocs que van demanar a la MM (els altres eren a la cache o en camí): útils (un LOAD va trobar el bloc a la cache), tardans (el LOAD va esperar el bloc en camí) i no usats (reemplaçats abans que un LOAD els fes servir, o mai usats); anul·lats: un PREFETCH que no va poder obtenir un fill buffer mentre una fallada d'un LOAD o un STORE n'esperava un (tenen prioritat)" },

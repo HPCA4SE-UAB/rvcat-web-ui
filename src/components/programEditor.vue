@@ -162,6 +162,8 @@ const editedVlen = ref(null)
 const editedDescription = ref('')
 const editedSourceNote  = ref('')    // string or { en, es, ca } (programSource.js)
 const editedCompile     = ref('')
+// initial data of an executable program: kept as they are (not edited here yet)
+const editedData        = ref(null)
 // Repetitions of the loop (calls of the function): how many, whether they are independent (they can
 // overlap), the elements that each array advances in each call, and the block of instructions
 // executed after each call (e.g. y[j] = sum)
@@ -207,6 +209,7 @@ function loadEditedProgram() {
     editedDescription.value = typeof data.description === 'string' ? data.description : ''
     editedSourceNote.value = data.sourceNote ?? ''
     editedCompile.value = typeof data.compile === 'string' ? data.compile : ''
+    editedData.value = data.data && typeof data.data === 'object' ? JSON.parse(JSON.stringify(data.data)) : null
     editedRep.value = Math.max(1, Math.round(Number(data.rep) || 1))
     editedRepIndependent.value = data.repIndependent !== false
     editedRepStrides.value = { ...(data.repStrides ?? {}) }
@@ -552,11 +555,13 @@ function snapshotProgram() {
     ...(editedCompile.value.trim() ? { compile: editedCompile.value.trim() } : {}),
     N:                editedN.value,
     ...(editedVlen.value ? { vlen: editedVlen.value } : {}),
-    declarations:     declarationsFromAnalysis(textAnalysis.value),
+    declarations:     declarationsFromAnalysis(textAnalysis.value).map(d =>    // (unsigned: kept)
+                        declarations.value.some(e => e.name === d.name && e.signed === false) ? { ...d, signed: false } : d),
     ...(editedRep.value > 1 ? { rep: editedRep.value } : {}),
     ...(editedRepIndependent.value === false ? { repIndependent: false } : {}),
     ...(Object.keys(repStridesToSave()).length ? { repStrides: repStridesToSave() } : {}),
     ...(editedEpilogue.value.length ? { epilogue: editedEpilogue.value.map(inst => normalizeInstruction(inst)) } : {}),
+    ...(editedData.value ? { data: JSON.parse(JSON.stringify(editedData.value)) } : {}),
     instruction_list: editedProgram.value.map(inst => normalizeInstruction(inst))
   };
 }
@@ -658,6 +663,7 @@ function snapshotProgram() {
     editedDescription.value = ''
     editedSourceNote.value = ''
     editedCompile.value = ''
+    editedData.value = null
     editedRep.value = 1
     editedRepIndependent.value = true
     editedRepStrides.value = {}

@@ -1,5 +1,5 @@
 // The lesson files: the ones of public/lesson (distributed with RVCAT), or the file of the variable
-// LESSON (a lesson being written):  LESSON=path/to/lesson.json npx vitest run src/lessonFiles.test.js
+// LESSON (a lesson being written):  LESSON=path/to/lesson.json npx vitest run --reporter=default src/lessonFiles.test.js
 // The warnings are printed; the errors make the test fail.
 import { describe, it, expect } from 'vitest'
 import { readFileSync, readdirSync } from 'node:fs'

@@ -1,0 +1,186 @@
+{
+  "name": "BSEARCH-data",
+  "description": "int search ( int A[], int n, int key ) {\n  int b = 0;\n  while ( n > 1 ) {\n    int h = n / 2;\n    int t = A[b+h];\n    b = (t < key) ? b+h : b;\n    n = n - h;\n  }\n  return b;\n}",
+  "N": 16,
+  "declarations": [
+    {
+      "name": "A",
+      "role": "array",
+      "type": "INT",
+      "size": "word"
+    },
+    {
+      "name": "b",
+      "role": "data",
+      "type": "INT",
+      "size": "word"
+    },
+    {
+      "name": "h",
+      "role": "data",
+      "type": "INT",
+      "size": "word"
+    },
+    {
+      "name": "n",
+      "role": "data",
+      "type": "INT",
+      "size": "word"
+    },
+    {
+      "name": "t",
+      "role": "data",
+      "type": "INT",
+      "size": "word"
+    },
+    {
+      "name": "key",
+      "role": "read-only",
+      "type": "INT",
+      "size": "word"
+    },
+    {
+      "name": "lt",
+      "role": "condition",
+      "type": "INT",
+      "size": "word"
+    },
+    {
+      "name": "c",
+      "role": "condition",
+      "type": "INT",
+      "size": "word"
+    },
+    {
+      "name": "b_new",
+      "role": "data",
+      "type": "INT",
+      "size": "word"
+    }
+  ],
+  "instruction_list": [
+    {
+      "text": "h = n >> 1",
+      "type": "INT",
+      "oper": "SHIFT",
+      "size": "word",
+      "destin": "h",
+      "source1": "n",
+      "source2": "",
+      "source3": "",
+      "constant": "1",
+      "cLine": 4
+    },
+    {
+      "text": "t = A[b+h]",
+      "type": "MEM",
+      "oper": "LOAD",
+      "size": "word",
+      "destin": "t",
+      "source1": "b",
+      "source2": "A",
+      "source3": "h",
+      "constant": "",
+      "stride": 0,
+      "lanes": 1,
+      "access": "search",
+      "cLine": 5
+    },
+    {
+      "text": "lt = t < key",
+      "type": "INT",
+      "oper": "ARITH",
+      "size": "word",
+      "destin": "lt",
+      "source1": "t",
+      "source2": "key",
+      "source3": "",
+      "constant": "",
+      "cLine": 6
+    },
+    {
+      "text": "b_new = b+h",
+      "type": "INT",
+      "oper": "ARITH",
+      "size": "word",
+      "destin": "b_new",
+      "source1": "b",
+      "source2": "h",
+      "source3": "",
+      "constant": "",
+      "cLine": 6
+    },
+    {
+      "text": "b = lt ? b_new : b",
+      "type": "INT",
+      "oper": "ARITH",
+      "size": "word",
+      "destin": "b",
+      "source1": "lt",
+      "source2": "b_new",
+      "source3": "b",
+      "constant": "",
+      "cLine": 6
+    },
+    {
+      "text": "n = n - h",
+      "type": "INT",
+      "oper": "ARITH",
+      "size": "word",
+      "destin": "n",
+      "source1": "n",
+      "source2": "h",
+      "source3": "",
+      "constant": "",
+      "cLine": 7
+    },
+    {
+      "text": "c = n > 1",
+      "type": "INT",
+      "oper": "ARITH",
+      "size": "word",
+      "destin": "c",
+      "source1": "n",
+      "source2": "",
+      "source3": "",
+      "constant": "1",
+      "cLine": 3
+    },
+    {
+      "text": "if c go back",
+      "type": "BRANCH",
+      "oper": "",
+      "size": "",
+      "destin": "",
+      "source1": "c",
+      "source2": "",
+      "source3": "",
+      "constant": "",
+      "stride": 1,
+      "cLine": 3
+    }
+  ],
+  "sourceNote": {
+    "en": "executable: A has 2^N sorted values; the search of key gives b",
+    "es": "ejecutable: A tiene 2^N valores ordenados; la búsqueda de key da b",
+    "ca": "executable: A té 2^N valors ordenats; la cerca de key dona b"
+  },
+  "compile": "gcc -O3 -march=native SEARCH.c -o BSEARCH",
+  "data": {
+    "seed": 5,
+    "arrays": {
+      "A": {
+        "length": "1 << N",
+        "init": {
+          "kind": "range",
+          "start": 0,
+          "step": 2
+        }
+      }
+    },
+    "registers": {
+      "n": "1 << N",
+      "key": 37771
+    }
+  }
+}

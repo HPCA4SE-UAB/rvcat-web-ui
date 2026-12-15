@@ -14,10 +14,16 @@ the header shows the progress (`Tasks k / n`) and, when every task is done, the 
 completed tasks are kept, so starting the lesson again with the same identifier continues it.
 
 **Writing lessons with an AI.** The skill [`.claude/skills/rvcat-lessons`](../.claude/skills/rvcat-lessons/SKILL.md)
-(`SKILL.md`, `reference.md` and a complete `example-lesson.json`) explains RVCAT, the format and the
-workflow to an AI (Claude Code uses it by itself in this repository; give the three files to any
-other AI). `scripts/rvcat-sim.py` gives the numbers of a simulation without the browser, and
-`LESSON=file.json npx vitest run src/lessonFiles.test.js` checks the cards of a lesson.
+(`SKILL.md`, `reference.md`, `programs.md`, and the complete `example-lesson.json` and
+`example-program.json`) explains RVCAT, the formats and the workflow to an AI (Claude Code uses it by
+itself in this repository; give the five files to any other AI). `scripts/rvcat-sim.py` gives the
+numbers of a simulation without the browser, and
+`LESSON=file.json npx vitest run --reporter=default src/lessonFiles.test.js` checks the cards of a lesson.
+
+**Writing programs with an AI.** Give [`programs.md`](../.claude/skills/rvcat-lessons/programs.md) and
+`example-program.json` to the AI (they are enough), with the C code or a description of the loop. Load
+the file that it writes with the option to load a file of the list of programs. In the repository,
+`PROGRAM=file.json npx vitest run --reporter=default src/programFiles.test.js` checks it.
 
 Lessons:
 

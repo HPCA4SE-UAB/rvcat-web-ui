@@ -8,7 +8,8 @@
   import { downloadJSON, uploadJSON,
            saveToLocalStorage, removeFromLocalStorage, initResource,
            getLogicalElementCount, getUnsupportedInstructions,
-           validateProgram, repetitionFields } from '@/common'
+           validateProgram, repetitionFields, executionFields } from '@/common'
+  import ExecutionState from '@/components/ExecutionState.vue'
   import { resultsToCsv, hasAlgOps }      from '@/resultsCsv'
   import { authorMode }                   from '@/authorMode'
   import { buildResultContext, defaultResultName,
@@ -256,6 +257,7 @@
     if (proc1.speculation !== proc2.speculation) return false;
     // the repetitions (calls of the loop) change the results too
     if (JSON.stringify(repetitionFields(proc1)) !== JSON.stringify(repetitionFields(proc2))) return false;
+    if (JSON.stringify(executionFields(proc1)) !== JSON.stringify(executionFields(proc2))) return false;
     if ((proc1.bPenalty ?? 5) !== (proc2.bPenalty ?? 5)) return false;
     if (proc1.ROBsize !== proc2.ROBsize)   return false;
     if (proc1.nBlocks !== proc2.nBlocks)   return false;
@@ -498,7 +500,7 @@
       endProgress(null)
       showRunning(false)
       const reason = String(data).split('\n').filter(Boolean).pop() ?? ''
-      executionError.value = t('The simulation failed: {reason}', { reason: reason.replace(/^\w*Error: /, '') })
+      executionError.value = t('The simulation failed: {reason}', { reason: reason.replace(/^[\w.]*Error: /, '') })
       return;
     }
     try {
@@ -667,6 +669,7 @@
       sched:    settings.sched,
       speculation: settings.speculation,
       ...repetitionFields(process),
+      ...executionFields(toRaw(process)),
       bPenalty: process.bPenalty ?? 5,
       ROBsize:  process.ROBsize,
       nBlocks:  process.nBlocks,
@@ -700,6 +703,7 @@
                                               nStoreBuffers: process.nStoreBuffers ?? 16,
                                               rThru: rThru ?? 1,
                                               ...repetitionFields(toRaw(process)),
+                                              ...executionFields(toRaw(process)),
                                               instruction_list: toRaw(instructionList)}, null, 2),
                             iters) // Call Python RVCAT
         console.log('🕐✅ Reloading execution results')
@@ -1020,6 +1024,9 @@
         </div>
       </template>
     </div>
+    <ExecutionState v-if="simState.executionResults?.execution && !executionError"
+                    :execution="simState.executionResults.execution"
+                    :instructions="simState.simulatedProcess?.instruction_list ?? []" />
     <div v-if="executionError" class="execution-validation-error" role="alert">
       {{ executionError }}
     </div>

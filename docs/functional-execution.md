@@ -1,6 +1,6 @@
-# Functional execution: the semantics of executable programs (design draft)
+# Functional execution: the semantics of executable programs 
 
-Status: **design draft, not implemented.** Decisions agreed with the author on 2026-12-14 and 2026-12-15 (§10).
+Status: **phase 1 implemented** (§11); the rest is design, with its pending steps in §12. Decisions agreed with the author on 2026-12-14 and 2026-12-15 (§10).
 
 ## 1. Goal and scope
 
@@ -187,3 +187,26 @@ A program that fails stops with a message that names the instruction, the dynami
 5. **Signedness.** Each variable declares whether it is signed or unsigned. The operations (comparisons, `>>`, division, extensions) take it from their operands; operands of different signedness need a conversion.
 
 Related: [docs/program-editor-rules.md](program-editor-rules.md) (current instruction texts, conditional branches and masks).
+
+## 11. Status: phase 1 (2026-12-15)
+
+Done in the simulator (`RVCAT/functional.py`, with `program.py` and `scheduler.py`):
+
+- A program is executable when its JSON has `data` (arrays, registers, N); `declarations` type the registers (otherwise the instruction type decides; a comparison gives an INT word).
+- The interpreter runs the scalar instructions of the loop body (`loop`, `skip`, `prefetch`, `load`, `store`, `op`) and records a trace (step, iteration, address, taken).
+- The timeline follows the trace: the iterations, the outcome of every branch (also the loop branch) and the addresses come from the execution; the prediction is a 2-bit counter per branch; a misprediction stalls (no wrong path for executable programs).
+- The cache trace uses the addresses of the execution.
+- The results carry `execution` (final registers and arrays, outcomes per branch, iterations) and the errors (`ExecError`) stop the simulation with a message.
+- The web sends `data` and `declarations` (`executionFields` of `src/common.js`) to the simulation, the timeline and the cache trace; the panel Simulation shows the final state (`ExecutionState.vue`: registers, branches taken, first elements of the arrays); an error of the execution is shown as a failed simulation; the program editor keeps `data` (not edited yet) and the unsigned declarations.
+- Examples (public/program, listed in index.json): `f1-random`, `f1-sorted` (the same values, sorted: the branch is predictable), `BSEARCH-data` (2^N sorted values), `LIST` (a linked list in random order, s = 0+1+...+(N-1)).
+- Not yet: vector instructions, Rep > 1 and the epilogue (they raise an error); the memory trace of the program editor and the static analysis still use the strides.
+- There is no editor of the data, by decision of the author: programs are written by an AI with the instructions of `.claude/skills/rvcat-lessons/programs.md`, and checked with `src/programFiles.test.js`.
+
+## 12. Pending steps
+
+1. **Control flow (§7)**: labels, `go to L`, compare-and-branch with labels, nested loops; the declared counter of algorithmic operations (cycles per algorithmic operation); Rep and the epilogue, or their replacement by an outer loop; the bounds of the inner loop.
+2. **SIMD (§8)**: vector registers and memory, broadcast, reductions, masks, shuffle and permute with their lane pattern and its help; then the functional comparison of two versions of a program.
+3. **Addresses (§4)**: pointers (`p = &A[i]`, `x = *p`, byte arithmetic), views (aliasing), the size `half`, misaligned accesses.
+4. **Values in the interface (§2)**: the values of each instruction in the Timeline and in the Cache panel, step by step; the state of the branch predictor.
+5. **Timing details**: `x = y` eliminated at rename (today it is an INT ARITH); the wrong path of executable programs (today, always stall).
+6. **Finishing**: error messages in Spanish and Catalan, help texts, the memory trace of the editor with the real addresses, and a lesson that uses executable programs.

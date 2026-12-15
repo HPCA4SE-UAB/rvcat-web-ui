@@ -1,7 +1,7 @@
 // A deeper check of a lesson file than validateLesson (which the Lessons menu applies): the cards of
 // its tutorial, their links, actions, live values and texts. For the authors of lessons (people or
 // AIs): src/lessonFiles.test.js applies it to the lessons of public/lesson, or to the file LESSON:
-//   LESSON=path/to/lesson.json npx vitest run src/lessonFiles.test.js
+//   LESSON=path/to/lesson.json npx vitest run --reporter=default src/lessonFiles.test.js
 // Returns { errors: [...], warnings: [...] } (texts in English).
 import { validateLesson, LESSON_PARTS } from './lessons'
 import { parseAction, actionList, isKnownAction } from './tutorialActions'

@@ -646,7 +646,9 @@ export function checkDeclarations(program) {
   if (!Array.isArray(decls) || !decls.length) return []
   const list = program.instruction_list ?? []
   const analysis = analyzeProgramText(list, decls)
-  const used = new Set(analysis.variables.map(v => v.name))
+  // (the instructions whose text is not analyzed, e.g. t = A[b+h], use the variables of their fields)
+  const used = new Set([...analysis.variables.map(v => v.name),
+                        ...list.flatMap(i => [i?.destin, i?.source1, i?.source2, i?.source3])])
   const messages = decls.filter(d => d?.name && !used.has(d.name)).map(d => tr('Declared variable {v} is not used by the program.', { v: d.name }))
   messages.push(...analysis.warnings.filter(w => w.code === 'T3' && w.declaration).map(w => w.message))
   for (const v of analysis.variables) {

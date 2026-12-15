@@ -1,14 +1,18 @@
 ---
 name: rvcat-lessons
-description: Write, extend, translate or check lessons and tutorials for RVCAT, the teaching simulator of an out-of-order processor running small loops (repository rvcat-web-ui). Use it when asked to create an RVCAT lesson or tutorial (a JSON file with cards, questions, predictions and goals), to design an activity with RVCAT, or to know what RVCAT can show to students.
+description: Write, extend, translate or check lessons, tutorials and programs for RVCAT, the teaching simulator of an out-of-order processor running small loops (repository rvcat-web-ui). Use it when asked to create an RVCAT lesson or tutorial (a JSON file with cards, questions, predictions and goals), to generate an RVCAT program (a JSON file with the instructions of a loop, with or without real data) from C code, assembly or a description, to design an activity with RVCAT, or to know what RVCAT can show to students.
 ---
 
-# Writing RVCAT lessons
+# Writing RVCAT lessons and programs
+
+**Only a program?** To generate a program file for RVCAT (from C, assembly or a description), read
+[programs.md](programs.md): it is enough on its own.
 
 This file is self-contained: it describes what RVCAT does, the format of a lesson, the workflow to
 write one, and the conventions of the existing lessons. Exhaustive tables (every field, action,
 live value, hideable part, selector) are in [reference.md](reference.md); a complete lesson that
-works is [example-lesson.json](example-lesson.json). With access to the repository, the paths
+works is [example-lesson.json](example-lesson.json); how to write a program is in
+[programs.md](programs.md), with [example-program.json](example-program.json). With access to the repository, the paths
 below are relative to its root (rvcat-web-ui, next to the Python simulator in ../RVCAT).
 
 ## 1. What RVCAT is
@@ -44,7 +48,9 @@ Program concepts: **N** = algorithmic operations (iterations of the original loo
 stride of the final BRANCH (operations per loop iteration: 1, or U after unrolling, or L lanes
 after vectorizing); the loop runs N/S iterations. **Rep** = repetitions of the whole loop (calls of
 the function, or iterations of an outer loop). Memory instructions access arrays with a stride
-and an offset in elements; the addresses are computed by RVCAT.
+and an offset in elements; the addresses are computed by RVCAT. An **executable program** has initial
+data (`data`): RVCAT runs it with real values, and its addresses, branch outcomes and number of
+iterations come from the data (unpredictable branches, linked lists, indirect accesses, searches).
 
 Timeline letters (detailed view): `D` dispatch, `E` execution, `W` write-back (result), `R` retire,
 `.` waits for data, `*` waits for a port, `-` waits to retire (in order), `x` squashed (wrong
@@ -111,10 +117,9 @@ contents with parts). All texts can be `{ "en", "es", "ca" }` objects and contai
 1. **Design**: the learning goals, the parts (15–25 min each), and for each idea a loop of
    *question or prediction → simulation → explanation*. Choose the programs and the processor that
    show the idea clearly; small caches and small N make effects visible.
-2. **Programs and processors**: reuse those of RVCAT when possible. A new program is best made
-   with the program editor of RVCAT (author mode: open the app with `?author`), which checks it,
-   and then downloaded and embedded. Format and rules: reference.md §6 and
-   `docs/program-editor-rules.md`.
+2. **Programs and processors**: reuse those of RVCAT when possible. To write a new program, follow
+   [programs.md](programs.md) (format, rules, data, check) and embed it in the lesson. A person can
+   also make it with the program editor of RVCAT (author mode: open the app with `?author`).
 3. **Get every number from the simulator. Never compute cycles by intuition**: the timing depends
    on ports, ROB, scheduling, the cache and the order of misses. Use the script (needs Python and
    numpy; it runs the same simulator as the web):
@@ -131,7 +136,8 @@ contents with parts). All texts can be `{ "en", "es", "ca" }` objects and contai
    Without the repository, ask the user to run the simulation in RVCAT and give the numbers.
 4. **Write the JSON**, starting from example-lesson.json. Every card that needs a state sets it in
    its `actions` (program, N, Rep, processor changes, panel): see the pitfalls below.
-5. **Check it**: `LESSON=path/to/lesson.json npx vitest run src/lessonFiles.test.js` (errors: unknown
+5. **Check it**: `LESSON=path/to/lesson.json npx vitest run --reporter=default src/lessonFiles.test.js`
+   (without `--reporter=default` the warnings may be hidden; errors: unknown
    actions, broken `next` links, programs not in the lesson, unknown live values, questions without
    a right answer...; warnings: missing translations, unreachable cards). The lessons in
    `public/lesson` are checked by `npx vitest run` too.
@@ -195,5 +201,7 @@ contents with parts). All texts can be `{ "en", "es", "ca" }` objects and contai
 | Live values | `src/tutorialValues.js` |
 | Hideable parts, lesson validation | `src/lessons.js` (`LESSON_PARTS`, `validateLesson`) |
 | Card checker | `src/lessonCheck.js`, `src/lessonFiles.test.js` |
+| Semantics of the executable programs, and what is not done yet | `docs/functional-execution.md` |
+| Program checker | `src/programFileCheck.js`, `src/programFiles.test.js` |
 | Numbers of a simulation | `scripts/rvcat-sim.py` |
 | Translations glossary | `docs/i18n/glossary.md` |

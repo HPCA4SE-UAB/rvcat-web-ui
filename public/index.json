@@ -7,7 +7,11 @@
   "program": [
     "Base",
     "V1",
-    "V2"
+    "V2",
+    "f1-random",
+    "f1-sorted",
+    "BSEARCH-data",
+    "LIST"
   ],
   "tutorial": [],
   "lesson": [
