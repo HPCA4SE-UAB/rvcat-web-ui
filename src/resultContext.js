@@ -3,6 +3,7 @@
 import { typeOperations } from './common.js'
 import { loopStride }     from './algOps.js'
 import { t }              from '@/i18n'
+import { hasLabels }      from './controlFlow.js'
 
 const PROCESSOR_FIELDS = [
   'dispatch', 'retire', 'ROBsize', 'bPenalty',
@@ -22,6 +23,7 @@ export function buildResultContext(process, processorName, settings = {}) {
   const rep = Math.max(1, Math.round(Number(process?.rep) || 1))
   return {
     program: { name: process?.name || '', N: (process?.iters ?? 0) * stride, stride,
+               ...(hasLabels(instructions) ? { labels: true } : {}),
                ...(rep > 1 ? { rep, repIndependent: process?.repIndependent !== false } : {}) },
     processor,
     simulation: { sched: settings.sched ?? 'optimal', speculation: settings.speculation ?? 'stall' }

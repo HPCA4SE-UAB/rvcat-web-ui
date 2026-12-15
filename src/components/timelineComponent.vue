@@ -1,4 +1,5 @@
 <script setup>
+  import { hasLabels, pathText } from '@/controlFlow'
   import { t, locale } from '@/i18n'
   import { ref, toRaw, onMounted, nextTick, onUnmounted, onBeforeUnmount,
            watch, inject, reactive, computed}                         from 'vue'
@@ -849,9 +850,17 @@
   // The identifier of a row: [iteration,instruction](repetition), the iteration counted in its call
   // of the loop (from 0 in each repetition); the repetition, only with repetitions (from 0)
   let localIterOfRow = []
+  // A program with labels: the iteration of each loop around the instruction (timeline.paths), and a
+  // number for each row that changes with them (the colours of the iterations, and the jumps)
+  let iterKeys = null
+  const iterKey = (row) => iterKeys?.[row] ?? timeline.value?.instructions?.[row]?.[0]
   function instrId(row) {
     const r = timeline.value?.instructions?.[row]
     if (!r) return `#${row}`
+    if (iterKeys) {
+      const path = pathText(timeline.value.paths[row])
+      return path ? `[${path},${r[1]}]` : `[${r[1]}]`
+    }
     const rep = r[7]?.rep
     const call = Number.isFinite(rep) && (simState.simulatedProcess?.rep ?? 1) > 1 ? `(${rep})` : ''
     return `[${localIterOfRow[row] ?? r[0]},${r[1]}]${call}`
@@ -906,7 +915,7 @@
   function iterationStep(direction) {
     const rows = timeline.value?.instructions ?? []
     let r = scrollRow.value
-    const iterOf = (i) => rows[shownRows[i]]?.[0]
+    const iterOf = (i) => (rows[shownRows[i]] ? iterKey(shownRows[i]) : undefined)
     if (direction > 0) {
       const it = iterOf(r)
       while (r < shownRows.length - 1 && iterOf(r) === it) r++
@@ -958,7 +967,8 @@
     const lineH = Math.max(1, Math.min(4, sy - 0.5))
     for (const [i, row] of rows.entries()) {
       if (!row) continue
-      const [iter, , start, , states, , , flags] = row
+      const [loopIter, , start, , states, , , flags] = row
+      const iter = iterKeys?.[shownRows[i]] ?? loopIter
       c.fillStyle = flags?.wrong ? '#bdbdbd' : `hsl(${(iter * 80) % 360}, 55%, 55%)`
       c.fillRect(start * sx, i * sy, Math.max(1, states.length * sx), lineH)
     }
@@ -997,6 +1007,16 @@
         if (it >= 0 && (!firstIter.has(k) || it < firstIter.get(k))) firstIter.set(k, it)
       }
       localIterOfRow = instructions.map(([it, , , , , , , flags]) => (it >= 0 ? it - (firstIter.get(flags?.rep ?? 0) ?? 0) : it))
+      iterKeys = null
+      if (timeline.value.paths && hasLabels(simState.simulatedProcess?.instruction_list)) {
+        let key = 0, before = null
+        iterKeys = timeline.value.paths.map(p => {
+          const now = pathText(p)
+          if (before !== null && now !== before) key++
+          before = now
+          return key
+        })
+      }
       compactIdChars = Math.max(6, ...instructions.map((_, r) => instrId(r).length))
     }
     const portByInstructionCycle = new Map()
@@ -1513,6 +1533,7 @@
       }
       const stats = [t('{c} cycles', { c: C }), t('{n} instructions retired', { n: retired }),
                      t('IPC {ipc}', { ipc: lastRetire >= 0 ? (retired / (lastRetire + 1)).toFixed(2) : '0.00' })]
+      if (iterKeys) iterations = 0             // (several loops: no cycles per iteration)
       if (iterations) stats.push(t('{c} cycles/iteration', { c: ((iterationsEnd + 1) / iterations).toFixed(2) }))
       const compactView = isCompact()
       if (criticalOnlyView() && criticalLinksOfRow) stats.push(t('critical path: {n} instructions', { n: shownRows.filter(r => r >= 0 && !prefetchInfo?.added.has(r)).length }))
@@ -1788,8 +1809,9 @@
     // ************************************************************************************
     const compact = isCompact()
     let prevShownIter = null
-    for (const [rowIdx, [iter, instrIdx, startCycle, port, states, pythonCriticalCycles, addr, flags]] of instructions.entries())
+    for (const [rowIdx, [loopIter, instrIdx, startCycle, port, states, pythonCriticalCycles, addr, flags]] of instructions.entries())
     {
+      const iter = iterKeys?.[rowIdx] ?? loopIter
       if (rowIdx >= totalInstr) break
 
       // Compute background color based on iteration number (wrong-path instructions in grey)

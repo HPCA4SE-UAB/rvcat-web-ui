@@ -1,5 +1,6 @@
 // Translations: analysis (generated from the review texts; English text = key)
 export default {
+  "The static analysis is for programs of one loop. It is not available yet for programs with labels: use the simulation.": { es: "El análisis estático es para programas de un solo bucle. Todavía no está disponible para los programas con etiquetas: usa la simulación.", ca: "L'anàlisi estàtica és per a programes d'un sol bucle. Encara no està disponible per als programes amb etiquetes: fes servir la simulació." },
   "Drag to move the window": { es: "Arrastra para mover la ventana", ca: "Arrossega per moure la finestra" },
   "Data dependence graph": { es: "Grafo de dependencias de datos", ca: "Graf de dependències de dades" },
   "Show the whole graph": { es: "Mostrar el grafo completo", ca: "Mostra el graf complet" },

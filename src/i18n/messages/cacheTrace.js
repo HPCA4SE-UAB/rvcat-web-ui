@@ -1,5 +1,6 @@
 // Translations: Cache panel (cache trace: hits and misses in a sequential execution, without time)
 export default {
+  "Iteration of each loop, from the outermost to the innermost": { es: "Iteración de cada bucle, del más exterior al más interior", ca: "Iteració de cada bucle, del més exterior al més interior" },
   "Table of accesses and grid": { es: "Tabla de accesos y rejilla", ca: "Taula d'accessos i graella" },
   "The cache": { es: "La cache", ca: "La cache" },
   "PREFETCH": { es: "PREFETCH", ca: "PREFETCH" },

@@ -1,4 +1,5 @@
 import { skipCount, fraction } from './branches.js'
+import { hasLabels, flowErrors, unreachable } from './controlFlow.js'
 import { t } from '@/i18n'
 
 // Coherence rules of an edited program: loop stride, vector lanes, memory strides and offsets.
@@ -63,8 +64,9 @@ export function checkProgram(instructionList, { vlen = null } = {}) {
   const err  = (code, index, message) => errors.push({ code, index, message })
   const warn = (code, index, message) => warnings.push({ code, index, message })
 
+  const labels = hasLabels(list)
   const branch = list.at(-1)
-  const S = intOf(branch?.stride, 1)
+  const S = labels ? 1 : intOf(branch?.stride, 1)
 
   // E1: loop stride
   if (!Number.isInteger(S) || S < 1)
@@ -81,7 +83,7 @@ export function checkProgram(instructionList, { vlen = null } = {}) {
     // E3: stride only for memory instructions
     if (!isMemory(instr) && s !== 1)
       err('E3', index, t('Only memory instructions (and the BRANCH) have a stride.'))
-    if (!isMemory(instr)) return
+    if (!isMemory(instr) || labels) return          // (with labels, the addresses come from the data)
     // E4: integer stride/offset, not before the start of the array
     const c = constantOf(instr)
     if (!Number.isInteger(s)) err('E4', index, t('The memory stride must be an integer.'))
@@ -89,6 +91,18 @@ export function checkProgram(instructionList, { vlen = null } = {}) {
     else if (s >= 0 && c < 0)
       err('E4', index, t('Offset {1} with stride {2} ≥ 0 accesses elements before the start of array "{3}". RVCAT arrays start at element 0.', { 1: c, 2: s, 3: instr.source2 }))
   })
+  // E6, W11: labels and branches of a program with labels. The rules about the stride of the loop do
+  // not apply to it: its accesses follow the values of the indexes
+  if (labels) {
+    for (const { index, message } of flowErrors(list)) err('E6', index, message)
+    list.forEach((instr, index) => {
+      const ops = intOf(instr?.stride, 0)
+      if (instr?.type === 'BRANCH' && (!Number.isInteger(ops) || ops < 0))
+        err('E6', index, t('S, the algorithmic operations of a loop, must be an integer ≥ 0 (it is {1}).', { 1: instr.stride }))
+    })
+    for (const index of unreachable(list)) warn('W11', index, t('This instruction is never reached.'))
+    return { errors, warnings }
+  }
   // E5: conditional branches "if c skip k" (a BRANCH that is not the last instruction)
   list.forEach((instr, index) => {
     if (instr?.type !== 'BRANCH' || index === list.length - 1) return

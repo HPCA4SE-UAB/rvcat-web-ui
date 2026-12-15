@@ -157,6 +157,16 @@ The mask is an extra source of the store (a data dependence). In the editor it i
 - **Mispredictions.** The expected mispredictions per iteration × penalty give an estimate of their cost (a lower bound: the dispatch also waits until the branch resolves).
 - **Dependence graph.** A consumer with several possible producers gets one dashed edge per producer, labeled with its probability. Conditional instructions are dashed and show their probability of being executed, and dotted edges go from the branch to the instructions it can skip (control, speculated: not a data dependence).
 
+## Programs with labels
+
+An executable program can be written with labels and the branches `go to L` and `if c go to L` ([functional-execution.md](functional-execution.md), §7). In the editor:
+- **Label.** It has its own column; a text `Lj: x = A[i]` is separated into label and text.
+- **S.** Each branch that closes a loop has the field S in the Stride column: the algorithmic operations counted each time it is executed (default: 1 in an innermost loop, 0 in an outer one).
+- **Rows.** All of them can be edited, moved and removed, also the last one: there is no fixed loop branch.
+- **Constants and copies.** `x = 0` and `x = y` are analyzed (INT.ARITH or FLOAT.ADD).
+- **Use labels** converts an executable program of one loop. The button appears only when the program has data.
+- E6 and W11 replace the rules about the strides and the loop branch (E1, E4, E5, W1 to W10). E2, E3 and the rules of the texts and data types (T1 to T6) also apply. The assistant, the repetitions and the memory trace are hidden.
+
 ## Software prefetch and binary search
 
 **PREFETCH** (type `MEM`, oper `PREFETCH`, no destination) is a software prefetch (`__builtin_prefetch`). It runs in the ports of `MEM.LOAD` with its latency: it is not an operation of the ports of the processor. In the cache:
@@ -297,6 +307,7 @@ The editor makes these rules impossible to break:
 | E2 | Vector instructions have L ≥ 2; scalar instructions have L = 1. | RVCAT uses L to compute the bytes accessed per iteration (d·L·s), so lanes on a scalar access would silently enlarge it. |
 | E3 | Only memory instructions and the BRANCH have a stride ≠ 1. | The stride of other instructions has no meaning. |
 | E4 | s and c are integers. A forward or fixed access (s ≥ 0) has c ≥ 0. | Arrays start at element 0: `A[i−1]` with i starting at 0 reads before the array. Write the loop so that indexes are never negative (for example `A[i]`, `A[i+1]`, `A[i+2]` instead of `A[i−1]`, `A[i]`, `A[i+1]`). |
+| E6 | In a program with labels: every label of a branch exists, labels are not repeated and are not the name of a variable or `end`, branches are `go to L` or `if c go to L`, and S is an integer ≥ 0. The upload also checks that the program has data, and no repetitions. | The control flow comes from the labels, and the operations from S. |
 
 The upload of a program also checks:
 - the types, operations and sizes;
@@ -317,6 +328,7 @@ The upload of a program also checks:
 | W9 | A vector instruction fits in the vector registers: L × element size ≤ register width. | 8 doubles in 32-byte registers (8 single fit). | — |
 | W10 | A PERMUTE is used with vector registers of 16 bytes or less. | There is a single 128-bit block: a SHUFFLE does the same in less time. | — |
 | W8 | A loop counter `i = i + k` has k = S. The counter is an INT instruction whose destination equals its source and is used as a memory index; k is its *constant*, or else the number in its text. | The counter or S is not updated after unrolling or vectorizing. | The index advances by something other than the algorithmic operations (e.g. bytes). |
+| W11 | In a program with labels, every instruction can be reached. | A label is missing after a `go to`. | — |
 
 RVCAT does not use the value of the counter (addresses come from s and c), so W8 only checks that the program reads coherently.
 

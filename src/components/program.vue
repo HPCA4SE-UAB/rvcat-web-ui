@@ -10,6 +10,8 @@
   import { replaceProgram }                                       from '@/resourceFields'
   import { checkDeclarations }                                      from '@/instructionText'
   import { conditionalDepth }                                     from '@/branches'
+  import { flowOf, programStride }                                from '@/controlFlow'
+  import FlowOverlay                                              from '@/components/FlowOverlay.vue'
   import { instructionSummary }                                   from '@/instructionSummary'
   import { programDraftFrom }                                         from '@/editDrafts'
   import { getCriticalityStyle } from '@/criticalityColors'
@@ -241,8 +243,7 @@
       const data       = JSON.parse(jsonString)
       setSimulatedProgram(data)
       if (useProgramN) applyProgramN(data)
-      let instrCount = simState.simulatedProcess.instruction_list.length
-      programOptions.stride = simState.simulatedProcess.instruction_list[instrCount - 1].stride
+      programOptions.stride = programStride(simState.simulatedProcess.instruction_list)
       console.log('📄✅ Program reloaded. STRIDE:', programOptions.stride)
       programOptions.N = programOptions.N - (programOptions.N % programOptions.stride);
       if (!programOptions.N) programOptions.N = programOptions.stride;
@@ -285,6 +286,46 @@
 
   // instructions inside conditional blocks ("if c skip k"): indented
   const blockDepth = computed(() => conditionalDepth(simState.simulatedProcess?.instruction_list ?? []))
+
+  // A program with labels (controlFlow.js): its loops, the ones folded (by their first instruction),
+  // and the rows of the table: an instruction, or a folded loop
+  const flow = computed(() => flowOf(simState.simulatedProcess?.instruction_list))
+  const foldedLoops = ref(new Set())
+  watch(() => simState.simulatedProcess?.name, () => { foldedLoops.value = new Set() })
+  function toggleLoop(first) {
+    const now = new Set(foldedLoops.value)
+    if (!now.delete(first)) now.add(first)
+    foldedLoops.value = now
+  }
+  const tableRows = computed(() => {
+    const list = simState.simulatedProcess?.instruction_list ?? []
+    const rows = []
+    for (let i = 0; i < list.length; i++) {
+      const fold = flow.value?.loops.find(l => l.first === i && foldedLoops.value.has(i)) ?? null
+      rows.push({ inst: list[i], index: i, fold })
+      if (fold) i = fold.last
+    }
+    return rows
+  })
+  const instrTable = ref(null)
+  const rowPointed = ref(-1)
+  const stripWidth = computed(() => flow.value ? 34 + 15 * Math.max(0, ...flow.value.loops.map(l => l.depth)) : 0)
+  // (a row of a folded loop: the marks and the part of the critical path of all its instructions)
+  const rowHas = (row, test) => {
+    for (let i = row.index; i <= (row.fold?.last ?? row.index); i++) if (test(i)) return true
+    return false
+  }
+  function rowPercentage(row) {
+    if (!row.fold) return getCriticalPercentage(row.index)
+    let sum = null
+    for (let i = row.index; i <= row.fold.last; i++) {
+      const p = getCriticalPercentage(i)
+      if (p != null) sum = (sum ?? 0) + p
+    }
+    return sum
+  }
+  // the instruction where the branch pointed goes
+  const isTarget = (index) => flow.value?.rows[rowPointed.value]?.to === index
 
   // Text of an instruction in parts, to mark the variables of a data dependence shown in the
   // timeline (simState.dependenceHighlight): in the waiting instruction, the variables it reads
@@ -401,8 +442,7 @@
         if (incoherent.length)
           alert(t('The declarations of program "{name}" are not coherent with its instructions:', { name: data.name }) + '\n' +
                 incoherent.map(m => `• ${m}`).join('\n'))
-        let instrCount = simState.simulatedProcess.instruction_list.length
-        programOptions.stride = simState.simulatedProcess.instruction_list[instrCount - 1].stride
+        programOptions.stride = programStride(simState.simulatedProcess.instruction_list)
         console.log('📄✅ Program uploaded. STRIDE:', programOptions.stride)
         programOptions.N = programOptions.N - (programOptions.N % programOptions.stride);
         if (!programOptions.N) programOptions.N = programOptions.stride;
@@ -601,8 +641,7 @@
   function openHelp()  { nextTick(() => { showHelp.value = true }) }
   function closeHelp() { showHelp.value  = false }
 
-  function rowStyle(index) {
-    const percentage = getCriticalPercentage(index)
+  function rowStyle(index, percentage = getCriticalPercentage(index)) {
     if (percentage == null || !Number.isFinite(percentage))
       return {}
     return getCriticalityStyle(percentage)
@@ -719,19 +758,19 @@
           >
             ▼
           </button>
-          <span class="stride-label" id="program-loop-stride"
+          <span v-if="!flow" class="stride-label" id="program-loop-stride"
                 :class="{ unrolled: programOptions.stride > 1 }"
                 :title="t('S = loop stride = algorithmic operations per loop iteration (set in the program editor).') +
                         ' ' + t('The loop runs N/S = {n} iterations.', { n: (programOptions.N / programOptions.stride).toLocaleString('en-US') }) +
                         (programOptions.stride > 1 ? ' ' + t('Each iteration does the work of {s} iterations of the original loop (unrolled or vectorized).', { s: programOptions.stride }) : '')">
             S={{ programOptions.stride }}
           </span>
-          <span class="iters-label rep-part" id="program-rep-label"
+          <span v-if="!flow" class="iters-label rep-part" id="program-rep-label"
                 :title="t('Rep = repetitions of the whole loop (calls of the function, or iterations of an outer loop), 1 - {max}: the simulator runs Rep × N/S iterations, at most {limit} instructions in all.', { max: maxRep, limit: MAX_REP_INSTRUCTIONS.toLocaleString('en-US') }) +
                         (simState.simulatedProcess?.epilogue?.length ? ' ' + t('After each repetition of the loop, the block of instructions below it.') : '')">
             Rep:
           </span>
-          <input type="number" min="1" :max="maxRep" step="1" v-model.lazy.number="repModel"
+          <input v-if="!flow" type="number" min="1" :max="maxRep" step="1" v-model.lazy.number="repModel"
                  class="rep-input rep-part" id="program-rep" :disabled="cardLocked('Rep')"
                  :title="cardLocked('Rep') ? lockTitle : t('Repetitions of the loop: calls of the function, or iterations of an outer loop (set in the program editor; here, for this session)')" />
         </div>
@@ -742,7 +781,7 @@
 
     <section class="program-container">
       <div class="table-container">
-        <table class="instructions-table">
+        <table class="instructions-table" ref="instrTable" :class="{ 'with-labels': flow }">
           <thead>
             <tr>
               <th v-if="getCriticalPercentage(0) != null" style="width: 100px;" id="critical-header"
@@ -755,7 +794,7 @@
                         :title="t('Compact timeline: show again the instructions with at least 5% of the critical path')">auto</button>
               </th>
               <th v-else style="width: 100px;" :title="t('Instruction Number')">  #    </th>
-              <th style="width: 600px;"> {{ t('Program') }} </th>
+              <th :colspan="flow ? 3 : 1" style="width: 600px;"> {{ t('Program') }} </th>
               <th class="type-col" v-if="shownView === 0"  style="width: 100px;"> {{ t('Type') }} </th>
               <th class="type-col" v-if="shownView === 0"  style="width: 100px;"> {{ t('Oper') }} </th>
               <th class="type-col" v-if="shownView === 0"  style="width: 100px;"> {{ t('Size') }} </th>
@@ -765,28 +804,41 @@
           </thead>
           <tbody v-if="simState.simulatedProcess !== null">
             <tr
-              v-for="(inst, index) in simState.simulatedProcess.instruction_list"
+              v-for="{ inst, index, fold } in tableRows"
               :key="index"
-              :style="rowStyle(index)"
-              @mouseenter="hoverRow(inst)" @mouseleave="leaveRow"
-              :class="{ highlighted: index === tl.idx, 'c-linked': cLinked(inst), ...cacheAccessClass(index),
+              :style="rowStyle(index, rowPercentage({ index, fold }))"
+              @mouseenter="hoverRow(inst); rowPointed = index" @mouseleave="leaveRow(); rowPointed = -1"
+              :class="{ highlighted: rowHas({ index, fold }, i => i === tl.idx), 'c-linked': cLinked(inst), ...cacheAccessClass(index),
+                        'flow-target': isTarget(index), 'flow-folded': !!fold,
                         'dep-producer': tl.dep?.kind !== 'port' && tl.dep?.producers?.includes(index),
                         'dep-consumer': tl.dep?.consumers?.includes(index),
                         'port-conflict': tl.dep?.kind === 'port' && tl.dep?.producers?.includes(index) }"
-              :data-instr="index"
+              :data-instr="index" :data-flow="flow ? index : null"
             >
-              <td v-if="getCriticalPercentage(index) != null" class="critical-cell"
+              <td v-if="rowPercentage({ index, fold }) != null" class="critical-cell"
                   :title="activeView === 'timelineComponent'
                     ? t('Percentage of visible critical-path cycles attributed to this instruction')
                     : t('Percentage of time aggregated to in critical path')">
                 <input v-if="compactTimeline" type="checkbox" class="tl-show" :checked="shownInTimeline(index)" @click.stop
-                       @change="toggleShown(index, $event)" :title="t('Show this instruction in the compact timeline')">{{ getCriticalPercentage(index).toFixed(0) }}%
+                       @change="toggleShown(index, $event)" :title="t('Show this instruction in the compact timeline')">{{ rowPercentage({ index, fold }).toFixed(0) }}%
               </td>
               <td v-else :title="t('Instruction Number')">
                 <input v-if="compactTimeline" type="checkbox" class="tl-show" :checked="shownInTimeline(index)" @click.stop
-                       @change="toggleShown(index, $event)" :title="t('Show this instruction in the compact timeline')">{{ index }}
+                       @change="toggleShown(index, $event)" :title="t('Show this instruction in the compact timeline')">{{ fold ? `${index}–${fold.last}` : index }}
               </td>
-              <td :title="instructionSummary(simState.simulatedProcess.instruction_list, index, summaryOptions) +
+              <template v-if="flow">
+                <td class="flow-cell" :style="{ minWidth: `${stripWidth}px`, width: `${stripWidth}px` }"></td>
+                <td class="label-cell">{{ inst.label }}</td>
+              </template>
+              <td v-if="fold" class="text-cell flow-fold-text" @click="toggleLoop(index)" :title="t('Unfold the loop')">
+                … {{ t('{n} instructions', { n: fold.last - index + 1 }) }}
+              </td>
+              <td v-else-if="flow" class="text-cell" :style="{ paddingLeft: `${0.4 + 0.9 * flow.rows[index].depth}em` }"
+                  :title="instructionSummary(simState.simulatedProcess.instruction_list, index, summaryOptions)">
+                <span v-for="(part, k) in textParts(inst.text, index)" :key="k"
+                      :class="part.cls ?? { 'dep-var': part.mark }">{{ part.text }}</span>
+              </td>
+              <td v-else :title="instructionSummary(simState.simulatedProcess.instruction_list, index, summaryOptions) +
                           (blockDepth[index] ? ' ' + t('Conditional: skipped when the branch above is taken.') : '')"
                   :class="{ 'conditional-instr': blockDepth[index] > 0 }"
                   :style="blockDepth[index] ? { paddingLeft: `${1.4 * blockDepth[index]}em` } : null">
@@ -794,22 +846,27 @@
                       :class="part.cls ?? { 'dep-var': part.mark }">{{ part.text }}</span>
               </td>
               <td class="type-col" v-if="shownView === 0" :title="t('Instruction type')">
-                {{ inst.type }}
+                {{ fold ? '' : inst.type }}
               </td>
               <td class="type-col" v-if="shownView === 0" :title="t('Operation type')">
-                {{ inst.oper }}
+                {{ fold ? '' : inst.oper }}
               </td>
               <td class="type-col" v-if="shownView === 0" :title="t('Operation size')">
-                {{ inst.size}}
+                {{ fold ? '' : inst.size }}
               </td>
               <td class="type-col" v-if="shownView === 1" :title="t('Instruction Latency')"
                   :class="{ 'cell-focus': [].concat(tl.prog?.field).includes('latency') && tl.prog.rows.includes(index) }">
-                {{ inst.latency }}
+                {{ fold ? '' : inst.latency }}
               </td>
               <td class="type-col ports-col" v-if="shownView === 1" :title="t('Available execution ports')"
                   :class="{ 'cell-focus': [].concat(tl.prog?.field).includes('ports') && tl.prog.rows.includes(index) }">
-                {{ portsMaskToString(inst.ports) }}
+                {{ fold ? '' : portsMaskToString(inst.ports) }}
               </td>
+            </tr>
+            <!-- the end of a program with labels, when some branch goes to it -->
+            <tr v-if="flow?.ends" class="flow-end" :class="{ 'flow-target': isTarget(flow.rows.length) }" :data-flow="flow.rows.length">
+              <td></td><td></td><td class="label-cell">end</td><td class="text-cell">{{ t('(end of the program)') }}</td>
+              <td v-for="k in (shownView === 0 ? 3 : 2)" :key="k" class="type-col"></td>
             </tr>
             <!-- the block of instructions executed after each call of the loop -->
             <template v-if="epilogue.length">
@@ -841,6 +898,7 @@
             </template>
           </tbody>
         </table>
+        <FlowOverlay v-if="flow" :flow="flow" :rows="tableRows" :table="instrTable" :pointed="rowPointed" @toggle="toggleLoop" />
       </div>
     </section>
   </div>
@@ -854,6 +912,16 @@
 </template>
 
 <style scoped>
+  /* a program with labels: the strip of the arrows, the labels and the texts (aligned at the left) */
+  .table-container { position: relative; }
+  .instructions-table.with-labels td.flow-cell, .instructions-table.with-labels td.label-cell { border-left: none; border-right: none; }
+  .instructions-table.with-labels td.text-cell { text-align: left; border-left: none; white-space: nowrap; padding-right: 8px; }
+  .instructions-table.with-labels td.label-cell { text-align: left; font-weight: 700; color: #1a4fb3; padding: 0 6px; white-space: nowrap; }
+  .instructions-table.with-labels tbody td { padding-top: 2px; padding-bottom: 2px; }
+  .instructions-table.with-labels th.type-col { width: auto !important; }
+  .instructions-table tr.flow-target td { background: #ffe7b8; }
+  .instructions-table td.flow-fold-text { font-style: italic; color: #555; background: #f4f4f8; cursor: pointer; padding-left: 0.8em; }
+  .instructions-table tr.flow-end td { color: #888; font-size: 0.85em; }
   /* the instructions that implement the line of source code pointed above the table */
   tr.c-linked td { background: #fff3c4; }
   tr.c-linked td:first-child { box-shadow: inset 3px 0 0 #e0a800; }

@@ -19,6 +19,7 @@
   import { checkProgram, enforceStructure, VECTOR_TYPES, MEMORY_TYPES,
            VECTOR_WIDTHS, vectorWidth }                       from '@/programChecks'
   import { analyzeLoop, vectorizeLoop, transformLoop }       from '@/loopTransforms'
+  import { hasLabels, flowOf, splitLabel, goTo, defaultOperations, toLabels } from '@/controlFlow'
   import { conditionalDepth, fraction }                     from '@/branches'
 
   const { getProgGraph }    = useRVCAT_Api();
@@ -219,13 +220,15 @@ function loadEditedProgram() {
     editedRepStrides.value = { ...(data.repStrides ?? {}) }
     editedEpilogue.value = (data.epilogue ?? []).map(inst => ({ ...emptyRow(), ...inst, mask: inst.mask ?? '' }))
     declarations.value = Array.isArray(data.declarations) ? data.declarations : []
+    const labels = hasLabels(data.instruction_list)
     editedProgram.value = (data.instruction_list || []).map(inst => {
       return {
+        label:   inst.label   || '',
         text:    inst.text    || '', type:    inst.type    || '',  oper:     inst.oper     || '',
         size:    inst.size    || '', destin:  inst.destin  || '',  source1:  inst.source1  || '',
         source2: inst.source2 || '', source3: inst.source3 || '',  constant: inst.constant || '',
         stride:  inst.stride  ?? 1,  lanes:   inst.lanes   ?? 1,
-        prob:    inst.prob ?? (inst.type === 'BRANCH' ? 0.5 : ''), mispredict: inst.mispredict ?? '',
+        prob:    inst.prob ?? (inst.type === 'BRANCH' && !labels ? 0.5 : ''), mispredict: inst.mispredict ?? '',
         mask:    inst.mask ?? '',
         ...(inst.cLine !== undefined ? { cLine: inst.cLine } : {}),
         ...(inst.access ? { access: inst.access, ahead: inst.ahead ?? 0, path: inst.path ?? '' } : {})
@@ -345,6 +348,7 @@ function moveInstructionDown(index) {
 
 function normalizeInstruction(inst) {
   return {
+    ...(String(inst.label ?? '').trim() ? { label: String(inst.label).trim() } : {}),
     text:     (inst.text     || '').trim(),
     type:     (inst.type     || '').trim(),
     oper:     (inst.oper     || '').trim(),
@@ -363,7 +367,7 @@ function normalizeInstruction(inst) {
                         ...(inst.oper === 'PREFETCH' ? { ahead: Number(inst.ahead) || 0, path: String(inst.path ?? '') } : {}) }
                     : {}),
     // conditional branch ("if c skip k"): probability of being taken, misprediction rate (empty: predictor)
-    ...(inst.type === 'BRANCH' ? { prob: fraction(inst.prob) ?? 0.5,
+    ...(inst.type === 'BRANCH' && !goTo(inst.text) ? { prob: fraction(inst.prob) ?? 0.5,
                                    ...(fraction(inst.mispredict) !== null ? { mispredict: fraction(inst.mispredict) } : {}) }
                                : {})
   };
@@ -421,9 +425,13 @@ function applyEpilogueText(j) {
 function applyText(index) {
   const inst = editedProgram.value[index]
   if (!inst) return
+  const { label, text } = splitLabel(inst.text)          // "Lj: x = A[i]": the label has its own field
+  if (label !== null) Object.assign(inst, { label, text })
+  const wasBranch = inst.type === 'BRANCH'
   const derived = deriveRowFields(editedProgram.value, index, declarations.value)
   fillFromText(inst, derived)
   sanitizeInstruction(inst)
+  if (goTo(inst.text) && !wasBranch) inst.stride = defaultOperations(editedProgram.value)[index]
   pendingFields.set(toRaw(inst), new Set(derived ? LATER_FIELDS.filter(f => derived[f] === null) : []))
 }
 // Empty Type/Oper/Size fields, and the pending ones, are filled as soon as they can be deduced
@@ -492,6 +500,7 @@ function onTypeChange(inst) {
 const showTransform    = ref(false)
 // blocks: model of the vector registers when data crosses 128-bit blocks ('avx', 'generic'; null: not chosen)
 const transformOptions = reactive({ lanes: 1, unroll: 2, splitAccumulators: false, blocks: null })
+let undoVlen = null
 const undoProgram      = ref(null)    // program before the last transformation
 
 const loopInfo = computed(() => analyzeLoop(editedProgram.value))
@@ -534,7 +543,6 @@ function applyTransform() {
   showTransform.value = false
 }
 
-let undoVlen = null
 function undoTransform() {
   if (!undoProgram.value) return
   editedProgram.value = undoProgram.value
@@ -542,8 +550,18 @@ function undoTransform() {
   undoProgram.value = null
 }
 
-// Instructions inside conditional blocks (indented)
-const blockDepth = computed(() => conditionalDepth(editedProgram.value))
+// A program with labels (controlFlow.js): every row can be edited, also the last one
+const flow = computed(() => flowOf(editedProgram.value))
+const freeRows = computed(() => flow.value ? editedProgram.value : editedProgram.value.slice(0, -1))
+const closesLoop = (index) => { const to = flow.value?.rows[index]?.to; return to !== null && to !== undefined && to <= index }
+function useLabels() {
+  undoProgram.value = editedProgram.value.map(inst => ({ ...inst }))
+  undoVlen = editedVlen.value
+  editedProgram.value = toLabels(editedProgram.value).map(inst => ({ ...inst, label: inst.label ?? '' }))
+}
+
+// Instructions inside conditional blocks, or inside the loops of a program with labels (indented)
+const blockDepth = computed(() => flow.value ? flow.value.rows.map(r => r.depth) : conditionalDepth(editedProgram.value))
 
 // Instruction highlighted from the memory trace (-1: none)
 const tracedRows = ref([])
@@ -706,7 +724,7 @@ function snapshotProgram() {
                 @click="setDetailedView(true)">{{ t('Detailed') }}</button>
       </span>
 
-      <label class="loop-stride-field" id="editor-loop-stride"
+      <label v-if="!flow" class="loop-stride-field" id="editor-loop-stride"
              :title="t('Loop stride S = algorithmic operations (iterations of the original loop) done by each iteration: 1 for the original loop, U for a loop unrolled U times, L×U for a loop vectorized with L lanes and unrolled U times. The loop runs N/S iterations.')">
         {{ t('Alg opers/iter (S):') }}
         <input type="number" min="1" step="1" v-model.lazy.number="loopStrideModel" id="editor-loop-stride-input" />
@@ -724,13 +742,17 @@ function snapshotProgram() {
           <option v-for="w in VECTOR_WIDTHS" :key="w" :value="w">{{ w }} B</option>
         </select>
       </label>
-      <button v-if="!uiLocked(simState.lesson, 'loopTransforms', simState.lessonAllow ?? [])"
+      <button v-if="!flow && editedData" class="blue-button add-margin" id="editor-use-labels" @click="useLabels"
+              :title="t('Write the branches with labels (go to L, if c go to L): then the program can have several loops, and code before and after them')">
+        {{ t('Use labels') }}
+      </button>
+      <button v-if="!flow && !uiLocked(simState.lesson, 'loopTransforms', simState.lessonAllow ?? [])"
               class="blue-button add-margin" id="open-loop-transform" @click="openTransform"
               :title="t('Assistant: unroll and/or vectorize this loop, with a coherent loop stride, lanes, memory strides and offsets')">
         {{ t('Unroll / Vectorize…') }}
       </button>
       <button v-if="undoProgram" class="blue-button add-margin" id="undo-loop-transform" @click="undoTransform"
-              :title="t('Go back to the program before the last unroll / vectorize')">
+              :title="t('Go back to the program before the last change of this kind')">
         {{ t('↶ Undo') }}
       </button>
 
@@ -768,6 +790,7 @@ function snapshotProgram() {
             <thead>
               <tr>
                 <th style="width: 20px;">  # </th>
+                <th v-if="flow" style="width: 70px;" :title="t('Label of the instruction: the branches go to it. It can also be written in the text, as Lj: x = A[i]')"> {{ t('Label') }} </th>
                 <th style="width: 600px;"> {{ t('Text') }}    </th>
                 <th style="width: 100px;"> {{ t('Type') }}    </th>
                 <th style="width: 100px;"> {{ t('Oper') }}    </th>
@@ -783,15 +806,18 @@ function snapshotProgram() {
               </tr>
             </thead>
             <tbody>
-              <tr v-for="(inst, index) in editedProgram.slice(0, editedProgram.length - 1)" :key="index"
+              <tr v-for="(inst, index) in freeRows" :key="index"
                   :class="[rowIssues[index] ? 'row-' + rowIssues[index].kind : '', { 'row-traced': tracedRows.includes(index) }]">
                 <td :title="rowIssues[index]?.text.join('\n')">
                   {{ index }}<span v-if="rowIssues[index]" class="row-issue">{{ ISSUE_MARK[rowIssues[index].kind] }}</span>
                 </td>
 
+                <td v-if="flow">
+                  <input type="text" v-model.trim="inst.label" class="table-input label-field" :id="`editor-label-${index}`" />
+                </td>
                 <td>
                   <input type="text" v-model="inst.text" class="table-input" @change="applyText(index)"
-                         :class="{ conditional: blockDepth[index] > 0 }"
+                         :class="{ conditional: blockDepth[index] > 0, 'with-labels': flow }"
                          :style="blockDepth[index] ? { paddingLeft: `${0.4 + 1.6 * blockDepth[index]}em` } : null"
                          :title="t('Text of the instruction, e.g. sum = sum + tmp, tmp = V[i+1], V[N-1-i] = x, x[0:3] = y[0:3] * z[0:3]. When it changes, the fields deduced from it are filled in (help: Instruction text)')" />
                 </td>
@@ -862,6 +888,10 @@ function snapshotProgram() {
                 <td v-if="programEditOptions.showStrideLanes">
                   <input v-if="isMemoryType(inst)" type="number" step="1" v-model.number="inst.stride" @change="keepField(inst, 'stride')" class="table-input"
                          :title="t('Memory stride s: the access advances lanes × s elements per iteration (negative: backwards from the end of the array; 0: the same elements in every iteration or, in an executable program, elements that depend on the data). Usually lanes × s = S.')" />
+                  <input v-else-if="flow && closesLoop(index)" type="number" step="1" min="0" v-model.number="inst.stride"
+                         class="table-input branch-field" :id="`branch-operations-${index}`"
+                         :title="t('S: algorithmic operations counted each time this branch is executed (usually 1 in an inner loop, U if it is unrolled U times, and 0 in an outer loop)')" />
+                  <span v-else-if="flow" class="table-input readonly">–</span>
                   <input v-else-if="inst.type === 'BRANCH'" type="number" step="0.05" min="0" max="1" v-model.number="inst.prob"
                          class="table-input branch-field" :id="`branch-prob-${index}`"
                          :title="t('p: probability that this conditional branch is taken, i.e. that it skips the next k instructions (0 to 1)')" />
@@ -871,7 +901,7 @@ function snapshotProgram() {
                 <td v-if="programEditOptions.showStrideLanes">
                   <input v-if="isVectorType(inst)" type="number" min="2" step="1" v-model.number="inst.lanes" class="table-input"
                          :title="t('Vector lanes L: elements processed by this vector instruction')" />
-                  <input v-else-if="inst.type === 'BRANCH'" type="number" step="0.01" min="0" max="1" v-model="inst.mispredict"
+                  <input v-else-if="inst.type === 'BRANCH' && !flow" type="number" step="0.01" min="0" max="1" v-model="inst.mispredict"
                          class="table-input branch-field" placeholder="2-bit" :id="`branch-mispredict-${index}`"
                          :title="t('m: misprediction rate of this conditional branch (0 to 1, e.g. measured with perf). Empty: the simulator predicts it with a 2-bit counter')" />
                   <span v-else class="table-input readonly" :title="t('Scalar instruction: 1 lane')">1</span>
@@ -890,7 +920,7 @@ function snapshotProgram() {
 
                   <button
                     @click="moveInstructionDown(index)"
-                    :disabled="index === editedProgram.length - 2"
+                    :disabled="index === freeRows.length - 1"
                     class="action-btn"
                     :title="t('Move down')"
                   >
@@ -899,7 +929,7 @@ function snapshotProgram() {
 
                   <button
                     @click="removeInstruction(index)"
-                    :disabled="editedProgram.length === 2"
+                    :disabled="freeRows.length === 1"
                     class="action-btn delete"
                     :title="t('Delete')"
                   >
@@ -918,7 +948,7 @@ function snapshotProgram() {
               </tr>
 
               <!-- 🔒 Fila fija final -->
-              <tr v-if="editedProgram.length" class="fixed-row"
+              <tr v-if="editedProgram.length && !flow" class="fixed-row"
                   :class="rowIssues[editedProgram.length - 1] ? 'row-' + rowIssues[editedProgram.length - 1].kind : ''">
                 <td :title="rowIssues[editedProgram.length - 1]?.text.join('\n')">
                   {{editedProgram.length-1}}<span v-if="rowIssues[editedProgram.length - 1]" class="row-issue">{{ ISSUE_MARK[rowIssues[editedProgram.length - 1].kind] }}</span>
@@ -972,9 +1002,12 @@ function snapshotProgram() {
           </table>
         </div>
       </div>
+      <button v-if="flow" class="blue-button add-margin" id="editor-add-last" @click="addInstruction(editedProgram.length)">
+        {{ t('+ instruction at the end') }}
+      </button>
       <div class="coherence-panel" id="program-coherence">
         <div v-if="!checks.errors.length && !checks.warnings.length" class="coherence-ok">
-          ✔ {{ t('Loop stride, lanes, memory accesses, texts and data types are coherent') }}
+          ✔ {{ flow ? t('Labels, branches, texts and data types are coherent') : t('Loop stride, lanes, memory accesses, texts and data types are coherent') }}
         </div>
         <div v-for="(item, k) in checks.errors" :key="'e' + k" class="coherence-error">
           ✖ <strong>{{ item.code }}</strong><span v-if="item.index >= 0"> · instr {{ item.index }}</span>: {{ item.message }}
@@ -986,7 +1019,7 @@ function snapshotProgram() {
           ℹ <strong>{{ item.code }}</strong> · instr {{ item.index }}: {{ item.message }}
         </div>
       </div>
-      <details class="repetitions-section" id="editor-repetitions" :open="editedRep > 1 || editedEpilogue.length > 0">
+      <details v-if="!flow" class="repetitions-section" id="editor-repetitions" :open="editedRep > 1 || editedEpilogue.length > 0">
         <summary :title="t('Run the whole loop several times (calls of the function, or iterations of an outer loop), and a block of instructions after each repetition. help: Repetitions')">
           {{ t('Repetitions of the loop and block after each repetition') }}
         </summary>
@@ -1064,7 +1097,7 @@ function snapshotProgram() {
       <ProgramDescription v-model="editedDescription" v-model:note="editedSourceNote" v-model:compile="editedCompile" />
       <DeclarationsTable :variables="textAnalysis.variables" @declare="onDeclare"
                          @highlight="tracedRows = $event" />
-      <MemoryTrace :program="editedProgram" :N="editedN" :rep="editedRep" :repStrides="editedRepStrides" :epilogue="editedEpilogue" :rowIssues="rowIssues"
+      <MemoryTrace v-if="!flow" :program="editedProgram" :N="editedN" :rep="editedRep" :repStrides="editedRepStrides" :epilogue="editedEpilogue" :rowIssues="rowIssues"
                    :blocked="checks.errors.length ? 'Fix the errors (✖) to see the memory trace.' : ''"
                    @highlight="tracedRows = $event >= 0 ? [$event] : []" />
     </div>
@@ -1301,6 +1334,7 @@ function snapshotProgram() {
     border-left: 3px dashed #9aa7b8;
     text-align:  left;
   }
+  .table-input.with-labels { text-align: left; }
   .branch-field::placeholder, .mask-field::placeholder { color: #9aa; }
   .row-issue {
     margin-left: 2px;
@@ -1637,4 +1671,5 @@ function snapshotProgram() {
   .rep-fields { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; margin: 6px 0; }
   .rep-number { width: 5em; margin-left: 4px; }
   .epilogue-table { margin: 6px 0; }
+  .label-field { font-weight: 700; color: #1a4fb3; }
 </style>

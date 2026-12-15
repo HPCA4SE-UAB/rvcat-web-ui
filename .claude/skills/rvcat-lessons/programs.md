@@ -7,7 +7,7 @@ file. A complete program that works is [example-program.json](example-program.js
 ## 1. What a program is
 
 A program is **the body of one loop**, as a list of machine-like instructions that ends with the
-branch of the loop. RVCAT simulates its time: dependences, latencies, ports, ROB, cache and branches.
+branch of the loop; or, if it is executable, a list of instructions with labels (§5). RVCAT simulates its time: dependences, latencies, ports, ROB, cache and branches.
 
 There are two kinds. Decide which one first:
 
@@ -18,6 +18,7 @@ There are two kinds. Decide which one first:
 | Addresses | from `stride` and `constant` | from the indexes computed by the program |
 | Conditional branches | from a probability (`prob`) | from the data |
 | Iterations | N / S | until the condition of the loop is false |
+| Labels, nested loops, `if-else` | no | yes (§5) |
 | Vector instructions, Rep > 1, epilogue | yes | **not yet** (they give an error) |
 | Use it for | regular loops, SIMD, unrolling | `while` loops, unpredictable branches, linked lists, `A[B[i]]`, searches, checking a result |
 
@@ -104,7 +105,7 @@ is missing in the sources, the result is right and the cycles are wrong, and RVC
   `t = A[b+h]` has source1 b, source2 A, source3 h.
 - If there are more than three, use one more instruction: `e = b + h`, then `A[e] = x`.
 
-**Branches.**
+**Branches** (of a program without labels; with labels, §5).
 - The last instruction, and only it, is `if c go back`: it repeats the loop while c is not 0. The
   condition is tested at the end, so **the body runs at least once** (a `do while`).
 - `stride` of this branch is S: original operations per iteration. 1; U if the loop is unrolled U times.
@@ -169,26 +170,110 @@ instructions, `rep`, `epilogue` and masks, see `docs/program-editor-rules.md` in
 - Limits: 200,000 instructions executed and 1,048,576 elements in all the arrays. Choose N for them;
   with `"length": "1 << N"`, N must be at most 20.
 - **Not available**: `A[B[i]]` in one instruction, `&&`, `||`, `!`, `*p`, `&A[i]`, `min()`, `max()`, the size
-  `half`, labels and `go to`, function calls, vector instructions, `rep` > 1, `epilogue`.
+  `half`, function calls, vector instructions, `rep` > 1, `epilogue`.
 
-**Nested loops** can be written as one loop, with the end of the inner loop as a conditional block. The
-sum of a matrix of N × M by rows, with M = 4 (`"registers": { "M": 4 }`):
+## 5. Programs with labels
+
+Use this form for an **executable program** with nested loops, a `while`, `if-else`, `break`, or code before or
+after the loop. A simple `do while` loop can keep the form of §3.
+
+The program is then a **list of instructions**, not the body of a loop: it starts at the first one and ends after
+the last one. Initialize the variables with instructions (`i = 0`) instead of `data.registers`.
+
+| Text | Meaning | Fields |
+|---|---|---|
+| `go to L` | always jumps to L | BRANCH, all the sources "" |
+| `if c go to L` | jumps when c ≠ 0 | BRANCH, source1 c |
+| `go to end`, `if c go to end` | ends the program | the same |
+| `i = 0`, `s = 0.0` | constant | INT ARITH / FLOAT ADD, constant "0" / "0.0", no sources |
+| `x = y` | copy | INT ARITH / FLOAT ADD, source1 y |
+
+- The **label** is a field of the instruction, not part of the text:
+  `{ "label": "Lj", "text": "x = A[i][j]", "type": "MEM", ... }`. It cannot be repeated, nor be `end` or the name
+  of a variable or an array.
+- The condition is always a variable: `c = i < N`, then `if c go to L`. For `&&` and `||`, use two branches.
+- `if c go back`, `if c skip k`, `rep` and `epilogue` are errors in this form.
+- **`stride` of a branch that jumps back = S**: the algorithmic operations counted each time it is executed.
+  Write 1 in the innermost loop (U if it is unrolled U times) and 0 in the outer ones. Forward branches: 0.
+- `stride` of MEM: 0 (the address comes from the indexes).
+- There is no static analysis of these programs yet.
+
+Nested loops (`MATRIX-sum`):
 
 ```text
-x = A[i][j]      s = s + x      j = j + 1      t = j != M      if t skip 2
-j = 0            i = i + 1                     (end of a row)
-c = i != N       if c go back
+        s = 0.0
+        i = 0
+Li:     j = 0
+Lj:     x = A[i][j]
+        s = s + x
+        j = j + 1
+        c = j < M
+        if c go to Lj         S = 1
+        i = i + 1
+        c = i < N
+        if c go to Li         S = 0
 ```
 
-`j = 0` is INT ARITH with constant "0" and no sources.
+`while (i < N && A[i] != key) i++;`: the condition is tested before the body, with two exits.
 
-## 5. Steps
+```text
+        i = 0
+Loop:   c = i >= N
+        if c go to end
+        x = A[i]
+        c = x == key
+        if c go to end
+        i = i + 1
+        go to Loop            S = 1
+```
+
+`if (A[i] < T) lo += A[i]; else hi += A[i];` in a loop:
+
+```text
+        i = 0
+Loop:   x = A[i]
+        c = x < T
+        if c go to Less
+        hi = hi + x
+        go to Next
+Less:   lo = lo + x
+Next:   i = i + 1
+        c = i < N
+        if c go to Loop       S = 1
+```
+
+A loop unrolled 4 times (two are shown) and its remainder loop, right for any N:
+
+```text
+        s = 0
+        i = 0
+        n4 = N - 3
+        c = i >= n4
+        if c go to Rest
+L4:     x0 = V[i]
+        s = s + x0
+        x1 = V[i+1]
+        s = s + x1
+        ...
+        i = i + 4
+        c = i < n4
+        if c go to L4         S = 4
+Rest:   c = i >= N
+        if c go to end
+L1:     x0 = V[i]
+        s = s + x0
+        i = i + 1
+        c = i < N
+        if c go to L1         S = 1
+```
+
+## 6. Steps
 
 1. Write the C code. Decide the kind of program (§1), and what the student must see.
 2. Write the instructions, one operation each, and then their fields.
 3. Declare every variable and array. Add `data` if the program is executable, with a small N (100–1000).
 4. **Execute the first two iterations and the last one by hand**: indexes inside the arrays, the loop
-   ends, the sense of each `skip`.
+   ends, the sense of each `skip` or `go to`.
 5. Say which final value proves that the program is right (for example, `s` = N(N−1)/2 with V = 0, 1, 2...).
    Data with a known result are the best ones for a first version.
 6. Check it:
@@ -208,12 +293,14 @@ c = i != N       if c go back
 in the list of programs. To give it to students, embed it in a lesson (`"programs": [ { ...the program... } ]`),
 or, in the repository, copy it to `public/program/` and add its name to `"program"` in `public/index.json`.
 
-## 6. Models
+## 7. Models
 
 | Program (`public/program`) | Shows |
 |---|---|
 | [example-program.json](example-program.json) | indirect access `A[B[i]]`, FLOAT double, random indexes |
 | `LIST` | linked list: each LOAD depends on the previous one |
 | `f1-random`, `f1-sorted` | the same loop and values: an unpredictable and a predictable `if` |
+| `MATRIX-sum` | labels: two nested loops, 2D array |
+| `SORT-insertion` | labels: insertion sort, a `while` with two conditions inside a loop |
 | `BSEARCH-data` | binary search in 2^N sorted values, conditional move, `while` |
 | `Base`, `f1`, `f0-AVX` | pattern programs: scalar, with a conditional branch, vector |

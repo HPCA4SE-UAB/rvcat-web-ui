@@ -6,6 +6,7 @@
   import DependenceGraphWindow     from '@/components/DependenceGraphWindow.vue'
   import { createGraphVizGraph }                         from '@/common'
   import { useRVCAT_Api }                              from '@/rvcatAPI'
+  import { hasLabels }                                  from '@/controlFlow'
   import { throughputBoundRows, latencyBoundRows }     from '@/performanceBounds'
   import { loopStride, cyclesPerAlgOp, algOpFormula, strideWarning, ALG_OP_HELP, ALG_OP_UNIT } from '@/algOps'
 
@@ -151,7 +152,10 @@
     }
   }
 
+  // (a program with labels: its static analysis, of the innermost loop, is not available yet)
+  const labels = computed(() => hasLabels(simState.simulatedProcess?.instruction_list))
   function getAnalysis() {
+    if (labels.value) { simState.performanceAnalysis = null; return }
     if (simState.state >= 3 && simState.simulatedProcess) {
       const { name, ROBsize, dispatch, retire, instruction_list } = simState.simulatedProcess
       const bPenalty = simState.simulatedProcess.bPenalty ?? 5
@@ -160,6 +164,7 @@
   }
 
   function createDependenceGraph() {
+    if (labels.value) { graphOpen.value = false; return }
     if (graphOpen.value && simState.state >= 3 && simState.simulatedProcess) {
       getDependenceGraph(
         JSON.stringify( toRaw(simState.simulatedProcess.instruction_list), null, 2),
@@ -302,6 +307,10 @@
       </div>
     </div>
 
+    <div v-if="labels" class="labels-notice" id="analysis-labels-notice">
+      {{ t('The static analysis is for programs of one loop. It is not available yet for programs with labels: use the simulation.') }}
+    </div>
+    <template v-else>
     <!-- Summary: one line -->
     <div class="bounds-summary">
       <span class="summary-item" id="latency-limit"
@@ -463,6 +472,7 @@
       </div>
     </div>
 
+    </template>
   </div>
 
   <Teleport to="body">
@@ -512,6 +522,7 @@
 </template>
 
 <style scoped>
+  .labels-notice { margin: 0.4rem 0; padding: 0.4rem 0.6rem; background: #eef3fb; border: 1px solid #c3d3ea; border-radius: 4px; max-width: 44rem; }
   /* One-line summary of the bounds */
   .bounds-summary {
     display:     flex;

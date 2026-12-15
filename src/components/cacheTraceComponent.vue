@@ -9,6 +9,7 @@
   //   8 totals of the whole program
   // Two modes: "global" (after a new program or cache: the totals, the map and the cache empty, the
   // controls dimmed) and "trace" (any control: step by step; Σ goes back to the totals).
+  import { hasLabels, pathText } from '@/controlFlow'
   import { t } from '@/i18n'
   import { ref, reactive, computed, watch, inject, onMounted, onUnmounted, nextTick, toRaw } from 'vue'
   import HelpComponent from '@/components/helpComponent.vue'
@@ -358,6 +359,9 @@
   const pct = (a, b) => (b ? (100 * a / b).toFixed(1) + ' %' : '—')
 
   // highlight of the instruction in the Program panel while the pointer is on a row
+  // the iteration of an access: with labels, the one of each loop around it
+  const labels = computed(() => hasLabels(proc.value.instruction_list))
+  const iterText = (s) => (labels.value && s.path ? pathText(s.path) || '—' : `${s.k}(${s.rep})`)
   function hoverRow(s) { simState.instrHighlightedIdx = s ? s.index : -1 }
 
   // help: of the panel, and of each of its parts (the map, the cache, the accesses or the grid)
@@ -603,13 +607,13 @@
         <div v-else class="ct-table" id="ct-table" @wheel.prevent="onTableWheel" :title="t('Click a row to go to that access; the wheel moves one access.')">
           <table>
             <colgroup><col style="width: calc(10ch + 18px)"><col style="width: 6.5ch"><col><col style="width: 12ch"><col v-if="trace.registers" style="width: 12ch"><col style="width: 10ch"><col style="width: 8ch"><col style="width: 21ch"><col style="width: 7ch"><col style="width: 11ch"></colgroup>
-            <thead><tr><th :title="t('Iteration of the loop and, in parentheses, the repetition (a call of the function, or an iteration of an outer loop)')">{{ t('It.(rep.)') }}</th><th :title="t('R: read (LOAD) · W: write (STORE) · P: prefetch (PREFETCH)')">R/W</th>
+            <thead><tr><th :title="labels ? t('Iteration of each loop, from the outermost to the innermost') : t('Iteration of the loop and, in parentheses, the repetition (a call of the function, or an iteration of an outer loop)')">{{ labels ? t('It.') : t('It.(rep.)') }}</th><th :title="t('R: read (LOAD) · W: write (STORE) · P: prefetch (PREFETCH)')">R/W</th>
               <th>{{ t('Instruction') }}</th><th>{{ t('Element') }}</th><th v-if="trace.registers" :title="t('The value read (LOAD) or written (STORE)')">{{ t('Value') }}</th><th>{{ t('Address') }}</th><th>{{ t('Block') }}</th>
               <th>{{ t('Result') }}</th><th>{{ t('Line') }}</th><th :title="t('The block evicted; ✎: it was modified, and it is written back to main memory')">{{ t('Evicted') }}</th></tr></thead>
             <tbody>
               <tr v-for="r in tableRows" :key="r.i" :class="{ 'ct-row-zoom': z('row') && r.i === step - 1, 'ct-row-now': r.i === step - 1, 'ct-row-hit': r.i === step - 1 && isHit(r.s.result), 'ct-row-miss': r.i === step - 1 && !isHit(r.s.result), 'ct-future': r.i >= step }"
                   @click="stop(); go(r.i + 1)" @mouseenter="hoverRow(r.s)" @mouseleave="hoverRow(null)">
-                <td :title="t('access {n}', { n: r.i + 1 })">{{ r.s.k }}({{ r.s.rep }})</td>
+                <td :title="t('access {n}', { n: r.i + 1 })">{{ iterText(r.s) }}</td>
                 <td :class="'ct-' + kindOf(r.s).toLowerCase()">{{ kindOf(r.s) }}</td>
                 <td class="ct-instr">{{ instrText(r.s.index) }}</td>
                 <td>{{ elemText(r.s) }}</td>

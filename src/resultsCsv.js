@@ -1,7 +1,7 @@
 // Stored simulation results as a CSV file (one row per result), to compare versions in a
 // spreadsheet or a report. Numbers are written with a dot as decimal separator and no
 // thousands separator; text fields are quoted when needed.
-import { resultStride, resultCyclesPerAlgOp, resultInstrPerAlgOp, speedupOver } from './algOps.js'
+import { resultStride, resultCyclesPerAlgOp, resultInstrPerAlgOp, speedupOver, isLabelsResult } from './algOps.js'
 
 const sum = (a, b) => (Number.isFinite(a) && Number.isFinite(b) ? a + b : null)
 const num = (v, digits) => (Number.isFinite(v) ? (digits === undefined ? String(v) : v.toFixed(digits)) : '')
@@ -24,15 +24,15 @@ export function resultsToCsv(rows, referenceName = '') {
   const lines = [CSV_COLUMNS.join(',')]
   for (const { name, result: r } of rows) {
     const c = r?.context ?? {}
-    const cycPerIter = r?.total_cycles > 0 && r?.total_iterations > 0 ? r.total_cycles / r.total_iterations : null
+    const cycPerIter = !isLabelsResult(r) && r?.total_cycles > 0 && r?.total_iterations > 0 ? r.total_cycles / r.total_iterations : null
     const speedup = reference ? speedupOver(reference, r) : null
     const values = [
       name, c.program?.name ?? '', c.processor?.name ?? '', c.program?.N ?? '',
       r?.repetitions ?? c.program?.rep ?? 1,
-      num(r?.total_iterations), num(r?.total_instructions), num(r?.total_cycles),
+      isLabelsResult(r) ? '' : num(r?.total_iterations), num(r?.total_instructions), num(r?.total_cycles),
       num(cycPerIter, 3), num(resultInstrPerAlgOp(r), 3), num(resultCyclesPerAlgOp(r), 3),
       num(speedup, 3), num(r?.ipc, 3),
-      r?.branch ? num(r.branch.mispredictions_per_iteration, 4) : '',
+      r?.branch && !isLabelsResult(r) ? num(r.branch.mispredictions_per_iteration, 4) : '',
       num(sum(r?.read_primary_misses, r?.write_primary_misses)),
       num(sum(r?.read_secondary_misses, r?.write_secondary_misses)),
       num(sum(r?.MM_Reads, r?.MM_Writes)),
@@ -46,4 +46,4 @@ export function resultsToCsv(rows, referenceName = '') {
 }
 
 // The stride is part of the context; exported for the table (columns of algorithmic operations)
-export const hasAlgOps = (results) => results.some(r => (resultStride(r) ?? 1) > 1)
+export const hasAlgOps = (results) => results.some(r => (resultStride(r) ?? 1) > 1 || isLabelsResult(r))

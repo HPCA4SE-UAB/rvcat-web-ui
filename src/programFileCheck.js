@@ -6,6 +6,7 @@
 // The values of an executable program are computed from the texts, but its dependences (the timing)
 // come from the fields destin and source1..3: a wrong field gives right values and wrong cycles.
 // Returns { errors: [...], warnings: [...] } (texts in English).
+import { goTo } from './controlFlow'
 import { validateProgram, isExecutable } from './common'
 import { missingProgramFields } from './resourceFields'
 import { checkProgram } from './programChecks'
@@ -21,6 +22,8 @@ function textVariables(inst) {
   const text = str(inst.text)
   let m = text.match(/^if\s+(.+?)\s+(?:go\s+back|skip\s+\d+)$/)
   if (m) return { reads: namesIn(m[1]), dest: '' }
+  const g = goTo(text)
+  if (g) return { reads: g.cond ? namesIn(g.cond) : [], dest: '' }
   m = text.match(/^prefetch\s+(.+)$/)
   if (m) return { reads: namesIn(m[1]), dest: '' }
   m = text.match(/^([^=<>!]+?)\s*=(?!=)\s*(.+)$/)
@@ -72,8 +75,8 @@ export function checkProgramFile(program) {
 
   if (executable) {
     if (list.some(i => str(i.type).startsWith('V'))) errors.push('an executable program cannot have vector instructions yet')
-    if ((program.rep ?? 1) > 1) errors.push('an executable program cannot be repeated (rep > 1) yet')
-    if (program.epilogue?.length) errors.push('an executable program cannot have an epilogue yet')
+    if ((program.rep ?? 1) > 1) errors.push('an executable program has no repetitions (rep > 1): write the outer loop, with labels')
+    if (program.epilogue?.length) errors.push('an executable program has no epilogue: write those instructions after the loop, with labels')
   }
   return { errors, warnings: [...new Set(warnings)] }
 }

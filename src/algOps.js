@@ -1,4 +1,5 @@
 import { t } from '@/i18n'
+import { hasLabels } from './controlFlow.js'
 // Algorithmic operations (alg ops): one iteration of the ORIGINAL loop, before unrolling or
 // vectorization (SIMD). An O(N) algorithm performs N algorithmic operations.
 //
@@ -10,8 +11,10 @@ import { t } from '@/i18n'
 export const ALG_OP_UNIT = 'cycles/alg oper'
 
 // Loop stride S of a program (same rule as RVCAT: a BRANCH whose stride is not 1 defines it)
+// (a program with labels counts its operations in each loop: 1)
 export function loopStride(instructionList) {
   let stride = 1
+  if (hasLabels(instructionList)) return stride
   for (const instr of instructionList ?? []) {
     const s = Number(instr?.stride)
     if (instr?.type === 'BRANCH' && Number.isInteger(s) && s > 1) stride = s
@@ -50,8 +53,15 @@ export function resultStride(result) {
   return null
 }
 
+// The operations of the algorithm counted by an executable program (S of each loop), null for others
+export const countedOperations = (result) => (Number.isFinite(result?.operations) ? result.operations : null)
+// The result of a program with labels: its iterations are the ones of several loops
+export const isLabelsResult = (result) => !!result?.context?.program?.labels
+
 // Cycles per algorithmic operation of a simulation result (null when unknown)
 export function resultCyclesPerAlgOp(result) {
+  const ops = countedOperations(result)
+  if (ops !== null) return ops > 0 && Number(result.total_cycles) > 0 ? result.total_cycles / ops : null
   const stride = resultStride(result)
   const cycles = Number(result?.total_cycles), iters = Number(result?.total_iterations)
   if (!stride || !(cycles > 0) || !(iters > 0)) return null
@@ -61,6 +71,8 @@ export function resultCyclesPerAlgOp(result) {
 // Machine instructions per algorithmic operation of a simulation result (null when unknown).
 // Together with IPC it decomposes the time:  cycles/alg oper = (instr/alg oper) / IPC
 export function resultInstrPerAlgOp(result) {
+  const ops = countedOperations(result)
+  if (ops !== null) return ops > 0 && Number(result.total_instructions) > 0 ? result.total_instructions / ops : null
   const stride = resultStride(result)
   const instrs = Number(result?.total_instructions), iters = Number(result?.total_iterations)
   if (!stride || !(instrs > 0) || !(iters > 0)) return null
@@ -78,7 +90,7 @@ export function speedupOver(reference, result) {
 // vector instructions (lanes > 1), or a loop counter incremented by k > 1 ("i = i + 4").
 export function strideWarning(instructionList) {
   const list = instructionList ?? []
-  if (loopStride(list) !== 1) return ''
+  if (loopStride(list) !== 1 || hasLabels(list)) return ''
   const lanes = Math.max(1, ...list.map(i => Number(i?.lanes) || 1))
   if (lanes > 1)
     return t('Vector instructions with {n} lanes, but the loop stride is 1: if each iteration does the work of {n} original iterations, set the stride of the BRANCH instruction to {n} so that cycles/alg oper is correct.', { n: lanes })

@@ -18,6 +18,7 @@ Prints JSON (--text: a short summary in text).
 import argparse
 import json
 import os
+import re
 import sys
 
 WEB = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -70,6 +71,12 @@ def find(kind, ref, lesson):
     sys.exit(f"{kind} '{ref}' not found (lesson, public/{kind}/ or a file)")
 
 
+def with_labels(program):
+    """A program with labels (go to L): its control flow comes from the execution."""
+    return any(i.get("label") or re.match(r"\s*(if\s+\S+\s+)?go\s+to\b", i.get("text") or "")
+               for i in program["instruction_list"])
+
+
 def build(program, processor, N, rep, sets, lats, sched, speculation):
     lat = dict(processor.get("latencies", {}))
     for k, v in lats.items():                     # as the action setLatency: all the sizes too
@@ -87,7 +94,9 @@ def build(program, processor, N, rep, sets, lats, sched, speculation):
             sys.exit(f"the processor has no port for instruction {i} ({ins['type']}.{ins.get('oper')})")
         instrs.append(ins)
     body = instrs[:len(program["instruction_list"])]
-    stride = body[-1].get("stride", 1) or 1
+    # with labels, N is only a value of the program: the execution says how many operations it does
+    labels = with_labels(program)
+    stride = 1 if labels else body[-1].get("stride", 1) or 1
     process = {
         "name": program.get("name", ""), "Nloop": N, "iters": N // stride,
         "dispatch": proc["dispatch"], "retire": proc["retire"], "ROBsize": proc["ROBsize"],
@@ -143,7 +152,8 @@ def main():
     lats = {k: num(v) for k, v in (s.split("=", 1) for s in a.latency)}
     process, stride = build(program, processor, N, rep, sets, lats, a.sched, a.speculation)
 
-    analysis = mod._program.get_performance_analysis(json.loads(json.dumps(process)))
+    labels = with_labels(program)
+    analysis = {} if labels else mod._program.get_performance_analysis(json.loads(json.dumps(process)))
     if isinstance(analysis, str):
         analysis = json.loads(analysis)
     results = json.loads(mod._scheduler.get_results(json.loads(json.dumps(process)), process["iters"]))
@@ -169,6 +179,12 @@ def main():
             "pattern": (results.get("critical_path") or {}).get("repeating_pattern"),
         },
     }
+    if labels:                       # no static analysis, and cycles per algorithmic operation counted
+        del out["static"], out["loopStride"], out["loopIterations"]
+        for key in ("cyclesPerIter", "iterations"):
+            del out["results"][key]
+        out["results"]["operations"] = results.get("operations")
+        out["results"]["cyclesPerAlgOp"] = results.get("cycles_per_operation")
     for key in ("cache", "branch", "sw_prefetch", "prefetch", "store_buffer_full_cycles", "speculation", "execution"):
         if results.get(key) is not None:
             out["results"][key] = results[key]
@@ -186,29 +202,38 @@ def main():
                 return "f" if state in queued else "m" if state == "reading" else "b"
             return {"2": "s", ":": "m", "@": "c"}.get(ch, ch)
         rows = []
+        paths = t.get("paths")        # with labels: the iteration of each loop, from the outer one
         for idx, row in enumerate(t["instructions"][:a.timeline]):
             it, k, start_cycle, _, states = row[:5]
             shown = "".join(letter(ch, waits.get((idx, start_cycle + j))) for j, ch in enumerate(states))
-            rows.append(f"[{it},{k}] {names[k][:18] if k < n else 'epi':18} {' ' * start_cycle}{shown}")
+            where = ".".join(str(v) for v in paths[idx]) or "-" if paths else it
+            rows.append(f"[{where},{k}] {names[k][:18] if k < n else 'epi':18} {' ' * start_cycle}{shown}")
         out["timeline"] = rows
 
     if a.text:
-        s, r = out["static"], out["results"]
-        print(f"{out['program']} on {out['processor']}, N={N}, Rep={out['rep']} ({out['loopIterations']} iterations of the loop)")
-        print(f"  static: latency bound {s['latencyBound']}, throughput bound {s['throughputBound']}, "
-              f"min {s['minTime']} cycles/iter ({s['boundType']})")
-        print(f"  simulation: {r['cycles']} cycles, {r['cyclesPerIter']:.2f} cycles/iter, "
-              f"{r['cyclesPerAlgOp']:.2f} cycles/alg.op, IPC {r['ipc']:.3f}")
+        s, r = out.get("static"), out["results"]
+        if labels:
+            per_op = f"{r['cyclesPerAlgOp']:.2f} cycles/alg.op" if r["cyclesPerAlgOp"] is not None else "no cycles/alg.op"
+            print(f"{out['program']} on {out['processor']}, N={N} (program with labels: no static analysis)")
+            print(f"  simulation: {r['cycles']} cycles, {r['instructions']} instructions, "
+                  f"{r['operations']} operations, {per_op}, IPC {r['ipc']:.3f}")
+        else:
+            print(f"{out['program']} on {out['processor']}, N={N}, Rep={out['rep']} ({out['loopIterations']} iterations of the loop)")
+            print(f"  static: latency bound {s['latencyBound']}, throughput bound {s['throughputBound']}, "
+                  f"min {s['minTime']} cycles/iter ({s['boundType']})")
+            print(f"  simulation: {r['cycles']} cycles, {r['cyclesPerIter']:.2f} cycles/iter, "
+                  f"{r['cyclesPerAlgOp']:.2f} cycles/alg.op, IPC {r['ipc']:.3f}")
         if "cache" in r:
             print(f"  cache: {json.dumps(r['cache'])}")
         if "branch" in r and r["branch"].get("branches"):
             b = r["branch"]
-            print(f"  branches: {b['branches']} executed, {b['mispredictions']} mispredicted "
-                  f"({b['mispredictions_per_iteration']:.3f} per iteration)")
+            print(f"  branches: {b['branches']} executed, {b['mispredictions']} mispredicted"
+                  + ("" if labels else f" ({b['mispredictions_per_iteration']:.3f} per iteration)"))
         if "execution" in r:
             e = r["execution"]
             regs = ", ".join(f"{k}={v['value']}" for k, v in e["registers"].items())
-            print(f"  execution: {e['instructions']} instructions, {e['iterations']} iterations; registers: {regs}")
+            print(f"  execution: {e['instructions']} instructions"
+                  + ("" if labels else f", {e['iterations']} iterations") + f"; registers: {regs}")
             for k, v in e["branches"].items():
                 print(f"    branch {k}: taken {v['taken']} of {v['executed']}")
         if "sw_prefetch" in r:

@@ -1,4 +1,5 @@
 <script setup>
+  import { goTo } from '@/controlFlow'
   import { record as logRecord } from '@/lessonLog'
   import { t } from '@/i18n'
   import { ref, toRaw, computed, onMounted, onUnmounted, onBeforeUnmount,
@@ -14,7 +15,7 @@
   import { authorMode }                   from '@/authorMode'
   import { buildResultContext, defaultResultName,
            resultMemoryColumns, resultContextLines, resultRepetitions } from '@/resultContext'
-  import { resultStride, resultCyclesPerAlgOp, resultInstrPerAlgOp, speedupOver,
+  import { countedOperations, isLabelsResult, resultStride, resultCyclesPerAlgOp, resultInstrPerAlgOp, speedupOver,
            ALG_OP_HELP, ALG_OP_UNIT, algOpFormula } from '@/algOps'
 
   const { getExecutionResults } = useRVCAT_Api();
@@ -103,7 +104,8 @@
       return value === null
         ? { value: 'X', title: t('Unknown: these results were saved without the simulated program') }
         : { value: value.toFixed(2),
-            title: t('{cycles} cycles / ({iters} iterations × {s} alg opers/iter) = {v} {unit}',
+            title: isLabelsResult(result) ? `${result.total_cycles.toLocaleString('en-US')} / ${result.operations.toLocaleString('en-US')} = ${value.toFixed(2)} ${ALG_OP_UNIT}`
+              : t('{cycles} cycles / ({iters} iterations × {s} alg opers/iter) = {v} {unit}',
                      { cycles: result.total_cycles.toLocaleString('en-US'), iters: result.total_iterations.toLocaleString('en-US'),
                        s: stride, v: value.toFixed(2), unit: ALG_OP_UNIT }) }
     })
@@ -123,7 +125,7 @@
         : { value: value.toFixed(2),
             title: t('{instr} instructions / {ops} alg opers = {v} instr/alg oper',
                      { instr: result.total_instructions.toLocaleString('en-US'),
-                       ops: (result.total_iterations * resultStride(result)).toLocaleString('en-US'), v: value.toFixed(2) }) + '\n' +
+                       ops: (countedOperations(result) ?? result.total_iterations * resultStride(result)).toLocaleString('en-US'), v: value.toFixed(2) }) + '\n' +
                    `${value.toFixed(2)} instr/alg oper ÷ IPC ${result.ipc?.toFixed(3)} = ` +
                    `${resultCyclesPerAlgOp(result).toFixed(2)} ${ALG_OP_UNIT}` }
     })
@@ -226,6 +228,8 @@
 
   const areInstructionsEqual = (instr1, instr2) => {
     if (instr1.type    !== instr2.type)    return false;
+    if ((instr1.label ?? '') !== (instr2.label ?? ''))           return false;
+    if (goTo(instr1.text)?.label !== goTo(instr2.text)?.label)   return false;
     if (instr1.latency !== instr2.latency)  return false;
     if (instr1.ports   !== instr2.ports)    return false;
     if (instr1.size    !== instr2.size)     return false;
@@ -547,16 +551,24 @@
     const algOp  = resultCyclesPerAlgOp(results)
     const instrAlgOp = resultInstrPerAlgOp(results)
 
+    // A program with labels: its operations are counted in each loop (S), and its iterations are the
+    // ones of several loops, which are not shown
+    const labels = isLabelsResult(results)
+    const ops = labels ? countedOperations(results) : null
+
     return {
-      stride,
+      stride, labels,
+      ops:          ops ? ops.toLocaleString('en-US') : null,
       instrAlgOp:      instrAlgOp === null ? 'X' : instrAlgOp.toFixed(2),
       instrAlgOpTitle: instrAlgOp === null ? '' :
         t('{instr} instructions / {ops} alg opers = {v} instr/alg oper', { instr: totalInstrs.toLocaleString('en-US'),
-          ops: (nIters * stride).toLocaleString('en-US'), v: instrAlgOp.toFixed(2) }) +
-        ` (${t('{n} per iteration', { n: (totalInstrs / nIters).toFixed(2) })} ÷ ${stride})`,
+          ops: (ops ?? nIters * stride).toLocaleString('en-US'), v: instrAlgOp.toFixed(2) }) +
+        (labels ? '' : ` (${t('{n} per iteration', { n: (totalInstrs / nIters).toFixed(2) })} ÷ ${stride})`),
       algOp:        algOp === null ? 'X' : algOp.toFixed(2),
       algOpTitle:   algOp === null ? '' :
-        `${algOpFormula(cpi, stride)}\n${t(ALG_OP_HELP)}`,
+        labels ? t('{cycles} cycles / {ops} algorithmic operations = {v}: each loop counts S operations each time its branch is executed', {
+                   cycles: totalCycles.toLocaleString('en-US'), ops: ops?.toLocaleString('en-US'), v: algOp.toFixed(2) })
+               : `${algOpFormula(cpi, stride)}\n${t(ALG_OP_HELP)}`,
       iters:        nIters.toLocaleString('en-US'),
       instructions: totalInstrs.toLocaleString('en-US'),
       cycles:       totalCycles.toLocaleString('en-US'),
@@ -881,11 +893,11 @@
       <template v-else>
         <!-- The main metrics, large -->
         <div class="key-metrics">
-          <div class="key-metric" id="cycles-per-iteration-item" :title="t('Clock cycles per loop iteration')">
+          <div v-if="!formattedResults.labels" class="key-metric" id="cycles-per-iteration-item" :title="t('Clock cycles per loop iteration')">
             <span class="key-label">Cycles/iter</span>
             <span class="key-value" id="cycles-per-iteration-output">{{ formattedResults.cpi }}</span>
           </div>
-          <div v-if="formattedResults.stride > 1" class="key-metric" :title="formattedResults.algOpTitle">
+          <div v-if="formattedResults.stride > 1 || formattedResults.ops" class="key-metric" :title="formattedResults.algOpTitle">
             <span class="key-label">Cycles/Alg Oper</span>
             <span class="key-value" id="cycles-per-alg-op-output">{{ formattedResults.algOp }}</span>
           </div>
@@ -895,7 +907,11 @@
           </div>
         </div>
         <div class="row">
-          <div class="simulation-inline-item" id="iterations-item">
+          <div v-if="formattedResults.ops" class="simulation-inline-item" id="operations-item">
+            <label>{{ t('Algorithmic operations:') }}</label>
+            <span id="operations-output" :title="t('Counted by the program: each loop adds S each time its branch is executed')">{{ formattedResults.ops }}</span>
+          </div>
+          <div v-if="!formattedResults.labels" class="simulation-inline-item" id="iterations-item">
             <label>{{ t('Iterations:') }}</label>
             <span id="iterations-output" :title="t('Total loop iterations')">{{ formattedResults.iters }}</span>
           </div>
@@ -914,7 +930,7 @@
             <label>{{ t('Clock Cycles:') }}</label>
             <span id="cycles-output" :title="t('Total clock cycles')">{{ formattedResults.cycles }}</span>
           </div>
-          <div v-if="formattedResults.stride > 1" class="simulation-inline-item">
+          <div v-if="formattedResults.stride > 1 || formattedResults.ops" class="simulation-inline-item">
             <label>Instr/Alg Oper:</label>
             <span id="instr-per-alg-op-output" :title="formattedResults.instrAlgOpTitle">{{ formattedResults.instrAlgOp }}</span>
           </div>
@@ -932,7 +948,7 @@
               {{ t('exit of the loop') }} {{ (simState.executionResults.branch.exit_mispredictions ?? 0).toLocaleString('en-US') }})
             </span>
           </div>
-          <div class="simulation-inline-item stat-branch">
+          <div v-if="!formattedResults.labels" class="simulation-inline-item stat-branch">
             <label>{{ t('Mispredictions/iter:') }}</label>
             <span id="mispredictions-output"
                   :title="t('{m} mispredicted of {n} conditional branches. Branch penalty {p} cycles; after a misprediction: {s}', { m: (simState.executionResults.branch.mispredictions - (simState.executionResults.branch.exit_mispredictions ?? 0)).toLocaleString('en-US'), n: simState.executionResults.branch.branches.toLocaleString('en-US'), p: simState.executionResults.branch.penalty, s: simState.executionResults.branch.speculation }) +
@@ -1097,7 +1113,7 @@
                 />
               </td>
               <td v-if="columns.all" :title="t('Total loop iterations executed')">
-                {{ showResultsInfo[index]?.total_iterations?.toLocaleString('en-US') ?? '—' }}
+                {{ isLabelsResult(showResultsInfo[index]) ? '—' : showResultsInfo[index]?.total_iterations?.toLocaleString('en-US') ?? '—' }}
               </td>
               <td v-if="columns.all" :title="t('Total machine instructions executed')">
                 {{ showResultsInfo[index]?.total_instructions?.toLocaleString('en-US') ?? '—' }}
@@ -1106,7 +1122,7 @@
                 {{ showResultsInfo[index]?.total_cycles?.toLocaleString('en-US') ?? '—' }}
               </td>
               <td :title="t('Cycles per loop iteration')">
-                {{ showResultsInfo[index]?.cycles_per_iteration?.toFixed(2) ?? '—' }}
+                {{ isLabelsResult(showResultsInfo[index]) ? '—' : showResultsInfo[index]?.cycles_per_iteration?.toFixed(2) ?? '—' }}
               </td>
               <td v-if="columns.all" :title="storedInstrAlgOps[index]?.title">
                 {{ storedInstrAlgOps[index]?.value ?? '—' }}
@@ -1124,7 +1140,7 @@
                 {{ showResultsInfo[index]?.ipc?.toFixed(3) ?? '—' }}
               </td>
               <td v-if="columns.branch" :title="showResultsInfo[index]?.branch ? t('{m} mispredicted of {n} conditional branches; after a misprediction: {s}', { m: showResultsInfo[index].branch.mispredictions.toLocaleString('en-US'), n: showResultsInfo[index].branch.branches.toLocaleString('en-US'), s: showResultsInfo[index].branch.speculation }) : t('No conditional branches')">
-                {{ showResultsInfo[index]?.branch ? showResultsInfo[index].branch.mispredictions_per_iteration.toFixed(3) : '—' }}
+                {{ showResultsInfo[index]?.branch && !isLabelsResult(showResultsInfo[index]) ? showResultsInfo[index].branch.mispredictions_per_iteration.toFixed(3) : '—' }}
               </td>
               <td v-if="columns.cache" :title="storedMemoryColumns[index]?.primaryDetail || t('Primary cache misses')">
                 {{ storedMemoryColumns[index]?.primary ?? '—' }}

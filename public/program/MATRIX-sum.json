@@ -1,0 +1,266 @@
+{
+  "name": "MATRIX-sum",
+  "description": "float sum(float A[][8], int N, int M)\n{\n  float s = 0;\n  for (int i=0; i<N; i++)\n    for (int j=0; j<M; j++)\n      s += A[i][j];\n  return s;\n}",
+  "sourceNote": {
+    "en": "executable: two nested loops; the inner one leaves after M = 8 iterations, and its exit is mispredicted in each row",
+    "es": "ejecutable: dos bucles anidados; el interior acaba tras M = 8 iteraciones, y su salida se predice mal en cada fila",
+    "ca": "executable: dos bucles niats; l'interior acaba després de M = 8 iteracions, i la seva sortida es prediu malament a cada fila"
+  },
+  "compile": "",
+  "N": 50,
+  "vlen": null,
+  "rep": 1,
+  "repIndependent": true,
+  "repStrides": {},
+  "mapWidth": {},
+  "declarations": [
+    {
+      "name": "A",
+      "role": "array",
+      "type": "FLOAT",
+      "size": "single"
+    },
+    {
+      "name": "s",
+      "role": "data",
+      "type": "FLOAT",
+      "size": "single"
+    },
+    {
+      "name": "x",
+      "role": "data",
+      "type": "FLOAT",
+      "size": "single"
+    },
+    {
+      "name": "i",
+      "role": "index",
+      "type": "INT",
+      "size": "word"
+    },
+    {
+      "name": "j",
+      "role": "index",
+      "type": "INT",
+      "size": "word"
+    },
+    {
+      "name": "M",
+      "role": "read-only",
+      "type": "INT",
+      "size": "word"
+    },
+    {
+      "name": "N",
+      "role": "read-only",
+      "type": "INT",
+      "size": "word"
+    },
+    {
+      "name": "c",
+      "role": "condition",
+      "type": "INT",
+      "size": "word"
+    }
+  ],
+  "data": {
+    "seed": 3,
+    "arrays": {
+      "A": {
+        "dims": [
+          "N",
+          8
+        ],
+        "init": {
+          "kind": "range",
+          "start": 0,
+          "step": 1
+        }
+      }
+    },
+    "registers": {
+      "M": 8
+    }
+  },
+  "instruction_list": [
+    {
+      "text": "s = 0.0",
+      "type": "FLOAT",
+      "oper": "ADD",
+      "size": "single",
+      "destin": "s",
+      "source1": "",
+      "source2": "",
+      "source3": "",
+      "constant": "0.0",
+      "stride": 1,
+      "lanes": 1,
+      "cLine": [
+        3
+      ]
+    },
+    {
+      "text": "i = 0",
+      "type": "INT",
+      "oper": "ARITH",
+      "size": "word",
+      "destin": "i",
+      "source1": "",
+      "source2": "",
+      "source3": "",
+      "constant": "0",
+      "stride": 1,
+      "lanes": 1,
+      "cLine": [
+        4
+      ]
+    },
+    {
+      "label": "Li",
+      "text": "j = 0",
+      "type": "INT",
+      "oper": "ARITH",
+      "size": "word",
+      "destin": "j",
+      "source1": "",
+      "source2": "",
+      "source3": "",
+      "constant": "0",
+      "stride": 1,
+      "lanes": 1,
+      "cLine": [
+        5
+      ]
+    },
+    {
+      "label": "Lj",
+      "text": "x = A[i][j]",
+      "type": "MEM",
+      "oper": "LOAD",
+      "size": "word",
+      "destin": "x",
+      "source1": "i",
+      "source2": "A",
+      "source3": "j",
+      "constant": "",
+      "stride": 0,
+      "lanes": 1,
+      "cLine": [
+        6
+      ]
+    },
+    {
+      "text": "s = s + x",
+      "type": "FLOAT",
+      "oper": "ADD",
+      "size": "single",
+      "destin": "s",
+      "source1": "s",
+      "source2": "x",
+      "source3": "",
+      "constant": "",
+      "stride": 1,
+      "lanes": 1,
+      "cLine": [
+        6
+      ]
+    },
+    {
+      "text": "j = j + 1",
+      "type": "INT",
+      "oper": "ARITH",
+      "size": "word",
+      "destin": "j",
+      "source1": "j",
+      "source2": "",
+      "source3": "",
+      "constant": "1",
+      "stride": 1,
+      "lanes": 1,
+      "cLine": [
+        5
+      ]
+    },
+    {
+      "text": "c = j < M",
+      "type": "INT",
+      "oper": "ARITH",
+      "size": "word",
+      "destin": "c",
+      "source1": "j",
+      "source2": "M",
+      "source3": "",
+      "constant": "",
+      "stride": 1,
+      "lanes": 1,
+      "cLine": [
+        5
+      ]
+    },
+    {
+      "text": "if c go to Lj",
+      "type": "BRANCH",
+      "oper": "",
+      "size": "",
+      "destin": "",
+      "source1": "c",
+      "source2": "",
+      "source3": "",
+      "constant": "",
+      "stride": 1,
+      "lanes": 1,
+      "cLine": [
+        5
+      ]
+    },
+    {
+      "text": "i = i + 1",
+      "type": "INT",
+      "oper": "ARITH",
+      "size": "word",
+      "destin": "i",
+      "source1": "i",
+      "source2": "",
+      "source3": "",
+      "constant": "1",
+      "stride": 1,
+      "lanes": 1,
+      "cLine": [
+        4
+      ]
+    },
+    {
+      "text": "c = i < N",
+      "type": "INT",
+      "oper": "ARITH",
+      "size": "word",
+      "destin": "c",
+      "source1": "i",
+      "source2": "N",
+      "source3": "",
+      "constant": "",
+      "stride": 1,
+      "lanes": 1,
+      "cLine": [
+        4
+      ]
+    },
+    {
+      "text": "if c go to Li",
+      "type": "BRANCH",
+      "oper": "",
+      "size": "",
+      "destin": "",
+      "source1": "c",
+      "source2": "",
+      "source3": "",
+      "constant": "",
+      "stride": 0,
+      "lanes": 1,
+      "cLine": [
+        4
+      ]
+    }
+  ],
+  "epilogue": []
+}

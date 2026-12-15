@@ -1,5 +1,8 @@
 // Translations: simulation (generated from the review texts; English text = key)
 export default {
+  "{cycles} cycles / {ops} algorithmic operations = {v}: each loop counts S operations each time its branch is executed": { es: "{cycles} ciclos / {ops} operaciones algorítmicas = {v}: cada bucle cuenta S operaciones cada vez que se ejecuta su salto", ca: "{cycles} cicles / {ops} operacions algorítmiques = {v}: cada bucle compta S operacions cada vegada que s'executa el seu salt" },
+  "Algorithmic operations:": { es: "Operaciones algorítmicas:", ca: "Operacions algorítmiques:" },
+  "Counted by the program: each loop adds S each time its branch is executed": { es: "Las cuenta el programa: cada bucle suma S cada vez que se ejecuta su salto", ca: "Les compta el programa: cada bucle suma S cada vegada que s'executa el seu salt" },
   "counter {c}: predicts taken": { es: "contador {c}: predice que se toma", ca: "comptador {c}: prediu que es pren" },
   "counter {c}: predicts not taken": { es: "contador {c}: predice que no se toma", ca: "comptador {c}: prediu que no es pren" },
   "taken": { es: "se toma", ca: "es pren" },

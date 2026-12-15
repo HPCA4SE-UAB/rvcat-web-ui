@@ -4,8 +4,11 @@
 // prob = probability of being taken, mispredict = misprediction rate (empty: the simulator uses
 // a 2-bit predictor). Mirrors Program.conditional_branches of RVCAT.
 
+// (A program with labels has other branches: controlFlow.js.)
+import { hasLabels } from './controlFlow.js'
+
 export const isConditionalBranch = (list, index) =>
-  list?.[index]?.type === 'BRANCH' && index < (list?.length ?? 0) - 1
+  list?.[index]?.type === 'BRANCH' && index < (list?.length ?? 0) - 1 && !hasLabels(list)
 
 export function skipCount(instr) {
   const text = String(instr?.constant ?? '').trim()
@@ -17,6 +20,7 @@ export function skipCount(instr) {
 export function conditionalBranches(list) {
   const n = list?.length ?? 0
   const out = []
+  if (hasLabels(list)) return out
   for (let i = 0; i < n - 1; i++) {
     if (list[i]?.type !== 'BRANCH') continue
     const k = skipCount(list[i])

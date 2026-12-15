@@ -118,29 +118,65 @@ Conversions are explicit instructions. They have a latency, as in a real process
 
 ## 7. Control flow
 
-Labels mark instructions: `L1:`. These are the branches:
+A program is either the body of one loop that ends in `if c go back` (the first form, also used by the programs with strides), or a **list of instructions with labels**. The second form is only for executable programs. It starts at the first instruction and ends after the last one, unless this one jumps back.
 
-| Text | Meaning | Maps to |
+### Syntax
+
+| Text | Meaning | In a real machine |
 |---|---|---|
-| `if x < y go to L` (any comparison of `== != < <= > >=`) | compare and branch | RISC-V `blt`, `beq`…; ARM `cmp` + `b.lt` |
-| `if c go to L` | branch if c ≠ 0: the particular case `if c != 0 go to L` | RISC-V `bnez`; x86 `test` + `jnz` |
-| `go to L` | unconditional jump | `j`, `jmp`, `b` |
-| `if c go back`, `if c skip k` | today's forms: kept, equivalent to `if c go to` the first instruction, or to the instruction k + 1 places below | — |
+| `L1: x = A[i]` | an instruction with the label L1 | label |
+| `go to L1` | always jumps | `jmp`, `j`, `b` |
+| `if c go to L1` | jumps if c ≠ 0; c is a variable | x86 `test` + `jnz`; RISC-V `bnez` |
+| `go to end`, `if c go to end` | jumps after the last instruction: the program ends | `ret` |
 
-Both styles can be used in a program: a separate comparison and `if c go to`, as in x86 and ARM, or compare-and-branch, as in RISC-V. So RVCAT's instructions can be mapped to real instruction sets.
+1. A label is a name (letters, digits, `_`). It cannot be repeated, nor be the name of a variable, of an array, or `end`.
+2. A label is not an instruction: it costs nothing.
+3. The comparison is another instruction: `c = i < N`, then `if c go to L`. There is no branch that compares (`if i < N go to L`): it adds no new programs, it would be a second way to write the same, and the cycles of a loop would depend on the way it is written.
+4. `&&` and `||` are written with two branches, as a compiler does.
+5. `if c go back` and `if c skip k` are errors in a program with labels.
+6. There is no Rep and no epilogue: they are loops and instructions like the others. When all the programs use this form, they will stop being separate options.
 
-- **Structures.** `while`, `for` and `if-then-else` are written with labels and branches. A wizard in the editor can insert a structure (a loop, or `if-then-else` with its labels), but nothing forbids other control flow.
-- **No calls.** Calls and recursion are not modeled. A program is a function body; an outer repetition is an explicit loop (today's Rep becomes optional).
-- **The algorithmic operation.** N is a register like any other. The count of algorithmic operations (for cycles per algorithmic operation) comes from a declared counter: by default, the iterations of the innermost loop.
+In the JSON, an instruction has the optional field `label`; the target of a branch is only in its text. Calls and recursion are not modeled.
 
-**Prediction.** The outcome of each branch comes from the data.
-- The predictor is a **2-bit saturating counter** for each static branch (the current default), shown with its state.
-- A predictor with global history is an optional, advanced mode.
-- The current fields `prob` and `mispredict` do not apply to executable programs.
+### Cost and prediction
 
-**The wrong path** (speculation). Instructions after a mispredicted branch need addresses.
-- In the mode `stall` (the default), they are not executed.
-- In the mode `wrong-path`, they are executed functionally on a copy of the state, at most a ROB's worth of instructions, and then discarded. They can change the cache: pollution or prefetching.
+- Every branch uses a BRANCH port and counts as an instruction.
+- Each conditional branch has a 2-bit counter. At first, backward branches are predicted taken, and forward ones not taken. `go to L` is never mispredicted.
+- After a misprediction the dispatch stops until the branch resolves, plus the penalty.
+- `prob` and `mispredict` do not apply to executable programs.
+
+### Operations and iterations
+
+- **Operations** = sum, for each backward branch, of (times executed) × S. S is the `stride` of the branch. Its default is 1 in an innermost loop and 0 in an outer one. A loop unrolled 4 times has S = 4, and its remainder loop S = 1, so the total is N. If the total is 0, only the cycles are shown. N is never divided by S.
+- **Iterations.** Each executed instruction has the iteration of each loop around it, from the outer one and counted from 0: `2.5`.
+
+### How it is shown
+
+- **Program panel.** Labels have their own column. An arrow on the left joins the end of each loop with its start, with a lane and a colour for each level; its button folds the loop into one line. A light box marks each basic block. Pointing at a branch shows its arrow and its target.
+- **Simulation.** Cycles per algorithmic operation, and the operations, instead of cycles per iteration.
+- **Timeline and Cache.** The iteration of each loop. In the Timeline the colour changes with the iteration of the innermost loop.
+- **Static analysis.** Not available yet: it will be about the innermost loop.
+
+### Example: insertion sort
+
+```text
+        i = 1
+Li:     x = A[i]
+        j = i - 1
+Lj:     y = A[j]
+        c = y <= x
+        if c go to Put
+        A[j+1] = y
+        j = j - 1
+        c = j >= 0
+        if c go to Lj        S = 1
+Put:    A[j+1] = x
+        i = i + 1
+        c = i < N
+        if c go to Li        S = 0
+```
+
+**The wrong path** (speculation; not done, §12). Instructions after a mispredicted branch need addresses. In the mode `stall` they are not executed. In the mode `wrong-path`, they would be executed on a copy of the state, at most a ROB's worth of instructions, and then discarded; they can change the cache.
 
 ## 8. SIMD (semantics now, implementation later)
 
@@ -204,9 +240,15 @@ Done in the simulator (`RVCAT/functional.py`, with `program.py` and `scheduler.p
 - Not yet: vector instructions, Rep > 1 and the epilogue (they raise an error); the memory trace of the program editor and the static analysis still use the strides.
 - There is no editor of the data, by decision of the author: programs are written by an AI with the instructions of `.claude/skills/rvcat-lessons/programs.md`, and checked with `src/programFiles.test.js`.
 
+### Programs with labels (2026-12-16)
+
+- Simulator: labels, the two branches, the iterations of nested loops, the count of operations, and the error of an endless loop with the name of its loop (`tests/test_labels.py`).
+- Web: `src/controlFlow.js` (structure, errors, conversion of the first form), `FlowOverlay.vue` (arrows and boxes), and the changes of the Program, Simulation, Timeline and Cache panels and of the program editor (codes E6 and W11, [program-editor-rules.md](program-editor-rules.md)).
+- Examples: `MATRIX-sum` (nested loops), `SORT-insertion` (`while` with two conditions inside a loop). The four programs above still use the first form.
+
 ## 12. Pending steps
 
-1. **Control flow (§7)**: labels, `go to L`, compare-and-branch with labels, nested loops; the declared counter of algorithmic operations (cycles per algorithmic operation); Rep and the epilogue, or their replacement by an outer loop; the bounds of the inner loop.
+1. **Control flow (§7)**: convert `f1-random`, `f1-sorted`, `BSEARCH-data` and `LIST` to labels, and write the examples that are missing (a search with two exits, `if-else`, unrolling with a remainder loop); the static analysis of the innermost loop; later, an assistant that inserts a loop or an `if-else`.
 2. **SIMD (§8)**: vector registers and memory, broadcast, reductions, masks, shuffle and permute with their lane pattern and its help; then the functional comparison of two versions of a program.
 3. **Addresses (§4)**: pointers (`p = &A[i]`, `x = *p`, byte arithmetic), views (aliasing), the size `half`, misaligned accesses.
 4. **Values in the interface (§2)**: done (§11).

@@ -14,6 +14,9 @@
 //                     critical.K (% of the critical path of instruction K),
 //                     patternFrom, patternTo, patternCycles, mispredPerIter
 
+import { programStride } from './controlFlow.js'
+import { countedOperations, resultCyclesPerAlgOp, resultInstrPerAlgOp } from './algOps.js'
+
 export const TUTORIAL_VALUE_NAMES = [
   'program', 'processor', 'N', 'iterations', 'dispatch', 'retire', 'rob', 'bPenalty', 'latency.TYPE.OPER', 'instr.K',
   'latencyBound', 'throughputBound', 'minTime', 'boundType', 'chain.VAR', 'resource.NAME',
@@ -37,7 +40,7 @@ export function tutorialValue(name, simState, extra = {}) {
   switch (head) {
     case 'program':    return val(p.name)
     case 'processor':  return val(simState?.processorName)
-    case 'N':          return val(num(extra.N ?? (num(p.iters) === null ? null : p.iters * (Number(p.instruction_list?.at(-1)?.stride) || 1))))
+    case 'N':          return val(num(extra.N ?? (num(p.iters) === null ? null : p.iters * programStride(p.instruction_list))))
     case 'iterations': return val(num(p.iters))
     case 'dispatch':   return val(num(p.dispatch))
     case 'retire':     return val(num(p.retire))
@@ -67,11 +70,13 @@ export function tutorialValue(name, simState, extra = {}) {
     case 'instructions':   return val(num(r?.total_instructions))
     case 'simIterations':  return val(num(r?.total_iterations))
     case 'cyclesPerIter':  return val(num(r?.cycles_per_iteration), 2)
-    case 'cyclesPerAlgOp': return val(num(r?.cycles_per_iteration) === null ? null
-      : r.cycles_per_iteration / (Number(p.instruction_list?.at(-1)?.stride) || 1), 2)
-    case 'instrPerAlgOp':  return val(num(r?.total_instructions) === null || !num(r?.total_iterations) ? null
-      : r.total_instructions / (r.total_iterations * (Number(p.instruction_list?.at(-1)?.stride) || 1)), 2)
-    case 'stride':         return val(Number(p.instruction_list?.at(-1)?.stride) || 1)
+    case 'cyclesPerAlgOp': if (countedOperations(r) !== null) return val(resultCyclesPerAlgOp(r), 2)
+      return val(num(r?.cycles_per_iteration) === null ? null
+      : r.cycles_per_iteration / programStride(p.instruction_list), 2)
+    case 'instrPerAlgOp':  if (countedOperations(r) !== null) return val(resultInstrPerAlgOp(r), 2)
+      return val(num(r?.total_instructions) === null || !num(r?.total_iterations) ? null
+      : r.total_instructions / (r.total_iterations * programStride(p.instruction_list)), 2)
+    case 'stride':         return val(programStride(p.instruction_list))
     case 'ipc':            return val(num(r?.ipc), 3)
     case 'dispatchUsage':  return val(r && p.dispatch ? 100 * r.ipc / p.dispatch : null, 1)
     case 'retireUsage':    return val(r && p.retire ? 100 * r.ipc / p.retire : null, 1)

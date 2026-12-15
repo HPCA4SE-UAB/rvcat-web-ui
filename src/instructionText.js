@@ -1,3 +1,4 @@
+import { goTo, hasLabels } from './controlFlow.js'
 import { t as tr } from '@/i18n'
 // Consistency between the text of an instruction and its fields (program editor).
 // Documented in docs/program-editor-rules.md ("Instruction text").
@@ -41,12 +42,13 @@ const OPER = {
   shuffle: { INT: 'SHUFFLE', FLOAT: 'SHUFFLE' },
   permute: { INT: 'PERMUTE', FLOAT: 'PERMUTE' },
   test:    { INT: 'LOGIC',   FLOAT: null },
+  set:     { INT: 'ARITH',   FLOAT: 'ADD' },     // x = 1, x = y (programs with labels)
 }
 // Data type imposed by the operation itself
 // (a comparison gives an INT condition, but compares data of any type: FLOAT data -> FLOAT.CMP)
 const OP_KIND = { div: 'FLOAT', fma: 'FLOAT', sqrt: 'FLOAT', logic: 'INT', shift: 'INT', test: 'INT' }
 const OP_TEXT = { div: '/', fma: 'a*b + c', sqrt: 'sqrt', logic: 'logic operation', shift: 'shift',
-                  cmp: 'comparison', cvt: 'conversion', shuffle: 'shuffle', permute: 'permute', test: 'mask test', mask: 'mask of a masked store', index: 'memory index', counter: 'loop counter', condition: 'branch condition',
+                  cmp: 'comparison', cvt: 'conversion', shuffle: 'shuffle', permute: 'permute', test: 'mask test', set: 'constant with decimals', mask: 'mask of a masked store', index: 'memory index', counter: 'loop counter', condition: 'branch condition',
                   size: 'array size in a backward index' }
 
 export const FIELD_LABELS = { type: 'Type', oper: 'Oper', size: 'Size', destin: 'Destin', source1: 'Source1',
@@ -192,11 +194,17 @@ function parseOperand(tokens, i) {
 }
 
 // Parses the text of an instruction. Returns { ok: true, p } or { ok: false, reason, empty }
-export function parseInstruction(text) {
+// moves: x = 1 and x = y are instructions (programs with labels, which have code outside the loops)
+export function parseInstruction(text, { moves = false } = {}) {
   let tokens = tokenize(text)
   if (tokens && !tokens.length) return { ok: false, empty: true, reason: 'empty text' }
   try {
     if (!tokens) fail(tr('unexpected characters'))
+    const g = goTo(text)
+    if (g) {                                  // a branch of a program with labels (controlFlow.js)
+      if (g.cond !== null && !/^[A-Za-z_]\w*$/.test(g.cond)) fail(tr('the condition of a branch is a variable'))
+      return { ok: true, p: { kind: 'goto', cond: g.cond, L: 1, regs: [] } }
+    }
     if (tokens[0]?.v === 'if') {
       if (tokens.length === 4 && tokens[1].t === 'id' && tokens[2].v === 'go' && tokens[3].v === 'back')
         return { ok: true, p: { kind: 'branch', cond: tokens[1].v, L: 1, regs: [] } }
@@ -289,6 +297,7 @@ export function parseInstruction(text) {
     else if (convert) { op = 'cvt'; terms = operands }
     else if (shuffle) { op = shuffle; terms = operands }
     else if (test) { op = 'test'; terms = operands }
+    else if (!ops.length && moves) { op = 'set'; terms = operands }
     else if (!ops.length) fail(operands[0].k === 'num' ? 'RVCAT has no instruction to set a constant'
                                                         : 'copy: RVCAT has no move instruction')
     else if (ops.length === 1) { op = BINARY[ops[0]]; terms = operands }
@@ -322,9 +331,10 @@ const constantNumber = (v) => (norm(v) === '' ? 0 : Number(norm(v)))
 export function analyzeProgramText(list, declarations = [], { ignoreFieldsOf = null } = {}) {
   const instrs = Array.isArray(list) ? list : []
   const last   = instrs.length - 1
+  const labels = hasLabels(instrs)
   const rows   = instrs.map((inst, index) => {
-    if (index === last && inst?.type === 'BRANCH') return { ok: true, p: { kind: 'branch', cond: inst.source1, L: 1, regs: [] } }
-    return parseInstruction(inst?.text)
+    if (index === last && inst?.type === 'BRANCH' && !labels) return { ok: true, p: { kind: 'branch', cond: inst.source1, L: 1, regs: [] } }
+    return parseInstruction(inst?.text, { moves: labels })
   })
 
   // Variables, roles and classes (union-find)
@@ -351,7 +361,10 @@ export function analyzeProgramText(list, declarations = [], { ignoreFieldsOf = n
         Number.isInteger(Number(p.constant)) && p.constant !== '')
       steps.set(p.dest, [...(steps.get(p.dest) ?? []), Number(p.constant)])
   })
-  const stepOf = (v) => (steps.get(v)?.length === 1 ? steps.get(v)[0] : null)
+  // (with labels, the accesses have no stride: they follow the values of the indexes)
+  const stepOf = (v) => (!labels && steps.get(v)?.length === 1 ? steps.get(v)[0] : null)
+  const isCounter = (p) => p.symbol === '+' && p.sources[0] === p.dest &&
+    (labels ? steps.has(p.dest) && !/[.eE]/.test(p.constant) : stepOf(p.dest) !== null)
 
   rows.forEach((r, index) => {
     if (!r.ok) return
@@ -360,7 +373,8 @@ export function analyzeProgramText(list, declarations = [], { ignoreFieldsOf = n
       const v = variable(reg.name, index)
       if (!reg.cvt && reg.lo === 0) v?.lanes.add(reg.L)     // conversions use halves of registers
     }
-    if (p.kind === 'branch' || p.kind === 'cbranch') { variable(p.cond, index, 'condition'); strong(p.cond, 'INT', index, 'condition'); return }
+    if (p.kind === 'goto' && p.cond === null) return
+    if (p.kind === 'branch' || p.kind === 'cbranch' || p.kind === 'goto') { variable(p.cond, index, 'condition'); strong(p.cond, 'INT', index, 'condition'); return }
     if (p.kind === 'load' || p.kind === 'store') {
       const data = p.kind === 'load' ? p.dest : p.value
       const dv = variable(data, index, 'data')
@@ -389,7 +403,8 @@ export function analyzeProgramText(list, declarations = [], { ignoreFieldsOf = n
     } else {
       p.sources.forEach(s => union(s, p.dest))
       if (OP_KIND[p.op]) strong(p.dest, OP_KIND[p.op], index, p.op)
-      if (stepOf(p.dest) !== null && p.sources[0] === p.dest && p.symbol === '+') {
+      if (p.op === 'set' && /[.eE]/.test(p.constant)) strong(p.dest, 'FLOAT', index, 'set')
+      if (isCounter(p)) {
         vars.get(p.dest).roles.add('counter'); strong(p.dest, 'INT', index, 'counter')
       }
     }
@@ -467,7 +482,7 @@ export function analyzeProgramText(list, declarations = [], { ignoreFieldsOf = n
   const written = (v) => !!vars.get(v)?.written
   const derived = rows.map((r, index) => (r.ok && r.p.kind !== 'branch' ? deriveFields(r.p, instrs[index], classOf, stepOf, written) : null))
   rows.forEach((r, index) => {
-    if (index === last) return
+    if (index === last && !labels) return
     if (!r.ok) {
       if (!r.empty) infos.push({ code: 'T1', index, message: tr('Text not analyzed ({reason}): its fields are not checked.', { reason: r.reason }) })
       return
@@ -497,6 +512,9 @@ const show = (v) => (norm(v) === '' ? '(empty)' : `"${norm(v)}"`)
 
 function deriveFields(p, inst, classOf, stepOf, written = () => true) {
   const vec = p.L > 1
+  if (p.kind === 'goto')
+    return { type: 'BRANCH', oper: '', size: '', destin: '', source1: p.cond ?? '', source2: '', source3: '',
+             constant: '', stride: null, lanes: 1 }
   if (p.kind === 'cbranch')
     return { type: 'BRANCH', oper: '', size: '', destin: '', source1: p.cond, source2: '', source3: '',
              constant: String(p.skip), stride: null, lanes: 1 }

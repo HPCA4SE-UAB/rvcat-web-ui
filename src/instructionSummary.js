@@ -1,5 +1,6 @@
 // Short description (10 to 30 words) of an instruction of the simulated program, as the simulator
 // executes it: the element of memory and how it advances, operands, latency and ports, branches.
+import { END, flowOf, goTo, hasLabels } from './controlFlow.js'
 import { isConditionalBranch, skipCount } from './branches.js'
 import { t } from '@/i18n'
 
@@ -61,6 +62,17 @@ export function instructionSummary(list, index, { executable = false, after = fa
   const exec  = lat === null ? '' : ' ' + t('Latency {cycles}', { cycles: pl(lat, '1 cycle', '{n} cycles') }) + `${ports ? `, ${ports}` : ''}.`
   const L     = Number(inst.lanes) || 1
 
+  const labels = hasLabels(list)
+  if (inst.type === 'BRANCH' && labels) {
+    const flow = flowOf(list), { to, label, always } = { ...flow.rows[index], label: goTo(inst.text)?.label ?? '?' }
+    const place = label === END ? t('the end of the program') : t('instruction {i} ({label})', { i: to ?? '?', label })
+    const what = always ? t('Goes always to {place}.', { place })
+                        : t('Conditional branch: goes to {place} if {c} is true, which depends on the data; predicted by a 2-bit counter.', { place, c: inst.source1 || '?' })
+    if (to === null || to > index) return what + exec
+    const S = Number(inst.stride) || 0
+    return `${what} ${t('It closes a loop.')} ` + (S ? t('It counts {ops} each time it is executed.', { ops: pl(S, '1 algorithmic operation', '{n} algorithmic operations') })
+                                                  : t('It counts no algorithmic operations.')) + exec
+  }
   if (inst.type === 'BRANCH') {
     if (index === list.length - 1 && after)
       return t('Branch of the outer loop: the next repetition of the loop starts while {c} is true.', { c: inst.source1 || 'c' }) + exec
@@ -100,9 +112,10 @@ export function instructionSummary(list, index, { executable = false, after = fa
     const elements = (n) => pl(Math.abs(n), '1 element', '{n} elements')
     // with stride 0, an index that the loop computes depends on the data (e.g. p = NEXT[p])
     const indexes = (inst.oper === 'STORE' ? [inst.source3] : [inst.source1, inst.source3]).filter(Boolean)
-    const byData  = executable && s === 0 && indexes.some(v => list.some(i => i.destin === v))
+    const byData  = executable && (labels ? indexes.length > 0 : s === 0 && indexes.some(v => list.some(i => i.destin === v)))
     const perRep  = Number(repStrides?.[inst.source2]) || 0
-    const where = byData  ? t('The element depends on the data, through {v}: it has no fixed stride.', { v: indexes.join(', ') })
+    const where = labels  ? (byData ? t('The element is given by the value of {v}.', { v: indexes.join(', ') }) : '')
+                : byData  ? t('The element depends on the data, through {v}: it has no fixed stride.', { v: indexes.join(', ') })
                 : after   ? (perRep ? t('It starts at element {c} and advances {elements} per repetition.', { c, elements: elements(perRep) })
                                     : t('It is the same element in every repetition.'))
                 : s === 0 ? t(L > 1 ? 'They are the same elements in every iteration.' : 'It is the same element in every iteration.')

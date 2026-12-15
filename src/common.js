@@ -1,4 +1,5 @@
 
+import { hasLabels, defaultOperations, flowErrors } from './controlFlow.js'
 import { t } from '@/i18n'
 import { sourceFieldErrors } from '@/programSource'
 
@@ -256,9 +257,11 @@ export function normalizeProgramDefaults(program) {
     return program
   }
 
+  const labels = hasLabels(program.instruction_list)
+  const operations = labels ? defaultOperations(program.instruction_list) : []
   return {
     ...program,
-    instruction_list: program.instruction_list.map(instruction => {
+    instruction_list: program.instruction_list.map((instruction, index) => {
       if (!instruction || typeof instruction !== 'object' || Array.isArray(instruction)) {
         return instruction
       }
@@ -267,7 +270,7 @@ export function normalizeProgramDefaults(program) {
       const isMemory = instruction.type === 'MEM' || instruction.type === 'VMEM'
       if ((isMemory || instruction.type === 'BRANCH') &&
           (normalized.stride === undefined || normalized.stride === null)) {
-        normalized.stride = 1
+        normalized.stride = labels ? (isMemory ? 0 : operations[index]) : 1
       }
       if (isMemory && (normalized.lanes === undefined || normalized.lanes === null)) {
         normalized.lanes = 1
@@ -334,7 +337,14 @@ export function validateProgram(program, options = {}) {
     return errors
   }
 
-  const textFields = ['text', 'destin', 'source1', 'source2', 'source3', 'constant']
+  const textFields = ['text', 'destin', 'source1', 'source2', 'source3', 'constant', 'label']
+  const labels = hasLabels(program.instruction_list)
+  if (labels) {
+    for (const { index, message } of flowErrors(program.instruction_list)) addError(t('Instruction {1}: ', { 1: index + 1 }) + message)
+    if (!isExecutable(program)) addError(t('A program with labels needs the initial data of its variables and arrays (data).'))
+    if ((Number(program.rep) || 1) > 1 || program.epilogue?.length)
+      addError(t('A program with labels has no repetitions (Rep) and no block after them: write the outer loop.'))
+  }
   const branches = []
 
   program.instruction_list.forEach((instruction, index) => {
@@ -364,7 +374,7 @@ export function validateProgram(program, options = {}) {
     const operations = instructionOperations[instruction.type]
     if (instruction.type === 'BRANCH') {
       branches.push(index)
-      if (index < program.instruction_list.length - 1) {    // conditional branch "if c skip k"
+      if (!labels && index < program.instruction_list.length - 1) {    // conditional branch "if c skip k"
         const n = program.instruction_list.length
         const k = Number(String(instruction.constant ?? '').trim() || 1)
         if (!Number.isInteger(k) || k < 1 || index + k > n - 2)
@@ -396,7 +406,7 @@ export function validateProgram(program, options = {}) {
     if (!Number.isSafeInteger(stride)) {
       addInstructionError(t('stride must be a safe integer.'))
     } else if (instruction.type === 'BRANCH' &&
-               (stride <= 0 || stride > MAX_LOGICAL_ELEMENT_COUNT)) {
+               (stride < (labels ? 0 : 1) || stride > MAX_LOGICAL_ELEMENT_COUNT)) {
       addInstructionError(
         t('BRANCH stride must be between 1 and {1}.', { 1: MAX_LOGICAL_ELEMENT_COUNT })
       )
@@ -443,7 +453,9 @@ export function validateProgram(program, options = {}) {
 
   // the loop branch is the final instruction; other BRANCH instructions are conditional ("if c skip k")
   const finalIsBranch = program.instruction_list.at(-1)?.type === 'BRANCH'
-  if (!branches.length) {
+  if (labels) {
+    // (any instruction can be the last one)
+  } else if (!branches.length) {
     addError(t('Program must contain a BRANCH instruction.'))
   } else if (!finalIsBranch) {
     addError(t('The BRANCH instruction must be the final instruction.'))
@@ -459,7 +471,7 @@ export function validateProgram(program, options = {}) {
       addError(
         t('Logical element count must be between 1 and {1}.', { 1: MAX_LOGICAL_ELEMENT_COUNT })
       )
-    } else if (finalIsBranch) {
+    } else if (finalIsBranch && !labels) {
       const branch = program.instruction_list.at(-1)
       const loopStride = branch.stride === undefined ? 1 : branch.stride
       if (Number.isSafeInteger(loopStride) && loopStride > 0) {
@@ -543,6 +555,7 @@ export function getUnsupportedInstructions(process) {
 
 export function getLogicalElementCount(instructionList, loopIterations) {
   let loopStride = 1
+  if (hasLabels(instructionList)) return loopIterations
   for (const instruction of instructionList) {
     if (instruction.type === 'BRANCH' && instruction.stride !== 1) {
       loopStride = instruction.stride ?? 1

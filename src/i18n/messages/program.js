@@ -1,5 +1,16 @@
 // Translations: program (generated from the review texts; English text = key)
 export default {
+  "the end of the program": { es: "el final del programa", ca: "el final del programa" },
+  "instruction {i} ({label})": { es: "la instrucción {i} ({label})", ca: "la instrucció {i} ({label})" },
+  "Goes always to {place}.": { es: "Va siempre a {place}.", ca: "Va sempre a {place}." },
+  "Conditional branch: goes to {place} if {c} is true, which depends on the data; predicted by a 2-bit counter.": { es: "Salto condicional: va a {place} si {c} es cierto, lo que depende de los datos; lo predice un contador de 2 bits.", ca: "Salt condicional: va a {place} si {c} és cert, cosa que depèn de les dades; el prediu un comptador de 2 bits." },
+  "It closes a loop.": { es: "Cierra un bucle.", ca: "Tanca un bucle." },
+  "It counts {ops} each time it is executed.": { es: "Cuenta {ops} cada vez que se ejecuta.", ca: "Compta {ops} cada vegada que s'executa." },
+  "It counts no algorithmic operations.": { es: "No cuenta operaciones algorítmicas.", ca: "No compta operacions algorítmiques." },
+  "The element is given by the value of {v}.": { es: "El elemento lo da el valor de {v}.", ca: "L'element el dóna el valor de {v}." },
+  "Unfold the loop": { es: "Desplegar el bucle", ca: "Desplegar el bucle" },
+  "Fold the loop (only in this table: the simulation is the same)": { es: "Plegar el bucle (solo en esta tabla: la simulación es la misma)", ca: "Plegar el bucle (només en aquesta taula: la simulació és la mateixa)" },
+  "(end of the program)": { es: "(fin del programa)", ca: "(fi del programa)" },
   "the element probed {later} if the key goes {path}": { es: "el elemento consultado {later} si la clave va a {path}", ca: "l'element consultat {later} si la clau va a {path}" },
   "1 iteration later": { es: "1 iteración después", ca: "1 iteració després" },
   "{n} iterations later": { es: "{n} iteraciones después", ca: "{n} iteracions després" },

@@ -5,6 +5,7 @@
   import { t } from '@/i18n'
   import { computed, reactive, ref, watch } from 'vue'
   import { formatValue } from '@/values'
+  import { hasLabels } from '@/controlFlow'
   import { decodeHistory, outcomeText } from '@/branchPrediction'
 
   const props = defineProps({
@@ -17,6 +18,7 @@
   try { Object.assign(options, JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '{}')) } catch { /* defaults */ }
   watch(options, () => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(options)) } catch { /* not saved */ } })
 
+  const labels = computed(() => hasLabels(props.instructions))
   const registers = computed(() => Object.entries(props.execution.registers ?? {})
     .map(([name, r]) => ({ name, type: r.type, value: formatValue(r.value, r.type) })))
 
@@ -60,7 +62,8 @@
             :title="t('The values computed by the program (an executable program: its data are real)')">
       {{ options.open ? '▾' : '▸' }} {{ t('Functional execution') }}
       <span class="exec-summary">
-        {{ t('{n} iterations', { n: execution.iterations?.toLocaleString('en-US') }) }} ·
+        <template v-if="!labels">{{ t('{n} iterations', { n: execution.iterations?.toLocaleString('en-US') }) }} ·</template>
+        <template v-else-if="execution.operations">{{ t('{n} algorithmic operations', { n: execution.operations.toLocaleString('en-US') }) }} ·</template>
         {{ t('{n} instructions', { n: execution.instructions?.toLocaleString('en-US') }) }}
       </span>
     </button>

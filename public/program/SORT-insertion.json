@@ -1,0 +1,304 @@
+{
+  "name": "SORT-insertion",
+  "description": "void sort(int A[], int N)\n{\n  for (int i=1; i<N; i++) {\n    int x = A[i], j = i-1;\n    while (j >= 0 && A[j] > x) {\n      A[j+1] = A[j];\n      j--;\n    }\n    A[j+1] = x;\n  }\n}",
+  "sourceNote": {
+    "en": "executable: insertion sort of N random values; an operation is an element moved",
+    "es": "ejecutable: ordenación por inserción de N valores aleatorios; una operación es un elemento desplazado",
+    "ca": "executable: ordenació per inserció de N valors aleatoris; una operació és un element desplaçat"
+  },
+  "compile": "",
+  "N": 40,
+  "vlen": null,
+  "rep": 1,
+  "repIndependent": true,
+  "repStrides": {},
+  "mapWidth": {},
+  "declarations": [
+    {
+      "name": "A",
+      "role": "array",
+      "type": "INT",
+      "size": "word"
+    },
+    {
+      "name": "x",
+      "role": "data",
+      "type": "INT",
+      "size": "word"
+    },
+    {
+      "name": "y",
+      "role": "data",
+      "type": "INT",
+      "size": "word"
+    },
+    {
+      "name": "i",
+      "role": "index",
+      "type": "INT",
+      "size": "word"
+    },
+    {
+      "name": "j",
+      "role": "index",
+      "type": "INT",
+      "size": "word"
+    },
+    {
+      "name": "N",
+      "role": "read-only",
+      "type": "INT",
+      "size": "word"
+    },
+    {
+      "name": "c",
+      "role": "condition",
+      "type": "INT",
+      "size": "word"
+    }
+  ],
+  "data": {
+    "seed": 3,
+    "arrays": {
+      "A": {
+        "length": "N",
+        "init": {
+          "kind": "random",
+          "min": 0,
+          "max": 99
+        }
+      }
+    },
+    "registers": {}
+  },
+  "instruction_list": [
+    {
+      "text": "i = 1",
+      "type": "INT",
+      "oper": "ARITH",
+      "size": "word",
+      "destin": "i",
+      "source1": "",
+      "source2": "",
+      "source3": "",
+      "constant": "1",
+      "stride": 1,
+      "lanes": 1,
+      "cLine": [
+        3
+      ]
+    },
+    {
+      "label": "Li",
+      "text": "x = A[i]",
+      "type": "MEM",
+      "oper": "LOAD",
+      "size": "word",
+      "destin": "x",
+      "source1": "i",
+      "source2": "A",
+      "source3": "",
+      "constant": "",
+      "stride": 0,
+      "lanes": 1,
+      "cLine": [
+        4
+      ]
+    },
+    {
+      "text": "j = i - 1",
+      "type": "INT",
+      "oper": "ARITH",
+      "size": "word",
+      "destin": "j",
+      "source1": "i",
+      "source2": "",
+      "source3": "",
+      "constant": "1",
+      "stride": 1,
+      "lanes": 1,
+      "cLine": [
+        4
+      ]
+    },
+    {
+      "label": "Lj",
+      "text": "y = A[j]",
+      "type": "MEM",
+      "oper": "LOAD",
+      "size": "word",
+      "destin": "y",
+      "source1": "j",
+      "source2": "A",
+      "source3": "",
+      "constant": "",
+      "stride": 0,
+      "lanes": 1,
+      "cLine": [
+        5
+      ]
+    },
+    {
+      "text": "c = y <= x",
+      "type": "INT",
+      "oper": "ARITH",
+      "size": "word",
+      "destin": "c",
+      "source1": "y",
+      "source2": "x",
+      "source3": "",
+      "constant": "",
+      "stride": 1,
+      "lanes": 1,
+      "cLine": [
+        5
+      ]
+    },
+    {
+      "text": "if c go to Put",
+      "type": "BRANCH",
+      "oper": "",
+      "size": "",
+      "destin": "",
+      "source1": "c",
+      "source2": "",
+      "source3": "",
+      "constant": "",
+      "stride": 0,
+      "lanes": 1,
+      "cLine": [
+        5
+      ]
+    },
+    {
+      "text": "A[j+1] = y",
+      "type": "MEM",
+      "oper": "STORE",
+      "size": "word",
+      "destin": "",
+      "source1": "y",
+      "source2": "A",
+      "source3": "j",
+      "constant": "1",
+      "stride": 0,
+      "lanes": 1,
+      "cLine": [
+        6
+      ]
+    },
+    {
+      "text": "j = j - 1",
+      "type": "INT",
+      "oper": "ARITH",
+      "size": "word",
+      "destin": "j",
+      "source1": "j",
+      "source2": "",
+      "source3": "",
+      "constant": "1",
+      "stride": 1,
+      "lanes": 1,
+      "cLine": [
+        7
+      ]
+    },
+    {
+      "text": "c = j >= 0",
+      "type": "INT",
+      "oper": "ARITH",
+      "size": "word",
+      "destin": "c",
+      "source1": "j",
+      "source2": "",
+      "source3": "",
+      "constant": "0",
+      "stride": 1,
+      "lanes": 1,
+      "cLine": [
+        5
+      ]
+    },
+    {
+      "text": "if c go to Lj",
+      "type": "BRANCH",
+      "oper": "",
+      "size": "",
+      "destin": "",
+      "source1": "c",
+      "source2": "",
+      "source3": "",
+      "constant": "",
+      "stride": 1,
+      "lanes": 1,
+      "cLine": [
+        5
+      ]
+    },
+    {
+      "label": "Put",
+      "text": "A[j+1] = x",
+      "type": "MEM",
+      "oper": "STORE",
+      "size": "word",
+      "destin": "",
+      "source1": "x",
+      "source2": "A",
+      "source3": "j",
+      "constant": "1",
+      "stride": 0,
+      "lanes": 1,
+      "cLine": [
+        9
+      ]
+    },
+    {
+      "text": "i = i + 1",
+      "type": "INT",
+      "oper": "ARITH",
+      "size": "word",
+      "destin": "i",
+      "source1": "i",
+      "source2": "",
+      "source3": "",
+      "constant": "1",
+      "stride": 1,
+      "lanes": 1,
+      "cLine": [
+        3
+      ]
+    },
+    {
+      "text": "c = i < N",
+      "type": "INT",
+      "oper": "ARITH",
+      "size": "word",
+      "destin": "c",
+      "source1": "i",
+      "source2": "N",
+      "source3": "",
+      "constant": "",
+      "stride": 1,
+      "lanes": 1,
+      "cLine": [
+        3
+      ]
+    },
+    {
+      "text": "if c go to Li",
+      "type": "BRANCH",
+      "oper": "",
+      "size": "",
+      "destin": "",
+      "source1": "c",
+      "source2": "",
+      "source3": "",
+      "constant": "",
+      "stride": 0,
+      "lanes": 1,
+      "cLine": [
+        3
+      ]
+    }
+  ],
+  "epilogue": []
+}

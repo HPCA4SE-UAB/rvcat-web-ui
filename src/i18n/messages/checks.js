@@ -99,6 +99,7 @@ export default {
   "comparison": { es: "comparación", ca: "comparació" },
   "conversion": { es: "conversión", ca: "conversió" },
   "mask test": { es: "prueba de máscara", ca: "prova de màscara" },
+  "constant with decimals": { es: "constante con decimales", ca: "constant amb decimals" },
   "mask of a masked store": { es: "máscara de un store enmascarado", ca: "màscara d'un store emmascarat" },
   "memory index": { es: "índice de memoria", ca: "índex de memòria" },
   "loop counter": { es: "contador del bucle", ca: "comptador del bucle" },
