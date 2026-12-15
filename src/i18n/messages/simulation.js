@@ -1,5 +1,16 @@
 // Translations: simulation (generated from the review texts; English text = key)
 export default {
+  "counter {c}: predicts taken": { es: "contador {c}: predice que se toma", ca: "comptador {c}: prediu que es pren" },
+  "counter {c}: predicts not taken": { es: "contador {c}: predice que no se toma", ca: "comptador {c}: prediu que no es pren" },
+  "taken": { es: "se toma", ca: "es pren" },
+  "not taken": { es: "no se toma", ca: "no es pren" },
+  "correct": { es: "acierto", ca: "encert" },
+  "WRONG": { es: "FALLO", ca: "ERROR" },
+  "the counter goes to {c}": { es: "el contador pasa a {c}", ca: "el comptador passa a {c}" },
+  "Predictor:": { es: "Predictor:", ca: "Predictor:" },
+  "mispredicted": { es: "mal predicho", ca: "mal predit" },
+  "mispredicted {m} ({p}%)": { es: "mal predicho {m} ({p}%)", ca: "mal predit {m} ({p}%)" },
+  "one box for each execution; point at it to see the 2-bit counter": { es: "una casilla por ejecución; señálala para ver el contador de 2 bits", ca: "una casella per execució; assenyala-la per veure el comptador de 2 bits" },
   "The values computed by the program (an executable program: its data are real)": { es: "Los valores que calcula el programa (un programa ejecutable: sus datos son reales)", ca: "Els valors que calcula el programa (un programa executable: les seves dades són reals)" },
   "Functional execution": { es: "Ejecución funcional", ca: "Execució funcional" },
   "Each named variable is a register of the processor: its value at the end of the loop": { es: "Cada variable con nombre es un registro del procesador: su valor al final del bucle", ca: "Cada variable amb nom és un registre del processador: el seu valor al final del bucle" },

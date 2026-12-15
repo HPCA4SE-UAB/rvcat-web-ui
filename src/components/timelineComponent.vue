@@ -12,6 +12,7 @@
     repetitionFields, executionFields
   } from '@/common'
   import { readsText, resultText, stepText } from '@/values'
+  import { predictionText, outcomeText } from '@/branchPrediction'
   import {
     computeCriticalCycles,
     computeCriticalSteps,
@@ -3018,10 +3019,14 @@
   const rowReads  = (row) => readsText(valuesOf(row), valueTypes()[0])
   const rowResult = (row) => resultText(valuesOf(row), ...valueTypes(), branchTexts())
   const rowValues = (row) => stepText(valuesOf(row), ...valueTypes(), branchTexts())
+  // The 2-bit counter that predicted the branch of a row: [counter, taken] (null: not a branch predicted by it)
+  const predictionOf = (row) => timeline.value?.instructions?.[row]?.[7]?.prediction ?? null
   // the ones of a cell, for the status line: what it reads when it starts to execute, its result when it
-  // is written, and both in the first column
+  // is written, and both in the first column (a branch: its prediction, made before the dispatch, in D)
   function cellValues(cell) {
-    if (cell.colIdx < 0) return rowValues(cell.rowIdx)
+    const prediction = predictionOf(cell.rowIdx)
+    if (prediction && cell.char === 'D') return predictionText(prediction[0])
+    if (cell.colIdx < 0) return [rowValues(cell.rowIdx), prediction ? outcomeText(...prediction) : ''].filter(Boolean).join(STATUS_SEPARATOR)
     if (cell.char === 'E' && execCycleOf(cell) === 1) return rowReads(cell.rowIdx)
     return cell.char === 'W' ? rowResult(cell.rowIdx) : ''
   }
@@ -3168,6 +3173,8 @@
     const lines = []
     const values = rowValues(cell.rowIdx)
     if (values) lines.push([{ text: t('Values:') + ' ', kind: 'perf' }, { text: values, kind: 'instr' }])
+    const prediction = predictionOf(cell.rowIdx)
+    if (prediction) lines.push([{ text: t('Predictor:') + ' ', kind: 'perf' }, { text: outcomeText(...prediction), kind: 'instr' }])
     const d = cell.waitDetail
     if (cell.char === '.' && d?.reason === 'data')
       for (const r of new Set(d.dependencies ?? []))
