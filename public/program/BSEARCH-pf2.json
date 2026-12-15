@@ -61,6 +61,12 @@
       "role": "condition",
       "type": "INT",
       "size": "word"
+    },
+    {
+      "name": "b_new",
+      "role": "data",
+      "type": "INT",
+      "size": "word"
     }
   ],
   "data": null,
@@ -173,14 +179,26 @@
       "cLine": 12
     },
     {
-      "text": "b = lt ? b+h : b",
+      "text": "b_new = b+h",
+      "type": "INT",
+      "oper": "ARITH",
+      "size": "word",
+      "destin": "b_new",
+      "source1": "b",
+      "source2": "h",
+      "source3": "",
+      "constant": "",
+      "cLine": 12
+    },
+    {
+      "text": "b = lt ? b_new : b",
       "type": "INT",
       "oper": "ARITH",
       "size": "word",
       "destin": "b",
       "source1": "lt",
-      "source2": "b",
-      "source3": "h",
+      "source2": "b_new",
+      "source3": "b",
       "constant": "",
       "cLine": 12
     },
