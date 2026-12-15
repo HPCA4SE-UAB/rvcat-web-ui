@@ -1,6 +1,6 @@
 {
   "name": "GATHER-data",
-  "description": "double gather ( double A[], int B[], int N ) {\n  double s = 0.0;\n  for ( int i = 0; i != N; i++ )\n    s = s + A[B[i]];\n  return s;\n}",
+  "description": "double gather ( double A[], int B[],\n                int N ) {\n  double s = 0.0;\n  for ( int i = 0; i != N; i++ )\n    s = s + A[B[i]];\n  return s;\n}",
   "sourceNote": {
     "en": "executable: B has random indexes of A, which has 8N elements",
     "es": "ejecutable: B tiene índices aleatorios de A, que tiene 8N elementos",
@@ -89,7 +89,7 @@
   "instruction_list": [
     {
       "text": "j = B[i]",
-      "cLine": 4,
+      "cLine": 5,
       "type": "MEM",
       "oper": "LOAD",
       "size": "word",
@@ -103,7 +103,7 @@
     },
     {
       "text": "x = A[j]",
-      "cLine": 4,
+      "cLine": 5,
       "type": "MEM",
       "oper": "LOAD",
       "size": "long",
@@ -117,7 +117,7 @@
     },
     {
       "text": "s = s + x",
-      "cLine": 4,
+      "cLine": 5,
       "type": "FLOAT",
       "oper": "ADD",
       "size": "double",
@@ -129,7 +129,7 @@
     },
     {
       "text": "i = i + 1",
-      "cLine": 3,
+      "cLine": 4,
       "type": "INT",
       "oper": "ARITH",
       "size": "word",
@@ -141,7 +141,7 @@
     },
     {
       "text": "c = i != N",
-      "cLine": 3,
+      "cLine": 4,
       "type": "INT",
       "oper": "ARITH",
       "size": "word",
@@ -153,7 +153,7 @@
     },
     {
       "text": "if c go back",
-      "cLine": 3,
+      "cLine": 4,
       "type": "BRANCH",
       "oper": "",
       "size": "",

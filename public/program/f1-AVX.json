@@ -1,6 +1,6 @@
 {
   "name": "f1-AVX",
-  "description": "void f1( float A[], float B[], float C[], int X, float L)\n{\n  for (int x=0; x<X; x++) {\n    if ( A[x] < B[x] )\n      C[x] = A[x];\n  }\n}",
+  "description": "void f1( float A[], float B[],\n         float C[], int X, float L)\n{\n  for (int x=0; x<X; x++) {\n    if ( A[x] < B[x] )\n      C[x] = A[x];\n  }\n}",
   "sourceNote": {
     "en": "vectorized by the compiler with 8 lanes (AVX2, -march=native): vcmpltps gives a mask, and vptest + je skip the masked store (vmaskmovps) when no element satisfies the condition",
     "es": "vectorizado por el compilador con 8 carriles (AVX2, -march=native): vcmpltps da una máscara, y vptest + je se saltan el STORE con máscara (vmaskmovps) cuando ningún elemento cumple la condición",

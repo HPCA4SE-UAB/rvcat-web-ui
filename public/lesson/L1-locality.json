@@ -10,7 +10,7 @@
     "es": "<p>Los accesos de cinco programas a la cache, uno a uno y sin tiempo: fallos en frío y de capacidad, localidad espacial y temporal, strides, y una matriz guardada por filas o por columnas.</p>",
     "ca": "<p>Els accessos de cinc programes a la cache, un a un i sense temps: fallades en fred i de capacitat, localitat espacial i temporal, strides, i una matriu desada per files o per columnes.</p>"
   },
-  "version": 19,
+  "version": 20,
   "programs": [
     {
       "name": "Base",
@@ -413,7 +413,7 @@
     },
     {
       "name": "MV-rows",
-      "description": "// A: 8×8 floats stored by rows\nvoid mv(float A[8][8], float X[8], float Y[8])\n{\n  for (int i=0; i<8; i++) {   // outer loop: Rep = 8 in RVCAT\n    float s = 0;\n    for (int j=0; j<8; j++)\n      s = s + A[i][j] * X[j];\n    Y[i] = s;\n  }\n}",
+      "description": "// A: 8×8 floats stored by rows\nvoid mv(float A[8][8], float X[8],\n        float Y[8])\n{\n  // outer loop: Rep = 8 in RVCAT\n  for (int i=0; i<8; i++) {\n    float s = 0;\n    for (int j=0; j<8; j++)\n      s = s + A[i][j] * X[j];\n    Y[i] = s;\n  }\n}",
       "sourceNote": {
         "en": "A stored by rows: the inner loop walks along a row (contiguous elements)",
         "es": "A guardada por filas: el bucle interno recorre una fila (elementos contiguos)",
@@ -507,7 +507,7 @@
           "constant": "",
           "stride": 1,
           "lanes": 1,
-          "cLine": 7
+          "cLine": 9
         },
         {
           "text": "x = X[j]",
@@ -521,7 +521,7 @@
           "constant": "",
           "stride": 1,
           "lanes": 1,
-          "cLine": 7
+          "cLine": 9
         },
         {
           "text": "s = s + a*x",
@@ -533,7 +533,7 @@
           "source2": "x",
           "source3": "s",
           "constant": "",
-          "cLine": 7
+          "cLine": 9
         },
         {
           "text": "j = j + 1",
@@ -545,7 +545,7 @@
           "source2": "",
           "source3": "",
           "constant": "1",
-          "cLine": 6
+          "cLine": 8
         },
         {
           "text": "c = j != N",
@@ -557,7 +557,7 @@
           "source2": "N",
           "source3": "",
           "constant": "",
-          "cLine": 6
+          "cLine": 8
         },
         {
           "text": "if c go back",
@@ -570,7 +570,7 @@
           "source3": "",
           "constant": "",
           "stride": 1,
-          "cLine": 6
+          "cLine": 8
         }
       ],
       "epilogue": [
@@ -586,7 +586,7 @@
           "constant": "",
           "stride": 0,
           "lanes": 1,
-          "cLine": 8
+          "cLine": 10
         },
         {
           "text": "j = 0",
@@ -598,7 +598,7 @@
           "source2": "",
           "source3": "",
           "constant": "0",
-          "cLine": 6
+          "cLine": 8
         },
         {
           "text": "i = i + 1",
@@ -610,7 +610,7 @@
           "source2": "",
           "source3": "",
           "constant": "1",
-          "cLine": 4
+          "cLine": 6
         },
         {
           "text": "c = i != N",
@@ -622,7 +622,7 @@
           "source2": "N",
           "source3": "",
           "constant": "",
-          "cLine": 4
+          "cLine": 6
         },
         {
           "text": "if c go back",
@@ -635,13 +635,13 @@
           "source3": "",
           "constant": "",
           "stride": 1,
-          "cLine": 4
+          "cLine": 6
         }
       ]
     },
     {
       "name": "MV-cols",
-      "description": "// A: 8×8 floats stored by columns: A[j][i] is the element (i, j)\nvoid mv(float A[8][8], float X[8], float Y[8])\n{\n  for (int i=0; i<8; i++) {   // outer loop: Rep = 8 in RVCAT\n    float s = 0;\n    for (int j=0; j<8; j++)\n      s = s + A[j][i] * X[j];\n    Y[i] = s;\n  }\n}",
+      "description": "// A: 8×8 floats stored by columns:\n// A[j][i] is the element (i, j)\nvoid mv(float A[8][8], float X[8],\n        float Y[8])\n{\n  // outer loop: Rep = 8 in RVCAT\n  for (int i=0; i<8; i++) {\n    float s = 0;\n    for (int j=0; j<8; j++)\n      s = s + A[j][i] * X[j];\n    Y[i] = s;\n  }\n}",
       "sourceNote": {
         "en": "A stored by columns: the inner loop jumps 8 elements at each access",
         "es": "A guardada por columnas: el bucle interno salta 8 elementos en cada acceso",
@@ -735,7 +735,7 @@
           "constant": "",
           "stride": 8,
           "lanes": 1,
-          "cLine": 7
+          "cLine": 10
         },
         {
           "text": "x = X[j]",
@@ -749,7 +749,7 @@
           "constant": "",
           "stride": 1,
           "lanes": 1,
-          "cLine": 7
+          "cLine": 10
         },
         {
           "text": "s = s + a*x",
@@ -761,7 +761,7 @@
           "source2": "x",
           "source3": "s",
           "constant": "",
-          "cLine": 7
+          "cLine": 10
         },
         {
           "text": "j = j + 1",
@@ -773,7 +773,7 @@
           "source2": "",
           "source3": "",
           "constant": "1",
-          "cLine": 6
+          "cLine": 9
         },
         {
           "text": "c = j != N",
@@ -785,7 +785,7 @@
           "source2": "N",
           "source3": "",
           "constant": "",
-          "cLine": 6
+          "cLine": 9
         },
         {
           "text": "if c go back",
@@ -798,7 +798,7 @@
           "source3": "",
           "constant": "",
           "stride": 1,
-          "cLine": 6
+          "cLine": 9
         }
       ],
       "epilogue": [
@@ -814,7 +814,7 @@
           "constant": "",
           "stride": 0,
           "lanes": 1,
-          "cLine": 8
+          "cLine": 11
         },
         {
           "text": "j = 0",
@@ -826,7 +826,7 @@
           "source2": "",
           "source3": "",
           "constant": "0",
-          "cLine": 6
+          "cLine": 9
         },
         {
           "text": "i = i + 1",
@@ -838,7 +838,7 @@
           "source2": "",
           "source3": "",
           "constant": "1",
-          "cLine": 4
+          "cLine": 7
         },
         {
           "text": "c = i != N",
@@ -850,7 +850,7 @@
           "source2": "N",
           "source3": "",
           "constant": "",
-          "cLine": 4
+          "cLine": 7
         },
         {
           "text": "if c go back",
@@ -863,7 +863,7 @@
           "source3": "",
           "constant": "",
           "stride": 1,
-          "cLine": 4
+          "cLine": 7
         }
       ]
     }

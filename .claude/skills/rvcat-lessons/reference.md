@@ -63,6 +63,7 @@ Common fields:
 | `explore` | `true`, `"required"`, `"auto"`: an Explore button hides the card; `exploreHint` *T*, `exploreActions`, `exploreEndActions`. |
 | `choices` | `[{ label, title, actions, reply }]`: buttons; one must be chosen. With `reply` *T* (a one-click prediction) the choice is final, its reply is shown after its actions, and then the `doneDescription` of the card. |
 | `contents` | `{ parts: [{ label, minutes, first, last }], end, endLabel }`: table of contents; each part's `last` card has `next: [the contents card]`. |
+| `guide` | `{ stops: [{ text, targets: [selectors], mark, link, pick, click }] }`: before the card appears, leads the eyes of the student over the simulator, stop by stop, with all the rest dark. `pick: { question, options: selector, right: k, replies: [...] }`: the student clicks the right element; `click: true` (last stop): the student clicks the target itself. Selectors: `#program-source .ps-line:nth-child(5)` (line 5 of the C code), `tr[data-instr="0"]` (instruction 0), `#run-simulation-button`. Example: card `base` of `L0-tour`. |
 | `demo` | `{ label, steps: [{do: actions|click|highlight|select|wait|waitPlay, ...}], after, required, caption }`: an animation; `caption: "bottom"` puts its captions at the bottom of the window. In a card with `choices`, its button appears after the choice. |
 | `chain` | `[1, 2, 4]`: instructions of a cyclic chain, marked in the Program panel. |
 | `graphWindow` | `top-right` / `bottom-left`: place of the dependence graph window. |

@@ -258,7 +258,7 @@ Examples that move data across blocks:
 
 The **Source code** section of the editor keeps the code (usually C) of the loop from which the program was generated, and how it was compiled. Fields of the program JSON:
 
-- `description`: the source code (a string; only the code, its lines are numbered from 1).
+- `description`: the source code (a string; only the code, its lines are numbered from 1). Keep them short, about 40 characters: the Program panel is narrow. After splitting a line, move the `cLine` of the instructions.
 - `sourceNote`: how the compiler turned it into this program, in one sentence (a string, or `{ "en", "es", "ca" }`; the editor only edits a string).
 - `compile`: the command that compiled it (e.g. `gcc -O3 -march=native sum.c`).
 - `cLine` in each instruction (also in the block after each repetition): the line, or list of lines, of the source code that it implements. Edited in the JSON file.

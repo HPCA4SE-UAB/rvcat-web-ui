@@ -1,6 +1,6 @@
 {
   "name": "LIST",
-  "description": "struct node { int next; int value; };   // next: index of the next node\nint sum ( int NEXT[], int V[] ) {\n  int p = 0, s = 0;\n  do {\n    p = NEXT[p];\n    s += V[p];\n  } while ( p != 0 );\n  return s;\n}",
+  "description": "struct node { int next; int value; };\n   // next: index of the next node\nint sum ( int NEXT[], int V[] ) {\n  int p = 0, s = 0;\n  do {\n    p = NEXT[p];\n    s += V[p];\n  } while ( p != 0 );\n  return s;\n}",
   "sourceNote": {
     "en": "executable: a linked list in random order (a single cycle through the N nodes); s = 0+1+...+(N-1)",
     "es": "ejecutable: una lista enlazada en orden aleatorio (un solo ciclo por los N nodos); s = 0+1+...+(N-1)",

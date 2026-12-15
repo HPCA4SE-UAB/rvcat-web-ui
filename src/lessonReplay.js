@@ -39,7 +39,7 @@ export function cardMarks(events) {
 
 // the elements where clicks are not repeated: the card and the bar of the lesson (the card events
 // and the answers replay them), and the bar of the replay
-export const NOT_REPEATED = ['.tutorial-overlay', '.question-overlay', '#lesson-bar', '#lesson-replay', '.la-overlay', '.lesson-overlay']
+export const NOT_REPEATED = ['.tutorial-overlay', '.tutorial-guide', '.question-overlay', '#lesson-bar', '#lesson-replay', '.la-overlay', '.lesson-overlay']
 export const NOT_REPEATED_IDS = new Set(['lesson-exit-button', 'lesson-log-button'])
 
 export const mmss = (ms) => { const s = Math.round(ms / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}` }

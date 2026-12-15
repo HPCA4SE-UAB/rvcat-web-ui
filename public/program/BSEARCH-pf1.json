@@ -1,6 +1,6 @@
 {
   "name": "BSEARCH-pf1",
-  "description": "int search ( int A[], int n, int key ) {\n  int b = 0;\n  while ( n > 1 ) {\n    int h = n / 2;\n    int t = A[b+h];\n    __builtin_prefetch(&A[b + h/2]);      // next probe if the key is in the lower half\n    __builtin_prefetch(&A[b + h + h/2]);  // next probe if it is in the upper half\n    b = (t < key) ? b+h : b;\n    n = n - h;\n  }\n  return b;\n}",
+  "description": "int search ( int A[], int n, int key ) {\n  int b = 0;\n  while ( n > 1 ) {\n    int h = n / 2;\n    int t = A[b+h];\n    // next probe, if in the lower half:\n    __builtin_prefetch(&A[b + h/2]);\n    // next probe, if in the upper half:\n    __builtin_prefetch(&A[b + h + h/2]);\n    b = (t < key) ? b+h : b;\n    n = n - h;\n  }\n  return b;\n}",
   "sourceNote": {
     "en": "2 software prefetches: the probes of the next iteration, one for each half (only one is right)",
     "es": "2 prefetches por software: las consultas de la iteración siguiente, una por cada mitad (solo una es la buena)",
@@ -107,7 +107,7 @@
       "access": "search",
       "ahead": 1,
       "path": "L",
-      "cLine": 6
+      "cLine": 7
     },
     {
       "text": "prefetch A[b+h+h/2]",
@@ -124,7 +124,7 @@
       "access": "search",
       "ahead": 1,
       "path": "R",
-      "cLine": 7
+      "cLine": 9
     },
     {
       "text": "lt = t < key",
@@ -136,7 +136,7 @@
       "source2": "key",
       "source3": "",
       "constant": "",
-      "cLine": 8
+      "cLine": 10
     },
     {
       "text": "b = lt ? b+h : b",
@@ -148,7 +148,7 @@
       "source2": "b",
       "source3": "h",
       "constant": "",
-      "cLine": 8
+      "cLine": 10
     },
     {
       "text": "n = n - h",
@@ -160,7 +160,7 @@
       "source2": "h",
       "source3": "",
       "constant": "",
-      "cLine": 9
+      "cLine": 11
     },
     {
       "text": "c = n > 1",

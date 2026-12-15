@@ -50,7 +50,7 @@ file says everything about the program, and nothing depends on what RVCAT had lo
 | Field | Content |
 |---|---|
 | `name` | required; letters, digits, `-` (the file is `NAME.json`) |
-| `description` | the C source, shown with the program (`""`: none) |
+| `description` | the C source, shown with the program (`""`: none). Lines of about 40 characters at most: the panel is narrow; put long comments in a line of their own, before the statement |
 | `sourceNote` | one line: how the source became this program (unrolled, vectorized, what the data are), a text or one per language (`""`: none) |
 | `compile` | the command that compiled it; do not invent it (`""`: unknown, or not compiled) |
 | `N` | size of the problem: the original loop does N operations (an integer ≥ 1). The user can change it in RVCAT. `null`: RVCAT keeps the N that it has. |

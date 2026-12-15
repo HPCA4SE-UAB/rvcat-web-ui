@@ -60,14 +60,49 @@ describe('vector masks and masked stores (f1-AVX)', () => {
 describe('instruction summaries (Program panel tooltips)', () => {
   const list = f1AVX.instruction_list.map(i => ({ ...i, latency: 3, ports: 0b110 }))
   it('describe memory accesses, operations and branches in a few words', () => {
-    expect(instructionSummary(list, 0)).toBe('Loads 8 words of A into a from element 0, advancing 8 elements per iteration. Latency 3 cycles, P1, P2.')
-    expect(instructionSummary(list, 5)).toMatch(/^Stores a \(8 words\) into C .* only lanes where m is true\./)
-    expect(instructionSummary(list, 2)).toMatch(/^VFLOAT\.CMP single on 8 lanes: m ← a, b\./)
+    expect(instructionSummary(list, 0)).toBe('Loads A[x:x+7] into a (8 words). It starts at element 0 and advances 8 elements per iteration. Latency 3 cycles, P1, P2.')
+    expect(instructionSummary(list, 5)).toMatch(/^Stores a into C\[x:x\+7\] \(8 words\), only lanes where m is true\./)
+    expect(instructionSummary(list, 2)).toMatch(/^Compares a with b: m is true if a < b \(VFLOAT\.CMP single on 8 lanes\)\./)
     expect(instructionSummary(list, 4)).toMatch(/^Conditional branch on t: skips the next 1 instruction with probability 0\.0039/)
     expect(instructionSummary(list, 8)).toMatch(/^Loop branch: .* 8 algorithmic operations per iteration\./)
     for (let i = 0; i < list.length; i++) {
       const words = instructionSummary(list, i).split(/\s+/).length
       expect({ i, words: words >= 8 && words <= 30 }).toEqual({ i, words: true })
     }
+  })
+  it('say what an executable program does: addresses and branches that depend on its data', () => {
+    const mem = (text, source1, source2, destin, stride) =>
+      ({ text, type: 'MEM', oper: 'LOAD', size: 'word', destin, source1, source2, source3: '', constant: '', stride, lanes: 1 })
+    const list = [mem('p = NEXT[p]', 'p', 'NEXT', 'p', 0), mem('v = V[p]', 'p', 'V', 'v', 0), mem('k = K[z]', 'z', 'K', 'k', 0),
+                  { text: 'if v skip 1', type: 'BRANCH', source1: 'v', constant: '1', prob: 0.5 }, mem('x = X[i]', 'i', 'X', 'x', 1),
+                  { text: 'if c go back', type: 'BRANCH', source1: 'c', stride: 1 }]
+    const say = (i, options) => instructionSummary(list, i, options)
+    const executable = { executable: true }
+    expect(say(0, executable)).toBe('Loads NEXT[p] into p (one word). The element depends on the data, through p: it has no fixed stride.')
+    expect(say(1, executable)).toContain('depends on the data, through p')
+    expect(say(2, executable)).toContain('the same element in every iteration')
+    expect(say(3, executable)).toMatch(/^Conditional branch: skips the next 1 instruction if v is true/)
+    expect(say(3)).toContain('with probability 0.5')
+    expect(say(4, executable)).toContain('starts at element 0 and advances 1 element per iteration')
+    expect(say(0)).toContain('the same element in every iteration')      // without data, the simulator does not move it
+  })
+  it('say the operation in words', () => {
+    const say = (text) => instructionSummary([{ text, type: 'INT', oper: 'ARITH', size: 'word' }, {}], 0).replace(' (INT.ARITH word).', '')
+    expect(say('c = p != 0')).toBe('Compares p with 0: c is true if p != 0')
+    expect(say('i = i + 1')).toBe('Adds 1 to i')
+    expect(say('j = j+1')).toBe('Adds 1 to j')
+    expect(say('n = n - h')).toBe('Subtracts h from n')
+    expect(say('s = s + a*x')).toBe('Multiplies a by x and adds s, all in one operation, and leaves the result in s')
+    expect(say('b = lt ? b+h : b')).toBe('If lt is true, it leaves b+h in b, and if not, b: a choice without a branch')
+    expect(say('h = n >> 1')).toBe('Shifts n 1 bit to the right (it divides by 2), and leaves the result in h')
+    expect(say('z = x & y')).toBe('Computes x & y, and leaves the result in z')
+    expect(say('j = 0')).toBe('Leaves 0 in j')
+    expect(instructionSummary([{ text: '?', type: 'INT', oper: 'ARITH', destin: 'a', source1: 'b' }, {}], 0)).toBe('INT.ARITH: a ← b.')
+  })
+  it('say what the block after each repetition does', () => {
+    const store = { text: 'Y[i] = s', type: 'MEM', oper: 'STORE', size: 'word', destin: '', source1: 's', source2: 'Y', source3: 'i', constant: '', stride: 0, lanes: 1 }
+    const list = [store, { text: 'if c go back', type: 'BRANCH', source1: 'c', stride: 1 }]
+    expect(instructionSummary(list, 0, { after: true, repStrides: { Y: 1 } })).toBe('Stores s into Y[i] (one word). It starts at element 0 and advances 1 element per repetition.')
+    expect(instructionSummary(list, 1, { after: true })).toMatch(/^Branch of the outer loop/)
   })
 })

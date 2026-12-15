@@ -1,6 +1,6 @@
 {
   "name": "BSEARCH-pf2",
-  "description": "int search ( int A[], int n, int key ) {\n  int b = 0;\n  while ( n > 1 ) {\n    int h = n / 2;\n    int t = A[b+h];\n    __builtin_prefetch(&A[b + h/4]);          // the probes 2 iterations later:\n    __builtin_prefetch(&A[b + h/2 + h/4]);    // one for each of the 4 paths\n    __builtin_prefetch(&A[b + h + h/4]);\n    __builtin_prefetch(&A[b + h + h/2 + h/4]);\n    b = (t < key) ? b+h : b;\n    n = n - h;\n  }\n  return b;\n}",
+  "description": "int search ( int A[], int n, int key ) {\n  int b = 0;\n  while ( n > 1 ) {\n    int h = n / 2;\n    int t = A[b+h];\n    // the probes 2 iterations later,\n    // one for each of the 4 paths:\n    __builtin_prefetch(&A[b+h/4]);\n    __builtin_prefetch(&A[b+h/2+h/4]);\n    __builtin_prefetch(&A[b+h+h/4]);\n    __builtin_prefetch(&A[b+h+h/2+h/4]);\n    b = (t < key) ? b+h : b;\n    n = n - h;\n  }\n  return b;\n}",
   "sourceNote": {
     "en": "4 software prefetches: the probes 2 iterations later, one for each of the 4 paths (only one is right)",
     "es": "4 prefetches por software: las consultas 2 iteraciones después, una por cada uno de los 4 caminos (solo una es la buena)",
@@ -107,7 +107,7 @@
       "access": "search",
       "ahead": 2,
       "path": "LL",
-      "cLine": 6
+      "cLine": 8
     },
     {
       "text": "prefetch A[b+h/2+h/4]",
@@ -124,7 +124,7 @@
       "access": "search",
       "ahead": 2,
       "path": "LR",
-      "cLine": 7
+      "cLine": 9
     },
     {
       "text": "prefetch A[b+h+h/4]",
@@ -141,7 +141,7 @@
       "access": "search",
       "ahead": 2,
       "path": "RL",
-      "cLine": 8
+      "cLine": 10
     },
     {
       "text": "prefetch A[b+h+h/2+h/4]",
@@ -158,7 +158,7 @@
       "access": "search",
       "ahead": 2,
       "path": "RR",
-      "cLine": 9
+      "cLine": 11
     },
     {
       "text": "lt = t < key",
@@ -170,7 +170,7 @@
       "source2": "key",
       "source3": "",
       "constant": "",
-      "cLine": 10
+      "cLine": 12
     },
     {
       "text": "b = lt ? b+h : b",
@@ -182,7 +182,7 @@
       "source2": "b",
       "source3": "h",
       "constant": "",
-      "cLine": 10
+      "cLine": 12
     },
     {
       "text": "n = n - h",
@@ -194,7 +194,7 @@
       "source2": "h",
       "source3": "",
       "constant": "",
-      "cLine": 11
+      "cLine": 13
     },
     {
       "text": "c = n > 1",

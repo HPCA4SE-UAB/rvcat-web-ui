@@ -1,6 +1,6 @@
 {
   "name": "f3-SIMD",
-  "description": "void f3( float A[], float B[], float C[], int X, double L)\n{\n  for (int x=0; x<X; x++)\n    C[x] = A[x] + L*B[x];\n}",
+  "description": "void f3( float A[], float B[],\n         float C[], int X, double L)\n{\n  for (int x=0; x<X; x++)\n    C[x] = A[x] + L*B[x];\n}",
   "sourceNote": {
     "en": "vectorized by the compiler with 4 lanes (SSE): 4 elements per iteration",
     "es": "vectorizado por el compilador con 4 carriles (SSE): 4 elementos por iteración",

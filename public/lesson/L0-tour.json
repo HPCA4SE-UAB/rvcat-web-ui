@@ -10,7 +10,7 @@
         "es": "<p>Siete experimentos rápidos: tú predices con un clic, el simulador responde. Las preguntas que responden las lecciones.</p>",
         "ca": "<p>Set experiments ràpids: tu predius amb un clic, el simulador respon. Les preguntes que responen les lliçons.</p>"
     },
-    "version": 2,
+    "version": 3,
     "intro": true,
     "programs": [
         "Base",
@@ -18,7 +18,7 @@
         "V2",
         {
             "name": "MV-rows",
-            "description": "// A: 8×8 floats stored by rows\nvoid mv(float A[8][8], float X[8], float Y[8])\n{\n  for (int i=0; i<8; i++) {   // outer loop: Rep = 8 in RVCAT\n    float s = 0;\n    for (int j=0; j<8; j++)\n      s = s + A[i][j] * X[j];\n    Y[i] = s;\n  }\n}",
+            "description": "// A: 8×8 floats stored by rows\nvoid mv(float A[8][8], float X[8],\n        float Y[8])\n{\n  // outer loop: Rep = 8 in RVCAT\n  for (int i=0; i<8; i++) {\n    float s = 0;\n    for (int j=0; j<8; j++)\n      s = s + A[i][j] * X[j];\n    Y[i] = s;\n  }\n}",
             "sourceNote": {
                 "en": "A stored by rows: the inner loop walks along a row (contiguous elements)",
                 "es": "A guardada por filas: el bucle interno recorre una fila (elementos contiguos)",
@@ -112,7 +112,7 @@
                     "constant": "",
                     "stride": 1,
                     "lanes": 1,
-                    "cLine": 7
+                    "cLine": 9
                 },
                 {
                     "text": "x = X[j]",
@@ -126,7 +126,7 @@
                     "constant": "",
                     "stride": 1,
                     "lanes": 1,
-                    "cLine": 7
+                    "cLine": 9
                 },
                 {
                     "text": "s = s + a*x",
@@ -138,7 +138,7 @@
                     "source2": "x",
                     "source3": "s",
                     "constant": "",
-                    "cLine": 7
+                    "cLine": 9
                 },
                 {
                     "text": "j = j + 1",
@@ -150,7 +150,7 @@
                     "source2": "",
                     "source3": "",
                     "constant": "1",
-                    "cLine": 6
+                    "cLine": 8
                 },
                 {
                     "text": "c = j != N",
@@ -162,7 +162,7 @@
                     "source2": "N",
                     "source3": "",
                     "constant": "",
-                    "cLine": 6
+                    "cLine": 8
                 },
                 {
                     "text": "if c go back",
@@ -175,7 +175,7 @@
                     "source3": "",
                     "constant": "",
                     "stride": 1,
-                    "cLine": 6
+                    "cLine": 8
                 }
             ],
             "epilogue": [
@@ -191,7 +191,7 @@
                     "constant": "",
                     "stride": 0,
                     "lanes": 1,
-                    "cLine": 8
+                    "cLine": 10
                 },
                 {
                     "text": "j = 0",
@@ -203,7 +203,7 @@
                     "source2": "",
                     "source3": "",
                     "constant": "0",
-                    "cLine": 6
+                    "cLine": 8
                 },
                 {
                     "text": "i = i + 1",
@@ -215,7 +215,7 @@
                     "source2": "",
                     "source3": "",
                     "constant": "1",
-                    "cLine": 4
+                    "cLine": 6
                 },
                 {
                     "text": "c = i != N",
@@ -227,7 +227,7 @@
                     "source2": "N",
                     "source3": "",
                     "constant": "",
-                    "cLine": 4
+                    "cLine": 6
                 },
                 {
                     "text": "if c go back",
@@ -240,13 +240,13 @@
                     "source3": "",
                     "constant": "",
                     "stride": 1,
-                    "cLine": 4
+                    "cLine": 6
                 }
             ]
         },
         {
             "name": "MV-cols",
-            "description": "// A: 8×8 floats stored by columns: A[j][i] is the element (i, j)\nvoid mv(float A[8][8], float X[8], float Y[8])\n{\n  for (int i=0; i<8; i++) {   // outer loop: Rep = 8 in RVCAT\n    float s = 0;\n    for (int j=0; j<8; j++)\n      s = s + A[j][i] * X[j];\n    Y[i] = s;\n  }\n}",
+            "description": "// A: 8×8 floats stored by columns:\n// A[j][i] is the element (i, j)\nvoid mv(float A[8][8], float X[8],\n        float Y[8])\n{\n  // outer loop: Rep = 8 in RVCAT\n  for (int i=0; i<8; i++) {\n    float s = 0;\n    for (int j=0; j<8; j++)\n      s = s + A[j][i] * X[j];\n    Y[i] = s;\n  }\n}",
             "sourceNote": {
                 "en": "A stored by columns: the inner loop jumps 8 elements at each access",
                 "es": "A guardada por columnas: el bucle interno salta 8 elementos en cada acceso",
@@ -340,7 +340,7 @@
                     "constant": "",
                     "stride": 8,
                     "lanes": 1,
-                    "cLine": 7
+                    "cLine": 10
                 },
                 {
                     "text": "x = X[j]",
@@ -354,7 +354,7 @@
                     "constant": "",
                     "stride": 1,
                     "lanes": 1,
-                    "cLine": 7
+                    "cLine": 10
                 },
                 {
                     "text": "s = s + a*x",
@@ -366,7 +366,7 @@
                     "source2": "x",
                     "source3": "s",
                     "constant": "",
-                    "cLine": 7
+                    "cLine": 10
                 },
                 {
                     "text": "j = j + 1",
@@ -378,7 +378,7 @@
                     "source2": "",
                     "source3": "",
                     "constant": "1",
-                    "cLine": 6
+                    "cLine": 9
                 },
                 {
                     "text": "c = j != N",
@@ -390,7 +390,7 @@
                     "source2": "N",
                     "source3": "",
                     "constant": "",
-                    "cLine": 6
+                    "cLine": 9
                 },
                 {
                     "text": "if c go back",
@@ -403,7 +403,7 @@
                     "source3": "",
                     "constant": "",
                     "stride": 1,
-                    "cLine": 6
+                    "cLine": 9
                 }
             ],
             "epilogue": [
@@ -419,7 +419,7 @@
                     "constant": "",
                     "stride": 0,
                     "lanes": 1,
-                    "cLine": 8
+                    "cLine": 11
                 },
                 {
                     "text": "j = 0",
@@ -431,7 +431,7 @@
                     "source2": "",
                     "source3": "",
                     "constant": "0",
-                    "cLine": 6
+                    "cLine": 9
                 },
                 {
                     "text": "i = i + 1",
@@ -443,7 +443,7 @@
                     "source2": "",
                     "source3": "",
                     "constant": "1",
-                    "cLine": 4
+                    "cLine": 7
                 },
                 {
                     "text": "c = i != N",
@@ -455,7 +455,7 @@
                     "source2": "N",
                     "source3": "",
                     "constant": "",
-                    "cLine": 4
+                    "cLine": 7
                 },
                 {
                     "text": "if c go back",
@@ -468,7 +468,7 @@
                     "source3": "",
                     "constant": "",
                     "stride": 1,
-                    "cLine": 4
+                    "cLine": 7
                 }
             ]
         },
@@ -650,7 +650,7 @@
         },
         {
             "name": "BSEARCH-pf1",
-            "description": "int search ( int A[], int n, int key ) {\n  int b = 0;\n  while ( n > 1 ) {\n    int h = n / 2;\n    int t = A[b+h];\n    __builtin_prefetch(&A[b + h/2]);      // next probe if the key is in the lower half\n    __builtin_prefetch(&A[b + h + h/2]);  // next probe if it is in the upper half\n    b = (t < key) ? b+h : b;\n    n = n - h;\n  }\n  return b;\n}",
+            "description": "int search ( int A[], int n, int key ) {\n  int b = 0;\n  while ( n > 1 ) {\n    int h = n / 2;\n    int t = A[b+h];\n    // next probe, if in the lower half:\n    __builtin_prefetch(&A[b + h/2]);\n    // next probe, if in the upper half:\n    __builtin_prefetch(&A[b + h + h/2]);\n    b = (t < key) ? b+h : b;\n    n = n - h;\n  }\n  return b;\n}",
             "sourceNote": {
                 "en": "2 software prefetches: the probes of the next iteration, one for each half (only one is right)",
                 "es": "2 prefetches por software: las consultas de la iteración siguiente, una por cada mitad (solo una es la buena)",
@@ -763,7 +763,7 @@
                     "access": "search",
                     "ahead": 1,
                     "path": "L",
-                    "cLine": 6
+                    "cLine": 7
                 },
                 {
                     "text": "prefetch A[b+h+h/2]",
@@ -780,7 +780,7 @@
                     "access": "search",
                     "ahead": 1,
                     "path": "R",
-                    "cLine": 7
+                    "cLine": 9
                 },
                 {
                     "text": "lt = t < key",
@@ -792,7 +792,7 @@
                     "source2": "key",
                     "source3": "",
                     "constant": "",
-                    "cLine": 8
+                    "cLine": 10
                 },
                 {
                     "text": "b_new = b+h",
@@ -804,7 +804,7 @@
                     "source2": "h",
                     "source3": "",
                     "constant": "",
-                    "cLine": 8
+                    "cLine": 10
                 },
                 {
                     "text": "b = lt ? b_new : b",
@@ -816,7 +816,7 @@
                     "source2": "b_new",
                     "source3": "b",
                     "constant": "",
-                    "cLine": 8
+                    "cLine": 10
                 },
                 {
                     "text": "n = n - h",
@@ -828,7 +828,7 @@
                     "source2": "h",
                     "source3": "",
                     "constant": "",
-                    "cLine": 9
+                    "cLine": 11
                 },
                 {
                     "text": "c = n > 1",
@@ -1305,7 +1305,106 @@
                         "es": "Continuar ▶",
                         "ca": "Continua ▶"
                     }
-                ]
+                ],
+                "guide": {
+                    "stops": [
+                        {
+                            "targets": [
+                                "#program-source-code"
+                            ],
+                            "mark": [
+                                "#program-source .ps-line:nth-child(4), #program-source .ps-line:nth-child(5), #program-source .ps-line:nth-child(6)"
+                            ],
+                            "text": {
+                                "en": "<p>The program, in <b>C</b>: it adds all the elements of <b>V</b> and <b>W</b>.</p><p>Look at its <b>loop</b>: we will measure how long it takes.</p>",
+                                "es": "<p>El programa, en <b>C</b>: suma todos los elementos de <b>V</b> y <b>W</b>.</p><p>Fíjate en el <b>bucle</b>: mediremos cuánto tarda.</p>",
+                                "ca": "<p>El programa, en <b>C</b>: suma tots els elements de <b>V</b> i <b>W</b>.</p><p>Fixa't en el <b>bucle</b>: mesurarem quant triga.</p>"
+                            }
+                        },
+                        {
+                            "targets": [
+                                "#program-source .ps-line:nth-child(5)",
+                                "tr[data-instr=\"0\"], tr[data-instr=\"1\"], tr[data-instr=\"2\"], tr[data-instr=\"3\"]"
+                            ],
+                            "link": true,
+                            "text": {
+                                "en": "<p>The processor does not run C: the compiler translates the loop into <b>machine instructions</b>.</p><p>This line of C becomes <b>4 machine instructions</b>.</p>",
+                                "es": "<p>El procesador no ejecuta C: el compilador traduce el bucle a <b>instrucciones máquina</b>.</p><p>Esta línea de C se convierte en <b>4 instrucciones máquina</b>.</p>",
+                                "ca": "<p>El processador no executa C: el compilador tradueix el bucle a <b>instruccions màquina</b>.</p><p>Aquesta línia de C es converteix en <b>4 instruccions màquina</b>.</p>"
+                            }
+                        },
+                        {
+                            "targets": [
+                                "tr[data-instr=\"0\"], tr[data-instr=\"1\"], tr[data-instr=\"2\"], tr[data-instr=\"3\"], tr[data-instr=\"4\"], tr[data-instr=\"5\"], tr[data-instr=\"6\"]"
+                            ],
+                            "mark": [
+                                "tr[data-instr=\"0\"]"
+                            ],
+                            "text": {
+                                "en": "<p><b>Each row is 1 machine instruction</b>, written in a readable way. The first one:</p><div class=\"asm\"><code>tmp = V[i]</code> ⟷ <code>movss xmm1, [rdi+rax*4]</code></div>",
+                                "es": "<p><b>Cada fila es 1 instrucción máquina</b>, escrita de forma legible. La primera:</p><div class=\"asm\"><code>tmp = V[i]</code> ⟷ <code>movss xmm1, [rdi+rax*4]</code></div>",
+                                "ca": "<p><b>Cada fila és 1 instrucció màquina</b>, escrita de manera llegible. La primera:</p><div class=\"asm\"><code>tmp = V[i]</code> ⟷ <code>movss xmm1, [rdi+rax*4]</code></div>"
+                            },
+                            "pick": {
+                                "question": {
+                                    "en": "Click the instruction that reads <b>W[i]</b> from memory.",
+                                    "es": "Pulsa la instrucción que lee <b>W[i]</b> de la memoria.",
+                                    "ca": "Fes clic a la instrucció que llegeix <b>W[i]</b> de la memòria."
+                                },
+                                "options": "tr[data-instr]",
+                                "right": 2,
+                                "replies": [
+                                    {
+                                        "en": "This one reads V[i]. Try another one.<br><code>movss xmm1, [rdi+rax*4]</code>",
+                                        "es": "Esta lee V[i]. Prueba otra.<br><code>movss xmm1, [rdi+rax*4]</code>",
+                                        "ca": "Aquesta llegeix V[i]. Prova una altra.<br><code>movss xmm1, [rdi+rax*4]</code>"
+                                    },
+                                    {
+                                        "en": "This one adds; it does not read memory. Try another one.<br><code>addss xmm0, xmm1</code>",
+                                        "es": "Esta suma; no lee la memoria. Prueba otra.<br><code>addss xmm0, xmm1</code>",
+                                        "ca": "Aquesta suma; no llegeix la memòria. Prova una altra.<br><code>addss xmm0, xmm1</code>"
+                                    },
+                                    {
+                                        "en": "Yes: it reads W[i] and leaves it in <b>tmp</b>.<br><code>movss xmm1, [rsi+rax*4]</code>",
+                                        "es": "Sí: lee W[i] y lo deja en <b>tmp</b>.<br><code>movss xmm1, [rsi+rax*4]</code>",
+                                        "ca": "Sí: llegeix W[i] i el deixa a <b>tmp</b>.<br><code>movss xmm1, [rsi+rax*4]</code>"
+                                    },
+                                    {
+                                        "en": "This one adds; it does not read memory. Try another one.<br><code>addss xmm0, xmm1</code>",
+                                        "es": "Esta suma; no lee la memoria. Prueba otra.<br><code>addss xmm0, xmm1</code>",
+                                        "ca": "Aquesta suma; no llegeix la memòria. Prova una altra.<br><code>addss xmm0, xmm1</code>"
+                                    },
+                                    {
+                                        "en": "This one moves on to the next element. Try another one.<br><code>add rax, 1</code>",
+                                        "es": "Esta pasa al elemento siguiente. Prueba otra.<br><code>add rax, 1</code>",
+                                        "ca": "Aquesta passa a l'element següent. Prova una altra.<br><code>add rax, 1</code>"
+                                    },
+                                    {
+                                        "en": "This one checks whether any elements are left. Try another one.<br><code>cmp rax, rdx</code>",
+                                        "es": "Esta comprueba si quedan elementos. Prueba otra.<br><code>cmp rax, rdx</code>",
+                                        "ca": "Aquesta comprova si queden elements. Prova una altra.<br><code>cmp rax, rdx</code>"
+                                    },
+                                    {
+                                        "en": "This one goes back to the start of the loop. Try another one.<br><code>jne .L3</code>",
+                                        "es": "Esta vuelve al inicio del bucle. Prueba otra.<br><code>jne .L3</code>",
+                                        "ca": "Aquesta torna a l'inici del bucle. Prova una altra.<br><code>jne .L3</code>"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "targets": [
+                                "#run-simulation-button"
+                            ],
+                            "click": true,
+                            "text": {
+                                "en": "<p>7 instructions × 1,000 iterations = 7,000 instructions. <b>How many cycles will they take?</b></p><p>Click <b>Run Simulation</b>.</p>",
+                                "es": "<p>7 instrucciones × 1.000 iteraciones = 7.000 instrucciones. <b>¿Cuántos ciclos tardarán?</b></p><p>Pulsa <b>Simular</b>.</p>",
+                                "ca": "<p>7 instruccions × 1.000 iteracions = 7.000 instruccions. <b>Quants cicles trigaran?</b></p><p>Fes clic a <b>Simula</b>.</p>"
+                            }
+                        }
+                    ]
+                }
             },
             {
                 "id": "v1",

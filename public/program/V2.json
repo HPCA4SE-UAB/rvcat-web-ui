@@ -1,6 +1,6 @@
 {
   "name": "V2",
-  "description": "float V2(float V[], float W[], int N)\n{\n  float sum = 0;\n  for (int i=0; i<N; i+=2) {\n    sum = sum + V[i] + W[i] + V[i+1] + W[i+1];\n  }\n  return sum;\n}",
+  "description": "float V2(float V[], float W[], int N)\n{\n  float sum = 0;\n  for (int i=0; i<N; i+=2) {\n    sum = sum + V[i] + W[i]\n              + V[i+1] + W[i+1];\n  }\n  return sum;\n}",
   "sourceNote": {
     "en": "unrolled 2 times by the programmer: 2 elements of each vector per iteration",
     "es": "desenrollado 2 veces por el programador: 2 elementos de cada vector por iteración",
@@ -113,7 +113,7 @@
     },
     {
       "text": "tmp = V[i+1]",
-      "cLine": 5,
+      "cLine": 6,
       "type": "MEM",
       "oper": "LOAD",
       "size": "word",
@@ -127,7 +127,7 @@
     },
     {
       "text": "sum = sum + tmp",
-      "cLine": 5,
+      "cLine": 6,
       "type": "FLOAT",
       "oper": "ADD",
       "size": "single",
@@ -139,7 +139,7 @@
     },
     {
       "text": "tmp = W[i+1]",
-      "cLine": 5,
+      "cLine": 6,
       "type": "MEM",
       "oper": "LOAD",
       "size": "word",
@@ -153,7 +153,7 @@
     },
     {
       "text": "sum = sum + tmp",
-      "cLine": 5,
+      "cLine": 6,
       "type": "FLOAT",
       "oper": "ADD",
       "size": "single",

@@ -12,6 +12,10 @@
         <button class="demo-stop" id="tutorial-demo-stop" @click="stopDemo">⏹ {{ t('Stop the animation') }}</button>
       </template>
     </Teleport>
+    <!-- The guide of the card ("guide"): what to look at in the simulator, stop by stop -->
+    <Teleport to="body">
+      <CardGuide v-if="guiding" :stops="currentStep.guide.stops" :rt="rt" @done="endGuide" @event="e => logRecord('guide', e)" />
+    </Teleport>
     <!-- A stop of the card at an access of the Cache panel ("cacheStop"): a message to read before going on -->
     <Teleport to="body">
       <div v-if="cacheStopShown" class="cache-stop-backdrop" @click.self="flashCacheStop">
@@ -37,7 +41,7 @@
       <div v-if="placing" class="tutorial-acting">⏳ {{ t('The tutorial is acting on the simulator…') }}</div>
       <!-- Tooltip -->
       <div class="tutorial-tooltip" ref="contentRef"
-        :class="{ 'tooltip-hidden': measuring || placing || exploring || demo.running, 'card-takeaway': isTakeaway, 'card-big': isBig }"
+        :class="{ 'tooltip-hidden': measuring || placing || exploring || guiding || demo.running, 'card-takeaway': isTakeaway, 'card-big': isBig }"
         :style="tooltipStyle">
         <div class="tutorial-header" ref="headerRef">
           <span v-if="isTakeaway" class="takeaway-badge">★ {{ t('Takeaway') }}</span>
@@ -53,6 +57,7 @@
                v-html="rt(currentStep.todoDescription)"></div>
           <!-- second part of the card, shown when its validation is met (e.g. the results of the simulation) -->
           <!-- a demo of the card ("demo"): an animation on the simulator, with a large cursor -->
+          <button v-if="currentStep?.guide && taskState.guideDone" class="tutorial-btn card-demo" id="tutorial-guide-again" @click="startGuide">👁 {{ t('See the explanation again') }}</button>
           <button v-if="currentStep?.demo && !currentStep.choices?.length" class="tutorial-btn card-demo" id="tutorial-demo" :disabled="demo.running" @click="startDemo">🎬 {{ rt(currentStep.demo.label) }}</button>
           <!-- the contents of the lesson ("contents"): its parts, one after the other -->
           <ol v-if="contents" class="card-contents" id="tutorial-contents">
@@ -436,6 +441,7 @@ import {
   initResource, removeFromLocalStorage, uploadJSON,
   migrateTutorialFlow
 } from '@/common'
+import CardGuide                                                                from './CardGuide.vue'
 import { renderTutorialText, tutorialNumber }                                    from '@/tutorialValues'
 import { t, localized }                                                          from '@/i18n'
 import { createActionRunner, actionList, takeSnapshot, savedSnapshot, clearSnapshot } from '@/tutorialActions'
@@ -735,6 +741,7 @@ const canProceed = computed(() => {
   if (type === 'goal'    && !taskState.value.done)   return false
   if (exploreNeeded.value) return false
   if (cacheStopNeeded.value) return false
+  if (currentStep.value?.guide && !taskState.value.guideDone) return false               // what to look at, first
   if (currentStep.value?.demo?.required && !taskState.value.demoDone) return false      // the animation must be watched
   if (currentStep.value?.choices?.length && taskState.value.choice === undefined) return false
   return validationMet.value || !!taskState.value.solved
@@ -1660,6 +1667,16 @@ window.addEventListener('keydown', demoKeys, true)
 onUnmounted(() => { window.removeEventListener('keydown', demoKeys, true); demoStopped = true })
 watch(currentStep, () => { if (demo.running) stopDemo() })
 
+// GUIDE of a card: "guide": { "stops": [...] } (CardGuide.vue). It starts by itself the first time that
+// the card is shown, and the card appears after the last stop, with a button to see the guide again
+const guiding = ref(false)
+function startGuide() { guiding.value = !!currentStep.value?.guide }
+function endGuide() {
+  guiding.value = false
+  if (currentStep.value) setTask(currentStep.value.id, { guideDone: true })
+}
+watch([currentStep, isActive], () => { guiding.value = false })
+
 // STOP AT AN ACCESS of the Cache panel: "cacheStop": { "step": N, "selector": "...", "title", "text" }.
 // When the student reaches the access N (or passes it: the panel goes back to N), the elements of
 // "selector" blink and a message is shown; the card cannot be left until it is closed (Understood)
@@ -1866,6 +1883,11 @@ const showCurrentStep = async () => {
   setupValidationListeners()
   setupButtonClickTracking()
   recordView()
+  // "guide": it starts by itself (the first time); not in the replay of a record: nobody would click on it
+  if (step.guide && isActive.value && currentStep.value === step && !taskStates.value[step.id]?.guideDone) {
+    if (simState.lesson?.replay) setTask(step.id, { guideDone: true })
+    else startGuide()
+  }
   // "explore": "auto": the exploration starts by itself (the first time)
   if (step.explore === 'auto' && !taskStates.value[step.id]?.explored) startExplore()
 }
@@ -2302,7 +2324,7 @@ async function jumpToCard(stepId) {
   if (target < 0) return
   rememberLayout()
   for (const step of steps.slice(0, target)) {
-    const data = { solved: true, explored: true, cacheStopped: true, demoDone: true }
+    const data = { solved: true, explored: true, cacheStopped: true, demoDone: true, guideDone: true }
     if (step.type === 'question') {
       const answer = step.answerMode === 'numbers' ? (step.numericFields ?? []).map(f => tutorialNumber(f.value, simState))
                    : step.answerMode === 'number'  ? tutorialNumber(step.numericValue, simState)

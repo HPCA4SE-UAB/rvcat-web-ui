@@ -6,7 +6,7 @@
   import { instrLines }                                    from '@/programSource'
   import { uploadJSON, initResource, saveToLocalStorage, removeFromLocalStorage,
            updateProcess, MAX_LOGICAL_ELEMENT_COUNT, MAX_REP_INSTRUCTIONS, maxRepetitions,
-           normalizeProgramDefaults }                                     from '@/common'
+           normalizeProgramDefaults, isExecutable }                                     from '@/common'
   import { replaceProgram }                                       from '@/resourceFields'
   import { checkDeclarations }                                      from '@/instructionText'
   import { conditionalDepth }                                     from '@/branches'
@@ -207,6 +207,8 @@
   // Repetitions of the loop: at most MAX_REP_INSTRUCTIONS simulated instructions in all
   // the block of instructions after each call of the loop (rows after the loop body)
   const epilogue  = computed(() => simState.simulatedProcess?.epilogue ?? [])
+  const summaryOptions = computed(() => ({ executable: isExecutable(simState.simulatedProcess),
+                                           repStrides: simState.simulatedProcess?.repStrides ?? {} }))
   const bodyCount = computed(() => simState.simulatedProcess?.instruction_list?.length ?? 0)
   const maxRep = computed(() => {
     const iters = programOptions.N / (programOptions.stride || 1)
@@ -784,7 +786,7 @@
                 <input v-if="compactTimeline" type="checkbox" class="tl-show" :checked="shownInTimeline(index)" @click.stop
                        @change="toggleShown(index, $event)" :title="t('Show this instruction in the compact timeline')">{{ index }}
               </td>
-              <td :title="instructionSummary(simState.simulatedProcess.instruction_list, index) +
+              <td :title="instructionSummary(simState.simulatedProcess.instruction_list, index, summaryOptions) +
                           (blockDepth[index] ? ' ' + t('Conditional: skipped when the branch above is taken.') : '')"
                   :class="{ 'conditional-instr': blockDepth[index] > 0 }"
                   :style="blockDepth[index] ? { paddingLeft: `${1.4 * blockDepth[index]}em` } : null">
@@ -829,7 +831,7 @@
                 <td v-else :title="t('Instruction Number')"><input v-if="compactTimeline" type="checkbox" class="tl-show"
                     :checked="shownInTimeline(bodyCount + j)" @click.stop @change="toggleShown(bodyCount + j, $event)"
                     :title="t('Show this instruction in the compact timeline')">{{ bodyCount + j }}</td>
-                <td :title="instructionSummary(epilogue, j)">{{ inst.text }}</td>
+                <td :title="instructionSummary(epilogue, j, { ...summaryOptions, after: true })">{{ inst.text }}</td>
                 <td class="type-col" v-if="shownView === 0">{{ inst.type }}</td>
                 <td class="type-col" v-if="shownView === 0">{{ inst.oper }}</td>
                 <td class="type-col" v-if="shownView === 0">{{ inst.size }}</td>

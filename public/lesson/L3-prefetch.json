@@ -10,7 +10,7 @@
     "es": "<p>Una búsqueda binaria cuyos LOAD dependen unos de otros: por qué no ayudan el ROB ni el prefetcher por hardware, y qué gana y qué cuesta el prefetch por software (distancia, fill buffers, contaminación).</p>",
     "ca": "<p>Una cerca binària els LOAD de la qual depenen els uns dels altres: per què no ajuden ni el ROB ni el prefetcher per maquinari, i què guanya i què costa el prefetch per programari (distància, fill buffers, contaminació).</p>"
   },
-  "version": 11,
+  "version": 12,
   "programs": [
     {
       "name": "BSEARCH",
@@ -190,7 +190,7 @@
     },
     {
       "name": "BSEARCH-pf1",
-      "description": "int search ( int A[], int n, int key ) {\n  int b = 0;\n  while ( n > 1 ) {\n    int h = n / 2;\n    int t = A[b+h];\n    __builtin_prefetch(&A[b + h/2]);      // next probe if the key is in the lower half\n    __builtin_prefetch(&A[b + h + h/2]);  // next probe if it is in the upper half\n    b = (t < key) ? b+h : b;\n    n = n - h;\n  }\n  return b;\n}",
+      "description": "int search ( int A[], int n, int key ) {\n  int b = 0;\n  while ( n > 1 ) {\n    int h = n / 2;\n    int t = A[b+h];\n    // next probe, if in the lower half:\n    __builtin_prefetch(&A[b + h/2]);\n    // next probe, if in the upper half:\n    __builtin_prefetch(&A[b + h + h/2]);\n    b = (t < key) ? b+h : b;\n    n = n - h;\n  }\n  return b;\n}",
       "sourceNote": {
         "en": "2 software prefetches: the probes of the next iteration, one for each half (only one is right)",
         "es": "2 prefetches por software: las consultas de la iteración siguiente, una por cada mitad (solo una es la buena)",
@@ -303,7 +303,7 @@
           "access": "search",
           "ahead": 1,
           "path": "L",
-          "cLine": 6
+          "cLine": 7
         },
         {
           "text": "prefetch A[b+h+h/2]",
@@ -320,7 +320,7 @@
           "access": "search",
           "ahead": 1,
           "path": "R",
-          "cLine": 7
+          "cLine": 9
         },
         {
           "text": "lt = t < key",
@@ -332,7 +332,7 @@
           "source2": "key",
           "source3": "",
           "constant": "",
-          "cLine": 8
+          "cLine": 10
         },
         {
           "text": "b_new = b+h",
@@ -344,7 +344,7 @@
           "source2": "h",
           "source3": "",
           "constant": "",
-          "cLine": 8
+          "cLine": 10
         },
         {
           "text": "b = lt ? b_new : b",
@@ -356,7 +356,7 @@
           "source2": "b_new",
           "source3": "b",
           "constant": "",
-          "cLine": 8
+          "cLine": 10
         },
         {
           "text": "n = n - h",
@@ -368,7 +368,7 @@
           "source2": "h",
           "source3": "",
           "constant": "",
-          "cLine": 9
+          "cLine": 11
         },
         {
           "text": "c = n > 1",
@@ -400,7 +400,7 @@
     },
     {
       "name": "BSEARCH-pf2",
-      "description": "int search ( int A[], int n, int key ) {\n  int b = 0;\n  while ( n > 1 ) {\n    int h = n / 2;\n    int t = A[b+h];\n    __builtin_prefetch(&A[b + h/4]);          // the probes 2 iterations later:\n    __builtin_prefetch(&A[b + h/2 + h/4]);    // one for each of the 4 paths\n    __builtin_prefetch(&A[b + h + h/4]);\n    __builtin_prefetch(&A[b + h + h/2 + h/4]);\n    b = (t < key) ? b+h : b;\n    n = n - h;\n  }\n  return b;\n}",
+      "description": "int search ( int A[], int n, int key ) {\n  int b = 0;\n  while ( n > 1 ) {\n    int h = n / 2;\n    int t = A[b+h];\n    // the probes 2 iterations later,\n    // one for each of the 4 paths:\n    __builtin_prefetch(&A[b+h/4]);\n    __builtin_prefetch(&A[b+h/2+h/4]);\n    __builtin_prefetch(&A[b+h+h/4]);\n    __builtin_prefetch(&A[b+h+h/2+h/4]);\n    b = (t < key) ? b+h : b;\n    n = n - h;\n  }\n  return b;\n}",
       "sourceNote": {
         "en": "4 software prefetches: the probes 2 iterations later, one for each of the 4 paths (only one is right)",
         "es": "4 prefetches por software: las consultas 2 iteraciones después, una por cada uno de los 4 caminos (solo una es la buena)",
@@ -513,7 +513,7 @@
           "access": "search",
           "ahead": 2,
           "path": "LL",
-          "cLine": 6
+          "cLine": 8
         },
         {
           "text": "prefetch A[b+h/2+h/4]",
@@ -530,7 +530,7 @@
           "access": "search",
           "ahead": 2,
           "path": "LR",
-          "cLine": 7
+          "cLine": 9
         },
         {
           "text": "prefetch A[b+h+h/4]",
@@ -547,7 +547,7 @@
           "access": "search",
           "ahead": 2,
           "path": "RL",
-          "cLine": 8
+          "cLine": 10
         },
         {
           "text": "prefetch A[b+h+h/2+h/4]",
@@ -564,7 +564,7 @@
           "access": "search",
           "ahead": 2,
           "path": "RR",
-          "cLine": 9
+          "cLine": 11
         },
         {
           "text": "lt = t < key",
@@ -576,7 +576,7 @@
           "source2": "key",
           "source3": "",
           "constant": "",
-          "cLine": 10
+          "cLine": 12
         },
         {
           "text": "b_new = b+h",
@@ -588,7 +588,7 @@
           "source2": "h",
           "source3": "",
           "constant": "",
-          "cLine": 10
+          "cLine": 12
         },
         {
           "text": "b = lt ? b_new : b",
@@ -600,7 +600,7 @@
           "source2": "b_new",
           "source3": "b",
           "constant": "",
-          "cLine": 10
+          "cLine": 12
         },
         {
           "text": "n = n - h",
@@ -612,7 +612,7 @@
           "source2": "h",
           "source3": "",
           "constant": "",
-          "cLine": 11
+          "cLine": 13
         },
         {
           "text": "c = n > 1",
@@ -644,7 +644,7 @@
     },
     {
       "name": "BSEARCH20",
-      "description": "int search20 ( int A[], int n0, int IN[], int OUT[], int M ) {\n  int i = 0, key = IN[0];\n  do {                            // outer loop: Rep = M = 20 in RVCAT\n    int b = 0, n = n0;\n    while ( n > 1 ) {\n      int h = n / 2;\n      int t = A[b+h];\n      b = (t < key) ? b+h : b;\n      n = n - h;\n    }\n    OUT[i] = b;                   // the position of the key\n    i = i + 1;\n    key = IN[i];                  // the next key\n  } while ( i != M );\n}",
+      "description": "int search20 ( int A[], int n0, int IN[],\n               int OUT[], int M ) {\n  int i = 0, key = IN[0];\n  // outer loop: Rep = M = 20 in RVCAT\n  do {\n    int b = 0, n = n0;\n    while ( n > 1 ) {\n      int h = n / 2;\n      int t = A[b+h];\n      b = (t < key) ? b+h : b;\n      n = n - h;\n    }\n    OUT[i] = b;    // position of the key\n    i = i + 1;\n    key = IN[i];   // the next key\n  } while ( i != M );\n}",
       "sourceNote": {
         "en": "20 searches: the keys come from IN, and each position is written in OUT; the outer loop is simulated with Rep = 20; branchless binary search: the LOAD of each iteration needs b, computed from the LOAD of the previous one",
         "es": "20 búsquedas: las claves vienen de IN, y cada posición se escribe en OUT; el bucle externo se simula con Rep = 20; búsqueda binaria sin saltos: el LOAD de cada iteración necesita b, calculado a partir del LOAD de la anterior",
@@ -758,7 +758,7 @@
           "source2": "",
           "source3": "",
           "constant": "1",
-          "cLine": 6
+          "cLine": 8
         },
         {
           "text": "t = A[b+h]",
@@ -773,7 +773,7 @@
           "stride": 0,
           "lanes": 1,
           "access": "search",
-          "cLine": 7
+          "cLine": 9
         },
         {
           "text": "lt = t < key",
@@ -785,7 +785,7 @@
           "source2": "key",
           "source3": "",
           "constant": "",
-          "cLine": 8
+          "cLine": 10
         },
         {
           "text": "b_new = b+h",
@@ -797,7 +797,7 @@
           "source2": "h",
           "source3": "",
           "constant": "",
-          "cLine": 8
+          "cLine": 10
         },
         {
           "text": "b = lt ? b_new : b",
@@ -809,7 +809,7 @@
           "source2": "b_new",
           "source3": "b",
           "constant": "",
-          "cLine": 8
+          "cLine": 10
         },
         {
           "text": "n = n - h",
@@ -821,7 +821,7 @@
           "source2": "h",
           "source3": "",
           "constant": "",
-          "cLine": 9
+          "cLine": 11
         },
         {
           "text": "c = n > 1",
@@ -833,7 +833,7 @@
           "source2": "",
           "source3": "",
           "constant": "1",
-          "cLine": 5
+          "cLine": 7
         },
         {
           "text": "if c go back",
@@ -846,7 +846,7 @@
           "source3": "",
           "constant": "",
           "stride": 1,
-          "cLine": 5
+          "cLine": 7
         }
       ],
       "epilogue": [
@@ -862,7 +862,7 @@
           "constant": "",
           "stride": 0,
           "lanes": 1,
-          "cLine": 11
+          "cLine": 13
         },
         {
           "text": "i = i + 1",
@@ -874,7 +874,7 @@
           "source2": "",
           "source3": "",
           "constant": "1",
-          "cLine": 12
+          "cLine": 14
         },
         {
           "text": "key = IN[i]",
@@ -888,7 +888,7 @@
           "constant": "",
           "stride": 0,
           "lanes": 1,
-          "cLine": 13
+          "cLine": 15
         },
         {
           "text": "b = 0",
@@ -900,7 +900,7 @@
           "source2": "",
           "source3": "",
           "constant": "0",
-          "cLine": 4
+          "cLine": 6
         },
         {
           "text": "n = N",
@@ -912,7 +912,7 @@
           "source2": "",
           "source3": "",
           "constant": "",
-          "cLine": 4
+          "cLine": 6
         },
         {
           "text": "c = i != M",
@@ -924,7 +924,7 @@
           "source2": "M",
           "source3": "",
           "constant": "",
-          "cLine": 14
+          "cLine": 16
         },
         {
           "text": "if c go back",
@@ -937,13 +937,13 @@
           "source3": "",
           "constant": "",
           "stride": 1,
-          "cLine": 14
+          "cLine": 16
         }
       ]
     },
     {
       "name": "BSEARCH20-pf1",
-      "description": "int search20 ( int A[], int n0, int IN[], int OUT[], int M ) {\n  int i = 0, key = IN[0];\n  do {                            // outer loop: Rep = M = 20 in RVCAT\n    int b = 0, n = n0;\n    while ( n > 1 ) {\n      int h = n / 2;\n      int t = A[b+h];\n      __builtin_prefetch(&A[b + h/2]);      // next probe if the key is in the lower half\n      __builtin_prefetch(&A[b + h + h/2]);  // next probe if it is in the upper half\n      b = (t < key) ? b+h : b;\n      n = n - h;\n    }\n    OUT[i] = b;                   // the position of the key\n    i = i + 1;\n    key = IN[i];                  // the next key\n  } while ( i != M );\n}",
+      "description": "int search20 ( int A[], int n0, int IN[],\n               int OUT[], int M ) {\n  int i = 0, key = IN[0];\n  // outer loop: Rep = M = 20 in RVCAT\n  do {\n    int b = 0, n = n0;\n    while ( n > 1 ) {\n      int h = n / 2;\n      int t = A[b+h];\n      // next probe, if in the lower half:\n      __builtin_prefetch(&A[b + h/2]);\n      // next probe, if in the upper half:\n      __builtin_prefetch(&A[b + h + h/2]);\n      b = (t < key) ? b+h : b;\n      n = n - h;\n    }\n    OUT[i] = b;    // position of the key\n    i = i + 1;\n    key = IN[i];   // the next key\n  } while ( i != M );\n}",
       "sourceNote": {
         "en": "20 searches: the keys come from IN, and each position is written in OUT; the outer loop is simulated with Rep = 20; 2 software prefetches: the probes of the next iteration, one for each half (only one is right)",
         "es": "20 búsquedas: las claves vienen de IN, y cada posición se escribe en OUT; el bucle externo se simula con Rep = 20; 2 prefetches por software: las consultas de la iteración siguiente, una por cada mitad (solo una es la buena)",
@@ -1057,7 +1057,7 @@
           "source2": "",
           "source3": "",
           "constant": "1",
-          "cLine": 6
+          "cLine": 8
         },
         {
           "text": "t = A[b+h]",
@@ -1072,7 +1072,7 @@
           "stride": 0,
           "lanes": 1,
           "access": "search",
-          "cLine": 7
+          "cLine": 9
         },
         {
           "text": "prefetch A[b+h/2]",
@@ -1089,7 +1089,7 @@
           "access": "search",
           "ahead": 1,
           "path": "L",
-          "cLine": 8
+          "cLine": 11
         },
         {
           "text": "prefetch A[b+h+h/2]",
@@ -1106,7 +1106,7 @@
           "access": "search",
           "ahead": 1,
           "path": "R",
-          "cLine": 9
+          "cLine": 13
         },
         {
           "text": "lt = t < key",
@@ -1118,7 +1118,7 @@
           "source2": "key",
           "source3": "",
           "constant": "",
-          "cLine": 10
+          "cLine": 14
         },
         {
           "text": "b_new = b+h",
@@ -1130,7 +1130,7 @@
           "source2": "h",
           "source3": "",
           "constant": "",
-          "cLine": 10
+          "cLine": 14
         },
         {
           "text": "b = lt ? b_new : b",
@@ -1142,7 +1142,7 @@
           "source2": "b_new",
           "source3": "b",
           "constant": "",
-          "cLine": 10
+          "cLine": 14
         },
         {
           "text": "n = n - h",
@@ -1154,7 +1154,7 @@
           "source2": "h",
           "source3": "",
           "constant": "",
-          "cLine": 11
+          "cLine": 15
         },
         {
           "text": "c = n > 1",
@@ -1166,7 +1166,7 @@
           "source2": "",
           "source3": "",
           "constant": "1",
-          "cLine": 5
+          "cLine": 7
         },
         {
           "text": "if c go back",
@@ -1179,7 +1179,7 @@
           "source3": "",
           "constant": "",
           "stride": 1,
-          "cLine": 5
+          "cLine": 7
         }
       ],
       "epilogue": [
@@ -1195,7 +1195,7 @@
           "constant": "",
           "stride": 0,
           "lanes": 1,
-          "cLine": 13
+          "cLine": 17
         },
         {
           "text": "i = i + 1",
@@ -1207,7 +1207,7 @@
           "source2": "",
           "source3": "",
           "constant": "1",
-          "cLine": 14
+          "cLine": 18
         },
         {
           "text": "key = IN[i]",
@@ -1221,7 +1221,7 @@
           "constant": "",
           "stride": 0,
           "lanes": 1,
-          "cLine": 15
+          "cLine": 19
         },
         {
           "text": "b = 0",
@@ -1233,7 +1233,7 @@
           "source2": "",
           "source3": "",
           "constant": "0",
-          "cLine": 4
+          "cLine": 6
         },
         {
           "text": "n = N",
@@ -1245,7 +1245,7 @@
           "source2": "",
           "source3": "",
           "constant": "",
-          "cLine": 4
+          "cLine": 6
         },
         {
           "text": "c = i != M",
@@ -1257,7 +1257,7 @@
           "source2": "M",
           "source3": "",
           "constant": "",
-          "cLine": 16
+          "cLine": 20
         },
         {
           "text": "if c go back",
@@ -1270,13 +1270,13 @@
           "source3": "",
           "constant": "",
           "stride": 1,
-          "cLine": 16
+          "cLine": 20
         }
       ]
     },
     {
       "name": "BSEARCH20-pf2",
-      "description": "int search20 ( int A[], int n0, int IN[], int OUT[], int M ) {\n  int i = 0, key = IN[0];\n  do {                            // outer loop: Rep = M = 20 in RVCAT\n    int b = 0, n = n0;\n    while ( n > 1 ) {\n      int h = n / 2;\n      int t = A[b+h];\n      __builtin_prefetch(&A[b + h/4]);          // the probes 2 iterations later:\n      __builtin_prefetch(&A[b + h/2 + h/4]);    // one for each of the 4 paths\n      __builtin_prefetch(&A[b + h + h/4]);\n      __builtin_prefetch(&A[b + h + h/2 + h/4]);\n      b = (t < key) ? b+h : b;\n      n = n - h;\n    }\n    OUT[i] = b;                   // the position of the key\n    i = i + 1;\n    key = IN[i];                  // the next key\n  } while ( i != M );\n}",
+      "description": "int search20 ( int A[], int n0, int IN[],\n               int OUT[], int M ) {\n  int i = 0, key = IN[0];\n  // outer loop: Rep = M = 20 in RVCAT\n  do {\n    int b = 0, n = n0;\n    while ( n > 1 ) {\n      int h = n / 2;\n      int t = A[b+h];\n      // the probes 2 iterations later,\n      // one for each of the 4 paths:\n      __builtin_prefetch(&A[b+h/4]);\n      __builtin_prefetch(&A[b+h/2+h/4]);\n      __builtin_prefetch(&A[b+h+h/4]);\n      __builtin_prefetch(&A[b+h+h/2+h/4]);\n      b = (t < key) ? b+h : b;\n      n = n - h;\n    }\n    OUT[i] = b;    // position of the key\n    i = i + 1;\n    key = IN[i];   // the next key\n  } while ( i != M );\n}",
       "sourceNote": {
         "en": "20 searches: the keys come from IN, and each position is written in OUT; the outer loop is simulated with Rep = 20; 4 software prefetches: the probes 2 iterations later, one for each of the 4 paths (only one is right)",
         "es": "20 búsquedas: las claves vienen de IN, y cada posición se escribe en OUT; el bucle externo se simula con Rep = 20; 4 prefetches por software: las consultas 2 iteraciones después, una por cada uno de los 4 caminos (solo una es la buena)",
@@ -1390,7 +1390,7 @@
           "source2": "",
           "source3": "",
           "constant": "1",
-          "cLine": 6
+          "cLine": 8
         },
         {
           "text": "t = A[b+h]",
@@ -1405,7 +1405,7 @@
           "stride": 0,
           "lanes": 1,
           "access": "search",
-          "cLine": 7
+          "cLine": 9
         },
         {
           "text": "prefetch A[b+h/4]",
@@ -1422,7 +1422,7 @@
           "access": "search",
           "ahead": 2,
           "path": "LL",
-          "cLine": 8
+          "cLine": 12
         },
         {
           "text": "prefetch A[b+h/2+h/4]",
@@ -1439,7 +1439,7 @@
           "access": "search",
           "ahead": 2,
           "path": "LR",
-          "cLine": 9
+          "cLine": 13
         },
         {
           "text": "prefetch A[b+h+h/4]",
@@ -1456,7 +1456,7 @@
           "access": "search",
           "ahead": 2,
           "path": "RL",
-          "cLine": 10
+          "cLine": 14
         },
         {
           "text": "prefetch A[b+h+h/2+h/4]",
@@ -1473,7 +1473,7 @@
           "access": "search",
           "ahead": 2,
           "path": "RR",
-          "cLine": 11
+          "cLine": 15
         },
         {
           "text": "lt = t < key",
@@ -1485,7 +1485,7 @@
           "source2": "key",
           "source3": "",
           "constant": "",
-          "cLine": 12
+          "cLine": 16
         },
         {
           "text": "b_new = b+h",
@@ -1497,7 +1497,7 @@
           "source2": "h",
           "source3": "",
           "constant": "",
-          "cLine": 12
+          "cLine": 16
         },
         {
           "text": "b = lt ? b_new : b",
@@ -1509,7 +1509,7 @@
           "source2": "b_new",
           "source3": "b",
           "constant": "",
-          "cLine": 12
+          "cLine": 16
         },
         {
           "text": "n = n - h",
@@ -1521,7 +1521,7 @@
           "source2": "h",
           "source3": "",
           "constant": "",
-          "cLine": 13
+          "cLine": 17
         },
         {
           "text": "c = n > 1",
@@ -1533,7 +1533,7 @@
           "source2": "",
           "source3": "",
           "constant": "1",
-          "cLine": 5
+          "cLine": 7
         },
         {
           "text": "if c go back",
@@ -1546,7 +1546,7 @@
           "source3": "",
           "constant": "",
           "stride": 1,
-          "cLine": 5
+          "cLine": 7
         }
       ],
       "epilogue": [
@@ -1562,7 +1562,7 @@
           "constant": "",
           "stride": 0,
           "lanes": 1,
-          "cLine": 15
+          "cLine": 19
         },
         {
           "text": "i = i + 1",
@@ -1574,7 +1574,7 @@
           "source2": "",
           "source3": "",
           "constant": "1",
-          "cLine": 16
+          "cLine": 20
         },
         {
           "text": "key = IN[i]",
@@ -1588,7 +1588,7 @@
           "constant": "",
           "stride": 0,
           "lanes": 1,
-          "cLine": 17
+          "cLine": 21
         },
         {
           "text": "b = 0",
@@ -1600,7 +1600,7 @@
           "source2": "",
           "source3": "",
           "constant": "0",
-          "cLine": 4
+          "cLine": 6
         },
         {
           "text": "n = N",
@@ -1612,7 +1612,7 @@
           "source2": "",
           "source3": "",
           "constant": "",
-          "cLine": 4
+          "cLine": 6
         },
         {
           "text": "c = i != M",
@@ -1624,7 +1624,7 @@
           "source2": "M",
           "source3": "",
           "constant": "",
-          "cLine": 18
+          "cLine": 22
         },
         {
           "text": "if c go back",
@@ -1637,7 +1637,7 @@
           "source3": "",
           "constant": "",
           "stride": 1,
-          "cLine": 18
+          "cLine": 22
         }
       ]
     }

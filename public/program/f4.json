@@ -1,6 +1,6 @@
 {
   "name": "f4",
-  "description": "void f4( float A[], float B[], float C[], int X, float L)\n{\n  C[0]= 0;\n  for (int x=0; x<X; x++)\n    C[x+1] = C[x] + A[x]*B[x];\n}",
+  "description": "void f4( float A[], float B[],\n         float C[], int X, float L)\n{\n  C[0]= 0;\n  for (int x=0; x<X; x++)\n    C[x+1] = C[x] + A[x]*B[x];\n}",
   "sourceNote": {
     "en": "scalar: each iteration needs the C[x] of the previous one (recurrence)",
     "es": "escalar: cada iteración necesita el C[x] de la anterior (recurrencia)",

@@ -861,7 +861,7 @@ function snapshotProgram() {
 
                 <td v-if="programEditOptions.showStrideLanes">
                   <input v-if="isMemoryType(inst)" type="number" step="1" v-model.number="inst.stride" @change="keepField(inst, 'stride')" class="table-input"
-                         :title="t('Memory stride s: the access advances lanes × s elements per iteration (negative: backwards from the end of the array; 0: the same elements in every iteration). Usually lanes × s = S.')" />
+                         :title="t('Memory stride s: the access advances lanes × s elements per iteration (negative: backwards from the end of the array; 0: the same elements in every iteration or, in an executable program, elements that depend on the data). Usually lanes × s = S.')" />
                   <input v-else-if="inst.type === 'BRANCH'" type="number" step="0.05" min="0" max="1" v-model.number="inst.prob"
                          class="table-input branch-field" :id="`branch-prob-${index}`"
                          :title="t('p: probability that this conditional branch is taken, i.e. that it skips the next k instructions (0 to 1)')" />

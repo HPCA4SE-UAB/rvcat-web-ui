@@ -1,5 +1,5 @@
-// Short description (10 to 25 words) of an instruction of the simulated program, from the data of
-// the simulator: memory access and stride, operation and operands, latency and ports, branches.
+// Short description (10 to 30 words) of an instruction of the simulated program, as the simulator
+// executes it: the element of memory and how it advances, operands, latency and ports, branches.
 import { isConditionalBranch, skipCount } from './branches.js'
 import { t } from '@/i18n'
 
@@ -11,7 +11,49 @@ const portsText = (mask) => {
 // singular / plural texts: "{n} cycles"
 const pl = (n, one, many) => t(n === 1 ? one : many, { n })
 
-export function instructionSummary(list, index) {
+// The access as the text writes it: "NEXT[p]", "A[i][j]" (null: not found)
+function reference(inst) {
+  const name = String(inst.source2 ?? '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+  return name ? String(inst.text ?? '').match(new RegExp(`(?<!\\w)${name}\\s*(\\[[^\\]]*\\])+`))?.[0] ?? null : null
+}
+
+// The operation, from the text: "c = p != 0", "s = s + a*x", "b = lt ? b+h : b"... (null: not understood)
+function operationText(inst) {
+  // (the lanes are said apart: "a[0:3]" is a)
+  const text = String(inst.text ?? '').replace(/\[[^\]]*\]/g, '').trim()
+  const [, v, e] = text.match(/^(\w+)\s*=\s*(?!=)(.+)$/) ?? []
+  if (!v) return null
+  const X = '([\\w.]+)'
+  const is = (re) => e.match(new RegExp(`^${re.replaceAll(' ', '\\s*')}$`))
+  let m
+  if ((m = is(`(.+?) \\? (.+?) : (.+)`))) return t('If {c} is true, it leaves {x} in {v}, and if not, {y}: a choice without a branch', { c: m[1].trim(), x: m[2].trim(), y: m[3].trim(), v })
+  if ((m = is(`${X} (==|!=|<=|>=|<|>) ${X}`)))
+    return t('Compares {a} with {b}: {v} is true if {cond}', { a: m[1], b: m[3], v, cond: `${m[1]} ${m[2]} ${m[3]}` })
+  if ((m = is(`${X} \\* ${X} \\+ ${X}`))) return t('Multiplies {a} by {b} and adds {c}, all in one operation, and leaves the result in {v}', { a: m[1], b: m[2], c: m[3], v })
+  if ((m = is(`${X} \\+ ${X} \\* ${X}`))) return t('Multiplies {a} by {b} and adds {c}, all in one operation, and leaves the result in {v}', { a: m[2], b: m[3], c: m[1], v })
+  if ((m = is(`${X} \\+ ${X}`)))
+    return m[1] === v ? t('Adds {b} to {v}', { b: m[2], v }) : m[2] === v ? t('Adds {b} to {v}', { b: m[1], v })
+                      : t('Adds {a} and {b}, and leaves the result in {v}', { a: m[1], b: m[2], v })
+  if ((m = is(`${X} - ${X}`)))
+    return m[1] === v ? t('Subtracts {b} from {v}', { b: m[2], v }) : t('Subtracts {b} from {a}, and leaves the result in {v}', { a: m[1], b: m[2], v })
+  if ((m = is(`${X} \\* ${X}`))) return t('Multiplies {a} by {b}, and leaves the result in {v}', { a: m[1], b: m[2], v })
+  if ((m = is(`${X} (<<|>>) (\\d+)`))) {
+    const k = { a: m[1], v, bits: pl(Number(m[3]), '1 bit', '{n} bits'), p: 2 ** Number(m[3]) }
+    return m[2] === '>>' ? t('Shifts {a} {bits} to the right (it divides by {p}), and leaves the result in {v}', k)
+                         : t('Shifts {a} {bits} to the left (it multiplies by {p}), and leaves the result in {v}', k)
+  }
+  if ((m = is(`(double|single|byte|word|long) \\( ${X} \\)`))) return t('Converts {a} to {size}, and leaves the result in {v}', { a: m[2], size: m[1], v })
+  if ((m = is(`none \\( ${X} \\)`))) return t('{v} is true if {a} is false in all the lanes', { a: m[1], v })
+  if ((m = is(`(?:permute|shuffle) \\( ${X} , ${X} \\)`))) return t('Takes elements of {a} and {b}, in another order, and leaves them in {v}', { a: m[1], b: m[2], v })
+  if ((m = is(`(?:permute|shuffle) \\( ${X} \\)`))) return t('Puts elements of {a} in another order, and leaves them in {v}', { a: m[1], v })
+  if ((m = is(X))) return t('Leaves {a} in {v}', { a: m[1], v })
+  return t('Computes {expr}, and leaves the result in {v}', { expr: e.trim(), v })
+}
+
+// options: executable: the program has data, so that its addresses and the outcome of its branches are
+// the real ones; after: the list is the block after each repetition; repStrides: elements that the
+// accesses to each array advance in each repetition
+export function instructionSummary(list, index, { executable = false, after = false, repStrides = {} } = {}) {
   const inst = list?.[index]
   if (!inst) return ''
   const lat   = Number.isFinite(inst.latency) ? inst.latency : null
@@ -20,6 +62,8 @@ export function instructionSummary(list, index) {
   const L     = Number(inst.lanes) || 1
 
   if (inst.type === 'BRANCH') {
+    if (index === list.length - 1 && after)
+      return t('Branch of the outer loop: the next repetition of the loop starts while {c} is true.', { c: inst.source1 || 'c' }) + exec
     if (index === list.length - 1) {
       const S = Number(inst.stride) || 1
       return t('Loop branch: repeats the body while {c} is true; {ops} per iteration.',
@@ -28,6 +72,9 @@ export function instructionSummary(list, index) {
     if (isConditionalBranch(list, index)) {
       const m = inst.mispredict ?? ''
       const k = skipCount(inst) || 1
+      if (executable)
+        return t('Conditional branch: skips the next {k} if {c} is true, which depends on the data; predicted by a 2-bit counter.',
+                 { c: inst.source1 || '?', k: pl(k, '1 instruction', '{n} instructions') }) + exec
       return t('Conditional branch on {c}: skips the next {k} with probability {p};',
                { c: inst.source1 || '?', k: pl(k, '1 instruction', '{n} instructions'), p: inst.prob ?? 0.5 }) + ' ' +
              (m === '' ? t('mispredicted as a 2-bit predictor says.') : t('mispredicted at rate {m}.', { m })) + exec
@@ -39,31 +86,39 @@ export function instructionSummary(list, index) {
     const c = Number(String(inst.constant ?? '').trim() || 0)
     const what  = L > 1 ? t('{n} {size}s', { n: L, size: inst.size }) : t('one {size}', { size: inst.size })
     const array = inst.source2 || '?'
+    const ref   = reference(inst) ?? array
     if (inst.access === 'search') {     // binary search: the element depends on the key
       const probe = inst.oper === 'PREFETCH'
-        ? t('the element probed {n} iterations later if the key goes {path}', {
-            n: inst.ahead ?? 1,
+        ? t('the element probed {later} if the key goes {path}', {
+            later: pl(inst.ahead ?? 1, '1 iteration later', '{n} iterations later'),
             path: String(inst.path ?? '').split('').map(c => (c === 'R' ? t('right') : t('left'))).join(', ') })
         : t('the element probed by a binary search (it depends on the key)')
       return (inst.oper === 'PREFETCH'
         ? t('Requests into the cache the block of {probe}, of {array} (software prefetch: it does not wait for the block).', { probe, array })
         : t('Loads {what} of {array} into {v}: {probe}.', { what, array, v: inst.destin || '?', probe })) + exec
     }
-    if (inst.oper === 'PREFETCH')
-      return t('Requests into the cache the block of element {c} of {array}, advancing {elements} per iteration (software prefetch: it does not wait for the block).',
-               { c, array, elements: pl(L * Math.abs(s), '1 element', '{n} elements') }) + exec
-    const where = s === 0 ? t('element {c} (fixed address)', { c })
-                : s < 0   ? t('element N−{c} backward', { c })
-                :           t('element {c}', { c })
-    const step  = s === 0 ? '' : ', ' + t('advancing {elements} per iteration',
-                                         { elements: pl(L * Math.abs(s), '1 element', '{n} elements') })
+    const elements = (n) => pl(Math.abs(n), '1 element', '{n} elements')
+    // with stride 0, an index that the loop computes depends on the data (e.g. p = NEXT[p])
+    const indexes = (inst.oper === 'STORE' ? [inst.source3] : [inst.source1, inst.source3]).filter(Boolean)
+    const byData  = executable && s === 0 && indexes.some(v => list.some(i => i.destin === v))
+    const perRep  = Number(repStrides?.[inst.source2]) || 0
+    const where = byData  ? t('The element depends on the data, through {v}: it has no fixed stride.', { v: indexes.join(', ') })
+                : after   ? (perRep ? t('It starts at element {c} and advances {elements} per repetition.', { c, elements: elements(perRep) })
+                                    : t('It is the same element in every repetition.'))
+                : s === 0 ? t(L > 1 ? 'They are the same elements in every iteration.' : 'It is the same element in every iteration.')
+                : s < 0   ? t('It starts at element {c} and goes back {elements} per iteration.', { c: c ? `N−${c}` : 'N', elements: elements(L * s) })
+                :           t('It starts at element {c} and advances {elements} per iteration.', { c, elements: elements(L * s) })
     const mask  = inst.mask ? ', ' + t('only lanes where {m} is true', { m: inst.mask }) : ''
-    const verb  = inst.oper === 'STORE'
-      ? t('Stores {v} ({what}) into {array}', { v: inst.source1 || '?', what, array })
-      : t('Loads {what} of {array} into {v}', { what, array, v: inst.destin || '?' })
-    return `${verb} ${t('from')} ${where}${step}${mask}.${exec}`
+    const what1 = inst.oper === 'PREFETCH' ? t('Requests into the cache the block of {ref} (software prefetch: it does not wait for the block)', { ref })
+                : inst.oper === 'STORE'    ? t('Stores {v} into {ref} ({what})', { v: inst.source1 || '?', ref, what })
+                :                            t('Loads {ref} into {v} ({what})', { ref, what, v: inst.destin || '?' })
+    const rep = !after && !byData && perRep
+      ? ' ' + t('In each repetition of the loop it starts {elements} further on.', { elements: elements(perRep) }) : ''
+    return `${what1}${mask}. ${where}${rep}${exec}`
   }
 
+  const said = operationText(inst)
+  if (said) return `${said} (${inst.type}.${inst.oper}${inst.size ? ` ${inst.size}` : ''}${L > 1 ? ' ' + t('on {n} lanes', { n: L }) : ''}).${exec}`
   const sources = [inst.source1, inst.source2, inst.source3].filter(Boolean)
   const operands = [...sources, ...(String(inst.constant ?? '').trim() ? [String(inst.constant).trim()] : [])]
   return `${inst.type}.${inst.oper}${inst.size ? ` ${inst.size}` : ''}${L > 1 ? ' ' + t('on {n} lanes', { n: L }) : ''}: ` +

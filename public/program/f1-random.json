@@ -1,6 +1,6 @@
 {
   "name": "f1-random",
-  "description": "void f1( float A[], float B[], float C[], int X, float L)\n{\n  for (int x=0; x<X; x++) {\n    if ( A[x] < B[x] )\n      C[x] = A[x];\n  }\n}",
+  "description": "void f1( float A[], float B[],\n         float C[], int X, float L)\n{\n  for (int x=0; x<X; x++) {\n    if ( A[x] < B[x] )\n      C[x] = A[x];\n  }\n}",
   "sourceNote": {
     "en": "executable: A has random values in [0,1): the branch is unpredictable",
     "es": "ejecutable: A tiene valores aleatorios en [0,1): el salto es impredecible",

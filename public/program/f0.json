@@ -1,6 +1,6 @@
 {
   "name": "f0",
-  "description": "void f0( float A[], float B[], float C[], int X, float L)\n{\n  for (int x=0; x<X; x++)\n    C[x] = A[x] + L*B[x];\n}",
+  "description": "void f0( float A[], float B[],\n         float C[], int X, float L)\n{\n  for (int x=0; x<X; x++)\n    C[x] = A[x] + L*B[x];\n}",
   "sourceNote": {
     "en": "scalar, not unrolled: one element of each vector per iteration",
     "es": "escalar, sin desenrollar: un elemento de cada vector por iteración",

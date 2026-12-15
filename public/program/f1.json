@@ -1,6 +1,6 @@
 {
   "name": "f1",
-  "description": "void f1( float A[], float B[], float C[], int X, float L)\n{\n  for (int x=0; x<X; x++) {\n    if ( A[x] < B[x] )\n      C[x] = A[x];\n  }\n}",
+  "description": "void f1( float A[], float B[],\n         float C[], int X, float L)\n{\n  for (int x=0; x<X; x++) {\n    if ( A[x] < B[x] )\n      C[x] = A[x];\n  }\n}",
   "sourceNote": {
     "en": "jae skips the store when A[x] >= B[x]: 0.299 branch mispredictions per iteration (measured)",
     "es": "jae se salta el STORE cuando A[x] >= B[x]: 0,299 fallos de predicción por iteración (medidos)",

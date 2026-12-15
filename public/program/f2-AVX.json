@@ -1,6 +1,6 @@
 {
   "name": "f2-AVX",
-  "description": "void f2( float A[], float B[], float C[], int X, float L)\n{\n  for (int x=0; x<X; x++)\n    C[x] = A[x*2] + B[x];\n}",
+  "description": "void f2( float A[], float B[],\n         float C[], int X, float L)\n{\n  for (int x=0; x<X; x++)\n    C[x] = A[x*2] + B[x];\n}",
   "sourceNote": {
     "en": "vectorized by the compiler with 8 lanes (AVX2, -march=native): 8 elements per iteration",
     "es": "vectorizado por el compilador con 8 carriles (AVX2, -march=native): 8 elementos por iteración",
