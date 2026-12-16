@@ -703,6 +703,8 @@
   .lesson-hide-execution #execution-state,
   .lesson-hide-compareVersions #compare-versions,
   .lesson-hide-branchPrediction .prediction-part,
+  .lesson-hide-branchPrediction .stat-branch,
+  .lesson-hide-branchPrediction #branch-analysis,
   .lesson-hide-processorRevert #revert-processor-button { display: none !important; }
   .lesson-hide-branchPrediction .branch-strip > .wrong { border-bottom-color: white !important; }
   /* the trace of a branch in the text of a card: <span class="branch-trace"><b>T</b><i>N</i>…</span>, as the strips of the Simulation panel */

@@ -102,6 +102,7 @@ export default {
   "Hide this card to explore the simulator; a button at the bottom right brings it back": { es: "Oculta esta tarjeta para explorar el simulador; un botón abajo a la derecha la vuelve a mostrar", ca: "Amaga aquesta targeta per explorar el simulador; un botó a baix a la dreta la torna a mostrar" },
   "Explore the simulator freely. When you are done, close this window and click ✔ Continue to go on with the lesson.": { es: "Explora el simulador libremente. Cuando acabes, cierra esta ventana y pulsa ✔ Continuar para seguir con la lección.", ca: "Explora el simulador lliurement. Quan acabis, tanca aquesta finestra i prem ✔ Continua per seguir amb la lliçó." },
   "Show the tutorial card again": { es: "Volver a mostrar la tarjeta del tutorial", ca: "Torna a mostrar la targeta del tutorial" },
+  "First choose your prediction (tutorial card)": { es: "Primero elige tu predicción (tarjeta del tutorial)", ca: "Primer tria la teva predicció (targeta del tutorial)" },
   "First save your prediction (tutorial card)": { es: "Primero guarda tu predicción (tarjeta del tutorial)", ca: "Primer desa la teva predicció (targeta del tutorial)" },
   "Drag to move the window": { es: "Arrastra para mover la ventana", ca: "Arrossega per moure la finestra" },
 }

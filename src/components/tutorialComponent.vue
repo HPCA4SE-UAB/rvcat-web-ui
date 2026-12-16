@@ -2810,11 +2810,14 @@ const handleClickOutside = (e) => {
 // LIFECYCLE:  Mount/unMount
 // ============================================================================
 
-// The Run Simulation button is blocked while a prediction card waits for its prediction
-watch(() => isActive.value && currentStep.value?.type === 'predict' && !taskState.value.result
-             && !(validationMet.value && taskState.value.prediction !== undefined),
-  (blocked) => { simState.simulationBlocked = blocked ? t('First save your prediction (tutorial card)') : '' },
-  { immediate: true })
+// The Run Simulation button is blocked while a prediction card waits for its prediction (also a
+// prediction with one click: choices with replies, whose actions simulate: flush sync)
+watch(() => !isActive.value ? ''
+    : currentStep.value?.type === 'predict' && !taskState.value.result && !(validationMet.value && taskState.value.prediction !== undefined) ? 'save'
+    : choiceFinal.value && !choiceMade.value && !choosing.value ? 'choose' : '',
+  (blocked) => { simState.simulationBlocked = blocked === 'save' ? t('First save your prediction (tutorial card)')
+                                            : blocked === 'choose' ? t('First choose your prediction (tutorial card)') : '' },
+  { immediate: true, flush: 'sync' })
 
 onMounted(async () => {
   loadOptions()

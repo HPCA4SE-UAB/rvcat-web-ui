@@ -10,951 +10,167 @@
         "es": "<p>Siete experimentos rápidos: tú predices con un clic, el simulador responde. Las preguntas que responden las lecciones.</p>",
         "ca": "<p>Set experiments ràpids: tu predius amb un clic, el simulador respon. Les preguntes que responen les lliçons.</p>"
     },
-    "version": 5,
+    "version": 6,
     "intro": true,
     "programs": [
+        "Base",
+        "V1",
+        "V2",
         {
-          "name": "Base",
-          "description": "float Base(float V[], float W[], int N)\n{\n  float sum = 0;\n  for (int i=0; i<N; i++) {\n    sum = sum + V[i] + W[i];\n  }\n  return sum;\n}",
-          "sourceNote": {"en": "scalar, not unrolled: one element of each vector per iteration", "es": "escalar, sin desenrollar: un elemento de cada vector por iteración", "ca": "escalar, sense desenrotllar: un element de cada vector per iteració"},
-          "compile": "gcc -O2 sum.c -o Base",
-          "N": null,
+          "name": "MV-rows",
+          "description": "// A: 8×8 floats stored by rows\nvoid mv(float A[8][8], float X[8],\n        float Y[8])\n{\n  for (int i=0; i<8; i++) {\n    float s = 0;\n    for (int j=0; j<8; j++)\n      s = s + A[i][j] * X[j];\n    Y[i] = s;\n  }\n}",
+          "sourceNote": {"en": "A stored by rows: the inner loop walks along a row (contiguous elements)", "es": "A guardada por filas: el bucle interno recorre una fila (elementos contiguos)", "ca": "A desada per files: el bucle intern recorre una fila (elements contigus)"},
+          "compile": "gcc -O2 mv_rows.c -o MV-rows",
+          "N": 8,
+          "vlen": null,
+          "rep": 1,
+          "repIndependent": true,
+          "repStrides": {},
+          "mapWidth": {"A": 8},
+          "declarations": [
+            {"name": "s", "role": "data", "type": "FLOAT", "size": "single"},
+            {"name": "a", "role": "data", "type": "FLOAT", "size": "single"},
+            {"name": "x", "role": "data", "type": "FLOAT", "size": "single"},
+            {"name": "A", "role": "array", "type": "FLOAT", "size": "single"},
+            {"name": "X", "role": "array", "type": "FLOAT", "size": "single"},
+            {"name": "Y", "role": "array", "type": "FLOAT", "size": "single"},
+            {"name": "j", "role": "index", "type": "INT", "size": "word"},
+            {"name": "c", "role": "condition", "type": "INT", "size": "word"},
+            {"name": "N", "role": "read-only", "type": "INT", "size": "word"},
+            {"name": "i", "role": "index", "type": "INT", "size": "word"}
+          ],
+          "data": {"seed": 1, "arrays": {"A": {"dims": ["N", "N"], "init": {"kind": "random", "min": 0, "max": 1}}, "X": {"length": "N", "init": {"kind": "random", "min": 0, "max": 1}}, "Y": {"length": "N", "init": {"kind": "constant", "value": 0}}}, "registers": {}, "results": ["Y"]},
+          "instruction_list": [
+            {"text": "i = 0", "type": "INT", "oper": "ARITH", "size": "word", "destin": "i", "source1": "", "source2": "", "source3": "", "constant": "0", "stride": 1, "lanes": 1, "cLine": 5},
+            {"label": "Li", "text": "s = 0.0", "type": "FLOAT", "oper": "ADD", "size": "single", "destin": "s", "source1": "", "source2": "", "source3": "", "constant": "0.0", "stride": 1, "lanes": 1, "cLine": 6},
+            {"text": "j = 0", "type": "INT", "oper": "ARITH", "size": "word", "destin": "j", "source1": "", "source2": "", "source3": "", "constant": "0", "stride": 1, "lanes": 1, "cLine": 7},
+            {"label": "Lj", "text": "a = A[i][j]", "type": "MEM", "oper": "LOAD", "size": "word", "destin": "a", "source1": "j", "source2": "A", "source3": "", "constant": "", "stride": 0, "lanes": 1, "cLine": 8},
+            {"text": "x = X[j]", "type": "MEM", "oper": "LOAD", "size": "word", "destin": "x", "source1": "j", "source2": "X", "source3": "", "constant": "", "stride": 0, "lanes": 1, "cLine": 8},
+            {"text": "s = s + a*x", "type": "FLOAT", "oper": "FMA", "size": "single", "destin": "s", "source1": "a", "source2": "x", "source3": "s", "constant": "", "stride": 1, "lanes": 1, "cLine": 8},
+            {"text": "j = j + 1", "type": "INT", "oper": "ARITH", "size": "word", "destin": "j", "source1": "j", "source2": "", "source3": "", "constant": "1", "stride": 1, "lanes": 1, "cLine": 7},
+            {"text": "c = j != N", "type": "INT", "oper": "ARITH", "size": "word", "destin": "c", "source1": "j", "source2": "N", "source3": "", "constant": "", "stride": 1, "lanes": 1, "cLine": 7},
+            {"text": "if c go to Lj", "type": "BRANCH", "oper": "", "size": "", "destin": "", "source1": "c", "source2": "", "source3": "", "constant": "", "stride": 1, "lanes": 1, "cLine": 7},
+            {"text": "Y[i] = s", "type": "MEM", "oper": "STORE", "size": "word", "destin": "", "source1": "s", "source2": "Y", "source3": "i", "constant": "", "stride": 0, "lanes": 1, "cLine": 9},
+            {"text": "i = i + 1", "type": "INT", "oper": "ARITH", "size": "word", "destin": "i", "source1": "i", "source2": "", "source3": "", "constant": "1", "stride": 1, "lanes": 1, "cLine": 5},
+            {"text": "c = i != N", "type": "INT", "oper": "ARITH", "size": "word", "destin": "c", "source1": "i", "source2": "N", "source3": "", "constant": "", "stride": 1, "lanes": 1, "cLine": 5},
+            {"text": "if c go to Li", "type": "BRANCH", "oper": "", "size": "", "destin": "", "source1": "c", "source2": "", "source3": "", "constant": "", "stride": 0, "lanes": 1, "cLine": 5}
+          ],
+          "epilogue": []
+        },
+        {
+          "name": "MV-cols",
+          "description": "// A: 8×8 floats stored by columns:\n// A[j][i] is the element (i, j)\nvoid mv(float A[8][8], float X[8],\n        float Y[8])\n{\n  for (int i=0; i<8; i++) {\n    float s = 0;\n    for (int j=0; j<8; j++)\n      s = s + A[j][i] * X[j];\n    Y[i] = s;\n  }\n}",
+          "sourceNote": {"en": "A stored by columns: the inner loop jumps 8 elements at each access", "es": "A guardada por columnas: el bucle interno salta 8 elementos en cada acceso", "ca": "A desada per columnes: el bucle intern salta 8 elements a cada accés"},
+          "compile": "gcc -O2 mv_cols.c -o MV-cols",
+          "N": 8,
+          "vlen": null,
+          "rep": 1,
+          "repIndependent": true,
+          "repStrides": {},
+          "mapWidth": {"A": 8},
+          "declarations": [
+            {"name": "s", "role": "data", "type": "FLOAT", "size": "single"},
+            {"name": "a", "role": "data", "type": "FLOAT", "size": "single"},
+            {"name": "x", "role": "data", "type": "FLOAT", "size": "single"},
+            {"name": "A", "role": "array", "type": "FLOAT", "size": "single"},
+            {"name": "X", "role": "array", "type": "FLOAT", "size": "single"},
+            {"name": "Y", "role": "array", "type": "FLOAT", "size": "single"},
+            {"name": "j", "role": "index", "type": "INT", "size": "word"},
+            {"name": "c", "role": "condition", "type": "INT", "size": "word"},
+            {"name": "N", "role": "read-only", "type": "INT", "size": "word"},
+            {"name": "i", "role": "index", "type": "INT", "size": "word"}
+          ],
+          "data": {"seed": 1, "arrays": {"A": {"dims": ["N", "N"], "init": {"kind": "random", "min": 0, "max": 1}}, "X": {"length": "N", "init": {"kind": "random", "min": 0, "max": 1}}, "Y": {"length": "N", "init": {"kind": "constant", "value": 0}}}, "registers": {}, "results": ["Y"]},
+          "instruction_list": [
+            {"text": "i = 0", "type": "INT", "oper": "ARITH", "size": "word", "destin": "i", "source1": "", "source2": "", "source3": "", "constant": "0", "stride": 1, "lanes": 1, "cLine": 6},
+            {"label": "Li", "text": "s = 0.0", "type": "FLOAT", "oper": "ADD", "size": "single", "destin": "s", "source1": "", "source2": "", "source3": "", "constant": "0.0", "stride": 1, "lanes": 1, "cLine": 7},
+            {"text": "j = 0", "type": "INT", "oper": "ARITH", "size": "word", "destin": "j", "source1": "", "source2": "", "source3": "", "constant": "0", "stride": 1, "lanes": 1, "cLine": 8},
+            {"label": "Lj", "text": "a = A[j][i]", "type": "MEM", "oper": "LOAD", "size": "word", "destin": "a", "source1": "j", "source2": "A", "source3": "", "constant": "", "stride": 0, "lanes": 1, "cLine": 9},
+            {"text": "x = X[j]", "type": "MEM", "oper": "LOAD", "size": "word", "destin": "x", "source1": "j", "source2": "X", "source3": "", "constant": "", "stride": 0, "lanes": 1, "cLine": 9},
+            {"text": "s = s + a*x", "type": "FLOAT", "oper": "FMA", "size": "single", "destin": "s", "source1": "a", "source2": "x", "source3": "s", "constant": "", "stride": 1, "lanes": 1, "cLine": 9},
+            {"text": "j = j + 1", "type": "INT", "oper": "ARITH", "size": "word", "destin": "j", "source1": "j", "source2": "", "source3": "", "constant": "1", "stride": 1, "lanes": 1, "cLine": 8},
+            {"text": "c = j != N", "type": "INT", "oper": "ARITH", "size": "word", "destin": "c", "source1": "j", "source2": "N", "source3": "", "constant": "", "stride": 1, "lanes": 1, "cLine": 8},
+            {"text": "if c go to Lj", "type": "BRANCH", "oper": "", "size": "", "destin": "", "source1": "c", "source2": "", "source3": "", "constant": "", "stride": 1, "lanes": 1, "cLine": 8},
+            {"text": "Y[i] = s", "type": "MEM", "oper": "STORE", "size": "word", "destin": "", "source1": "s", "source2": "Y", "source3": "i", "constant": "", "stride": 0, "lanes": 1, "cLine": 10},
+            {"text": "i = i + 1", "type": "INT", "oper": "ARITH", "size": "word", "destin": "i", "source1": "i", "source2": "", "source3": "", "constant": "1", "stride": 1, "lanes": 1, "cLine": 6},
+            {"text": "c = i != N", "type": "INT", "oper": "ARITH", "size": "word", "destin": "c", "source1": "i", "source2": "N", "source3": "", "constant": "", "stride": 1, "lanes": 1, "cLine": 6},
+            {"text": "if c go to Li", "type": "BRANCH", "oper": "", "size": "", "destin": "", "source1": "c", "source2": "", "source3": "", "constant": "", "stride": 0, "lanes": 1, "cLine": 6}
+          ],
+          "epilogue": []
+        },
+        {
+          "name": "BSEARCH",
+          "description": "int search ( int A[], int n, int key ) {\n  int b = 0;\n  while ( n > 1 ) {\n    int h = n / 2;\n    int t = A[b+h];\n    b = (t < key) ? b+h : b;\n    n = n - h;\n  }\n  return b;\n}",
+          "sourceNote": {"en": "branchless binary search: the LOAD of each iteration needs b, computed from the LOAD of the previous one", "es": "búsqueda binaria sin saltos: el LOAD de cada iteración necesita b, calculado a partir del LOAD de la anterior", "ca": "cerca binària sense salts: el LOAD de cada iteració necessita b, calculat a partir del LOAD de l'anterior"},
+          "compile": "gcc -O3 -march=native SEARCH.c -o BSEARCH",
+          "N": 16,
           "vlen": null,
           "rep": 1,
           "repIndependent": true,
           "repStrides": {},
           "mapWidth": {},
           "declarations": [
-            {"name": "tmp", "role": "data", "type": "FLOAT", "size": "single"},
-            {"name": "V", "role": "array", "type": "FLOAT", "size": "single"},
-            {"name": "i", "role": "index", "type": "INT", "size": "word"},
-            {"name": "sum", "role": "data", "type": "FLOAT", "size": "single"},
-            {"name": "W", "role": "array", "type": "FLOAT", "size": "single"},
+            {"name": "A", "role": "array", "type": "INT", "size": "word"},
+            {"name": "b", "role": "data", "type": "INT", "size": "word"},
+            {"name": "h", "role": "data", "type": "INT", "size": "word"},
+            {"name": "n", "role": "data", "type": "INT", "size": "word"},
+            {"name": "t", "role": "data", "type": "INT", "size": "word"},
+            {"name": "key", "role": "read-only", "type": "INT", "size": "word"},
+            {"name": "lt", "role": "condition", "type": "INT", "size": "word"},
             {"name": "c", "role": "condition", "type": "INT", "size": "word"},
-            {"name": "N", "role": "read-only", "type": "INT", "size": "word"}
+            {"name": "b_new", "role": "data", "type": "INT", "size": "word"}
           ],
-          "data": null,
+          "data": {"seed": 5, "arrays": {"A": {"length": "1 << N", "init": {"kind": "range", "start": 0, "step": 2}}}, "registers": {"n": "1 << N", "key": 37771}, "results": ["b"]},
           "instruction_list": [
-            {"text": "tmp = V[i]", "cLine": 5, "type": "MEM", "oper": "LOAD", "size": "word", "destin": "tmp", "source1": "i", "source2": "V", "source3": "", "constant": "", "stride": 1, "lanes": 1},
-            {"text": "sum = sum + tmp", "cLine": 5, "type": "FLOAT", "oper": "ADD", "size": "single", "destin": "sum", "source1": "sum", "source2": "tmp", "source3": "", "constant": ""},
-            {"text": "tmp = W[i]", "cLine": 5, "type": "MEM", "oper": "LOAD", "size": "word", "destin": "tmp", "source1": "i", "source2": "W", "source3": "", "constant": "", "stride": 1, "lanes": 1},
-            {"text": "sum = sum + tmp", "cLine": 5, "type": "FLOAT", "oper": "ADD", "size": "single", "destin": "sum", "source1": "sum", "source2": "tmp", "source3": "", "constant": ""},
-            {"text": "i = i + 1", "cLine": 4, "type": "INT", "oper": "ARITH", "size": "word", "destin": "i", "source1": "i", "source2": "", "source3": "", "constant": "1", "stride": 1},
-            {"text": "c = i != N", "cLine": 4, "type": "INT", "oper": "ARITH", "size": "word", "destin": "c", "source1": "i", "source2": "N", "source3": "", "constant": "", "stride": 1},
-            {"text": "if c go back", "cLine": 4, "type": "BRANCH", "oper": "", "size": "", "destin": "", "source1": "c", "source2": "", "source3": "", "constant": "", "stride": 1}
+            {"text": "b = 0", "type": "INT", "oper": "ARITH", "size": "word", "destin": "b", "source1": "", "source2": "", "source3": "", "constant": "0", "stride": 1, "lanes": 1, "cLine": 2},
+            {"label": "Loop", "text": "h = n >> 1", "type": "INT", "oper": "SHIFT", "size": "word", "destin": "h", "source1": "n", "source2": "", "source3": "", "constant": "1", "stride": 1, "lanes": 1, "cLine": 4},
+            {"text": "t = A[b+h]", "type": "MEM", "oper": "LOAD", "size": "word", "destin": "t", "source1": "b", "source2": "A", "source3": "h", "constant": "", "stride": 0, "lanes": 1, "cLine": 5},
+            {"text": "lt = t < key", "type": "INT", "oper": "ARITH", "size": "word", "destin": "lt", "source1": "t", "source2": "key", "source3": "", "constant": "", "stride": 1, "lanes": 1, "cLine": 6},
+            {"text": "b_new = b+h", "type": "INT", "oper": "ARITH", "size": "word", "destin": "b_new", "source1": "b", "source2": "h", "source3": "", "constant": "", "stride": 1, "lanes": 1, "cLine": 6},
+            {"text": "b = lt ? b_new : b", "type": "INT", "oper": "ARITH", "size": "word", "destin": "b", "source1": "lt", "source2": "b_new", "source3": "b", "constant": "", "stride": 1, "lanes": 1, "cLine": 6},
+            {"text": "n = n - h", "type": "INT", "oper": "ARITH", "size": "word", "destin": "n", "source1": "n", "source2": "h", "source3": "", "constant": "", "stride": 1, "lanes": 1, "cLine": 7},
+            {"text": "c = n > 1", "type": "INT", "oper": "ARITH", "size": "word", "destin": "c", "source1": "n", "source2": "", "source3": "", "constant": "1", "stride": 1, "lanes": 1, "cLine": 3},
+            {"text": "if c go to Loop", "type": "BRANCH", "oper": "", "size": "", "destin": "", "source1": "c", "source2": "", "source3": "", "constant": "", "stride": 1, "lanes": 1, "cLine": 3}
           ],
           "epilogue": []
         },
         {
-          "name": "V1",
-          "description": "float V1(float V[], float W[], int N)\n{\n  float sum = 0;\n  for (int i=0; i<N; i++)\n    sum = sum + (V[i] + W[i]);\n  return sum;\n}",
-          "sourceNote": {"en": "like Base, with other parentheses: V[i] and W[i] are added first, and then their sum to sum", "es": "como Base, con otros paréntesis: primero se suman V[i] y W[i], y después su suma a sum", "ca": "com Base, amb altres parèntesis: primer se sumen V[i] i W[i], i després la seva suma a sum"},
-          "compile": "gcc -O2 sum_v1.c -o V1",
-          "N": null,
+          "name": "BSEARCH-pf1",
+          "description": "int search ( int A[], int n, int key ) {\n  int b = 0;\n  while ( n > 1 ) {\n    int h = n / 2;\n    int t = A[b+h];\n    // next probe, if in the lower half:\n    __builtin_prefetch(&A[b + h/2]);\n    // next probe, if in the upper half:\n    __builtin_prefetch(&A[b + h + h/2]);\n    b = (t < key) ? b+h : b;\n    n = n - h;\n  }\n  return b;\n}",
+          "sourceNote": {"en": "2 software prefetches: the probes of the next iteration, one for each half (only one is right)", "es": "2 prefetches por software: las consultas de la iteración siguiente, una por cada mitad (solo una es la buena)", "ca": "2 prefetches per programari: les consultes de la iteració següent, una per cada meitat (només una és la bona)"},
+          "compile": "gcc -O3 -march=native SEARCH.c -o BSEARCH-pf1",
+          "N": 16,
           "vlen": null,
           "rep": 1,
           "repIndependent": true,
           "repStrides": {},
           "mapWidth": {},
           "declarations": [
-            {"name": "tmp", "role": "data", "type": "FLOAT", "size": "single"},
-            {"name": "V", "role": "array", "type": "FLOAT", "size": "single"},
-            {"name": "i", "role": "index", "type": "INT", "size": "word"},
-            {"name": "tmp2", "role": "data", "type": "FLOAT", "size": "single"},
-            {"name": "W", "role": "array", "type": "FLOAT", "size": "single"},
-            {"name": "sum", "role": "data", "type": "FLOAT", "size": "single"},
+            {"name": "A", "role": "array", "type": "INT", "size": "word"},
+            {"name": "b", "role": "data", "type": "INT", "size": "word"},
+            {"name": "h", "role": "data", "type": "INT", "size": "word"},
+            {"name": "n", "role": "data", "type": "INT", "size": "word"},
+            {"name": "t", "role": "data", "type": "INT", "size": "word"},
+            {"name": "key", "role": "read-only", "type": "INT", "size": "word"},
+            {"name": "lt", "role": "condition", "type": "INT", "size": "word"},
             {"name": "c", "role": "condition", "type": "INT", "size": "word"},
-            {"name": "N", "role": "read-only", "type": "INT", "size": "word"}
+            {"name": "b_new", "role": "data", "type": "INT", "size": "word"}
           ],
-          "data": null,
+          "data": {"seed": 5, "arrays": {"A": {"length": "1 << N", "init": {"kind": "range", "start": 0, "step": 2}}}, "registers": {"n": "1 << N", "key": 37771}, "results": ["b"]},
           "instruction_list": [
-            {"text": "tmp = V[i]", "cLine": 5, "type": "MEM", "oper": "LOAD", "size": "word", "destin": "tmp", "source1": "i", "source2": "V", "source3": "", "constant": "", "stride": 1, "lanes": 1},
-            {"text": "tmp2 = W[i]", "cLine": 5, "type": "MEM", "oper": "LOAD", "size": "word", "destin": "tmp2", "source1": "i", "source2": "W", "source3": "", "constant": "", "stride": 1, "lanes": 1},
-            {"text": "tmp = tmp + tmp2", "cLine": 5, "type": "FLOAT", "oper": "ADD", "size": "single", "destin": "tmp", "source1": "tmp", "source2": "tmp2", "source3": "", "constant": ""},
-            {"text": "sum = sum + tmp", "cLine": 5, "type": "FLOAT", "oper": "ADD", "size": "single", "destin": "sum", "source1": "sum", "source2": "tmp", "source3": "", "constant": ""},
-            {"text": "i = i + 1", "cLine": 4, "type": "INT", "oper": "ARITH", "size": "word", "destin": "i", "source1": "i", "source2": "", "source3": "", "constant": "1"},
-            {"text": "c = i != N", "cLine": 4, "type": "INT", "oper": "ARITH", "size": "word", "destin": "c", "source1": "i", "source2": "N", "source3": "", "constant": ""},
-            {"text": "if c go back", "cLine": 4, "type": "BRANCH", "oper": "", "size": "", "destin": "", "source1": "c", "source2": "", "source3": "", "constant": "", "stride": 1}
+            {"text": "b = 0", "type": "INT", "oper": "ARITH", "size": "word", "destin": "b", "source1": "", "source2": "", "source3": "", "constant": "0", "stride": 1, "lanes": 1, "cLine": 2},
+            {"label": "Loop", "text": "h = n >> 1", "type": "INT", "oper": "SHIFT", "size": "word", "destin": "h", "source1": "n", "source2": "", "source3": "", "constant": "1", "stride": 1, "lanes": 1, "cLine": 4},
+            {"text": "t = A[b+h]", "type": "MEM", "oper": "LOAD", "size": "word", "destin": "t", "source1": "b", "source2": "A", "source3": "h", "constant": "", "stride": 0, "lanes": 1, "cLine": 5},
+            {"text": "prefetch A[b+(h>>1)]", "type": "MEM", "oper": "PREFETCH", "size": "word", "destin": "", "source1": "b", "source2": "A", "source3": "h", "constant": "", "stride": 0, "lanes": 1, "cLine": 7},
+            {"text": "prefetch A[b+h+(h>>1)]", "type": "MEM", "oper": "PREFETCH", "size": "word", "destin": "", "source1": "b", "source2": "A", "source3": "h", "constant": "", "stride": 0, "lanes": 1, "cLine": 9},
+            {"text": "lt = t < key", "type": "INT", "oper": "ARITH", "size": "word", "destin": "lt", "source1": "t", "source2": "key", "source3": "", "constant": "", "stride": 1, "lanes": 1, "cLine": 10},
+            {"text": "b_new = b+h", "type": "INT", "oper": "ARITH", "size": "word", "destin": "b_new", "source1": "b", "source2": "h", "source3": "", "constant": "", "stride": 1, "lanes": 1, "cLine": 10},
+            {"text": "b = lt ? b_new : b", "type": "INT", "oper": "ARITH", "size": "word", "destin": "b", "source1": "lt", "source2": "b_new", "source3": "b", "constant": "", "stride": 1, "lanes": 1, "cLine": 10},
+            {"text": "n = n - h", "type": "INT", "oper": "ARITH", "size": "word", "destin": "n", "source1": "n", "source2": "h", "source3": "", "constant": "", "stride": 1, "lanes": 1, "cLine": 11},
+            {"text": "c = n > 1", "type": "INT", "oper": "ARITH", "size": "word", "destin": "c", "source1": "n", "source2": "", "source3": "", "constant": "1", "stride": 1, "lanes": 1, "cLine": 3},
+            {"text": "if c go to Loop", "type": "BRANCH", "oper": "", "size": "", "destin": "", "source1": "c", "source2": "", "source3": "", "constant": "", "stride": 1, "lanes": 1, "cLine": 3}
           ],
           "epilogue": []
-        },
-        {
-          "name": "V2",
-          "description": "float V2(float V[], float W[], int N)\n{\n  float sum = 0;\n  for (int i=0; i<N; i+=2) {\n    sum = sum + V[i] + W[i]\n              + V[i+1] + W[i+1];\n  }\n  return sum;\n}",
-          "sourceNote": {"en": "unrolled 2 times by the programmer: 2 elements of each vector per iteration", "es": "desenrollado 2 veces por el programador: 2 elementos de cada vector por iteración", "ca": "desenrotllat 2 vegades pel programador: 2 elements de cada vector per iteració"},
-          "compile": "gcc -O2 sum_v2.c -o V2",
-          "N": null,
-          "vlen": null,
-          "rep": 1,
-          "repIndependent": true,
-          "repStrides": {},
-          "mapWidth": {},
-          "declarations": [
-            {"name": "tmp", "role": "data", "type": "FLOAT", "size": "single"},
-            {"name": "V", "role": "array", "type": "FLOAT", "size": "single"},
-            {"name": "i", "role": "index", "type": "INT", "size": "word"},
-            {"name": "sum", "role": "data", "type": "FLOAT", "size": "single"},
-            {"name": "W", "role": "array", "type": "FLOAT", "size": "single"},
-            {"name": "c", "role": "condition", "type": "INT", "size": "word"},
-            {"name": "N", "role": "read-only", "type": "INT", "size": "word"}
-          ],
-          "data": null,
-          "instruction_list": [
-            {"text": "tmp = V[i]", "cLine": 5, "type": "MEM", "oper": "LOAD", "size": "word", "destin": "tmp", "source1": "i", "source2": "V", "source3": "", "constant": "", "stride": 2, "lanes": 1},
-            {"text": "sum = sum + tmp", "cLine": 5, "type": "FLOAT", "oper": "ADD", "size": "single", "destin": "sum", "source1": "sum", "source2": "tmp", "source3": "", "constant": ""},
-            {"text": "tmp = W[i]", "cLine": 5, "type": "MEM", "oper": "LOAD", "size": "word", "destin": "tmp", "source1": "i", "source2": "W", "source3": "", "constant": "", "stride": 2, "lanes": 1},
-            {"text": "sum = sum + tmp", "cLine": 5, "type": "FLOAT", "oper": "ADD", "size": "single", "destin": "sum", "source1": "sum", "source2": "tmp", "source3": "", "constant": ""},
-            {"text": "tmp = V[i+1]", "cLine": 6, "type": "MEM", "oper": "LOAD", "size": "word", "destin": "tmp", "source1": "i", "source2": "V", "source3": "", "constant": "1", "stride": 2, "lanes": 1},
-            {"text": "sum = sum + tmp", "cLine": 6, "type": "FLOAT", "oper": "ADD", "size": "single", "destin": "sum", "source1": "sum", "source2": "tmp", "source3": "", "constant": ""},
-            {"text": "tmp = W[i+1]", "cLine": 6, "type": "MEM", "oper": "LOAD", "size": "word", "destin": "tmp", "source1": "i", "source2": "W", "source3": "", "constant": "1", "stride": 2, "lanes": 1},
-            {"text": "sum = sum + tmp", "cLine": 6, "type": "FLOAT", "oper": "ADD", "size": "single", "destin": "sum", "source1": "sum", "source2": "tmp", "source3": "", "constant": ""},
-            {"text": "i = i + 2", "cLine": 4, "type": "INT", "oper": "ARITH", "size": "word", "destin": "i", "source1": "i", "source2": "", "source3": "", "constant": "2"},
-            {"text": "c = i != N", "cLine": 4, "type": "INT", "oper": "ARITH", "size": "word", "destin": "c", "source1": "i", "source2": "N", "source3": "", "constant": ""},
-            {"text": "if c go back", "cLine": 4, "type": "BRANCH", "oper": "", "size": "", "destin": "", "source1": "c", "source2": "", "source3": "", "constant": "", "stride": 2}
-          ],
-          "epilogue": []
-        },
-        {
-            "name": "MV-rows",
-            "description": "// A: 8×8 floats stored by rows\nvoid mv(float A[8][8], float X[8],\n        float Y[8])\n{\n  // outer loop: Rep = 8 in RVCAT\n  for (int i=0; i<8; i++) {\n    float s = 0;\n    for (int j=0; j<8; j++)\n      s = s + A[i][j] * X[j];\n    Y[i] = s;\n  }\n}",
-            "sourceNote": {
-                "en": "A stored by rows: the inner loop walks along a row (contiguous elements)",
-                "es": "A guardada por filas: el bucle interno recorre una fila (elementos contiguos)",
-                "ca": "A desada per files: el bucle intern recorre una fila (elements contigus)"
-            },
-            "compile": "gcc -O2 mv_rows.c -o MV-rows",
-            "N": 8,
-            "vlen": null,
-            "rep": 8,
-            "repIndependent": true,
-            "repStrides": {
-                "A": 8,
-                "Y": 1
-            },
-            "mapWidth": {
-                "A": 8
-            },
-            "declarations": [
-                {
-                    "name": "s",
-                    "role": "data",
-                    "type": "FLOAT",
-                    "size": "single"
-                },
-                {
-                    "name": "a",
-                    "role": "data",
-                    "type": "FLOAT",
-                    "size": "single"
-                },
-                {
-                    "name": "x",
-                    "role": "data",
-                    "type": "FLOAT",
-                    "size": "single"
-                },
-                {
-                    "name": "A",
-                    "role": "array",
-                    "type": "FLOAT",
-                    "size": "single"
-                },
-                {
-                    "name": "X",
-                    "role": "array",
-                    "type": "FLOAT",
-                    "size": "single"
-                },
-                {
-                    "name": "Y",
-                    "role": "array",
-                    "type": "FLOAT",
-                    "size": "single"
-                },
-                {
-                    "name": "j",
-                    "role": "index",
-                    "type": "INT",
-                    "size": "word"
-                },
-                {
-                    "name": "c",
-                    "role": "condition",
-                    "type": "INT",
-                    "size": "word"
-                },
-                {
-                    "name": "N",
-                    "role": "read-only",
-                    "type": "INT",
-                    "size": "word"
-                },
-                {
-                    "name": "i",
-                    "role": "index",
-                    "type": "INT",
-                    "size": "word"
-                }
-            ],
-            "data": null,
-            "instruction_list": [
-                {
-                    "text": "a = A[i][j]",
-                    "type": "MEM",
-                    "oper": "LOAD",
-                    "size": "word",
-                    "destin": "a",
-                    "source1": "j",
-                    "source2": "A",
-                    "source3": "",
-                    "constant": "",
-                    "stride": 1,
-                    "lanes": 1,
-                    "cLine": 9
-                },
-                {
-                    "text": "x = X[j]",
-                    "type": "MEM",
-                    "oper": "LOAD",
-                    "size": "word",
-                    "destin": "x",
-                    "source1": "j",
-                    "source2": "X",
-                    "source3": "",
-                    "constant": "",
-                    "stride": 1,
-                    "lanes": 1,
-                    "cLine": 9
-                },
-                {
-                    "text": "s = s + a*x",
-                    "type": "FLOAT",
-                    "oper": "FMA",
-                    "size": "single",
-                    "destin": "s",
-                    "source1": "a",
-                    "source2": "x",
-                    "source3": "s",
-                    "constant": "",
-                    "cLine": 9
-                },
-                {
-                    "text": "j = j + 1",
-                    "type": "INT",
-                    "oper": "ARITH",
-                    "size": "word",
-                    "destin": "j",
-                    "source1": "j",
-                    "source2": "",
-                    "source3": "",
-                    "constant": "1",
-                    "cLine": 8
-                },
-                {
-                    "text": "c = j != N",
-                    "type": "INT",
-                    "oper": "ARITH",
-                    "size": "word",
-                    "destin": "c",
-                    "source1": "j",
-                    "source2": "N",
-                    "source3": "",
-                    "constant": "",
-                    "cLine": 8
-                },
-                {
-                    "text": "if c go back",
-                    "type": "BRANCH",
-                    "oper": "",
-                    "size": "",
-                    "destin": "",
-                    "source1": "c",
-                    "source2": "",
-                    "source3": "",
-                    "constant": "",
-                    "stride": 1,
-                    "cLine": 8
-                }
-            ],
-            "epilogue": [
-                {
-                    "text": "Y[i] = s",
-                    "type": "MEM",
-                    "oper": "STORE",
-                    "size": "word",
-                    "destin": "",
-                    "source1": "s",
-                    "source2": "Y",
-                    "source3": "i",
-                    "constant": "",
-                    "stride": 0,
-                    "lanes": 1,
-                    "cLine": 10
-                },
-                {
-                    "text": "j = 0",
-                    "type": "INT",
-                    "oper": "ARITH",
-                    "size": "word",
-                    "destin": "j",
-                    "source1": "",
-                    "source2": "",
-                    "source3": "",
-                    "constant": "0",
-                    "cLine": 8
-                },
-                {
-                    "text": "i = i + 1",
-                    "type": "INT",
-                    "oper": "ARITH",
-                    "size": "word",
-                    "destin": "i",
-                    "source1": "i",
-                    "source2": "",
-                    "source3": "",
-                    "constant": "1",
-                    "cLine": 6
-                },
-                {
-                    "text": "c = i != N",
-                    "type": "INT",
-                    "oper": "ARITH",
-                    "size": "word",
-                    "destin": "c",
-                    "source1": "i",
-                    "source2": "N",
-                    "source3": "",
-                    "constant": "",
-                    "cLine": 6
-                },
-                {
-                    "text": "if c go back",
-                    "type": "BRANCH",
-                    "oper": "",
-                    "size": "",
-                    "destin": "",
-                    "source1": "c",
-                    "source2": "",
-                    "source3": "",
-                    "constant": "",
-                    "stride": 1,
-                    "cLine": 6
-                }
-            ]
-        },
-        {
-            "name": "MV-cols",
-            "description": "// A: 8×8 floats stored by columns:\n// A[j][i] is the element (i, j)\nvoid mv(float A[8][8], float X[8],\n        float Y[8])\n{\n  // outer loop: Rep = 8 in RVCAT\n  for (int i=0; i<8; i++) {\n    float s = 0;\n    for (int j=0; j<8; j++)\n      s = s + A[j][i] * X[j];\n    Y[i] = s;\n  }\n}",
-            "sourceNote": {
-                "en": "A stored by columns: the inner loop jumps 8 elements at each access",
-                "es": "A guardada por columnas: el bucle interno salta 8 elementos en cada acceso",
-                "ca": "A desada per columnes: el bucle intern salta 8 elements a cada accés"
-            },
-            "compile": "gcc -O2 mv_cols.c -o MV-cols",
-            "N": 8,
-            "vlen": null,
-            "rep": 8,
-            "repIndependent": true,
-            "repStrides": {
-                "A": 1,
-                "Y": 1
-            },
-            "mapWidth": {
-                "A": 8
-            },
-            "declarations": [
-                {
-                    "name": "s",
-                    "role": "data",
-                    "type": "FLOAT",
-                    "size": "single"
-                },
-                {
-                    "name": "a",
-                    "role": "data",
-                    "type": "FLOAT",
-                    "size": "single"
-                },
-                {
-                    "name": "x",
-                    "role": "data",
-                    "type": "FLOAT",
-                    "size": "single"
-                },
-                {
-                    "name": "A",
-                    "role": "array",
-                    "type": "FLOAT",
-                    "size": "single"
-                },
-                {
-                    "name": "X",
-                    "role": "array",
-                    "type": "FLOAT",
-                    "size": "single"
-                },
-                {
-                    "name": "Y",
-                    "role": "array",
-                    "type": "FLOAT",
-                    "size": "single"
-                },
-                {
-                    "name": "j",
-                    "role": "index",
-                    "type": "INT",
-                    "size": "word"
-                },
-                {
-                    "name": "c",
-                    "role": "condition",
-                    "type": "INT",
-                    "size": "word"
-                },
-                {
-                    "name": "N",
-                    "role": "read-only",
-                    "type": "INT",
-                    "size": "word"
-                },
-                {
-                    "name": "i",
-                    "role": "index",
-                    "type": "INT",
-                    "size": "word"
-                }
-            ],
-            "data": null,
-            "instruction_list": [
-                {
-                    "text": "a = A[j][i]",
-                    "type": "MEM",
-                    "oper": "LOAD",
-                    "size": "word",
-                    "destin": "a",
-                    "source1": "j",
-                    "source2": "A",
-                    "source3": "",
-                    "constant": "",
-                    "stride": 8,
-                    "lanes": 1,
-                    "cLine": 10
-                },
-                {
-                    "text": "x = X[j]",
-                    "type": "MEM",
-                    "oper": "LOAD",
-                    "size": "word",
-                    "destin": "x",
-                    "source1": "j",
-                    "source2": "X",
-                    "source3": "",
-                    "constant": "",
-                    "stride": 1,
-                    "lanes": 1,
-                    "cLine": 10
-                },
-                {
-                    "text": "s = s + a*x",
-                    "type": "FLOAT",
-                    "oper": "FMA",
-                    "size": "single",
-                    "destin": "s",
-                    "source1": "a",
-                    "source2": "x",
-                    "source3": "s",
-                    "constant": "",
-                    "cLine": 10
-                },
-                {
-                    "text": "j = j + 1",
-                    "type": "INT",
-                    "oper": "ARITH",
-                    "size": "word",
-                    "destin": "j",
-                    "source1": "j",
-                    "source2": "",
-                    "source3": "",
-                    "constant": "1",
-                    "cLine": 9
-                },
-                {
-                    "text": "c = j != N",
-                    "type": "INT",
-                    "oper": "ARITH",
-                    "size": "word",
-                    "destin": "c",
-                    "source1": "j",
-                    "source2": "N",
-                    "source3": "",
-                    "constant": "",
-                    "cLine": 9
-                },
-                {
-                    "text": "if c go back",
-                    "type": "BRANCH",
-                    "oper": "",
-                    "size": "",
-                    "destin": "",
-                    "source1": "c",
-                    "source2": "",
-                    "source3": "",
-                    "constant": "",
-                    "stride": 1,
-                    "cLine": 9
-                }
-            ],
-            "epilogue": [
-                {
-                    "text": "Y[i] = s",
-                    "type": "MEM",
-                    "oper": "STORE",
-                    "size": "word",
-                    "destin": "",
-                    "source1": "s",
-                    "source2": "Y",
-                    "source3": "i",
-                    "constant": "",
-                    "stride": 0,
-                    "lanes": 1,
-                    "cLine": 11
-                },
-                {
-                    "text": "j = 0",
-                    "type": "INT",
-                    "oper": "ARITH",
-                    "size": "word",
-                    "destin": "j",
-                    "source1": "",
-                    "source2": "",
-                    "source3": "",
-                    "constant": "0",
-                    "cLine": 9
-                },
-                {
-                    "text": "i = i + 1",
-                    "type": "INT",
-                    "oper": "ARITH",
-                    "size": "word",
-                    "destin": "i",
-                    "source1": "i",
-                    "source2": "",
-                    "source3": "",
-                    "constant": "1",
-                    "cLine": 7
-                },
-                {
-                    "text": "c = i != N",
-                    "type": "INT",
-                    "oper": "ARITH",
-                    "size": "word",
-                    "destin": "c",
-                    "source1": "i",
-                    "source2": "N",
-                    "source3": "",
-                    "constant": "",
-                    "cLine": 7
-                },
-                {
-                    "text": "if c go back",
-                    "type": "BRANCH",
-                    "oper": "",
-                    "size": "",
-                    "destin": "",
-                    "source1": "c",
-                    "source2": "",
-                    "source3": "",
-                    "constant": "",
-                    "stride": 1,
-                    "cLine": 7
-                }
-            ]
-        },
-        {
-            "name": "BSEARCH",
-            "description": "int search ( int A[], int n, int key ) {\n  int b = 0;\n  while ( n > 1 ) {\n    int h = n / 2;\n    int t = A[b+h];\n    b = (t < key) ? b+h : b;\n    n = n - h;\n  }\n  return b;\n}",
-            "sourceNote": {
-                "en": "branchless binary search: the LOAD of each iteration needs b, computed from the LOAD of the previous one",
-                "es": "búsqueda binaria sin saltos: el LOAD de cada iteración necesita b, calculado a partir del LOAD de la anterior",
-                "ca": "cerca binària sense salts: el LOAD de cada iteració necessita b, calculat a partir del LOAD de l'anterior"
-            },
-            "compile": "gcc -O3 -march=native SEARCH.c -o BSEARCH",
-            "N": 16,
-            "vlen": null,
-            "rep": 1,
-            "repIndependent": true,
-            "repStrides": {},
-            "mapWidth": {},
-            "declarations": [
-                {
-                    "name": "A",
-                    "role": "array",
-                    "type": "INT",
-                    "size": "word"
-                },
-                {
-                    "name": "b",
-                    "role": "data",
-                    "type": "INT",
-                    "size": "word"
-                },
-                {
-                    "name": "h",
-                    "role": "data",
-                    "type": "INT",
-                    "size": "word"
-                },
-                {
-                    "name": "n",
-                    "role": "data",
-                    "type": "INT",
-                    "size": "word"
-                },
-                {
-                    "name": "t",
-                    "role": "data",
-                    "type": "INT",
-                    "size": "word"
-                },
-                {
-                    "name": "key",
-                    "role": "read-only",
-                    "type": "INT",
-                    "size": "word"
-                },
-                {
-                    "name": "lt",
-                    "role": "condition",
-                    "type": "INT",
-                    "size": "word"
-                },
-                {
-                    "name": "c",
-                    "role": "condition",
-                    "type": "INT",
-                    "size": "word"
-                },
-                {
-                    "name": "b_new",
-                    "role": "data",
-                    "type": "INT",
-                    "size": "word"
-                }
-            ],
-            "data": null,
-            "instruction_list": [
-                {
-                    "text": "h = n >> 1",
-                    "type": "INT",
-                    "oper": "SHIFT",
-                    "size": "word",
-                    "destin": "h",
-                    "source1": "n",
-                    "source2": "",
-                    "source3": "",
-                    "constant": "1",
-                    "cLine": 4
-                },
-                {
-                    "text": "t = A[b+h]",
-                    "type": "MEM",
-                    "oper": "LOAD",
-                    "size": "word",
-                    "destin": "t",
-                    "source1": "b",
-                    "source2": "A",
-                    "source3": "h",
-                    "constant": "",
-                    "stride": 0,
-                    "lanes": 1,
-                    "access": "search",
-                    "cLine": 5
-                },
-                {
-                    "text": "lt = t < key",
-                    "type": "INT",
-                    "oper": "ARITH",
-                    "size": "word",
-                    "destin": "lt",
-                    "source1": "t",
-                    "source2": "key",
-                    "source3": "",
-                    "constant": "",
-                    "cLine": 6
-                },
-                {
-                    "text": "b_new = b+h",
-                    "type": "INT",
-                    "oper": "ARITH",
-                    "size": "word",
-                    "destin": "b_new",
-                    "source1": "b",
-                    "source2": "h",
-                    "source3": "",
-                    "constant": "",
-                    "cLine": 6
-                },
-                {
-                    "text": "b = lt ? b_new : b",
-                    "type": "INT",
-                    "oper": "ARITH",
-                    "size": "word",
-                    "destin": "b",
-                    "source1": "lt",
-                    "source2": "b_new",
-                    "source3": "b",
-                    "constant": "",
-                    "cLine": 6
-                },
-                {
-                    "text": "n = n - h",
-                    "type": "INT",
-                    "oper": "ARITH",
-                    "size": "word",
-                    "destin": "n",
-                    "source1": "n",
-                    "source2": "h",
-                    "source3": "",
-                    "constant": "",
-                    "cLine": 7
-                },
-                {
-                    "text": "c = n > 1",
-                    "type": "INT",
-                    "oper": "ARITH",
-                    "size": "word",
-                    "destin": "c",
-                    "source1": "n",
-                    "source2": "",
-                    "source3": "",
-                    "constant": "1",
-                    "cLine": 3
-                },
-                {
-                    "text": "if c go back",
-                    "type": "BRANCH",
-                    "oper": "",
-                    "size": "",
-                    "destin": "",
-                    "source1": "c",
-                    "source2": "",
-                    "source3": "",
-                    "constant": "",
-                    "stride": 1,
-                    "cLine": 3
-                }
-            ],
-            "epilogue": []
-        },
-        {
-            "name": "BSEARCH-pf1",
-            "description": "int search ( int A[], int n, int key ) {\n  int b = 0;\n  while ( n > 1 ) {\n    int h = n / 2;\n    int t = A[b+h];\n    // next probe, if in the lower half:\n    __builtin_prefetch(&A[b + h/2]);\n    // next probe, if in the upper half:\n    __builtin_prefetch(&A[b + h + h/2]);\n    b = (t < key) ? b+h : b;\n    n = n - h;\n  }\n  return b;\n}",
-            "sourceNote": {
-                "en": "2 software prefetches: the probes of the next iteration, one for each half (only one is right)",
-                "es": "2 prefetches por software: las consultas de la iteración siguiente, una por cada mitad (solo una es la buena)",
-                "ca": "2 prefetches per programari: les consultes de la iteració següent, una per cada meitat (només una és la bona)"
-            },
-            "compile": "gcc -O3 -march=native SEARCH.c -o BSEARCH-pf1",
-            "N": 16,
-            "vlen": null,
-            "rep": 1,
-            "repIndependent": true,
-            "repStrides": {},
-            "mapWidth": {},
-            "declarations": [
-                {
-                    "name": "A",
-                    "role": "array",
-                    "type": "INT",
-                    "size": "word"
-                },
-                {
-                    "name": "b",
-                    "role": "data",
-                    "type": "INT",
-                    "size": "word"
-                },
-                {
-                    "name": "h",
-                    "role": "data",
-                    "type": "INT",
-                    "size": "word"
-                },
-                {
-                    "name": "n",
-                    "role": "data",
-                    "type": "INT",
-                    "size": "word"
-                },
-                {
-                    "name": "t",
-                    "role": "data",
-                    "type": "INT",
-                    "size": "word"
-                },
-                {
-                    "name": "key",
-                    "role": "read-only",
-                    "type": "INT",
-                    "size": "word"
-                },
-                {
-                    "name": "lt",
-                    "role": "condition",
-                    "type": "INT",
-                    "size": "word"
-                },
-                {
-                    "name": "c",
-                    "role": "condition",
-                    "type": "INT",
-                    "size": "word"
-                },
-                {
-                    "name": "b_new",
-                    "role": "data",
-                    "type": "INT",
-                    "size": "word"
-                }
-            ],
-            "data": null,
-            "instruction_list": [
-                {
-                    "text": "h = n >> 1",
-                    "type": "INT",
-                    "oper": "SHIFT",
-                    "size": "word",
-                    "destin": "h",
-                    "source1": "n",
-                    "source2": "",
-                    "source3": "",
-                    "constant": "1",
-                    "cLine": 4
-                },
-                {
-                    "text": "t = A[b+h]",
-                    "type": "MEM",
-                    "oper": "LOAD",
-                    "size": "word",
-                    "destin": "t",
-                    "source1": "b",
-                    "source2": "A",
-                    "source3": "h",
-                    "constant": "",
-                    "stride": 0,
-                    "lanes": 1,
-                    "access": "search",
-                    "cLine": 5
-                },
-                {
-                    "text": "prefetch A[b+h/2]",
-                    "type": "MEM",
-                    "oper": "PREFETCH",
-                    "size": "word",
-                    "destin": "",
-                    "source1": "b",
-                    "source2": "A",
-                    "source3": "h",
-                    "constant": "",
-                    "stride": 0,
-                    "lanes": 1,
-                    "access": "search",
-                    "ahead": 1,
-                    "path": "L",
-                    "cLine": 7
-                },
-                {
-                    "text": "prefetch A[b+h+h/2]",
-                    "type": "MEM",
-                    "oper": "PREFETCH",
-                    "size": "word",
-                    "destin": "",
-                    "source1": "b",
-                    "source2": "A",
-                    "source3": "h",
-                    "constant": "",
-                    "stride": 0,
-                    "lanes": 1,
-                    "access": "search",
-                    "ahead": 1,
-                    "path": "R",
-                    "cLine": 9
-                },
-                {
-                    "text": "lt = t < key",
-                    "type": "INT",
-                    "oper": "ARITH",
-                    "size": "word",
-                    "destin": "lt",
-                    "source1": "t",
-                    "source2": "key",
-                    "source3": "",
-                    "constant": "",
-                    "cLine": 10
-                },
-                {
-                    "text": "b_new = b+h",
-                    "type": "INT",
-                    "oper": "ARITH",
-                    "size": "word",
-                    "destin": "b_new",
-                    "source1": "b",
-                    "source2": "h",
-                    "source3": "",
-                    "constant": "",
-                    "cLine": 10
-                },
-                {
-                    "text": "b = lt ? b_new : b",
-                    "type": "INT",
-                    "oper": "ARITH",
-                    "size": "word",
-                    "destin": "b",
-                    "source1": "lt",
-                    "source2": "b_new",
-                    "source3": "b",
-                    "constant": "",
-                    "cLine": 10
-                },
-                {
-                    "text": "n = n - h",
-                    "type": "INT",
-                    "oper": "ARITH",
-                    "size": "word",
-                    "destin": "n",
-                    "source1": "n",
-                    "source2": "h",
-                    "source3": "",
-                    "constant": "",
-                    "cLine": 11
-                },
-                {
-                    "text": "c = n > 1",
-                    "type": "INT",
-                    "oper": "ARITH",
-                    "size": "word",
-                    "destin": "c",
-                    "source1": "n",
-                    "source2": "",
-                    "source3": "",
-                    "constant": "1",
-                    "cLine": 3
-                },
-                {
-                    "text": "if c go back",
-                    "type": "BRANCH",
-                    "oper": "",
-                    "size": "",
-                    "destin": "",
-                    "source1": "c",
-                    "source2": "",
-                    "source3": "",
-                    "constant": "",
-                    "stride": 1,
-                    "cLine": 3
-                }
-            ],
-            "epilogue": []
         }
     ],
     "processors": [
@@ -1265,6 +481,9 @@
         "N": 1000
     },
     "hidden": [
+        "execution",
+        "branchPrediction",
+        "compareVersions",
         "processor",
         "processorRevert",
         "programColumns",
@@ -1400,7 +619,7 @@
                         {
                             "targets": [
                                 "#program-source .ps-line:nth-child(5)",
-                                "tr[data-instr=\"0\"], tr[data-instr=\"1\"], tr[data-instr=\"2\"], tr[data-instr=\"3\"]"
+                                "tr[data-instr=\"2\"], tr[data-instr=\"3\"], tr[data-instr=\"4\"], tr[data-instr=\"5\"]"
                             ],
                             "link": true,
                             "text": {
@@ -1411,15 +630,15 @@
                         },
                         {
                             "targets": [
-                                "tr[data-instr=\"0\"], tr[data-instr=\"1\"], tr[data-instr=\"2\"], tr[data-instr=\"3\"], tr[data-instr=\"4\"], tr[data-instr=\"5\"], tr[data-instr=\"6\"]"
+                                "tr[data-instr=\"2\"], tr[data-instr=\"3\"], tr[data-instr=\"4\"], tr[data-instr=\"5\"], tr[data-instr=\"6\"], tr[data-instr=\"7\"], tr[data-instr=\"8\"]"
                             ],
                             "mark": [
-                                "tr[data-instr=\"0\"]"
+                                "tr[data-instr=\"2\"]"
                             ],
                             "text": {
-                                "en": "<p><b>Each row is one machine instruction</b>, written in a readable way. The first one:</p><div class=\"asm\"><code>tmp = V[i]</code> ⟷ <code>movss xmm1, [rdi+rax*4]</code></div>",
-                                "es": "<p><b>Cada fila es una instrucción máquina</b>, escrita de forma legible. La primera:</p><div class=\"asm\"><code>tmp = V[i]</code> ⟷ <code>movss xmm1, [rdi+rax*4]</code></div>",
-                                "ca": "<p><b>Cada fila és una instrucció màquina</b>, escrita de manera llegible. La primera:</p><div class=\"asm\"><code>tmp = V[i]</code> ⟷ <code>movss xmm1, [rdi+rax*4]</code></div>"
+                                "en": "<p><b>Each row is one machine instruction</b>, written in a readable way. The first one of the loop:</p><div class=\"asm\"><code>tmp = V[i]</code> ⟷ <code>movss xmm1, [rdi+rax*4]</code></div>",
+                                "es": "<p><b>Cada fila es una instrucción máquina</b>, escrita de forma legible. La primera del bucle:</p><div class=\"asm\"><code>tmp = V[i]</code> ⟷ <code>movss xmm1, [rdi+rax*4]</code></div>",
+                                "ca": "<p><b>Cada fila és una instrucció màquina</b>, escrita de manera llegible. La primera del bucle:</p><div class=\"asm\"><code>tmp = V[i]</code> ⟷ <code>movss xmm1, [rdi+rax*4]</code></div>"
                             },
                             "pick": {
                                 "question": {
@@ -1428,8 +647,10 @@
                                     "ca": "Fes clic a la instrucció que llegeix <b>W[i]</b> de la memòria."
                                 },
                                 "options": "tr[data-instr]",
-                                "right": 2,
+                                "right": 4,
                                 "replies": [
+                                    {"en": "This one sets sum to 0, before the loop. Try another one.<br><code>xorps xmm0, xmm0</code>", "es": "Esta pone sum a 0, antes del bucle. Prueba otra.<br><code>xorps xmm0, xmm0</code>", "ca": "Aquesta posa sum a 0, abans del bucle. Prova'n una altra.<br><code>xorps xmm0, xmm0</code>"},
+                                    {"en": "This one sets i to 0, before the loop. Try another one.<br><code>xor eax, eax</code>", "es": "Esta pone i a 0, antes del bucle. Prueba otra.<br><code>xor eax, eax</code>", "ca": "Aquesta posa i a 0, abans del bucle. Prova'n una altra.<br><code>xor eax, eax</code>"},
                                     {
                                         "en": "This one reads V[i]. Try another one.<br><code>movss xmm1, [rdi+rax*4]</code>",
                                         "es": "Esta lee V[i]. Prueba otra.<br><code>movss xmm1, [rdi+rax*4]</code>",
@@ -1474,9 +695,9 @@
                             ],
                             "click": true,
                             "text": {
-                                "en": "<p>7 instructions × 1,000 loop iterations = 7,000 instructions. <b>How many cycles will they take?</b></p><p>Click <b>Run Simulation</b>.</p>",
-                                "es": "<p>7 instrucciones × 1.000 iteraciones del bucle = 7.000 instrucciones. <b>¿Cuántos ciclos tardarán?</b></p><p>Pulsa <b>Simular</b>.</p>",
-                                "ca": "<p>7 instruccions × 1.000 iteracions del bucle = 7.000 instruccions. <b>Quants cicles trigaran?</b></p><p>Fes clic a <b>Simula</b>.</p>"
+                                "en": "<p>7 instructions × 1,000 loop iterations, about 7,000 instructions. <b>How many cycles will they take?</b></p><p>Click <b>Run Simulation</b>.</p>",
+                                "es": "<p>7 instrucciones × 1.000 iteraciones del bucle, unas 7.000 instrucciones. <b>¿Cuántos ciclos tardarán?</b></p><p>Pulsa <b>Simular</b>.</p>",
+                                "ca": "<p>7 instruccions × 1.000 iteracions del bucle, unes 7.000 instruccions. <b>Quants cicles trigaran?</b></p><p>Fes clic a <b>Simula</b>.</p>"
                             }
                         }
                     ]
@@ -1485,15 +706,15 @@
                     "stops": [
                         {
                             "targets": [
-                                "#cycles-per-iteration-item",
-                                "#iterations-item",
+                                "#cycles-per-alg-op-item",
+                                "#operations-item",
                                 "#cycles-item"
                             ],
                             "next": true,
                             "text": {
-                                "en": "<p><b>{{cycles}} cycles</b> for {{simIterations}} iterations:</p><p><b>{{cyclesPerIter|0}} cycles per iteration</b>.</p><p>With this number we will compare versions of the loop.</p>",
-                                "es": "<p><b>{{cycles}} ciclos</b> para {{simIterations}} iteraciones:</p><p><b>{{cyclesPerIter|0}} ciclos por iteración</b>.</p><p>Con este número compararemos versiones del bucle.</p>",
-                                "ca": "<p><b>{{cycles}} cicles</b> per a {{simIterations}} iteracions:</p><p><b>{{cyclesPerIter|0}} cicles per iteració</b>.</p><p>Amb aquest número compararem versions del bucle.</p>"
+                                "en": "<p><b>{{cycles}} cycles</b> for 1,000 iterations:</p><p><b>{{cyclesPerAlgOp|0}} cycles per iteration</b> (on the screen, <b>Cycles/Alg Oper</b>).</p><p>With this number we will compare versions of the loop.</p>",
+                                "es": "<p><b>{{cycles}} ciclos</b> para 1.000 iteraciones:</p><p><b>{{cyclesPerAlgOp|0}} ciclos por iteración</b> (en pantalla, <b>Cycles/Alg Oper</b>).</p><p>Con este número compararemos versiones del bucle.</p>",
+                                "ca": "<p><b>{{cycles}} cicles</b> per a 1.000 iteracions:</p><p><b>{{cyclesPerAlgOp|0}} cicles per iteració</b> (a la pantalla, <b>Cycles/Alg Oper</b>).</p><p>Amb aquest número compararem versions del bucle.</p>"
                             }
                         }
                     ]
@@ -1589,22 +810,22 @@
                     "stops": [
                         {
                             "targets": [
-                                "#cycles-per-iteration-item",
-                                "#iterations-item",
+                                "#cycles-per-alg-op-item",
+                                "#operations-item",
                                 "#cycles-item"
                             ],
                             "next": true,
                             "text": {
-                                "en": "<p><b>V1: {{cyclesPerIter|0}} cycles per iteration</b>, half of Base.</p><p>The same instructions, in another order… Why? 🤔</p>",
-                                "es": "<p><b>V1: {{cyclesPerIter|0}} ciclos por iteración</b>, la mitad que Base.</p><p>Las mismas instrucciones, en otro orden… ¿Por qué? 🤔</p>",
-                                "ca": "<p><b>V1: {{cyclesPerIter|0}} cicles per iteració</b>, la meitat que Base.</p><p>Les mateixes instruccions, en un altre ordre… Per què? 🤔</p>"
+                                "en": "<p><b>V1: {{cyclesPerAlgOp|0}} cycles per iteration</b>, half of Base.</p><p>The same instructions, in another order… Why? 🤔</p>",
+                                "es": "<p><b>V1: {{cyclesPerAlgOp|0}} ciclos por iteración</b>, la mitad que Base.</p><p>Las mismas instrucciones, en otro orden… ¿Por qué? 🤔</p>",
+                                "ca": "<p><b>V1: {{cyclesPerAlgOp|0}} cicles per iteració</b>, la meitat que Base.</p><p>Les mateixes instruccions, en un altre ordre… Per què? 🤔</p>"
                             }
                         }
                     ]
                 },
                 "targets": [
                     "#program-source .ps-line:nth-child(5)",
-                    "tr[data-instr=\"0\"], tr[data-instr=\"1\"], tr[data-instr=\"2\"], tr[data-instr=\"3\"]"
+                    "tr[data-instr=\"2\"], tr[data-instr=\"3\"], tr[data-instr=\"4\"], tr[data-instr=\"5\"]"
                 ],
                 "link": true
             },
@@ -1696,7 +917,7 @@
                         {
                             "targets": [
                                 "#program-source .ps-line:nth-child(4), #program-source .ps-line:nth-child(5), #program-source .ps-line:nth-child(6)",
-                                "tr[data-instr=\"0\"], tr[data-instr=\"1\"], tr[data-instr=\"2\"], tr[data-instr=\"3\"], tr[data-instr=\"4\"], tr[data-instr=\"5\"], tr[data-instr=\"6\"], tr[data-instr=\"7\"]"
+                                "tr[data-instr=\"2\"], tr[data-instr=\"3\"], tr[data-instr=\"4\"], tr[data-instr=\"5\"], tr[data-instr=\"6\"], tr[data-instr=\"7\"], tr[data-instr=\"8\"], tr[data-instr=\"9\"]"
                             ],
                             "link": true,
                             "text": {
@@ -1711,21 +932,21 @@
                     "stops": [
                         {
                             "targets": [
-                                "#cycles-per-iteration-item",
-                                "#iterations-item",
+                                "#cycles-per-alg-op-item",
+                                "#operations-item",
                                 "#cycles-item"
                             ],
                             "next": true,
                             "text": {
-                                "en": "<p>Half the iterations ({{simIterations}}), but each one takes twice as long: {{cyclesPerIter|0}} cycles.</p><p><b>V2: {{cycles}} cycles, the same as Base.</b> Fewer instructions… and no faster.</p>",
-                                "es": "<p>La mitad de iteraciones ({{simIterations}}), pero cada una tarda el doble: {{cyclesPerIter|0}} ciclos.</p><p><b>V2: {{cycles}} ciclos, igual que Base.</b> Menos instrucciones… y no va más rápido.</p>",
-                                "ca": "<p>La meitat d'iteracions ({{simIterations}}), però cada una triga el doble: {{cyclesPerIter|0}} cicles.</p><p><b>V2: {{cycles}} cicles, igual que Base.</b> Menys instruccions… i no va més ràpid.</p>"
+                                "en": "<p>Half the iterations (500), but each one takes twice as long: 8 cycles.</p><p><b>V2: {{cycles}} cycles, the same as Base.</b> Fewer instructions… and no faster.</p>",
+                                "es": "<p>La mitad de iteraciones (500), pero cada una tarda el doble: 8 ciclos.</p><p><b>V2: {{cycles}} ciclos, igual que Base.</b> Menos instrucciones… y no va más rápido.</p>",
+                                "ca": "<p>La meitat d'iteracions (500), però cada una triga el doble: 8 cicles.</p><p><b>V2: {{cycles}} cicles, igual que Base.</b> Menys instruccions… i no va més ràpid.</p>"
                             }
                         }
                     ]
                 },
                 "targets": [
-                    "tr[data-instr=\"8\"], tr[data-instr=\"9\"], tr[data-instr=\"10\"]"
+                    "tr[data-instr=\"10\"], tr[data-instr=\"11\"], tr[data-instr=\"12\"]"
                 ]
             },
             {
@@ -1774,7 +995,7 @@
                             "targets": [
                                 {
                                     "timeline": {
-                                        "row": 1
+                                        "row": 3
                                     }
                                 }
                             ],
@@ -1834,7 +1055,7 @@
                     "selectProcessor:GC-small",
                     "selectProgram:MV-rows",
                     "setN:8",
-                    "setRep:8",
+                    "setRep:1",
                     "reveal:cacheTrace",
                     "sidePanel:hide",
                     "runSimulation",
@@ -1914,7 +1135,7 @@
                     "selectProcessor:GC-small",
                     "selectProgram:MV-cols",
                     "setN:8",
-                    "setRep:8",
+                    "setRep:1",
                     "sidePanel:hide",
                     "switchTo:cacheTraceComponent",
                     "cacheTrace:grid=off",
@@ -2084,7 +1305,7 @@
                         },
                         {
                             "targets": [
-                                "tr[data-instr=\"1\"], tr[data-instr=\"2\"], tr[data-instr=\"3\"], tr[data-instr=\"4\"]"
+                                "tr[data-instr=\"2\"], tr[data-instr=\"3\"], tr[data-instr=\"4\"], tr[data-instr=\"5\"]"
                             ],
                             "text": {
                                 "en": "<p>The first instruction reads the datum; with it, the last one gives the <b>b</b> of the next step.</p><p>The next read cannot start before: it does not know where to look.</p>",
@@ -2092,8 +1313,8 @@
                                 "ca": "<p>La primera instrucció llegeix la dada; amb ella, l'última dona la <b>b</b> del pas següent.</p><p>La lectura següent no pot començar abans: no sap on mirar.</p>"
                             },
                             "mark": [
-                                "tr[data-instr=\"1\"]",
-                                "tr[data-instr=\"4\"]"
+                                "tr[data-instr=\"2\"]",
+                                "tr[data-instr=\"5\"]"
                             ]
                         }
                     ]
@@ -2102,22 +1323,22 @@
                     "stops": [
                         {
                             "targets": [
-                                "#cycles-per-iteration-item",
-                                "#iterations-item",
+                                "#cycles-per-alg-op-item",
+                                "#operations-item",
                                 "#cycles-item"
                             ],
                             "next": true,
                             "text": {
-                                "en": "<p><b>{{cycles}} cycles</b> for {{simIterations}} steps: {{cyclesPerIter|0}} cycles per step, nearly always waiting for the memory.</p>",
-                                "es": "<p><b>{{cycles}} ciclos</b> para {{simIterations}} pasos: {{cyclesPerIter|0}} ciclos por paso, casi siempre esperando a la memoria.</p>",
-                                "ca": "<p><b>{{cycles}} cicles</b> per a {{simIterations}} passos: {{cyclesPerIter|0}} cicles per pas, gairebé sempre esperant la memòria.</p>"
+                                "en": "<p><b>{{cycles}} cycles</b> for 16 steps: {{cyclesPerAlgOp|0}} cycles per step, nearly always waiting for the memory.</p>",
+                                "es": "<p><b>{{cycles}} ciclos</b> para 16 pasos: {{cyclesPerAlgOp|0}} ciclos por paso, casi siempre esperando a la memoria.</p>",
+                                "ca": "<p><b>{{cycles}} cicles</b> per a 16 passos: {{cyclesPerAlgOp|0}} cicles per pas, gairebé sempre esperant la memòria.</p>"
                             }
                         }
                     ]
                 },
                 "targets": [
-                    "#cycles-per-iteration-item",
-                    "#iterations-item",
+                    "#cycles-per-alg-op-item",
+                    "#operations-item",
                     "#cycles-item"
                 ]
             },
@@ -2208,8 +1429,8 @@
                     "stops": [
                         {
                             "targets": [
-                                "#cycles-per-iteration-item",
-                                "#iterations-item",
+                                "#cycles-per-alg-op-item",
+                                "#operations-item",
                                 "#cycles-item"
                             ],
                             "next": true,
@@ -2223,7 +1444,7 @@
                 },
                 "targets": [
                     "#program-source .ps-line:nth-child(6), #program-source .ps-line:nth-child(7), #program-source .ps-line:nth-child(8), #program-source .ps-line:nth-child(9)",
-                    "tr[data-instr=\"2\"], tr[data-instr=\"3\"]"
+                    "tr[data-instr=\"3\"], tr[data-instr=\"4\"]"
                 ],
                 "link": true
             },

@@ -96,7 +96,7 @@ parentheses (`{{resource.P1+P3}}` for names with `+`).
 | `simResults` | results of the Simulation panel (cycles, IPC, mispredicted branches...), not the functional execution |
 | `execution` | functional execution of the Simulation panel (registers, traces of the branches, arrays) |
 | `compareVersions` | the question "Are the results the same as those of…" of the functional execution: hide it when the lesson does not compare versions of a program |
-| `branchPrediction` | predictions of the branches: orange marks, 2-bit counter, sentence of the tooltip |
+| `branchPrediction` | predictions of the branches: orange marks, 2-bit counter, sentence of the tooltip, mispredictions of the Simulation and Static Analysis panels |
 | `processorRevert` | the button that discards the processor changes |
 | `programColumns` | columns of type and latency of the Program panel |
 | `programPorts` | column of execution ports of the Program panel |
