@@ -116,7 +116,32 @@ selector; then the student can see the solution), `style: "takeaway"` (a summary
 contents with parts). All texts can be `{ "en", "es", "ca" }` objects and contain **live values**
 `{{name}}` (`{{cyclesPerIter}}`, `{{rob}}`, `{{latency.FLOAT.ADD}}`, `{{latencyBound}}`...).
 
-## 3. Workflow
+## 3. Didactic rules
+
+Parts 2 and 3 of L4 and the older lessons do not follow all of them yet; part 1 of L4 (cards
+`program` to `t90`) is the model.
+
+1. **Do not ask for simple actions that the student already knows** (press Run Simulation, select a
+   program). The lesson does them, with a short animation when the student should see how: a stop of
+   a `guide` with `press` (dark background, the target in the light, a cursor that presses it). It can
+   be skipped.
+2. **No text about results that are not on the screen yet.** The text that explains a result comes
+   after the action that shows it: a card with a `guide` whose stops are *press*, then *what to look
+   at*. The titles count too: they must not tell the result. A prediction is asked before, of course.
+3. **The lesson stops for an answer only when there is something to think**: relate concepts, deduce
+   from the program, the data or the results on the screen. Never "find this number and copy it". The
+   only exception: cards whose goal is to know the simulator and where its information is.
+4. **Do not show information that the student is not asked to understand yet**, above all if it is
+   explained later: hide it (`hidden`, `hide:PART`) until its card (`reveal:PART`).
+5. **Ask for a prediction only when the student has what is needed to reason it** (the model was
+   explained, the data are visible). If not, ask a qualitative one (the same / a little more / several
+   times more), or none. Wrong options should come from typical errors, and their explanations should
+   give a clue, not the answer.
+
+A good sequence: model (program, rule) -> question that applies it to a small case, solvable by hand
+(N = 16) -> the simulator confirms it (animation, explanation) -> question that generalizes (N = 1000).
+
+## 4. Workflow
 
 1. **Design**: the learning goals, the parts (15–25 min each), and for each idea a loop of
    *question or prediction → simulation → explanation*. Choose the programs and the processor that
@@ -151,7 +176,7 @@ contents with parts). All texts can be `{ "en", "es", "ca" }` objects and contai
    `"lesson"` in `public/index.json`; or give the file to the students. Increase `version` when a
    published lesson changes; keep the ids of the cards (the progress of the students refers to them).
 
-## 4. Pitfalls
+## 5. Pitfalls
 
 - **The state of a card comes from its actions.** A student can come back to a card, resume the
   next day, or the author can jump to it: each card must set what it needs (`selectProgram`,
@@ -177,7 +202,7 @@ contents with parts). All texts can be `{ "en", "es", "ca" }` objects and contai
   text follows a simulation of the student.
 - Selectors (`selector`, `anchor`, `click:`) must exist in the panel shown: see reference.md §5.
 
-## 5. House style of the existing lessons
+## 6. House style of the existing lessons
 
 - Three languages: every text is `{ "en": ..., "es": ..., "ca": ... }`. Write English first, then
   translate with the terms of `docs/i18n/glossary.md` (ROB, dispatch, fill buffer... are kept in
@@ -186,7 +211,7 @@ contents with parts). All texts can be `{ "en", "es", "ca" }` objects and contai
 - HTML in descriptions: `<p>`, `<b>`, `<ul><li>`, `<sup>`; short sentences, present tense,
   second person ("Look at…", "Find…"). Say "the program V1", "the Processor panel", and the exact
   names of buttons (**Run Simulation**).
-- Each idea: ask (question or prediction) → simulate → explain with the numbers. Every question
+- Each idea: ask (question or prediction) → simulate → explain with the numbers (rules of §3). Every question
   has `help` (a hint that does not give the answer, and a *show* that points to where to look).
   The `correct` text explains why; the `wrong` text gives a clue, not the answer.
 - Each part ends with a `takeaway` card; long lessons start with a `contents` card (parts of
@@ -194,7 +219,7 @@ contents with parts). All texts can be `{ "en", "es", "ca" }` objects and contai
   "Continue" / "In depth: …").
 - Mention how a real processor differs when it matters (one sentence), without modelling it.
 
-## 6. Where to look in the repository
+## 7. Where to look in the repository
 
 | What | Where |
 |---|---|

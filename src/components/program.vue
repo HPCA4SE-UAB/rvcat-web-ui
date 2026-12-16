@@ -210,7 +210,8 @@
   // the block of instructions after each call of the loop (rows after the loop body)
   const epilogue  = computed(() => simState.simulatedProcess?.epilogue ?? [])
   const summaryOptions = computed(() => ({ executable: isExecutable(simState.simulatedProcess),
-                                           repStrides: simState.simulatedProcess?.repStrides ?? {} }))
+                                           repStrides: simState.simulatedProcess?.repStrides ?? {},
+                                           predictor: !simState.lesson?.hidden?.includes('branchPrediction') }))
   const bodyCount = computed(() => simState.simulatedProcess?.instruction_list?.length ?? 0)
   const maxRep = computed(() => {
     const iters = programOptions.N / (programOptions.stride || 1)

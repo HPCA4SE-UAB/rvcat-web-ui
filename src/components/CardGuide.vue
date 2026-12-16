@@ -7,6 +7,8 @@
   //    ("replies", by order); after the right one, the button goes on;
   //  - with "next": true (last stop): its button goes on to the next card;
   //  - with "click": true: the student clicks the target itself, and the click is passed to it.
+  //  - with "press": [actions]: nothing to do for the student: a large cursor goes to the target and presses
+  //    it (the actions run then, e.g. runSimulation), and the guide goes on by itself. Skip: without waiting.
   // "actions" of a stop run when it is shown. While they play the accesses of the Cache panel
   // (cacheTrace:play), the button is Skip: the student can go on at any moment.
   // A card with "style": "guide" is shown here too, after its stops: its own stop (phase "card"), with the
@@ -96,9 +98,36 @@
 
   const playing = computed(() => !!stop.value.actions && simState.cacheTracePlaying)
   let busy = false, closed = false
+  // The cursor of a stop with "press" (null: not shown)
+  const cursor = ref(null)       // { x, y, down }
+  let hurry = false, visit = 0
+  async function pause(ms) {
+    for (const end = performance.now() + ms; performance.now() < end && !hurry && !closed;) await new Promise(r => setTimeout(r, 40))
+  }
+  async function pressTarget(actions) {
+    const now = visit, current = () => !closed && now === visit
+    hurry = false
+    const at = () => { const r = visible(targets.value[0])[0]?.getBoundingClientRect(); return r && { x: r.left + r.width / 2, y: r.top + r.height / 2 } }
+    cursor.value = { x: size.value.w / 2, y: size.value.h * 0.7, down: false }
+    await pause(700)
+    if (!current()) return
+    cursor.value = { ...(at() ?? cursor.value), down: false }
+    await pause(1000)
+    if (!current()) return
+    cursor.value = { ...(at() ?? cursor.value), down: true }
+    await pause(350)
+    if (!current()) return
+    busy = true
+    try { await props.run(actions) } finally { busy = false; cursor.value = null }
+    if (!current()) return
+    if (k.value + 1 < list.value.length) show(k.value + 1)
+    else emit('done')
+  }
   async function show(n) {
     if (busy) return
     busy = true
+    visit++
+    cursor.value = null
     const stops = props.stops
     try { if (stops[n].actions) await props.run(stops[n].actions) } finally { busy = false }
     if (closed) return
@@ -117,15 +146,20 @@
     // (a card with a question: no answer is marked)
     const main = rootEl.value?.querySelector(waiting.value ? '.guide-pick' : onCard.value ? '.guide-next:not(:disabled)' : '#guide-next')
     ;(main ?? boxEl.value)?.focus({ preventScroll: true })
+    if (stop.value.press) pressTarget(stop.value.press)
   }
   watch(() => props.phase, () => show(props.from))
   function next() {
     if (waiting.value) return
+    if (stop.value.press) { hurry = true; return }
     if (k.value + 1 < list.value.length) show(k.value + 1)
     else emit('done')
   }
   function previous() {
-    if (k.value > 0) show(k.value - 1)
+    if (busy) return
+    let n = k.value - 1
+    while (n >= 0 && list.value[n].press) n--        // (it would go on again by itself)
+    if (n >= 0) show(n)
     else emit('back')
   }
   async function choose(index) {
@@ -197,6 +231,10 @@
             :class="{ right: picked?.index === i && picked.right, wrong: picked?.index === i && !picked.right }"
             :disabled="!!picked?.right"
             :style="{ left: `${p.x}px`, top: `${p.y}px`, width: `${p.w}px`, height: `${p.h}px` }" @click="choose(i)"></button>
+    <div v-if="cursor" class="guide-cursor" id="guide-cursor" :class="{ down: cursor.down }" :style="{ left: `${cursor.x}px`, top: `${cursor.y}px` }">
+      <span class="guide-ripple"></span>
+      <svg viewBox="0 0 32 32" width="46" height="46"><path d="M5 2 L5 26 L11 20 L15 29 L19 27 L15 18 L23 18 Z" fill="#fff" stroke="#1a1a1a" stroke-width="2" stroke-linejoin="round"/></svg>
+    </div>
     <div class="guide-box" id="guide-box" ref="boxEl" :class="{ wide: stop.wide }" tabindex="-1" :style="{ left: `${boxPlace.left}px`, top: `${boxPlace.top}px` }">
       <div v-if="title" class="guide-title" v-html="title"></div>
       <div v-if="intro && k === 0 && !onCard" class="guide-intro" v-html="intro"></div>
@@ -212,7 +250,7 @@
         <button v-if="back" class="guide-back" :id="onCard ? 'tutorial-previous' : 'guide-previous'" :data-track="onCard ? 'tutorial-previous' : 'guide-previous'" @click="previous">{{ t('Previous') }}</button>
         <span class="guide-count">{{ total > 1 && (!onCard || phase === 'card') ? `${onCard ? total : k + 1} / ${total}` : '' }}</span>
         <slot v-if="onCard" name="buttons"></slot>
-        <button v-else-if="!waiting" class="guide-next" id="guide-next" data-track="guide-next" @click="next">{{ playing ? t('Skip') + ' ⏭' : stop.next ? t('Continue') + ' ▶' : t('Understood') }}</button>
+        <button v-else-if="!waiting" class="guide-next" id="guide-next" data-track="guide-next" @click="next">{{ playing || stop.press ? t('Skip') + ' ⏭' : stop.next ? t('Continue') + ' ▶' : t('Understood') }}</button>
       </div>
     </div>
   </div>
@@ -225,6 +263,12 @@
   .guide-frame { fill: none; stroke: #ff9800; stroke-width: 3; }
   .guide-mark { fill: none; stroke: #ff9800; stroke-width: 2.5; stroke-dasharray: 6 3; }
   .guide-link { fill: none; stroke: #ff9800; stroke-width: 4; }
+  .guide-cursor { position: fixed; z-index: 2; pointer-events: none; transition: left 0.85s ease, top 0.85s ease; }
+  .guide-cursor svg { display: block; position: relative; transform-origin: 5px 2px; transition: transform 0.12s; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.5)); margin: -2px 0 0 -7px; }
+  .guide-cursor.down svg { transform: scale(0.8); }
+  .guide-ripple { position: absolute; left: -24px; top: -24px; width: 48px; height: 48px; border-radius: 50%; border: 4px solid #ff9800; box-sizing: border-box; opacity: 0; }
+  .guide-cursor.down .guide-ripple { animation: guide-ripple 0.5s ease-out; }
+  @keyframes guide-ripple { from { opacity: 1; transform: scale(0.3); } to { opacity: 0; transform: scale(1.7); } }
   .guide-pick {
     position: fixed; padding: 0; margin: 0; background: transparent; border: 2px solid transparent;
     border-radius: 4px; cursor: pointer; box-sizing: border-box;
@@ -280,5 +324,5 @@
   }
   .guide-next:hover, .guide-box :deep(.guide-next:hover:not(:disabled)) { background: #153f8f; }
   .guide-next:focus-visible, .guide-box :deep(.guide-next:focus-visible) { outline: 3px solid #ff9800; outline-offset: 2px; }
-  @media (prefers-reduced-motion: reduce) { .guide-hole { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .guide-hole, .guide-cursor { transition: none; } }
 </style>

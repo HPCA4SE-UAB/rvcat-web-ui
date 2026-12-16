@@ -38,7 +38,7 @@ export function placeBox(target, box, win, gap = 64, holes = [target]) {
 }
 
 // The fields that a card of style "guide" does not show
-const NOT_IN_GUIDE = ['demo', 'contents', 'explore', 'cacheStop', 'todoDescription', 'image', 'help', 'resultDescription']
+const NOT_IN_GUIDE = ['demo', 'contents', 'explore', 'cacheStop', 'todoDescription', 'image', 'help', 'resultDescription', 'selfCheck']
 export function guideCardErrors(card) {
   if (card.style !== 'guide') return []
   return [...(card.type === 'step' ? [] : ['style "guide" is only for cards of type "step"']),
@@ -57,6 +57,8 @@ export function guideErrors(guide, name = 'guide') {
     if (s.pick && s.click) errors.push(w + '"pick" or "click", not both')
     if (s.click && i < stops.length - 1) errors.push(w + '"click" ends the guide: only in the last stop')
     if (s.next && i < stops.length - 1) errors.push(w + '"next" goes on to the next card: only in the last stop')
+    if (s.press && (s.pick || s.click)) errors.push(w + '"press" goes on by itself: without "pick" or "click"')
+    if (s.press && !(Array.isArray(s.press) && s.press.length)) errors.push(w + '"press" needs a list of actions, e.g. ["runSimulation"]')
     if (!s.pick) return
     if (!s.pick.options) errors.push(w + '"pick" needs "options" (a selector)')
     if (!s.pick.question) errors.push(w + '"pick" needs "question"')

@@ -81,8 +81,24 @@
     download('comments', toCSV(r.value.comments, [{ key: 'student' }, { key: 'card' }, { key: 'title', value: c => cardTitle(c.card) }, { key: 'kind' },
       { key: 'time', value: c => mmss(c.t) }, { key: 'text' }]))
   }
+  // the conclusions of the students: the ideas, from the definition of the lesson
+  const plain = (html) => new DOMParser().parseFromString(String(html ?? ''), 'text/html').body.textContent.trim()
+  const lessonSteps = computed(() => {
+    const tutorial = lessonDef.value?.tutorial
+    if (Array.isArray(tutorial?.steps)) return tutorial.steps
+    try { return JSON.parse(localStorage.getItem(`tutorial.${tutorial?.id ?? tutorial}`) ?? 'null')?.steps ?? [] } catch { return [] }
+  })
+  const ideaText = (card, k) => {
+    const idea = lessonSteps.value.find(s => s.id === card)?.selfCheck?.ideas?.[k]
+    return `${k + 1}. ${idea ? plain(localized(idea)) : ''}`
+  }
+  const LEVEL_MARK = { yes: '✓', part: '≈', no: '✗' }
+  const marksText = (c) => (c.marks ?? []).map((m, k) => `${k + 1} ${LEVEL_MARK[m.level] ?? '?'}${m.phrase ? ` «${m.phrase}»` : ''}`).join('\n')
+  function csvConclusions() {
+    download('conclusions', toCSV(r.value.conclusions, [{ key: 'student' }, { key: 'card' }, { key: 'skipped' }, { key: 'text' }, { key: 'marks', value: marksText }]))
+  }
   const TABS = computed(() => [['summary', t('Summary')], ['cards', t('Cards')], ['questions', t('Questions')],
-                               ['controls', t('Controls')], ['ui', t('Interface')], ['comments', t('Comments')], ['students', t('Students')]])
+                               ['controls', t('Controls')], ['ui', t('Interface')], ['conclusions', t('Conclusions')], ['comments', t('Comments')], ['students', t('Students')]])
 </script>
 
 <template>
@@ -185,6 +201,25 @@
                 <div class="la-grid"><i v-for="c in z.cells" :key="c.x + ',' + c.y" :style="{ background: c.n ? `rgba(198, 40, 40, ${0.15 + 0.85 * c.a})` : '#f3f5f8' }" :title="c.n ? String(c.n) : ''"></i></div>
               </div>
             </div>
+          </div>
+
+          <!-- conclusions written by the students, and their own comparison with the ones of the lesson -->
+          <div v-if="tab === 'conclusions'" id="lesson-analysis-conclusions">
+            <p v-if="!r.conclusions.length" class="la-note">{{ t('No conclusions in these records.') }}</p>
+            <template v-else>
+              <table v-if="r.ideas.length" class="la-table">
+                <thead><tr><th>{{ t('Card') }}</th><th>{{ t('Idea') }}</th><th>✓ {{ t('It is there') }}</th><th>≈ {{ t('In part') }}</th><th>✗ {{ t('It is not') }}</th></tr></thead>
+                <tbody><tr v-for="i in r.ideas" :key="i.card + i.idea"><td>{{ cardTitle(i.card) }}</td><td class="la-comment">{{ ideaText(i.card, i.idea) }}</td>
+                  <td>{{ i.yes }}</td><td>{{ i.part }}</td><td>{{ i.no }}</td></tr></tbody>
+              </table>
+              <p class="la-note">{{ t('The marks are the ones that each student gave to their own text, with the sentence chosen for each idea.') }}</p>
+              <div class="la-csv"><button class="la-small" @click="csvConclusions">⬇ CSV {{ t('conclusions') }}</button></div>
+              <table class="la-table">
+                <thead><tr><th>{{ t('student') }}</th><th>{{ t('Card') }}</th><th>{{ t('Text') }}</th><th>{{ t('Marks of the student') }}</th></tr></thead>
+                <tbody><tr v-for="(c, k) in r.conclusions" :key="k"><td>{{ c.student }}</td><td>{{ cardTitle(c.card) }}</td>
+                  <td class="la-comment"><i v-if="c.skipped">{{ t('not written') }}</i>{{ c.text }}</td><td class="la-comment">{{ marksText(c) }}</td></tr></tbody>
+              </table>
+            </template>
           </div>
 
           <!-- comments -->

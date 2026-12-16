@@ -58,6 +58,16 @@ describe('analysis of the records of a lesson', () => {
     expect(analyzeLogs([C], lesson).comments).toEqual([{ student: 'c', card: 'q1', kind: 'lesson', text: 'Not clear', t: 5000 }])
   })
 
+  it('lists the conclusions of the students, and counts the ideas', () => {
+    const C = { lessonId: 'L', studentId: 'c', events: [ev(0, 'session'), ev(1, 'card', 'q1'), ev(2, 'conclusions', 'q1', { step: 'text', text: 'One. Two.' }),
+      ev(3, 'conclusions', 'q1', { step: 'marks', marks: [{ level: 'yes', phrase: 'Two.' }, { level: 'no' }] }), ev(9, 'end')] }
+    const D = { lessonId: 'L', studentId: 'd', events: [ev(0, 'session'), ev(1, 'card', 'q1'), ev(2, 'conclusions', 'q1', { step: 'skip' }), ev(9, 'end')] }
+    const x = analyzeLogs([C, D], lesson)
+    expect(x.conclusions).toEqual([{ student: 'c', card: 'q1', text: 'One. Two.', skipped: false, marks: [{ level: 'yes', phrase: 'Two.' }, { level: 'no' }] },
+                                   { student: 'd', card: 'q1', text: '', skipped: true, marks: null }])
+    expect(x.ideas).toEqual([{ card: 'q1', idea: 0, yes: 1, part: 0, no: 0 }, { card: 'q1', idea: 1, yes: 0, part: 0, no: 1 }])
+  })
+
   it('writes CSV', () => {
     expect(toCSV([{ a: 1, b: 'x;y' }], [{ key: 'a' }, { key: 'b', label: 'B' }])).toBe('a;B\n1;"x;y"')
   })

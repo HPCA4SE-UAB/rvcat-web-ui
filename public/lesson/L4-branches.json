@@ -10,7 +10,7 @@
     "es": "<p>Un bucle con un if, con sus datos en orden y en desorden: cómo adivina el procesador los saltos, cuánto cuesta equivocarse, y cuándo es mejor un movimiento condicional que un salto.</p>",
     "ca": "<p>Un bucle amb un if, amb les seves dades en ordre i en desordre: com endevina el processador els salts, quant costa equivocar-se, i quan és millor un moviment condicional que un salt.</p>"
   },
-  "version": 2,
+  "version": 3,
   "programs": [
     {
       "name": "IF-sorted",
@@ -4423,7 +4423,11 @@
     "processorRevert",
     "cacheTrace",
     "programRep",
-    "programCritical"
+    "programCritical",
+    "storedResults",
+    "simResults",
+    "execution",
+    "branchPrediction"
   ],
   "locks": {
     "programEditor": true,
@@ -4522,18 +4526,1054 @@
       {
         "id": "program",
         "type": "step",
+        "style": "guide",
         "title": {
           "en": "A loop with an if",
           "es": "Un bucle con un if",
           "ca": "Un bucle amb un if"
         },
-        "anchor": "#right-panel",
-        "position": "inside-top-left",
-        "wWidth": 700,
         "description": {
-          "en": "<p>The program <b>IF-sorted</b> adds the elements of A that are greater than or equal to T = 50. The values of A go from 0 to 99, in order.</p><p>Some instructions have a <b>label</b> (Loop, Next), and the branches say where to go: <b>if c go to Next</b> jumps over the addition when x &lt; T, and <b>if c go to Loop</b> starts another iteration. The arrows on the left show the jumps.</p><p>So there are two paths: an iteration executes <b>7 instructions</b> when it adds the element, and <b>6</b> when it jumps over the addition. A branch that jumps is <b>taken</b>; a branch that goes on with the next instruction is <b>not taken</b>.</p>",
-          "es": "<p>El programa <b>IF-sorted</b> suma los elementos de A mayores o iguales que T = 50. Los valores de A van de 0 a 99, en orden.</p><p>Algunas instrucciones tienen una <b>etiqueta</b> (Loop, Next), y los saltos dicen adónde ir: <b>if c go to Next</b> pasa por encima de la suma cuando x &lt; T, e <b>if c go to Loop</b> empieza otra iteración. Las flechas de la izquierda muestran los saltos.</p><p>Hay, pues, dos caminos: una iteración ejecuta <b>7 instrucciones</b> cuando suma el elemento, y <b>6</b> cuando se salta la suma. Si el salto se hace, es un salto <b>tomado</b>; si se sigue con la instrucción siguiente, es <b>no tomado</b>.</p>",
-          "ca": "<p>El programa <b>IF-sorted</b> suma els elements d'A més grans o iguals que T = 50. Els valors d'A van de 0 a 99, en ordre.</p><p>Algunes instruccions tenen una <b>etiqueta</b> (Loop, Next), i els salts diuen on cal anar: <b>if c go to Next</b> passa per sobre de la suma quan x &lt; T, i <b>if c go to Loop</b> comença una altra iteració. Les fletxes de l'esquerra mostren els salts.</p><p>Hi ha, doncs, dos camins: una iteració executa <b>7 instruccions</b> quan suma l'element, i <b>6</b> quan se salta la suma. Si el salt es fa, és un salt <b>pres</b>; si es continua amb la instrucció següent, és <b>no pres</b>.</p>"
+          "en": "<p>The loop has two branches: instruction <b>4</b>, the one of the if, and instruction <b>8</b>, the one of the loop. A branch is <b>taken (T)</b> when it goes to its label, and <b>not taken (N)</b> when it goes on to the next instruction.</p>",
+          "es": "<p>El bucle tiene dos saltos: la instrucción <b>4</b>, el del if, y la instrucción <b>8</b>, el del bucle. Un salto es <b>tomado (T)</b> cuando va a su etiqueta, y <b>no tomado (N)</b> cuando sigue en la instrucción siguiente.</p>",
+          "ca": "<p>El bucle té dos salts: la instrucció <b>4</b>, el de l'if, i la instrucció <b>8</b>, el del bucle. Un salt és <b>pres (T)</b> quan va a la seva etiqueta, i <b>no pres (N)</b> quan continua a la instrucció següent.</p>"
+        },
+        "actions": [
+          "revertProcessor",
+          "selectProcessor:B4",
+          "selectProgram:IF-sorted",
+          "setN:16",
+          "setRep:1",
+          "sidePanel:show",
+          "switchTo:simulationComponent",
+          "programView:type",
+          "sourceCode:open"
+        ],
+        "guide": {
+          "stops": [
+            {
+              "targets": [
+                "#program-source-code"
+              ],
+              "mark": [
+                "#program-source .ps-line:nth-child(5), #program-source .ps-line:nth-child(6)"
+              ],
+              "text": {
+                "en": "<p>This loop adds the elements of A that are <b>greater than or equal to T</b>. Here, T = 50.</p><p>For each element, the <b>if</b> decides: to add it or not.</p>",
+                "es": "<p>Este bucle suma los elementos de A <b>mayores o iguales que T</b>. Aquí, T = 50.</p><p>Para cada elemento, el <b>if</b> decide: sumarlo o no.</p>",
+                "ca": "<p>Aquest bucle suma els elements d'A <b>més grans o iguals que T</b>. Aquí, T = 50.</p><p>Per a cada element, l'<b>if</b> decideix: sumar-lo o no.</p>"
+              }
+            },
+            {
+              "targets": [
+                "#program-source .ps-line:nth-child(5)",
+                "tr[data-instr=\"2\"], tr[data-instr=\"3\"], tr[data-instr=\"4\"], tr[data-instr=\"5\"]"
+              ],
+              "link": true,
+              "mark": [
+                "tr[data-instr=\"4\"]"
+              ],
+              "text": {
+                "en": "<p>The processor sees the <b>if</b> like this: it reads x, compares it with T, and <b>instruction 4</b> decides the path.</p><p>If c is true, it goes to <b>Next</b>, over the sum. If not, it goes on to the next instruction, the sum.</p>",
+                "es": "<p>El procesador ve el <b>if</b> así: lee x, lo compara con T, y la <b>instrucción 4</b> decide el camino.</p><p>Si c es cierto, va a <b>Next</b>, por encima de la suma. Si no, sigue en la instrucción siguiente, la suma.</p>",
+                "ca": "<p>El processador veu l'<b>if</b> així: llegeix x, el compara amb T, i la <b>instrucció 4</b> decideix el camí.</p><p>Si c és cert, va a <b>Next</b>, per sobre de la suma. Si no, continua a la instrucció següent, la suma.</p>"
+              }
+            },
+            {
+              "targets": [
+                "#program-source .ps-line:nth-child(4)",
+                "tr[data-instr=\"6\"], tr[data-instr=\"7\"], tr[data-instr=\"8\"]"
+              ],
+              "link": true,
+              "mark": [
+                "tr[data-instr=\"8\"]"
+              ],
+              "text": {
+                "en": "<p>And the <b>for</b>, like this: it adds 1 to i, compares it with N, and <b>instruction 8</b> goes back to <b>Loop</b> if c is true: another iteration.</p>",
+                "es": "<p>Y el <b>for</b>, así: suma 1 a i, lo compara con N, y la <b>instrucción 8</b> vuelve a <b>Loop</b> si c es cierto: otra iteración.</p>",
+                "ca": "<p>I el <b>for</b>, així: suma 1 a i, el compara amb N, i la <b>instrucció 8</b> torna a <b>Loop</b> si c és cert: una altra iteració.</p>"
+              }
+            },
+            {
+              "targets": [
+                "tr[data-instr=\"4\"]",
+                "tr[data-instr=\"8\"]"
+              ],
+              "text": {
+                "en": "<p>These two instructions are <b>conditional branches</b>. The arrows at their left show where they go.</p><p>&bull; A branch that goes to its label is <b>taken</b>: <b>T</b>.<br>&bull; A branch that goes on to the next instruction is <b>not taken</b>: <b>N</b>.</p><p>In the questions that follow, point at an instruction of the program to see what it does.</p>",
+                "es": "<p>Estas dos instrucciones son <b>saltos condicionales</b>. Las flechas de su izquierda muestran adónde van.</p><p>&bull; Un salto que va a su etiqueta es <b>tomado</b>: <b>T</b> (<i>taken</i>).<br>&bull; Un salto que sigue en la instrucción siguiente es <b>no tomado</b>: <b>N</b> (<i>not taken</i>).</p><p>En las preguntas que siguen, señala una instrucción del programa para ver qué hace.</p>",
+                "ca": "<p>Aquestes dues instruccions són <b>salts condicionals</b>. Les fletxes de la seva esquerra mostren on van.</p><p>&bull; Un salt que va a la seva etiqueta és <b>pres</b>: <b>T</b> (<i>taken</i>).<br>&bull; Un salt que continua a la instrucció següent és <b>no pres</b>: <b>N</b> (<i>not taken</i>).</p><p>A les preguntes que segueixen, assenyala una instrucció del programa per veure què fa.</p>"
+              },
+              "next": true
+            }
+          ]
+        },
+        "next": [
+          "q-loop-branch"
+        ],
+        "lock": [
+          "program",
+          "N",
+          "Rep"
+        ],
+        "targets": [
+          "tr[data-instr=\"4\"]",
+          "tr[data-instr=\"8\"]"
+        ]
+      },
+      {
+        "id": "q-loop-branch",
+        "type": "question",
+        "position": "bottom-right",
+        "wWidth": 560,
+        "title": {
+          "en": "The branch of the loop",
+          "es": "El salto del bucle",
+          "ca": "El salt del bucle"
+        },
+        "answerMode": "single",
+        "questionText": {
+          "en": "<p>Instruction 8, <b>if c go to Loop</b>…</p>",
+          "es": "<p>La instrucción 8, <b>if c go to Loop</b>…</p>",
+          "ca": "<p>La instrucció 8, <b>if c go to Loop</b>…</p>"
+        },
+        "answers": [
+          {
+            "text": {
+              "en": "It is always taken",
+              "es": "Salta siempre",
+              "ca": "Salta sempre"
+            },
+            "isCorrect": false,
+            "explanation": {
+              "en": "Then the loop would never end.",
+              "es": "Entonces el bucle no acabaría nunca.",
+              "ca": "Llavors el bucle no s'acabaria mai."
+            }
+          },
+          {
+            "text": {
+              "en": "It is never taken",
+              "es": "No salta nunca",
+              "ca": "No salta mai"
+            },
+            "isCorrect": false,
+            "explanation": {
+              "en": "Then the loop would run only one iteration.",
+              "es": "Entonces el bucle haría una sola iteración.",
+              "ca": "Llavors el bucle faria una sola iteració."
+            }
+          },
+          {
+            "text": {
+              "en": "It is always taken, except in its last execution",
+              "es": "Salta siempre, excepto en su última ejecución",
+              "ca": "Salta sempre, excepte en la seva última execució"
+            },
+            "isCorrect": true,
+            "explanation": {
+              "en": "Its c is <b>i &lt; N</b>: true in every iteration but the last one, when the loop ends. It can be known before running the program.",
+              "es": "Su c es <b>i &lt; N</b>: cierto en todas las iteraciones menos la última, cuando acaba el bucle. Se puede saber antes de ejecutar el programa.",
+              "ca": "El seu c és <b>i &lt; N</b>: cert en totes les iteracions menys l'última, quan s'acaba el bucle. Es pot saber abans d'executar el programa."
+            }
+          },
+          {
+            "text": {
+              "en": "It depends on the value read from the array A",
+              "es": "Depende del valor leído del array A",
+              "ca": "Depèn del valor llegit de l'array A"
+            },
+            "isCorrect": false,
+            "explanation": {
+              "en": "Look at which instruction computes the c that this branch uses: the last one before it.",
+              "es": "Mira qué instrucción calcula el c que usa este salto: la última antes de él.",
+              "ca": "Mira quina instrucció calcula el c que fa servir aquest salt: l'última abans d'ell."
+            }
+          }
+        ],
+        "help": {
+          "hint": {
+            "en": "Two instructions write c. Which of them is the last one before instruction 8?",
+            "es": "Dos instrucciones escriben c. ¿Cuál es la última antes de la instrucción 8?",
+            "ca": "Dues instruccions escriuen c. Quina és l'última abans de la instrucció 8?"
+          },
+          "show": {
+            "text": {
+              "en": "<p>Instruction 7, marked, computes c = i &lt; N. The values of i go from 1 to N.</p>",
+              "es": "<p>La instrucción 7, marcada, calcula c = i &lt; N. Los valores de i van de 1 a N.</p>",
+              "ca": "<p>La instrucció 7, marcada, calcula c = i &lt; N. Els valors d'i van d'1 a N.</p>"
+            },
+            "selector": "tr[data-instr=\"7\"]"
+          }
+        },
+        "actions": [
+          "revertProcessor",
+          "selectProcessor:B4",
+          "selectProgram:IF-sorted",
+          "setN:16",
+          "setRep:1",
+          "sidePanel:show",
+          "switchTo:simulationComponent",
+          "programView:type",
+          "sourceCode:open"
+        ],
+        "next": [
+          "q-if-branch"
+        ],
+        "lock": [
+          "program",
+          "N",
+          "Rep"
+        ]
+      },
+      {
+        "id": "q-if-branch",
+        "type": "question",
+        "position": "bottom-right",
+        "wWidth": 560,
+        "title": {
+          "en": "The branch of the if",
+          "es": "El salto del if",
+          "ca": "El salt de l'if"
+        },
+        "answerMode": "single",
+        "questionText": {
+          "en": "<p>And instruction 4, <b>if c go to Next</b>…</p>",
+          "es": "<p>Y la instrucción 4, <b>if c go to Next</b>…</p>",
+          "ca": "<p>I la instrucció 4, <b>if c go to Next</b>…</p>"
+        },
+        "answers": [
+          {
+            "text": {
+              "en": "It is always taken",
+              "es": "Salta siempre",
+              "ca": "Salta sempre"
+            },
+            "isCorrect": false,
+            "explanation": {
+              "en": "Then no element would ever be added.",
+              "es": "Entonces nunca se sumaría ningún elemento.",
+              "ca": "Llavors mai no se sumaria cap element."
+            }
+          },
+          {
+            "text": {
+              "en": "It is never taken",
+              "es": "No salta nunca",
+              "ca": "No salta mai"
+            },
+            "isCorrect": false,
+            "explanation": {
+              "en": "Then all the elements would be added.",
+              "es": "Entonces se sumarían todos los elementos.",
+              "ca": "Llavors se sumarien tots els elements."
+            }
+          },
+          {
+            "text": {
+              "en": "It is always taken, except in its last execution",
+              "es": "Salta siempre, excepto en su última ejecución",
+              "ca": "Salta sempre, excepte en la seva última execució"
+            },
+            "isCorrect": false,
+            "explanation": {
+              "en": "That is the branch of the loop. This one uses the c computed by instruction 3.",
+              "es": "Ese es el salto del bucle. Este usa el c que calcula la instrucción 3.",
+              "ca": "Aquest és el salt del bucle. El de l'if fa servir el c que calcula la instrucció 3."
+            }
+          },
+          {
+            "text": {
+              "en": "It depends on the value read from the array A",
+              "es": "Depende del valor leído del array A",
+              "ca": "Depèn del valor llegit de l'array A"
+            },
+            "isCorrect": true,
+            "explanation": {
+              "en": "Its c is <b>x &lt; T</b>, with x read from A. The program alone does not say what it will do: <b>the data are needed</b>.",
+              "es": "Su c es <b>x &lt; T</b>, con x leído de A. El programa solo no dice qué hará: <b>hacen falta los datos</b>.",
+              "ca": "El seu c és <b>x &lt; T</b>, amb x llegit d'A. El programa sol no diu què farà: <b>calen les dades</b>."
+            }
+          }
+        ],
+        "help": {
+          "hint": {
+            "en": "Which instruction computes the c of this branch, and where do its values come from?",
+            "es": "¿Qué instrucción calcula el c de este salto, y de dónde salen sus valores?",
+            "ca": "Quina instrucció calcula el c d'aquest salt, i d'on surten els seus valors?"
+          },
+          "show": {
+            "text": {
+              "en": "<p>The marked instructions: x is read from A, and c = x &lt; T.</p>",
+              "es": "<p>Las instrucciones marcadas: x se lee de A, y c = x &lt; T.</p>",
+              "ca": "<p>Les instruccions marcades: x es llegeix d'A, i c = x &lt; T.</p>"
+            },
+            "selector": "tr[data-instr=\"2\"], tr[data-instr=\"3\"]"
+          }
+        },
+        "actions": [
+          "revertProcessor",
+          "selectProcessor:B4",
+          "selectProgram:IF-sorted",
+          "setN:16",
+          "setRep:1",
+          "sidePanel:show",
+          "switchTo:simulationComponent",
+          "programView:type",
+          "sourceCode:open"
+        ],
+        "next": [
+          "q-trace"
+        ],
+        "lock": [
+          "program",
+          "N",
+          "Rep"
+        ]
+      },
+      {
+        "id": "q-trace",
+        "type": "question",
+        "position": "bottom-right",
+        "wWidth": 560,
+        "title": {
+          "en": "From the data to the trace",
+          "es": "De los datos a la traza",
+          "ca": "De les dades a la traça"
+        },
+        "answerMode": "single",
+        "questionText": {
+          "en": "<p>The <b>trace</b> of a branch is the list of its outcomes, in order. The program IF-sorted has N = 16 elements in order, and T = 50:</p><p style=\"text-align:center;font-family:monospace;font-size:1.1em\"><b>4 23 26 34 36 42 43 50 59 62 65 68 69 71 87 92</b></p><p>What is the trace of instruction 4, <b>if c go to Next</b>?</p>",
+          "es": "<p>La <b>traza</b> de un salto es la lista de sus resultados, en orden. El programa IF-sorted tiene N = 16 elementos en orden, y T = 50:</p><p style=\"text-align:center;font-family:monospace;font-size:1.1em\"><b>4 23 26 34 36 42 43 50 59 62 65 68 69 71 87 92</b></p><p>¿Cuál es la traza de la instrucción 4, <b>if c go to Next</b>?</p>",
+          "ca": "<p>La <b>traça</b> d'un salt és la llista dels seus resultats, en ordre. El programa IF-sorted té N = 16 elements en ordre, i T = 50:</p><p style=\"text-align:center;font-family:monospace;font-size:1.1em\"><b>4 23 26 34 36 42 43 50 59 62 65 68 69 71 87 92</b></p><p>Quina és la traça de la instrucció 4, <b>if c go to Next</b>?</p>"
+        },
+        "answers": [
+          {
+            "text": "<span class=\"branch-trace\"><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i></span>",
+            "isCorrect": true,
+            "explanation": {
+              "en": "The 7 values below 50 take the branch, over the sum; the other 9 do not take it, and are added.",
+              "es": "Los 7 valores menores que 50 toman el salto, por encima de la suma; los otros 9 no lo toman, y se suman.",
+              "ca": "Els 7 valors més petits que 50 prenen el salt, per sobre de la suma; els altres 9 no el prenen, i se sumen."
+            }
+          },
+          {
+            "text": "<span class=\"branch-trace\"><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b></span>",
+            "isCorrect": false,
+            "explanation": {
+              "en": "It is the other way round: the branch is taken when the element is <b>not</b> added.",
+              "es": "Es al revés: el salto se toma cuando el elemento <b>no</b> se suma.",
+              "ca": "És al revés: el salt es pren quan l'element <b>no</b> se suma."
+            }
+          },
+          {
+            "text": "<span class=\"branch-trace\"><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i></span>",
+            "isCorrect": false,
+            "explanation": {
+              "en": "Almost: look at the element that is equal to T. Is 50 &lt; 50 true?",
+              "es": "Casi: mira el elemento igual que T. ¿Es cierto 50 &lt; 50?",
+              "ca": "Gairebé: mira l'element igual que T. És cert 50 &lt; 50?"
+            }
+          },
+          {
+            "text": "<span class=\"branch-trace\"><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><i>N</i></span>",
+            "isCorrect": false,
+            "explanation": {
+              "en": "That is the trace of instruction 8, the branch of the loop.",
+              "es": "Esa es la traza de la instrucción 8, el salto del bucle.",
+              "ca": "Aquesta és la traça de la instrucció 8, el salt del bucle."
+            }
+          }
+        ],
+        "help": {
+          "hint": {
+            "en": "Take the first element, 4: is c = 4 &lt; 50 true? Does the branch go to Next then?",
+            "es": "Toma el primer elemento, 4: ¿es cierto c = 4 &lt; 50? Entonces, ¿el salto va a Next?",
+            "ca": "Agafa el primer element, 4: és cert c = 4 &lt; 50? Llavors, el salt va a Next?"
+          },
+          "show": {
+            "text": {
+              "en": "<p>T for each element below 50, and N for the others: first find the last element below 50.</p>",
+              "es": "<p>T para cada elemento menor que 50, y N para los demás: busca primero el último elemento menor que 50.</p>",
+              "ca": "<p>T per a cada element més petit que 50, i N per als altres: busca primer l'últim element més petit que 50.</p>"
+            }
+          }
+        },
+        "actions": [
+          "revertProcessor",
+          "selectProcessor:B4",
+          "selectProgram:IF-sorted",
+          "setN:16",
+          "setRep:1",
+          "sidePanel:show",
+          "switchTo:simulationComponent",
+          "programView:type",
+          "sourceCode:open"
+        ],
+        "next": [
+          "trace-sorted"
+        ],
+        "lock": [
+          "program",
+          "N",
+          "Rep"
+        ]
+      },
+      {
+        "id": "trace-sorted",
+        "type": "step",
+        "style": "guide",
+        "title": {
+          "en": "The traces, in the simulator",
+          "es": "Las trazas, en el simulador",
+          "ca": "Les traces, al simulador"
+        },
+        "description": {
+          "en": "<p>With the data in order, instruction 4 is taken 7 times and then not taken 9 times. Instruction 8 is taken 15 times, and not the last one.</p>",
+          "es": "<p>Con los datos en orden, la instrucción 4 se toma 7 veces y después 9 veces no. La instrucción 8 se toma 15 veces, y la última no.</p>",
+          "ca": "<p>Amb les dades en ordre, la instrucció 4 es pren 7 vegades i després 9 vegades no. La instrucció 8 es pren 15 vegades, i l'última no.</p>"
+        },
+        "actions": [
+          "revertProcessor",
+          "selectProcessor:B4",
+          "selectProgram:IF-sorted",
+          "setN:16",
+          "setRep:1",
+          "sidePanel:show",
+          "switchTo:simulationComponent",
+          "programView:type",
+          "sourceCode:open",
+          "reveal:simulation,simulationPanel,execution",
+          "clearStoredResults"
+        ],
+        "guide": {
+          "stops": [
+            {
+              "targets": [
+                "#run-simulation-button"
+              ],
+              "press": [
+                "runSimulation"
+              ],
+              "text": {
+                "en": "<p>We simulate <b>IF-sorted</b> with N = 16.</p>",
+                "es": "<p>Simulamos <b>IF-sorted</b> con N = 16.</p>",
+                "ca": "<p>Simulem <b>IF-sorted</b> amb N = 16.</p>"
+              }
+            },
+            {
+              "targets": [
+                "[data-branch=\"4\"]"
+              ],
+              "text": {
+                "en": "<p>The trace of <b>instruction 4</b>: one box for each execution, in order. A dark box is <b>taken</b>, and a light one, <b>not taken</b>.</p><p>First the 7 values below 50, and then the other 9.</p>",
+                "es": "<p>La traza de la <b>instrucción 4</b>: una casilla por ejecución, en orden. Una casilla oscura es <b>tomado</b>, y una clara, <b>no tomado</b>.</p><p>Primero los 7 valores menores que 50, y después los otros 9.</p>",
+                "ca": "<p>La traça de la <b>instrucció 4</b>: una casella per execució, en ordre. Una casella fosca és <b>pres</b>, i una de clara, <b>no pres</b>.</p><p>Primer els 7 valors més petits que 50, i després els altres 9.</p>"
+              }
+            },
+            {
+              "targets": [
+                "[data-branch=\"8\"]"
+              ],
+              "text": {
+                "en": "<p>And the one of <b>instruction 8</b>: always taken, except in the last iteration.</p>",
+                "es": "<p>Y la de la <b>instrucción 8</b>: siempre tomado, excepto en la última iteración.</p>",
+                "ca": "<p>I la de la <b>instrucció 8</b>: sempre pres, excepte a l'última iteració.</p>"
+              },
+              "next": true
+            }
+          ],
+          "end": [
+            "runSimulation"
+          ]
+        },
+        "next": [
+          "q-order"
+        ],
+        "lock": [
+          "program",
+          "N",
+          "Rep"
+        ],
+        "targets": [
+          "[data-branch=\"4\"]",
+          "[data-branch=\"8\"]"
+        ]
+      },
+      {
+        "id": "q-order",
+        "type": "question",
+        "position": "bottom-right",
+        "wWidth": 560,
+        "title": {
+          "en": "The same data, shuffled",
+          "es": "Los mismos datos, desordenados",
+          "ca": "Les mateixes dades, desordenades"
+        },
+        "answerMode": "single",
+        "questionText": {
+          "en": "<p>The program <b>IF-random</b> has the same instructions and the same 16 values, in random order:</p><p style=\"text-align:center;font-family:monospace;font-size:1.1em\"><b>59 68 71 34 65 69 62 23 87 36 42 92 4 50 43 26</b></p><p>What changes in the traces of the two branches?</p>",
+          "es": "<p>El programa <b>IF-random</b> tiene las mismas instrucciones y los mismos 16 valores, en orden aleatorio:</p><p style=\"text-align:center;font-family:monospace;font-size:1.1em\"><b>59 68 71 34 65 69 62 23 87 36 42 92 4 50 43 26</b></p><p>¿Qué cambia en las trazas de los dos saltos?</p>",
+          "ca": "<p>El programa <b>IF-random</b> té les mateixes instruccions i els mateixos 16 valors, en ordre aleatori:</p><p style=\"text-align:center;font-family:monospace;font-size:1.1em\"><b>59 68 71 34 65 69 62 23 87 36 42 92 4 50 43 26</b></p><p>Què canvia a les traces dels dos salts?</p>"
+        },
+        "answers": [
+          {
+            "text": {
+              "en": "Nothing: they are the same instructions",
+              "es": "Nada: son las mismas instrucciones",
+              "ca": "Res: són les mateixes instruccions"
+            },
+            "isCorrect": false,
+            "explanation": {
+              "en": "The instructions are the same, but the outcome of instruction 4 depends on each value.",
+              "es": "Las instrucciones son las mismas, pero el resultado de la instrucción 4 depende de cada valor.",
+              "ca": "Les instruccions són les mateixes, però el resultat de la instrucció 4 depèn de cada valor."
+            }
+          },
+          {
+            "text": {
+              "en": "Only the order of the T and N of instruction 4",
+              "es": "Solo el orden de las T y las N de la instrucción 4",
+              "ca": "Només l'ordre de les T i les N de la instrucció 4"
+            },
+            "isCorrect": true,
+            "explanation": {
+              "en": "There are still 7 values below 50: 7 T and 9 N, but now mixed. Instruction 8 only looks at i, and not at the data.",
+              "es": "Sigue habiendo 7 valores menores que 50: 7 T y 9 N, pero ahora mezcladas. La instrucción 8 solo mira i, no los datos.",
+              "ca": "Continua havent-hi 7 valors més petits que 50: 7 T i 9 N, però ara barrejades. La instrucció 8 només mira i, no les dades."
+            }
+          },
+          {
+            "text": {
+              "en": "The order and the number of T of instruction 4",
+              "es": "El orden y el número de T de la instrucción 4",
+              "ca": "L'ordre i el nombre de T de la instrucció 4"
+            },
+            "isCorrect": false,
+            "explanation": {
+              "en": "The values are the same: count how many are below 50.",
+              "es": "Los valores son los mismos: cuenta cuántos son menores que 50.",
+              "ca": "Els valors són els mateixos: compta quants són més petits que 50."
+            }
+          },
+          {
+            "text": {
+              "en": "The order of the T and N of both branches",
+              "es": "El orden de las T y las N de los dos saltos",
+              "ca": "L'ordre de les T i les N dels dos salts"
+            },
+            "isCorrect": false,
+            "explanation": {
+              "en": "Does instruction 8 look at the values of A?",
+              "es": "¿Mira la instrucción 8 los valores de A?",
+              "ca": "Mira la instrucció 8 els valors d'A?"
+            }
+          }
+        ],
+        "help": {
+          "hint": {
+            "en": "How many values below 50 are there now? And what does each branch look at?",
+            "es": "¿Cuántos valores menores que 50 hay ahora? ¿Y qué mira cada salto?",
+            "ca": "Quants valors més petits que 50 hi ha ara? I què mira cada salt?"
+          },
+          "show": {
+            "text": {
+              "en": "<p>Instruction 4 uses c = x &lt; T, with x from A. Instruction 8 uses c = i &lt; N. The two comparisons are marked.</p>",
+              "es": "<p>La instrucción 4 usa c = x &lt; T, con x de A. La instrucción 8 usa c = i &lt; N. Las dos comparaciones están marcadas.</p>",
+              "ca": "<p>La instrucció 4 fa servir c = x &lt; T, amb x d'A. La instrucció 8 fa servir c = i &lt; N. Les dues comparacions estan marcades.</p>"
+            },
+            "selector": "tr[data-instr=\"3\"], tr[data-instr=\"7\"]"
+          }
+        },
+        "actions": [
+          "revertProcessor",
+          "selectProcessor:B4",
+          "selectProgram:IF-random",
+          "setN:16",
+          "setRep:1",
+          "sidePanel:show",
+          "switchTo:simulationComponent",
+          "programView:type",
+          "sourceCode:open",
+          "hide:execution"
+        ],
+        "next": [
+          "trace-random"
+        ],
+        "lock": [
+          "program",
+          "N",
+          "Rep"
+        ]
+      },
+      {
+        "id": "trace-random",
+        "type": "step",
+        "style": "guide",
+        "title": {
+          "en": "A trace without order",
+          "es": "Una traza sin orden",
+          "ca": "Una traça sense ordre"
+        },
+        "description": {
+          "en": "<p>The same 7 T and 9 N, mixed as the data are.</p>",
+          "es": "<p>Las mismas 7 T y 9 N, mezcladas como los datos.</p>",
+          "ca": "<p>Les mateixes 7 T i 9 N, barrejades com les dades.</p>"
+        },
+        "actions": [
+          "revertProcessor",
+          "selectProcessor:B4",
+          "selectProgram:IF-random",
+          "setN:16",
+          "setRep:1",
+          "sidePanel:show",
+          "switchTo:simulationComponent",
+          "programView:type",
+          "sourceCode:open",
+          "reveal:execution",
+          "clearStoredResults"
+        ],
+        "guide": {
+          "stops": [
+            {
+              "targets": [
+                "#run-simulation-button"
+              ],
+              "press": [
+                "runSimulation"
+              ],
+              "text": {
+                "en": "<p>We simulate <b>IF-random</b> with N = 16.</p>",
+                "es": "<p>Simulamos <b>IF-random</b> con N = 16.</p>",
+                "ca": "<p>Simulem <b>IF-random</b> amb N = 16.</p>"
+              }
+            },
+            {
+              "targets": [
+                "[data-branch=\"4\"]"
+              ],
+              "text": {
+                "en": "<p>The same 7 T and 9 N, now mixed as the data are.</p><p>The program does the <b>same work</b>: it adds the same elements. Does this order matter to the processor?</p>",
+                "es": "<p>Las mismas 7 T y 9 N, ahora mezcladas como los datos.</p><p>El programa hace <b>el mismo trabajo</b>: suma los mismos elementos. ¿Le importa este orden al procesador?</p>",
+                "ca": "<p>Les mateixes 7 T i 9 N, ara barrejades com les dades.</p><p>El programa fa <b>la mateixa feina</b>: suma els mateixos elements. Li importa aquest ordre al processador?</p>"
+              },
+              "next": true
+            }
+          ],
+          "end": [
+            "runSimulation"
+          ]
+        },
+        "next": [
+          "predictor"
+        ],
+        "lock": [
+          "program",
+          "N",
+          "Rep"
+        ],
+        "targets": [
+          "[data-branch=\"4\"]"
+        ]
+      },
+      {
+        "id": "predictor",
+        "type": "step",
+        "style": "guide",
+        "title": {
+          "en": "The processor guesses",
+          "es": "El procesador adivina",
+          "ca": "El processador endevina"
+        },
+        "description": {
+          "en": "<p>Each branch has a <b>counter from 0 to 3</b>.</p><p>&bull; With <b>2 or 3</b> the processor predicts <b>T</b>; with <b>0 or 1</b>, <b>N</b>.<br>&bull; Then the counter goes up 1 if the outcome is T, and down 1 if it is N, always between 0 and 3.<br>&bull; It starts at <b>3</b> in a branch that goes back (instruction 8), and at <b>1</b> in one that goes forward (instruction 4).</p>",
+          "es": "<p>Cada salto tiene un <b>contador de 0 a 3</b>.</p><p>&bull; Con <b>2 o 3</b> el procesador predice <b>T</b>; con <b>0 o 1</b>, <b>N</b>.<br>&bull; Después, el contador sube 1 si el resultado es T, y baja 1 si es N, siempre entre 0 y 3.<br>&bull; Empieza en <b>3</b> en un salto hacia atrás (instrucción 8), y en <b>1</b> en uno hacia delante (instrucción 4).</p>",
+          "ca": "<p>Cada salt té un <b>comptador de 0 a 3</b>.</p><p>&bull; Amb <b>2 o 3</b> el processador prediu <b>T</b>; amb <b>0 o 1</b>, <b>N</b>.<br>&bull; Després, el comptador puja 1 si el resultat és T, i baixa 1 si és N, sempre entre 0 i 3.<br>&bull; Comença a <b>3</b> en un salt cap enrere (instrucció 8), i a <b>1</b> en un cap endavant (instrucció 4).</p>"
+        },
+        "actions": [
+          "revertProcessor",
+          "selectProcessor:B4",
+          "selectProgram:IF-random",
+          "setN:16",
+          "setRep:1",
+          "sidePanel:show",
+          "switchTo:simulationComponent",
+          "programView:type",
+          "sourceCode:open",
+          "runSimulation"
+        ],
+        "guide": {
+          "stops": [
+            {
+              "targets": [
+                "tr[data-instr=\"2\"], tr[data-instr=\"3\"], tr[data-instr=\"4\"]"
+              ],
+              "text": {
+                "en": "<p>Instruction 4 needs c, which needs x, and the LOAD of x takes 4 cycles. Which instruction comes after the branch? The processor does not know yet.</p><p>It does not wait: it <b>predicts</b> the outcome, and goes on along that path. If it was wrong, it has to undo that work and take the other path.</p>",
+                "es": "<p>La instrucción 4 necesita c, que necesita x, y el LOAD de x tarda 4 ciclos. ¿Qué instrucción viene después del salto? El procesador todavía no lo sabe.</p><p>No espera: <b>predice</b> el resultado, y sigue por ese camino. Si se equivocó, tiene que deshacer ese trabajo y tomar el otro camino.</p>",
+                "ca": "<p>La instrucció 4 necessita c, que necessita x, i el LOAD de x triga 4 cicles. Quina instrucció ve després del salt? El processador encara no ho sap.</p><p>No s'espera: <b>prediu</b> el resultat, i continua per aquest camí. Si s'ha equivocat, ha de desfer aquesta feina i agafar l'altre camí.</p>"
+              }
+            },
+            {
+              "targets": [
+                "[data-branch=\"4\"], [data-branch=\"8\"]"
+              ],
+              "wide": true,
+              "text": {
+                "en": "<p>Each branch has a <b>counter from 0 to 3</b>.</p><p>&bull; With <b>2 or 3</b> the processor predicts <b>T</b>; with <b>0 or 1</b>, <b>N</b>.<br>&bull; Then the counter goes up 1 if the outcome is T, and down 1 if it is N, always between 0 and 3.<br>&bull; It starts at <b>3</b> in a branch that goes back (instruction 8), and at <b>1</b> in one that goes forward (instruction 4).</p>",
+                "es": "<p>Cada salto tiene un <b>contador de 0 a 3</b>.</p><p>&bull; Con <b>2 o 3</b> el procesador predice <b>T</b>; con <b>0 o 1</b>, <b>N</b>.<br>&bull; Después, el contador sube 1 si el resultado es T, y baja 1 si es N, siempre entre 0 y 3.<br>&bull; Empieza en <b>3</b> en un salto hacia atrás (instrucción 8), y en <b>1</b> en uno hacia delante (instrucción 4).</p>",
+                "ca": "<p>Cada salt té un <b>comptador de 0 a 3</b>.</p><p>&bull; Amb <b>2 o 3</b> el processador prediu <b>T</b>; amb <b>0 o 1</b>, <b>N</b>.<br>&bull; Després, el comptador puja 1 si el resultat és T, i baixa 1 si és N, sempre entre 0 i 3.<br>&bull; Comença a <b>3</b> en un salt cap enrere (instrucció 8), i a <b>1</b> en un cap endavant (instrucció 4).</p>"
+              }
+            },
+            {
+              "targets": [
+                "[data-branch=\"4\"]"
+              ],
+              "mark": [
+                "[data-branch=\"4\"] [data-k=\"0\"]"
+              ],
+              "text": {
+                "en": "<p><b>1st execution</b> of instruction 4. The counter is at <b>1</b>: it predicts N.</p><p>The outcome is N: <b>right</b>. The counter goes down to <b>0</b>.</p>",
+                "es": "<p><b>1.ª ejecución</b> de la instrucción 4. El contador está a <b>1</b>: predice N.</p><p>El resultado es N: <b>acierta</b>. El contador baja a <b>0</b>.</p>",
+                "ca": "<p><b>1a execució</b> de la instrucció 4. El comptador és a <b>1</b>: prediu N.</p><p>El resultat és N: <b>encerta</b>. El comptador baixa a <b>0</b>.</p>"
+              }
+            },
+            {
+              "targets": [
+                "[data-branch=\"4\"]"
+              ],
+              "mark": [
+                "[data-branch=\"4\"] [data-k=\"1\"], [data-branch=\"4\"] [data-k=\"2\"]"
+              ],
+              "text": {
+                "en": "<p><b>2nd and 3rd.</b> With the counter at <b>0</b>, it predicts N, and it is N: right both times.</p><p>The counter stays at <b>0</b>: it cannot go lower.</p>",
+                "es": "<p><b>2.ª y 3.ª.</b> Con el contador a <b>0</b>, predice N, y es N: acierta las dos veces.</p><p>El contador se queda a <b>0</b>: no puede bajar más.</p>",
+                "ca": "<p><b>2a i 3a.</b> Amb el comptador a <b>0</b>, prediu N, i és N: encerta totes dues vegades.</p><p>El comptador es queda a <b>0</b>: no pot baixar més.</p>"
+              }
+            },
+            {
+              "targets": [
+                "[data-branch=\"4\"]"
+              ],
+              "mark": [
+                "[data-branch=\"4\"] [data-k=\"3\"]"
+              ],
+              "text": {
+                "en": "<p><b>4th.</b> The counter at <b>0</b> predicts N, but the outcome is T: a <b>misprediction</b>.</p><p>The counter goes up to <b>1</b>. What will it predict next time?</p>",
+                "es": "<p><b>4.ª.</b> El contador a <b>0</b> predice N, pero el resultado es T: una <b>predicción errónea</b>.</p><p>El contador sube a <b>1</b>. ¿Qué predecirá la próxima vez?</p>",
+                "ca": "<p><b>4a.</b> El comptador a <b>0</b> prediu N, però el resultat és T: una <b>predicció errònia</b>.</p><p>El comptador puja a <b>1</b>. Què predirà la propera vegada?</p>"
+              },
+              "next": true
+            }
+          ]
+        },
+        "next": [
+          "q-misses"
+        ],
+        "lock": [
+          "program",
+          "N",
+          "Rep"
+        ],
+        "targets": [
+          "[data-branch=\"4\"], [data-branch=\"8\"]"
+        ],
+        "wide": true
+      },
+      {
+        "id": "q-misses",
+        "type": "question",
+        "position": "bottom-right",
+        "wWidth": 620,
+        "title": {
+          "en": "You are the predictor",
+          "es": "Haz de predictor",
+          "ca": "Fes de predictor"
+        },
+        "answerMode": "numbers",
+        "answers": [],
+        "questionText": {
+          "en": "<p>Counter: with <b>2 or 3</b> it predicts T; with <b>0 or 1</b>, N. Then it goes up 1 (T) or down 1 (N), between 0 and 3.</p><p>How many of the 16 executions of each trace are <b>mispredicted</b>?</p>",
+          "es": "<p>Contador: con <b>2 o 3</b> predice T; con <b>0 o 1</b>, N. Después sube 1 (T) o baja 1 (N), entre 0 y 3.</p><p>¿Cuántas de las 16 ejecuciones de cada traza se <b>predicen mal</b>?</p>",
+          "ca": "<p>Comptador: amb <b>2 o 3</b> prediu T; amb <b>0 o 1</b>, N. Després puja 1 (T) o baixa 1 (N), entre 0 i 3.</p><p>Quantes de les 16 execucions de cada traça es <b>prediuen malament</b>?</p>"
+        },
+        "numericFields": [
+          {
+            "label": {
+              "en": "Instruction 8. Counter at the start: <b>3</b><br><span class=\"branch-trace\"><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><i>N</i></span><br>",
+              "es": "Instrucción 8. Contador al principio: <b>3</b><br><span class=\"branch-trace\"><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><i>N</i></span><br>",
+              "ca": "Instrucció 8. Comptador al principi: <b>3</b><br><span class=\"branch-trace\"><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><i>N</i></span><br>"
+            },
+            "value": 1,
+            "tolerance": 0,
+            "unit": {
+              "en": "of 16",
+              "es": "de 16",
+              "ca": "de 16"
+            },
+            "correct": {
+              "en": "Only the last one, when the loop ends.",
+              "es": "Solo la última, cuando acaba el bucle.",
+              "ca": "Només l'última, quan s'acaba el bucle."
+            },
+            "wrong": {
+              "en": "Write the value of the counter before each execution. Mind where it starts, and that it stays between 0 and 3.",
+              "es": "Escribe el valor del contador antes de cada ejecución. Cuidado con dónde empieza, y con que no salga de 0 a 3.",
+              "ca": "Escriu el valor del comptador abans de cada execució. Compte amb on comença, i que no surti de 0 a 3."
+            }
+          },
+          {
+            "label": {
+              "en": "Instruction 4, data in order. At the start: <b>1</b><br><span class=\"branch-trace\"><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i></span><br>",
+              "es": "Instrucción 4, datos en orden. Al principio: <b>1</b><br><span class=\"branch-trace\"><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i></span><br>",
+              "ca": "Instrucció 4, dades en ordre. Al principi: <b>1</b><br><span class=\"branch-trace\"><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i></span><br>"
+            },
+            "value": 3,
+            "tolerance": 0,
+            "unit": {
+              "en": "of 16",
+              "es": "de 16",
+              "ca": "de 16"
+            },
+            "correct": {
+              "en": "The first one, and two more when the T change to N.",
+              "es": "La primera, y dos más cuando las T cambian a N.",
+              "ca": "La primera, i dues més quan les T canvien a N."
+            },
+            "wrong": {
+              "en": "Write the value of the counter before each execution. Mind where it starts, and that it stays between 0 and 3.",
+              "es": "Escribe el valor del contador antes de cada ejecución. Cuidado con dónde empieza, y con que no salga de 0 a 3.",
+              "ca": "Escriu el valor del comptador abans de cada execució. Compte amb on comença, i que no surti de 0 a 3."
+            }
+          },
+          {
+            "label": {
+              "en": "Instruction 4, shuffled data. At the start: <b>1</b><br><span class=\"branch-trace\"><i>N</i><i>N</i><i>N</i><b>T</b><i>N</i><i>N</i><i>N</i><b>T</b><i>N</i><b>T</b><b>T</b><i>N</i><b>T</b><i>N</i><b>T</b><b>T</b></span><br>",
+              "es": "Instrucción 4, datos desordenados. Al principio: <b>1</b><br><span class=\"branch-trace\"><i>N</i><i>N</i><i>N</i><b>T</b><i>N</i><i>N</i><i>N</i><b>T</b><i>N</i><b>T</b><b>T</b><i>N</i><b>T</b><i>N</i><b>T</b><b>T</b></span><br>",
+              "ca": "Instrucció 4, dades desordenades. Al principi: <b>1</b><br><span class=\"branch-trace\"><i>N</i><i>N</i><i>N</i><b>T</b><i>N</i><i>N</i><i>N</i><b>T</b><i>N</i><b>T</b><b>T</b><i>N</i><b>T</b><i>N</i><b>T</b><b>T</b></span><br>"
+            },
+            "value": 8,
+            "tolerance": 0,
+            "unit": {
+              "en": "of 16",
+              "es": "de 16",
+              "ca": "de 16"
+            },
+            "correct": {
+              "en": "Half of them: no better than tossing a coin.",
+              "es": "La mitad: no es mejor que lanzar una moneda.",
+              "ca": "La meitat: no és millor que llançar una moneda."
+            },
+            "wrong": {
+              "en": "Write the value of the counter before each execution. Mind where it starts, and that it stays between 0 and 3.",
+              "es": "Escribe el valor del contador antes de cada ejecución. Cuidado con dónde empieza, y con que no salga de 0 a 3.",
+              "ca": "Escriu el valor del comptador abans de cada execució. Compte amb on comença, i que no surti de 0 a 3."
+            }
+          }
+        ],
+        "help": {
+          "hint": {
+            "en": "Shuffled data: you have already seen the first 4 executions, with the counter at 1, 0, 0, 0 and one misprediction. In the 5th, the counter is at 1.",
+            "es": "Datos desordenados: ya has visto las 4 primeras ejecuciones, con el contador a 1, 0, 0, 0 y una predicción errónea. En la 5.ª, el contador está a 1.",
+            "ca": "Dades desordenades: ja has vist les 4 primeres execucions, amb el comptador a 1, 0, 0, 0 i una predicció errònia. A la 5a, el comptador és a 1."
+          },
+          "show": {
+            "text": {
+              "en": "<p>The counter before each execution:</p><p>&bull; Instruction 8: always 3.<br>&bull; Data in order: 1 2 3 3 3 3 3 3 2 1 0 0 0 0 0 0.<br>&bull; Shuffled data: 1 0 0 0 1 0 0 0 1 0 1 2 1 2 1 2.</p><p>Compare the prediction of each one (T with 2 or 3) with the trace.</p>",
+              "es": "<p>El contador antes de cada ejecución:</p><p>&bull; Instrucción 8: siempre 3.<br>&bull; Datos en orden: 1 2 3 3 3 3 3 3 2 1 0 0 0 0 0 0.<br>&bull; Datos desordenados: 1 0 0 0 1 0 0 0 1 0 1 2 1 2 1 2.</p><p>Compara la predicción de cada uno (T con 2 o 3) con la traza.</p>",
+              "ca": "<p>El comptador abans de cada execució:</p><p>&bull; Instrucció 8: sempre 3.<br>&bull; Dades en ordre: 1 2 3 3 3 3 3 3 2 1 0 0 0 0 0 0.<br>&bull; Dades desordenades: 1 0 0 0 1 0 0 0 1 0 1 2 1 2 1 2.</p><p>Compara la predicció de cadascun (T amb 2 o 3) amb la traça.</p>"
+            }
+          }
+        },
+        "actions": [
+          "revertProcessor",
+          "selectProcessor:B4",
+          "selectProgram:IF-random",
+          "setN:16",
+          "setRep:1",
+          "sidePanel:show",
+          "switchTo:simulationComponent",
+          "programView:type",
+          "sourceCode:open",
+          "hide:branchPrediction",
+          "runSimulation"
+        ],
+        "next": [
+          "misses"
+        ],
+        "lock": [
+          "program",
+          "N",
+          "Rep"
+        ]
+      },
+      {
+        "id": "misses",
+        "type": "step",
+        "style": "guide",
+        "title": {
+          "en": "Where it is wrong",
+          "es": "Dónde se equivoca",
+          "ca": "On s'equivoca"
+        },
+        "description": {
+          "en": "<p>The counter is wrong when the outcome <b>changes</b>: 3 times with the data in order, and 8 with the shuffled data.</p>",
+          "es": "<p>El contador se equivoca cuando el resultado <b>cambia</b>: 3 veces con los datos en orden, y 8 con los datos desordenados.</p>",
+          "ca": "<p>El comptador s'equivoca quan el resultat <b>canvia</b>: 3 vegades amb les dades en ordre, i 8 amb les dades desordenades.</p>"
+        },
+        "actions": [
+          "revertProcessor",
+          "selectProcessor:B4",
+          "selectProgram:IF-random",
+          "setN:16",
+          "setRep:1",
+          "sidePanel:show",
+          "switchTo:simulationComponent",
+          "programView:type",
+          "sourceCode:open",
+          "reveal:branchPrediction",
+          "runSimulation"
+        ],
+        "guide": {
+          "stops": [
+            {
+              "targets": [
+                "[data-branch=\"4\"]"
+              ],
+              "text": {
+                "en": "<p>An <b>orange mark</b> under a box is a misprediction. With the shuffled data, 8 of 16.</p><p>Look at the marks in a row: there the outcome keeps changing, and the counter is <b>always one step behind</b>.</p>",
+                "es": "<p>Una <b>marca naranja</b> debajo de una casilla es una predicción errónea. Con los datos desordenados, 8 de 16.</p><p>Fíjate en las marcas seguidas: ahí el resultado cambia sin parar, y el contador va <b>siempre un paso por detrás</b>.</p>",
+                "ca": "<p>Una <b>marca taronja</b> sota una casella és una predicció errònia. Amb les dades desordenades, 8 de 16.</p><p>Fixa't en les marques seguides: aquí el resultat canvia sense parar, i el comptador va <b>sempre un pas per darrere</b>.</p>"
+              }
+            },
+            {
+              "targets": [
+                "#run-simulation-button"
+              ],
+              "press": [
+                "runSimulation"
+              ],
+              "text": {
+                "en": "<p>We simulate <b>IF-sorted</b> with N = 16.</p>",
+                "es": "<p>Simulamos <b>IF-sorted</b> con N = 16.</p>",
+                "ca": "<p>Simulem <b>IF-sorted</b> amb N = 16.</p>"
+              },
+              "actions": [
+                "selectProgram:IF-sorted",
+                "setN:16",
+                "clearStoredResults"
+              ]
+            },
+            {
+              "targets": [
+                "[data-branch=\"4\"]"
+              ],
+              "text": {
+                "en": "<p>With the data in order, 3. The first one, because the counter starts at 1.</p><p>And 2 <b>when the outcome changes</b>: the counter is at 3, and has to be wrong twice before it predicts N.</p>",
+                "es": "<p>Con los datos en orden, 3. La primera, porque el contador empieza en 1.</p><p>Y 2 <b>cuando cambia el resultado</b>: el contador está a 3, y tiene que equivocarse dos veces antes de predecir N.</p>",
+                "ca": "<p>Amb les dades en ordre, 3. La primera, perquè el comptador comença a 1.</p><p>I 2 <b>quan canvia el resultat</b>: el comptador és a 3, i s'ha d'equivocar dues vegades abans de predir N.</p>"
+              }
+            },
+            {
+              "targets": [
+                "[data-branch=\"8\"]"
+              ],
+              "text": {
+                "en": "<p>The branch of the loop is only mispredicted at the end.</p><p>So, what matters is not how many times a branch is taken, but <b>how many times its outcome changes</b>.</p>",
+                "es": "<p>El salto del bucle solo se predice mal al final.</p><p>Así pues, lo que importa no es cuántas veces se toma un salto, sino <b>cuántas veces cambia su resultado</b>.</p>",
+                "ca": "<p>El salt del bucle només es prediu malament al final.</p><p>Així doncs, el que importa no és quantes vegades es pren un salt, sinó <b>quantes vegades canvia el seu resultat</b>.</p>"
+              },
+              "next": true
+            }
+          ],
+          "end": [
+            "selectProgram:IF-sorted",
+            "setN:16",
+            "runSimulation"
+          ]
+        },
+        "next": [
+          "q-scale-sorted"
+        ],
+        "lock": [
+          "program",
+          "N",
+          "Rep"
+        ],
+        "targets": [
+          "[data-branch=\"4\"]",
+          "[data-branch=\"8\"]"
+        ]
+      },
+      {
+        "id": "q-scale-sorted",
+        "type": "question",
+        "position": "bottom-right",
+        "wWidth": 560,
+        "title": {
+          "en": "From 16 to 1000 elements",
+          "es": "De 16 a 1000 elementos",
+          "ca": "De 16 a 1000 elements"
+        },
+        "answerMode": "single",
+        "questionText": {
+          "en": "<p>Now A has <b>N = 1000</b> values from 0 to 99, also <b>in order</b>, and about half of them are below T = 50.</p><p>With 16 elements, instruction 4 was mispredicted 3 times. And with 1000?</p>",
+          "es": "<p>Ahora A tiene <b>N = 1000</b> valores de 0 a 99, también <b>en orden</b>, y más o menos la mitad son menores que T = 50.</p><p>Con 16 elementos, la instrucción 4 se predecía mal 3 veces. ¿Y con 1000?</p>",
+          "ca": "<p>Ara A té <b>N = 1000</b> valors de 0 a 99, també <b>en ordre</b>, i més o menys la meitat són més petits que T = 50.</p><p>Amb 16 elements, la instrucció 4 es predeia malament 3 vegades. I amb 1000?</p>"
+        },
+        "answers": [
+          {
+            "text": {
+              "en": "3 times",
+              "es": "3 veces",
+              "ca": "3 vegades"
+            },
+            "isCorrect": true,
+            "explanation": {
+              "en": "The trace still has only one change, from T to N. A longer trace without changes adds no mispredictions.",
+              "es": "La traza sigue teniendo un solo cambio, de T a N. Una traza más larga sin cambios no añade predicciones erróneas.",
+              "ca": "La traça continua tenint un sol canvi, de T a N. Una traça més llarga sense canvis no afegeix prediccions errònies."
+            }
+          },
+          {
+            "text": {
+              "en": "About 190 times: 3 of every 16",
+              "es": "Unas 190 veces: 3 de cada 16",
+              "ca": "Unes 190 vegades: 3 de cada 16"
+            },
+            "isCorrect": false,
+            "explanation": {
+              "en": "The mispredictions do not grow with the number of elements. How many times does the outcome change now?",
+              "es": "Las predicciones erróneas no crecen con el número de elementos. ¿Cuántas veces cambia ahora el resultado?",
+              "ca": "Les prediccions errònies no creixen amb el nombre d'elements. Quantes vegades canvia ara el resultat?"
+            }
+          },
+          {
+            "text": {
+              "en": "About 500 times: half of them",
+              "es": "Unas 500 veces: la mitad",
+              "ca": "Unes 500 vegades: la meitat"
+            },
+            "isCorrect": false,
+            "explanation": {
+              "en": "Half of the branches are taken, but they are all together. How many times does the outcome change?",
+              "es": "La mitad de los saltos se toman, pero van todos seguidos. ¿Cuántas veces cambia el resultado?",
+              "ca": "La meitat dels salts es prenen, però van tots seguits. Quantes vegades canvia el resultat?"
+            }
+          }
+        ],
+        "help": {
+          "hint": {
+            "en": "Imagine the trace of 1000 outcomes. Where does the counter make its mistakes?",
+            "es": "Imagina la traza de 1000 resultados. ¿Dónde se equivoca el contador?",
+            "ca": "Imagina la traça de 1000 resultats. On s'equivoca el comptador?"
+          },
+          "show": {
+            "text": {
+              "en": "<p>About 500 T in a row, and then about 500 N in a row. The counter starts at 1.</p>",
+              "es": "<p>Unas 500 T seguidas, y después unas 500 N seguidas. El contador empieza en 1.</p>",
+              "ca": "<p>Unes 500 T seguides, i després unes 500 N seguides. El comptador comença a 1.</p>"
+            }
+          }
         },
         "actions": [
           "revertProcessor",
@@ -4544,10 +5584,11 @@
           "sidePanel:show",
           "switchTo:simulationComponent",
           "programView:type",
-          "sourceCode:open"
+          "sourceCode:open",
+          "hide:execution"
         ],
         "next": [
-          "q-sorted"
+          "q-scale-random"
         ],
         "lock": [
           "program",
@@ -4556,182 +5597,75 @@
         ]
       },
       {
-        "id": "q-sorted",
+        "id": "q-scale-random",
         "type": "question",
-        "position": "left",
-        "wWidth": 460,
+        "position": "bottom-right",
+        "wWidth": 560,
         "title": {
-          "en": "With the data in order",
-          "es": "Con los datos en orden",
-          "ca": "Amb les dades en ordre"
+          "en": "And shuffled?",
+          "es": "¿Y desordenados?",
+          "ca": "I desordenats?"
         },
-        "answerMode": "numbers",
-        "answers": [],
+        "answerMode": "single",
         "questionText": {
-          "en": "<p>Simulate the program IF-sorted with N = 1000 elements (<b>Run Simulation</b>).</p><p><b>Cycles/Alg Oper</b> gives the clock cycles per element of A. How many are they? And how many branches were <b>mispredicted</b>, of the 2000 that the program executes?</p>",
-          "es": "<p>Simula el programa IF-sorted con N = 1000 elementos (<b>Simular</b>).</p><p><b>Cycles/Alg Oper</b> da los ciclos por cada elemento de A. ¿Cuántos son? ¿Y cuántos saltos se predijeron mal, de los 2000 que ejecuta el programa?</p>",
-          "ca": "<p>Simula el programa IF-sorted amb N = 1000 elements (<b>Simula</b>).</p><p><b>Cycles/Alg Oper</b> dona els cicles per cada element d'A. Quants són? I quants salts es van predir malament, dels 2000 que executa el programa?</p>"
+          "en": "<p>The same 1000 values, <b>in random order</b>: the program IF-random. How many times will instruction 4 be mispredicted?</p>",
+          "es": "<p>Los mismos 1000 valores, <b>en orden aleatorio</b>: el programa IF-random. ¿Cuántas veces se predecirá mal la instrucción 4?</p>",
+          "ca": "<p>Els mateixos 1000 valors, <b>en ordre aleatori</b>: el programa IF-random. Quantes vegades es predirà malament la instrucció 4?</p>"
         },
-        "numericFields": [
+        "answers": [
           {
-            "label": {
-              "en": "Cycles per element",
-              "es": "Ciclos por elemento",
-              "ca": "Cicles per element"
+            "text": {
+              "en": "8, as with 16 elements",
+              "es": "8, como con 16 elementos",
+              "ca": "8, com amb 16 elements"
             },
-            "value": 2.05,
-            "tolerance": 0.03,
-            "unit": {
-              "en": "cycles/element",
-              "es": "ciclos/elemento",
-              "ca": "cicles/element"
-            },
-            "correct": {
-              "en": "Correct: 2.05. The processor B4 has only one port for branches (P4), and each iteration executes two branches: 2 cycles are the minimum.",
-              "es": "Correcto: 2,05. El procesador B4 tiene un solo puerto para los saltos (P4), y cada iteración ejecuta dos saltos: 2 ciclos son el mínimo.",
-              "ca": "Correcte: 2,05. El processador B4 té un sol port per als salts (P4), i cada iteració executa dos salts: 2 cicles són el mínim."
-            },
-            "wrong": {
-              "en": "Simulate, and read Cycles/Alg Oper in the Simulation panel.",
-              "es": "Simula, y lee Cycles/Alg Oper en el panel de simulación.",
-              "ca": "Simula, i llegeix Cycles/Alg Oper al panell de simulació."
+            "isCorrect": false,
+            "explanation": {
+              "en": "With the data in order there was only one change. Here there are changes all along the trace.",
+              "es": "Con los datos en orden había un solo cambio. Aquí hay cambios a lo largo de toda la traza.",
+              "ca": "Amb les dades en ordre hi havia un sol canvi. Aquí hi ha canvis al llarg de tota la traça."
             }
           },
           {
-            "label": {
-              "en": "Mispredicted branches",
-              "es": "Saltos mal predichos",
-              "ca": "Salts mal predits"
+            "text": {
+              "en": "About 50: with more executions, the counter learns",
+              "es": "Unas 50: con más ejecuciones, el contador aprende",
+              "ca": "Unes 50: amb més execucions, el comptador aprèn"
             },
-            "value": 4,
-            "tolerance": 0,
-            "unit": {
-              "en": "branches",
-              "es": "saltos",
-              "ca": "salts"
+            "isCorrect": false,
+            "explanation": {
+              "en": "There is nothing to learn: the outcome of one element says nothing about the next one.",
+              "es": "No hay nada que aprender: el resultado de un elemento no dice nada del siguiente.",
+              "ca": "No hi ha res per aprendre: el resultat d'un element no diu res del següent."
+            }
+          },
+          {
+            "text": {
+              "en": "About 500: half of them",
+              "es": "Unas 500: la mitad",
+              "ca": "Unes 500: la meitat"
             },
-            "correct": {
-              "en": "Correct: only 4 of 2000. The processor almost always guesses right.",
-              "es": "Correcto: solo 4 de 2000. El procesador acierta casi siempre.",
-              "ca": "Correcte: només 4 de 2000. El processador l'encerta gairebé sempre."
-            },
-            "wrong": {
-              "en": "Simulate, and read Mispredicted branches in the Simulation panel (the total, before the parenthesis).",
-              "es": "Simula, y lee Saltos mal predichos en el panel de simulación (el total, antes del paréntesis).",
-              "ca": "Simula, i llegeix Salts mal predits al panell de simulació (el total, abans del parèntesi)."
+            "isCorrect": true,
+            "explanation": {
+              "en": "Each outcome is like a tossed coin: whatever the counter says, it is right about half of the times.",
+              "es": "Cada resultado es como una moneda al aire: diga lo que diga el contador, acierta más o menos la mitad de las veces.",
+              "ca": "Cada resultat és com una moneda a l'aire: digui el que digui el comptador, encerta més o menys la meitat de les vegades."
             }
           }
         ],
         "help": {
           "hint": {
-            "en": "Press <b>Run Simulation</b>; read the large number <b>Cycles/Alg Oper</b>, and the line <b>Mispredicted branches</b>.",
-            "es": "Pulsa <b>Simular</b>; lee el número grande <b>Cycles/Alg Oper</b>, y la línea <b>Saltos mal predichos</b>.",
-            "ca": "Prem <b>Simula</b>; llegeix el número gran <b>Cycles/Alg Oper</b>, i la línia <b>Salts mal predits</b>."
+            "en": "Half of the values are below 50, in random order. Does the last outcome help to guess the next one?",
+            "es": "La mitad de los valores son menores que 50, en orden aleatorio. ¿Ayuda el último resultado a adivinar el siguiente?",
+            "ca": "La meitat dels valors són més petits que 50, en ordre aleatori. Ajuda l'últim resultat a endevinar el següent?"
           },
           "show": {
             "text": {
-              "en": "<p>The simulation is done: the values are marked in the Simulation panel.</p>",
-              "es": "<p>La simulación está hecha: los valores están marcados en el panel de simulación.</p>",
-              "ca": "<p>La simulació està feta: els valors estan marcats al panell de simulació.</p>"
-            },
-            "actions": [
-              "runSimulation"
-            ],
-            "selector": "#cycles-per-alg-op-output, #mispredicted-branches-output"
+              "en": "<p>With 16 elements, the counter was wrong 8 times: half of them. Here the trace is the same kind of random list, but longer.</p>",
+              "es": "<p>Con 16 elementos, el contador falló 8 veces: la mitad. Aquí la traza es el mismo tipo de lista aleatoria, pero más larga.</p>",
+              "ca": "<p>Amb 16 elements, el comptador va fallar 8 vegades: la meitat. Aquí la traça és el mateix tipus de llista aleatòria, però més llarga.</p>"
+            }
           }
-        },
-        "actions": [
-          "reveal:simulation,simulationPanel",
-          "revertProcessor",
-          "selectProcessor:B4",
-          "selectProgram:IF-sorted",
-          "setN:1000",
-          "setRep:1",
-          "sidePanel:show",
-          "switchTo:simulationComponent"
-        ],
-        "next": [
-          "predict-random"
-        ],
-        "lock": [
-          "program",
-          "N",
-          "Rep"
-        ]
-      },
-      {
-        "id": "predict-random",
-        "type": "predict",
-        "position": "left",
-        "wWidth": 460,
-        "title": {
-          "en": "The same data, shuffled",
-          "es": "Los mismos datos, desordenados",
-          "ca": "Les mateixes dades, desordenades"
-        },
-        "description": {
-          "en": "<p>The program <b>IF-random</b> has the same instructions and the same values in A, but <b>in random order</b>. It adds the same elements, executes the same 6507 instructions, and its result is the same: s = 37782.</p><p>With the data in order, it took 2.05 cycles per element. <b>How many will it take now?</b></p><p>Write your prediction and save it; then simulate.</p>",
-          "es": "<p>El programa <b>IF-random</b> tiene las mismas instrucciones y los mismos valores en A, pero <b>en orden aleatorio</b>. Suma los mismos elementos, ejecuta las mismas 6507 instrucciones, y su resultado es el mismo: s = 37782.</p><p>Con los datos en orden tardaba 2,05 ciclos por elemento. <b>¿Cuántos tardará ahora?</b></p><p>Escribe tu predicción y guárdala; después simula.</p>",
-          "ca": "<p>El programa <b>IF-random</b> té les mateixes instruccions i els mateixos valors a A, però <b>en ordre aleatori</b>. Suma els mateixos elements, executa les mateixes 6507 instruccions, i el seu resultat és el mateix: s = 37782.</p><p>Amb les dades en ordre trigava 2,05 cicles per element. <b>Quants en trigarà ara?</b></p><p>Escriu la teva predicció i desa-la; després simula.</p>"
-        },
-        "predictValue": "cyclesPerAlgOp",
-        "predictUnit": {
-          "en": "cycles/element",
-          "es": "ciclos/elemento",
-          "ca": "cicles/element"
-        },
-        "tolerance": 1.5,
-        "predictGood": {
-          "en": "Very good: you expected the branches to be expensive. Now let us see why they are.",
-          "es": "Muy bien: esperabas que los saltos salieran caros. Veamos ahora por qué.",
-          "ca": "Molt bé: esperaves que els salts sortissin cars. Vegem ara per què."
-        },
-        "predictFar": {
-          "en": "Surprising? The instructions and the result are the same. What has changed is in the next card.",
-          "es": "¿Sorprendente? Las instrucciones y el resultado son los mismos. Lo que ha cambiado está en la tarjeta siguiente.",
-          "ca": "Sorprenent? Les instruccions i el resultat són els mateixos. El que ha canviat és a la targeta següent."
-        },
-        "resultDescription": {
-          "en": "<p>It takes <b>{{cyclesPerAlgOp}}</b> cycles per element: 4 times as many, for the same work.</p>",
-          "es": "<p>Tarda <b>{{cyclesPerAlgOp}}</b> ciclos por elemento: 4 veces más, por el mismo trabajo.</p>",
-          "ca": "<p>Triga <b>{{cyclesPerAlgOp}}</b> cicles per element: 4 vegades més, per la mateixa feina.</p>"
-        },
-        "actions": [
-          "revertProcessor",
-          "selectProcessor:B4",
-          "selectProgram:IF-random",
-          "setN:1000",
-          "setRep:1",
-          "sidePanel:show",
-          "switchTo:simulationComponent"
-        ],
-        "showMe": [
-          "runSimulation"
-        ],
-        "next": [
-          "strip"
-        ],
-        "lock": [
-          "program",
-          "N",
-          "Rep"
-        ]
-      },
-      {
-        "id": "strip",
-        "type": "step",
-        "title": {
-          "en": "What each branch did",
-          "es": "Lo que hizo cada salto",
-          "ca": "El que va fer cada salt"
-        },
-        "position": "left",
-        "wWidth": 480,
-        "selector": "#execution-branches",
-        "description": {
-          "en": "<p>The Simulation panel shows each execution of each branch, in order: a dark box is a <b>taken</b> branch, a light one is <b>not taken</b>, and an orange mark below is a <b>misprediction</b>. Point at a box to see its details.</p><p>&bull; The branch of the loop, <b>if c go to Loop</b>, is always taken until the end: 1 misprediction.<br>&bull; The branch of the if, <b>if c go to Next</b>, changes at random with the data: 472 mispredictions in 1000 executions. It is like guessing the result of a coin toss.</p><p>The guess comes from a small <b>counter from 0 to 3</b> that each branch has (a <b>2-bit counter</b>): it goes up by 1 when the branch is taken, and down by 1 when it is not. With 2 or 3, the processor predicts taken; with 0 or 1, not taken.</p>",
-          "es": "<p>El panel de simulación muestra cada ejecución de cada salto, en orden: una casilla oscura es un salto <b>tomado</b>, una clara es <b>no tomado</b>, y una marca naranja debajo es una <b>predicción errónea</b>. Señala una casilla para ver sus detalles.</p><p>&bull; El salto del bucle, <b>if c go to Loop</b>, se toma siempre hasta el final: 1 predicción errónea.<br>&bull; El salto del if, <b>if c go to Next</b>, cambia al azar con los datos: 472 predicciones erróneas en 1000 ejecuciones. Es como adivinar una moneda lanzada al aire.</p><p>La predicción sale de un pequeño <b>contador de 0 a 3</b> que tiene cada salto (un <b>contador de 2 bits</b>): sube 1 cuando el salto se toma, y baja 1 cuando no. Con 2 o 3, el procesador predice tomado; con 0 o 1, no tomado.</p>",
-          "ca": "<p>El panell de simulació mostra cada execució de cada salt, en ordre: una casella fosca és un salt <b>pres</b>, una de clara és <b>no pres</b>, i una marca taronja a sota és una <b>predicció errònia</b>. Assenyala una casella per veure'n els detalls.</p><p>&bull; El salt del bucle, <b>if c go to Loop</b>, es pren sempre fins al final: 1 predicció errònia.<br>&bull; El salt de l'if, <b>if c go to Next</b>, canvia a l'atzar amb les dades: 472 prediccions errònies en 1000 execucions. És com endevinar el resultat de llançar una moneda a l'aire.</p><p>La predicció surt d'un petit <b>comptador de 0 a 3</b> que té cada salt (un <b>comptador de 2 bits</b>): puja 1 quan el salt es pren, i baixa 1 quan no. Amb 2 o 3, el processador prediu pres; amb 0 o 1, no pres.</p>"
         },
         "actions": [
           "revertProcessor",
@@ -4741,10 +5675,12 @@
           "setRep:1",
           "sidePanel:show",
           "switchTo:simulationComponent",
-          "runSimulation"
+          "programView:type",
+          "sourceCode:open",
+          "hide:execution"
         ],
         "next": [
-          "q-counter"
+          "scale"
         ],
         "lock": [
           "program",
@@ -4753,149 +5689,18 @@
         ]
       },
       {
-        "id": "q-counter",
-        "type": "question",
-        "position": "left",
-        "wWidth": 460,
+        "id": "scale",
+        "type": "step",
+        "style": "guide",
         "title": {
-          "en": "Be the predictor",
-          "es": "Haz de predictor",
-          "ca": "Fes de predictor"
+          "en": "1000 elements",
+          "es": "1000 elementos",
+          "ca": "1000 elements"
         },
-        "answerMode": "numbers",
-        "answers": [],
-        "questionText": {
-          "en": "<p>The counter of a branch is at <b>3</b>. The next 7 executions of the branch are (T: taken, N: not taken):</p><p style=\"text-align:center;font-family:monospace;font-size:1.3em\"><b>T N T T N N T</b></p><p>The counter predicts taken with 2 or 3, and then goes up (T) or down (N) by 1, between 0 and 3. How many of the 7 are <b>mispredicted</b>?</p>",
-          "es": "<p>El contador de un salto está a <b>3</b>. Las 7 ejecuciones siguientes del salto son (T: tomado, N: no tomado):</p><p style=\"text-align:center;font-family:monospace;font-size:1.3em\"><b>T N T T N N T</b></p><p>El contador predice tomado con 2 o 3, y después sube (T) o baja (N) 1, entre 0 y 3. ¿Cuántas de las 7 se <b>predicen mal</b>?</p>",
-          "ca": "<p>El comptador d'un salt és a <b>3</b>. Les 7 execucions següents del salt són (T: pres, N: no pres):</p><p style=\"text-align:center;font-family:monospace;font-size:1.3em\"><b>T N T T N N T</b></p><p>El comptador prediu pres amb 2 o 3, i després puja (T) o baixa (N) 1, entre 0 i 3. Quantes de les 7 es <b>prediuen malament</b>?</p>"
-        },
-        "numericFields": [
-          {
-            "label": {
-              "en": "Mispredicted",
-              "es": "Mal predichas",
-              "ca": "Mal predites"
-            },
-            "value": 4,
-            "tolerance": 0,
-            "unit": {
-              "en": "of 7",
-              "es": "de 7",
-              "ca": "de 7"
-            },
-            "correct": {
-              "en": "Correct: the three N and the last T. Before each execution the counter is 3, 3, 2, 3, 3, 2, 1. One isolated N costs one misprediction; two N in a row change the prediction, and the following T fails too.",
-              "es": "Correcto: las tres N y la última T. Antes de cada ejecución el contador vale 3, 3, 2, 3, 3, 2, 1. Una N aislada cuesta una predicción errónea; dos N seguidas cambian la predicción, y la T siguiente también falla.",
-              "ca": "Correcte: les tres N i l'última T. Abans de cada execució el comptador val 3, 3, 2, 3, 3, 2, 1. Una N aïllada costa una predicció errònia; dues N seguides canvien la predicció, i la T següent també falla."
-            },
-            "wrong": {
-              "en": "Write the value of the counter before each execution: it starts at 3, and it cannot go above 3.",
-              "es": "Escribe el valor del contador antes de cada ejecución: empieza en 3, y no puede pasar de 3.",
-              "ca": "Escriu el valor del comptador abans de cada execució: comença a 3, i no pot passar de 3."
-            }
-          }
-        ],
-        "help": {
-          "hint": {
-            "en": "First execution: counter 3, predicts taken, and it is T: right; the counter stays at 3. Second: counter 3, predicts taken, and it is N: wrong; the counter goes down to 2. Go on.",
-            "es": "Primera ejecución: contador 3, predice tomado, y es T: acierta; el contador sigue en 3. Segunda: contador 3, predice tomado, y es N: falla; el contador baja a 2. Sigue tú.",
-            "ca": "Primera execució: comptador 3, prediu pres, i és T: encerta; el comptador continua a 3. Segona: comptador 3, prediu pres, i és N: falla; el comptador baixa a 2. Continua tu."
-          },
-          "show": {
-            "text": {
-              "en": "<p>The counter before each execution: 3, 3, 2, 3, 3, 2, 1. The prediction is taken with 2 or 3: compare it with T N T T N N T.</p>",
-              "es": "<p>El contador antes de cada ejecución: 3, 3, 2, 3, 3, 2, 1. La predicción es tomado con 2 o 3: compárala con T N T T N N T.</p>",
-              "ca": "<p>El comptador abans de cada execució: 3, 3, 2, 3, 3, 2, 1. La predicció és pres amb 2 o 3: compara-la amb T N T T N N T.</p>"
-            }
-          }
-        },
-        "actions": [
-          "sidePanel:show",
-          "switchTo:simulationComponent"
-        ],
-        "next": [
-          "q-why-sorted"
-        ],
-        "lock": [
-          "program",
-          "N",
-          "Rep"
-        ]
-      },
-      {
-        "id": "q-why-sorted",
-        "type": "question",
-        "position": "left",
-        "wWidth": 460,
-        "title": {
-          "en": "Why only 4?",
-          "es": "¿Por qué solo 4?",
-          "ca": "Per què només 4?"
-        },
-        "answerMode": "single",
-        "questionText": {
-          "en": "<p>The program IF-sorted had only 4 mispredictions: 1 at the end of the loop, and <b>3 in the branch of the if</b>. Its 1000 executions are about 500 taken, and then about 500 not taken. Where are those 3?</p>",
-          "es": "<p>El programa IF-sorted solo tenía 4 predicciones erróneas: 1 al acabar el bucle, y <b>3 en el salto del if</b>. Sus 1000 ejecuciones son unas 500 tomadas y después unas 500 no tomadas. ¿Dónde están esas 3?</p>",
-          "ca": "<p>El programa IF-sorted només tenia 4 prediccions errònies: 1 en acabar el bucle, i <b>3 en el salt de l'if</b>. Les seves 1000 execucions són unes 500 de preses i després unes 500 de no preses. On són aquestes 3?</p>"
-        },
-        "answers": [
-          {
-            "text": {
-              "en": "Spread at random along the 1000 executions",
-              "es": "Repartidas al azar entre las 1000 ejecuciones",
-              "ca": "Repartides a l'atzar entre les 1000 execucions"
-            },
-            "isCorrect": false,
-            "explanation": {
-              "en": "No: while the branch repeats its outcome, the counter does not fail.",
-              "es": "No: mientras el salto repite su resultado, el contador no falla.",
-              "ca": "No: mentre el salt repeteix el seu resultat, el comptador no falla."
-            }
-          },
-          {
-            "text": {
-              "en": "1 at the beginning, and 2 when the values go from below T to above T",
-              "es": "1 al principio, y 2 cuando los valores pasan de estar por debajo de T a estar por encima",
-              "ca": "1 al principi, i 2 quan els valors passen d'estar per sota de T a estar per sobre"
-            },
-            "isCorrect": true,
-            "explanation": {
-              "en": "Yes: the counter starts at 1 (not taken), and the first branch is taken. When the outcome changes, the counter is at 3: it needs two wrong guesses to go down to 1.",
-              "es": "Sí: el contador empieza en 1 (no tomado), y el primer salto se toma. En el cambio vale 3: necesita equivocarse dos veces para bajar a 1.",
-              "ca": "Sí: el comptador comença a 1 (no pres), i el primer salt es pren. Quan el resultat canvia, el comptador val 3: ha de fallar dues vegades per baixar a 1."
-            }
-          },
-          {
-            "text": {
-              "en": "The first 3: the counter needs to learn",
-              "es": "Las 3 primeras: el contador necesita aprender",
-              "ca": "Les 3 primeres: el comptador ha d'aprendre"
-            },
-            "isCorrect": false,
-            "explanation": {
-              "en": "No: at the beginning one is enough: the counter goes from 1 to 2, and from then on it predicts taken.",
-              "es": "No: al principio basta con una: el contador pasa de 1 a 2, y ya predice tomado.",
-              "ca": "No: al principi n'hi ha prou amb una: el comptador passa d'1 a 2, i ja prediu pres."
-            }
-          }
-        ],
-        "help": {
-          "hint": {
-            "en": "The counter only fails when the branch changes. When does the outcome of this branch change?",
-            "es": "El contador solo falla cuando el salto cambia. ¿Cuándo cambia el resultado de este salto?",
-            "ca": "El comptador només falla quan el salt canvia. Quan canvia el resultat d'aquest salt?"
-          },
-          "show": {
-            "text": {
-              "en": "<p>The program IF-sorted is simulated: look for the orange marks in the strip of the branch <b>if c go to Next</b>.</p>",
-              "es": "<p>El programa IF-sorted está simulado: busca las marcas naranjas en la tira del salto <b>if c go to Next</b>.</p>",
-              "ca": "<p>El programa IF-sorted està simulat: busca les marques taronges a la tira del salt <b>if c go to Next</b>.</p>"
-            },
-            "actions": [
-              "runSimulation"
-            ],
-            "selector": "#execution-branches"
-          }
+        "description": {
+          "en": "<p>In 1000 executions of instruction 4: <b>3</b> mispredictions with the data in order, and <b>472</b> with the shuffled data.</p>",
+          "es": "<p>En 1000 ejecuciones de la instrucción 4: <b>3</b> predicciones erróneas con los datos en orden, y <b>472</b> con los datos desordenados.</p>",
+          "ca": "<p>En 1000 execucions de la instrucció 4: <b>3</b> prediccions errònies amb les dades en ordre, i <b>472</b> amb les dades desordenades.</p>"
         },
         "actions": [
           "revertProcessor",
@@ -4904,10 +5709,171 @@
           "setN:1000",
           "setRep:1",
           "sidePanel:show",
-          "switchTo:simulationComponent"
+          "switchTo:simulationComponent",
+          "programView:type",
+          "sourceCode:open",
+          "reveal:execution",
+          "clearStoredResults"
+        ],
+        "guide": {
+          "stops": [
+            {
+              "targets": [
+                "#run-simulation-button"
+              ],
+              "press": [
+                "runSimulation"
+              ],
+              "text": {
+                "en": "<p>We simulate <b>IF-sorted</b> with N = 1000.</p>",
+                "es": "<p>Simulamos <b>IF-sorted</b> con N = 1000.</p>",
+                "ca": "<p>Simulem <b>IF-sorted</b> amb N = 1000.</p>"
+              }
+            },
+            {
+              "targets": [
+                "[data-branch=\"4\"]"
+              ],
+              "text": {
+                "en": "<p>The data in order: <b>3</b> mispredictions in 1000 executions. The first one, and the 2 of the change.</p>",
+                "es": "<p>Los datos en orden: <b>3</b> predicciones erróneas en 1000 ejecuciones. La primera, y las 2 del cambio.</p>",
+                "ca": "<p>Les dades en ordre: <b>3</b> prediccions errònies en 1000 execucions. La primera, i les 2 del canvi.</p>"
+              }
+            },
+            {
+              "targets": [
+                "#run-simulation-button"
+              ],
+              "press": [
+                "runSimulation"
+              ],
+              "text": {
+                "en": "<p>We simulate <b>IF-random</b> with N = 1000.</p>",
+                "es": "<p>Simulamos <b>IF-random</b> con N = 1000.</p>",
+                "ca": "<p>Simulem <b>IF-random</b> amb N = 1000.</p>"
+              },
+              "actions": [
+                "selectProgram:IF-random",
+                "setN:1000",
+                "clearStoredResults"
+              ]
+            },
+            {
+              "targets": [
+                "[data-branch=\"4\"]"
+              ],
+              "text": {
+                "en": "<p>The shuffled data: <b>472</b> mispredictions, almost half. No counter can learn what a coin will do.</p>",
+                "es": "<p>Los datos desordenados: <b>472</b> predicciones erróneas, casi la mitad. Ningún contador puede aprender lo que hará una moneda.</p>",
+                "ca": "<p>Les dades desordenades: <b>472</b> prediccions errònies, gairebé la meitat. Cap comptador no pot aprendre què farà una moneda.</p>"
+              },
+              "next": true
+            }
+          ],
+          "end": [
+            "selectProgram:IF-random",
+            "setN:1000",
+            "runSimulation"
+          ]
+        },
+        "next": [
+          "q-time"
+        ],
+        "lock": [
+          "program",
+          "N",
+          "Rep"
+        ],
+        "targets": [
+          "[data-branch=\"4\"]"
+        ]
+      },
+      {
+        "id": "q-time",
+        "type": "question",
+        "position": "bottom-right",
+        "wWidth": 560,
+        "title": {
+          "en": "And the time?",
+          "es": "¿Y el tiempo?",
+          "ca": "I el temps?"
+        },
+        "answerMode": "single",
+        "questionText": {
+          "en": "<p>The two programs execute the same 6507 instructions and give the same result. With the data in order, 4 branches are mispredicted in all; with the shuffled data, 473.</p><p>How long will <b>IF-random</b> take, compared with IF-sorted?</p>",
+          "es": "<p>Los dos programas ejecutan las mismas 6507 instrucciones y dan el mismo resultado. Con los datos en orden se predicen mal 4 saltos en total; con los datos desordenados, 473.</p><p>¿Cuánto tardará <b>IF-random</b>, comparado con IF-sorted?</p>",
+          "ca": "<p>Els dos programes executen les mateixes 6507 instruccions i donen el mateix resultat. Amb les dades en ordre es prediuen malament 4 salts en total; amb les dades desordenades, 473.</p><p>Quant trigarà <b>IF-random</b>, comparat amb IF-sorted?</p>"
+        },
+        "answers": [
+          {
+            "text": {
+              "en": "The same: they are the same instructions",
+              "es": "Lo mismo: son las mismas instrucciones",
+              "ca": "El mateix: són les mateixes instruccions"
+            },
+            "isCorrect": false,
+            "explanation": {
+              "en": "After each wrong guess, the processor has to undo work and start again along the other path: that takes time.",
+              "es": "Después de cada error, el procesador tiene que deshacer trabajo y volver a empezar por el otro camino: eso lleva tiempo.",
+              "ca": "Després de cada error, el processador ha de desfer feina i tornar a començar per l'altre camí: això demana temps."
+            }
+          },
+          {
+            "text": {
+              "en": "A little more: 473 of 6507 instructions are few",
+              "es": "Un poco más: 473 de 6507 instrucciones son pocas",
+              "ca": "Una mica més: 473 de 6507 instruccions són poques"
+            },
+            "isCorrect": false,
+            "explanation": {
+              "en": "They are few, but each one stops the whole processor for several cycles, and in each cycle it could have dispatched up to 4 instructions.",
+              "es": "Son pocas, pero cada una para todo el procesador durante varios ciclos, y en cada ciclo podría hacer el dispatch de hasta 4 instrucciones.",
+              "ca": "Són poques, però cadascuna atura tot el processador durant uns quants cicles, i a cada cicle podria fer el dispatch de fins a 4 instruccions."
+            }
+          },
+          {
+            "text": {
+              "en": "Several times more",
+              "es": "Varias veces más",
+              "ca": "Unes quantes vegades més"
+            },
+            "isCorrect": true,
+            "explanation": {
+              "en": "Almost one misprediction every two elements, and each one costs many cycles in which no useful instruction enters the processor.",
+              "es": "Casi una predicción errónea cada dos elementos, y cada una cuesta muchos ciclos en los que no entra ninguna instrucción útil en el procesador.",
+              "ca": "Gairebé una predicció errònia cada dos elements, i cadascuna costa molts cicles en què no entra cap instrucció útil al processador."
+            }
+          }
+        ],
+        "help": {
+          "hint": {
+            "en": "A wrong guess is discovered only when the branch is executed, after the LOAD and the comparison. What has the processor done meanwhile?",
+            "es": "Un error solo se descubre cuando se ejecuta el salto, después del LOAD y de la comparación. ¿Qué ha hecho el procesador mientras tanto?",
+            "ca": "Un error només es descobreix quan s'executa el salt, després del LOAD i de la comparació. Què ha fet el processador mentrestant?"
+          },
+          "show": {
+            "text": {
+              "en": "<p>All the instructions that entered after a mispredicted branch are useless. The marked instructions have to be executed before the error is known.</p>",
+              "es": "<p>Todas las instrucciones que entraron después de un salto mal predicho son inútiles. Las instrucciones marcadas se tienen que ejecutar antes de saber que hubo un error.</p>",
+              "ca": "<p>Totes les instruccions que han entrat després d'un salt mal predit són inútils. Les instruccions marcades s'han d'executar abans de saber que hi ha hagut un error.</p>"
+            },
+            "selector": "tr[data-instr=\"2\"], tr[data-instr=\"3\"], tr[data-instr=\"4\"]"
+          }
+        },
+        "actions": [
+          "revertProcessor",
+          "selectProcessor:B4",
+          "selectProgram:IF-random",
+          "setN:1000",
+          "setRep:1",
+          "sidePanel:show",
+          "switchTo:simulationComponent",
+          "programView:type",
+          "sourceCode:open",
+          "hide:simResults"
         ],
         "next": [
-          "q-t90"
+          "time"
         ],
         "lock": [
           "program",
@@ -4916,10 +5882,113 @@
         ]
       },
       {
+        "id": "time",
+        "type": "step",
+        "style": "guide",
+        "title": {
+          "en": "The time of the two programs",
+          "es": "El tiempo de los dos programas",
+          "ca": "El temps dels dos programes"
+        },
+        "description": {
+          "en": "<p><b>2.05</b> cycles per element with the data in order, and <b>8.44</b> with the shuffled data: the same instructions, 4 times slower.</p>",
+          "es": "<p><b>2,05</b> ciclos por elemento con los datos en orden, y <b>8,44</b> con los datos desordenados: las mismas instrucciones, 4 veces más lento.</p>",
+          "ca": "<p><b>2,05</b> cicles per element amb les dades en ordre, i <b>8,44</b> amb les dades desordenades: les mateixes instruccions, 4 vegades més lent.</p>"
+        },
+        "actions": [
+          "revertProcessor",
+          "selectProcessor:B4",
+          "selectProgram:IF-sorted",
+          "setN:1000",
+          "setRep:1",
+          "sidePanel:show",
+          "switchTo:simulationComponent",
+          "programView:type",
+          "sourceCode:open",
+          "reveal:simResults",
+          "clearStoredResults"
+        ],
+        "guide": {
+          "stops": [
+            {
+              "targets": [
+                "#run-simulation-button"
+              ],
+              "press": [
+                "runSimulation"
+              ],
+              "text": {
+                "en": "<p>We simulate <b>IF-sorted</b> with N = 1000.</p>",
+                "es": "<p>Simulamos <b>IF-sorted</b> con N = 1000.</p>",
+                "ca": "<p>Simulem <b>IF-sorted</b> amb N = 1000.</p>"
+              }
+            },
+            {
+              "targets": [
+                "#cycles-per-alg-op-item",
+                "#mispredicted-branches-item"
+              ],
+              "text": {
+                "en": "<p>The data in order: <b>2.05</b> cycles per element. The processor guesses the path right 1996 times out of 2000.</p>",
+                "es": "<p>Los datos en orden: <b>2,05</b> ciclos por elemento. El procesador acierta el camino 1996 veces de 2000.</p>",
+                "ca": "<p>Les dades en ordre: <b>2,05</b> cicles per element. El processador encerta el camí 1996 vegades de 2000.</p>"
+              }
+            },
+            {
+              "targets": [
+                "#run-simulation-button"
+              ],
+              "press": [
+                "runSimulation"
+              ],
+              "text": {
+                "en": "<p>We simulate <b>IF-random</b> with N = 1000.</p>",
+                "es": "<p>Simulamos <b>IF-random</b> con N = 1000.</p>",
+                "ca": "<p>Simulem <b>IF-random</b> amb N = 1000.</p>"
+              },
+              "actions": [
+                "selectProgram:IF-random",
+                "setN:1000",
+                "clearStoredResults"
+              ]
+            },
+            {
+              "targets": [
+                "#cycles-per-alg-op-item",
+                "#mispredicted-branches-item"
+              ],
+              "text": {
+                "en": "<p>The shuffled data: <b>8.44</b> cycles per element. <b>4 times slower</b>, for the same work.</p><p>In part 2 you will see where those cycles go.</p>",
+                "es": "<p>Los datos desordenados: <b>8,44</b> ciclos por elemento. <b>4 veces más lento</b>, por el mismo trabajo.</p><p>En la parte 2 verás adónde van esos ciclos.</p>",
+                "ca": "<p>Les dades desordenades: <b>8,44</b> cicles per element. <b>4 vegades més lent</b>, per la mateixa feina.</p><p>A la part 2 veuràs on van aquests cicles.</p>"
+              },
+              "next": true
+            }
+          ],
+          "end": [
+            "selectProgram:IF-random",
+            "setN:1000",
+            "runSimulation"
+          ]
+        },
+        "next": [
+          "q-t90"
+        ],
+        "lock": [
+          "program",
+          "N",
+          "Rep"
+        ],
+        "targets": [
+          "#cycles-per-alg-op-item",
+          "#mispredicted-branches-item"
+        ]
+      },
+      {
         "id": "q-t90",
         "type": "question",
-        "position": "left",
-        "wWidth": 460,
+        "position": "bottom-right",
+        "wWidth": 560,
         "title": {
           "en": "Almost always taken",
           "es": "Casi siempre tomado",
@@ -4927,67 +5996,63 @@
         },
         "answerMode": "single",
         "questionText": {
-          "en": "<p>The program <b>IF-T90</b> is IF-random with T = 90 instead of 50: the data are still in random order, but now the branch of the if is taken about 9 times out of 10. With T = 50 it took 8.44 cycles per element.</p><p>What do you expect with T = 90? Answer first, and then simulate to check it.</p>",
-          "es": "<p>El programa <b>IF-T90</b> es IF-random con T = 90 en lugar de 50: los datos siguen en orden aleatorio, pero ahora se toman unos 9 de cada 10 saltos del if. Con T = 50 tardaba 8,44 ciclos por elemento.</p><p>¿Qué esperas con T = 90? Responde primero, y después simula para comprobarlo.</p>",
-          "ca": "<p>El programa <b>IF-T90</b> és IF-random amb T = 90 en lloc de 50: les dades continuen en ordre aleatori, però ara el salt de l'if es pren unes 9 de cada 10 vegades. Amb T = 50 trigava 8,44 cicles per element.</p><p>Què esperes amb T = 90? Respon primer, i després simula per comprovar-ho.</p>"
+          "en": "<p>The program <b>IF-T90</b> is IF-random with <b>T = 90</b> instead of 50. The 1000 values are still in random order, but now 9 out of 10 are below T.</p><p>How many times will instruction 4 be mispredicted? (With T = 50, 472.)</p>",
+          "es": "<p>El programa <b>IF-T90</b> es IF-random con <b>T = 90</b> en lugar de 50. Los 1000 valores siguen en orden aleatorio, pero ahora 9 de cada 10 son menores que T.</p><p>¿Cuántas veces se predecirá mal la instrucción 4? (Con T = 50, 472.)</p>",
+          "ca": "<p>El programa <b>IF-T90</b> és IF-random amb <b>T = 90</b> en lloc de 50. Els 1000 valors continuen en ordre aleatori, però ara 9 de cada 10 són més petits que T.</p><p>Quantes vegades es predirà malament la instrucció 4? (Amb T = 50, 472.)</p>"
         },
         "answers": [
           {
             "text": {
-              "en": "About the same: the data are still random",
-              "es": "Más o menos lo mismo: los datos siguen siendo aleatorios",
-              "ca": "Més o menys el mateix: les dades continuen sent aleatòries"
+              "en": "About 500: the data are still random",
+              "es": "Unas 500: los datos siguen siendo aleatorios",
+              "ca": "Unes 500: les dades continuen sent aleatòries"
             },
             "isCorrect": false,
             "explanation": {
-              "en": "No: the data are random, but the branch is no longer a coin toss: always saying \"taken\" is right 9 times out of 10.",
-              "es": "No: los datos son aleatorios, pero el salto ya no es una moneda: decir siempre «tomado» acierta 9 de cada 10 veces.",
-              "ca": "No: les dades són aleatòries, però el salt ja no és una moneda: dir sempre «pres» encerta 9 de cada 10 vegades."
+              "en": "They are random, but the branch is no longer a coin: what happens if the counter always says T?",
+              "es": "Son aleatorios, pero el salto ya no es una moneda: ¿qué pasa si el contador dice siempre T?",
+              "ca": "Són aleatòries, però el salt ja no és una moneda: què passa si el comptador diu sempre T?"
             }
           },
           {
             "text": {
-              "en": "Slower: there are more taken branches",
-              "es": "Más lento: hay más saltos tomados",
-              "ca": "Més lent: hi ha més salts presos"
+              "en": "About 900: now there are more taken branches",
+              "es": "Unas 900: ahora hay más saltos tomados",
+              "ca": "Unes 900: ara hi ha més salts presos"
             },
             "isCorrect": false,
             "explanation": {
-              "en": "No: here a taken branch that is guessed right costs the same as one that is not taken. What is expensive is a wrong guess.",
-              "es": "No: aquí un salto tomado y bien predicho cuesta lo mismo que uno no tomado. Lo que cuesta es equivocarse.",
-              "ca": "No: aquí un salt pres i ben predit costa el mateix que un de no pres. El que costa és equivocar-se."
+              "en": "A taken branch is not a misprediction. With many T, the counter is almost always at 3.",
+              "es": "Un salto tomado no es una predicción errónea. Con muchas T, el contador está casi siempre a 3.",
+              "ca": "Un salt pres no és una predicció errònia. Amb moltes T, el comptador és gairebé sempre a 3."
             }
           },
           {
             "text": {
-              "en": "Much faster: one outcome is much more frequent, and the counter follows it",
-              "es": "Mucho más rápido: un resultado es mucho más frecuente, y el contador lo sigue",
-              "ca": "Molt més ràpid: un resultat és molt més freqüent, i el comptador el segueix"
+              "en": "About 100: one for each N",
+              "es": "Unas 100: una por cada N",
+              "ca": "Unes 100: una per cada N"
             },
             "isCorrect": true,
             "explanation": {
-              "en": "Yes: 3.36 cycles per element, with 109 mispredictions instead of 473. With T = 10 it is about the same, 3.48: what matters is not which outcome, but how often it changes.",
-              "es": "Sí: 3,36 ciclos por elemento, con 109 predicciones erróneas en lugar de 473. Con T = 10 es casi igual, 3,48: no importa qué resultado es el frecuente, sino cada cuánto cambia.",
-              "ca": "Sí: 3,36 cicles per element, amb 109 prediccions errònies en lloc de 473. Amb T = 10 és gairebé igual, 3,48: no importa quin resultat és el freqüent, sinó cada quant canvia."
+              "en": "The counter is almost always at 3. A lone N is mispredicted, and leaves the counter at 2: the next T is guessed right.",
+              "es": "El contador está casi siempre a 3. Una N aislada se predice mal, y deja el contador a 2: la T siguiente se acierta.",
+              "ca": "El comptador és gairebé sempre a 3. Una N aïllada es prediu malament, i deixa el comptador a 2: la T següent s'encerta."
             }
           }
         ],
         "help": {
           "hint": {
-            "en": "The counter predicts the most frequent outcome of the last executions. How often will it fail with 9 T out of every 10?",
-            "es": "El contador predice el resultado más frecuente de las últimas ejecuciones. ¿Cuántas veces fallará con 9 T de cada 10?",
-            "ca": "El comptador prediu el resultat més freqüent de les últimes execucions. Quantes vegades fallarà amb 9 T de cada 10?"
+            "en": "The trace is almost all T, with a lone N now and then. What does the counter do with T T T N T T?",
+            "es": "La traza es casi toda T, con una N aislada de vez en cuando. ¿Qué hace el contador con T T T N T T?",
+            "ca": "La traça és gairebé tota T, amb una N aïllada de tant en tant. Què fa el comptador amb T T T N T T?"
           },
           "show": {
             "text": {
-              "en": "<p>The simulation is done: the values are marked in the Simulation panel.</p>",
-              "es": "<p>La simulación está hecha: los valores están marcados en el panel de simulación.</p>",
-              "ca": "<p>La simulació està feta: els valors estan marcats al panell de simulació.</p>"
-            },
-            "actions": [
-              "runSimulation"
-            ],
-            "selector": "#cycles-per-alg-op-output, #mispredicted-branches-output"
+              "en": "<p>With the counter at 3, T T T N T T: it is wrong in the N, and the counter goes down to 2, which still predicts T.</p>",
+              "es": "<p>Con el contador a 3, T T T N T T: falla en la N, y el contador baja a 2, que sigue prediciendo T.</p>",
+              "ca": "<p>Amb el comptador a 3, T T T N T T: falla a la N, i el comptador baixa a 2, que continua predient T.</p>"
+            }
           }
         },
         "actions": [
@@ -4997,8 +6062,88 @@
           "setN:1000",
           "setRep:1",
           "sidePanel:show",
-          "switchTo:simulationComponent"
+          "switchTo:simulationComponent",
+          "programView:type",
+          "sourceCode:open",
+          "hide:simResults,execution"
         ],
+        "next": [
+          "t90"
+        ],
+        "lock": [
+          "program",
+          "N",
+          "Rep"
+        ]
+      },
+      {
+        "id": "t90",
+        "type": "step",
+        "style": "guide",
+        "title": {
+          "en": "The trace with T = 90",
+          "es": "La traza con T = 90",
+          "ca": "La traça amb T = 90"
+        },
+        "description": {
+          "en": "<p>With T = 90, <b>108</b> mispredictions of instruction 4, and 3.36 cycles per element.</p>",
+          "es": "<p>Con T = 90, <b>108</b> predicciones erróneas de la instrucción 4, y 3,36 ciclos por elemento.</p>",
+          "ca": "<p>Amb T = 90, <b>108</b> prediccions errònies de la instrucció 4, i 3,36 cicles per element.</p>"
+        },
+        "actions": [
+          "revertProcessor",
+          "selectProcessor:B4",
+          "selectProgram:IF-T90",
+          "setN:1000",
+          "setRep:1",
+          "sidePanel:show",
+          "switchTo:simulationComponent",
+          "programView:type",
+          "sourceCode:open",
+          "reveal:simResults,execution",
+          "clearStoredResults"
+        ],
+        "guide": {
+          "stops": [
+            {
+              "targets": [
+                "#run-simulation-button"
+              ],
+              "press": [
+                "runSimulation"
+              ],
+              "text": {
+                "en": "<p>We simulate <b>IF-T90</b> with N = 1000.</p>",
+                "es": "<p>Simulamos <b>IF-T90</b> con N = 1000.</p>",
+                "ca": "<p>Simulem <b>IF-T90</b> amb N = 1000.</p>"
+              }
+            },
+            {
+              "targets": [
+                "[data-branch=\"4\"]"
+              ],
+              "text": {
+                "en": "<p><b>108</b> mispredictions: almost all the marks are under a light box, an N among many T.</p>",
+                "es": "<p><b>108</b> predicciones erróneas: casi todas las marcas están debajo de una casilla clara, una N entre muchas T.</p>",
+                "ca": "<p><b>108</b> prediccions errònies: gairebé totes les marques són sota una casella clara, una N entre moltes T.</p>"
+              }
+            },
+            {
+              "targets": [
+                "#cycles-per-alg-op-item"
+              ],
+              "text": {
+                "en": "<p>And <b>3.36</b> cycles per element, instead of 8.44.</p><p>With T = 10, where almost all are N, it takes 3.48: it does not matter which outcome is the frequent one.</p>",
+                "es": "<p>Y <b>3,36</b> ciclos por elemento, en lugar de 8,44.</p><p>Con T = 10, donde casi todas son N, tarda 3,48: no importa cuál es el resultado frecuente.</p>",
+                "ca": "<p>I <b>3,36</b> cicles per element, en lloc de 8,44.</p><p>Amb T = 10, on gairebé totes són N, triga 3,48: no importa quin és el resultat freqüent.</p>"
+              },
+              "next": true
+            }
+          ],
+          "end": [
+            "runSimulation"
+          ]
+        },
         "next": [
           "conclusions-guess"
         ],
@@ -5006,6 +6151,9 @@
           "program",
           "N",
           "Rep"
+        ],
+        "targets": [
+          "[data-branch=\"4\"]"
         ]
       },
       {
@@ -5017,7 +6165,7 @@
           "ca": "Conclusions"
         },
         "position": "center",
-        "wWidth": 680,
+        "wWidth": 760,
         "style": "takeaway",
         "description": {
           "en": "<p>The same instructions with the same values took <b>2.05</b> cycles per element in order, and <b>8.44</b> in random order. The cost is not in the branch itself: <b>it is in not being able to guess it</b>.</p><p>&bull; A branch that repeats its outcome (the one of a long loop, or data in order) is almost free.<br>&bull; A branch that depends on random data fails more often the closer its two outcomes are to 50 %.</p><p>The predictor of a real processor is much better than a 2-bit counter: it remembers the last outcomes and learns <b>patterns</b>, such as T N T N, where this counter may fail every time. But nobody can learn random data.</p>",
@@ -5042,7 +6190,31 @@
           "program",
           "N",
           "Rep"
-        ]
+        ],
+        "selfCheck": {
+          "prompt": {
+            "en": "<p>Before you read the conclusions of this part, <b>write your own</b>, in 2 to 4 sentences:</p><p>&bull; Why does the same program take 4 times longer with the shuffled data?<br>&bull; Which branches are almost always guessed right, and which ones are not?</p>",
+            "es": "<p>Antes de leer las conclusiones de esta parte, <b>escribe las tuyas</b>, en 2 a 4 frases:</p><p>&bull; ¿Por qué el mismo programa tarda 4 veces más con los datos desordenados?<br>&bull; ¿Qué saltos se aciertan casi siempre, y cuáles no?</p>",
+            "ca": "<p>Abans de llegir les conclusions d'aquesta part, <b>escriu les teves</b>, en 2 a 4 frases:</p><p>&bull; Per què el mateix programa triga 4 vegades més amb les dades desordenades?<br>&bull; Quins salts s'encerten gairebé sempre, i quins no?</p>"
+          },
+          "ideas": [
+            {
+              "en": "The cost is not in the branch itself: it is in <b>not being able to guess it</b>.",
+              "es": "El coste no está en el salto: está en <b>no poder adivinarlo</b>.",
+              "ca": "El cost no és en el salt: és en el fet de <b>no poder-lo endevinar</b>."
+            },
+            {
+              "en": "A branch that <b>repeats its outcome</b> is almost free, however many times it is executed.",
+              "es": "Un salto que <b>repite su resultado</b> es casi gratis, aunque se ejecute muchas veces.",
+              "ca": "Un salt que <b>repeteix el seu resultat</b> és gairebé gratis, encara que s'executi moltes vegades."
+            },
+            {
+              "en": "A branch that depends on <b>random data</b> fails more often the closer its two outcomes are to 50 %.",
+              "es": "Un salto que depende de <b>datos aleatorios</b> falla más cuanto más cerca del 50 % están sus dos resultados.",
+              "ca": "Un salt que depèn de <b>dades aleatòries</b> falla més com més a prop del 50 % són els seus dos resultats."
+            }
+          ]
+        }
       },
       {
         "id": "timeline",

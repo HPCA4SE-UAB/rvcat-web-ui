@@ -2,8 +2,9 @@
 // (cards, answers, help, tasks, simulations) and the actions on the interface (clicks and
 // changes on its controls), and, aggregated, where the pointer rests (elements with an id, 300 ms or
 // more), where the student clicks (a grid of 20 × 20 cells per zone of the screen) and the keys used.
-// No position of the pointer is kept, and no text written except the answers and the comments that the
-// student adds for the teacher (event comment: kind simulator | lesson, text).
+// No position of the pointer is kept, and no text written except the answers, the conclusions (event
+// conclusions: step text | marks | skip, see selfCheck.js) and the comments that the student adds for
+// the teacher (event comment: kind simulator | lesson, text).
 // The record is kept in localStorage (a reload does not lose it) and the student downloads it as a
 // file (JSON compressed with gzip) to send it to the teacher, with an identifier of their choice.
 import { reactive } from 'vue'

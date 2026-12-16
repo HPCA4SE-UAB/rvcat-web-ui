@@ -65,6 +65,7 @@ export function analyzeLogs(logs, lesson = null) {
   }
   const students = []
   const comments = []           // { student, card, kind, text, t }
+  const conclusions = []        // { student, card, text, skipped, marks: [{ level, phrase }] | null }
   const ui = new Map()          // target -> { clicks, students: Set, disabled, hoverMs, hoverN, hoverStudents: Set }
   const uiOf = (id) => {
     if (!ui.has(id)) ui.set(id, { target: id, clicks: 0, students: new Set(), disabled: 0, hoverMs: 0, hoverN: 0, hoverStudents: new Set() })
@@ -144,6 +145,13 @@ export function analyzeLogs(logs, lesson = null) {
         z[cell] = (z[cell] ?? 0) + n
       }
     for (const e of log.events) if (e.type === 'comment' && e.text) comments.push({ student: who, card: e.card ?? null, kind: e.kind ?? null, text: e.text, t: e.t })
+    // the conclusions written by the student in each card (the last time), compared with the ones of the lesson
+    const own = new Map()
+    for (const e of log.events) if (e.type === 'conclusions' && e.card) {
+      if (e.step !== 'marks') own.set(e.card, { student: who, card: e.card, text: e.text ?? '', skipped: e.step === 'skip', marks: null })
+      else if (own.has(e.card)) own.get(e.card).marks = e.marks ?? null
+    }
+    conclusions.push(...own.values())
     // where the student stopped: the last card shown
     const shown = log.events.filter(e => e.type === 'card').map(e => e.card)
     const stop = shown[shown.length - 1] ?? null
@@ -182,7 +190,7 @@ export function analyzeLogs(logs, lesson = null) {
   return {
     lessonId: logs[0]?.lessonId ?? null, versions: [...new Set(logs.map(l => l.lessonVersion))], count: logs.length, consent,
     minutes: median(students.map(s => s.minutes)), finished: students.filter(s => s.finished).length,
-    students, cards: cardRows, questions: questionRows, comments,
+    students, cards: cardRows, questions: questionRows, comments, conclusions, ideas: ideaRows(conclusions),
     ui: uiRows.sort((a, b) => b.clicks - a.clicks || b.hoverSeconds - a.hoverSeconds),
     disabled: uiRows.filter(u => u.disabled).sort((a, b) => b.disabled - a.disabled),
     hoveredNotClicked: uiRows.filter(u => !u.clicks && u.hoverSeconds >= 2).sort((a, b) => b.hoverSeconds - a.hoverSeconds),
@@ -200,4 +208,15 @@ const csvCell = (v) => {
 export function toCSV(rows, columns) {
   return [columns.map(c => csvCell(c.label ?? c.key)).join(';'),
           ...rows.map(r => columns.map(c => csvCell(typeof c.value === 'function' ? c.value(r) : r[c.key])).join(';'))].join('\n')
+}
+
+// How many students found each idea of the conclusions in their text (yes), in part, or not (no)
+export function ideaRows(conclusions) {
+  const rows = new Map()
+  for (const c of conclusions) (c.marks ?? []).forEach((m, idea) => {
+    const key = `${c.card}#${idea}`
+    if (!rows.has(key)) rows.set(key, { card: c.card, idea, yes: 0, part: 0, no: 0 })
+    if (['yes', 'part', 'no'].includes(m?.level)) rows.get(key)[m.level]++
+  })
+  return [...rows.values()].sort((a, b) => a.card.localeCompare(b.card) || a.idea - b.idea)
 }

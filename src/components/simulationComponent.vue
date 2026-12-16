@@ -897,7 +897,7 @@
             <span class="key-label">Cycles/iter</span>
             <span class="key-value" id="cycles-per-iteration-output">{{ formattedResults.cpi }}</span>
           </div>
-          <div v-if="formattedResults.stride > 1 || formattedResults.ops" class="key-metric" :title="formattedResults.algOpTitle">
+          <div v-if="formattedResults.stride > 1 || formattedResults.ops" class="key-metric" id="cycles-per-alg-op-item" :title="formattedResults.algOpTitle">
             <span class="key-label">Cycles/Alg Oper</span>
             <span class="key-value" id="cycles-per-alg-op-output">{{ formattedResults.algOp }}</span>
           </div>

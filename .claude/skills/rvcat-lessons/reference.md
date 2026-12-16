@@ -63,9 +63,10 @@ Common fields:
 | `explore` | `true`, `"required"`, `"auto"`: an Explore button hides the card; `exploreHint` *T*, `exploreActions`, `exploreEndActions`. |
 | `choices` | `[{ label, title, actions, reply }]`: buttons; one must be chosen. With `reply` *T* (a one-click prediction) the choice is final, its reply is shown after its actions, and then the `doneDescription` of the card. |
 | `contents` | `{ parts: [{ label, minutes, first, last }], end, endLabel }`: table of contents; each part's `last` card has `next: [the contents card]`. |
-| `guide` | `{ stops: [{ text, targets: [selectors], mark, link, pick, click }] }`: before the card appears, leads the eyes of the student over the simulator, stop by stop, with all the rest dark. `pick: { question, options: selector, right: k, replies: [...] }`: the student clicks the right element; `click: true` (last stop): the student clicks the target itself. Selectors: `#program-source .ps-line:nth-child(5)` (line 5 of the C code), `tr[data-instr="0"]` (instruction 0), `#run-simulation-button`. In the last stop, `next: true` goes on to the next card. `actions: [...]` run when the stop is shown, e.g. `cacheTrace:step=0` and `cacheTrace:play=8` (an animation that starts by itself and can be skipped). In the Timeline (a canvas), a target is `{ timeline: { row: 1 } }`, `{ timeline: { cycle: 10 } }` or `{ timeline: { critical: "E" } }`. Example: cards `base` and `inside` of `L0-tour`. |
+| `guide` | `{ stops: [{ text, targets: [selectors], mark, link, pick, click }] }`: before the card appears, leads the eyes of the student over the simulator, stop by stop, with all the rest dark. `pick: { question, options: selector, right: k, replies: [...] }`: the student clicks the right element; `click: true` (last stop): the student clicks the target itself. `press: ["runSimulation"]`: a large cursor presses the target, the actions run, and the guide goes on by itself (the next stop explains the results); `end: [actions]` of the guide: what leaves the simulator in the same state when the guide is not shown (coming back to the card). Selectors: `#program-source .ps-line:nth-child(5)` (line 5 of the C code), `tr[data-instr="0"]` (instruction 0), `#run-simulation-button`. In the last stop, `next: true` goes on to the next card. `actions: [...]` run when the stop is shown, e.g. `cacheTrace:step=0` and `cacheTrace:play=8` (an animation that starts by itself and can be skipped). In the Timeline (a canvas), a target is `{ timeline: { row: 1 } }`, `{ timeline: { cycle: 10 } }` or `{ timeline: { critical: "E" } }`. Example: cards `base` and `inside` of `L0-tour`. |
 | `doneGuide` | The same as `guide`, after the simulation or the choice of the card: what to look at in the results (`#cycles-per-iteration-item`, `#iterations-item`, `#cycles-item`, `#IPC-item`). |
 | `demo` | `{ label, steps: [{do: actions|click|highlight|select|wait|waitPlay, ...}], after, required, caption }`: an animation; `caption: "bottom"` puts its captions at the bottom of the window. In a card with `choices`, its button appears after the choice. |
+| `selfCheck` | `{ prompt: T, ideas: [T, ...] }`, in a card of conclusions: the student writes their own conclusions first (optional) and compares them with 3 or 4 ideas, choosing the sentence that says each one; then the `description` is shown. |
 | `chain` | `[1, 2, 4]`: instructions of a cyclic chain, marked in the Program panel. |
 | `graphWindow` | `top-right` / `bottom-left`: place of the dependence graph window. |
 | `sideWidth` | `"card"`: widen the side panel until the card fits. |
@@ -92,6 +93,9 @@ parentheses (`{{resource.P1+P3}}` for names with `+`).
 | Part | What |
 |---|---|
 | `processor` | Processor panel |
+| `simResults` | results of the Simulation panel (cycles, IPC, mispredicted branches...), not the functional execution |
+| `execution` | functional execution of the Simulation panel (registers, traces of the branches, arrays) |
+| `branchPrediction` | predictions of the branches: orange marks, 2-bit counter, sentence of the tooltip |
 | `processorRevert` | the button that discards the processor changes |
 | `programColumns` | columns of type and latency of the Program panel |
 | `programPorts` | column of execution ports of the Program panel |
@@ -155,6 +159,7 @@ parentheses (`{{resource.P1+P3}}` for names with `+`).
 
 | Zone | Selectors |
 |---|---|
+| Simulation results | `#cycles-per-alg-op-item`, `#cycles-per-iteration-item`, `#IPC-item`, `#mispredicted-branches-item`, `[data-branch="4"]` (trace of the branch of instruction 4), `[data-branch="4"] [data-k="0"]` (its first execution) |
 | Layout | `#right-panel`, `#process-panel`, `#side-panel-toggle`, `#lesson-bar` |
 | Tabs | `#simulation-button`, `#analysis-button`, `#timeline-button`, `#cache-trace-button`, `#program-button` |
 | Program panel | `.program-container`, `#programs-list`, `#program-iterations` (N), `#program-rep`, `#show-instr-operands`, `#program-source` (C code), `[data-instr="K"]` (row of instruction K), `#critical-header` |

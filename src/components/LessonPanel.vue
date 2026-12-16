@@ -513,7 +513,7 @@
           <p v-if="logImprove" class="lesson-note" id="lesson-comment-note">💬 {{ t('During the lesson you can add comments for your teacher, on the use of the simulator or on the contents of the lesson, with the button 💬 Comment of the bar of the lesson: they are kept in the record, and you send them with it at the end.') }}</p>
           <details class="lesson-note">
             <summary>{{ t('What is recorded?') }}</summary>
-            <p>{{ t('The cards you see and how long, your answers and the help you use, the simulations, the buttons and controls you use, the comments you add, and, in summary, where the pointer rests and where you click. Not recorded: the position of the pointer, your name, or any text you write except the answers and the comments.') }}</p>
+            <p>{{ t('The cards you see and how long, your answers and the help you use, the simulations, the buttons and controls you use, the conclusions you write and how you compare them with the ones of the lesson, the comments you add, and, in summary, where the pointer rests and where you click. Not recorded: the position of the pointer, your name, or any other text you write.') }}</p>
             <p>{{ t('During the lesson you can add comments for your teacher, on the use of the simulator or on the contents of the lesson, with the button 💬 Comment of the bar of the lesson: they are kept in the record, and you send them with it at the end.') }}</p>
             <p>{{ t('Nothing leaves your computer by itself: at the end you download a file, with an identifier of your choice, and you decide whether to send it to your teacher. You can see your summary and the contents of the file before.') }}</p>
           </details>
@@ -699,5 +699,14 @@
   .lesson-hide-programRep .rep-part,
   .lesson-hide-storedResults .stored-results-part,
   .lesson-hide-simulationPanel .simulation-root,
+  .lesson-hide-simResults #simulation-results-info,
+  .lesson-hide-execution #execution-state,
+  .lesson-hide-branchPrediction .prediction-part,
   .lesson-hide-processorRevert #revert-processor-button { display: none !important; }
+  .lesson-hide-branchPrediction .branch-strip > .wrong { border-bottom-color: white !important; }
+  /* the trace of a branch in the text of a card: <span class="branch-trace"><b>T</b><i>N</i>…</span>, as the strips of the Simulation panel */
+  .branch-trace { display: inline-flex; gap: 2px; font: 600 0.95em/1.5 Consolas, monospace; vertical-align: middle; }
+  .branch-trace > * { width: 1.4em; text-align: center; font-style: normal; border-radius: 2px; }
+  .branch-trace > b { background: #2f5fa8; color: white; }
+  .branch-trace > i { background: #cfdcf0; color: #222; }
 </style>

@@ -54,6 +54,9 @@ export const LESSON_PARTS = {
   programRep:        'Rep field (repetitions of the loop) of the Program panel',
   programCritical:   'percentage of critical-path time and colors of the rows of the Program panel',
   simulationPanel:   'contents of the Simulation panel (Run Simulation, results and stored results)',
+  simResults:        'results of the Simulation panel: cycles, instructions, mispredicted branches... (not the functional execution)',
+  execution:         'functional execution of the Simulation panel: registers, branches and arrays',
+  branchPrediction:  'predictions of the branches: the marks of the mispredictions, the 2-bit counter, the tooltip of the branches',
   processorRevert:   'button that discards the changes made to the processor (Processor panel)',
 }
 

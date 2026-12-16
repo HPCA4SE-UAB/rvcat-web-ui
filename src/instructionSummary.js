@@ -53,8 +53,8 @@ function operationText(inst) {
 
 // options: executable: the program has data, so that its addresses and the outcome of its branches are
 // the real ones; after: the list is the block after each repetition; repStrides: elements that the
-// accesses to each array advance in each repetition
-export function instructionSummary(list, index, { executable = false, after = false, repStrides = {} } = {}) {
+// accesses to each array advance in each repetition; predictor: with the predictor of the branches
+export function instructionSummary(list, index, { executable = false, after = false, repStrides = {}, predictor = true } = {}) {
   const inst = list?.[index]
   if (!inst) return ''
   const lat   = Number.isFinite(inst.latency) ? inst.latency : null
@@ -67,7 +67,8 @@ export function instructionSummary(list, index, { executable = false, after = fa
     const flow = flowOf(list), { to, label, always } = { ...flow.rows[index], label: goTo(inst.text)?.label ?? '?' }
     const place = label === END ? t('the end of the program') : t('instruction {i} ({label})', { i: to ?? '?', label })
     const what = always ? t('Goes always to {place}.', { place })
-                        : t('Conditional branch: goes to {place} if {c} is true, which depends on the data; predicted by a 2-bit counter.', { place, c: inst.source1 || '?' })
+                        : t('Conditional branch: goes to {place} if {c} is true, and if not, goes on to the next instruction.', { place, c: inst.source1 || '?' }) +
+                          (predictor ? ' ' + t('Predicted by a 2-bit counter.') : '')
     if (to === null || to > index) return what + exec
     const S = Number(inst.stride) || 0
     return `${what} ${t('It closes a loop.')} ` + (S ? t('It counts {ops} each time it is executed.', { ops: pl(S, '1 algorithmic operation', '{n} algorithmic operations') })
@@ -85,8 +86,8 @@ export function instructionSummary(list, index, { executable = false, after = fa
       const m = inst.mispredict ?? ''
       const k = skipCount(inst) || 1
       if (executable)
-        return t('Conditional branch: skips the next {k} if {c} is true, which depends on the data; predicted by a 2-bit counter.',
-                 { c: inst.source1 || '?', k: pl(k, '1 instruction', '{n} instructions') }) + exec
+        return t('Conditional branch: skips the next {k} if {c} is true.',
+                 { c: inst.source1 || '?', k: pl(k, '1 instruction', '{n} instructions') }) + (predictor ? ' ' + t('Predicted by a 2-bit counter.') : '') + exec
       return t('Conditional branch on {c}: skips the next {k} with probability {p};',
                { c: inst.source1 || '?', k: pl(k, '1 instruction', '{n} instructions'), p: inst.prob ?? 0.5 }) + ' ' +
              (m === '' ? t('mispredicted as a 2-bit predictor says.') : t('mispredicted at rate {m}.', { m })) + exec

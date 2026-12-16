@@ -42,5 +42,7 @@ describe('guide of a card', () => {
     const pick = { options: 'tr', question: 'q', right: 1, replies: ['x', 'y'] }
     expect(guideErrors({ stops: [{ text: 'a', targets: ['#a'], pick }] })).toEqual([])
     expect(guideErrors({ stops: [{ text: 'a', targets: ['#a'], pick: { ...pick, right: 5 } }] })).toHaveLength(1)
+    expect(guideErrors({ stops: [{ text: 'a', targets: ['#a'], press: ['runSimulation'] }] })).toEqual([])
+    expect(guideErrors({ stops: [{ text: 'a', targets: ['#a'], press: [], pick }] })).toHaveLength(2)
   })
 })

@@ -8,7 +8,7 @@ import { reactive } from 'vue'
 // the record being replayed (LessonPanel starts it, LessonReplayBar plays it)
 export const replay = reactive({ log: null, nonce: 0 })
 
-const SHOWN = new Set(['card', 'click', 'change', 'answer', 'help', 'choice', 'task', 'simulate', 'comment',
+const SHOWN = new Set(['card', 'click', 'change', 'answer', 'help', 'choice', 'task', 'simulate', 'comment', 'conclusions',
                        'timeline-pin', 'hidden', 'visible', 'session', 'end'])
 // the events of the record that the replay shows, in their order
 export function replayEvents(log) {
@@ -57,6 +57,8 @@ export function describeEvent(e, t, title = (id) => id) {
     case 'choice':   return t('choice {k}', { k: e.k })
     case 'task':     return e.skipped ? t('task skipped') : t('task done') + (e.total ? ` (${e.right}/${e.total})` : '')
     case 'comment':  return `💬 ${t('comment')}: ${e.text ?? ''}`
+    case 'conclusions': return `✍ ${t('conclusions')}: ` + (e.step === 'skip' ? t('not written')
+      : e.step === 'text' ? e.text ?? '' : (e.marks ?? []).map((m, k) => `${k + 1} ${{ yes: '✓', part: '≈', no: '✗' }[m.level] ?? '?'}`).join(' · '))
     case 'simulate': return t('simulation') + (e.program ? `: ${e.program}` : '') + (e.N ? ` N=${e.N}` : '')
     case 'timeline-pin': return t('cell of the timeline pinned') + (e.char ? ` (${e.char})` : '')
     case 'hidden':   return t('the student left the page')

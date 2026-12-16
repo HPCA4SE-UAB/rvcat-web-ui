@@ -6,6 +6,7 @@
 import { validateLesson, LESSON_PARTS } from './lessons'
 import { missingProgramFields, missingProcessorFields } from './resourceFields'
 import { guideErrors, guideCardErrors } from './cardGuide'
+import { selfCheckErrors } from './selfCheck'
 import { parseAction, actionList, isKnownAction } from './tutorialActions'
 import { TUTORIAL_VALUE_NAMES } from './tutorialValues'
 import { migrateTutorialFlow } from './common'
@@ -119,8 +120,10 @@ export function checkLessonFile(lesson, known = {}) {
     errors.push(...guideCardErrors(s).map(e => `${w}: ${e}`))
     for (const g of ['guide', 'doneGuide']) if (s[g]) {
       errors.push(...guideErrors(s[g], g).map(e => `${w}: ${e}`))
-      for (const st of [].concat(s[g].stops ?? [])) checkActions(st.actions, `${w}.${g}`)
+      for (const st of [].concat(s[g].stops ?? [])) for (const f of ['actions', 'press']) checkActions(st[f], `${w}.${g}`)
+      checkActions(s[g].end, `${w}.${g}.end`)
     }
+    if (s.selfCheck) errors.push(...selfCheckErrors(s.selfCheck).map(e => `${w}: ${e}`))
     if (s.demo) {
       checkActions(s.demo.after, `${w}.demo.after`)
       for (const st of s.demo.steps ?? []) if (st.do === 'actions') checkActions(st.actions, `${w}.demo`)

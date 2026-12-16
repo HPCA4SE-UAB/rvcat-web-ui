@@ -79,7 +79,10 @@
           class="tutorial-close" @click="closeTutorial">&times;</button>
         </div>
         <div class="tutorial-content">
-          <div class="step-description" v-html="rt(currentStep?.description)"></div>
+          <!-- the conclusions of the student first ("selfCheck"), and then the ones of the lesson -->
+          <div v-if="!selfCheckDue" class="step-description" v-html="rt(currentStep?.description)"></div>
+          <SelfConclusions v-if="currentStep?.selfCheck && !simState.lesson?.replay" :key="currentStep.id" :check="currentStep.selfCheck" :state="taskState.own ?? {}"
+                           :rt="rt" :recording="lessonLog.active" @change="own => setTask(currentStep.id, { own })" @event="e => logRecord('conclusions', e)" />
           <!-- what the student must still do (e.g. click a button): only while the validation is not met -->
           <div v-if="currentStep?.todoDescription && !validationMet && !taskState.solved" class="step-description step-todo-description"
                v-html="rt(currentStep.todoDescription)"></div>
@@ -461,7 +464,7 @@
 </template>
 
 <script setup>
-import { record as logRecord, setLogCard } from '@/lessonLog'
+import { record as logRecord, setLogCard, lessonLog } from '@/lessonLog'
 
 import { ref, toRef, toRaw, computed, inject, reactive, watch, nextTick, onMounted, onUnmounted } from 'vue'
 import { useDraggable, useResizeObserver}                                           from '@vueuse/core'
@@ -470,6 +473,7 @@ import {
   migrateTutorialFlow
 } from '@/common'
 import CardGuide                                                                from './CardGuide.vue'
+import SelfConclusions                                                          from './SelfConclusions.vue'
 import { renderTutorialText, tutorialNumber }                                    from '@/tutorialValues'
 import { t, localized }                                                          from '@/i18n'
 import { createActionRunner, actionList, takeSnapshot, savedSnapshot, clearSnapshot } from '@/tutorialActions'
@@ -763,11 +767,17 @@ const shuffledAnswers = computed(() => {
 // its task is done. In a prediction card the validation comes first (e.g. look at the C code):
 // then the prediction is asked (doneDescription and the prediction box), and only when it is
 // saved the simulation can be run (Show me, or the Run Simulation button, blocked until then)
+// (the conclusions of the student are still to write, or to compare; not in the replay of a record)
+const selfCheckDue = computed(() => {
+  const own = taskState.value.own
+  return !!currentStep.value?.selfCheck && !own?.done && !own?.skipped && !simState.lesson?.replay
+})
 const canProceed = computed(() => {
   const type = currentStep.value?.type
   if (type === 'predict' && !taskState.value.result) return false
   if (type === 'goal'    && !taskState.value.done)   return false
   if (exploreNeeded.value) return false
+  if (selfCheckDue.value) return false
   if (cacheStopNeeded.value) return false
   if (currentStep.value?.guide && !taskState.value.guideDone) return false               // what to look at, first
   if (currentStep.value?.doneGuide && !taskState.value.doneGuideDone && !simState.lesson?.replay) return false
@@ -1979,6 +1989,11 @@ const showCurrentStep = async () => {
   try {
     await runCardActions(step.actions)
     if (currentStep.value !== step) return       // the student moved on meanwhile
+    // (a guide that is not shown, e.g. coming back to the card: the simulator, as the guide leaves it)
+    if (step.guide?.end && (taskStates.value[step.id]?.guideDone || simState.lesson?.replay)) {
+      await runCardActions(step.guide.end)
+      if (currentStep.value !== step) return
+    }
     await highlightCurrent()
   } finally {
     if (currentStep.value === step) { placing.value = false; cardReady.value = true }
@@ -2430,7 +2445,7 @@ async function jumpToCard(stepId) {
   if (target < 0) return
   rememberLayout()
   for (const step of steps.slice(0, target)) {
-    const data = { solved: true, explored: true, cacheStopped: true, demoDone: true, guideDone: true, doneGuideDone: true }
+    const data = { solved: true, explored: true, cacheStopped: true, demoDone: true, guideDone: true, doneGuideDone: true, ...(step.selfCheck && !taskStates.value[step.id]?.own ? { own: { skipped: true } } : {}) }
     if (step.type === 'question') {
       const answer = step.answerMode === 'numbers' ? (step.numericFields ?? []).map(f => tutorialNumber(f.value, simState))
                    : step.answerMode === 'number'  ? tutorialNumber(step.numericValue, simState)

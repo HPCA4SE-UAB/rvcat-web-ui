@@ -32,6 +32,7 @@
                wrongPercent: b.executed ? Math.round(1000 * (b.mispredicted ?? 0) / b.executed) / 10 : 0,
                history: decodeHistory(b.history) }
     }))
+  const LETTERS = 32     // a trace up to this length has large boxes, with T (taken) or N (not taken)
   // The execution of a branch pointed in its strip: what its counter predicted, and what happened
   const pointed = ref({ index: -1, k: -1 })
   function pointStrip(event, b) {
@@ -80,22 +81,22 @@
       </div>
       <div v-if="branches.length" class="exec-group" id="execution-branches">
         <div class="exec-title">{{ t('Branches') }}</div>
-        <div v-for="b in branches" :key="b.index" class="exec-branch">
+        <div v-for="b in branches" :key="b.index" class="exec-branch" :data-branch="b.index">
           <span class="branch-text">{{ b.index }}: {{ b.text }}</span>
           <span :title="t('Times the branch was taken, of the times it was executed')">{{ t('taken {taken} of {executed} ({p}%)', { taken: b.taken.toLocaleString('en-US'),
                      executed: b.executed.toLocaleString('en-US'), p: b.percent }) }}</span>
-          <span v-if="b.wrong !== null" class="branch-wrong">{{ t('mispredicted {m} ({p}%)', { m: b.wrong.toLocaleString('en-US'), p: b.wrongPercent }) }}</span>
-          <div v-if="b.history.length" class="branch-strip" @mouseover="pointStrip($event, b)" @mouseleave="pointStrip({ target: {} }, b)">
-            <span v-for="(h, k) in b.history" :key="k" :data-k="k" :class="{ taken: h.taken, wrong: h.wrong }"></span>
+          <span v-if="b.wrong !== null" class="branch-wrong prediction-part">{{ t('mispredicted {m} ({p}%)', { m: b.wrong.toLocaleString('en-US'), p: b.wrongPercent }) }}</span>
+          <div v-if="b.history.length" class="branch-strip" :class="{ letters: b.history.length <= LETTERS }" @mouseover="pointStrip($event, b)" @mouseleave="pointStrip({ target: {} }, b)">
+            <span v-for="(h, k) in b.history" :key="k" :data-k="k" :class="{ taken: h.taken, wrong: h.wrong }">{{ b.history.length <= LETTERS ? (h.taken ? 'T' : 'N') : '' }}</span>
             <template v-if="b.executed > b.history.length">…</template>
           </div>
-          <div v-if="b.history.length" class="branch-pointed">{{ pointedText(b) }}</div>
+          <div v-if="b.history.length" class="branch-pointed prediction-part">{{ pointedText(b) }}</div>
         </div>
         <div v-if="branches.some(b => b.history.length)" class="branch-legend">
           <span class="branch-strip"><span class="taken"></span></span> {{ t('taken') }} ·
-          <span class="branch-strip"><span></span></span> {{ t('not taken') }} ·
-          <span class="branch-strip"><span class="taken wrong"></span><span class="wrong"></span></span> {{ t('mispredicted') }} ·
-          {{ t('one box for each execution; point at it to see the 2-bit counter') }}
+          <span class="branch-strip"><span></span></span> {{ t('not taken') }}
+          <span class="prediction-part">· <span class="branch-strip"><span class="taken wrong"></span><span class="wrong"></span></span> {{ t('mispredicted') }} ·
+          {{ t('one box for each execution; point at it to see the 2-bit counter') }}</span>
         </div>
       </div>
       <div v-if="arrays.length" class="exec-group" id="execution-arrays">
@@ -133,6 +134,8 @@
   }
   .branch-strip > .taken { background: #2f5fa8; }
   .branch-strip > .wrong { border-bottom-color: #e65100; }
+  .branch-strip.letters > span { width: 20px; height: 26px; text-align: center; font: 600 13px/20px Consolas, monospace; color: #222; }
+  .branch-strip.letters > .taken { color: white; }
   .exec-branch .branch-strip > span:hover { outline: 1px solid black; }
   .branch-pointed { flex-basis: 100%; min-height: 1.3em; }
   .branch-legend { color: #555; }
