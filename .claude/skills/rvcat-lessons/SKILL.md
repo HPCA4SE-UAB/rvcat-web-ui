@@ -8,6 +8,10 @@ description: Write, extend, translate or check lessons, tutorials and programs f
 **Only a program?** To generate a program file for RVCAT (from C, assembly or a description), read
 [programs.md](programs.md): it is enough on its own.
 
+**A lesson?** Its teaching strategy comes first: the parts, the objective of each one, and for each step
+what the student knows before, what is new, how it is learned and how the student notices it
+([strategy.md](strategy.md)). Do not write cards before it is agreed with the user.
+
 This file is self-contained: it describes what RVCAT does, the format of a lesson, the workflow to
 write one, and the conventions of the existing lessons. Exhaustive tables (every field, action,
 live value, hideable part, selector) are in [reference.md](reference.md); a complete lesson that
@@ -138,14 +142,21 @@ Parts 2 and 3 of L4 and the older lessons do not follow all of them yet; part 1 
    times more), or none. Wrong options should come from typical errors, and their explanations should
    give a clue, not the answer.
 
+These rules are about each card. The order of the cards comes from the strategy of the lesson
+([strategy.md](strategy.md)), and above all from its fourth question: how does the student become aware
+of having learned it?
+
 A good sequence: model (program, rule) -> question that applies it to a small case, solvable by hand
 (N = 16) -> the simulator confirms it (animation, explanation) -> question that generalizes (N = 1000).
 
 ## 4. Workflow
 
-1. **Design**: the learning goals, the parts (15–25 min each), and for each idea a loop of
-   *question or prediction → simulation → explanation*. Choose the programs and the processor that
-   show the idea clearly; small caches and small N make effects visible.
+1. **Strategy** ([strategy.md](strategy.md)): divide the lesson into parts of 5 to 15 minutes, with one
+   objective each (three at most), and write for each step *before / to learn / how / awareness*, in
+   `docs/lessons/ID-strategy.md`. **Show it to the user and wait for their agreement.** Then, for each step, a
+   loop of *question or prediction → simulation → explanation*. Choose the programs and the processor
+   that show the idea clearly; small caches and small N make effects visible. To review a lesson:
+   the same, starting from its cards, and marking the steps without awareness as gaps.
 2. **Programs and processors**: reuse those of RVCAT when possible. To write a new program, follow
    [programs.md](programs.md) (format, rules, data, check) and embed it in the lesson. A person can
    also make it with the program editor of RVCAT (author mode: open the app with `?author`).
@@ -163,7 +174,8 @@ A good sequence: model (program, rule) -> question that applies it to a small ca
    a processor field (ROBsize, dispatch, nBlocks, blkSize, nFillBuffers...), as `setProcessor`.
    Use the same program, processor, N, Rep and changes that the card sets with its actions.
    Without the repository, ask the user to run the simulation in RVCAT and give the numbers.
-4. **Write the JSON**, starting from example-lesson.json. Every card that needs a state sets it in
+4. **Write the JSON**, starting from example-lesson.json: the parts of the strategy are the parts of
+   the `contents` card, and every card belongs to one of its steps. Every card that needs a state sets it in
    its `actions` (program, N, Rep, processor changes, panel): see the pitfalls below.
 5. **Check it**: `LESSON=path/to/lesson.json npx vitest run --reporter=default src/lessonFiles.test.js`
    (without `--reporter=default` the warnings may be hidden; errors: unknown
@@ -214,8 +226,8 @@ A good sequence: model (program, rule) -> question that applies it to a small ca
 - Each idea: ask (question or prediction) → simulate → explain with the numbers (rules of §3). Every question
   has `help` (a hint that does not give the answer, and a *show* that points to where to look).
   The `correct` text explains why; the `wrong` text gives a clue, not the answer.
-- Each part ends with a `takeaway` card; long lessons start with a `contents` card (parts of
-  15–25 minutes); optional depth goes in a branch (`next` with two ids and `nextLabels`
+- Each part ends by checking its objective with a new case, and with a `takeaway` card that says what
+  the student can do now; long lessons start with a `contents` card (parts of 5–15 minutes); optional depth goes in a branch (`next` with two ids and `nextLabels`
   "Continue" / "In depth: …").
 - Mention how a real processor differs when it matters (one sentence), without modelling it.
 
@@ -223,6 +235,7 @@ A good sequence: model (program, rule) -> question that applies it to a small ca
 
 | What | Where |
 |---|---|
+| Teaching strategy of the lessons (L0: the model) | `docs/lessons/ID-strategy.md` |
 | Lesson format, every card field, locks, completion code, records | `docs/lessons.md` |
 | Program format and coherence rules (strides, lanes, offsets, texts of instructions) | `docs/program-editor-rules.md` |
 | The published lessons (models of style; L4: programs with labels) | `public/lesson/L0-intro.json` … `L4-branches.json` |
