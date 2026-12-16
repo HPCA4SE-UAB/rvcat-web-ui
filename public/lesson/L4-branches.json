@@ -10,7 +10,7 @@
     "es": "<p>Un bucle con un if, con sus datos en orden y en desorden: cómo adivina el procesador los saltos, cuánto cuesta equivocarse, y cuándo es mejor un movimiento condicional que un salto.</p>",
     "ca": "<p>Un bucle amb un if, amb les seves dades en ordre i en desordre: com endevina el processador els salts, quant costa equivocar-se, i quan és millor un moviment condicional que un salt.</p>"
   },
-  "version": 3,
+  "version": 4,
   "programs": [
     {
       "name": "IF-sorted",
@@ -4427,7 +4427,8 @@
     "storedResults",
     "simResults",
     "execution",
-    "branchPrediction"
+    "branchPrediction",
+    "compareVersions"
   ],
   "locks": {
     "programEditor": true,

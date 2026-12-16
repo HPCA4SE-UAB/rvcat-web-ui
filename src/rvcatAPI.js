@@ -65,8 +65,14 @@ export function useRVCAT_Api() {
     run(`rvcat._program.get_cache_trace(${pyJSON(JSONprogramText)}, ${N}, ${nBlocks}, ${blkSize})`,
         'get_cache_trace', 'cache trace');
 
+  // The final values of two executable programs, without time (do two versions give the same results?)
+  const compareExecutions = (JSONprogramA, JSONprogramB, N) =>
+    run(`rvcat._program.compare_executions(${pyJSON(JSONprogramA)}, ${pyJSON(JSONprogramB)}, ${N})`,
+        'get_comparison', 'comparison of two programs');
+
   return {
     importRVCAT,
+    compareExecutions,
     getMemoryTrace,
     getCacheTrace,
     getPerformanceAnalysis,

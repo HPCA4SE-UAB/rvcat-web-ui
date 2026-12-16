@@ -74,7 +74,13 @@ export function checkProgramFile(program) {
   warnings.push(...fields.warnings)
 
   if (executable) {
-    if (list.some(i => str(i.type).startsWith('V'))) errors.push('an executable program cannot have vector instructions yet')
+    list.forEach((inst, k) => {
+      if (/=\s*(shuffle|permute)\s*\(/.test(str(inst.text)) && !/\[[\d,\s]+\]\s*\)$/.test(str(inst.text)))
+        errors.push(`instruction ${k} (${str(inst.text)}): write the lanes of the result, e.g. shuffle(y[0:3], z[0:3], [0, 4, 1, 5])`)
+    })
+    const known = new Set([...list.map(i => str(i.destin)), ...Object.keys(program.data.arrays ?? {})])
+    for (const name of program.data.results ?? [])
+      if (!known.has(name)) errors.push(`data.results: the program has no register or array ${name} to give as a result`)
     if ((program.rep ?? 1) > 1) errors.push('an executable program has no repetitions (rep > 1): write the outer loop, with labels')
     if (program.epilogue?.length) errors.push('an executable program has no epilogue: write those instructions after the loop, with labels')
   }

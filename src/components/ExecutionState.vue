@@ -7,10 +7,13 @@
   import { formatValue } from '@/values'
   import { hasLabels } from '@/controlFlow'
   import { decodeHistory, outcomeText } from '@/branchPrediction'
+  import CompareVersions from '@/components/CompareVersions.vue'
 
   const props = defineProps({
     execution:    { type: Object, required: true },
     instructions: { type: Array,  default: () => [] },
+    process:      { type: Object, default: null },        // the program, to compare it with other versions
+    n:            { type: Number, default: 0 },
   })
 
   const STORAGE_KEY = 'executionStateOptions'
@@ -79,6 +82,7 @@
           </span>
         </div>
       </div>
+      <CompareVersions v-if="process" :process="process" :n="n" :execution="execution" />
       <div v-if="branches.length" class="exec-group" id="execution-branches">
         <div class="exec-title">{{ t('Branches') }}</div>
         <div v-for="b in branches" :key="b.index" class="exec-branch" :data-branch="b.index">

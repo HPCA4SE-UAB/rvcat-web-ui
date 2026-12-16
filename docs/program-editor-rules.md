@@ -50,6 +50,9 @@ The text of an instruction is checked against its fields when it has one of the 
 | `x = double(y)`, `single`, `word`, `long`, `byte` | conversion: FLOAT/INT CVT with the size of the result |
 | `x[0:3] = shuffle(y[0:3], z[0:3])` or `shuffle(y[0:3])` | VINT/VFLOAT SHUFFLE: combines the lanes of one or two vector registers |
 | `x[0:7] = permute(y[0:7], z[0:7])` or `permute(y[0:7])` | VINT/VFLOAT PERMUTE: the same, across 128-bit blocks |
+| `x[0:3] = shuffle(y[0:3], z[0:3], [0,4,1,5])` | with the lanes of the result: 0–3 are those of y, and 4–7 those of z. An executable program needs them |
+| `s = sum(x[0:3])`, `min(...)`, `max(...)` | VINT ARITH / VFLOAT ADD: a scalar from all the lanes |
+| `x[0:3] = y`, `x[0:3] = 0.0` | programs with labels: the same value in all the lanes (VINT/VFLOAT SHUFFLE; a constant: ARITH/ADD) |
 | `x[0:3]` in any of the above | vector instruction with 4 lanes (VINT, VFLOAT, VMEM) |
 | `if c go back` | the final BRANCH |
 

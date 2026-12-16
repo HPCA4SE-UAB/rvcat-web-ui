@@ -19,8 +19,9 @@ There are two kinds. Decide which one first:
 | Conditional branches | from a probability (`prob`) | from the data |
 | Iterations | N / S | until the condition of the loop is false |
 | Labels, nested loops, `if-else` | no | yes (§5) |
-| Vector instructions, Rep > 1, epilogue | yes | **not yet** (they give an error) |
-| Use it for | regular loops, SIMD, unrolling | `while` loops, unpredictable branches, linked lists, `A[B[i]]`, searches, checking a result |
+| Vector instructions | yes | yes (§6) |
+| Rep > 1, epilogue | yes | no: write the loops with labels |
+| Use it for | only to change an old one | **every new program** |
 
 In both, the latencies and ports are **not** in the program: they come from the processor.
 
@@ -149,6 +150,9 @@ instructions, `rep`, `epilogue` and masks, see `docs/program-editor-rules.md` in
   always a register with the value of N.
 - The types of arrays and registers come from `declarations`: declare all of them.
 - The same `seed` gives always the same data.
+- **results**: the registers and arrays that the program computes, e.g. `"results": ["s"]`: RVCAT compares them with
+  those of another version. Without it, it compares the arrays written. All the versions must use the same names,
+  the same `seed` and the same arrays.
 
 | `kind` | Fields | Values |
 |---|---|---|
@@ -170,7 +174,7 @@ instructions, `rep`, `epilogue` and masks, see `docs/program-editor-rules.md` in
 - Limits: 200,000 instructions executed and 1,048,576 elements in all the arrays. Choose N for them;
   with `"length": "1 << N"`, N must be at most 20.
 - **Not available**: `A[B[i]]` in one instruction, `&&`, `||`, `!`, `*p`, `&A[i]`, `min()`, `max()`, the size
-  `half`, function calls, vector instructions, `rep` > 1, `epilogue`.
+  `half`, function calls, `rep` > 1, `epilogue`. (`sum`, `min` and `max` only of the lanes of a vector, §6.)
 
 ## 5. Programs with labels
 
@@ -267,7 +271,32 @@ L1:     x0 = V[i]
         if c go to L1         S = 1
 ```
 
-## 6. Steps
+## 6. Vector instructions
+
+A vector register is written with its lanes: `x[0:7]` has 8. `lanes` is the number of lanes, `vlen` of the program
+the bytes of the registers (lanes × size: 8 lanes of a single are 32), and each one has `"lanes"` in its declaration.
+
+| Text | `type` | `oper` | Fields |
+|---|---|---|---|
+| `x[0:7] = A[i:i+7]` | VMEM | LOAD | destin x, source1 i, source2 A, `lanes` 8 |
+| `A[i:i+7] = x[0:7]` | VMEM | STORE | source1 x, source2 A, source3 i |
+| `x[0:7] = y[0:7] + z[0:7]` | VINT / VFLOAT | as the scalar ones | a scalar or a number can be an operand: `y[0:7] * k` |
+| `x[0:7] = 0.0` | VFLOAT / VINT | ADD / ARITH | constant "0.0" |
+| `x[0:7] = k` | VINT / VFLOAT | SHUFFLE | the same value in all the lanes |
+| `s = sum(x[0:7])`, `min`, `max` | VFLOAT / VINT | ADD / ARITH | destin s (a scalar), source1 x, `lanes` 8 |
+| `x[0:3] = shuffle(y[0:3], z[0:3], [0,4,1,5])` | VINT / VFLOAT | SHUFFLE | the list: lanes of y (0–3) and then of z (4–7). Inside each 128-bit block |
+| `x[0:7] = permute(y[0:7], [0,2,4,6,0,2,4,6])` | VINT / VFLOAT | PERMUTE | the same, across 128-bit blocks (slower) |
+| `m[0:7] = x[0:7] < y[0:7]` | VFLOAT / VINT | CMP / ARITH | m is an INT word with 8 lanes: 1 or 0 |
+| `a[0:7] = m[0:7] ? x[0:7] : 0` | VINT | LOGIC | source1 m, source2 x, constant "0" |
+| `t = none(m[0:7])` (`any`, `all`) | VINT | LOGIC | t is a scalar |
+| `C[i:i+7] = x[0:7] if m[0:7]` | VMEM | STORE | field `mask`: "m" |
+| `d[0:3] = double(x[0:3])` | VFLOAT | CVT | the lower half of x (`x[4:7]`: the upper one) |
+
+- The counter advances L elements (`i = i + 8`) and the branch of the loop has `stride` L.
+- N must be a multiple of L: say it in `sourceNote`, or add a loop for the remaining elements (§5, `SUM-unrolled`).
+- A vector sum adds in another order: a FLOAT result has another rounding, and RVCAT says so in the comparison.
+
+## 7. Steps
 
 1. Write the C code. Decide the kind of program (§1), and what the student must see.
 2. Write the instructions, one operation each, and then their fields.
@@ -285,7 +314,8 @@ L1:     x0 = V[i]
      The first one finds errors of format and fields that do not agree with the text. The second one
      executes and simulates it: look at the final registers.
    - Without it: tell the user to load the file and simulate, and to compare the value of step 5 with
-     **Functional execution → Registers** in the panel Simulation. An error of the execution names the
+     **Functional execution → Registers** in the panel Simulation. If there is another version of the program, compare their
+     results there, too (*Are the results the same as those of…*). An error of the execution names the
      instruction.
 7. **Do not invent cycles**: the time comes only from a simulation.
 
@@ -293,7 +323,7 @@ L1:     x0 = V[i]
 in the list of programs. To give it to students, embed it in a lesson (`"programs": [ { ...the program... } ]`),
 or, in the repository, copy it to `public/program/` and add its name to `"program"` in `public/index.json`.
 
-## 7. Models
+## 8. Models
 
 | Program (`public/program`) | Shows |
 |---|---|
@@ -305,5 +335,8 @@ or, in the repository, copy it to `public/program/` and add its name to `"progra
 | `SEARCH-linear` | labels: a loop with two exits |
 | `IF-else` | labels: `if-else` with an unpredictable branch |
 | `SUM-unrolled` | labels: unrolling, with a loop for the remaining elements |
+| `SUM-scalar`, `SUM-simd` | vectors: a sum with 4 lanes, and the rounding of the result |
+| `f2`, `f2-AVX` | vectors: the even elements of an array, with permute and shuffle |
+| `IF-simd` | vectors: the `if-else` of `IF-else` with masks, without branches |
 | `BSEARCH-data` | binary search in 2^N sorted values, conditional move, `while` |
 | `Base`, `f1`, `f0-AVX` | pattern programs: scalar, with a conditional branch, vector |

@@ -2,12 +2,12 @@
   "name": "f2-AVX",
   "description": "void f2( float A[], float B[],\n         float C[], int X, float L)\n{\n  for (int x=0; x<X; x++)\n    C[x] = A[x*2] + B[x];\n}",
   "sourceNote": {
-    "en": "vectorized by the compiler with 8 lanes (AVX2, -march=native): 8 elements per iteration",
-    "es": "vectorizado por el compilador con 8 carriles (AVX2, -march=native): 8 elementos por iteración",
-    "ca": "vectoritzat pel compilador amb 8 carrils (AVX2, -march=native): 8 elements per iteració"
+    "en": "executable: the values of f2; vectorized by the compiler with 8 lanes (AVX2): the even elements of A are joined with permutes. N must be a multiple of 8",
+    "es": "ejecutable: los valores de f2; vectorizado por el compilador con 8 carriles (AVX2): los elementos pares de A se juntan con permutes. N debe ser múltiplo de 8",
+    "ca": "executable: els valors de f2; vectoritzat pel compilador amb 8 carrils (AVX2): els elements parells de A s'ajunten amb permutes. N ha de ser múltiple de 8"
   },
   "compile": "",
-  "N": null,
+  "N": 1000,
   "vlen": 32,
   "rep": 1,
   "repIndependent": true,
@@ -93,9 +93,52 @@
       "size": "word"
     }
   ],
-  "data": null,
+  "data": {
+    "seed": 1,
+    "arrays": {
+      "A": {
+        "length": "2*N",
+        "init": {
+          "kind": "random",
+          "min": 0,
+          "max": 1
+        }
+      },
+      "B": {
+        "length": "N",
+        "init": {
+          "kind": "random",
+          "min": 0,
+          "max": 1
+        }
+      },
+      "C": {
+        "length": "N"
+      }
+    },
+    "registers": {
+      "X": "N"
+    },
+    "results": [
+      "C"
+    ]
+  },
   "instruction_list": [
     {
+      "text": "x = 0",
+      "type": "INT",
+      "oper": "ARITH",
+      "size": "word",
+      "destin": "x",
+      "source1": "",
+      "source2": "",
+      "source3": "",
+      "constant": "0",
+      "stride": 1,
+      "lanes": 1
+    },
+    {
+      "label": "Loop",
       "text": "a0[0:7] = A[2*x:2*x+7]",
       "type": "VMEM",
       "oper": "LOAD",
@@ -105,11 +148,11 @@
       "source2": "A",
       "source3": "",
       "constant": "",
-      "stride": 2,
+      "stride": 0,
       "lanes": 8
     },
     {
-      "text": "p0[0:7] = permute(a0[0:7])",
+      "text": "p0[0:7] = permute(a0[0:7], [0,2,4,6,0,2,4,6])",
       "type": "VFLOAT",
       "oper": "PERMUTE",
       "size": "single",
@@ -131,11 +174,11 @@
       "source2": "A",
       "source3": "",
       "constant": "8",
-      "stride": 2,
+      "stride": 0,
       "lanes": 8
     },
     {
-      "text": "p1[0:7] = permute(a1[0:7])",
+      "text": "p1[0:7] = permute(a1[0:7], [0,2,4,6,0,2,4,6])",
       "type": "VFLOAT",
       "oper": "PERMUTE",
       "size": "single",
@@ -148,7 +191,7 @@
       "lanes": 8
     },
     {
-      "text": "p[0:7] = shuffle(p0[0:7], p1[0:7])",
+      "text": "p[0:7] = shuffle(p0[0:7], p1[0:7], [0,1,2,3,12,13,14,15])",
       "type": "VFLOAT",
       "oper": "SHUFFLE",
       "size": "single",
@@ -170,7 +213,7 @@
       "source2": "B",
       "source3": "",
       "constant": "",
-      "stride": 1,
+      "stride": 0,
       "lanes": 8
     },
     {
@@ -196,7 +239,7 @@
       "source2": "C",
       "source3": "x",
       "constant": "",
-      "stride": 1,
+      "stride": 0,
       "lanes": 8
     },
     {
@@ -226,7 +269,7 @@
       "lanes": 1
     },
     {
-      "text": "if c go back",
+      "text": "if c go to Loop",
       "type": "BRANCH",
       "oper": "",
       "size": "",

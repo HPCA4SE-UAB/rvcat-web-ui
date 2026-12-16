@@ -188,9 +188,9 @@ Put:    A[j+1] = x
 
 **The wrong path** (speculation; not done, §12). Instructions after a mispredicted branch need addresses. In the mode `stall` they are not executed. In the mode `wrong-path`, they would be executed on a copy of the state, at most a ROB's worth of instructions, and then discarded; they can change the cache.
 
-## 8. SIMD (semantics now, implementation later)
+## 8. SIMD
 
-Defining it now lets students write or complete a SIMD version from the scalar one and **check that both give the same result**.
+It lets students write or complete a SIMD version from the scalar one and **check that both give the same result**.
 
 - **Vector registers.** `x[0:7]` has 8 lanes, all of the same element type. A vector register is a set of lanes; its total width (128, 256, 512 bits) follows from its lanes and element size.
 - **Memory.**
@@ -198,18 +198,20 @@ Defining it now lets students write or complete a SIMD version from the scalar o
   - `A[i:i+7] = x[0:7]` writes them.
   - The same out-of-range and alignment rules as §4 apply. Alignment to the vector width is not required, but it can be reported as a warning.
 - **Lane-wise operations.** `x[0:7] = y[0:7] + z[0:7]` applies the scalar semantics (§3) to each lane, with the same rounding.
-- **Broadcast.** `x[0:7] = y` copies a scalar into every lane.
-- **Reductions.** `s = sum(x[0:7])`, `min`, `max` combine the lanes in a fixed tree order: (0+1)+(2+3)… The order changes the rounding of floats, which lessons can show.
+- **Broadcast.** `x[0:7] = y` copies a scalar into every lane. A scalar operand (`x[0:7] * L`, `x[0:7] < 4`) is the same value in every lane.
+- **Parts of a register.** `y[0:3]` reads the lower half of a register of 8 lanes, and `y[4:7]` the upper one. `x[0:3] = ...` leaves the other lanes at 0; `x[4:7] = ...` keeps the lower ones, so it also reads x.
+- **Reductions.** `s = sum(x[0:7])`, `min`, `max` combine the lanes in a fixed tree order: (0+1)+(2+3)… The order changes the rounding of floats, which lessons can show. It is one instruction with the cost of an addition; a real processor needs several shuffles and additions, which can also be written one by one.
 - **Shuffle and permute.** The current `shuffle` and `permute` texts take an explicit lane pattern (§10), explained by a help on the instruction.
 - **Masks.** These are the current forms:
   - a comparison per lane, `m[0:7] = a[0:7] < b[0:7]`;
   - `any`, `all` and `none`;
+  - the choice `x[0:7] = m[0:7] ? a[0:7] : b[0:7]` (VINT.LOGIC or VFLOAT.SHUFFLE, as the author decides);
   - the masked store `C[x:x+7] = a[0:7] if m[0:7]`, which writes only the lanes where the mask is true.
 
-**Functional check of two versions.** RVCAT can compare the final state of two programs, for example the scalar and the SIMD version on the same data:
-- the output arrays and the registers named as results;
+**Functional check of two versions.** RVCAT compares the final state of two programs, for example the scalar and the SIMD version on the same data (panel Simulation, Functional execution: *Are the results the same as those of…*; `functional.compare`):
+- the registers and arrays named in `data.results`, e.g. `["s"]`; without it, the arrays that the programs write;
 - integers must be equal;
-- floats are compared with a relative tolerance, because a different order of the sums gives a different rounding. The tolerance is shown, so students see that the difference exists.
+- floats are compared with a relative tolerance (1e-5 for single, 1e-10 for double), because a different order of the sums gives a different rounding. The relative difference is shown, so students see that it exists. A warning says if the initial values of the arrays are not the same.
 
 **Aliasing.** With views (§4), a vectorized loop can give a different result from the scalar one. An example is `V[i+1] = V[i] + W[i]` with `W` a view of `V`, or a copy between overlapping arrays: the scalar loop reads values written by the previous iteration, and the vector loop reads the old ones. The functional check shows the difference, and lessons can explain why a compiler does not vectorize such loops without checking the addresses.
 
@@ -248,7 +250,7 @@ Done in the simulator (`RVCAT/functional.py`, with `program.py` and `scheduler.p
 - The Timeline shows the values that each instruction reads and writes (status line and Details), and the Cache panel the value of each access and the registers at that step (`src/values.js`); the values of an array are sent when it has at most 1024 elements.
 - The state of the branch predictor (`src/branchPrediction.js`): the Simulation panel shows the first 1024 executions of each branch as a strip (outcome, misprediction, and the 2-bit counter of the one pointed at); the Timeline, the prediction in the D of the branch, and the outcome in its first column and Details (also for the branches with a probability and no measured misprediction rate).
 - Examples (public/program, listed in index.json): `f1-random`, `f1-sorted` (the same values, sorted: the branch is predictable), `BSEARCH-data` (2^N sorted values), `LIST` (a linked list in random order, s = 0+1+...+(N-1)).
-- Not yet: vector instructions, Rep > 1 and the epilogue (they raise an error); the memory trace of the program editor still uses the strides, and so does the static analysis of the programs without labels.
+- Not yet: Rep > 1 and the epilogue (they raise an error: they are written as loops with labels); the memory trace of the program editor still uses the strides, and so does the static analysis of the programs without labels.
 - There is no editor of the data, by decision of the author: programs are written by an AI with the instructions of `.claude/skills/rvcat-lessons/programs.md`, and checked with `src/programFiles.test.js`.
 
 ### Programs with labels (2026-12-16)
@@ -258,10 +260,26 @@ Done in the simulator (`RVCAT/functional.py`, with `program.py` and `scheduler.p
 - Web: `src/controlFlow.js` (structure, errors, conversion of the first form), `FlowOverlay.vue` (arrows and boxes), and the changes of the Program, Simulation, Timeline and Cache panels and of the program editor (codes E6 and W11, [program-editor-rules.md](program-editor-rules.md)).
 - Programs: all the executable programs of `public/program` use labels. The four examples above were converted (same results, and 0 to 2 cycles more for the instructions that initialize the variables). New ones: `MATRIX-sum` (nested loops), `SORT-insertion` (`while` with two conditions inside a loop), `SEARCH-linear` (a loop with two exits), `IF-else` (unpredictable `if-else`), `SUM-unrolled` (unrolling with a loop for the remaining elements). The first form is still valid for an executable program.
 
+### SIMD and the comparison of two versions (2026-12-16)
+
+- Simulator: the lanes of a vector register are a tuple (`lanewise`, `Compiler.lanes_of`, `shuffle`, `Machine._write` in `functional.py`); `functional.compare` and `_program.compare_executions` (`tests/test_simd.py`).
+- Web: the texts of `src/instructionText.js` (lanes of a shuffle, `sum`, `min`, `max`, broadcast), the values of the lanes (`src/values.js`), the tooltip that names the source of each lane (`shuffledLanes`), and `CompareVersions.vue` (the part `compareVersions` of a lesson hides it).
+- Programs: `SUM-scalar` and `SUM-simd` (another rounding), `f2` and `f2-AVX` (permute and shuffle), `IF-else` and `IF-simd` (masks instead of branches).
+
+### Decisions of 2026-12-16: only executable programs
+
+1. SIMD and the comparison of versions: done.
+2. `x = y` eliminated at rename, and the wrong path of the executable programs.
+3. The general list of programs is converted.
+4. Each lesson is converted when it is reviewed, from L0 to L4.
+5. The stride model is removed.
+
+The assistants to unroll and vectorize are removed, and so is the misprediction rate (`mispredict`) of a branch.
+
 ## 12. Pending steps
 
 1. **Control flow (§7)**: an assistant that inserts a loop or an `if-else`.
-2. **SIMD (§8)**: vector registers and memory, broadcast, reductions, masks, shuffle and permute with their lane pattern and its help; then the functional comparison of two versions of a program.
+2. **SIMD (§8)**: done (below).
 3. **Addresses (§4)**: pointers (`p = &A[i]`, `x = *p`, byte arithmetic), views (aliasing), the size `half`, misaligned accesses.
 4. **Values in the interface (§2)**: done (§11).
 5. **Timing details**: `x = y` eliminated at rename (today it is an INT ARITH); the wrong path of executable programs (today, always stall).

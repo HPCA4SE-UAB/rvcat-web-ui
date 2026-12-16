@@ -87,7 +87,10 @@
         }
       }
     },
-    "registers": {}
+    "registers": {},
+    "results": [
+      "s"
+    ]
   },
   "instruction_list": [
     {

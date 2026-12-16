@@ -701,6 +701,7 @@
   .lesson-hide-simulationPanel .simulation-root,
   .lesson-hide-simResults #simulation-results-info,
   .lesson-hide-execution #execution-state,
+  .lesson-hide-compareVersions #compare-versions,
   .lesson-hide-branchPrediction .prediction-part,
   .lesson-hide-processorRevert #revert-processor-button { display: none !important; }
   .lesson-hide-branchPrediction .branch-strip > .wrong { border-bottom-color: white !important; }

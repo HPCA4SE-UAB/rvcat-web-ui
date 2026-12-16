@@ -15,8 +15,8 @@
     "MATRIX-sum",
     "SORT-insertion",
     "SEARCH-linear",
-    "IF-else",
-    "SUM-unrolled"
+    "IF-else", "IF-simd",
+    "SUM-unrolled", "SUM-scalar", "SUM-simd", "f2", "f2-AVX"
   ],
   "tutorial": [],
   "lesson": [

@@ -1,10 +1,10 @@
 {
   "name": "SUM-simd",
-  "description": "double my_sum ( double V[], int N ) {\n  double sum=0;\n  for ( int i=0; i<N; i++ )\n     sum = sum + V[i];\n  return sum;\n}",
+  "description": "double my_sum ( double V[], int N ) {\n  double s=0;\n  for ( int i=0; i<N; i++ )\n     s = s + V[i];\n  return s;\n}",
   "sourceNote": {
-    "en": "vectorized by gcc (AVX2: 4 doubles per 256-bit register): 4 elements per iteration",
-    "es": "vectorizado por gcc (AVX2: 4 doubles por registro de 256 bits): 4 elementos por iteración",
-    "ca": "vectoritzat per gcc (AVX2: 4 doubles per registre de 256 bits): 4 elements per iteració"
+    "en": "executable: the values of SUM-scalar; vectorized by gcc (AVX2: 4 doubles per 256-bit register): 4 elements per iteration, and the 4 sums are added at the end. N must be a multiple of 4",
+    "es": "ejecutable: los valores de SUM-scalar; vectorizado por gcc (AVX2: 4 doubles por registro de 256 bits): 4 elementos por iteración, y al final se suman las 4 sumas. N debe ser múltiplo de 4",
+    "ca": "executable: els valors de SUM-scalar; vectoritzat per gcc (AVX2: 4 doubles per registre de 256 bits): 4 elements per iteració, i al final se sumen les 4 sumes. N ha de ser múltiple de 4"
   },
   "compile": "gcc -Ofast -march=native SUM.c -o SUM-simd",
   "N": 1000,
@@ -15,7 +15,7 @@
   "mapWidth": {},
   "declarations": [
     {
-      "name": "sum",
+      "name": "v",
       "role": "data",
       "type": "FLOAT",
       "size": "double",
@@ -51,11 +51,60 @@
       "role": "read-only",
       "type": "INT",
       "size": "word"
+    },
+    {
+      "name": "s",
+      "role": "data",
+      "type": "FLOAT",
+      "size": "double"
     }
   ],
-  "data": null,
+  "data": {
+    "seed": 2,
+    "arrays": {
+      "V": {
+        "length": "N",
+        "init": {
+          "kind": "random",
+          "min": 0,
+          "max": 1
+        }
+      }
+    },
+    "registers": {},
+    "results": [
+      "s"
+    ]
+  },
   "instruction_list": [
     {
+      "text": "v[0:3] = 0.0",
+      "type": "VFLOAT",
+      "oper": "ADD",
+      "size": "double",
+      "destin": "v",
+      "source1": "",
+      "source2": "",
+      "source3": "",
+      "constant": "0.0",
+      "stride": 1,
+      "lanes": 4
+    },
+    {
+      "text": "i = 0",
+      "type": "INT",
+      "oper": "ARITH",
+      "size": "word",
+      "destin": "i",
+      "source1": "",
+      "source2": "",
+      "source3": "",
+      "constant": "0",
+      "stride": 1,
+      "lanes": 1
+    },
+    {
+      "label": "Loop",
       "text": "t0[0:3] = V[i:i+3]",
       "type": "VMEM",
       "oper": "LOAD",
@@ -65,19 +114,20 @@
       "source2": "V",
       "source3": "",
       "constant": "",
-      "stride": 1,
+      "stride": 0,
       "lanes": 4
     },
     {
-      "text": "sum[0:3] = sum[0:3] + t0[0:3]",
+      "text": "v[0:3] = v[0:3] + t0[0:3]",
       "type": "VFLOAT",
       "oper": "ADD",
       "size": "double",
-      "destin": "sum",
-      "source1": "sum",
+      "destin": "v",
+      "source1": "v",
       "source2": "t0",
       "source3": "",
       "constant": "",
+      "stride": 1,
       "lanes": 4
     },
     {
@@ -89,7 +139,9 @@
       "source1": "i",
       "source2": "",
       "source3": "",
-      "constant": "4"
+      "constant": "4",
+      "stride": 1,
+      "lanes": 1
     },
     {
       "text": "c = i != N",
@@ -100,10 +152,12 @@
       "source1": "i",
       "source2": "N",
       "source3": "",
-      "constant": ""
+      "constant": "",
+      "stride": 1,
+      "lanes": 1
     },
     {
-      "text": "if c go back",
+      "text": "if c go to Loop",
       "type": "BRANCH",
       "oper": "",
       "size": "",
@@ -112,7 +166,21 @@
       "source2": "",
       "source3": "",
       "constant": "",
-      "stride": 4
+      "stride": 4,
+      "lanes": 1
+    },
+    {
+      "text": "s = sum(v[0:3])",
+      "type": "VFLOAT",
+      "oper": "ADD",
+      "size": "double",
+      "destin": "s",
+      "source1": "v",
+      "source2": "",
+      "source3": "",
+      "constant": "",
+      "stride": 1,
+      "lanes": 4
     }
   ],
   "epilogue": []

@@ -1,0 +1,310 @@
+{
+  "name": "IF-simd",
+  "description": "// lo = hi = 0 before the loop\nfor (int i=0; i<N; i++)\n  if (A[i] < T)\n    lo += A[i];\n  else\n    hi += A[i];",
+  "sourceNote": {
+    "en": "executable: the values of IF-else, 8 at a time (256-bit registers) and without branches: a mask chooses the lanes added to each sum. N must be a multiple of 8",
+    "es": "ejecutable: los valores de IF-else, de 8 en 8 (registros de 256 bits) y sin saltos: una máscara elige los carriles que se suman en cada parte. N debe ser múltiplo de 8",
+    "ca": "executable: els valors de IF-else, de 8 en 8 (registres de 256 bits) i sense salts: una màscara tria els carrils que se sumen a cada part. N ha de ser múltiple de 8"
+  },
+  "compile": "",
+  "N": 200,
+  "vlen": 32,
+  "rep": 1,
+  "repIndependent": true,
+  "repStrides": {},
+  "mapWidth": {},
+  "declarations": [
+    {
+      "name": "A",
+      "role": "array",
+      "type": "INT",
+      "size": "word"
+    },
+    {
+      "name": "x",
+      "role": "data",
+      "type": "INT",
+      "size": "word",
+      "lanes": 8
+    },
+    {
+      "name": "m",
+      "role": "condition",
+      "type": "INT",
+      "size": "word",
+      "lanes": 8
+    },
+    {
+      "name": "a",
+      "role": "data",
+      "type": "INT",
+      "size": "word",
+      "lanes": 8
+    },
+    {
+      "name": "b",
+      "role": "data",
+      "type": "INT",
+      "size": "word",
+      "lanes": 8
+    },
+    {
+      "name": "vlo",
+      "role": "data",
+      "type": "INT",
+      "size": "word",
+      "lanes": 8
+    },
+    {
+      "name": "vhi",
+      "role": "data",
+      "type": "INT",
+      "size": "word",
+      "lanes": 8
+    },
+    {
+      "name": "i",
+      "role": "index",
+      "type": "INT",
+      "size": "word"
+    },
+    {
+      "name": "c",
+      "role": "condition",
+      "type": "INT",
+      "size": "word"
+    },
+    {
+      "name": "lo",
+      "role": "data",
+      "type": "INT",
+      "size": "word"
+    },
+    {
+      "name": "hi",
+      "role": "data",
+      "type": "INT",
+      "size": "word"
+    },
+    {
+      "name": "N",
+      "role": "read-only",
+      "type": "INT",
+      "size": "word"
+    },
+    {
+      "name": "T",
+      "role": "data",
+      "type": "INT",
+      "size": "word"
+    }
+  ],
+  "data": {
+    "seed": 3,
+    "arrays": {
+      "A": {
+        "length": "N",
+        "init": {
+          "kind": "random",
+          "min": 0,
+          "max": 99
+        }
+      }
+    },
+    "registers": {
+      "T": 50,
+      "lo": 0,
+      "hi": 0
+    },
+    "results": [
+      "lo",
+      "hi"
+    ]
+  },
+  "instruction_list": [
+    {
+      "text": "vlo[0:7] = 0",
+      "type": "VINT",
+      "oper": "ARITH",
+      "size": "word",
+      "destin": "vlo",
+      "source1": "",
+      "source2": "",
+      "source3": "",
+      "constant": "0",
+      "stride": 1,
+      "lanes": 8
+    },
+    {
+      "text": "vhi[0:7] = 0",
+      "type": "VINT",
+      "oper": "ARITH",
+      "size": "word",
+      "destin": "vhi",
+      "source1": "",
+      "source2": "",
+      "source3": "",
+      "constant": "0",
+      "stride": 1,
+      "lanes": 8
+    },
+    {
+      "text": "i = 0",
+      "type": "INT",
+      "oper": "ARITH",
+      "size": "word",
+      "destin": "i",
+      "source1": "",
+      "source2": "",
+      "source3": "",
+      "constant": "0",
+      "stride": 1,
+      "lanes": 1
+    },
+    {
+      "label": "Loop",
+      "text": "x[0:7] = A[i:i+7]",
+      "type": "VMEM",
+      "oper": "LOAD",
+      "size": "word",
+      "destin": "x",
+      "source1": "i",
+      "source2": "A",
+      "source3": "",
+      "constant": "",
+      "stride": 0,
+      "lanes": 8
+    },
+    {
+      "text": "m[0:7] = x[0:7] < T",
+      "type": "VINT",
+      "oper": "ARITH",
+      "size": "word",
+      "destin": "m",
+      "source1": "x",
+      "source2": "T",
+      "source3": "",
+      "constant": "",
+      "stride": 1,
+      "lanes": 8
+    },
+    {
+      "text": "a[0:7] = m[0:7] ? x[0:7] : 0",
+      "type": "VINT",
+      "oper": "LOGIC",
+      "size": "word",
+      "destin": "a",
+      "source1": "m",
+      "source2": "x",
+      "source3": "",
+      "constant": "0",
+      "stride": 1,
+      "lanes": 8
+    },
+    {
+      "text": "b[0:7] = m[0:7] ? 0 : x[0:7]",
+      "type": "VINT",
+      "oper": "LOGIC",
+      "size": "word",
+      "destin": "b",
+      "source1": "m",
+      "source2": "x",
+      "source3": "",
+      "constant": "0",
+      "stride": 1,
+      "lanes": 8
+    },
+    {
+      "text": "vlo[0:7] = vlo[0:7] + a[0:7]",
+      "type": "VINT",
+      "oper": "ARITH",
+      "size": "word",
+      "destin": "vlo",
+      "source1": "vlo",
+      "source2": "a",
+      "source3": "",
+      "constant": "",
+      "stride": 1,
+      "lanes": 8
+    },
+    {
+      "text": "vhi[0:7] = vhi[0:7] + b[0:7]",
+      "type": "VINT",
+      "oper": "ARITH",
+      "size": "word",
+      "destin": "vhi",
+      "source1": "vhi",
+      "source2": "b",
+      "source3": "",
+      "constant": "",
+      "stride": 1,
+      "lanes": 8
+    },
+    {
+      "text": "i = i + 8",
+      "type": "INT",
+      "oper": "ARITH",
+      "size": "word",
+      "destin": "i",
+      "source1": "i",
+      "source2": "",
+      "source3": "",
+      "constant": "8",
+      "stride": 1,
+      "lanes": 1
+    },
+    {
+      "text": "c = i < N",
+      "type": "INT",
+      "oper": "ARITH",
+      "size": "word",
+      "destin": "c",
+      "source1": "i",
+      "source2": "N",
+      "source3": "",
+      "constant": "",
+      "stride": 1,
+      "lanes": 1
+    },
+    {
+      "text": "if c go to Loop",
+      "type": "BRANCH",
+      "oper": "",
+      "size": "",
+      "destin": "",
+      "source1": "c",
+      "source2": "",
+      "source3": "",
+      "constant": "",
+      "stride": 8,
+      "lanes": 1
+    },
+    {
+      "text": "lo = sum(vlo[0:7])",
+      "type": "VINT",
+      "oper": "ARITH",
+      "size": "word",
+      "destin": "lo",
+      "source1": "vlo",
+      "source2": "",
+      "source3": "",
+      "constant": "",
+      "stride": 1,
+      "lanes": 8
+    },
+    {
+      "text": "hi = sum(vhi[0:7])",
+      "type": "VINT",
+      "oper": "ARITH",
+      "size": "word",
+      "destin": "hi",
+      "source1": "vhi",
+      "source2": "",
+      "source3": "",
+      "constant": "",
+      "stride": 1,
+      "lanes": 8
+    }
+  ],
+  "epilogue": []
+}

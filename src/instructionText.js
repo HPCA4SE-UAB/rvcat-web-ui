@@ -9,6 +9,10 @@ import { t as tr } from '@/i18n'
 //   x = sqrt(y)
 //   x[0:3] = shuffle(y[0:3], z[0:3])   combines the lanes of one or two vector registers
 //   x[0:7] = permute(y[0:7], z[0:7])   the same, moving elements across 128-bit blocks
+//   x[0:3] = shuffle(y[0:3], z[0:3], [0, 4, 1, 5])   with the lanes of the result: 0-3 are those of y, and
+//                     4-7 those of z (an executable program needs them, to compute the values)
+//   s = sum(x[0:3])   a scalar from the lanes of a vector: sum(), min(), max()
+//   x[0:3] = y        the same value in all the lanes (programs with labels)
 //   t = none(m[0:7])  test of a vector mask: any(), none(), all() -> VINT.LOGIC (e.g. vptest)
 //   A[i:i+7] = x[0:7] if m[0:7]       masked store: only the lanes where the mask is true
 //   x = double(y)     conversion to the type and size named: single, double (FLOAT), byte, word, long (INT)
@@ -33,6 +37,8 @@ const BINARY      = { '+': 'add', '-': 'add', '*': 'mul', '/': 'div', '&': 'logi
 export const CONVERSIONS = { single: ['FLOAT', 4], double: ['FLOAT', 8], byte: ['INT', 1], word: ['INT', 4], long: ['INT', 8] }
 // Tests of a vector mask (vptest): a scalar condition from the lanes of a mask register
 const MASK_TESTS = new Set(['any', 'none', 'all'])
+// A scalar from all the lanes of a vector register (in a processor, several shuffles and additions)
+const REDUCTIONS = new Set(['sum', 'min', 'max'])
 const OPER = {
   add:   { INT: 'ARITH', FLOAT: 'ADD' },  mul:   { INT: 'ARITH', FLOAT: 'MUL' },
   div:   { INT: null,    FLOAT: 'DIV' },  fma:   { INT: null,    FLOAT: 'FMA' },
@@ -42,13 +48,15 @@ const OPER = {
   shuffle: { INT: 'SHUFFLE', FLOAT: 'SHUFFLE' },
   permute: { INT: 'PERMUTE', FLOAT: 'PERMUTE' },
   test:    { INT: 'LOGIC',   FLOAT: null },
+  reduce:  { INT: 'ARITH',   FLOAT: 'ADD' },
+  broadcast: { INT: 'SHUFFLE', FLOAT: 'SHUFFLE' },
   set:     { INT: 'ARITH',   FLOAT: 'ADD' },     // x = 1, x = y (programs with labels)
 }
 // Data type imposed by the operation itself
 // (a comparison gives an INT condition, but compares data of any type: FLOAT data -> FLOAT.CMP)
 const OP_KIND = { div: 'FLOAT', fma: 'FLOAT', sqrt: 'FLOAT', logic: 'INT', shift: 'INT', test: 'INT' }
 const OP_TEXT = { div: '/', fma: 'a*b + c', sqrt: 'sqrt', logic: 'logic operation', shift: 'shift',
-                  cmp: 'comparison', cvt: 'conversion', shuffle: 'shuffle', permute: 'permute', test: 'mask test', set: 'constant with decimals', mask: 'mask of a masked store', index: 'memory index', counter: 'loop counter', condition: 'branch condition',
+                  cmp: 'comparison', cvt: 'conversion', shuffle: 'shuffle', permute: 'permute', reduce: 'sum of the lanes', test: 'mask test', set: 'constant with decimals', mask: 'mask of a masked store', index: 'memory index', counter: 'loop counter', condition: 'branch condition',
                   size: 'array size in a backward index' }
 
 export const FIELD_LABELS = { type: 'Type', oper: 'Oper', size: 'Size', destin: 'Destin', source1: 'Source1',
@@ -231,7 +239,7 @@ export function parseInstruction(text, { moves = false } = {}) {
     // Right-hand side: operand list with operators
     const items = []
     let i = eq + 1
-    let sqrt = false, convert = null, shuffle = null, test = null
+    let sqrt = false, convert = null, shuffle = null, test = null, reduce = null, pattern = null
     const fn = tokens[i]?.v
     if ((fn === 'shuffle' || fn === 'permute') && tokens[i]?.t === 'id' && tokens[i + 1]?.v === '(') {
       let j = i + 2
@@ -242,20 +250,34 @@ export function parseInstruction(text, { moves = false } = {}) {
         j = o.next
         if (tokens[j]?.v !== ',') break
         j++
+        if (tokens[j]?.v === '[') {                              // the lanes of the result
+          const close = tokens.findIndex((t, k) => k > j && t.v === ']')
+          const inner = close < 0 ? [] : tokens.slice(j + 1, close)
+          if (!inner.length || inner.some((t, k) => (k % 2 ? t.v !== ',' : t.t !== 'num' || !Number.isInteger(Number(t.v)))) || inner.length % 2 === 0)
+            fail(tr('the lanes of the result are a list of numbers: [0, 4, 1, 5]'))
+          pattern = inner.filter(t => t.t === 'num').map(t => Number(t.v))
+          j = close + 1
+          break
+        }
       }
       if (tokens[j]?.v !== ')' || j + 1 !== tokens.length) fail(tr('expected x[0:3] = {1}(y[0:3], z[0:3])', { 1: fn }))
       if (items.length > 2) fail(tr('{1} combines one or two vector registers', { 1: fn }))
       if (lhs.op.k !== 'reg' || lhs.op.L < 2) fail(tr('the result of {1} is a vector register, e.g. x[0:3]', { 1: fn }))
+      const available = items.reduce((n, o) => n + o.L, 0)
+      if (pattern && pattern.length !== lhs.op.L) fail(tr('{n} lanes are given for a result of {L}', { n: pattern.length, L: lhs.op.L }))
+      if (pattern?.some(k => k >= available)) fail(tr('the lanes of the sources go from 0 to {n}', { n: available - 1 }))
       shuffle = fn
       i = tokens.length
     }
-    if (!shuffle && (fn === 'sqrt' || CONVERSIONS[fn] || MASK_TESTS.has(fn)) && tokens[i]?.t === 'id' && tokens[i + 1]?.v === '(') {
+    if (!shuffle && (fn === 'sqrt' || CONVERSIONS[fn] || MASK_TESTS.has(fn) || REDUCTIONS.has(fn)) && tokens[i]?.t === 'id' && tokens[i + 1]?.v === '(') {
       const o = parseOperand(tokens, i + 2)
       if (tokens[o.next]?.v !== ')' || o.next + 1 !== tokens.length) fail(tr('expected {1}(x)', { 1: fn }))
       if (o.op.k === 'num') fail(tr('{1}() of a number: write the number in the type you need', { 1: fn }))
       if (MASK_TESTS.has(fn) && o.op.k !== 'reg') fail(tr('{1}() tests the lanes of a vector mask: t = {2}(m[0:7])', { 1: fn, 2: fn }))
+      if (REDUCTIONS.has(fn) && (o.op.k !== 'reg' || lhs.op.k !== 'var')) fail(tr('{1}() gives a scalar from the lanes of a vector register: s = {2}(x[0:7])', { 1: fn, 2: fn }))
       items.push(o.op)
-      if (fn === 'sqrt') sqrt = true
+      if (REDUCTIONS.has(fn)) reduce = fn
+      else if (fn === 'sqrt') sqrt = true
       else if (MASK_TESTS.has(fn)) test = fn
       else convert = fn
       i = tokens.length
@@ -279,16 +301,16 @@ export function parseInstruction(text, { moves = false } = {}) {
     const lanes = new Set((shuffle ? [lhs.op] : [...regs, ...mems]).map(o => o.L).filter(L => L > 1))
     if (lanes.size > 1) fail(tr('different numbers of lanes ({1})', { 1: [...lanes].join(', ') }))
     const L = lanes.size ? [...lanes][0] : 1
-    const p = { L, regs }
+    const p = { L, regs, ...(pattern ? { pattern } : {}) }
 
     if (lhs.op.k === 'mem') {                                  // store A[index] = x
-      if (operands.length !== 1 || ops.length || sqrt || convert || test) fail(tr('a store writes a variable: A[index] = x'))
+      if (operands.length !== 1 || ops.length || sqrt || convert || test || reduce) fail(tr('a store writes a variable: A[index] = x'))
       if (operands[0].k === 'num') fail(tr('a store writes a variable, not a number'))
       if (operands[0].k === 'mem') fail(tr('memory-to-memory copy: load into a variable, then store it'))
       return { ok: true, p: { ...p, kind: 'store', value: operands[0].name, mem: lhs.op, mask: maskOp?.name ?? '' } }
     }
     if (mems.length) {                                         // load x = A[index]
-      if (operands.length !== 1 || ops.length || sqrt || convert || test) fail(tr('memory operands are only allowed in x = A[index] and A[index] = x'))
+      if (operands.length !== 1 || ops.length || sqrt || convert || test || reduce) fail(tr('memory operands are only allowed in x = A[index] and A[index] = x'))
       return { ok: true, p: { ...p, kind: 'load', dest: lhs.op.name, mem: operands[0] } }
     }
     // Operation
@@ -297,7 +319,8 @@ export function parseInstruction(text, { moves = false } = {}) {
     else if (convert) { op = 'cvt'; terms = operands }
     else if (shuffle) { op = shuffle; terms = operands }
     else if (test) { op = 'test'; terms = operands }
-    else if (!ops.length && moves) { op = 'set'; terms = operands }
+    else if (reduce) { op = 'reduce'; terms = operands }
+    else if (!ops.length && moves) { op = lhs.op.k === 'reg' && operands[0].k === 'var' ? 'broadcast' : 'set'; terms = operands }
     else if (!ops.length) fail(operands[0].k === 'num' ? 'RVCAT has no instruction to set a constant'
                                                         : 'copy: RVCAT has no move instruction')
     else if (ops.length === 1) { op = BINARY[ops[0]]; terms = operands }

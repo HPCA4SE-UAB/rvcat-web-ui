@@ -1028,7 +1028,8 @@
     </div>
     <ExecutionState v-if="simState.executionResults?.execution && !executionError"
                     :execution="simState.executionResults.execution"
-                    :instructions="simState.simulatedProcess?.instruction_list ?? []" />
+                    :instructions="simState.simulatedProcess?.instruction_list ?? []"
+                    :process="simState.simulatedProcess" :n="getLogicalElementCount(simState.simulatedProcess?.instruction_list ?? [], simState.simulatedProcess?.iters)" />
     <div v-if="executionError" class="execution-validation-error" role="alert">
       {{ executionError }}
     </div>

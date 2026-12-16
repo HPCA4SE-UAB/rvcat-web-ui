@@ -79,7 +79,11 @@
       "T": 50,
       "lo": 0,
       "hi": 0
-    }
+    },
+    "results": [
+      "lo",
+      "hi"
+    ]
   },
   "instruction_list": [
     {

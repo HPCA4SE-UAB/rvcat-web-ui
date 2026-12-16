@@ -4,8 +4,10 @@
 
 const isFloat = (type) => type === 'single' || type === 'double'
 
-// A value as the program sees it: integers as they are, floats with 6 significant digits
+// A value as the program sees it: integers as they are, floats with 6 significant digits. A vector
+// register: the list of its lanes ("–": a lane that a masked store does not write)
 export function formatValue(value, type) {
+  if (Array.isArray(value)) return `[${value.map(v => (v === null ? '–' : formatValue(v, type))).join(', ')}]`
   if (typeof value !== 'number') return String(value)              // 'NaN', 'inf', '-inf'
   if (!isFloat(type)) return String(value)
   const text = Number(value.toPrecision(6)).toString()
@@ -48,7 +50,8 @@ export function writesAt(trace, n) {
   const writes = new Map()
   if (!trace?.registers) return writes
   for (const s of (trace.steps ?? []).slice(0, n))
-    if (s.oper === 'STORE' && 'value' in s) writes.set(`${s.array}:${s.elem}`, s.value)
+    if (s.oper === 'STORE' && 'value' in s)
+      [s.value].flat().forEach((v, lane) => { if (v !== null) writes.set(`${s.array}:${s.elem + lane}`, v) })
   return writes
 }
 

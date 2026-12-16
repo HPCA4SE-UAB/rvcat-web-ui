@@ -143,4 +143,11 @@ export default {
   "How the compiler turned the source code into this program (one sentence)": { es: "Cómo convirtió el compilador el código fuente en este programa (una frase)", ca: "Com va convertir el compilador el codi font en aquest programa (una frase)" },
   "Command": { es: "Orden", ca: "Ordre" },
   "Each instruction can name the line of source code it implements (cLine, in the JSON file of the program).": { es: "Cada instrucción puede indicar la línea de código fuente que implementa (cLine, en el archivo JSON del programa).", ca: "Cada instrucció pot indicar la línia de codi font que implementa (cLine, al fitxer JSON del programa)." },
+  "Puts in the lanes of {v}, from lane 0: {list}": { es: "Pone en los carriles de {v}, desde el carril 0: {list}", ca: "Posa als carrils de {v}, des del carril 0: {list}" },
+  "Adds all the lanes of {a}, two by two, and leaves the result in {v}": { es: "Suma todos los carriles de {a}, de dos en dos, y deja el resultado en {v}", ca: "Suma tots els carrils de {a}, de dos en dos, i deixa el resultat a {v}" },
+  "Leaves in {v} the smallest lane of {a}": { es: "Deja en {v} el menor carril de {a}", ca: "Deixa a {v} el carril més petit de {a}" },
+  "Leaves in {v} the greatest lane of {a}": { es: "Deja en {v} el mayor carril de {a}", ca: "Deixa a {v} el carril més gran de {a}" },
+  "{v} is true if {a} is true in some lane": { es: "{v} es cierto si {a} es cierto en algún carril", ca: "{v} és cert si {a} és cert en algun carril" },
+  "{v} is true if {a} is true in all the lanes": { es: "{v} es cierto si {a} es cierto en todos los carriles", ca: "{v} és cert si {a} és cert en tots els carrils" },
+  "Leaves {a} in all the lanes of {v}": { es: "Deja {a} en todos los carriles de {v}", ca: "Deixa {a} a tots els carrils de {v}" },
 }

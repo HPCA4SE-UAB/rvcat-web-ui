@@ -18,9 +18,21 @@ function reference(inst) {
   return name ? String(inst.text ?? '').match(new RegExp(`(?<!\\w)${name}\\s*(\\[[^\\]]*\\])+`))?.[0] ?? null : null
 }
 
+// "x[0:3] = shuffle(y[0:3], z[0:3], [0, 4, 1, 5])" -> { v: 'x', list: 'y[0], z[0], y[1], z[1]' } (null: it does
+// not say its lanes)
+export function shuffledLanes(text) {
+  const [, v, sources, pattern] = String(text ?? '').match(/^\s*(\w+)\s*\[[^\]]*\]\s*=\s*(?:shuffle|permute)\s*\((.+),\s*\[([\d,\s]+)\]\s*\)\s*$/) ?? []
+  if (!v) return null
+  const lanes = [...sources.matchAll(/(\w+)\s*\[\s*(\d+)\s*:\s*(\d+)\s*\]/g)]
+    .flatMap(([, name, lo, hi]) => Array.from({ length: hi - lo + 1 }, (_, k) => `${name}[${Number(lo) + k}]`))
+  return { v, list: pattern.split(',').map(k => lanes[Number(k)] ?? '?').join(', ') }
+}
+
 // The operation, from the text: "c = p != 0", "s = s + a*x", "b = lt ? b+h : b"... (null: not understood)
 function operationText(inst) {
   // (the lanes are said apart: "a[0:3]" is a)
+  const lanes = shuffledLanes(inst.text)
+  if (lanes) return t('Puts in the lanes of {v}, from lane 0: {list}', lanes)
   const text = String(inst.text ?? '').replace(/\[[^\]]*\]/g, '').trim()
   const [, v, e] = text.match(/^(\w+)\s*=\s*(?!=)(.+)$/) ?? []
   if (!v) return null
@@ -44,10 +56,16 @@ function operationText(inst) {
                          : t('Shifts {a} {bits} to the left (it multiplies by {p}), and leaves the result in {v}', k)
   }
   if ((m = is(`(double|single|byte|word|long) \\( ${X} \\)`))) return t('Converts {a} to {size}, and leaves the result in {v}', { a: m[2], size: m[1], v })
+  if ((m = is(`(sum|min|max) \\( ${X} \\)`)))
+    return m[1] === 'sum' ? t('Adds all the lanes of {a}, two by two, and leaves the result in {v}', { a: m[2], v })
+      : m[1] === 'min' ? t('Leaves in {v} the smallest lane of {a}', { a: m[2], v }) : t('Leaves in {v} the greatest lane of {a}', { a: m[2], v })
+  if ((m = is(`any \\( ${X} \\)`))) return t('{v} is true if {a} is true in some lane', { a: m[1], v })
+  if ((m = is(`all \\( ${X} \\)`))) return t('{v} is true if {a} is true in all the lanes', { a: m[1], v })
   if ((m = is(`none \\( ${X} \\)`))) return t('{v} is true if {a} is false in all the lanes', { a: m[1], v })
   if ((m = is(`(?:permute|shuffle) \\( ${X} , ${X} \\)`))) return t('Takes elements of {a} and {b}, in another order, and leaves them in {v}', { a: m[1], b: m[2], v })
   if ((m = is(`(?:permute|shuffle) \\( ${X} \\)`))) return t('Puts elements of {a} in another order, and leaves them in {v}', { a: m[1], v })
-  if ((m = is(X))) return t('Leaves {a} in {v}', { a: m[1], v })
+  if ((m = is(X))) return /^\s*\w+\s*\[[^\]]*:[^\]]*\]\s*=\s*[\w.]+\s*$/.test(String(inst.text))
+    ? t('Leaves {a} in all the lanes of {v}', { a: m[1], v }) : t('Leaves {a} in {v}', { a: m[1], v })
   return t('Computes {expr}, and leaves the result in {v}', { expr: e.trim(), v })
 }
 

@@ -2,12 +2,12 @@
   "name": "f2",
   "description": "void f2( float A[], float B[],\n         float C[], int X, float L)\n{\n  for (int x=0; x<X; x++)\n    C[x] = A[x*2] + B[x];\n}",
   "sourceNote": {
-    "en": "scalar, not unrolled: one element of each vector per iteration",
-    "es": "escalar, sin desenrollar: un elemento de cada vector por iteración",
-    "ca": "escalar, sense desenrotllar: un element de cada vector per iteració"
+    "en": "executable: random values; scalar, not unrolled: one element of each vector per iteration",
+    "es": "ejecutable: valores aleatorios; escalar, sin desenrollar: un elemento de cada vector por iteración",
+    "ca": "executable: valors aleatoris; escalar, sense desenrotllar: un element de cada vector per iteració"
   },
   "compile": "",
-  "N": null,
+  "N": 1000,
   "vlen": null,
   "rep": 1,
   "repIndependent": true,
@@ -63,9 +63,52 @@
       "size": "word"
     }
   ],
-  "data": null,
+  "data": {
+    "seed": 1,
+    "arrays": {
+      "A": {
+        "length": "2*N",
+        "init": {
+          "kind": "random",
+          "min": 0,
+          "max": 1
+        }
+      },
+      "B": {
+        "length": "N",
+        "init": {
+          "kind": "random",
+          "min": 0,
+          "max": 1
+        }
+      },
+      "C": {
+        "length": "N"
+      }
+    },
+    "registers": {
+      "X": "N"
+    },
+    "results": [
+      "C"
+    ]
+  },
   "instruction_list": [
     {
+      "text": "x = 0",
+      "type": "INT",
+      "oper": "ARITH",
+      "size": "word",
+      "destin": "x",
+      "source1": "",
+      "source2": "",
+      "source3": "",
+      "constant": "0",
+      "stride": 1,
+      "lanes": 1
+    },
+    {
+      "label": "Loop",
       "text": "a = A[2*x]",
       "type": "MEM",
       "oper": "LOAD",
@@ -75,7 +118,7 @@
       "source2": "A",
       "source3": "",
       "constant": "",
-      "stride": 2,
+      "stride": 0,
       "lanes": 1
     },
     {
@@ -88,7 +131,7 @@
       "source2": "B",
       "source3": "",
       "constant": "",
-      "stride": 1,
+      "stride": 0,
       "lanes": 1
     },
     {
@@ -114,7 +157,7 @@
       "source2": "C",
       "source3": "x",
       "constant": "",
-      "stride": 1,
+      "stride": 0,
       "lanes": 1
     },
     {
@@ -144,7 +187,7 @@
       "lanes": 1
     },
     {
-      "text": "if c go back",
+      "text": "if c go to Loop",
       "type": "BRANCH",
       "oper": "",
       "size": "",

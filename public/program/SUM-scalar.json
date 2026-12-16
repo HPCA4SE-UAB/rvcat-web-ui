@@ -1,10 +1,10 @@
 {
   "name": "SUM-scalar",
-  "description": "double my_sum ( double V[], int N ) {\n  double sum=0;\n  for ( int i=0; i<N; i++ )\n     sum = sum + V[i];\n  return sum;\n}",
+  "description": "double my_sum ( double V[], int N ) {\n  double s=0;\n  for ( int i=0; i<N; i++ )\n     s = s + V[i];\n  return s;\n}",
   "sourceNote": {
-    "en": "scalar, unrolled 2 times by gcc: 2 elements per iteration, one accumulator (sum)",
-    "es": "escalar, desenrollado 2 veces por gcc: 2 elementos por iteración y un solo acumulador (sum)",
-    "ca": "escalar, desenrotllat 2 vegades per gcc: 2 elements per iteració i un sol acumulador (sum)"
+    "en": "executable: random values; scalar, unrolled 2 times by gcc: 2 elements per iteration, one accumulator (s). N must be even",
+    "es": "ejecutable: valores aleatorios; escalar, desenrollado 2 veces por gcc: 2 elementos por iteración y un solo acumulador (s). N debe ser par",
+    "ca": "executable: valors aleatoris; escalar, desenrotllat 2 vegades per gcc: 2 elements per iteració i un sol acumulador (s). N ha de ser parell"
   },
   "compile": "gcc -Ofast -fno-tree-vectorize -march=native SUM.c -o SUM-scalar",
   "N": 1000,
@@ -15,7 +15,7 @@
   "mapWidth": {},
   "declarations": [
     {
-      "name": "sum",
+      "name": "s",
       "role": "data",
       "type": "FLOAT",
       "size": "double"
@@ -57,9 +57,52 @@
       "size": "word"
     }
   ],
-  "data": null,
+  "data": {
+    "seed": 2,
+    "arrays": {
+      "V": {
+        "length": "N",
+        "init": {
+          "kind": "random",
+          "min": 0,
+          "max": 1
+        }
+      }
+    },
+    "registers": {},
+    "results": [
+      "s"
+    ]
+  },
   "instruction_list": [
     {
+      "text": "s = 0.0",
+      "type": "FLOAT",
+      "oper": "ADD",
+      "size": "double",
+      "destin": "s",
+      "source1": "",
+      "source2": "",
+      "source3": "",
+      "constant": "0.0",
+      "stride": 1,
+      "lanes": 1
+    },
+    {
+      "text": "i = 0",
+      "type": "INT",
+      "oper": "ARITH",
+      "size": "word",
+      "destin": "i",
+      "source1": "",
+      "source2": "",
+      "source3": "",
+      "constant": "0",
+      "stride": 1,
+      "lanes": 1
+    },
+    {
+      "label": "Loop",
       "text": "t0 = V[i]",
       "type": "MEM",
       "oper": "LOAD",
@@ -69,19 +112,21 @@
       "source2": "V",
       "source3": "",
       "constant": "",
-      "stride": 2,
+      "stride": 0,
       "lanes": 1
     },
     {
-      "text": "sum = sum + t0",
+      "text": "s = s + t0",
       "type": "FLOAT",
       "oper": "ADD",
       "size": "double",
-      "destin": "sum",
-      "source1": "sum",
+      "destin": "s",
+      "source1": "s",
       "source2": "t0",
       "source3": "",
-      "constant": ""
+      "constant": "",
+      "stride": 1,
+      "lanes": 1
     },
     {
       "text": "t1 = V[i+1]",
@@ -93,19 +138,21 @@
       "source2": "V",
       "source3": "",
       "constant": "1",
-      "stride": 2,
+      "stride": 0,
       "lanes": 1
     },
     {
-      "text": "sum = sum + t1",
+      "text": "s = s + t1",
       "type": "FLOAT",
       "oper": "ADD",
       "size": "double",
-      "destin": "sum",
-      "source1": "sum",
+      "destin": "s",
+      "source1": "s",
       "source2": "t1",
       "source3": "",
-      "constant": ""
+      "constant": "",
+      "stride": 1,
+      "lanes": 1
     },
     {
       "text": "i = i + 2",
@@ -116,7 +163,9 @@
       "source1": "i",
       "source2": "",
       "source3": "",
-      "constant": "2"
+      "constant": "2",
+      "stride": 1,
+      "lanes": 1
     },
     {
       "text": "c = i != N",
@@ -127,10 +176,12 @@
       "source1": "i",
       "source2": "N",
       "source3": "",
-      "constant": ""
+      "constant": "",
+      "stride": 1,
+      "lanes": 1
     },
     {
-      "text": "if c go back",
+      "text": "if c go to Loop",
       "type": "BRANCH",
       "oper": "",
       "size": "",
@@ -139,7 +190,8 @@
       "source2": "",
       "source3": "",
       "constant": "",
-      "stride": 2
+      "stride": 2,
+      "lanes": 1
     }
   ],
   "epilogue": []

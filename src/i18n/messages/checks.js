@@ -105,4 +105,9 @@ export default {
   "loop counter": { es: "contador del bucle", ca: "comptador del bucle" },
   "branch condition": { es: "condición de salto", ca: "condició de salt" },
   "array size in a backward index": { es: "tamaño del vector en un índice hacia atrás", ca: "mida del vector en un índex cap enrere" },
+  "sum of the lanes": { es: "suma de los carriles", ca: "suma dels carrils" },
+  "the lanes of the result are a list of numbers: [0, 4, 1, 5]": { es: "los carriles del resultado son una lista de números: [0, 4, 1, 5]", ca: "els carrils del resultat són una llista de nombres: [0, 4, 1, 5]" },
+  "{n} lanes are given for a result of {L}": { es: "se dan {n} carriles para un resultado de {L}", ca: "es donen {n} carrils per a un resultat de {L}" },
+  "the lanes of the sources go from 0 to {n}": { es: "los carriles de los operandos van de 0 a {n}", ca: "els carrils dels operands van de 0 a {n}" },
+  "{1}() gives a scalar from the lanes of a vector register: s = {2}(x[0:7])": { es: "{1}() da un escalar a partir de los carriles de un registro vectorial: s = {2}(x[0:7])", ca: "{1}() dona un escalar a partir dels carrils d'un registre vectorial: s = {2}(x[0:7])" },
 }
