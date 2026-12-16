@@ -4,7 +4,7 @@
            nextTick, inject, watch, reactive, computed }      from 'vue'
   import HelpComponent             from '@/components/helpComponent.vue'
   import DependenceGraphWindow     from '@/components/DependenceGraphWindow.vue'
-  import { createGraphVizGraph }                         from '@/common'
+  import { createGraphVizGraph, executionFields, getLogicalElementCount } from '@/common'
   import { useRVCAT_Api }                              from '@/rvcatAPI'
   import { hasLabels }                                  from '@/controlFlow'
   import { throughputBoundRows, latencyBoundRows }     from '@/performanceBounds'
@@ -75,7 +75,9 @@
   })
   // Algorithmic operations: with loop stride S > 1 (unrolled or SIMD loop) the tables add a
   // "Cycles/Alg Oper" column = cycles/iter ÷ S, comparable with the baseline loop
-  const stride       = computed(() => loopStride(simState.simulatedProcess?.instruction_list))
+  // (a program with labels: the operations counted in each iteration of the loop analyzed)
+  const stride       = computed(() => ofLoop.value ? Math.round(performanceData.value.OperationsPerIter ?? 1)
+                                                   : loopStride(simState.simulatedProcess?.instruction_list))
   const showAlgOps   = computed(() => stride.value > 1)
   const warning      = computed(() => strideWarning(simState.simulatedProcess?.instruction_list))
   const algOpValue   = (cycles) => cyclesPerAlgOp(cycles, stride.value)?.toFixed(2) ?? '—'
@@ -152,22 +154,43 @@
     }
   }
 
-  // (a program with labels: its static analysis, of the innermost loop, is not available yet)
-  const labels = computed(() => hasLabels(simState.simulatedProcess?.instruction_list))
+  // A program with labels: the analysis is about one of its innermost loops. RVCAT executes the program
+  // to know the path of each iteration; chosenLoop: number of the loop (null: the one that executes
+  // more instructions)
+  const labels        = computed(() => hasLabels(simState.simulatedProcess?.instruction_list))
+  const chosenLoop    = ref(null)
+  const analysisError = ref('')
+  const loops         = computed(() => performanceData.value.Loops ?? [])
+  const ofLoop        = computed(() => loops.value.length > 0)       // the analysis shown is the one of a loop
+  const programKey    = computed(() => (simState.simulatedProcess?.instruction_list ?? []).map(i => `${i.label ?? ''}:${i.text}`).join('\n'))
+  watch(programKey, () => { chosenLoop.value = null })
+  function chooseLoop(event) {
+    chosenLoop.value = Number(event.target.value)
+    selectedChainKey.value = null
+    getAnalysis()
+    createDependenceGraph()
+  }
+  const loopProcess = () => {
+    const p = toRaw(simState.simulatedProcess)
+    return { ...executionFields(p), Nloop: getLogicalElementCount(p.instruction_list, p.iters),
+             ...(chosenLoop.value === null ? {} : { loop: chosenLoop.value }) }
+  }
+  const errorText = (data) => (String(data).split('\n').filter(Boolean).pop() ?? '').replace(/^[\w.]*Error: /, '')
+
   function getAnalysis() {
-    if (labels.value) { simState.performanceAnalysis = null; return }
     if (simState.state >= 3 && simState.simulatedProcess) {
       const { name, ROBsize, dispatch, retire, instruction_list } = simState.simulatedProcess
       const bPenalty = simState.simulatedProcess.bPenalty ?? 5
-      getPerformanceAnalysis(JSON.stringify( { name, ROBsize, dispatch, retire, bPenalty, instruction_list: toRaw(instruction_list)}, null, 2));
+      getPerformanceAnalysis(JSON.stringify( { name, ROBsize, dispatch, retire, bPenalty,
+                                               ...(labels.value ? loopProcess() : {}), instruction_list: toRaw(instruction_list)}, null, 2));
     }
   }
 
   function createDependenceGraph() {
-    if (labels.value) { graphOpen.value = false; return }
     if (graphOpen.value && simState.state >= 3 && simState.simulatedProcess) {
       getDependenceGraph(
-        JSON.stringify( toRaw(simState.simulatedProcess.instruction_list), null, 2),
+        JSON.stringify(labels.value ? { ...loopProcess(), instruction_list: toRaw(simState.simulatedProcess.instruction_list) }
+                                    : toRaw(simState.simulatedProcess.instruction_list), null, 2),
         dependenceGraphOptions.iters,
         dependenceGraphOptions.showIntern,
         dependenceGraphOptions.showLaten,
@@ -250,13 +273,16 @@
   const handleAnalysis = async (data, dataType) => {
     if (dataType === 'error') {
       console.error('🔎❌Failed to get performance analysis:', data);
+      analysisError.value = errorText(data)
+      simState.performanceAnalysis = null
       return;
     }
     try {
       // fields of programs with conditional branches: removed so that they do not remain from a previous program
       for (const key of ['LatencyRange', 'ThroughputRange', 'Branches', 'ExecProbability', 'MispredictionsPerIter',
-                         'BranchPenalty', 'MispredictTime', 'EstimatedTime'])
+                         'BranchPenalty', 'MispredictTime', 'EstimatedTime', 'Loops', 'Loop', 'OperationsPerIter'])
         delete performanceData.value[key]
+      analysisError.value = ''
       Object.assign(performanceData.value, JSON.parse(data))  // let VUE understand reactive action
       simState.performanceAnalysis = performanceData.value     // live values of the tutorials
       console.log('🔎✅ Performance Analysis updated')
@@ -307,10 +333,21 @@
       </div>
     </div>
 
-    <div v-if="labels" class="labels-notice" id="analysis-labels-notice">
-      {{ t('The static analysis is for programs of one loop. It is not available yet for programs with labels: use the simulation.') }}
+    <div v-if="analysisError" class="labels-notice" id="analysis-error">
+      {{ t('There is no analysis: {reason}', { reason: analysisError }) }}
     </div>
     <template v-else>
+    <!-- A program with labels: the loop analyzed -->
+    <div v-if="loops.length" class="loop-choice" id="analysis-loop"
+         :title="t('The analysis is about an innermost loop. The program is executed (with the present N) to know the path of each iteration: the frequency of each instruction and the mispredictions come from there')">
+      {{ t('Loop analyzed:') }}
+      <select v-if="loops.length > 1" id="analysis-loop-select" :value="performanceData.Loop" @change="chooseLoop">
+        <option v-for="(l, k) in loops" :key="k" :value="k">{{ l.label }} ({{ l.first }}–{{ l.last }})</option>
+      </select>
+      <strong v-else>{{ loops[0].label }} ({{ loops[0].first }}–{{ loops[0].last }})</strong>
+      · {{ t('{n} iterations', { n: loops[performanceData.Loop].iterations.toLocaleString('en-US') }) }}
+      · {{ t('{n} instructions executed', { n: loops[performanceData.Loop].instructions.toLocaleString('en-US') }) }}
+    </div>
     <!-- Summary: one line -->
     <div class="bounds-summary">
       <span class="summary-item" id="latency-limit"
@@ -337,13 +374,19 @@
       </span>
     </div>
 
-    <div v-if="performanceData.LatencyRange" class="branch-analysis" id="branch-analysis">
-      <div :title="t('The latency bound depends on whether the conditional blocks are executed: the minimum is used as the bound')">
+    <div v-if="performanceData.LatencyRange || performanceData.Branches" class="branch-analysis" id="branch-analysis">
+      <div v-if="ofLoop && performanceData.LatencyRange" id="paths-range"
+           :title="t('Each instruction and each chain of dependences counts with the fraction of the iterations that execute it. The range gives the bounds of the iterations of each path')">
+        {{ t('The iterations follow different paths: latency bound from {a} to {b}, throughput bound from {c} to {d}',
+             { a: performanceData.LatencyRange.min.toFixed(2), b: performanceData.LatencyRange.max.toFixed(2),
+               c: performanceData.ThroughputRange.min.toFixed(2), d: performanceData.ThroughputRange.max.toFixed(2) }) }}.
+      </div>
+      <div v-if="!ofLoop" :title="t('The latency bound depends on whether the conditional blocks are executed: the minimum is used as the bound')">
         {{ t('Conditional branches: latency bound between') }} <strong>{{ performanceData.LatencyRange.min.toFixed(2) }}</strong>
         {{ t('and') }} <strong>{{ performanceData.LatencyRange.max.toFixed(2) }}</strong>
         ({{ t('with the conditional blocks {a}, without them {b}', { a: performanceData.LatencyRange.with_blocks.toFixed(2), b: performanceData.LatencyRange.without_blocks.toFixed(2) }) }}).
       </div>
-      <div v-if="performanceData.ThroughputRange" id="throughput-range"
+      <div v-if="!ofLoop && performanceData.ThroughputRange" id="throughput-range"
            :title="t('The throughput bound counts each conditional instruction with its probability of being executed (expected instructions per iteration). The range gives the bound when every conditional block is executed and when none of them is')">
         {{ t('Throughput bound') }} <strong>{{ performanceData.ThroughputTime.toFixed(2) }}</strong>{{ t(', with the expected instructions; between {a} and {b}', { a: performanceData.ThroughputRange.min.toFixed(2), b: performanceData.ThroughputRange.max.toFixed(2) }) }}
         ({{ t('with the conditional blocks {a}, without them {b}', { a: performanceData.ThroughputRange.with_blocks.toFixed(2), b: performanceData.ThroughputRange.without_blocks.toFixed(2) }) }}).
@@ -352,7 +395,7 @@
            :title="t('After a misprediction, the instructions that follow the branch are not useful from its dispatch until it resolves (estimated with the dependence chain that computes its condition in the iteration) and during the branch penalty. Cost per iteration = Σ mispredictions × (resolution + penalty). It is an approximation: part of the resolution time can overlap with useful work')">
         {{ t('Mispredictions') }}: <strong>{{ performanceData.MispredictionsPerIter.toFixed(3) }}</strong>/iter
         <span v-for="b in performanceData.Branches" :key="b.index" class="branch-info">
-          ({{ t('branch {i}', { i: b.index }) }}: p={{ b.prob }}, {{ b.estimated ? t('2-bit predictor') : t('given rate') }} {{ b.mispredict.toFixed(3) }};
+          ({{ t('branch {i}', { i: b.index }) }}: p={{ ofLoop ? b.prob.toFixed(2) : b.prob }}, {{ b.estimated ? t('2-bit predictor') : ofLoop ? t('mispredicted') : t('given rate') }} {{ b.mispredict.toFixed(3) }};
           {{ t('cost {r} resolution + {p} penalty = {c} cycles', { r: b.resolution ?? '?', p: performanceData.BranchPenalty, c: b.cost ?? performanceData.BranchPenalty }) }})
         </span>
         → {{ performanceData.MispredictTime.toFixed(2) }} cycles/iter
@@ -398,6 +441,7 @@
                 <span class="bound-instr" :title="instr.title"
                       @mouseenter="hoverInstruction(instr.index)" @mouseleave="hoverInstruction(-1)">{{ instr.index }}</span>
               </template>
+              <em v-if="row.prob" class="bound-conditional" :title="t('Fraction of the iterations with this chain: it counts in that proportion')"> (p={{ row.prob }})</em>
             </td>
             <td class="bound-cycles"><span v-if="row.bottleneck" class="bound-badge" :title="t('This row determines the bound (maximum value)')">max</span><span :title="row.formula">{{ row.cycles }}</span></td>
             <td v-if="showAlgOps" class="bound-cycles bound-algop"><span :title="algOpTitle(row.cyclesValue)">{{ algOpValue(row.cyclesValue) }}</span></td>
@@ -522,6 +566,8 @@
 </template>
 
 <style scoped>
+  .loop-choice { margin: 0.2rem 0 0.1rem; }
+  .loop-choice select { font: inherit; padding: 0 0.2em; }
   .labels-notice { margin: 0.4rem 0; padding: 0.4rem 0.6rem; background: #eef3fb; border: 1px solid #c3d3ea; border-radius: 4px; max-width: 44rem; }
   /* One-line summary of the bounds */
   .bounds-summary {

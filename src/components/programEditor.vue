@@ -620,7 +620,9 @@ function snapshotProgram() {
     try {
       graphTimeout = setTimeout(() => {
         getProgGraph(
-          JSON.stringify( toRaw(editedProgram.value), null, 2),
+          JSON.stringify(flow.value ? (({ data, declarations, instruction_list }) =>      // the graph of a loop
+                                         ({ data, declarations, instruction_list, Nloop: Number(editedN.value) || 16 }))(snapshotProgram())
+                                    : toRaw(editedProgram.value), null, 2),
           1, true, false, false, true
         )
       }, 75)

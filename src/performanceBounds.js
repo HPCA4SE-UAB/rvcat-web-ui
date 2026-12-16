@@ -115,6 +115,7 @@ export function latencyBoundRows(bounds, instructionList = [], max = MAX_BOUND_R
     const lats    = b.latencies ?? []
     const cycles  = Number(b.cycles)
     const total   = lats.reduce((s, l) => s + l, 0)
+    const prob    = b.probability ?? 1               // (programs with labels) iterations with this chain
     return {
       key:          chain.join(','),   // identifies the chain across re-analyses
       variable:     b.variable ?? '',
@@ -128,7 +129,11 @@ export function latencyBoundRows(bounds, instructionList = [], max = MAX_BOUND_R
         index: i,
         title: `${instrText(instructionList, i)}\n${instrTypeOper(instructionList[i]) || t('type ?')} → ${t('latency {n}', { n: lats[k] })}`,
       })),
-      formula: `(${lats.join('+')}) = ${total} ${t('cycles')} / ${plural(b.iterations, 'iteration')} = ${cycles.toFixed(2)} cycles/iter`,
+      prob: prob < 1 ? probText(prob) : '',
+      formula: prob < 1
+        ? `(${lats.join('+')}) = ${total} ${t('cycles')} × ${probText(prob)} ${t('of the iterations')} = ${cycles.toFixed(2)} cycles/iter` +
+          (b.variable_cycles > cycles + 1e-9 ? '\n' + t('With the chains of {v} in the other paths: {c} cycles/iter', { v: b.variable, c: b.variable_cycles.toFixed(2) }) : '')
+        : `(${lats.join('+')}) = ${total} ${t('cycles')} / ${plural(b.iterations, 'iteration')} = ${cycles.toFixed(2)} cycles/iter`,
       cycles:      cycles.toFixed(2),
       cyclesValue: cycles,
       bottleneck:  Boolean(b.bottleneck),

@@ -196,7 +196,7 @@ the last one. Initialize the variables with instructions (`i = 0`) instead of `d
 - **`stride` of a branch that jumps back = S**: the algorithmic operations counted each time it is executed.
   Write 1 in the innermost loop (U if it is unrolled U times) and 0 in the outer ones. Forward branches: 0.
 - `stride` of MEM: 0 (the address comes from the indexes).
-- There is no static analysis of these programs yet.
+- The static analysis is about one innermost loop, with the frequencies of the execution.
 
 Nested loops (`MATRIX-sum`):
 

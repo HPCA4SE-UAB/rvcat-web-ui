@@ -153,7 +153,12 @@ def main():
     process, stride = build(program, processor, N, rep, sets, lats, a.sched, a.speculation)
 
     labels = with_labels(program)
-    analysis = {} if labels else mod._program.get_performance_analysis(json.loads(json.dumps(process)))
+    try:
+        analysis = mod._program.get_performance_analysis(json.loads(json.dumps(process)))   # (labels: an innermost loop)
+    except ValueError as e:
+        if not labels:
+            raise
+        sys.exit(f"{e}")
     if isinstance(analysis, str):
         analysis = json.loads(analysis)
     results = json.loads(mod._scheduler.get_results(json.loads(json.dumps(process)), process["iters"]))
@@ -179,8 +184,11 @@ def main():
             "pattern": (results.get("critical_path") or {}).get("repeating_pattern"),
         },
     }
-    if labels:                       # no static analysis, and cycles per algorithmic operation counted
-        del out["static"], out["loopStride"], out["loopIterations"]
+    if labels:                       # cycles per algorithmic operation counted, not per iteration
+        del out["loopStride"], out["loopIterations"]
+        out["static"] = {"loops": analysis["Loops"], "loop": analysis["Loops"][analysis["Loop"]]["label"],
+                         "operationsPerIter": analysis["OperationsPerIter"], **out["static"],
+                         "mispredictionsPerIter": analysis["MispredictionsPerIter"], "estimatedTime": analysis["EstimatedTime"]}
         for key in ("cyclesPerIter", "iterations"):
             del out["results"][key]
         out["results"]["operations"] = results.get("operations")
@@ -214,7 +222,9 @@ def main():
         s, r = out.get("static"), out["results"]
         if labels:
             per_op = f"{r['cyclesPerAlgOp']:.2f} cycles/alg.op" if r["cyclesPerAlgOp"] is not None else "no cycles/alg.op"
-            print(f"{out['program']} on {out['processor']}, N={N} (program with labels: no static analysis)")
+            print(f"{out['program']} on {out['processor']}, N={N}")
+            print(f"  static, loop {s['loop']}: latency bound {s['latencyBound']:.2f}, throughput bound {s['throughputBound']:.2f}, "
+                  f"min {s['minTime']:.2f} cycles/iter ({s['boundType']}), with mispredictions about {s['estimatedTime']:.2f}")
             print(f"  simulation: {r['cycles']} cycles, {r['instructions']} instructions, "
                   f"{r['operations']} operations, {per_op}, IPC {r['ipc']:.3f}")
         else:

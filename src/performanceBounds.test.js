@@ -87,3 +87,14 @@ describe('latencyBoundRows', () => {
     expect(latencyBoundRows(undefined)).toEqual({ rows: [], hidden: 0 })
   })
 })
+
+describe('chains of a loop with several paths (programs with labels)', () => {
+  it('show the fraction of the iterations, and how the cycles are computed', () => {
+    const list = [{ text: 'p = L[p]', type: 'MEM', oper: 'LOAD' }, { text: 'p = R[p]', type: 'MEM', oper: 'LOAD' }]
+    const chain = (i, probability) => ({ variable: 'p', instructions: [i], latencies: [4], iterations: 1, cycles: 4 * probability,
+                                         probability, variable_cycles: 4, bottleneck: true })
+    const { rows } = latencyBoundRows([chain(0, 0.75), chain(1, 0.25)], list)
+    expect(rows.map(r => [r.prob, r.cycles])).toEqual([['0.75', '3.00'], ['0.25', '1.00']])
+    expect(rows[0].formula).toMatch(/× 0.75 .*= 3.00[^]*4.00 cycles/)
+  })
+})

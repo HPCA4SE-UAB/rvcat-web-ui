@@ -1,6 +1,15 @@
 // Translations: analysis (generated from the review texts; English text = key)
 export default {
-  "The static analysis is for programs of one loop. It is not available yet for programs with labels: use the simulation.": { es: "El análisis estático es para programas de un solo bucle. Todavía no está disponible para los programas con etiquetas: usa la simulación.", ca: "L'anàlisi estàtica és per a programes d'un sol bucle. Encara no està disponible per als programes amb etiquetes: fes servir la simulació." },
+  "There is no analysis: {reason}": { es: "No hay análisis: {reason}", ca: "No hi ha anàlisi: {reason}" },
+  "The analysis is about an innermost loop. The program is executed (with the present N) to know the path of each iteration: the frequency of each instruction and the mispredictions come from there": { es: "El análisis es de un bucle interior. El programa se ejecuta (con la N actual) para saber qué camino sigue cada iteración: de ahí salen la frecuencia de cada instrucción y los fallos de predicción", ca: "L'anàlisi és d'un bucle interior. El programa s'executa (amb la N actual) per saber quin camí segueix cada iteració: d'aquí surten la freqüència de cada instrucció i les errades de predicció" },
+  "Loop analyzed:": { es: "Bucle analizado:", ca: "Bucle analitzat:" },
+  "{n} instructions executed": { es: "{n} instrucciones ejecutadas", ca: "{n} instruccions executades" },
+  "Each instruction and each chain of dependences counts with the fraction of the iterations that execute it. The range gives the bounds of the iterations of each path": { es: "Cada instrucción y cada cadena de dependencias cuenta según la fracción de las iteraciones que la ejecutan. El intervalo da las cotas de las iteraciones de cada camino", ca: "Cada instrucció i cada cadena de dependències compta segons la fracció de les iteracions que l'executen. L'interval dona les cotes de les iteracions de cada camí" },
+  "The iterations follow different paths: latency bound from {a} to {b}, throughput bound from {c} to {d}": { es: "Las iteraciones siguen caminos distintos: cota de latencia de {a} a {b}, cota de throughput de {c} a {d}", ca: "Les iteracions segueixen camins diferents: cota de latència de {a} a {b}, cota de throughput de {c} a {d}" },
+  "mispredicted": { es: "mal predicho", ca: "mal predit" },
+  "Fraction of the iterations with this chain: it counts in that proportion": { es: "Fracción de las iteraciones con esta cadena: cuenta en esa proporción", ca: "Fracció de les iteracions amb aquesta cadena: compta en aquesta proporció" },
+  "of the iterations": { es: "de las iteraciones", ca: "de les iteracions" },
+  "With the chains of {v} in the other paths: {c} cycles/iter": { es: "Con las cadenas de {v} en los otros caminos: {c} cycles/iter", ca: "Amb les cadenes de {v} en els altres camins: {c} cycles/iter" },
   "Drag to move the window": { es: "Arrastra para mover la ventana", ca: "Arrossega per moure la finestra" },
   "Data dependence graph": { es: "Grafo de dependencias de datos", ca: "Graf de dependències de dades" },
   "Show the whole graph": { es: "Mostrar el grafo completo", ca: "Mostra el graf complet" },

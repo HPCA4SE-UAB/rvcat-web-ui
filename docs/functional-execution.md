@@ -155,7 +155,17 @@ In the JSON, an instruction has the optional field `label`; the target of a bran
 - **Program panel.** Labels have their own column. An arrow on the left joins the end of each loop with its start, with a lane and a colour for each level; its button folds the loop into one line. A light box marks each basic block. Pointing at a branch shows its arrow and its target.
 - **Simulation.** Cycles per algorithmic operation, and the operations, instead of cycles per iteration.
 - **Timeline and Cache.** The iteration of each loop. In the Timeline the colour changes with the iteration of the innermost loop.
-- **Static analysis.** Not available yet: it will be about the innermost loop.
+- **Static analysis.** It is about one innermost loop; a list chooses it when there are several (at first, the one that executes more instructions).
+
+### Static analysis of a loop
+
+The program is executed, and the path followed by each whole iteration of the loop is recorded, with its frequency. (An iteration is whole when it goes back to the first instruction or leaves after the last one; the ones that leave from the middle are not counted.)
+
+- **Throughput.** Each instruction counts with the fraction of the iterations that execute it.
+- **Latency.** The chains of dependences of each path are computed. A chain from a variable to itself in one iteration adds its latency in the iterations of its path, so the bound of the variable is Σ (frequency of the path × latency of its chain). Two branches of an `if-else` that update different variables count in part; two branches that update the same one add up. A chain of several iterations counts only when it is in all the paths.
+- **Mispredictions.** The ones of the execution, with the 2-bit counter of each branch, also when the loop ends. The estimate adds mispredictions × (resolution + penalty) to the minimum time. It is an estimate, not a bound: part of that time overlaps with useful work.
+- **Dependence graph.** The one of the loop, with a dashed edge for each possible producer and its probability.
+- **No analysis** when the execution fails, or when no loop does a whole iteration.
 
 ### Example: insertion sort
 
@@ -238,18 +248,19 @@ Done in the simulator (`RVCAT/functional.py`, with `program.py` and `scheduler.p
 - The Timeline shows the values that each instruction reads and writes (status line and Details), and the Cache panel the value of each access and the registers at that step (`src/values.js`); the values of an array are sent when it has at most 1024 elements.
 - The state of the branch predictor (`src/branchPrediction.js`): the Simulation panel shows the first 1024 executions of each branch as a strip (outcome, misprediction, and the 2-bit counter of the one pointed at); the Timeline, the prediction in the D of the branch, and the outcome in its first column and Details (also for the branches with a probability and no measured misprediction rate).
 - Examples (public/program, listed in index.json): `f1-random`, `f1-sorted` (the same values, sorted: the branch is predictable), `BSEARCH-data` (2^N sorted values), `LIST` (a linked list in random order, s = 0+1+...+(N-1)).
-- Not yet: vector instructions, Rep > 1 and the epilogue (they raise an error); the memory trace of the program editor and the static analysis still use the strides.
+- Not yet: vector instructions, Rep > 1 and the epilogue (they raise an error); the memory trace of the program editor still uses the strides, and so does the static analysis of the programs without labels.
 - There is no editor of the data, by decision of the author: programs are written by an AI with the instructions of `.claude/skills/rvcat-lessons/programs.md`, and checked with `src/programFiles.test.js`.
 
 ### Programs with labels (2026-12-16)
 
 - Simulator: labels, the two branches, the iterations of nested loops, the count of operations, and the error of an endless loop with the name of its loop (`tests/test_labels.py`).
+- Static analysis: `load_loop` in `program.py`, with `innermost_loops` and `loop_branches` of `functional.py`.
 - Web: `src/controlFlow.js` (structure, errors, conversion of the first form), `FlowOverlay.vue` (arrows and boxes), and the changes of the Program, Simulation, Timeline and Cache panels and of the program editor (codes E6 and W11, [program-editor-rules.md](program-editor-rules.md)).
 - Programs: all the executable programs of `public/program` use labels. The four examples above were converted (same results, and 0 to 2 cycles more for the instructions that initialize the variables). New ones: `MATRIX-sum` (nested loops), `SORT-insertion` (`while` with two conditions inside a loop), `SEARCH-linear` (a loop with two exits), `IF-else` (unpredictable `if-else`), `SUM-unrolled` (unrolling with a loop for the remaining elements). The first form is still valid for an executable program.
 
 ## 12. Pending steps
 
-1. **Control flow (§7)**: the static analysis of the innermost loop; later, an assistant that inserts a loop or an `if-else`.
+1. **Control flow (§7)**: an assistant that inserts a loop or an `if-else`.
 2. **SIMD (§8)**: vector registers and memory, broadcast, reductions, masks, shuffle and permute with their lane pattern and its help; then the functional comparison of two versions of a program.
 3. **Addresses (§4)**: pointers (`p = &A[i]`, `x = *p`, byte arithmetic), views (aliasing), the size `half`, misaligned accesses.
 4. **Values in the interface (§2)**: done (§11).
