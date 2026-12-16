@@ -200,7 +200,7 @@ contents with parts). All texts can be `{ "en", "es", "ca" }` objects and contai
 |---|---|
 | Lesson format, every card field, locks, completion code, records | `docs/lessons.md` |
 | Program format and coherence rules (strides, lanes, offsets, texts of instructions) | `docs/program-editor-rules.md` |
-| The four published lessons (models of style) | `public/lesson/L0-intro.json` … `L3-prefetch.json` |
+| The published lessons (models of style; L4: programs with labels) | `public/lesson/L0-intro.json` … `L4-branches.json` |
 | Actions of the cards | `src/tutorialActions.js` (`TUTORIAL_ACTIONS`) |
 | Live values | `src/tutorialValues.js` |
 | Hideable parts, lesson validation | `src/lessons.js` (`LESSON_PARTS`, `validateLesson`) |

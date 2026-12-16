@@ -147,7 +147,7 @@
           <!-- Goal: a condition on the results, checked after every simulation -->
           <div v-if="currentStep?.type === 'goal'" class="task-box" id="tutorial-goal">
             <div class="task-row"><b>{{ t('Goal:') }}</b> <code>{{ currentStep.goal }}</code>
-              <span v-if="currentStep.program"> {{ t('with program') }} <b>{{ currentStep.program }}</b></span></div>
+              <span v-if="currentStep.program">&nbsp;{{ t('with program') }} <b>{{ currentStep.program }}</b></span></div>
             <div v-if="(currentStep.allow ?? []).length" class="task-row task-allow">
               {{ t('Allowed now:') }} {{ currentStep.allow.join(', ') }}</div>
             <div v-if="taskState.last" class="task-status" :class="taskState.last.ok ? 'task-ok' : 'task-far'">

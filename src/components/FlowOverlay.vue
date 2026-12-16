@@ -7,6 +7,7 @@
   // .flow-cell (the strip), .label-cell and .text-cell.
   import { t } from '@/i18n'
   import { ref, computed, watch, nextTick, onMounted, onUnmounted } from 'vue'
+  import { FLOW_LANE } from '@/controlFlow'
 
   const props = defineProps({
     flow:    { type: Object, required: true },        // flowOf(...) of controlFlow.js
@@ -17,7 +18,6 @@
   const emit = defineEmits(['toggle'])
 
   const COLORS = ['#1a4fb3', '#e65100', '#2e7d32', '#7b1fa2']
-  const LANE = 15
   const color = (depth) => COLORS[depth % COLORS.length]
 
   const places = ref({ rows: new Map(), left: 0, right: 0, boxLeft: 0, boxRight: 0, height: 0 })
@@ -56,8 +56,8 @@
   const rowPlace = (i) => places.value.rows.get(shownAt.value.get(i)?.index ?? i)
 
   const bracket = (x, from, to, edge) => {
-    const s = to > from ? 5 : -5
-    return `M ${edge} ${from} H ${x + 5} Q ${x} ${from} ${x} ${from + s} V ${to - s} Q ${x} ${to} ${x + 5} ${to} H ${edge - 4}`
+    const s = to > from ? 4 : -4
+    return `M ${edge} ${from} H ${x + 4} Q ${x} ${from} ${x} ${from + s} V ${to - s} Q ${x} ${to} ${x + 4} ${to} H ${edge - 4}`
   }
   const head = (edge, y) => `M ${edge} ${y} l -6 -4 v 8 z`
 
@@ -69,9 +69,9 @@
       const hidden = !row || (row.fold && !folded)                       // (inside another folded loop)
       const a = rowPlace(l.first), b = rowPlace(l.last)
       if (hidden || !a || !b) return null
-      const x = p.left + 9 + l.depth * LANE
+      const x = p.left + 7 + l.depth * FLOW_LANE
       const at = folded ? a.mid : (a.mid + b.mid) / 2
-      return { ...l, folded, x, color: color(l.depth), edge: p.right - 3, y: a.mid + (folded ? 0 : 3), from: b.mid - 3, at,
+      return { ...l, folded, x, color: color(l.depth), edge: p.right - 2, y: a.mid + (folded ? 0 : 3), from: b.mid - 3, at,
                strong: props.pointed === l.last }
     }).filter(Boolean)
   })
@@ -81,7 +81,7 @@
     const r = props.flow.rows[props.pointed], p = places.value
     if (!r || r.to === null || r.to <= r.index || shownAt.value.get(r.index)?.fold) return null
     const a = rowPlace(r.index), b = rowPlace(r.to)
-    return a && b && a !== b ? { d: bracket(p.right - 13, a.mid + 3, b.mid - 3, p.right - 3), head: head(p.right - 3, b.mid - 3) } : null
+    return a && b && a !== b ? { d: bracket(p.right - 11, a.mid + 3, b.mid - 3, p.right - 2), head: head(p.right - 2, b.mid - 3) } : null
   })
 
   const boxes = computed(() => {
@@ -114,7 +114,7 @@
       </g>
     </svg>
     <button v-for="l in loops" :key="'f' + l.first" class="flow-fold" :data-loop="l.first"
-            :style="{ left: `${l.x - 6.5}px`, top: `${l.at - 6.5}px`, color: l.color, borderColor: l.color }"
+            :style="{ left: `${l.x - 5.5}px`, top: `${l.at - 5.5}px`, color: l.color, borderColor: l.color }"
             :title="l.folded ? t('Unfold the loop') : t('Fold the loop (only in this table: the simulation is the same)')"
             @click.stop="emit('toggle', l.first)">{{ l.folded ? '+' : '−' }}</button>
   </div>
@@ -125,7 +125,7 @@
   .flow-arrows { position: absolute; left: 0; top: 0; pointer-events: none; overflow: visible; }
   .flow-box { position: absolute; box-sizing: border-box; border: 1.5px solid #6f8db5; border-radius: 5px; pointer-events: none; }
   .flow-fold {
-    position: absolute; width: 13px; height: 13px; line-height: 10px; padding: 0; box-sizing: border-box; text-align: center;
-    font-family: monospace; font-size: 11px; border: 1px solid; border-radius: 3px; background: white; cursor: pointer;
+    position: absolute; width: 11px; height: 11px; line-height: 8px; padding: 0; box-sizing: border-box; text-align: center;
+    font-family: monospace; font-size: 10px; border: 1px solid; border-radius: 3px; background: white; cursor: pointer;
   }
 </style>

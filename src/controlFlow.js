@@ -27,6 +27,10 @@ export function splitLabel(text) {
 // labels counts them in each loop, and its N is not divided
 export const programStride = (list) => (hasLabels(list) ? 1 : Number(list?.at?.(-1)?.stride) || 1)
 
+// The strip of the arrows in the Program panel: one lane (px) for each level of nesting
+export const FLOW_LANE = 11
+export const flowStripWidth = (loops) => 22 + FLOW_LANE * Math.max(0, ...loops.map(l => l.depth))
+
 // The structure of a program with labels (null without labels):
 //   rows:   [{ index, label, to (index of the target, n: the end), depth (loops around it), block, lead }]
 //           block: number of its basic block; lead: it is the first instruction of it

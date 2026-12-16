@@ -24,7 +24,8 @@
     "L0-intro",
     "L1-locality",
     "L2-cache",
-    "L3-prefetch"
+    "L3-prefetch",
+    "L4-branches"
   ],
   "defaults": {
     "processor": "B4",

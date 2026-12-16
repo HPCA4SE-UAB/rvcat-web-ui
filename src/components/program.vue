@@ -10,7 +10,7 @@
   import { replaceProgram }                                       from '@/resourceFields'
   import { checkDeclarations }                                      from '@/instructionText'
   import { conditionalDepth }                                     from '@/branches'
-  import { flowOf, programStride }                                from '@/controlFlow'
+  import { flowOf, flowStripWidth, programStride }                from '@/controlFlow'
   import FlowOverlay                                              from '@/components/FlowOverlay.vue'
   import { instructionSummary }                                   from '@/instructionSummary'
   import { programDraftFrom }                                         from '@/editDrafts'
@@ -309,7 +309,7 @@
   })
   const instrTable = ref(null)
   const rowPointed = ref(-1)
-  const stripWidth = computed(() => flow.value ? 34 + 15 * Math.max(0, ...flow.value.loops.map(l => l.depth)) : 0)
+  const stripWidth = computed(() => flow.value ? flowStripWidth(flow.value.loops) : 0)
   // (a row of a folded loop: the marks and the part of the critical path of all its instructions)
   const rowHas = (row, test) => {
     for (let i = row.index; i <= (row.fold?.last ?? row.index); i++) if (test(i)) return true
@@ -784,7 +784,7 @@
         <table class="instructions-table" ref="instrTable" :class="{ 'with-labels': flow }">
           <thead>
             <tr>
-              <th v-if="getCriticalPercentage(0) != null" style="width: 100px;" id="critical-header"
+              <th v-if="getCriticalPercentage(0) != null" class="num-col" id="critical-header"
                   :title="activeView === 'timelineComponent'
                     ? t('Percentage of visible critical-path cycles attributed to each instruction')
                     : t('Percentage of the time of the critical path attributed to each instruction (last simulation)')">
@@ -793,7 +793,7 @@
                         @click="simState.timelineShown = null"
                         :title="t('Compact timeline: show again the instructions with at least 5% of the critical path')">auto</button>
               </th>
-              <th v-else style="width: 100px;" :title="t('Instruction Number')">  #    </th>
+              <th v-else class="num-col" :title="t('Instruction Number')">  #    </th>
               <th :colspan="flow ? 3 : 1" style="width: 600px;"> {{ t('Program') }} </th>
               <th class="type-col" v-if="shownView === 0"  style="width: 100px;"> {{ t('Type') }} </th>
               <th class="type-col" v-if="shownView === 0"  style="width: 100px;"> {{ t('Oper') }} </th>
@@ -914,8 +914,9 @@
 <style scoped>
   /* a program with labels: the strip of the arrows, the labels and the texts (aligned at the left) */
   .table-container { position: relative; }
+  .instructions-table th.num-col { width: 1%; min-width: 3em; white-space: nowrap; }
   .instructions-table.with-labels td.flow-cell, .instructions-table.with-labels td.label-cell { border-left: none; border-right: none; }
-  .instructions-table.with-labels td.text-cell { text-align: left; border-left: none; white-space: nowrap; padding-right: 8px; }
+  .instructions-table.with-labels td.text-cell { text-align: left; border-left: none; white-space: nowrap; padding-right: 8px; width: 45%; }
   .instructions-table.with-labels td.label-cell { text-align: left; font-weight: 700; color: #1a4fb3; padding: 0 6px; white-space: nowrap; }
   .instructions-table.with-labels tbody td { padding-top: 2px; padding-bottom: 2px; }
   .instructions-table.with-labels th.type-col { width: auto !important; }
