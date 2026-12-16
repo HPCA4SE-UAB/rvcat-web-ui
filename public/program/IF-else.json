@@ -1,0 +1,250 @@
+{
+  "name": "IF-else",
+  "description": "// lo = hi = 0 before the loop\nfor (int i=0; i<N; i++)\n  if (A[i] < T)\n    lo += A[i];\n  else\n    hi += A[i];",
+  "sourceNote": {
+    "en": "executable: if-else with random values from 0 to 99 and T = 50: the branch of the if is unpredictable",
+    "es": "ejecutable: if-else con valores aleatorios de 0 a 99 y T = 50: el salto del if es impredecible",
+    "ca": "executable: if-else amb valors aleatoris de 0 a 99 i T = 50: el salt de l'if és impredictible"
+  },
+  "compile": "",
+  "N": 200,
+  "vlen": null,
+  "rep": 1,
+  "repIndependent": true,
+  "repStrides": {},
+  "mapWidth": {},
+  "declarations": [
+    {
+      "name": "A",
+      "role": "array",
+      "type": "INT",
+      "size": "word"
+    },
+    {
+      "name": "x",
+      "role": "data",
+      "type": "INT",
+      "size": "word"
+    },
+    {
+      "name": "T",
+      "role": "data",
+      "type": "INT",
+      "size": "word"
+    },
+    {
+      "name": "hi",
+      "role": "data",
+      "type": "INT",
+      "size": "word"
+    },
+    {
+      "name": "lo",
+      "role": "data",
+      "type": "INT",
+      "size": "word"
+    },
+    {
+      "name": "i",
+      "role": "index",
+      "type": "INT",
+      "size": "word"
+    },
+    {
+      "name": "N",
+      "role": "read-only",
+      "type": "INT",
+      "size": "word"
+    },
+    {
+      "name": "c",
+      "role": "condition",
+      "type": "INT",
+      "size": "word"
+    }
+  ],
+  "data": {
+    "seed": 3,
+    "arrays": {
+      "A": {
+        "length": "N",
+        "init": {
+          "kind": "random",
+          "min": 0,
+          "max": 99
+        }
+      }
+    },
+    "registers": {
+      "T": 50,
+      "lo": 0,
+      "hi": 0
+    }
+  },
+  "instruction_list": [
+    {
+      "text": "i = 0",
+      "type": "INT",
+      "oper": "ARITH",
+      "size": "word",
+      "destin": "i",
+      "source1": "",
+      "source2": "",
+      "source3": "",
+      "constant": "0",
+      "stride": 1,
+      "lanes": 1,
+      "cLine": [
+        2
+      ]
+    },
+    {
+      "label": "Loop",
+      "text": "x = A[i]",
+      "type": "MEM",
+      "oper": "LOAD",
+      "size": "word",
+      "destin": "x",
+      "source1": "i",
+      "source2": "A",
+      "source3": "",
+      "constant": "",
+      "stride": 0,
+      "lanes": 1,
+      "cLine": [
+        3
+      ]
+    },
+    {
+      "text": "c = x < T",
+      "type": "INT",
+      "oper": "ARITH",
+      "size": "word",
+      "destin": "c",
+      "source1": "x",
+      "source2": "T",
+      "source3": "",
+      "constant": "",
+      "stride": 1,
+      "lanes": 1,
+      "cLine": [
+        3
+      ]
+    },
+    {
+      "text": "if c go to Less",
+      "type": "BRANCH",
+      "oper": "",
+      "size": "",
+      "destin": "",
+      "source1": "c",
+      "source2": "",
+      "source3": "",
+      "constant": "",
+      "stride": 0,
+      "lanes": 1,
+      "cLine": [
+        3
+      ]
+    },
+    {
+      "text": "hi = hi + x",
+      "type": "INT",
+      "oper": "ARITH",
+      "size": "word",
+      "destin": "hi",
+      "source1": "hi",
+      "source2": "x",
+      "source3": "",
+      "constant": "",
+      "stride": 1,
+      "lanes": 1,
+      "cLine": [
+        6
+      ]
+    },
+    {
+      "text": "go to Next",
+      "type": "BRANCH",
+      "oper": "",
+      "size": "",
+      "destin": "",
+      "source1": "",
+      "source2": "",
+      "source3": "",
+      "constant": "",
+      "stride": 0,
+      "lanes": 1,
+      "cLine": [
+        6
+      ]
+    },
+    {
+      "label": "Less",
+      "text": "lo = lo + x",
+      "type": "INT",
+      "oper": "ARITH",
+      "size": "word",
+      "destin": "lo",
+      "source1": "lo",
+      "source2": "x",
+      "source3": "",
+      "constant": "",
+      "stride": 1,
+      "lanes": 1,
+      "cLine": [
+        4
+      ]
+    },
+    {
+      "label": "Next",
+      "text": "i = i + 1",
+      "type": "INT",
+      "oper": "ARITH",
+      "size": "word",
+      "destin": "i",
+      "source1": "i",
+      "source2": "",
+      "source3": "",
+      "constant": "1",
+      "stride": 1,
+      "lanes": 1,
+      "cLine": [
+        2
+      ]
+    },
+    {
+      "text": "c = i < N",
+      "type": "INT",
+      "oper": "ARITH",
+      "size": "word",
+      "destin": "c",
+      "source1": "i",
+      "source2": "N",
+      "source3": "",
+      "constant": "",
+      "stride": 1,
+      "lanes": 1,
+      "cLine": [
+        2
+      ]
+    },
+    {
+      "text": "if c go to Loop",
+      "type": "BRANCH",
+      "oper": "",
+      "size": "",
+      "destin": "",
+      "source1": "c",
+      "source2": "",
+      "source3": "",
+      "constant": "",
+      "stride": 1,
+      "lanes": 1,
+      "cLine": [
+        2
+      ]
+    }
+  ],
+  "epilogue": []
+}

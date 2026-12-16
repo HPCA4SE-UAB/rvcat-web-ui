@@ -13,7 +13,10 @@
     "BSEARCH-data",
     "LIST",
     "MATRIX-sum",
-    "SORT-insertion"
+    "SORT-insertion",
+    "SEARCH-linear",
+    "IF-else",
+    "SUM-unrolled"
   ],
   "tutorial": [],
   "lesson": [

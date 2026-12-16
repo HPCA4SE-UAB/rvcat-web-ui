@@ -22,7 +22,8 @@ describe('executable programs (functional execution)', () => {
 
   it('the examples are valid and listed', () => {
     const index = JSON.parse(fs.readFileSync('public/index.json', 'utf-8'))
-    for (const name of ['f1-random', 'f1-sorted', 'BSEARCH-data', 'LIST']) {
+    for (const name of ['f1-random', 'f1-sorted', 'BSEARCH-data', 'LIST', 'MATRIX-sum', 'SORT-insertion',
+                        'SEARCH-linear', 'IF-else', 'SUM-unrolled']) {
       expect(index.program).toContain(name)
       expect(validateProgram(program(name))).toEqual([])
       expect(isExecutable(program(name))).toBe(true)

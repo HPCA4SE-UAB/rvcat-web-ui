@@ -117,9 +117,9 @@ is missing in the sources, the result is right and the cycles are wrong, and RVC
 **Stride of MEM.** Elements that the address advances in each iteration.
 - Pattern program: it decides the address: `constant` + k × `stride`. `A[i]` is stride 1, `A[2*i]` is 2,
   a fixed element is 0, backward (`A[N-1-i]`) is −1 with constant "1".
-- Executable program: the real index decides the address, but the static analysis and the hardware
-  prefetcher use the stride. Put the real one (1 for `A[i]`), and **0 if it depends on the data**
-  (`A[j]` with j loaded from memory, `NEXT[p]`).
+- Executable program: the real index decides the address, and the hardware prefetcher learns the stride from
+  the addresses. With labels, write 0. Without labels, the static analysis uses the stride: put the real one
+  (1 for `A[i]`), and **0 if it depends on the data** (`A[j]` with j loaded from memory, `NEXT[p]`).
 
 **Pattern programs only.** `prob` of `if c skip k`: probability (0 to 1) that it is taken. `mispredict`:
 misprediction rate, when it was measured (without it, a 2-bit counter predicts). In an executable
@@ -174,8 +174,8 @@ instructions, `rep`, `epilogue` and masks, see `docs/program-editor-rules.md` in
 
 ## 5. Programs with labels
 
-Use this form for an **executable program** with nested loops, a `while`, `if-else`, `break`, or code before or
-after the loop. A simple `do while` loop can keep the form of §3.
+**Write every executable program in this form**: one loop, nested loops, a `while`, `if-else`, `break`, code before or
+after the loop. (The form of §3 that ends in `if c go back` is also accepted, and it is the only one for pattern programs.)
 
 The program is then a **list of instructions**, not the body of a loop: it starts at the first one and ends after
 the last one. Initialize the variables with instructions (`i = 0`) instead of `data.registers`.
@@ -214,7 +214,7 @@ Lj:     x = A[i][j]
         if c go to Li         S = 0
 ```
 
-`while (i < N && A[i] != key) i++;`: the condition is tested before the body, with two exits.
+`while (i < N && A[i] != key) i++;` (`SEARCH-linear`): the condition is tested before the body, with two exits.
 
 ```text
         i = 0
@@ -227,7 +227,7 @@ Loop:   c = i >= N
         go to Loop            S = 1
 ```
 
-`if (A[i] < T) lo += A[i]; else hi += A[i];` in a loop:
+`if (A[i] < T) lo += A[i]; else hi += A[i];` in a loop (`IF-else`):
 
 ```text
         i = 0
@@ -242,7 +242,7 @@ Next:   i = i + 1
         if c go to Loop       S = 1
 ```
 
-A loop unrolled 4 times (two are shown) and its remainder loop, right for any N:
+A loop unrolled 4 times (two are shown) and its remainder loop, right for any N (`SUM-unrolled`):
 
 ```text
         s = 0
@@ -302,5 +302,8 @@ or, in the repository, copy it to `public/program/` and add its name to `"progra
 | `f1-random`, `f1-sorted` | the same loop and values: an unpredictable and a predictable `if` |
 | `MATRIX-sum` | labels: two nested loops, 2D array |
 | `SORT-insertion` | labels: insertion sort, a `while` with two conditions inside a loop |
+| `SEARCH-linear` | labels: a loop with two exits |
+| `IF-else` | labels: `if-else` with an unpredictable branch |
+| `SUM-unrolled` | labels: unrolling, with a loop for the remaining elements |
 | `BSEARCH-data` | binary search in 2^N sorted values, conditional move, `while` |
 | `Base`, `f1`, `f0-AVX` | pattern programs: scalar, with a conditional branch, vector |

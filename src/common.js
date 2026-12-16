@@ -983,7 +983,8 @@ function getResourceKeys(prefix) {
  * Initialize Programs/Processors/Tutorials resources using data from
  *  distribution files if not already in localStorage
  * ------------------------------------------------------------------ */
-// Distribution tutorials already offered to this user (key outside the 'tutorial.' prefix)
+// Distribution tutorials and programs ("program.NAME") already offered to this user (key outside the
+// 'tutorial.' prefix)
 const DISTRIBUTION_SEEN_KEY = 'tutorialDistributionSeen'
 
 function distributionSeen() {
@@ -997,14 +998,19 @@ function markDistributionSeen(names) {
   localStorage.setItem(DISTRIBUTION_SEEN_KEY, JSON.stringify([...seen]))
 }
 
+const seenName = (prefix, name) => (prefix === 'tutorial' ? name : `${prefix}.${name}`)
+
 // Loads the distribution files that are neither stored nor offered before; returns their names
 export async function addNewDistributionFiles(storagePrefix, distributionFiles, storedKeys) {
   const seen  = distributionSeen()
-  // tutorials stored before this mechanism existed count as already offered
-  storedKeys.forEach(name => seen.add(name))
+  // files stored before this mechanism existed count as already offered, and also the ones deleted by
+  // the user (they have a copy of the distribution)
+  storedKeys.forEach(name => seen.add(seenName(storagePrefix, name)))
+  for (const name of distributionFiles)
+    if (localStorage.getItem(`distribution.${storagePrefix}.${name}`) !== null) seen.add(seenName(storagePrefix, name))
   const added = []
   for (const fileName of distributionFiles) {
-    if (seen.has(fileName)) continue
+    if (seen.has(seenName(storagePrefix, fileName))) continue
     try {
       const response = await fetch(`./${storagePrefix}/${fileName}.json`)
       if (!response.ok) continue
@@ -1016,7 +1022,7 @@ export async function addNewDistributionFiles(storagePrefix, distributionFiles, 
       console.warn(`⚠️ Could not load distribution file ${fileName}:`, error)
     }
   }
-  markDistributionSeen([...seen, ...added])
+  markDistributionSeen([...seen, ...added.map(name => seenName(storagePrefix, name))])
   return added
 }
 
@@ -1118,7 +1124,8 @@ export async function initResource (resourceType, optionsObj, currentKey, availa
         }
         keys = getResourceKeys(`${storagePrefix}.`);
         console.log(`${logPrefix}✅ Loaded ${keys.length} ${resourceType}s from distribution files`);
-        if (resourceType === 'tutorial') markDistributionSeen(distributionFiles)
+        if (resourceType === 'tutorial' || resourceType === 'program')
+          markDistributionSeen(distributionFiles.map(name => seenName(storagePrefix, name)))
       }
     } else {
       console.log(`${logPrefix}✅ Loaded ${keys.length} ${resourceType}s from localStorage`);
@@ -1131,9 +1138,9 @@ export async function initResource (resourceType, optionsObj, currentKey, availa
         const updated = await refreshDistributionFiles(storagePrefix, distributionFiles, keys)
         if (updated.length) console.log(`${logPrefix}🔄 Updated from the distribution:`, updated)
       }
-      if (resourceType === 'tutorial' && Array.isArray(distributionFiles)) {
-        // Tutorials added to the distribution later are offered once, even if the user
-        // already has tutorials (a tutorial deleted by the user is not added again)
+      if ((resourceType === 'tutorial' || resourceType === 'program') && Array.isArray(distributionFiles)) {
+        // Files added to the distribution later are offered once, even if the user already
+        // has others (a file deleted by the user is not added again)
         const added = await addNewDistributionFiles(storagePrefix, distributionFiles, keys)
         if (added.length) {
           keys = getResourceKeys(`${storagePrefix}.`);

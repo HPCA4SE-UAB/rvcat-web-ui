@@ -1,0 +1,466 @@
+{
+  "name": "SUM-unrolled",
+  "description": "int sum(int V[], int N)\n{\n  int s = 0, i = 0;\n  for (; i<N-3; i+=4) {\n    s += V[i];\n    s += V[i+1];\n    s += V[i+2];\n    s += V[i+3];\n  }\n  for (; i<N; i++)\n    s += V[i];\n  return s;\n}",
+  "sourceNote": {
+    "en": "executable: a loop unrolled 4 times and a loop for the remaining elements, for any N; s = 0+1+...+(N-1)",
+    "es": "ejecutable: un bucle desenrollado 4 veces y otro para los elementos que sobran, para cualquier N; s = 0+1+...+(N-1)",
+    "ca": "executable: un bucle desenrotllat 4 vegades i un altre per als elements que sobren, per a qualsevol N; s = 0+1+...+(N-1)"
+  },
+  "compile": "",
+  "N": 103,
+  "vlen": null,
+  "rep": 1,
+  "repIndependent": true,
+  "repStrides": {},
+  "mapWidth": {},
+  "declarations": [
+    {
+      "name": "V",
+      "role": "array",
+      "type": "INT",
+      "size": "word"
+    },
+    {
+      "name": "s",
+      "role": "data",
+      "type": "INT",
+      "size": "word"
+    },
+    {
+      "name": "x0",
+      "role": "data",
+      "type": "INT",
+      "size": "word"
+    },
+    {
+      "name": "x1",
+      "role": "data",
+      "type": "INT",
+      "size": "word"
+    },
+    {
+      "name": "x2",
+      "role": "data",
+      "type": "INT",
+      "size": "word"
+    },
+    {
+      "name": "x3",
+      "role": "data",
+      "type": "INT",
+      "size": "word"
+    },
+    {
+      "name": "i",
+      "role": "index",
+      "type": "INT",
+      "size": "word"
+    },
+    {
+      "name": "n4",
+      "role": "data",
+      "type": "INT",
+      "size": "word"
+    },
+    {
+      "name": "N",
+      "role": "read-only",
+      "type": "INT",
+      "size": "word"
+    },
+    {
+      "name": "c",
+      "role": "condition",
+      "type": "INT",
+      "size": "word"
+    }
+  ],
+  "data": {
+    "seed": 3,
+    "arrays": {
+      "V": {
+        "length": "N",
+        "init": {
+          "kind": "range",
+          "start": 0,
+          "step": 1
+        }
+      }
+    },
+    "registers": {}
+  },
+  "instruction_list": [
+    {
+      "text": "s = 0",
+      "type": "INT",
+      "oper": "ARITH",
+      "size": "word",
+      "destin": "s",
+      "source1": "",
+      "source2": "",
+      "source3": "",
+      "constant": "0",
+      "stride": 1,
+      "lanes": 1,
+      "cLine": [
+        3
+      ]
+    },
+    {
+      "text": "i = 0",
+      "type": "INT",
+      "oper": "ARITH",
+      "size": "word",
+      "destin": "i",
+      "source1": "",
+      "source2": "",
+      "source3": "",
+      "constant": "0",
+      "stride": 1,
+      "lanes": 1,
+      "cLine": [
+        3
+      ]
+    },
+    {
+      "text": "n4 = N - 3",
+      "type": "INT",
+      "oper": "ARITH",
+      "size": "word",
+      "destin": "n4",
+      "source1": "N",
+      "source2": "",
+      "source3": "",
+      "constant": "3",
+      "stride": 1,
+      "lanes": 1,
+      "cLine": [
+        4
+      ]
+    },
+    {
+      "text": "c = i >= n4",
+      "type": "INT",
+      "oper": "ARITH",
+      "size": "word",
+      "destin": "c",
+      "source1": "i",
+      "source2": "n4",
+      "source3": "",
+      "constant": "",
+      "stride": 1,
+      "lanes": 1,
+      "cLine": [
+        4
+      ]
+    },
+    {
+      "text": "if c go to Rest",
+      "type": "BRANCH",
+      "oper": "",
+      "size": "",
+      "destin": "",
+      "source1": "c",
+      "source2": "",
+      "source3": "",
+      "constant": "",
+      "stride": 0,
+      "lanes": 1,
+      "cLine": [
+        4
+      ]
+    },
+    {
+      "label": "L4",
+      "text": "x0 = V[i]",
+      "type": "MEM",
+      "oper": "LOAD",
+      "size": "word",
+      "destin": "x0",
+      "source1": "i",
+      "source2": "V",
+      "source3": "",
+      "constant": "",
+      "stride": 0,
+      "lanes": 1,
+      "cLine": [
+        5
+      ]
+    },
+    {
+      "text": "s = s + x0",
+      "type": "INT",
+      "oper": "ARITH",
+      "size": "word",
+      "destin": "s",
+      "source1": "s",
+      "source2": "x0",
+      "source3": "",
+      "constant": "",
+      "stride": 1,
+      "lanes": 1,
+      "cLine": [
+        5
+      ]
+    },
+    {
+      "text": "x1 = V[i+1]",
+      "type": "MEM",
+      "oper": "LOAD",
+      "size": "word",
+      "destin": "x1",
+      "source1": "i",
+      "source2": "V",
+      "source3": "",
+      "constant": "1",
+      "stride": 0,
+      "lanes": 1,
+      "cLine": [
+        6
+      ]
+    },
+    {
+      "text": "s = s + x1",
+      "type": "INT",
+      "oper": "ARITH",
+      "size": "word",
+      "destin": "s",
+      "source1": "s",
+      "source2": "x1",
+      "source3": "",
+      "constant": "",
+      "stride": 1,
+      "lanes": 1,
+      "cLine": [
+        6
+      ]
+    },
+    {
+      "text": "x2 = V[i+2]",
+      "type": "MEM",
+      "oper": "LOAD",
+      "size": "word",
+      "destin": "x2",
+      "source1": "i",
+      "source2": "V",
+      "source3": "",
+      "constant": "2",
+      "stride": 0,
+      "lanes": 1,
+      "cLine": [
+        7
+      ]
+    },
+    {
+      "text": "s = s + x2",
+      "type": "INT",
+      "oper": "ARITH",
+      "size": "word",
+      "destin": "s",
+      "source1": "s",
+      "source2": "x2",
+      "source3": "",
+      "constant": "",
+      "stride": 1,
+      "lanes": 1,
+      "cLine": [
+        7
+      ]
+    },
+    {
+      "text": "x3 = V[i+3]",
+      "type": "MEM",
+      "oper": "LOAD",
+      "size": "word",
+      "destin": "x3",
+      "source1": "i",
+      "source2": "V",
+      "source3": "",
+      "constant": "3",
+      "stride": 0,
+      "lanes": 1,
+      "cLine": [
+        8
+      ]
+    },
+    {
+      "text": "s = s + x3",
+      "type": "INT",
+      "oper": "ARITH",
+      "size": "word",
+      "destin": "s",
+      "source1": "s",
+      "source2": "x3",
+      "source3": "",
+      "constant": "",
+      "stride": 1,
+      "lanes": 1,
+      "cLine": [
+        8
+      ]
+    },
+    {
+      "text": "i = i + 4",
+      "type": "INT",
+      "oper": "ARITH",
+      "size": "word",
+      "destin": "i",
+      "source1": "i",
+      "source2": "",
+      "source3": "",
+      "constant": "4",
+      "stride": 1,
+      "lanes": 1,
+      "cLine": [
+        4
+      ]
+    },
+    {
+      "text": "c = i < n4",
+      "type": "INT",
+      "oper": "ARITH",
+      "size": "word",
+      "destin": "c",
+      "source1": "i",
+      "source2": "n4",
+      "source3": "",
+      "constant": "",
+      "stride": 1,
+      "lanes": 1,
+      "cLine": [
+        4
+      ]
+    },
+    {
+      "text": "if c go to L4",
+      "type": "BRANCH",
+      "oper": "",
+      "size": "",
+      "destin": "",
+      "source1": "c",
+      "source2": "",
+      "source3": "",
+      "constant": "",
+      "stride": 4,
+      "lanes": 1,
+      "cLine": [
+        4
+      ]
+    },
+    {
+      "label": "Rest",
+      "text": "c = i >= N",
+      "type": "INT",
+      "oper": "ARITH",
+      "size": "word",
+      "destin": "c",
+      "source1": "i",
+      "source2": "N",
+      "source3": "",
+      "constant": "",
+      "stride": 1,
+      "lanes": 1,
+      "cLine": [
+        10
+      ]
+    },
+    {
+      "text": "if c go to end",
+      "type": "BRANCH",
+      "oper": "",
+      "size": "",
+      "destin": "",
+      "source1": "c",
+      "source2": "",
+      "source3": "",
+      "constant": "",
+      "stride": 0,
+      "lanes": 1,
+      "cLine": [
+        10
+      ]
+    },
+    {
+      "label": "L1",
+      "text": "x0 = V[i]",
+      "type": "MEM",
+      "oper": "LOAD",
+      "size": "word",
+      "destin": "x0",
+      "source1": "i",
+      "source2": "V",
+      "source3": "",
+      "constant": "",
+      "stride": 0,
+      "lanes": 1,
+      "cLine": [
+        11
+      ]
+    },
+    {
+      "text": "s = s + x0",
+      "type": "INT",
+      "oper": "ARITH",
+      "size": "word",
+      "destin": "s",
+      "source1": "s",
+      "source2": "x0",
+      "source3": "",
+      "constant": "",
+      "stride": 1,
+      "lanes": 1,
+      "cLine": [
+        11
+      ]
+    },
+    {
+      "text": "i = i + 1",
+      "type": "INT",
+      "oper": "ARITH",
+      "size": "word",
+      "destin": "i",
+      "source1": "i",
+      "source2": "",
+      "source3": "",
+      "constant": "1",
+      "stride": 1,
+      "lanes": 1,
+      "cLine": [
+        10
+      ]
+    },
+    {
+      "text": "c = i < N",
+      "type": "INT",
+      "oper": "ARITH",
+      "size": "word",
+      "destin": "c",
+      "source1": "i",
+      "source2": "N",
+      "source3": "",
+      "constant": "",
+      "stride": 1,
+      "lanes": 1,
+      "cLine": [
+        10
+      ]
+    },
+    {
+      "text": "if c go to L1",
+      "type": "BRANCH",
+      "oper": "",
+      "size": "",
+      "destin": "",
+      "source1": "c",
+      "source2": "",
+      "source3": "",
+      "constant": "",
+      "stride": 1,
+      "lanes": 1,
+      "cLine": [
+        10
+      ]
+    }
+  ],
+  "epilogue": []
+}

@@ -53,6 +53,15 @@ describe('addNewDistributionFiles', () => {
     expect(localStorage.getItem('tutorial.tutorial2')).toBeNull()
   })
 
+  it('adds the new programs, not the ones that the user deleted before', async () => {
+    localStorage.setItem('program.Base', '{}')
+    localStorage.setItem('distribution.program.V1', '{}')    // offered, and deleted by the user
+    expect(await addNewDistributionFiles('program', ['Base', 'V1', 'LIST'], ['Base'])).toEqual(['LIST'])
+    localStorage.removeItem('program.LIST'); localStorage.removeItem('distribution.program.LIST')
+    expect(await addNewDistributionFiles('program', ['Base', 'V1', 'LIST'], ['Base'])).toEqual([])
+    expect(await addNewDistributionFiles('tutorial', ['LIST'], [])).toEqual(['LIST'])     // another kind of file
+  })
+
   it('removes the unmodified copies of files dropped from the distribution, and keeps the others', () => {
     localStorage.setItem('program.f0', 'A');   localStorage.setItem('distribution.program.f0', 'A')   // unmodified
     localStorage.setItem('program.f1', 'B2');  localStorage.setItem('distribution.program.f1', 'B')   // modified by the user

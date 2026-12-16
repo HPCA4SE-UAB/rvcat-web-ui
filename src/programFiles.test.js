@@ -43,15 +43,16 @@ describe('checkProgramFile', () => {
   const list = () => read(join(PUBLIC, 'LIST.json'))
   it('finds a dependence lost in the fields', () => {
     const p = list()
-    p.instruction_list[2].source2 = ''                     // s = s + v, without v
-    expect(checkProgramFile(p).errors.join()).toMatch(/instruction 2 .*reads v/)
+    p.instruction_list[4].source2 = ''                     // s = s + v, without v
+    expect(checkProgramFile(p).errors.join()).toMatch(/instruction 4 .*reads v/)
   })
   it('finds a wrong destination', () => {
     const p = list()
-    p.instruction_list[2].destin = 'v'
+    p.instruction_list[4].destin = 'v'
     expect(checkProgramFile(p).errors.join()).toMatch(/destin is "v"/)
   })
   it('rejects what an executable program cannot have yet', () => {
-    expect(checkProgramFile({ ...list(), rep: 2 }).errors.join()).toMatch(/rep > 1/)
+    expect(checkProgramFile({ ...read(join(ROOT, 'src', 'fixtures', 'LIST-loop.json')), rep: 2 }).errors.join()).toMatch(/rep > 1/)
+    expect(checkProgramFile({ ...list(), rep: 2 }).errors.join()).toMatch(/Rep/)
   })
 })

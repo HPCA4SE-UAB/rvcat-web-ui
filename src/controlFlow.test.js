@@ -12,6 +12,8 @@ import { resultCyclesPerAlgOp, resultInstrPerAlgOp, loopStride } from './algOps'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const file = (name) => JSON.parse(readFileSync(join(ROOT, 'public', 'program', `${name}.json`), 'utf8'))
+// the same programs written as the body of one loop (the first form, still valid)
+const loopFile = (name) => JSON.parse(readFileSync(join(ROOT, 'src', 'fixtures', `${name}-loop.json`), 'utf8'))
 const lines = (...texts) => texts.map(s => {
   const { label, text } = splitLabel(s)
   const g = goTo(text)
@@ -31,7 +33,7 @@ describe('syntax', () => {
   })
   it('knows which programs have labels', () => {
     expect(hasLabels(sort)).toBe(true)
-    expect(hasLabels(file('LIST').instruction_list)).toBe(false)
+    expect(hasLabels(loopFile('LIST').instruction_list)).toBe(false)
   })
 })
 
@@ -117,10 +119,13 @@ describe('texts', () => {
 
 describe('toLabels', () => {
   it('writes a program of one loop with labels', () => {
-    const p = file('f1-random'), list = toLabels(p.instruction_list)
+    const p = loopFile('f1-random'), list = toLabels(p.instruction_list)
     expect(list.at(-1)).toMatchObject({ text: 'if c go to Loop', stride: 1 })
     expect(list[0].label).toBe('Loop')
     expect(list.find(i => i.text === 'if t go to Next')).toBeTruthy()
     expect(validateProgram({ ...p, instruction_list: list })).toEqual([])
+    // the program of the distribution also initializes the index
+    const texts = (l) => l.map(i => [i.label ?? '', i.text])
+    expect(texts(list)).toEqual(texts(file('f1-random').instruction_list).slice(1))
   })
 })

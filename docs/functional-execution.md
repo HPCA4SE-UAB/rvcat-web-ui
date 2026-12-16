@@ -232,6 +232,7 @@ Done in the simulator (`RVCAT/functional.py`, with `program.py` and `scheduler.p
 - The interpreter runs the scalar instructions of the loop body (`loop`, `skip`, `prefetch`, `load`, `store`, `op`) and records a trace (step, iteration, address, taken).
 - The timeline follows the trace: the iterations, the outcome of every branch (also the loop branch) and the addresses come from the execution; the prediction is a 2-bit counter per branch; a misprediction stalls (no wrong path for executable programs).
 - The cache trace uses the addresses of the execution.
+- The hardware prefetcher learns the stride of each LOAD from its addresses: it prefetches when the same stride is seen twice in a row (not from the field `stride`).
 - The results carry `execution` (final registers and arrays, outcomes per branch, iterations) and the errors (`ExecError`) stop the simulation with a message.
 - The web sends `data` and `declarations` (`executionFields` of `src/common.js`) to the simulation, the timeline and the cache trace; the panel Simulation shows the final state (`ExecutionState.vue`: registers, branches taken, first elements of the arrays); an error of the execution is shown as a failed simulation; the program editor keeps `data` (not edited yet) and the unsigned declarations.
 - The Timeline shows the values that each instruction reads and writes (status line and Details), and the Cache panel the value of each access and the registers at that step (`src/values.js`); the values of an array are sent when it has at most 1024 elements.
@@ -244,11 +245,11 @@ Done in the simulator (`RVCAT/functional.py`, with `program.py` and `scheduler.p
 
 - Simulator: labels, the two branches, the iterations of nested loops, the count of operations, and the error of an endless loop with the name of its loop (`tests/test_labels.py`).
 - Web: `src/controlFlow.js` (structure, errors, conversion of the first form), `FlowOverlay.vue` (arrows and boxes), and the changes of the Program, Simulation, Timeline and Cache panels and of the program editor (codes E6 and W11, [program-editor-rules.md](program-editor-rules.md)).
-- Examples: `MATRIX-sum` (nested loops), `SORT-insertion` (`while` with two conditions inside a loop). The four programs above still use the first form.
+- Programs: all the executable programs of `public/program` use labels. The four examples above were converted (same results, and 0 to 2 cycles more for the instructions that initialize the variables). New ones: `MATRIX-sum` (nested loops), `SORT-insertion` (`while` with two conditions inside a loop), `SEARCH-linear` (a loop with two exits), `IF-else` (unpredictable `if-else`), `SUM-unrolled` (unrolling with a loop for the remaining elements). The first form is still valid for an executable program.
 
 ## 12. Pending steps
 
-1. **Control flow (§7)**: convert `f1-random`, `f1-sorted`, `BSEARCH-data` and `LIST` to labels, and write the examples that are missing (a search with two exits, `if-else`, unrolling with a remainder loop); the static analysis of the innermost loop; later, an assistant that inserts a loop or an `if-else`.
+1. **Control flow (§7)**: the static analysis of the innermost loop; later, an assistant that inserts a loop or an `if-else`.
 2. **SIMD (§8)**: vector registers and memory, broadcast, reductions, masks, shuffle and permute with their lane pattern and its help; then the functional comparison of two versions of a program.
 3. **Addresses (§4)**: pointers (`p = &A[i]`, `x = *p`, byte arithmetic), views (aliasing), the size `half`, misaligned accesses.
 4. **Values in the interface (§2)**: done (§11).

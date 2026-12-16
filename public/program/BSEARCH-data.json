@@ -88,6 +88,21 @@
   },
   "instruction_list": [
     {
+      "text": "b = 0",
+      "type": "INT",
+      "oper": "ARITH",
+      "size": "word",
+      "destin": "b",
+      "source1": "",
+      "source2": "",
+      "source3": "",
+      "constant": "0",
+      "stride": 1,
+      "lanes": 1,
+      "cLine": 2
+    },
+    {
+      "label": "Loop",
       "text": "h = n >> 1",
       "type": "INT",
       "oper": "SHIFT",
@@ -97,6 +112,8 @@
       "source2": "",
       "source3": "",
       "constant": "1",
+      "stride": 1,
+      "lanes": 1,
       "cLine": 4
     },
     {
@@ -111,7 +128,6 @@
       "constant": "",
       "stride": 0,
       "lanes": 1,
-      "access": "search",
       "cLine": 5
     },
     {
@@ -124,6 +140,8 @@
       "source2": "key",
       "source3": "",
       "constant": "",
+      "stride": 1,
+      "lanes": 1,
       "cLine": 6
     },
     {
@@ -136,6 +154,8 @@
       "source2": "h",
       "source3": "",
       "constant": "",
+      "stride": 1,
+      "lanes": 1,
       "cLine": 6
     },
     {
@@ -148,6 +168,8 @@
       "source2": "b_new",
       "source3": "b",
       "constant": "",
+      "stride": 1,
+      "lanes": 1,
       "cLine": 6
     },
     {
@@ -160,6 +182,8 @@
       "source2": "h",
       "source3": "",
       "constant": "",
+      "stride": 1,
+      "lanes": 1,
       "cLine": 7
     },
     {
@@ -172,10 +196,12 @@
       "source2": "",
       "source3": "",
       "constant": "1",
+      "stride": 1,
+      "lanes": 1,
       "cLine": 3
     },
     {
-      "text": "if c go back",
+      "text": "if c go to Loop",
       "type": "BRANCH",
       "oper": "",
       "size": "",
@@ -185,6 +211,7 @@
       "source3": "",
       "constant": "",
       "stride": 1,
+      "lanes": 1,
       "cLine": 3
     }
   ],

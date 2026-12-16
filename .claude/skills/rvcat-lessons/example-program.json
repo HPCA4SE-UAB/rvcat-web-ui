@@ -82,14 +82,40 @@
         }
       }
     },
-    "registers": {
-      "s": 0
-    }
+    "registers": {}
   },
   "instruction_list": [
     {
+      "text": "s = 0.0",
+      "type": "FLOAT",
+      "oper": "ADD",
+      "size": "double",
+      "destin": "s",
+      "source1": "",
+      "source2": "",
+      "source3": "",
+      "constant": "0.0",
+      "stride": 1,
+      "lanes": 1,
+      "cLine": 3
+    },
+    {
+      "text": "i = 0",
+      "type": "INT",
+      "oper": "ARITH",
+      "size": "word",
+      "destin": "i",
+      "source1": "",
+      "source2": "",
+      "source3": "",
+      "constant": "0",
+      "stride": 1,
+      "lanes": 1,
+      "cLine": 4
+    },
+    {
+      "label": "Loop",
       "text": "j = B[i]",
-      "cLine": 5,
       "type": "MEM",
       "oper": "LOAD",
       "size": "word",
@@ -98,12 +124,12 @@
       "source2": "B",
       "source3": "",
       "constant": "",
-      "stride": 1,
-      "lanes": 1
+      "stride": 0,
+      "lanes": 1,
+      "cLine": 5
     },
     {
       "text": "x = A[j]",
-      "cLine": 5,
       "type": "MEM",
       "oper": "LOAD",
       "size": "long",
@@ -113,11 +139,11 @@
       "source3": "",
       "constant": "",
       "stride": 0,
-      "lanes": 1
+      "lanes": 1,
+      "cLine": 5
     },
     {
       "text": "s = s + x",
-      "cLine": 5,
       "type": "FLOAT",
       "oper": "ADD",
       "size": "double",
@@ -125,11 +151,13 @@
       "source1": "s",
       "source2": "x",
       "source3": "",
-      "constant": ""
+      "constant": "",
+      "stride": 1,
+      "lanes": 1,
+      "cLine": 5
     },
     {
       "text": "i = i + 1",
-      "cLine": 4,
       "type": "INT",
       "oper": "ARITH",
       "size": "word",
@@ -137,11 +165,13 @@
       "source1": "i",
       "source2": "",
       "source3": "",
-      "constant": "1"
+      "constant": "1",
+      "stride": 1,
+      "lanes": 1,
+      "cLine": 4
     },
     {
       "text": "c = i != N",
-      "cLine": 4,
       "type": "INT",
       "oper": "ARITH",
       "size": "word",
@@ -149,11 +179,13 @@
       "source1": "i",
       "source2": "N",
       "source3": "",
-      "constant": ""
+      "constant": "",
+      "stride": 1,
+      "lanes": 1,
+      "cLine": 4
     },
     {
-      "text": "if c go back",
-      "cLine": 4,
+      "text": "if c go to Loop",
       "type": "BRANCH",
       "oper": "",
       "size": "",
@@ -162,7 +194,9 @@
       "source2": "",
       "source3": "",
       "constant": "",
-      "stride": 1
+      "stride": 1,
+      "lanes": 1,
+      "cLine": 4
     }
   ],
   "epilogue": []

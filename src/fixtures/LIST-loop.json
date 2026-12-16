@@ -1,0 +1,141 @@
+{
+  "name": "LIST",
+  "description": "struct node { int next; int value; };\n   // next: index of the next node\nint sum ( int NEXT[], int V[] ) {\n  int p = 0, s = 0;\n  do {\n    p = NEXT[p];\n    s += V[p];\n  } while ( p != 0 );\n  return s;\n}",
+  "sourceNote": {
+    "en": "executable: a linked list in random order (a single cycle through the N nodes); s = 0+1+...+(N-1)",
+    "es": "ejecutable: una lista enlazada en orden aleatorio (un solo ciclo por los N nodos); s = 0+1+...+(N-1)",
+    "ca": "executable: una llista enllaçada en ordre aleatori (un sol cicle pels N nodes); s = 0+1+...+(N-1)"
+  },
+  "compile": "",
+  "N": null,
+  "vlen": null,
+  "rep": 1,
+  "repIndependent": true,
+  "repStrides": {},
+  "mapWidth": {},
+  "declarations": [
+    {
+      "name": "NEXT",
+      "role": "array",
+      "type": "INT",
+      "size": "word"
+    },
+    {
+      "name": "V",
+      "role": "array",
+      "type": "INT",
+      "size": "word"
+    },
+    {
+      "name": "p",
+      "role": "index",
+      "type": "INT",
+      "size": "word"
+    },
+    {
+      "name": "v",
+      "role": "data",
+      "type": "INT",
+      "size": "word"
+    },
+    {
+      "name": "s",
+      "role": "data",
+      "type": "INT",
+      "size": "word"
+    },
+    {
+      "name": "c",
+      "role": "condition",
+      "type": "INT",
+      "size": "word"
+    }
+  ],
+  "data": {
+    "seed": 7,
+    "arrays": {
+      "NEXT": {
+        "length": "N",
+        "init": {
+          "kind": "permutation"
+        }
+      },
+      "V": {
+        "length": "N",
+        "init": {
+          "kind": "range",
+          "start": 0,
+          "step": 1
+        }
+      }
+    }
+  },
+  "instruction_list": [
+    {
+      "text": "p = NEXT[p]",
+      "type": "MEM",
+      "oper": "LOAD",
+      "size": "word",
+      "destin": "p",
+      "source1": "p",
+      "source2": "NEXT",
+      "source3": "",
+      "constant": "",
+      "stride": 0,
+      "lanes": 1
+    },
+    {
+      "text": "v = V[p]",
+      "type": "MEM",
+      "oper": "LOAD",
+      "size": "word",
+      "destin": "v",
+      "source1": "p",
+      "source2": "V",
+      "source3": "",
+      "constant": "",
+      "stride": 0,
+      "lanes": 1
+    },
+    {
+      "text": "s = s + v",
+      "type": "INT",
+      "oper": "ARITH",
+      "size": "word",
+      "destin": "s",
+      "source1": "s",
+      "source2": "v",
+      "source3": "",
+      "constant": "",
+      "stride": 1,
+      "lanes": 1
+    },
+    {
+      "text": "c = p != 0",
+      "type": "INT",
+      "oper": "ARITH",
+      "size": "word",
+      "destin": "c",
+      "source1": "p",
+      "source2": "",
+      "source3": "",
+      "constant": "0",
+      "stride": 1,
+      "lanes": 1
+    },
+    {
+      "text": "if c go back",
+      "type": "BRANCH",
+      "oper": "",
+      "size": "",
+      "destin": "",
+      "source1": "c",
+      "source2": "",
+      "source3": "",
+      "constant": "",
+      "stride": 1,
+      "lanes": 1
+    }
+  ],
+  "epilogue": []
+}

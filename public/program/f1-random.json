@@ -97,6 +97,21 @@
   },
   "instruction_list": [
     {
+      "text": "x = 0",
+      "type": "INT",
+      "oper": "ARITH",
+      "size": "word",
+      "destin": "x",
+      "source1": "",
+      "source2": "",
+      "source3": "",
+      "constant": "0",
+      "stride": 1,
+      "lanes": 1,
+      "cLine": 4
+    },
+    {
+      "label": "Loop",
       "text": "a = A[x]",
       "type": "MEM",
       "oper": "LOAD",
@@ -106,8 +121,9 @@
       "source2": "A",
       "source3": "",
       "constant": "",
-      "stride": 1,
-      "lanes": 1
+      "stride": 0,
+      "lanes": 1,
+      "cLine": 5
     },
     {
       "text": "b = B[x]",
@@ -119,8 +135,9 @@
       "source2": "B",
       "source3": "",
       "constant": "",
-      "stride": 1,
-      "lanes": 1
+      "stride": 0,
+      "lanes": 1,
+      "cLine": 5
     },
     {
       "text": "t = a >= b",
@@ -133,10 +150,11 @@
       "source3": "",
       "constant": "",
       "stride": 1,
-      "lanes": 1
+      "lanes": 1,
+      "cLine": 5
     },
     {
-      "text": "if t skip 1",
+      "text": "if t go to Next",
       "type": "BRANCH",
       "oper": "",
       "size": "",
@@ -144,11 +162,10 @@
       "source1": "t",
       "source2": "",
       "source3": "",
-      "constant": "1",
-      "stride": 1,
+      "constant": "",
+      "stride": 0,
       "lanes": 1,
-      "prob": 0.5,
-      "mispredict": 0.299
+      "cLine": 5
     },
     {
       "text": "C[x] = a",
@@ -160,10 +177,12 @@
       "source2": "C",
       "source3": "x",
       "constant": "",
-      "stride": 1,
-      "lanes": 1
+      "stride": 0,
+      "lanes": 1,
+      "cLine": 6
     },
     {
+      "label": "Next",
       "text": "x = x + 1",
       "type": "INT",
       "oper": "ARITH",
@@ -174,7 +193,8 @@
       "source3": "",
       "constant": "1",
       "stride": 1,
-      "lanes": 1
+      "lanes": 1,
+      "cLine": 4
     },
     {
       "text": "c = x != X",
@@ -187,10 +207,11 @@
       "source3": "",
       "constant": "",
       "stride": 1,
-      "lanes": 1
+      "lanes": 1,
+      "cLine": 4
     },
     {
-      "text": "if c go back",
+      "text": "if c go to Loop",
       "type": "BRANCH",
       "oper": "",
       "size": "",
@@ -200,7 +221,8 @@
       "source3": "",
       "constant": "",
       "stride": 1,
-      "lanes": 1
+      "lanes": 1,
+      "cLine": 4
     }
   ],
   "epilogue": []

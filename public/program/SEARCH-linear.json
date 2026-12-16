@@ -1,0 +1,202 @@
+{
+  "name": "SEARCH-linear",
+  "description": "int search(int A[], int N, int key)\n{\n  int i = 0;\n  while (i < N && A[i] != key)\n    i++;\n  return i;\n}",
+  "sourceNote": {
+    "en": "executable: a loop with two exits; A[i] = i and key = N-20, so it ends with i = N-20 (N from 20)",
+    "es": "ejecutable: un bucle con dos salidas; A[i] = i y key = N-20, así que acaba con i = N-20 (N desde 20)",
+    "ca": "executable: un bucle amb dues sortides; A[i] = i i key = N-20, així que acaba amb i = N-20 (N des de 20)"
+  },
+  "compile": "",
+  "N": 100,
+  "vlen": null,
+  "rep": 1,
+  "repIndependent": true,
+  "repStrides": {},
+  "mapWidth": {},
+  "declarations": [
+    {
+      "name": "A",
+      "role": "array",
+      "type": "INT",
+      "size": "word"
+    },
+    {
+      "name": "x",
+      "role": "data",
+      "type": "INT",
+      "size": "word"
+    },
+    {
+      "name": "key",
+      "role": "data",
+      "type": "INT",
+      "size": "word"
+    },
+    {
+      "name": "i",
+      "role": "index",
+      "type": "INT",
+      "size": "word"
+    },
+    {
+      "name": "N",
+      "role": "read-only",
+      "type": "INT",
+      "size": "word"
+    },
+    {
+      "name": "c",
+      "role": "condition",
+      "type": "INT",
+      "size": "word"
+    }
+  ],
+  "data": {
+    "seed": 3,
+    "arrays": {
+      "A": {
+        "length": "N",
+        "init": {
+          "kind": "range",
+          "start": 0,
+          "step": 1
+        }
+      }
+    },
+    "registers": {
+      "key": "N-20"
+    }
+  },
+  "instruction_list": [
+    {
+      "text": "i = 0",
+      "type": "INT",
+      "oper": "ARITH",
+      "size": "word",
+      "destin": "i",
+      "source1": "",
+      "source2": "",
+      "source3": "",
+      "constant": "0",
+      "stride": 1,
+      "lanes": 1,
+      "cLine": [
+        3
+      ]
+    },
+    {
+      "label": "Loop",
+      "text": "c = i >= N",
+      "type": "INT",
+      "oper": "ARITH",
+      "size": "word",
+      "destin": "c",
+      "source1": "i",
+      "source2": "N",
+      "source3": "",
+      "constant": "",
+      "stride": 1,
+      "lanes": 1,
+      "cLine": [
+        4
+      ]
+    },
+    {
+      "text": "if c go to end",
+      "type": "BRANCH",
+      "oper": "",
+      "size": "",
+      "destin": "",
+      "source1": "c",
+      "source2": "",
+      "source3": "",
+      "constant": "",
+      "stride": 0,
+      "lanes": 1,
+      "cLine": [
+        4
+      ]
+    },
+    {
+      "text": "x = A[i]",
+      "type": "MEM",
+      "oper": "LOAD",
+      "size": "word",
+      "destin": "x",
+      "source1": "i",
+      "source2": "A",
+      "source3": "",
+      "constant": "",
+      "stride": 0,
+      "lanes": 1,
+      "cLine": [
+        4
+      ]
+    },
+    {
+      "text": "c = x == key",
+      "type": "INT",
+      "oper": "ARITH",
+      "size": "word",
+      "destin": "c",
+      "source1": "x",
+      "source2": "key",
+      "source3": "",
+      "constant": "",
+      "stride": 1,
+      "lanes": 1,
+      "cLine": [
+        4
+      ]
+    },
+    {
+      "text": "if c go to end",
+      "type": "BRANCH",
+      "oper": "",
+      "size": "",
+      "destin": "",
+      "source1": "c",
+      "source2": "",
+      "source3": "",
+      "constant": "",
+      "stride": 0,
+      "lanes": 1,
+      "cLine": [
+        4
+      ]
+    },
+    {
+      "text": "i = i + 1",
+      "type": "INT",
+      "oper": "ARITH",
+      "size": "word",
+      "destin": "i",
+      "source1": "i",
+      "source2": "",
+      "source3": "",
+      "constant": "1",
+      "stride": 1,
+      "lanes": 1,
+      "cLine": [
+        5
+      ]
+    },
+    {
+      "text": "go to Loop",
+      "type": "BRANCH",
+      "oper": "",
+      "size": "",
+      "destin": "",
+      "source1": "",
+      "source2": "",
+      "source3": "",
+      "constant": "",
+      "stride": 1,
+      "lanes": 1,
+      "cLine": [
+        4
+      ]
+    }
+  ],
+  "epilogue": []
+}

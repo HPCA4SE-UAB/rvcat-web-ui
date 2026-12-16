@@ -72,6 +72,35 @@
   },
   "instruction_list": [
     {
+      "text": "p = 0",
+      "type": "INT",
+      "oper": "ARITH",
+      "size": "word",
+      "destin": "p",
+      "source1": "",
+      "source2": "",
+      "source3": "",
+      "constant": "0",
+      "stride": 1,
+      "lanes": 1,
+      "cLine": 4
+    },
+    {
+      "text": "s = 0",
+      "type": "INT",
+      "oper": "ARITH",
+      "size": "word",
+      "destin": "s",
+      "source1": "",
+      "source2": "",
+      "source3": "",
+      "constant": "0",
+      "stride": 1,
+      "lanes": 1,
+      "cLine": 4
+    },
+    {
+      "label": "Loop",
       "text": "p = NEXT[p]",
       "type": "MEM",
       "oper": "LOAD",
@@ -82,7 +111,8 @@
       "source3": "",
       "constant": "",
       "stride": 0,
-      "lanes": 1
+      "lanes": 1,
+      "cLine": 6
     },
     {
       "text": "v = V[p]",
@@ -95,7 +125,8 @@
       "source3": "",
       "constant": "",
       "stride": 0,
-      "lanes": 1
+      "lanes": 1,
+      "cLine": 7
     },
     {
       "text": "s = s + v",
@@ -108,7 +139,8 @@
       "source3": "",
       "constant": "",
       "stride": 1,
-      "lanes": 1
+      "lanes": 1,
+      "cLine": 7
     },
     {
       "text": "c = p != 0",
@@ -121,10 +153,11 @@
       "source3": "",
       "constant": "0",
       "stride": 1,
-      "lanes": 1
+      "lanes": 1,
+      "cLine": 8
     },
     {
-      "text": "if c go back",
+      "text": "if c go to Loop",
       "type": "BRANCH",
       "oper": "",
       "size": "",
@@ -134,7 +167,8 @@
       "source3": "",
       "constant": "",
       "stride": 1,
-      "lanes": 1
+      "lanes": 1,
+      "cLine": 8
     }
   ],
   "epilogue": []
