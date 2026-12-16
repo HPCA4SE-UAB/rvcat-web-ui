@@ -6,11 +6,11 @@
     "ca": "Lliçó 4: endevinar el camí, el cost dels salts"
   },
   "description": {
-    "en": "<p>A loop with an if, with its data in order and in disorder: how the processor guesses the branches, what a wrong guess costs, and when a conditional move is better than a branch.</p>",
+    "en": "<p>A loop with an if, with its data in order and shuffled: how the processor guesses the branches, what a wrong guess costs, and when a conditional move is better than a branch.</p>",
     "es": "<p>Un bucle con un if, con sus datos en orden y en desorden: cómo adivina el procesador los saltos, cuánto cuesta equivocarse, y cuándo es mejor un movimiento condicional que un salto.</p>",
     "ca": "<p>Un bucle amb un if, amb les seves dades en ordre i en desordre: com endevina el processador els salts, quant costa equivocar-se, i quan és millor un moviment condicional que un salt.</p>"
   },
-  "version": 1,
+  "version": 2,
   "programs": [
     {
       "name": "IF-sorted",
@@ -4568,7 +4568,7 @@
         "answerMode": "numbers",
         "answers": [],
         "questionText": {
-          "en": "<p>Simulate the program IF-sorted with N = 1000 elements (<b>Run Simulation</b>).</p><p><b>Cycles/Alg Oper</b> gives the cycles for each element of A. How many are there? And how many branches were <b>mispredicted</b>, of the 2000 that the program executes?</p>",
+          "en": "<p>Simulate the program IF-sorted with N = 1000 elements (<b>Run Simulation</b>).</p><p><b>Cycles/Alg Oper</b> gives the clock cycles per element of A. How many are they? And how many branches were <b>mispredicted</b>, of the 2000 that the program executes?</p>",
           "es": "<p>Simula el programa IF-sorted con N = 1000 elementos (<b>Simular</b>).</p><p><b>Cycles/Alg Oper</b> da los ciclos por cada elemento de A. ¿Cuántos son? ¿Y cuántos saltos se predijeron mal, de los 2000 que ejecuta el programa?</p>",
           "ca": "<p>Simula el programa IF-sorted amb N = 1000 elements (<b>Simula</b>).</p><p><b>Cycles/Alg Oper</b> dona els cicles per cada element d'A. Quants són? I quants salts es van predir malament, dels 2000 que executa el programa?</p>"
         },
@@ -4611,7 +4611,7 @@
               "ca": "salts"
             },
             "correct": {
-              "en": "Correct: only 4 of 2000. The processor guesses almost always right.",
+              "en": "Correct: only 4 of 2000. The processor almost always guesses right.",
               "es": "Correcto: solo 4 de 2000. El procesador acierta casi siempre.",
               "ca": "Correcte: només 4 de 2000. El processador l'encerta gairebé sempre."
             },
@@ -4665,7 +4665,7 @@
         "position": "left",
         "wWidth": 460,
         "title": {
-          "en": "The same data, in disorder",
+          "en": "The same data, shuffled",
           "es": "Los mismos datos, desordenados",
           "ca": "Les mateixes dades, desordenades"
         },
@@ -4682,7 +4682,7 @@
         },
         "tolerance": 1.5,
         "predictGood": {
-          "en": "Very good: you expected the branches to be expensive. Now let us see why.",
+          "en": "Very good: you expected the branches to be expensive. Now let us see why they are.",
           "es": "Muy bien: esperabas que los saltos salieran caros. Veamos ahora por qué.",
           "ca": "Molt bé: esperaves que els salts sortissin cars. Vegem ara per què."
         },
@@ -4692,7 +4692,7 @@
           "ca": "Sorprenent? Les instruccions i el resultat són els mateixos. El que ha canviat és a la targeta següent."
         },
         "resultDescription": {
-          "en": "<p>It takes <b>{{cyclesPerAlgOp}}</b> cycles per element: 4 times more, for the same work.</p>",
+          "en": "<p>It takes <b>{{cyclesPerAlgOp}}</b> cycles per element: 4 times as many, for the same work.</p>",
           "es": "<p>Tarda <b>{{cyclesPerAlgOp}}</b> ciclos por elemento: 4 veces más, por el mismo trabajo.</p>",
           "ca": "<p>Triga <b>{{cyclesPerAlgOp}}</b> cicles per element: 4 vegades més, per la mateixa feina.</p>"
         },
@@ -4729,9 +4729,9 @@
         "wWidth": 480,
         "selector": "#execution-branches",
         "description": {
-          "en": "<p>The Simulation panel shows each execution of each branch, in order: a dark box is a <b>taken</b> branch, a light one is <b>not taken</b>, and an orange mark below is a <b>misprediction</b>. Point at a box to see its details.</p><p>&bull; The branch of the loop, <b>if c go to Loop</b>, is always taken until the end: 1 misprediction.<br>&bull; The branch of the if, <b>if c go to Next</b>, changes at random with the data: 472 mispredictions in 1000 executions. It is like guessing the toss of a coin.</p><p>The guess comes from a small <b>counter from 0 to 3</b> that each branch has (a <b>2-bit counter</b>): it goes up by 1 when the branch is taken, and down by 1 when it is not. With 2 or 3, the processor predicts taken; with 0 or 1, not taken.</p>",
+          "en": "<p>The Simulation panel shows each execution of each branch, in order: a dark box is a <b>taken</b> branch, a light one is <b>not taken</b>, and an orange mark below is a <b>misprediction</b>. Point at a box to see its details.</p><p>&bull; The branch of the loop, <b>if c go to Loop</b>, is always taken until the end: 1 misprediction.<br>&bull; The branch of the if, <b>if c go to Next</b>, changes at random with the data: 472 mispredictions in 1000 executions. It is like guessing the result of a coin toss.</p><p>The guess comes from a small <b>counter from 0 to 3</b> that each branch has (a <b>2-bit counter</b>): it goes up by 1 when the branch is taken, and down by 1 when it is not. With 2 or 3, the processor predicts taken; with 0 or 1, not taken.</p>",
           "es": "<p>El panel de simulación muestra cada ejecución de cada salto, en orden: una casilla oscura es un salto <b>tomado</b>, una clara es <b>no tomado</b>, y una marca naranja debajo es una <b>predicción errónea</b>. Señala una casilla para ver sus detalles.</p><p>&bull; El salto del bucle, <b>if c go to Loop</b>, se toma siempre hasta el final: 1 predicción errónea.<br>&bull; El salto del if, <b>if c go to Next</b>, cambia al azar con los datos: 472 predicciones erróneas en 1000 ejecuciones. Es como adivinar una moneda lanzada al aire.</p><p>La predicción sale de un pequeño <b>contador de 0 a 3</b> que tiene cada salto (un <b>contador de 2 bits</b>): sube 1 cuando el salto se toma, y baja 1 cuando no. Con 2 o 3, el procesador predice tomado; con 0 o 1, no tomado.</p>",
-          "ca": "<p>El panell de simulació mostra cada execució de cada salt, en ordre: una casella fosca és un salt <b>pres</b>, una de clara és <b>no pres</b>, i una marca taronja a sota és una <b>predicció errònia</b>. Assenyala una casella per veure'n els detalls.</p><p>&bull; El salt del bucle, <b>if c go to Loop</b>, es pren sempre fins al final: 1 predicció errònia.<br>&bull; El salt de l'if, <b>if c go to Next</b>, canvia a l'atzar amb les dades: 472 prediccions errònies en 1000 execucions. És com endevinar una moneda llançada a l'aire.</p><p>La predicció surt d'un petit <b>comptador de 0 a 3</b> que té cada salt (un <b>comptador de 2 bits</b>): puja 1 quan el salt es pren, i baixa 1 quan no. Amb 2 o 3, el processador prediu pres; amb 0 o 1, no pres.</p>"
+          "ca": "<p>El panell de simulació mostra cada execució de cada salt, en ordre: una casella fosca és un salt <b>pres</b>, una de clara és <b>no pres</b>, i una marca taronja a sota és una <b>predicció errònia</b>. Assenyala una casella per veure'n els detalls.</p><p>&bull; El salt del bucle, <b>if c go to Loop</b>, es pren sempre fins al final: 1 predicció errònia.<br>&bull; El salt de l'if, <b>if c go to Next</b>, canvia a l'atzar amb les dades: 472 prediccions errònies en 1000 execucions. És com endevinar el resultat de llançar una moneda a l'aire.</p><p>La predicció surt d'un petit <b>comptador de 0 a 3</b> que té cada salt (un <b>comptador de 2 bits</b>): puja 1 quan el salt es pren, i baixa 1 quan no. Amb 2 o 3, el processador prediu pres; amb 0 o 1, no pres.</p>"
         },
         "actions": [
           "revertProcessor",
@@ -4854,26 +4854,26 @@
           },
           {
             "text": {
-              "en": "1 at the beginning, and 2 when the values pass from below T to above T",
+              "en": "1 at the beginning, and 2 when the values go from below T to above T",
               "es": "1 al principio, y 2 cuando los valores pasan de estar por debajo de T a estar por encima",
               "ca": "1 al principi, i 2 quan els valors passen d'estar per sota de T a estar per sobre"
             },
             "isCorrect": true,
             "explanation": {
-              "en": "Yes: the counter starts at 1 (not taken), and the first branch is taken. At the change it is at 3: it needs two wrong guesses to go down to 1.",
+              "en": "Yes: the counter starts at 1 (not taken), and the first branch is taken. When the outcome changes, the counter is at 3: it needs two wrong guesses to go down to 1.",
               "es": "Sí: el contador empieza en 1 (no tomado), y el primer salto se toma. En el cambio vale 3: necesita equivocarse dos veces para bajar a 1.",
-              "ca": "Sí: el comptador comença a 1 (no pres), i el primer salt es pren. En el canvi val 3: necessita equivocar-se dues vegades per baixar a 1."
+              "ca": "Sí: el comptador comença a 1 (no pres), i el primer salt es pren. Quan el resultat canvia, el comptador val 3: ha de fallar dues vegades per baixar a 1."
             }
           },
           {
             "text": {
               "en": "The first 3: the counter needs to learn",
               "es": "Las 3 primeras: el contador necesita aprender",
-              "ca": "Les 3 primeres: el comptador necessita aprendre"
+              "ca": "Les 3 primeres: el comptador ha d'aprendre"
             },
             "isCorrect": false,
             "explanation": {
-              "en": "No: at the beginning one is enough: the counter passes from 1 to 2, and it already predicts taken.",
+              "en": "No: at the beginning one is enough: the counter goes from 1 to 2, and from then on it predicts taken.",
               "es": "No: al principio basta con una: el contador pasa de 1 a 2, y ya predice tomado.",
               "ca": "No: al principi n'hi ha prou amb una: el comptador passa d'1 a 2, i ja prediu pres."
             }
@@ -4927,9 +4927,9 @@
         },
         "answerMode": "single",
         "questionText": {
-          "en": "<p>The program <b>IF-T90</b> is IF-random with T = 90 instead of 50: the data are still in random order, but now about 9 of 10 branches of the if are taken. With T = 50 it took 8.44 cycles per element.</p><p>What do you expect with T = 90? Answer first, and then simulate to check it.</p>",
+          "en": "<p>The program <b>IF-T90</b> is IF-random with T = 90 instead of 50: the data are still in random order, but now the branch of the if is taken about 9 times out of 10. With T = 50 it took 8.44 cycles per element.</p><p>What do you expect with T = 90? Answer first, and then simulate to check it.</p>",
           "es": "<p>El programa <b>IF-T90</b> es IF-random con T = 90 en lugar de 50: los datos siguen en orden aleatorio, pero ahora se toman unos 9 de cada 10 saltos del if. Con T = 50 tardaba 8,44 ciclos por elemento.</p><p>¿Qué esperas con T = 90? Responde primero, y después simula para comprobarlo.</p>",
-          "ca": "<p>El programa <b>IF-T90</b> és IF-random amb T = 90 en lloc de 50: les dades continuen en ordre aleatori, però ara es prenen uns 9 de cada 10 salts de l'if. Amb T = 50 trigava 8,44 cicles per element.</p><p>Què esperes amb T = 90? Respon primer, i després simula per comprovar-ho.</p>"
+          "ca": "<p>El programa <b>IF-T90</b> és IF-random amb T = 90 en lloc de 50: les dades continuen en ordre aleatori, però ara el salt de l'if es pren unes 9 de cada 10 vegades. Amb T = 50 trigava 8,44 cicles per element.</p><p>Què esperes amb T = 90? Respon primer, i després simula per comprovar-ho.</p>"
         },
         "answers": [
           {
@@ -4940,7 +4940,7 @@
             },
             "isCorrect": false,
             "explanation": {
-              "en": "No: the data are random, but the branch is not a coin any more: always saying \"taken\" is right 9 times of 10.",
+              "en": "No: the data are random, but the branch is no longer a coin toss: always saying \"taken\" is right 9 times out of 10.",
               "es": "No: los datos son aleatorios, pero el salto ya no es una moneda: decir siempre «tomado» acierta 9 de cada 10 veces.",
               "ca": "No: les dades són aleatòries, però el salt ja no és una moneda: dir sempre «pres» encerta 9 de cada 10 vegades."
             }
@@ -4953,7 +4953,7 @@
             },
             "isCorrect": false,
             "explanation": {
-              "en": "No: here a taken branch that is guessed right costs the same as one not taken. What costs is the wrong guess.",
+              "en": "No: here a taken branch that is guessed right costs the same as one that is not taken. What is expensive is a wrong guess.",
               "es": "No: aquí un salto tomado y bien predicho cuesta lo mismo que uno no tomado. Lo que cuesta es equivocarse.",
               "ca": "No: aquí un salt pres i ben predit costa el mateix que un de no pres. El que costa és equivocar-se."
             }
@@ -4974,7 +4974,7 @@
         ],
         "help": {
           "hint": {
-            "en": "The counter predicts the most frequent outcome of the last executions. How many times will it fail with 9 T of every 10?",
+            "en": "The counter predicts the most frequent outcome of the last executions. How often will it fail with 9 T out of every 10?",
             "es": "El contador predice el resultado más frecuente de las últimas ejecuciones. ¿Cuántas veces fallará con 9 T de cada 10?",
             "ca": "El comptador prediu el resultat més freqüent de les últimes execucions. Quantes vegades fallarà amb 9 T de cada 10?"
           },
@@ -5020,9 +5020,9 @@
         "wWidth": 680,
         "style": "takeaway",
         "description": {
-          "en": "<p>The same instructions with the same values took <b>2.05</b> cycles per element in order, and <b>8.44</b> in disorder. The cost is not in the branch: <b>it is in not being able to guess it</b>.</p><p>&bull; A branch that repeats its outcome (the one of a long loop, or data in order) is almost free.<br>&bull; A branch that depends on random data fails more, the closer its two outcomes are to 50 %.</p><p>The predictor of a real processor is much better than a 2-bit counter: it remembers the last outcomes and learns <b>patterns</b>, such as T N T N, where this counter can fail always. But nobody can learn random data.</p>",
+          "en": "<p>The same instructions with the same values took <b>2.05</b> cycles per element in order, and <b>8.44</b> in random order. The cost is not in the branch itself: <b>it is in not being able to guess it</b>.</p><p>&bull; A branch that repeats its outcome (the one of a long loop, or data in order) is almost free.<br>&bull; A branch that depends on random data fails more often the closer its two outcomes are to 50 %.</p><p>The predictor of a real processor is much better than a 2-bit counter: it remembers the last outcomes and learns <b>patterns</b>, such as T N T N, where this counter may fail every time. But nobody can learn random data.</p>",
           "es": "<p>Las mismas instrucciones con los mismos valores tardaban <b>2,05</b> ciclos por elemento en orden, y <b>8,44</b> en desorden. El coste no está en el salto: <b>está en no poder adivinarlo</b>.</p><p>&bull; Un salto que repite su resultado (el de un bucle largo, o con los datos en orden) es casi gratis.<br>&bull; Un salto que depende de datos aleatorios falla más cuanto más cerca del 50 % están sus dos resultados.</p><p>El predictor de un procesador real es mucho mejor que un contador de 2 bits: recuerda los últimos resultados y aprende <b>patrones</b>, como T N T N, en el que este contador puede fallar siempre. Pero nadie puede aprender datos aleatorios.</p>",
-          "ca": "<p>Les mateixes instruccions amb els mateixos valors trigaven <b>2,05</b> cicles per element en ordre, i <b>8,44</b> en desordre. El cost no és al salt: <b>és a no poder endevinar-lo</b>.</p><p>&bull; Un salt que repeteix el seu resultat (el d'un bucle llarg, o amb les dades en ordre) és gairebé gratis.<br>&bull; Un salt que depèn de dades aleatòries falla més com més a prop del 50 % són els seus dos resultats.</p><p>El predictor d'un processador real és molt millor que un comptador de 2 bits: recorda els últims resultats i aprèn <b>patrons</b>, com T N T N, en què aquest comptador pot fallar sempre. Però ningú no pot aprendre dades aleatòries.</p>"
+          "ca": "<p>Les mateixes instruccions amb els mateixos valors trigaven <b>2,05</b> cicles per element en ordre, i <b>8,44</b> en desordre. El cost no és en el salt: <b>és en el fet de no poder-lo endevinar</b>.</p><p>&bull; Un salt que repeteix el seu resultat (el d'un bucle llarg, o amb les dades en ordre) és gairebé gratis.<br>&bull; Un salt que depèn de dades aleatòries falla més com més a prop del 50 % són els seus dos resultats.</p><p>El predictor d'un processador real és molt millor que un comptador de 2 bits: recorda els últims resultats i aprèn <b>patrons</b>, com ara T N T N, en què aquest comptador pot fallar sempre. Però ningú no pot aprendre dades aleatòries.</p>"
         },
         "actions": [
           "sidePanel:show",
@@ -5057,7 +5057,7 @@
         "wWidth": 700,
         "explore": "required",
         "description": {
-          "en": "<p>The <b>Timeline</b> shows the first iterations of the program IF-random. The first guesses are right: each cycle new instructions enter (<b>D</b>), also from the following iterations, without waiting for the branches.</p><p>Look for the first <b>gap</b>: after the branch <b>if c go to Next</b> of the fourth iteration, no instruction enters for many cycles. The processor guessed wrong: it has to wait until the branch is executed, and then start again with the right instructions.</p><p>What does that branch wait for, before it is executed?</p>",
+          "en": "<p>The <b>Timeline</b> shows the first iterations of the program IF-random. The first guesses are right: new instructions enter in every cycle (<b>D</b>), also those of the following iterations, without waiting for the branches.</p><p>Look for the first <b>gap</b>: after the branch <b>if c go to Next</b> of the fourth iteration, no instruction enters for many cycles. The processor guessed wrong: it has to wait until the branch is executed, and then start again with the right instructions.</p><p>What does that branch wait for, before it is executed?</p>",
           "es": "<p>El <b>Timeline</b> muestra las primeras iteraciones del programa IF-random. Las primeras predicciones aciertan: en cada ciclo entran instrucciones nuevas (<b>D</b>), también de las iteraciones siguientes, sin esperar a los saltos.</p><p>Busca el primer <b>hueco</b>: después del salto <b>if c go to Next</b> de la cuarta iteración, no entra ninguna instrucción durante muchos ciclos. El procesador se equivocó: tiene que esperar a que el salto se ejecute, y después empezar otra vez con las instrucciones buenas.</p><p>¿A qué espera ese salto antes de ejecutarse?</p>",
           "ca": "<p>El <b>Timeline</b> mostra les primeres iteracions del programa IF-random. Les primeres prediccions encerten: a cada cicle entren instruccions noves (<b>D</b>), també de les iteracions següents, sense esperar els salts.</p><p>Busca el primer <b>buit</b>: després del salt <b>if c go to Next</b> de la quarta iteració, no entra cap instrucció durant molts cicles. El processador es va equivocar: ha d'esperar que el salt s'executi, i després començar un altre cop amb les instruccions bones.</p><p>Què espera aquest salt abans d'executar-se?</p>"
         },
@@ -5134,13 +5134,13 @@
         ],
         "help": {
           "hint": {
-            "en": "Divide the difference of cycles by the difference of mispredictions.",
+            "en": "Divide the difference in cycles by the difference in mispredictions.",
             "es": "Divide la diferencia de ciclos entre la diferencia de predicciones erróneas.",
             "ca": "Divideix la diferència de cicles entre la diferència de prediccions errònies."
           },
           "show": {
             "text": {
-              "en": "<p>6389 more cycles, for 469 more mispredictions.</p>",
+              "en": "<p>6389 extra cycles, for 469 extra mispredictions.</p>",
               "es": "<p>6389 ciclos más, por 469 predicciones erróneas más.</p>",
               "ca": "<p>6389 cicles més, per 469 prediccions errònies més.</p>"
             }
@@ -5178,9 +5178,9 @@
         "answerMode": "numbers",
         "answers": [],
         "questionText": {
-          "en": "<p>The cost of a misprediction has two parts:</p><p>&bull; The <b>resolution</b>: until the branch is executed, nobody knows that the guess was wrong. Here it has to wait for the LOAD of x and for the comparison.<br>&bull; The <b>branch penalty</b>: then the processor throws away the wrong instructions, and needs some cycles to bring the right ones.</p><p>In the processor B4 the latencies are: LOAD 4, comparison 1, branch 1. Its branch penalty is in the Processor panel (<b>⤳ branch</b>).</p>",
+          "en": "<p>The cost of a misprediction has two parts:</p><p>&bull; The <b>resolution</b>: until the branch is executed, nobody knows that the guess was wrong. Here it has to wait for the LOAD of x and for the comparison.<br>&bull; The <b>branch penalty</b>: then the processor throws away the wrong instructions, and needs some cycles to fetch the right ones.</p><p>In the processor B4 the latencies are: LOAD 4, comparison 1, branch 1. Its branch penalty is in the Processor panel (<b>⤳ branch</b>).</p>",
           "es": "<p>El coste de una predicción errónea tiene dos partes:</p><p>&bull; La <b>resolución</b>: hasta que el salto se ejecuta, nadie sabe que la predicción era errónea. Aquí tiene que esperar al LOAD de x y a la comparación.<br>&bull; La <b>penalización por salto</b>: después el procesador tira las instrucciones equivocadas, y necesita unos ciclos para traer las buenas.</p><p>En el procesador B4 las latencias son: LOAD 4, comparación 1, salto 1. Su penalización por salto está en el panel del procesador (<b>⤳ salto</b>).</p>",
-          "ca": "<p>El cost d'una predicció errònia té dues parts:</p><p>&bull; La <b>resolució</b>: fins que el salt s'executa, ningú no sap que la predicció era errònia. Aquí ha d'esperar el LOAD de x i la comparació.<br>&bull; La <b>penalització per salt</b>: després el processador llença les instruccions equivocades, i necessita uns cicles per portar les bones.</p><p>Al processador B4 les latències són: LOAD 4, comparació 1, salt 1. La seva penalització per salt és al panell del processador (<b>⤳ salt</b>).</p>"
+          "ca": "<p>El cost d'una predicció errònia té dues parts:</p><p>&bull; La <b>resolució</b>: fins que el salt s'executa, ningú no sap que la predicció era errònia. Aquí ha d'esperar el LOAD de x i la comparació.<br>&bull; La <b>penalització per salt</b>: després el processador llença les instruccions equivocades, i necessita uns quants cicles per portar les bones.</p><p>Al processador B4 les latències són: LOAD 4, comparació 1, salt 1. La seva penalització per salt és al panell del processador (<b>⤳ salt</b>).</p>"
         },
         "numericFields": [
           {
@@ -5292,7 +5292,7 @@
             },
             "isCorrect": true,
             "explanation": {
-              "en": "Yes: the branch fails about 5 % of the times: 2 + 0.05 × 14 = 2.7. The simulation gives 2.83 (60 mispredictions): the counter sometimes fails once more after an unusual value.",
+              "en": "Yes: the branch is mispredicted about 5 % of the time: 2 + 0.05 × 14 = 2.7. The simulation gives 2.83 (60 mispredictions): the counter sometimes fails once more after an unusual value.",
               "es": "Sí: el salto falla alrededor del 5 % de las veces: 2 + 0,05 × 14 = 2,7. La simulación da 2,83 (60 predicciones erróneas): a veces el contador falla una vez más después de un valor poco frecuente.",
               "ca": "Sí: el salt falla al voltant del 5 % de les vegades: 2 + 0,05 × 14 = 2,7. La simulació dona 2,83 (60 prediccions errònies): de vegades el comptador falla un cop més després d'un valor poc freqüent."
             }
@@ -5305,7 +5305,7 @@
             },
             "isCorrect": false,
             "explanation": {
-              "en": "Almost, but no: about 10 % of mispredictions give 2 + 0.1 × 14 = 3.4 (simulated: 3.48).",
+              "en": "Almost, but no: about 10 % of mispredictions gives 2 + 0.1 × 14 = 3.4 (simulated: 3.48).",
               "es": "Casi, pero no: un 10 % de predicciones erróneas da 2 + 0,1 × 14 = 3,4 (simulado: 3,48).",
               "ca": "Gairebé, però no: un 10 % de prediccions errònies dona 2 + 0,1 × 14 = 3,4 (simulat: 3,48)."
             }
@@ -5331,7 +5331,7 @@
             },
             "isCorrect": false,
             "explanation": {
-              "en": "No: it is like T = 25, with the two outcomes exchanged (simulated: 6.00).",
+              "en": "No: it is like T = 25, with the two outcomes swapped (simulated: 6.00).",
               "es": "No: es como T = 25, con los dos resultados intercambiados (simulado: 6,00).",
               "ca": "No: és com T = 25, amb els dos resultats intercanviats (simulat: 6,00)."
             }
@@ -5339,15 +5339,15 @@
         ],
         "help": {
           "hint": {
-            "en": "2 + m × 14 &lt; 3 needs m &lt; 1/14, about 7 %. And m is at least the percentage of the less frequent outcome.",
+            "en": "2 + m × 14 &lt; 3 requires m &lt; 1/14, about 7 %. And m is at least the percentage of the less frequent outcome.",
             "es": "2 + m × 14 &lt; 3 necesita m &lt; 1/14, alrededor del 7 %. Y m es como mínimo el porcentaje del resultado menos frecuente.",
-            "ca": "2 + m × 14 &lt; 3 necessita m &lt; 1/14, al voltant del 7 %. I m és com a mínim el percentatge del resultat menys freqüent."
+            "ca": "2 + m × 14 &lt; 3 vol dir m &lt; 1/14, al voltant del 7 %. I m és com a mínim el percentatge del resultat menys freqüent."
           },
           "show": {
             "text": {
-              "en": "<p>Compute how many values from 0 to 99 are below T in each program: the branch is taken with them.</p>",
+              "en": "<p>Count how many values from 0 to 99 are below T in each program: those are the ones that take the branch.</p>",
               "es": "<p>Calcula cuántos valores de 0 a 99 son menores que T en cada programa: con ellos se toma el salto.</p>",
-              "ca": "<p>Calcula quants valors de 0 a 99 són menors que T a cada programa: amb ells es pren el salt.</p>"
+              "ca": "<p>Calcula quants valors de 0 a 99 són més petits que T a cada programa: són els que fan que el salt es prengui.</p>"
             },
             "selector": "#programs-list"
           }
@@ -5456,7 +5456,7 @@
             },
             "isCorrect": true,
             "explanation": {
-              "en": "Yes: there is a wrong guess every 2 iterations, some 13 instructions, so the ROB never fills up. The large ROB of a real processor is only useful if the branches are guessed right.",
+              "en": "Yes: there is a wrong guess every 2 iterations, about 13 instructions, so the ROB never fills up. The large ROB of a real processor is only useful if the branches are guessed right.",
               "es": "Sí: hay una predicción errónea cada 2 iteraciones, unas 13 instrucciones, así que el ROB nunca se llena. El gran ROB de un procesador real solo sirve si los saltos se adivinan.",
               "ca": "Sí: hi ha una predicció errònia cada 2 iteracions, unes 13 instruccions, així que el ROB no s'omple mai. El gran ROB d'un processador real només serveix si els salts s'endevinen."
             }
@@ -5470,7 +5470,7 @@
           },
           "show": {
             "text": {
-              "en": "<p>The ROB has now 128 entries, and the simulation is done.</p>",
+              "en": "<p>The ROB now has 128 entries, and the simulation is done.</p>",
               "es": "<p>El ROB tiene ahora 128 entradas, y la simulación está hecha.</p>",
               "ca": "<p>El ROB té ara 128 entrades, i la simulació està feta.</p>"
             },
@@ -5511,7 +5511,7 @@
         "position": "left",
         "wWidth": 460,
         "title": {
-          "en": "Make the guess cheaper",
+          "en": "Make a wrong guess cheaper",
           "es": "Que equivocarse cueste menos",
           "ca": "Que equivocar-se costi menys"
         },
@@ -5565,7 +5565,7 @@
         "answerMode": "numbers",
         "answers": [],
         "questionText": {
-          "en": "<p>The goal needs a shorter <b>branch penalty</b> (4 cycles: 6.55 per element) or a faster resolution. A wider dispatch gains almost nothing.</p><p>Now, another program: <b>ROWS-8</b> adds a matrix of 50 rows and <b>8</b> columns with two nested loops, and <b>ROWS-2</b> one of 200 rows and <b>2</b> columns: 400 elements in both. Here there is no if and no random data.</p><p>The branch of the inner loop is predicted taken. How many branches will be <b>mispredicted</b> in each program? Answer first; then simulate both.</p>",
+          "en": "<p>The goal needs a shorter <b>branch penalty</b> (4 cycles: 6.55 per element) or a faster resolution. A wider dispatch gains almost nothing.</p><p>Now, another program: <b>ROWS-8</b> adds up the elements of a matrix of 50 rows and <b>8</b> columns with two nested loops, and <b>ROWS-2</b> one of 200 rows and <b>2</b> columns: 400 elements in both. Here there is no if and no random data.</p><p>The branch of the inner loop is predicted taken. How many branches will be <b>mispredicted</b> in each program? Answer first; then simulate both.</p>",
           "es": "<p>El objetivo pide una <b>penalización por salto</b> más corta (4 ciclos: 6,55 por elemento) o una resolución más rápida. Un dispatch más ancho no gana casi nada.</p><p>Ahora, otro programa: <b>ROWS-8</b> suma una matriz de 50 filas y <b>8</b> columnas con dos bucles anidados, y <b>ROWS-2</b>, una de 200 filas y <b>2</b> columnas: 400 elementos en los dos. Aquí no hay ningún if ni datos aleatorios.</p><p>El salto del bucle interior se predice tomado. ¿Cuántos saltos se <b>predecirán mal</b> en cada programa? Responde primero; después simula los dos.</p>",
           "ca": "<p>L'objectiu demana una <b>penalització per salt</b> més curta (4 cicles: 6,55 per element) o una resolució més ràpida. Un dispatch més ample no guanya gairebé res.</p><p>Ara, un altre programa: <b>ROWS-8</b> suma una matriu de 50 files i <b>8</b> columnes amb dos bucles niats, i <b>ROWS-2</b>, una de 200 files i <b>2</b> columnes: 400 elements en tots dos. Aquí no hi ha cap if ni dades aleatòries.</p><p>El salt del bucle interior es prediu pres. Quants salts es <b>prediran malament</b> a cada programa? Respon primer; després simula els dos.</p>"
         },
@@ -5589,7 +5589,7 @@
               "ca": "Correcte: una al final de cada fila, i una al final de la matriu: 50 + 1. Triga 2,77 cicles per element."
             },
             "wrong": {
-              "en": "The inner loop leaves once in each row: does the counter expect it?",
+              "en": "The inner loop ends once in each row: does the counter expect it?",
               "es": "El bucle interior sale una vez en cada fila: ¿lo espera el contador?",
               "ca": "El bucle interior surt un cop a cada fila: ho espera el comptador?"
             }
@@ -5608,12 +5608,12 @@
               "ca": "salts"
             },
             "correct": {
-              "en": "Correct: 200 + 1, for the same 400 elements: 7.02 cycles per element, 2.5 times slower. The end of a loop costs a wrong guess, and it is paid by the elements of the loop.",
+              "en": "Correct: 200 + 1, for the same 400 elements: 7.02 cycles per element, 2.5 times slower. The end of a loop costs a wrong guess, and that cost is shared by the elements of the loop.",
               "es": "Correcto: 200 + 1, para los mismos 400 elementos: 7,02 ciclos por elemento, 2,5 veces más lento. El final de un bucle cuesta una predicción errónea, y la pagan los elementos del bucle.",
               "ca": "Correcte: 200 + 1, per als mateixos 400 elements: 7,02 cicles per element, 2,5 vegades més lent. El final d'un bucle costa una predicció errònia, i la paguen els elements del bucle."
             },
             "wrong": {
-              "en": "It also leaves once in each row, but there are more rows.",
+              "en": "It also ends once in each row, but there are more rows.",
               "es": "También sale una vez en cada fila, pero hay más filas.",
               "ca": "També surt un cop a cada fila, però hi ha més files."
             }
@@ -5668,7 +5668,7 @@
         "wWidth": 680,
         "style": "takeaway",
         "description": {
-          "en": "<p style=\"text-align:center\"><b>time ≈ minimum time + mispredictions × (resolution + branch penalty)</b></p><p>&bull; The <b>resolution</b> depends on the program: what the branch waits for. Here, a LOAD and a comparison (6 cycles). If the LOAD missed the cache, it would be much longer.<br>&bull; The <b>branch penalty</b> depends on the processor: 8 cycles in B4, and between 10 and 20 in many real processors.<br>&bull; A larger ROB or a wider dispatch does not help: there are no good instructions to put in them.<br>&bull; Short loops also pay: one wrong guess each time they end. Compilers <b>unroll</b> them completely when they know the number of iterations, and real predictors learn the exit of loops that always have the same few iterations.</p><p>RVCAT simply waits after a wrong guess. A real processor executes the instructions of the <b>wrong path</b>, and throws them away later: the time is about the same.</p>",
+          "en": "<p style=\"text-align:center\"><b>time ≈ minimum time + mispredictions × (resolution + branch penalty)</b></p><p>&bull; The <b>resolution</b> depends on the program: what the branch waits for. Here, a LOAD and a comparison (6 cycles). If the LOAD missed the cache, it would be much longer.<br>&bull; The <b>branch penalty</b> depends on the processor: 8 cycles in B4, and between 10 and 20 in many real processors.<br>&bull; A larger ROB or a wider dispatch does not help: there are no useful instructions to fill them with.<br>&bull; Short loops also pay: one wrong guess each time they end. Compilers <b>unroll</b> them completely when they know the number of iterations, and real predictors learn the exit of loops that always have the same few iterations.</p><p>RVCAT simply waits after a wrong guess. A real processor executes the instructions of the <b>wrong path</b>, and throws them away later: the time is about the same.</p>",
           "es": "<p style=\"text-align:center\"><b>tiempo ≈ tiempo mínimo + predicciones erróneas × (resolución + penalización por salto)</b></p><p>&bull; La <b>resolución</b> depende del programa: de a qué espera el salto. Aquí, a un LOAD y a una comparación (6 ciclos). Si el LOAD fallara en la cache, sería mucho más larga.<br>&bull; La <b>penalización por salto</b> depende del procesador: 8 ciclos en B4, y entre 10 y 20 en muchos procesadores reales.<br>&bull; Un ROB más grande o un dispatch más ancho no ayudan: no hay instrucciones buenas que meter en ellos.<br>&bull; Los bucles cortos también pagan: una predicción errónea cada vez que acaban. Los compiladores los <b>desenrollan</b> del todo cuando conocen el número de iteraciones, y los predictores reales aprenden la salida de los bucles que tienen siempre las mismas pocas iteraciones.</p><p>RVCAT simplemente espera después de una predicción errónea. Un procesador real ejecuta las instrucciones del <b>camino erróneo</b>, y después las tira: el tiempo es más o menos el mismo.</p>",
           "ca": "<p style=\"text-align:center\"><b>temps ≈ temps mínim + prediccions errònies × (resolució + penalització per salt)</b></p><p>&bull; La <b>resolució</b> depèn del programa: del que espera el salt. Aquí, un LOAD i una comparació (6 cicles). Si el LOAD fallés a la cache, seria molt més llarga.<br>&bull; La <b>penalització per salt</b> depèn del processador: 8 cicles a B4, i entre 10 i 20 en molts processadors reals.<br>&bull; Un ROB més gran o un dispatch més ample no ajuden: no hi ha instruccions bones per posar-hi.<br>&bull; Els bucles curts també paguen: una predicció errònia cada vegada que acaben. Els compiladors els <b>desenrotllen</b> del tot quan coneixen el nombre d'iteracions, i els predictors reals aprenen la sortida dels bucles que tenen sempre les mateixes poques iteracions.</p><p>RVCAT simplement espera després d'una predicció errònia. Un processador real executa les instruccions del <b>camí erroni</b>, i després les llença: el temps és més o menys el mateix.</p>"
         },
@@ -5704,9 +5704,9 @@
         "position": "inside-top-left",
         "wWidth": 700,
         "description": {
-          "en": "<p>If the problem is guessing the branch, let us remove it. The program <b>IF-cmov</b> always computes the addition, <b>y = s + x</b>, and then chooses: <b>s = c ? s : y</b> keeps s when c is true, and takes y when it is not.</p><p>This instruction is a <b>conditional move</b> (<b>cmov</b> in x86; csel in ARM). It is not a branch: the next instruction is always the same, so there is nothing to guess. You already saw one in the binary search of Lesson 3.</p><p>The price: now each iteration executes <b>7 instructions</b>, also when the element is not added, and the cmov has to wait for its condition.</p>",
+          "en": "<p>If the problem is guessing the branch, let us remove the branch. The program <b>IF-cmov</b> always computes the addition, <b>y = s + x</b>, and then chooses: <b>s = c ? s : y</b> keeps s when c is true, and takes y when it is not.</p><p>This instruction is a <b>conditional move</b> (<b>cmov</b> in x86; csel in ARM). It is not a branch: the next instruction is always the same, so there is nothing to guess. You already saw one in the binary search of Lesson 3.</p><p>The price: now each iteration executes <b>7 instructions</b>, also when the element is not added, and the cmov has to wait for its condition.</p>",
           "es": "<p>Si el problema es adivinar el salto, quitémoslo. El programa <b>IF-cmov</b> calcula siempre la suma, <b>y = s + x</b>, y después elige: <b>s = c ? s : y</b> conserva s cuando c es cierta, y toma y cuando no.</p><p>Esta instrucción es un <b>movimiento condicional</b> (<b>cmov</b> en x86; csel en ARM). No es un salto: la instrucción siguiente es siempre la misma, así que no hay nada que adivinar. Ya viste uno en la búsqueda binaria de la lección 3.</p><p>El precio: ahora cada iteración ejecuta <b>7 instrucciones</b>, también cuando el elemento no se suma, y el cmov tiene que esperar a su condición.</p>",
-          "ca": "<p>Si el problema és endevinar el salt, traguem-lo. El programa <b>IF-cmov</b> calcula sempre la suma, <b>y = s + x</b>, i després tria: <b>s = c ? s : y</b> conserva s quan c és certa, i pren y quan no.</p><p>Aquesta instrucció és un <b>moviment condicional</b> (<b>cmov</b> a x86; csel a ARM). No és un salt: la instrucció següent és sempre la mateixa, així que no hi ha res a endevinar. Ja en vas veure un a la cerca binària de la lliçó 3.</p><p>El preu: ara cada iteració executa <b>7 instruccions</b>, també quan l'element no se suma, i el cmov ha d'esperar la seva condició.</p>"
+          "ca": "<p>Si el problema és endevinar el salt, traguem-lo. El programa <b>IF-cmov</b> calcula sempre la suma, <b>y = s + x</b>, i després tria: <b>s = c ? s : y</b> conserva s quan c és certa, i pren y quan no.</p><p>Aquesta instrucció és un <b>moviment condicional</b> (<b>cmov</b> a x86; csel a ARM). No és un salt: la instrucció següent és sempre la mateixa, així que no hi ha res a endevinar. Ja n'has vist un a la cerca binària de la lliçó 3.</p><p>El preu: ara cada iteració executa <b>7 instruccions</b>, també quan l'element no se suma, i el cmov ha d'esperar la seva condició.</p>"
         },
         "actions": [
           "revertProcessor",
@@ -5852,13 +5852,13 @@
         "answers": [
           {
             "text": {
-              "en": "Less than 2.01: ordered data are always better",
+              "en": "Less than 2.01: data in order are always better",
               "es": "Menos de 2,01: los datos en orden siempre son mejores",
               "ca": "Menys de 2,01: les dades en ordre sempre són millors"
             },
             "isCorrect": false,
             "explanation": {
-              "en": "No: the order was good for the predictor, and here there is nothing to predict.",
+              "en": "No: the order helped the predictor, and here there is nothing to predict.",
               "es": "No: el orden era bueno para el predictor, y aquí no hay nada que predecir.",
               "ca": "No: l'ordre era bo per al predictor, i aquí no hi ha res a predir."
             }
@@ -5892,9 +5892,9 @@
         ],
         "help": {
           "hint": {
-            "en": "What changed with the order in the program with the branch? Does this program have it?",
+            "en": "In the program with the branch, what depended on the order of the data? Is it still there in this program?",
             "es": "¿Qué cambiaba con el orden en el programa con el salto? ¿Lo tiene este programa?",
-            "ca": "Què canviava amb l'ordre al programa amb el salt? Ho té aquest programa?"
+            "ca": "Al programa amb el salt, què depenia de l'ordre de les dades? Encara hi és, en aquest programa?"
           },
           "show": {
             "text": {
@@ -5939,7 +5939,7 @@
         "position": "inside-top-left",
         "wWidth": 720,
         "description": {
-          "en": "<p>Let us see another program: 20 <b>binary searches</b> in a sorted array of 65,536 elements, with random keys. Each search takes <b>16 steps</b>, and each step chooses one half of the interval. There are two versions:</p><p>&bull; <b>SEARCH-branch</b>, the one you see: if the element is not less than the key, it jumps (<b>if c go to Sk</b>); otherwise, b = e.<br>&bull; <b>SEARCH-cmov</b>: <b>b = lt ? e : b</b>, as in Lesson 3.</p><p>The choice depends on the key: half of the times each way. It is the perfect case to remove the branch... or not?</p><p>In these programs, Cycles/Alg Oper gives the cycles of each <b>step</b>: 20 × 16 = 320 steps.</p>",
+          "en": "<p>Let us see another program: 20 <b>binary searches</b> in a sorted array of 65,536 elements, with random keys. Each search takes <b>16 steps</b>, and each step chooses one half of the interval. There are two versions:</p><p>&bull; <b>SEARCH-branch</b>, the one you see: if the element is not less than the key, it jumps (<b>if c go to Sk</b>); otherwise, b = e.<br>&bull; <b>SEARCH-cmov</b>: <b>b = lt ? e : b</b>, as in Lesson 3.</p><p>The choice depends on the key: half of the time each way. It is the perfect case to remove the branch... or not?</p><p>In these programs, Cycles/Alg Oper gives the cycles of each <b>step</b>: 20 × 16 = 320 steps.</p>",
           "es": "<p>Veamos otro programa: 20 <b>búsquedas binarias</b> en un vector ordenado de 65.536 elementos, con claves aleatorias. Cada búsqueda tiene <b>16 pasos</b>, y cada paso elige una mitad del intervalo. Hay dos versiones:</p><p>&bull; <b>SEARCH-branch</b>, la que ves: si el elemento no es menor que la clave, salta (<b>if c go to Sk</b>); si lo es, b = e.<br>&bull; <b>SEARCH-cmov</b>: <b>b = lt ? e : b</b>, como en la lección 3.</p><p>La elección depende de la clave: la mitad de las veces hacia cada lado. Es el caso perfecto para quitar el salto... ¿o no?</p><p>En estos programas, Cycles/Alg Oper da los ciclos de cada <b>paso</b>: 20 × 16 = 320 pasos.</p>",
           "ca": "<p>Vegem un altre programa: 20 <b>cerques binàries</b> en un vector ordenat de 65.536 elements, amb claus aleatòries. Cada cerca té <b>16 passos</b>, i cada pas tria una meitat de l'interval. Hi ha dues versions:</p><p>&bull; <b>SEARCH-branch</b>, la que veus: si l'element no és menor que la clau, salta (<b>if c go to Sk</b>); si ho és, b = e.<br>&bull; <b>SEARCH-cmov</b>: <b>b = lt ? e : b</b>, com a la lliçó 3.</p><p>La tria depèn de la clau: la meitat de les vegades cap a cada costat. És el cas perfecte per treure el salt... o no?</p><p>En aquests programes, Cycles/Alg Oper dona els cicles de cada <b>pas</b>: 20 × 16 = 320 passos.</p>"
         },
@@ -6093,7 +6093,7 @@
             },
             "isCorrect": false,
             "explanation": {
-              "en": "It sounds reasonable: a misprediction does cost more now. But what happens in the steps that are guessed right? Simulate them in the next card.",
+              "en": "It sounds reasonable: a misprediction does cost more now. But what happens in the steps that are guessed right? Simulate both programs in the next card.",
               "es": "Suena razonable: una predicción errónea cuesta ahora más. Pero ¿qué pasa en los pasos que se adivinan? Simúlalo en la tarjeta siguiente.",
               "ca": "Sona raonable: una predicció errònia ara costa més. Però què passa en els passos que s'endevinen? Simula-ho a la targeta següent."
             }
@@ -6106,7 +6106,7 @@
             },
             "isCorrect": false,
             "explanation": {
-              "en": "No: the memory matters most, but the two versions do not wait for it in the same way. Simulate them in the next card.",
+              "en": "No: the memory matters most, but the two versions do not wait for it in the same way. Simulate both programs in the next card.",
               "es": "No: lo que más importa es la memoria, pero las dos versiones no la esperan de la misma manera. Simúlalas en la tarjeta siguiente.",
               "ca": "No: el que més importa és la memòria, però les dues versions no l'esperen de la mateixa manera. Simula-les a la targeta següent."
             }
@@ -6279,20 +6279,20 @@
         },
         "answerMode": "single",
         "questionText": {
-          "en": "<p>The version with the branch fails half of its guesses, and each one costs the wait for the memory and the penalty. How can it be faster?</p>",
+          "en": "<p>The version with the branch gets half of its guesses wrong, and each wrong guess costs the wait for the memory and the penalty. How can it be faster?</p>",
           "es": "<p>La versión con el salto falla la mitad de sus predicciones, y cada una cuesta la espera a la memoria y la penalización. ¿Cómo puede ser más rápida?</p>",
           "ca": "<p>La versió amb el salt falla la meitat de les seves prediccions, i cadascuna costa l'espera a la memòria i la penalització. Com pot ser més ràpida?</p>"
         },
         "answers": [
           {
             "text": {
-              "en": "When the guess is right, the next LOAD starts without waiting for the data of this one: the two misses overlap",
+              "en": "When the guess is right, the next LOAD starts without waiting for the data of the current one: the two misses overlap",
               "es": "Cuando la predicción acierta, el LOAD siguiente empieza sin esperar al dato de este: los dos fallos se solapan",
               "ca": "Quan la predicció encerta, el LOAD següent comença sense esperar la dada d'aquest: les dues fallades se solapen"
             },
             "isCorrect": true,
             "explanation": {
-              "en": "Yes: guessing the branch is guessing the next address. If the guess is right, a whole wait for the memory is saved; if it is wrong, the LOAD waits as with the cmov, and only some 10 cycles more. It is a bet with little to lose and much to win.",
+              "en": "Yes: guessing the branch is guessing the next address. If the guess is right, a whole wait for the memory is saved; if it is wrong, the LOAD waits as with the cmov, and only about 10 cycles more. It is a bet with little to lose and much to gain.",
               "es": "Sí: adivinar el salto es adivinar la dirección siguiente. Si acierta, se ahorra una espera entera a la memoria; si falla, el LOAD espera como con el cmov, y solo unos 10 ciclos más. Es una apuesta con poco que perder y mucho que ganar.",
               "ca": "Sí: endevinar el salt és endevinar l'adreça següent. Si encerta, s'estalvia una espera sencera a la memòria; si falla, el LOAD espera com amb el cmov, i només uns 10 cicles més. És una aposta amb poc a perdre i molt a guanyar."
             }
@@ -6305,14 +6305,14 @@
             },
             "isCorrect": false,
             "explanation": {
-              "en": "No: it executes a few more, 2850 instead of 2702, and here the instructions hardly matter: the time goes in waiting for the memory.",
+              "en": "No: it executes a few more, 2850 instead of 2702, and here the number of instructions hardly matters: most of the time is spent waiting for the memory.",
               "es": "No: ejecuta algunas más, 2850 en lugar de 2702, y aquí las instrucciones apenas importan: el tiempo se va en esperar a la memoria.",
-              "ca": "No: n'executa algunes més, 2850 en lloc de 2702, i aquí les instruccions gairebé no importen: el temps se'n va a esperar la memòria."
+              "ca": "No: n'executa algunes més, 2850 en lloc de 2702, i aquí les instruccions gairebé no importen: gairebé tot el temps se'n va esperant la memòria."
             }
           },
           {
             "text": {
-              "en": "It has fewer cache misses, because it reads other elements",
+              "en": "It has fewer cache misses, because it reads different elements",
               "es": "Tiene menos fallos de cache, porque lee otros elementos",
               "ca": "Té menys fallades de cache, perquè llegeix altres elements"
             },
@@ -6326,7 +6326,7 @@
         ],
         "help": {
           "hint": {
-            "en": "With the cmov, b comes from the comparison, which waits for the LOAD. With the branch guessed, where does b come from?",
+            "en": "With the cmov, b comes from the comparison, which waits for the LOAD. When the branch is guessed, where does b come from?",
             "es": "Con el cmov, b sale de la comparación, que espera al LOAD. Con el salto adivinado, ¿de dónde sale b?",
             "ca": "Amb el cmov, b surt de la comparació, que espera el LOAD. Amb el salt endevinat, d'on surt b?"
           },
@@ -6388,7 +6388,7 @@
             "explanation": {
               "en": "Yes: 39.72 cycles per step against 49.79: each right guess saves a wait for the memory.",
               "es": "Sí: 39,72 ciclos por paso frente a 49,79: cada acierto ahorra una espera a la memoria.",
-              "ca": "Sí: 39,72 cicles per pas davant de 49,79: cada encert estalvia una espera a la memòria."
+              "ca": "Sí: 39,72 cicles per pas enfront de 49,79: cada encert estalvia una espera a la memòria."
             }
           },
           {
@@ -6399,9 +6399,9 @@
             },
             "isCorrect": false,
             "explanation": {
-              "en": "No: the cmov wins, 4.73 against 10.90: a right guess saves little, and a wrong one costs 14 cycles.",
+              "en": "No: the cmov wins, 4.73 against 10.90: a right guess saves little, and a wrong one costs about 14 cycles.",
               "es": "No: gana el cmov, 4,73 frente a 10,90: acertar ahorra poco, y fallar cuesta unos 14 ciclos.",
-              "ca": "No: guanya el cmov, 4,73 davant de 10,90: encertar estalvia poc, i fallar costa uns 14 cicles."
+              "ca": "No: guanya el cmov, 4,73 enfront de 10,90: encertar estalvia poc, i fallar costa uns 14 cicles."
             }
           },
           {
@@ -6412,9 +6412,9 @@
             },
             "isCorrect": true,
             "explanation": {
-              "en": "Yes: the branch repeats its outcome, and it is guessed. With the key of the example, 3.44 against 4.73 cycles per step in B4: it wins also when the data are near.",
+              "en": "Yes: the branch repeats its outcome, and it is guessed. With the key of the example, 3.44 against 4.73 cycles per step in B4: it also wins when the data are near.",
               "es": "Sí: el salto repite su resultado, y se adivina. Con la clave del ejemplo, 3,44 frente a 4,73 ciclos por paso en B4: gana también cuando los datos están cerca.",
-              "ca": "Sí: el salt repeteix el seu resultat, i s'endevina. Amb la clau de l'exemple, 3,44 davant de 4,73 cicles per pas a B4: guanya també quan les dades són a prop."
+              "ca": "Sí: el salt repeteix el seu resultat, i s'endevina. Amb la clau de l'exemple, 3,44 enfront de 4,73 cicles per pas a B4: guanya també quan les dades són a prop."
             }
           },
           {
@@ -6425,15 +6425,15 @@
             },
             "isCorrect": false,
             "explanation": {
-              "en": "No: it is the program of the beginning, 8.44 with the branch and 2.01 without it.",
+              "en": "No: it is the first program of the lesson, 8.44 with the branch and 2.01 without it.",
               "es": "No: es el programa del principio, 8,44 con el salto y 2,01 sin él.",
-              "ca": "No: és el programa del principi, 8,44 amb el salt i 2,01 sense."
+              "ca": "No: és el programa del principi, 8,44 amb el salt i 2,01 sense el salt."
             }
           }
         ],
         "help": {
           "hint": {
-            "en": "Ask yourself two questions in each case: can the branch be guessed? And what is gained when it is guessed?",
+            "en": "Ask yourself two questions in each case: can the branch be guessed? And what do you gain when the guess is right?",
             "es": "Hazte dos preguntas en cada caso: ¿puede adivinarse el salto? ¿Y qué se gana cuando se adivina?",
             "ca": "Fes-te dues preguntes en cada cas: es pot endevinar el salt? I què es guanya quan s'endevina?"
           },
@@ -6480,9 +6480,9 @@
         "wWidth": 680,
         "style": "takeaway",
         "description": {
-          "en": "<p>Removing the branch <b>changes a bet for a sure wait</b>:</p><p>&bull; With a <b>branch</b>, the processor bets on a path and goes on. If it is right, the instructions after the branch do not wait for the condition; if it is wrong, it pays the resolution and the penalty.<br>&bull; With a <b>cmov</b> there are no wrong guesses, but the result always waits for its condition, and the two options are always computed.</p><p>So the cmov wins when the branch <b>cannot be guessed</b> and its condition arrives <b>soon</b> (2.01 against 8.44 in the sum; 4.73 against 10.90 in the search). The branch wins when it <b>can be guessed</b>, or when the condition waits for the <b>memory</b> (39.72 against 49.79).</p>",
+          "en": "<p>Removing the branch <b>exchanges a bet for a certain wait</b>:</p><p>&bull; With a <b>branch</b>, the processor bets on a path and goes on. If it is right, the instructions after the branch do not wait for the condition; if it is wrong, it pays the resolution and the penalty.<br>&bull; With a <b>cmov</b> there are no wrong guesses, but the result always waits for its condition, and the two options are always computed.</p><p>So the cmov wins when the branch <b>cannot be guessed</b> and its condition arrives <b>soon</b> (2.01 against 8.44 in the sum; 4.73 against 10.90 in the search). The branch wins when it <b>can be guessed</b>, or when the condition waits for the <b>memory</b> (39.72 against 49.79).</p>",
           "es": "<p>Quitar el salto <b>cambia una apuesta por una espera segura</b>:</p><p>&bull; Con un <b>salto</b>, el procesador apuesta por un camino y sigue. Si acierta, las instrucciones posteriores al salto no esperan a la condición; si falla, paga la resolución y la penalización.<br>&bull; Con un <b>cmov</b> no hay predicciones erróneas, pero el resultado siempre espera a su condición, y siempre se calculan las dos opciones.</p><p>Así, el cmov gana cuando el salto <b>no puede adivinarse</b> y su condición llega <b>pronto</b> (2,01 frente a 8,44 en la suma; 4,73 frente a 10,90 en la búsqueda). El salto gana cuando <b>puede adivinarse</b>, o cuando la condición espera a la <b>memoria</b> (39,72 frente a 49,79).</p>",
-          "ca": "<p>Treure el salt <b>canvia una aposta per una espera segura</b>:</p><p>&bull; Amb un <b>salt</b>, el processador aposta per un camí i continua. Si encerta, les instruccions posteriors al salt no esperen la condició; si falla, paga la resolució i la penalització.<br>&bull; Amb un <b>cmov</b> no hi ha prediccions errònies, però el resultat sempre espera la seva condició, i sempre es calculen les dues opcions.</p><p>Així, el cmov guanya quan el salt <b>no es pot endevinar</b> i la seva condició arriba <b>aviat</b> (2,01 davant de 8,44 a la suma; 4,73 davant de 10,90 a la cerca). El salt guanya quan <b>es pot endevinar</b>, o quan la condició espera la <b>memòria</b> (39,72 davant de 49,79).</p>"
+          "ca": "<p>Treure el salt <b>canvia una aposta per una espera segura</b>:</p><p>&bull; Amb un <b>salt</b>, el processador aposta per un camí i continua. Si encerta, les instruccions posteriors al salt no esperen la condició; si falla, paga la resolució i la penalització.<br>&bull; Amb un <b>cmov</b> no hi ha prediccions errònies, però el resultat sempre espera la seva condició, i sempre es calculen les dues opcions.</p><p>Així, el cmov guanya quan el salt <b>no es pot endevinar</b> i la seva condició arriba <b>aviat</b> (2,01 enfront de 8,44 a la suma; 4,73 enfront de 10,90 a la cerca). El salt guanya quan <b>es pot endevinar</b>, o quan la condició espera la <b>memòria</b> (39,72 enfront de 49,79).</p>"
         },
         "actions": [
           "sidePanel:show",
@@ -6516,7 +6516,7 @@
         "wWidth": 720,
         "style": "takeaway",
         "description": {
-          "en": "<p>&bull; The processor <b>guesses</b> each conditional branch to go on without waiting. A right guess is almost free.<br>&bull; What costs is the branch that <b>cannot be guessed</b>: the same program went from 2.05 to 8.44 cycles per element only because of the order of its data.<br>&bull; Each wrong guess costs its <b>resolution + branch penalty</b> (here 6 + 8 cycles), and a larger processor does not avoid it.<br>&bull; A <b>cmov</b> removes the guess, and also its advantages: choose it when the branch cannot be guessed and the condition arrives soon.</p><p>In a real program, the compiler chooses between branch and cmov, often without knowing the data: the programmer can tell it (<b>__builtin_expect</b>, or data measured by running the program), write the loop in another way, or put the data in order. And the first step is always to <b>measure</b> the mispredictions (in Linux, <b>perf stat</b>).</p>",
+          "en": "<p>&bull; The processor <b>guesses</b> each conditional branch to go on without waiting. A right guess is almost free.<br>&bull; The expensive branch is the one that <b>cannot be guessed</b>: the same program went from 2.05 to 8.44 cycles per element only because of the order of its data.<br>&bull; Each wrong guess costs its <b>resolution + branch penalty</b> (here 6 + 8 cycles), and a larger processor does not avoid it.<br>&bull; A <b>cmov</b> removes the guess, and also its advantages: choose it when the branch cannot be guessed and the condition arrives soon.</p><p>In a real program, the compiler chooses between branch and cmov, often without knowing the data: the programmer can give it a hint (<b>__builtin_expect</b>, or data measured by running the program), write the loop in another way, or put the data in order. And the first step is always to <b>measure</b> the mispredictions (in Linux, <b>perf stat</b>).</p>",
           "es": "<p>&bull; El procesador <b>adivina</b> cada salto condicional para seguir sin esperar. Acertar es casi gratis.<br>&bull; Lo que cuesta es el salto que <b>no puede adivinarse</b>: el mismo programa pasó de 2,05 a 8,44 ciclos por elemento solo por el orden de sus datos.<br>&bull; Cada predicción errónea cuesta su <b>resolución + penalización por salto</b> (aquí 6 + 8 ciclos), y un procesador más grande no lo evita.<br>&bull; Un <b>cmov</b> quita la apuesta, y también sus ventajas: elígelo cuando el salto no pueda adivinarse y la condición llegue pronto.</p><p>En un programa real, el compilador elige entre salto y cmov, a menudo sin conocer los datos: el programador puede decírselo (<b>__builtin_expect</b>, o datos medidos al ejecutar el programa), escribir el bucle de otra forma, o poner los datos en orden. Y el primer paso es siempre <b>medir</b> las predicciones erróneas (en Linux, <b>perf stat</b>).</p>",
           "ca": "<p>&bull; El processador <b>endevina</b> cada salt condicional per continuar sense esperar. Encertar és gairebé gratis.<br>&bull; El que costa és el salt que <b>no es pot endevinar</b>: el mateix programa va passar de 2,05 a 8,44 cicles per element només per l'ordre de les seves dades.<br>&bull; Cada predicció errònia costa la seva <b>resolució + penalització per salt</b> (aquí 6 + 8 cicles), i un processador més gran no ho evita.<br>&bull; Un <b>cmov</b> treu l'aposta, i també els seus avantatges: tria'l quan el salt no es pugui endevinar i la condició arribi aviat.</p><p>En un programa real, el compilador tria entre salt i cmov, sovint sense conèixer les dades: el programador l'hi pot dir (<b>__builtin_expect</b>, o dades mesurades en executar el programa), escriure el bucle d'una altra manera, o posar les dades en ordre. I el primer pas és sempre <b>mesurar</b> les prediccions errònies (a Linux, <b>perf stat</b>).</p>"
         },

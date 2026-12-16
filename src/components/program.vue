@@ -273,6 +273,8 @@
 
   // View of the table: the one chosen (type | perf), or perf while the timeline highlights the
   // latency or the ports of an instruction (simState.programViewOverride)
+  // "INT.ARITH.word", as the operations of the processor ("BRANCH" has neither operation nor size)
+  const operationName = (inst) => [inst.type, inst.oper, inst.size].filter(Boolean).join('.')
   const shownView = computed(() => tl.view === 'perf' ? 1 : programOptions.show)
   // type / perf: the button also releases the cell pinned in the timeline that asked for the perf view
   function chooseView(v) {
@@ -795,9 +797,9 @@
               </th>
               <th v-else class="num-col" :title="t('Instruction Number')">  #    </th>
               <th :colspan="flow ? 3 : 1" style="width: 600px;"> {{ t('Program') }} </th>
-              <th class="type-col" v-if="shownView === 0"  style="width: 100px;"> {{ t('Type') }} </th>
-              <th class="type-col" v-if="shownView === 0"  style="width: 100px;"> {{ t('Oper') }} </th>
-              <th class="type-col" v-if="shownView === 0"  style="width: 100px;"> {{ t('Size') }} </th>
+              <th class="type-col" v-if="shownView === 0"  style="width: 150px;" :title="t('Type, operation and size of each instruction')">
+                {{ t('Type') }}.{{ t('Oper') }}.{{ t('Size') }}
+              </th>
               <th class="type-col" v-if="shownView === 1"  style="width: 100px;"> {{ t('Latency') }} </th>
               <th class="type-col ports-col" v-if="shownView === 1"  style="width: 200px;"> {{ t('Ports') }} </th>
           </tr>
@@ -845,14 +847,8 @@
                 <span v-for="(part, k) in textParts(inst.text, index)" :key="k"
                       :class="part.cls ?? { 'dep-var': part.mark }">{{ part.text }}</span>
               </td>
-              <td class="type-col" v-if="shownView === 0" :title="t('Instruction type')">
-                {{ fold ? '' : inst.type }}
-              </td>
-              <td class="type-col" v-if="shownView === 0" :title="t('Operation type')">
-                {{ fold ? '' : inst.oper }}
-              </td>
-              <td class="type-col" v-if="shownView === 0" :title="t('Operation size')">
-                {{ fold ? '' : inst.size }}
+              <td class="type-col oper-col" v-if="shownView === 0" :title="t('Type, operation and size of each instruction')">
+                {{ fold ? '' : operationName(inst) }}
               </td>
               <td class="type-col" v-if="shownView === 1" :title="t('Instruction Latency')"
                   :class="{ 'cell-focus': [].concat(tl.prog?.field).includes('latency') && tl.prog.rows.includes(index) }">
@@ -866,12 +862,12 @@
             <!-- the end of a program with labels, when some branch goes to it -->
             <tr v-if="flow?.ends" class="flow-end" :class="{ 'flow-target': isTarget(flow.rows.length) }" :data-flow="flow.rows.length">
               <td></td><td></td><td class="label-cell">end</td><td class="text-cell">{{ t('(end of the program)') }}</td>
-              <td v-for="k in (shownView === 0 ? 3 : 2)" :key="k" class="type-col"></td>
+              <td v-for="k in (shownView === 0 ? 1 : 2)" :key="k" class="type-col"></td>
             </tr>
             <!-- the block of instructions executed after each call of the loop -->
             <template v-if="epilogue.length">
               <tr class="epilogue-separator">
-                <td :colspan="shownView === 0 ? 5 : 4"
+                <td :colspan="shownView === 0 ? 3 : 4"
                     :title="t('These instructions run once after each repetition of the loop (Rep times): at the end of each call, or in each iteration of the outer loop')">
                   {{ t('After each repetition') }}{{ (programOptions.rep ?? 1) > 1 ? ` (×${programOptions.rep})` : '' }}
                 </td>
@@ -889,9 +885,7 @@
                     :checked="shownInTimeline(bodyCount + j)" @click.stop @change="toggleShown(bodyCount + j, $event)"
                     :title="t('Show this instruction in the compact timeline')">{{ bodyCount + j }}</td>
                 <td :title="instructionSummary(epilogue, j, { ...summaryOptions, after: true })">{{ inst.text }}</td>
-                <td class="type-col" v-if="shownView === 0">{{ inst.type }}</td>
-                <td class="type-col" v-if="shownView === 0">{{ inst.oper }}</td>
-                <td class="type-col" v-if="shownView === 0">{{ inst.size }}</td>
+                <td class="type-col oper-col" v-if="shownView === 0">{{ operationName(inst) }}</td>
                 <td class="type-col" v-if="shownView === 1">{{ inst.latency }}</td>
                 <td class="type-col ports-col" v-if="shownView === 1">{{ portsMaskToString(inst.ports) }}</td>
               </tr>
@@ -914,6 +908,7 @@
 <style scoped>
   /* a program with labels: the strip of the arrows, the labels and the texts (aligned at the left) */
   .table-container { position: relative; }
+  .instructions-table td.oper-col { text-align: left; white-space: nowrap; padding: 1px 8px; }
   .instructions-table th.num-col { width: 1%; min-width: 3em; white-space: nowrap; }
   .instructions-table.with-labels td.flow-cell, .instructions-table.with-labels td.label-cell { border-left: none; border-right: none; }
   .instructions-table.with-labels td.text-cell { text-align: left; border-left: none; white-space: nowrap; padding-right: 8px; width: 45%; }
