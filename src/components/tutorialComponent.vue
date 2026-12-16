@@ -694,7 +694,12 @@ function answerCheck(id, k, v) {
   const ok = Math.abs(Number(v) - target) <= Number(field.tolerance ?? 0.01) + 1e-9
   return `<b style="color:${ok ? '#2e7d32' : '#c62828'}">${v}${label}</b>`
 }
-const answerValues = (text) => typeof text !== 'string' ? text : text.replace(/\{\{(answer|answerCheck)\.([\w-]+)\.(\d+)\}\}/g, (_, kind, id, k) => {
+// {{choice.ID}}: the label of the choice made in the card ID (e.g. a one-click prediction)
+const choiceValue = (id) => {
+  const label = (currentTutorial.value?.steps ?? []).find(s => s.id === id)?.choices?.[taskStates.value[id]?.choice]?.label
+  return label ? rt(label) : '…'
+}
+const answerValues = (text) => typeof text !== 'string' ? text : text.replace(/\{\{choice\.([\w-]+)\}\}/g, (_, id) => choiceValue(id)).replace(/\{\{(answer|answerCheck)\.([\w-]+)\.(\d+)\}\}/g, (_, kind, id, k) => {
   const answer = taskStates.value[id]?.answer
   const v = Array.isArray(answer) ? answer[k] : undefined
   if (v === undefined || v === null) return '…'

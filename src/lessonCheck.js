@@ -17,7 +17,7 @@ const PANELS = ['simulationComponent', 'staticAnalysisComponent', 'timelineCompo
 const CARD_LOCKS = ['program', 'N', 'Rep', 'processorPanel', 'cacheTotals']
 const LANGS = ['en', 'es', 'ca']
 // the first part of the names of the live values ({{name}}), and those of the answers
-const VALUE_HEADS = new Set([...TUTORIAL_VALUE_NAMES.map(n => n.split('.')[0]), 'answer', 'answerCheck'])
+const VALUE_HEADS = new Set([...TUTORIAL_VALUE_NAMES.map(n => n.split('.')[0]), 'answer', 'answerCheck', 'choice'])
 const ACTION_FIELDS = ['actions', 'action', 'showMe', 'exploreActions', 'exploreEndActions']
 
 const nameOf = (r) => (typeof r === 'string' ? r : r?.name ?? '')
@@ -65,11 +65,13 @@ export function checkLessonFile(lesson, known = {}) {
   const trilingual = JSON.stringify(lesson).includes('"es":')
   const texts = (value, where) => {
     if (typeof value === 'string') {
-      for (const [, name] of value.matchAll(/\{\{\s*([\w.+]+)\s*(?:\|\s*\d+\s*)?\}\}/g)) {
+      for (const [, name] of value.matchAll(/\{\{\s*([\w.+-]+)\s*(?:\|\s*\d+\s*)?\}\}/g)) {
         const head = name.split('.')[0]
         if (!VALUE_HEADS.has(head)) errors.push(`${where}: unknown live value {{${name}}}`)
         if ((head === 'answer' || head === 'answerCheck') && !exists(name.split('.')[1]))
           errors.push(`${where}: {{${name}}} names a question that does not exist`)
+        if (head === 'choice' && !ids.get(name.split('.')[1])?.choices?.length)
+          errors.push(`${where}: {{${name}}} names a card without choices`)
       }
     } else if (isText(value)) {
       if (trilingual) for (const l of LANGS) if (!(l in value)) warnings.push(`${where}: no text in "${l}"`)

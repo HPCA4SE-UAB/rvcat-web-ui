@@ -155,6 +155,7 @@ parentheses (`{{resource.P1+P3}}` for names with `+`).
 | `critical.K` | % of the critical path of instruction K |
 | `patternFrom`, `patternTo`, `patternCycles`, `mispredPerIter` | critical pattern, branches |
 | `answer.ID.K`, `answerCheck.ID.K` | the K-th number answered in question ID (with its check) |
+| `choice.ID` | the label of the choice made in the card ID (a one-click prediction) |
 
 ## 7. Selectors of the interface
 

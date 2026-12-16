@@ -1,0 +1,191 @@
+# L0A "Who waits for whom?": teaching strategy
+
+The method and the meaning of the four questions: `.claude/skills/rvcat-lessons/strategy.md`.
+Describes version 1 of `public/lesson/L0A-ooo.json`. L0A and L0B will replace L0-intro (`L0-strategy.md`).
+
+**Prerequisites**: to read a short loop in C; what a memory, a register and a clock cycle are.
+L0-tour is optional.
+
+**Question of the whole lesson**: why do three loops that do the same work take 4, 2 and 4 cycles for
+each operation?
+
+**Final objective**: given a loop and the latencies, the student predicts its time from its
+dependences, without simulating.
+
+**What is left out, and the student is told so**: the limits of the resources. The second card says:
+"for now, this processor has resources to spare: no instruction ever waits for a free place. Lesson 0B
+removes this assumption". Ports, `*`, dispatch width, throughput and the Static Analysis panel do not
+appear. Branch prediction: one sentence ("the processor goes on without waiting for the branch").
+
+**Processor**: `L0A-CPU`, embedded. Dispatch and retire 8, ROB 200, 11 ports: 1 INT+BRANCH, 2 INT,
+4 MEM, 4 FLOAT. Latencies: FLOAT 2, LOAD 4, the rest 1. No row of any program has `*`.
+
+| N = 1,000 | Instructions in the loop | Operations per iteration | Cycles/operation | Additions in the chain, per operation |
+|---|---|---|---|---|
+| Base | 7 | 1 | 4.01 | 2 |
+| V1 | 7 | 1 | 2.01 | 1 |
+| V2 (unrolled) | 11 | 2 | 4.01 | 2 |
+| V3 (unrolled, parentheses of V1) | 11 | 2 | 1.01 | 1/2 |
+
+## Part 1. Do fewer instructions take less time? (8–10 min)
+
+Objective: the student can reject, with their own measures, "fewer instructions, less time".
+
+### 1.1 The time of a loop is a number (`loop`, `simulate`, `n2000`; optional: `ilp-more`, `compiler-more`)
+- **Before**: reads C; thinks of time in seconds, or as O(N).
+- **To learn**: the constant of O(N) can be measured: cycles per algorithmic operation.
+- **How**: simulates Base with N = 1,000 (4,008 cycles) and predicts with one click the cycles for N = 2,000.
+- **Awareness**: simulates N = 2,000 and sees its number (8,008) confirmed.
+
+### 1.2 The processor executes instructions, not C (`compiler`, `q-control`; optional: `isa-more`, `isa-what`, `asm-x86`, `asm-arm`, `asm-riscv`)
+- **Before**: the loop and its time (1.1).
+- **To learn**: an iteration is 7 instructions, and 3 of them only control the loop.
+- **How**: points at each line of C and finds its instructions; chooses which ones would still be there
+  if the loop added nothing.
+- **Awareness**: the 3 chosen are the ones that V2 saves in the next step.
+
+### 1.3 Two versions, two predictions (`predict-v1`, `v2-unrolled`, `predict-v2`)
+- **Before**: 7 instructions, 4 cycles. Wrong idea: the time follows the number of instructions.
+- **To learn**: V1 has the same instructions and takes half; V2 has fewer (5.5) and gains nothing.
+- **How**: predicts each one with one click (less, the same, more), and then simulates.
+- **Awareness**: of not knowing: the predictions fail, and the card says that part 4 comes back to them.
+
+### 1.4 The paradox (`paradox`)
+- **Before**: three pairs (instructions, time), measured by the student.
+- **To learn**: counting instructions is not enough: we must know *when* each one executes.
+- **How**: chooses which statements agree with the three measures.
+- **Awareness**: closes the part: the student rejects the wrong idea with their own data.
+
+## Part 2. One at a time: what does an iteration cost? (5–8 min)
+
+Objective: the student can compute the time of an iteration executed one instruction at a time, and say
+why that model does not explain the measures.
+
+### 2.1 The life of an instruction (`latency`)
+- **Before**: the 7 instructions and their types (1.2).
+- **To learn**: dispatch, execute, write, retire; the latency is the number of cycles in execute.
+- **How**: finds in the column Latency which instruction executes for the longest time (the load, 4).
+- **Awareness**: 2.2 needs these numbers.
+
+### 2.2 29 cycles (`sequential`, `seq-sim`)
+- **Before**: the latencies (2.1).
+- **To learn**: to read the timeline: one row for each instruction, one column for each cycle.
+- **How**: adds by hand 15 cycles of execution and 2 more (D and W) for each instruction, and then looks
+  for the result in the timeline.
+- **Awareness**: the number computed by hand, 29, is the one of the timeline.
+
+### 2.3 The model fails twice (`q-seq-v1`)
+- **Before**: 29 (2.2); the measures 4 and 2 (1.1, 1.3).
+- **To learn**: the processor executes several instructions at the same time, and that alone must explain
+  why Base and V1 are different.
+- **How**: computes the same for V1, a program not analysed yet: also 29. Chooses what this model cannot
+  explain: the 4 cycles, and the difference between Base and V1.
+- **Awareness**: closes the part with a new case: the student finds the limit of their own model.
+
+## Part 3. When does each instruction start? (10–12 min)
+
+Objective: given the program, the student can compute the cycle in which any instruction executes, and
+say which instruction it was waiting for.
+
+### 3.1 An instruction overtakes an older one (`overlap`, `q-overtake`)
+- **Before**: to read the timeline (2.2). Wrong idea: the program runs in its order.
+- **To learn**: an instruction starts as soon as its data are ready, not when its turn comes.
+- **How**: looks in the timeline of Base for an instruction whose first E comes before that of an older one.
+- **Awareness**: the student has found the case: the second load starts in cycle 2, the first addition in cycle 6.
+
+### 3.2 Who waits for whom (`q-dot`, `q-dep`)
+- **Before**: the rule "when its data are ready" (3.1).
+- **To learn**: the dependences of the program, also between iterations, and the `·` of a row that waits.
+  A result can be used in the cycle after the last E.
+- **How**: checks statements of the type "A waits for B" by following the arrows.
+- **Awareness**: each statement is checked in the timeline, not in the text.
+
+### 3.3 Two values of tmp at the same time (`q-tmp`)
+- **Before**: an instruction can overtake an older one (3.1).
+- **To learn**: renaming: using the same register again is not a dependence; only needing its value is.
+- **How**: explains a fact that looks like an error: the load [1,2] writes `tmp` in cycle 7, before the older
+  addition [0,5] reads `tmp` in cycle 8. (With resources to spare, the case of `i` of L0-intro does not happen.)
+- **Awareness**: the student solves an apparent contradiction with "who produces my data?".
+
+### 3.4 Out of order inside, in order outside (`q-dash`; optional: `in-order`)
+- **Before**: E is out of order (3.1).
+- **To learn**: `-`: finished, waiting for the older ones to retire. It does not delay any other instruction.
+- **How**: decides whether the many dashes of `i = i + 1` delay the next iteration.
+- **Awareness**: it separates the waits that matter (`·`) from those that do not (`-`): part 4 uses it.
+
+### 3.5 Close: the student does the work of the processor (`by-hand`, `by-hand-check`)
+- **Before**: the dependences (3.2), the latencies (2.1). Given: the cycles of the loads of V1.
+- **To learn**: nothing new: the rule is enough to compute a timeline.
+- **How**: with the timeline hidden, computes the last E of [0,4], [0,5] and [1,5] of **V1**, whose timeline
+  has not been seen: 7, 9 and 11.
+- **Awareness**: a new case without help: the timeline appears with the three numbers. The usual error in the
+  third one (to forget that it also waits for the previous `sum`) has its own explanation.
+
+## Part 4. The chain that sets the time (10–12 min)
+
+Objective: the student can find the chain of dependences that sets the time of a loop, and explain with
+it the paradox of part 1.
+
+### 4.1 Iterations just as long, loops twice as fast (`q-pace`, `q-pace-v1`)
+- **Before**: to compute when each instruction executes (3.5).
+- **To learn**: the time per iteration is the distance between two iterations, not the length of one.
+- **How**: measures both in Base and V1. Length of iteration 0, from its first E to its last: 8 and 8 (4 + 2 + 2).
+  Distance: 4 and 2.
+- **Awareness**: the distances are the measures of part 1; the lengths do not distinguish the programs.
+
+### 4.2 From the end, backwards (`q-back`, `critical`)
+- **Before**: each wait has a cause (3.2).
+- **To learn**: the critical path: from the last instruction, who was it waiting for? And that one?
+- **How**: follows three links by hand, and then shows the path in red.
+- **Awareness**: the red path goes through the links that the student followed: the additions of `sum`.
+
+### 4.3 What if the loads took 20 cycles? (`slow-loads`, `fast-add`)
+- **Before**: the critical path (4.2). Wrong idea: the slowest instruction is the problem.
+- **To learn**: only the instructions of the chain matter; the others run in parallel with it.
+- **How**: predicts the time of Base with LOAD = 20, changes the latency and simulates.
+- **Awareness**: strong: instructions 5 times slower, and the loop goes from 4.01 to 4.02. The same
+  change in the addition (2 to 1) takes it to 2.01.
+
+### 4.4 The paradox, solved (`q-chain`, `solved`)
+- **Before**: the paradox (1.4); only the chain matters (4.3).
+- **To learn**: V1 has one addition per operation in the chain; V2 still has two.
+- **How**: fills in the last column of the table of part 1: additions in the chain per operation.
+- **Awareness**: their first answers appear again ("in part 1 you said: more") next to a table in which
+  the new column, times 2 cycles, gives exactly the three times.
+
+### 4.5 The rule (`q-other-chain`, `rule`)
+- **Before**: the chain of `sum` (4.4).
+- **To learn**: time = latency of the chain between iterations / operations per iteration. If there are
+  several chains, the longest one decides.
+- **How**: looks for the other chain of Base (`i = i + 1`, 1 cycle) and says why it does not matter.
+- **Awareness**: applies the rule to a chain that nobody had mentioned.
+
+## Part 5. Your turn: a loop that you have not seen (5 min)
+
+Objective: the student predicts the time of a new loop without simulating.
+
+### 5.1 V3 (`v3-predict`, `v3-check`)
+- **Before**: the rule (4.5); how V1 and V2 are built (1.3).
+- **To learn**: nothing new: it is the proof of the lesson.
+- **How**: reads `sum = sum + ((V[i]+W[i]) + (V[i+1]+W[i+1]))`, with the timeline and the simulation
+  blocked, and saves its cycles per operation.
+- **Awareness**: simulates it: 1.01. One addition of 2 cycles in the chain, for 2 operations. The usual
+  errors (2: "as V1"; 4: "as V2"; 3: "three additions") have their own explanation.
+
+### 5.2 What is missing (`q-limit`, `summary`)
+- **Before**: V2 alone gave nothing, V1 gave half, and both together a quarter.
+- **To learn**: the limit of the model. Adding 100 pairs in parentheses in each iteration, the rule
+  gives 0.02 cycles per operation. Is it possible?
+- **How**: chooses what the processor would need (100 operations of two loads every 2 cycles).
+- **Awareness**: "you have predicted the time of a loop that you had not seen", with their number; and
+  they know which assumption it depends on. It is the question of lesson 0B.
+
+## What changed from L0-intro
+
+- **To L0B**: `q-port`, `q-star`, `bounds`, `bounds-more`, `q-fast`, `processor`, `fast-explore`,
+  `fast-check`.
+- **Removed**: the processor of one instruction per cycle (`pipeline`, `explore-timeline`, `q-cycles`:
+  7 cycles): its limit is the dispatch, a resource. Also `sim-auto` (the cards simulate), `pipelining`,
+  `engine`, `engine-detail`, `ooo` and `crit-share` (its column is shown in `slow-loads`).
+- The **Processor panel stays hidden**: the cards change the latencies, and the column Latency shows
+  them. So the 11 ports are never drawn.

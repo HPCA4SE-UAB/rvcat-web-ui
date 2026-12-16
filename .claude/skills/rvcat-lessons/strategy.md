@@ -46,7 +46,8 @@ Check the chain:
 2. **The reason, not the result**: the answer asks *why*; the right option is the idea of the step, and
    each wrong one is a typical error, whose explanation gives a clue.
 3. **Before and after**: the student sees again their own first answer, next to what they know now.
-   `{{answer.ID.K}}`, or `{{answerCheck.ID.K}}` with colours (numeric questions with `predictOnly`).
+   `{{answer.ID.K}}`, or `{{answerCheck.ID.K}}` with colours (numeric questions with `predictOnly`);
+   `{{choice.ID}}` for a one-click prediction.
 4. **A new case, without help**: the same idea in a program, a processor or an N not seen yet. It is the
    only real proof of the objective: at least one for each part.
 5. **Own words**: the student writes the conclusion before reading it (`selfCheck`), voluntary and
