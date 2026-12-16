@@ -13,9 +13,107 @@
     "version": 5,
     "intro": true,
     "programs": [
-        "Base",
-        "V1",
-        "V2",
+        {
+          "name": "Base",
+          "description": "float Base(float V[], float W[], int N)\n{\n  float sum = 0;\n  for (int i=0; i<N; i++) {\n    sum = sum + V[i] + W[i];\n  }\n  return sum;\n}",
+          "sourceNote": {"en": "scalar, not unrolled: one element of each vector per iteration", "es": "escalar, sin desenrollar: un elemento de cada vector por iteración", "ca": "escalar, sense desenrotllar: un element de cada vector per iteració"},
+          "compile": "gcc -O2 sum.c -o Base",
+          "N": null,
+          "vlen": null,
+          "rep": 1,
+          "repIndependent": true,
+          "repStrides": {},
+          "mapWidth": {},
+          "declarations": [
+            {"name": "tmp", "role": "data", "type": "FLOAT", "size": "single"},
+            {"name": "V", "role": "array", "type": "FLOAT", "size": "single"},
+            {"name": "i", "role": "index", "type": "INT", "size": "word"},
+            {"name": "sum", "role": "data", "type": "FLOAT", "size": "single"},
+            {"name": "W", "role": "array", "type": "FLOAT", "size": "single"},
+            {"name": "c", "role": "condition", "type": "INT", "size": "word"},
+            {"name": "N", "role": "read-only", "type": "INT", "size": "word"}
+          ],
+          "data": null,
+          "instruction_list": [
+            {"text": "tmp = V[i]", "cLine": 5, "type": "MEM", "oper": "LOAD", "size": "word", "destin": "tmp", "source1": "i", "source2": "V", "source3": "", "constant": "", "stride": 1, "lanes": 1},
+            {"text": "sum = sum + tmp", "cLine": 5, "type": "FLOAT", "oper": "ADD", "size": "single", "destin": "sum", "source1": "sum", "source2": "tmp", "source3": "", "constant": ""},
+            {"text": "tmp = W[i]", "cLine": 5, "type": "MEM", "oper": "LOAD", "size": "word", "destin": "tmp", "source1": "i", "source2": "W", "source3": "", "constant": "", "stride": 1, "lanes": 1},
+            {"text": "sum = sum + tmp", "cLine": 5, "type": "FLOAT", "oper": "ADD", "size": "single", "destin": "sum", "source1": "sum", "source2": "tmp", "source3": "", "constant": ""},
+            {"text": "i = i + 1", "cLine": 4, "type": "INT", "oper": "ARITH", "size": "word", "destin": "i", "source1": "i", "source2": "", "source3": "", "constant": "1", "stride": 1},
+            {"text": "c = i != N", "cLine": 4, "type": "INT", "oper": "ARITH", "size": "word", "destin": "c", "source1": "i", "source2": "N", "source3": "", "constant": "", "stride": 1},
+            {"text": "if c go back", "cLine": 4, "type": "BRANCH", "oper": "", "size": "", "destin": "", "source1": "c", "source2": "", "source3": "", "constant": "", "stride": 1}
+          ],
+          "epilogue": []
+        },
+        {
+          "name": "V1",
+          "description": "float V1(float V[], float W[], int N)\n{\n  float sum = 0;\n  for (int i=0; i<N; i++)\n    sum = sum + (V[i] + W[i]);\n  return sum;\n}",
+          "sourceNote": {"en": "like Base, with other parentheses: V[i] and W[i] are added first, and then their sum to sum", "es": "como Base, con otros paréntesis: primero se suman V[i] y W[i], y después su suma a sum", "ca": "com Base, amb altres parèntesis: primer se sumen V[i] i W[i], i després la seva suma a sum"},
+          "compile": "gcc -O2 sum_v1.c -o V1",
+          "N": null,
+          "vlen": null,
+          "rep": 1,
+          "repIndependent": true,
+          "repStrides": {},
+          "mapWidth": {},
+          "declarations": [
+            {"name": "tmp", "role": "data", "type": "FLOAT", "size": "single"},
+            {"name": "V", "role": "array", "type": "FLOAT", "size": "single"},
+            {"name": "i", "role": "index", "type": "INT", "size": "word"},
+            {"name": "tmp2", "role": "data", "type": "FLOAT", "size": "single"},
+            {"name": "W", "role": "array", "type": "FLOAT", "size": "single"},
+            {"name": "sum", "role": "data", "type": "FLOAT", "size": "single"},
+            {"name": "c", "role": "condition", "type": "INT", "size": "word"},
+            {"name": "N", "role": "read-only", "type": "INT", "size": "word"}
+          ],
+          "data": null,
+          "instruction_list": [
+            {"text": "tmp = V[i]", "cLine": 5, "type": "MEM", "oper": "LOAD", "size": "word", "destin": "tmp", "source1": "i", "source2": "V", "source3": "", "constant": "", "stride": 1, "lanes": 1},
+            {"text": "tmp2 = W[i]", "cLine": 5, "type": "MEM", "oper": "LOAD", "size": "word", "destin": "tmp2", "source1": "i", "source2": "W", "source3": "", "constant": "", "stride": 1, "lanes": 1},
+            {"text": "tmp = tmp + tmp2", "cLine": 5, "type": "FLOAT", "oper": "ADD", "size": "single", "destin": "tmp", "source1": "tmp", "source2": "tmp2", "source3": "", "constant": ""},
+            {"text": "sum = sum + tmp", "cLine": 5, "type": "FLOAT", "oper": "ADD", "size": "single", "destin": "sum", "source1": "sum", "source2": "tmp", "source3": "", "constant": ""},
+            {"text": "i = i + 1", "cLine": 4, "type": "INT", "oper": "ARITH", "size": "word", "destin": "i", "source1": "i", "source2": "", "source3": "", "constant": "1"},
+            {"text": "c = i != N", "cLine": 4, "type": "INT", "oper": "ARITH", "size": "word", "destin": "c", "source1": "i", "source2": "N", "source3": "", "constant": ""},
+            {"text": "if c go back", "cLine": 4, "type": "BRANCH", "oper": "", "size": "", "destin": "", "source1": "c", "source2": "", "source3": "", "constant": "", "stride": 1}
+          ],
+          "epilogue": []
+        },
+        {
+          "name": "V2",
+          "description": "float V2(float V[], float W[], int N)\n{\n  float sum = 0;\n  for (int i=0; i<N; i+=2) {\n    sum = sum + V[i] + W[i]\n              + V[i+1] + W[i+1];\n  }\n  return sum;\n}",
+          "sourceNote": {"en": "unrolled 2 times by the programmer: 2 elements of each vector per iteration", "es": "desenrollado 2 veces por el programador: 2 elementos de cada vector por iteración", "ca": "desenrotllat 2 vegades pel programador: 2 elements de cada vector per iteració"},
+          "compile": "gcc -O2 sum_v2.c -o V2",
+          "N": null,
+          "vlen": null,
+          "rep": 1,
+          "repIndependent": true,
+          "repStrides": {},
+          "mapWidth": {},
+          "declarations": [
+            {"name": "tmp", "role": "data", "type": "FLOAT", "size": "single"},
+            {"name": "V", "role": "array", "type": "FLOAT", "size": "single"},
+            {"name": "i", "role": "index", "type": "INT", "size": "word"},
+            {"name": "sum", "role": "data", "type": "FLOAT", "size": "single"},
+            {"name": "W", "role": "array", "type": "FLOAT", "size": "single"},
+            {"name": "c", "role": "condition", "type": "INT", "size": "word"},
+            {"name": "N", "role": "read-only", "type": "INT", "size": "word"}
+          ],
+          "data": null,
+          "instruction_list": [
+            {"text": "tmp = V[i]", "cLine": 5, "type": "MEM", "oper": "LOAD", "size": "word", "destin": "tmp", "source1": "i", "source2": "V", "source3": "", "constant": "", "stride": 2, "lanes": 1},
+            {"text": "sum = sum + tmp", "cLine": 5, "type": "FLOAT", "oper": "ADD", "size": "single", "destin": "sum", "source1": "sum", "source2": "tmp", "source3": "", "constant": ""},
+            {"text": "tmp = W[i]", "cLine": 5, "type": "MEM", "oper": "LOAD", "size": "word", "destin": "tmp", "source1": "i", "source2": "W", "source3": "", "constant": "", "stride": 2, "lanes": 1},
+            {"text": "sum = sum + tmp", "cLine": 5, "type": "FLOAT", "oper": "ADD", "size": "single", "destin": "sum", "source1": "sum", "source2": "tmp", "source3": "", "constant": ""},
+            {"text": "tmp = V[i+1]", "cLine": 6, "type": "MEM", "oper": "LOAD", "size": "word", "destin": "tmp", "source1": "i", "source2": "V", "source3": "", "constant": "1", "stride": 2, "lanes": 1},
+            {"text": "sum = sum + tmp", "cLine": 6, "type": "FLOAT", "oper": "ADD", "size": "single", "destin": "sum", "source1": "sum", "source2": "tmp", "source3": "", "constant": ""},
+            {"text": "tmp = W[i+1]", "cLine": 6, "type": "MEM", "oper": "LOAD", "size": "word", "destin": "tmp", "source1": "i", "source2": "W", "source3": "", "constant": "1", "stride": 2, "lanes": 1},
+            {"text": "sum = sum + tmp", "cLine": 6, "type": "FLOAT", "oper": "ADD", "size": "single", "destin": "sum", "source1": "sum", "source2": "tmp", "source3": "", "constant": ""},
+            {"text": "i = i + 2", "cLine": 4, "type": "INT", "oper": "ARITH", "size": "word", "destin": "i", "source1": "i", "source2": "", "source3": "", "constant": "2"},
+            {"text": "c = i != N", "cLine": 4, "type": "INT", "oper": "ARITH", "size": "word", "destin": "c", "source1": "i", "source2": "N", "source3": "", "constant": ""},
+            {"text": "if c go back", "cLine": 4, "type": "BRANCH", "oper": "", "size": "", "destin": "", "source1": "c", "source2": "", "source3": "", "constant": "", "stride": 2}
+          ],
+          "epilogue": []
+        },
         {
             "name": "MV-rows",
             "description": "// A: 8×8 floats stored by rows\nvoid mv(float A[8][8], float X[8],\n        float Y[8])\n{\n  // outer loop: Rep = 8 in RVCAT\n  for (int i=0; i<8; i++) {\n    float s = 0;\n    for (int j=0; j<8; j++)\n      s = s + A[i][j] * X[j];\n    Y[i] = s;\n  }\n}",
@@ -1187,7 +1285,6 @@
     "locks": {
         "programEditor": true,
         "tutorialEditor": true,
-        "loopTransforms": true,
         "upload": true,
         "remove": true,
         "processor": "all",

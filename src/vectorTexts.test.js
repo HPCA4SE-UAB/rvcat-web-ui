@@ -16,12 +16,16 @@ describe('texts of vector instructions', () => {
     expect(parseInstruction('x[0:1] = shuffle(y[0:3], [0, 4])').ok).toBe(false)            // y has the lanes 0-3
   })
 
-  it('gives the fields of a reduction and of a broadcast', () => {
-    const list = [{ text: 'x[0:3] = k' }, { text: 's = sum(x[0:3])' }, { label: 'L', text: 'go to L', type: 'BRANCH' }]
+  it('gives the fields of the lane 0 and of a broadcast', () => {
+    const list = [{ text: 'x[0:3] = k' }, { text: 's = x[0] + y[0]' }, { text: 'y[0:3] = x[0:3] + x[0:3]' }, { label: 'L', text: 'go to L', type: 'BRANCH' }]
     const { derived } = analyzeProgramText(list, [{ name: 'k', type: 'FLOAT', size: 'double' }])
     expect(derived[0]).toMatchObject({ type: 'VFLOAT', oper: 'SHUFFLE', destin: 'x', source1: 'k', lanes: 4 })
-    expect(derived[1]).toMatchObject({ type: 'VFLOAT', oper: 'ADD', size: 'double', destin: 's', source1: 'x', lanes: 4 })
-    expect(parseInstruction('s = sum(x)').ok).toBe(false)
+    expect(derived[1]).toMatchObject({ type: 'FLOAT', oper: 'ADD', size: 'double', destin: 's', source1: 'x', source2: 'y', lanes: 1 })
+    const move = [{ text: 'x[0:3] = 1' }, { text: 'k = x[0]' }, { text: 'k = x[0] + 1' }, { label: 'L', text: 'go to L', type: 'BRANCH' }]
+    const ints = analyzeProgramText(move, [{ name: 'k', type: 'INT', size: 'word' }])
+    expect(ints.derived[1]).toMatchObject({ type: 'VINT', oper: 'CVT', destin: 'k', source1: 'x', lanes: 4 })
+    expect(ints.warnings.filter(w => w.code === 'T7').map(w => w.index)).toEqual([2])
+    expect(parseInstruction('s = sum(x[0:3])').ok).toBe(false)                              // no instruction does it
   })
 
   it('the fields of the examples agree with their texts', () => {
@@ -51,6 +55,6 @@ describe('values and tooltips of vectors', () => {
   it('says where each lane comes from', () => {
     expect(shuffledLanes('x[0:3] = shuffle(y[4:5], z[0:1], [0,2,1,3])')).toEqual({ v: 'x', list: 'y[4], z[0], y[5], z[1]' })
     const list = program('IF-simd').instruction_list
-    expect(instructionSummary(list, list.length - 1, { executable: true })).toMatch(/all the lanes of vhi/)
+    expect(instructionSummary(list, list.length - 1, { executable: true })).toMatch(/l\[0\] in hi/)
   })
 })

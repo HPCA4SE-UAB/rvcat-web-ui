@@ -23,7 +23,6 @@ import { t } from '@/i18n'
 export const DEFAULT_LOCKS = {
   programEditor:  false,
   tutorialEditor: true,
-  loopTransforms: true,
   upload:         true,
   remove:         true,
   processor:      [],

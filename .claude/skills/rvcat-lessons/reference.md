@@ -26,7 +26,7 @@ Lesson `locks` (what the student cannot change during the lesson):
 
 | Lock | Values |
 |---|---|
-| `programEditor`, `tutorialEditor`, `loopTransforms`, `upload`, `remove` | `true` / `false` (the published lessons set all to `true`) |
+| `programEditor`, `tutorialEditor`, `upload`, `remove` | `true` / `false` (the published lessons set all to `true`) |
 | `processor` | `"all"`, or a list of `dispatch`, `retire`, `rob`, `cache`, `bPenalty`, `ports`, `latencies` |
 | `N` | `{ "fixed": 1000 }` or `{ "min": 100, "max": 5000 }` |
 | `simulation` | `{ "sched": "optimal"|"greedy", "speculation": "stall"|"wrong-path" }` (fixed options) |
@@ -175,7 +175,7 @@ parentheses (`{{resource.P1+P3}}` for names with `+`).
 Program (`public/program/NAME.json`). This is a summary: to write one, follow [programs.md](programs.md).
 
 ```json
-{ "name": "Base", "description": "C source of the function", "N": 1000,
+{ "name": "Mine", "description": "C source of the function", "N": 1000,
   "declarations": [{ "name": "V", "role": "array", "type": "FLOAT", "size": "single" }, ...],
   "instruction_list": [
     { "text": "tmp = V[i]", "cLine": 5, "type": "MEM", "oper": "LOAD", "size": "word",

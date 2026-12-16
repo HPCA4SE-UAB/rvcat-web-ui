@@ -348,7 +348,8 @@
 </script>
 
 <template>
-  <div class="header processor-part">
+  <section class="side-card processor-part" id="processor-card">
+  <div class="header">
       <div class="section-title-and-info">
         <button v-if="!foldLocked" class="fold-toggle" id="processor-fold-toggle"
                 :aria-expanded="!simState.processorFolded"
@@ -386,17 +387,18 @@
       </div>
   </div>
 
-  <div v-if="simState.processorFolded" class="processor-summary processor-part" id="processor-summary"
+  <div v-if="simState.processorFolded" class="processor-summary" id="processor-summary"
        :title="t('Folded processor. Unfold it (▸) to see its diagram and, after a simulation, the usage of each resource')">
     {{ processorSummary }}
   </div>
-  <div v-show="!simState.processorFolded" class="graph-section processor-part">
+  <div v-show="!simState.processorFolded" class="graph-section">
     <div class="processor-container">
       <ProcessorDiagram v-if="simState.simulatedProcess?.ports" :process="simState.simulatedProcess" :usage="shownUsage"
                         :highlight-ports="settledPorts" :stage="settledStage" :locked="locked"
                         :in-lesson="!!simState.lesson" @open-cache="showCacheWindow = true" />
     </div>
   </div>
+  </section>
 
   <CacheConfigWindow v-if="showCacheWindow" :config="cacheConfig"
                      :instruction-list="simState.simulatedProcess?.instruction_list ?? []"
@@ -493,7 +495,7 @@
   .fold-toggle:hover { color: #0b2e5c; }
   .processor-summary {
     margin: 2px 4px 6px; padding: 3px 8px; border-radius: 4px; background: #eef2f7;
-    font-size: 0.8rem; color: #333; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    font-size: 0.8rem; color: #333; line-height: 1.3;
   }
   .settings-container {
     display: flex;

@@ -77,7 +77,6 @@ describe('locks', () => {
   it('apply the locks of the lesson, except what the goal card allows', () => {
     expect(isLocked(null, 'programEditor')).toBe(false)
     expect(isLocked(l, 'tutorialEditor')).toBe(true)        // default in lessons
-    expect(isLocked(l, 'loopTransforms')).toBe(true)
     expect(isLocked(l, 'programEditor')).toBe(false)
     expect(isLocked(l, 'processor.dispatch')).toBe(true)
     expect(isLocked(l, 'processor.rob')).toBe(false)

@@ -34,6 +34,8 @@ export default {
   "Wait for dirty writeback before filling block {a}": { es: "Espera la escritura de un bloque modificado antes de llenar el bloque {a}", ca: "Espera l'escriptura d'un bloc modificat abans d'omplir el bloc {a}" },
   "Wait for block {a}": { es: "Espera el bloque {a}", ca: "Espera el bloc {a}" },
   "wrong path (squashed)": { es: "camino erróneo (anulada)", ca: "camí erroni (anul·lada)" },
+  "the copy is done here": { es: "la copia se hace aquí", ca: "la còpia es fa aquí" },
+  "It is a copy of a register, and the renaming does it now: {text} gives {x} the register that holds {y}. It takes no port and has no latency, and the instructions that read {x} wait for the one that computes {y}.": { es: "Es una copia de un registro, y la hace ahora el renombrado: {text} da a {x} el registro que contiene {y}. No usa ningún puerto ni tiene latencia, y las instrucciones que leen {x} esperan a la que calcula {y}.", ca: "És una còpia d'un registre, i la fa ara el reanomenament: {text} dona a {x} el registre que conté {y}. No fa servir cap port ni té latència, i les instruccions que llegeixen {x} esperen la que calcula {y}." },
   "mispredicted branch": { es: "salto mal predicho", ca: "salt mal predit" },
   "Instruction description unavailable": { es: "Descripción de la instrucción no disponible", ca: "Descripció de la instrucció no disponible" },
   "MEM address": { es: "dirección MEM", ca: "adreça MEM" },

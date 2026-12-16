@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { checkProgram, enforceStructure } from './programChecks'
-import Base     from '../public/program/Base.json'
-import V2       from '../public/program/V2.json'
+import Base     from './fixtures/Base-stride.json'
+import V2       from './fixtures/V2-stride.json'
 import BaseSIMD from '../public/program/BaseSIMD.json'
 import example  from '../public/program/example.json'
 

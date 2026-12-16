@@ -2,12 +2,12 @@
   "name": "V2",
   "description": "float V2(float V[], float W[], int N)\n{\n  float sum = 0;\n  for (int i=0; i<N; i+=2) {\n    sum = sum + V[i] + W[i]\n              + V[i+1] + W[i+1];\n  }\n  return sum;\n}",
   "sourceNote": {
-    "en": "unrolled 2 times by the programmer: 2 elements of each vector per iteration",
-    "es": "desenrollado 2 veces por el programador: 2 elementos de cada vector por iteración",
-    "ca": "desenrotllat 2 vegades pel programador: 2 elements de cada vector per iteració"
+    "en": "executable: like Base, unrolled 2 times by the programmer: 2 elements of each vector per iteration. N must be even",
+    "es": "ejecutable: como Base, desenrollado 2 veces por el programador: 2 elementos de cada vector por iteración. N debe ser par",
+    "ca": "executable: com Base, desenrotllat 2 vegades pel programador: 2 elements de cada vector per iteració. N ha de ser parell"
   },
   "compile": "gcc -O2 sum_v2.c -o V2",
-  "N": null,
+  "N": 1000,
   "vlen": null,
   "rep": 1,
   "repIndependent": true,
@@ -57,11 +57,63 @@
       "size": "word"
     }
   ],
-  "data": null,
+  "data": {
+    "seed": 2,
+    "arrays": {
+      "V": {
+        "length": "N",
+        "init": {
+          "kind": "random",
+          "min": 0,
+          "max": 1
+        }
+      },
+      "W": {
+        "length": "N",
+        "init": {
+          "kind": "random",
+          "min": 0,
+          "max": 1
+        }
+      }
+    },
+    "registers": {},
+    "results": [
+      "sum"
+    ]
+  },
   "instruction_list": [
     {
+      "text": "sum = 0.0",
+      "type": "FLOAT",
+      "oper": "ADD",
+      "size": "single",
+      "destin": "sum",
+      "source1": "",
+      "source2": "",
+      "source3": "",
+      "constant": "0.0",
+      "stride": 1,
+      "lanes": 1,
+      "cLine": 3
+    },
+    {
+      "text": "i = 0",
+      "type": "INT",
+      "oper": "ARITH",
+      "size": "word",
+      "destin": "i",
+      "source1": "",
+      "source2": "",
+      "source3": "",
+      "constant": "0",
+      "stride": 1,
+      "lanes": 1,
+      "cLine": 4
+    },
+    {
+      "label": "Loop",
       "text": "tmp = V[i]",
-      "cLine": 5,
       "type": "MEM",
       "oper": "LOAD",
       "size": "word",
@@ -70,12 +122,12 @@
       "source2": "V",
       "source3": "",
       "constant": "",
-      "stride": 2,
-      "lanes": 1
+      "stride": 0,
+      "lanes": 1,
+      "cLine": 5
     },
     {
       "text": "sum = sum + tmp",
-      "cLine": 5,
       "type": "FLOAT",
       "oper": "ADD",
       "size": "single",
@@ -83,11 +135,13 @@
       "source1": "sum",
       "source2": "tmp",
       "source3": "",
-      "constant": ""
+      "constant": "",
+      "stride": 1,
+      "lanes": 1,
+      "cLine": 5
     },
     {
       "text": "tmp = W[i]",
-      "cLine": 5,
       "type": "MEM",
       "oper": "LOAD",
       "size": "word",
@@ -96,12 +150,12 @@
       "source2": "W",
       "source3": "",
       "constant": "",
-      "stride": 2,
-      "lanes": 1
+      "stride": 0,
+      "lanes": 1,
+      "cLine": 5
     },
     {
       "text": "sum = sum + tmp",
-      "cLine": 5,
       "type": "FLOAT",
       "oper": "ADD",
       "size": "single",
@@ -109,11 +163,13 @@
       "source1": "sum",
       "source2": "tmp",
       "source3": "",
-      "constant": ""
+      "constant": "",
+      "stride": 1,
+      "lanes": 1,
+      "cLine": 5
     },
     {
       "text": "tmp = V[i+1]",
-      "cLine": 6,
       "type": "MEM",
       "oper": "LOAD",
       "size": "word",
@@ -122,12 +178,12 @@
       "source2": "V",
       "source3": "",
       "constant": "1",
-      "stride": 2,
-      "lanes": 1
+      "stride": 0,
+      "lanes": 1,
+      "cLine": 6
     },
     {
       "text": "sum = sum + tmp",
-      "cLine": 6,
       "type": "FLOAT",
       "oper": "ADD",
       "size": "single",
@@ -135,11 +191,13 @@
       "source1": "sum",
       "source2": "tmp",
       "source3": "",
-      "constant": ""
+      "constant": "",
+      "stride": 1,
+      "lanes": 1,
+      "cLine": 6
     },
     {
       "text": "tmp = W[i+1]",
-      "cLine": 6,
       "type": "MEM",
       "oper": "LOAD",
       "size": "word",
@@ -148,12 +206,12 @@
       "source2": "W",
       "source3": "",
       "constant": "1",
-      "stride": 2,
-      "lanes": 1
+      "stride": 0,
+      "lanes": 1,
+      "cLine": 6
     },
     {
       "text": "sum = sum + tmp",
-      "cLine": 6,
       "type": "FLOAT",
       "oper": "ADD",
       "size": "single",
@@ -161,11 +219,13 @@
       "source1": "sum",
       "source2": "tmp",
       "source3": "",
-      "constant": ""
+      "constant": "",
+      "stride": 1,
+      "lanes": 1,
+      "cLine": 6
     },
     {
       "text": "i = i + 2",
-      "cLine": 4,
       "type": "INT",
       "oper": "ARITH",
       "size": "word",
@@ -173,11 +233,13 @@
       "source1": "i",
       "source2": "",
       "source3": "",
-      "constant": "2"
+      "constant": "2",
+      "stride": 1,
+      "lanes": 1,
+      "cLine": 4
     },
     {
       "text": "c = i != N",
-      "cLine": 4,
       "type": "INT",
       "oper": "ARITH",
       "size": "word",
@@ -185,11 +247,13 @@
       "source1": "i",
       "source2": "N",
       "source3": "",
-      "constant": ""
+      "constant": "",
+      "stride": 1,
+      "lanes": 1,
+      "cLine": 4
     },
     {
-      "text": "if c go back",
-      "cLine": 4,
+      "text": "if c go to Loop",
       "type": "BRANCH",
       "oper": "",
       "size": "",
@@ -198,7 +262,9 @@
       "source2": "",
       "source3": "",
       "constant": "",
-      "stride": 2
+      "stride": 2,
+      "lanes": 1,
+      "cLine": 4
     }
   ],
   "epilogue": []

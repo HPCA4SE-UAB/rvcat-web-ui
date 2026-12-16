@@ -38,6 +38,8 @@ def valid(v):
 
 
 def timing(instr, latencies, masks):
+    if instr.get("oper") == "MOVE":                # x = y, eliminated by the renaming
+        return 0, 0
     key = f"{instr['type']}.{instr.get('oper', '')}"
     fb = FALLBACK.get(instr.get("oper"))
     fb_op = fb[1].get(instr["type"]) if fb else None
@@ -90,7 +92,7 @@ def build(program, processor, N, rep, sets, lats, sched, speculation):
     for i, ins in enumerate(program["instruction_list"] + program.get("epilogue", [])):
         ins = dict(ins)
         ins["latency"], ins["ports"] = timing(ins, lat, masks)
-        if not ins["ports"]:
+        if not ins["ports"] and ins.get("oper") != "MOVE":
             sys.exit(f"the processor has no port for instruction {i} ({ins['type']}.{ins.get('oper')})")
         instrs.append(ins)
     body = instrs[:len(program["instruction_list"])]

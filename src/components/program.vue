@@ -10,7 +10,7 @@
   import { replaceProgram }                                       from '@/resourceFields'
   import { checkDeclarations }                                      from '@/instructionText'
   import { conditionalDepth }                                     from '@/branches'
-  import { flowOf, flowStripWidth, programStride }                from '@/controlFlow'
+  import { flowOf, flowStripWidth, programStride, foldKey, foldedRows }                from '@/controlFlow'
   import FlowOverlay                                              from '@/components/FlowOverlay.vue'
   import { instructionSummary }                                   from '@/instructionSummary'
   import { programDraftFrom }                                         from '@/editDrafts'
@@ -290,30 +290,30 @@
   // instructions inside conditional blocks ("if c skip k"): indented
   const blockDepth = computed(() => conditionalDepth(simState.simulatedProcess?.instruction_list ?? []))
 
-  // A program with labels (controlFlow.js): its loops, the ones folded (by their first instruction),
-  // and the rows of the table: an instruction, or a folded loop
+  // A program with labels (controlFlow.js): its loops and basic blocks, the ones folded,
+  // and the rows of the table: an instruction, or a folded loop or block
   const flow = computed(() => flowOf(simState.simulatedProcess?.instruction_list))
-  const foldedLoops = ref(new Set())
-  watch(() => simState.simulatedProcess?.name, () => { foldedLoops.value = new Set() })
-  function toggleLoop(first) {
-    const now = new Set(foldedLoops.value)
-    if (!now.delete(first)) now.add(first)
-    foldedLoops.value = now
+  const foldedParts = ref(new Set())
+  watch(() => simState.simulatedProcess?.name, () => { foldedParts.value = new Set() })
+  function toggleFold(part) {
+    const now = new Set(foldedParts.value), key = foldKey(part)
+    if (!now.delete(key)) now.add(key)
+    foldedParts.value = now
+  }
+  // the button "inner loop only": all the blocks out of the innermost loops, folded
+  const outerBlocks = computed(() => (flow.value?.loops.length ? flow.value.blocks.filter(b => !b.inner) : []))
+  const onlyInner = computed(() => outerBlocks.value.every(b => foldedParts.value.has(foldKey(b))))
+  function toggleInner() {
+    foldedParts.value = new Set(onlyInner.value ? [] : outerBlocks.value.map(foldKey))
   }
   const tableRows = computed(() => {
     const list = simState.simulatedProcess?.instruction_list ?? []
-    const rows = []
-    for (let i = 0; i < list.length; i++) {
-      const fold = flow.value?.loops.find(l => l.first === i && foldedLoops.value.has(i)) ?? null
-      rows.push({ inst: list[i], index: i, fold })
-      if (fold) i = fold.last
-    }
-    return rows
+    return foldedRows(flow.value, list.length, foldedParts.value).map(r => ({ ...r, inst: list[r.index] }))
   })
   const instrTable = ref(null)
   const rowPointed = ref(-1)
   const stripWidth = computed(() => flow.value ? flowStripWidth(flow.value.loops) : 0)
-  // (a row of a folded loop: the marks and the part of the critical path of all its instructions)
+  // (a folded row: the marks and the part of the critical path of all its instructions)
   const rowHas = (row, test) => {
     for (let i = row.index; i <= (row.fold?.last ?? row.index); i++) if (test(i)) return true
     return false
@@ -328,7 +328,14 @@
     return sum
   }
   // the instruction where the branch pointed goes
-  const isTarget = (index) => flow.value?.rows[rowPointed.value]?.to === index
+  // (a folded block ends with it)
+  const branchPointed = computed(() => {
+    const fold = tableRows.value.find(r => r.index === rowPointed.value)?.fold
+    return fold?.block ? fold.last : rowPointed.value
+  })
+  const isTarget = (index) => flow.value?.rows[branchPointed.value]?.to === index
+  const foldTitle = (fold) => t(fold.block ? 'Unfold the block' : 'Unfold the loop') + '\n' +
+    simState.simulatedProcess.instruction_list.slice(fold.first, fold.last + 1).map((i, k) => `${fold.first + k}: ${i.text}`).join('\n')
 
   // Text of an instruction in parts, to mark the variables of a data dependence shown in the
   // timeline (simState.dependenceHighlight): in the waiting instruction, the variables it reads
@@ -681,7 +688,7 @@
 </script>
 
 <template>
-  <div>
+  <div class="side-card" id="program-card">
     <div class="header">
       <div class="section-title-and-info">
         <span ref="helpIcon" class="info-icon" @click="openHelp" :title="t('Show help')"><img src="/img/info.png" class="info-img"></span>
@@ -797,7 +804,11 @@
                         :title="t('Compact timeline: show again the instructions with at least 5% of the critical path')">auto</button>
               </th>
               <th v-else class="num-col" :title="t('Instruction Number')">  #    </th>
-              <th :colspan="flow ? 3 : 1" style="width: 600px;"> {{ t('Program') }} </th>
+              <th :colspan="flow ? 3 : 1" style="width: 600px;"> {{ t('Program') }}
+                <button v-if="outerBlocks.length || foldedParts.size" class="tl-auto" id="program-fold-inner" @click="toggleInner"
+                        :title="onlyInner ? t('Unfold all the blocks and loops')
+                                          : t('Fold the basic blocks that are out of the innermost loops, where most of the time goes')">{{ onlyInner ? t('show all') : t('inner loop only') }}</button>
+              </th>
               <th class="type-col" v-if="shownView === 0"  style="width: 150px;" :title="t('Type, operation and size of each instruction')">
                 {{ t('Type') }}.{{ t('Oper') }}.{{ t('Size') }}
               </th>
@@ -811,11 +822,12 @@
               :key="index"
               :style="rowStyle(index, rowPercentage({ index, fold }))"
               @mouseenter="hoverRow(inst); rowPointed = index" @mouseleave="leaveRow(); rowPointed = -1"
-              :class="{ highlighted: rowHas({ index, fold }, i => i === tl.idx), 'c-linked': cLinked(inst), ...cacheAccessClass(index),
+              :class="{ highlighted: rowHas({ index, fold }, i => i === tl.idx), 'c-linked': rowHas({ index, fold }, i => cLinked(simState.simulatedProcess.instruction_list[i])),
+                        ...cacheAccessClass(fold && rowHas({ index, fold }, i => i === simState.cacheTraceInstr?.index) ? simState.cacheTraceInstr.index : index),
                         'flow-target': isTarget(index), 'flow-folded': !!fold,
-                        'dep-producer': tl.dep?.kind !== 'port' && tl.dep?.producers?.includes(index),
-                        'dep-consumer': tl.dep?.consumers?.includes(index),
-                        'port-conflict': tl.dep?.kind === 'port' && tl.dep?.producers?.includes(index) }"
+                        'dep-producer': tl.dep?.kind !== 'port' && rowHas({ index, fold }, i => tl.dep?.producers?.includes(i)),
+                        'dep-consumer': rowHas({ index, fold }, i => tl.dep?.consumers?.includes(i)),
+                        'port-conflict': tl.dep?.kind === 'port' && rowHas({ index, fold }, i => tl.dep?.producers?.includes(i)) }"
               :data-instr="index" :data-flow="flow ? index : null"
             >
               <td v-if="rowPercentage({ index, fold }) != null" class="critical-cell"
@@ -833,7 +845,8 @@
                 <td class="flow-cell" :style="{ minWidth: `${stripWidth}px`, width: `${stripWidth}px` }"></td>
                 <td class="label-cell">{{ inst.label }}</td>
               </template>
-              <td v-if="fold" class="text-cell flow-fold-text" @click="toggleLoop(index)" :title="t('Unfold the loop')">
+              <td v-if="fold" class="text-cell flow-fold-text" @click="toggleFold(fold)" :title="foldTitle(fold)"
+                  :style="{ paddingLeft: `${0.4 + 0.9 * (fold.block ? flow.rows[index].depth : 0)}em` }">
                 … {{ t('{n} instructions', { n: fold.last - index + 1 }) }}
               </td>
               <td v-else-if="flow" class="text-cell" :style="{ paddingLeft: `${0.4 + 0.9 * flow.rows[index].depth}em` }"
@@ -893,7 +906,7 @@
             </template>
           </tbody>
         </table>
-        <FlowOverlay v-if="flow" :flow="flow" :rows="tableRows" :table="instrTable" :pointed="rowPointed" @toggle="toggleLoop" />
+        <FlowOverlay v-if="flow" :flow="flow" :rows="tableRows" :table="instrTable" :pointed="branchPointed" @toggle="toggleFold" />
       </div>
     </section>
   </div>
@@ -917,7 +930,7 @@
   .instructions-table.with-labels tbody td { padding-top: 2px; padding-bottom: 2px; }
   .instructions-table.with-labels th.type-col { width: auto !important; }
   .instructions-table tr.flow-target td { background: #ffe7b8; }
-  .instructions-table td.flow-fold-text { font-style: italic; color: #555; background: #f4f4f8; cursor: pointer; padding-left: 0.8em; }
+  .instructions-table td.flow-fold-text { font-style: italic; color: #555; background: #f4f4f8; cursor: pointer; }
   .instructions-table tr.flow-end td { color: #888; font-size: 0.85em; }
   /* the instructions that implement the line of source code pointed above the table */
   tr.c-linked td { background: #fff3c4; }

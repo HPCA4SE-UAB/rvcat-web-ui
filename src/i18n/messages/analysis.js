@@ -51,7 +51,6 @@ export default {
   "Mispredictions": { es: "Predicciones erróneas", ca: "Prediccions errònies" },
   "branch {i}": { es: "salto {i}", ca: "salt {i}" },
   "2-bit predictor": { es: "predictor de 2 bits", ca: "predictor de 2 bits" },
-  "given rate": { es: "tasa dada", ca: "taxa donada" },
   "cost {r} resolution + {p} penalty = {c} cycles": { es: "coste {r} de resolución + {p} de penalización = {c} ciclos", ca: "cost {r} de resolució + {p} de penalització = {c} cicles" },
   "estimate": { es: "estimación", ca: "estimació" },
   "Latency bounds": { es: "Cotas de latencia", ca: "Cotes de latència" },

@@ -26,7 +26,7 @@ watch(authorMode, (on) => {
 // (widths, ROB, cache, branch penalty), save and remove configurations (a lesson can lock them),
 // and load program, processor and lesson files.
 export const AUTHOR_ONLY = new Set([
-  'programEditor', 'tutorialEditor', 'loopTransforms',
+  'programEditor', 'tutorialEditor',
   'processor.ports', 'processor.latencies', 'lessonExport',
 ])
 

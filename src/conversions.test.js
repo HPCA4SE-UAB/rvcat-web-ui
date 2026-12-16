@@ -1,7 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { parseInstruction, analyzeProgramText, deriveRowFields } from './instructionText'
 import { checkProgram, vectorWidth } from './programChecks'
-import { transformLoop } from './loopTransforms'
 import { instructionTiming, normalizeLatencyKeys, typeOperations } from './common'
 import B1 from '../public/processor/B1.json'
 
@@ -68,41 +67,6 @@ describe('vector registers of fixed width', () => {
     expect(checkProgram([v(8, 'double'), control[2]], { vlen: 32 }).warnings.map(w => w.code)).toContain('W9')
   })
 
-  it('vectorizing single -> double converts in two halves', () => {
-    const r = transformLoop(WIDEN, { lanes: 8 })
-    expect(r.vlen).toBe(32)
-    expect(r.program.map(i => `${i.text} | ${i.type}.${i.oper} L=${i.lanes}`)).toEqual([
-      'x[0:7] = X[i:i+7] | VMEM.LOAD L=8',
-      'y_lo[0:3] = double(x[0:3]) | VFLOAT.CVT L=4',
-      'y_hi[0:3] = double(x[4:7]) | VFLOAT.CVT L=4',
-      's_lo[0:3] = s_lo[0:3] + y_lo[0:3] | VFLOAT.ADD L=4',
-      's_hi[0:3] = s_hi[0:3] + y_hi[0:3] | VFLOAT.ADD L=4',
-      'i = i + 8 | INT.ARITH L=1',
-      'c = i != N | INT.ARITH L=1',
-      'if c go back | BRANCH. L=1',
-    ])
-    expect(r.program.at(-1).stride).toBe(8)
-    expect(issues(r.program, r.vlen)).toEqual([])
-  })
-
-  it('vectorizing double -> single loads in halves and writes half registers', () => {
-    const r = transformLoop(NARROW, { lanes: 8 })
-    expect(r.program.slice(0, 5).map(i => `${i.text} | s=${i.stride} c=${i.constant} | ${i.source1},${i.source2}`)).toEqual([
-      'a_lo[0:3] = A[i:i+3] | s=2 c= | i,A',
-      'a_hi[0:3] = A[i+4:i+7] | s=2 c=4 | i,A',
-      'b[0:3] = single(a_lo[0:3]) | s=1 c= | a_lo,',
-      'b[4:7] = single(a_hi[0:3]) | s=1 c= | a_hi,b',
-      'B[i:i+7] = b[0:7] | s=1 c= | b,B',
-    ])
-    expect(issues(r.program, r.vlen)).toEqual([])
-  })
-
-  it('stays coherent when unrolled after vectorizing', () => {
-    for (const list of [WIDEN, NARROW, INTS]) {
-      const r = transformLoop(list, { lanes: 8, unroll: 2, splitAccumulators: true })
-      expect(issues(r.program, r.vlen)).toEqual([])
-    }
-  })
 })
 
 describe('processor timing', () => {

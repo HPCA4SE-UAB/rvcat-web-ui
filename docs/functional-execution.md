@@ -4,7 +4,7 @@ Status: **phase 1 implemented** (§11); the rest is design, with its pending ste
 
 ## 1. Goal and scope
 
-Today RVCAT does not compute values: addresses come from strides and offsets (and the `search` access), and branches from probabilities (`prob`, `mispredict`). An **executable program** is also run functionally, with real values in registers and memory:
+Today RVCAT does not compute values: addresses come from strides and offsets (and the `search` access), and branches from probabilities (`prob`). An **executable program** is also run functionally, with real values in registers and memory:
 
 - memory access patterns and branch outcomes come from the data;
 - programs can have `while` loops, `if-then-else` and nested loops (no calls, no recursion);
@@ -143,7 +143,7 @@ In the JSON, an instruction has the optional field `label`; the target of a bran
 - Every branch uses a BRANCH port and counts as an instruction.
 - Each conditional branch has a 2-bit counter. At first, backward branches are predicted taken, and forward ones not taken. `go to L` is never mispredicted.
 - After a misprediction the dispatch stops until the branch resolves, plus the penalty.
-- `prob` and `mispredict` do not apply to executable programs.
+- `prob` does not apply to executable programs.
 
 ### Operations and iterations
 
@@ -152,7 +152,7 @@ In the JSON, an instruction has the optional field `label`; the target of a bran
 
 ### How it is shown
 
-- **Program panel.** Labels have their own column. An arrow on the left joins the end of each loop with its start, with a lane and a colour for each level; its button folds the loop into one line. A light box marks each basic block. Pointing at a branch shows its arrow and its target.
+- **Program panel.** Labels have their own column. An arrow on the left joins the end of each loop with its start, with a lane and a colour for each level; its button folds the loop into one line. A light box marks each basic block, and its button folds the block (two instructions or more). When there is something to fold outside the innermost loops, the header has a button **inner loop only**, which folds all of it, and **show all**. Pointing at a branch shows its arrow and its target.
 - **Simulation.** Cycles per algorithmic operation, and the operations, instead of cycles per iteration.
 - **Timeline and Cache.** The iteration of each loop. In the Timeline the colour changes with the iteration of the innermost loop.
 - **Static analysis.** It is about one innermost loop; a list chooses it when there are several (at first, the one that executes more instructions).
@@ -186,7 +186,7 @@ Put:    A[j+1] = x
         if c go to Li        S = 0
 ```
 
-**The wrong path** (speculation; not done, §12). Instructions after a mispredicted branch need addresses. In the mode `stall` they are not executed. In the mode `wrong-path`, they would be executed on a copy of the state, at most a ROB's worth of instructions, and then discarded; they can change the cache.
+**The wrong path** (speculation). Instructions after a mispredicted branch need addresses. In the mode `stall` they are not executed. In the mode `wrong-path` they are executed, with real values, on a copy of the state, until the branch resolves or the ROB is full, and then discarded; they can change the cache. The branches of the wrong path follow the prediction of their counters, which they do not update. An error there (a division by zero) gives 0, and so does a LOAD out of its array. There is no wrong path after the last instruction of the program.
 
 ## 8. SIMD
 
@@ -200,7 +200,8 @@ It lets students write or complete a SIMD version from the scalar one and **chec
 - **Lane-wise operations.** `x[0:7] = y[0:7] + z[0:7]` applies the scalar semantics (§3) to each lane, with the same rounding.
 - **Broadcast.** `x[0:7] = y` copies a scalar into every lane. A scalar operand (`x[0:7] * L`, `x[0:7] < 4`) is the same value in every lane.
 - **Parts of a register.** `y[0:3]` reads the lower half of a register of 8 lanes, and `y[4:7]` the upper one. `x[0:3] = ...` leaves the other lanes at 0; `x[4:7] = ...` keeps the lower ones, so it also reads x.
-- **Reductions.** `s = sum(x[0:7])`, `min`, `max` combine the lanes in a fixed tree order: (0+1)+(2+3)… The order changes the rounding of floats, which lessons can show. It is one instruction with the cost of an addition; a real processor needs several shuffles and additions, which can also be written one by one.
+- **Lane 0 as a scalar.** `s = x[0] + y[0]` is a scalar FLOAT operation: in x86 and ARM, the scalar FLOAT registers are the lane 0 of the vector ones. The INT scalars are in other registers, so a lane needs a move, `k = x[0]` (VINT.CVT; `vmovd` in x86). Any other lane is moved first to lane 0 with a shuffle.
+- **Horizontal sums** (decision of 2026-12-16). No text adds all the lanes (there were `sum`, `min` and `max`, with the cost of one addition). They are written as in x86, with a shuffle and an addition for each halving: `h[0:1] = permute(v[0:3], [2, 3])`, `l[0:1] = v[0:1] + h[0:1]`, `h[0:1] = shuffle(l[0:1], [1, 0])`, `s = l[0] + h[0]`. With 4 doubles in GC they take 3 + 2 + 1 + 2 = 8 cycles, the same as the sum of the latencies measured by uops.info for Alder Lake-P. ARM SVE (`faddv`) and RISC-V (`vfredusum`) do have the instruction, but with several µops or a busy unit: 9 cycles for 4 doubles in Neoverse V1, where a vertical addition takes 2 (scheduling model of LLVM). The order of the additions changes the rounding of floats, which lessons can show.
 - **Shuffle and permute.** The current `shuffle` and `permute` texts take an explicit lane pattern (§10), explained by a help on the instruction.
 - **Masks.** These are the current forms:
   - a comparison per lane, `m[0:7] = a[0:7] < b[0:7]`;
@@ -242,13 +243,13 @@ Done in the simulator (`RVCAT/functional.py`, with `program.py` and `scheduler.p
 
 - A program is executable when its JSON has `data` (arrays, registers, N); `declarations` type the registers (otherwise the instruction type decides; a comparison gives an INT word).
 - The interpreter runs the scalar instructions of the loop body (`loop`, `skip`, `prefetch`, `load`, `store`, `op`) and records a trace (step, iteration, address, taken).
-- The timeline follows the trace: the iterations, the outcome of every branch (also the loop branch) and the addresses come from the execution; the prediction is a 2-bit counter per branch; a misprediction stalls (no wrong path for executable programs).
+- The timeline follows the trace: the iterations, the outcome of every branch (also the loop branch) and the addresses come from the execution; the prediction is a 2-bit counter per branch; after a misprediction the dispatch stalls or follows the wrong path (§7), as the option of the simulation says.
 - The cache trace uses the addresses of the execution.
 - The hardware prefetcher learns the stride of each LOAD from its addresses: it prefetches when the same stride is seen twice in a row (not from the field `stride`).
 - The results carry `execution` (final registers and arrays, outcomes per branch, iterations) and the errors (`ExecError`) stop the simulation with a message.
 - The web sends `data` and `declarations` (`executionFields` of `src/common.js`) to the simulation, the timeline and the cache trace; the panel Simulation shows the final state (`ExecutionState.vue`: registers, branches taken, first elements of the arrays); an error of the execution is shown as a failed simulation; the program editor keeps `data` (not edited yet) and the unsigned declarations.
 - The Timeline shows the values that each instruction reads and writes (status line and Details), and the Cache panel the value of each access and the registers at that step (`src/values.js`); the values of an array are sent when it has at most 1024 elements.
-- The state of the branch predictor (`src/branchPrediction.js`): the Simulation panel shows the first 1024 executions of each branch as a strip (outcome, misprediction, and the 2-bit counter of the one pointed at); the Timeline, the prediction in the D of the branch, and the outcome in its first column and Details (also for the branches with a probability and no measured misprediction rate).
+- The state of the branch predictor (`src/branchPrediction.js`): the Simulation panel shows the first 1024 executions of each branch as a strip (outcome, misprediction, and the 2-bit counter of the one pointed at); the Timeline, the prediction in the D of the branch, and the outcome in its first column and Details (also for the branches with a probability).
 - Examples (public/program, listed in index.json): `f1-random`, `f1-sorted` (the same values, sorted: the branch is predictable), `BSEARCH-data` (2^N sorted values), `LIST` (a linked list in random order, s = 0+1+...+(N-1)).
 - Not yet: Rep > 1 and the epilogue (they raise an error: they are written as loops with labels); the memory trace of the program editor still uses the strides, and so does the static analysis of the programs without labels.
 - There is no editor of the data, by decision of the author: programs are written by an AI with the instructions of `.claude/skills/rvcat-lessons/programs.md`, and checked with `src/programFiles.test.js`.
@@ -263,18 +264,23 @@ Done in the simulator (`RVCAT/functional.py`, with `program.py` and `scheduler.p
 ### SIMD and the comparison of two versions (2026-12-16)
 
 - Simulator: the lanes of a vector register are a tuple (`lanewise`, `Compiler.lanes_of`, `shuffle`, `Machine._write` in `functional.py`); `functional.compare` and `_program.compare_executions` (`tests/test_simd.py`).
-- Web: the texts of `src/instructionText.js` (lanes of a shuffle, `sum`, `min`, `max`, broadcast), the values of the lanes (`src/values.js`), the tooltip that names the source of each lane (`shuffledLanes`), and `CompareVersions.vue` (the part `compareVersions` of a lesson hides it).
+- Web: the texts of `src/instructionText.js` (lanes of a shuffle, the lane 0 as a scalar, broadcast), the values of the lanes (`src/values.js`), the tooltip that names the source of each lane (`shuffledLanes`), and `CompareVersions.vue` (the part `compareVersions` of a lesson hides it).
 - Programs: `SUM-scalar` and `SUM-simd` (another rounding), `f2` and `f2-AVX` (permute and shuffle), `IF-else` and `IF-simd` (masks instead of branches).
 
 ### Decisions of 2026-12-16: only executable programs
 
 1. SIMD and the comparison of versions: done.
-2. `x = y` eliminated at rename, and the wrong path of the executable programs.
-3. The general list of programs is converted.
+2. `x = y` eliminated at rename, and the wrong path of the executable programs: done (below).
+3. The general list of programs is converted: done. `Base`, `V1` and `V2` use labels and random values; the lessons L0 embed their former versions until their review. Their cycles change by 1 or 2 (the two instructions before the loop).
 4. Each lesson is converted when it is reviewed, from L0 to L4.
 5. The stride model is removed.
 
-The assistants to unroll and vectorize are removed, and so is the misprediction rate (`mispredict`) of a branch.
+The assistants to unroll and vectorize are removed, and so is the misprediction rate (`mispredict`) of a branch: done. The stride programs of `public/program` that are not in `index.json` (`f0`, `f1`, `f3`, `f4`…) wait for steps 4 and 5.
+
+### Copies and the wrong path (2026-12-16)
+
+- `x = y` is the operation MOVE, in programs with labels. The renaming gives x the producer of y: the copy has no port and no E or W in the Timeline (`D--R`). `x = 0` is still an operation.
+- The wrong path: `functional.Speculation` (`tests/test_speculation.py`).
 
 ## 12. Pending steps
 
@@ -282,5 +288,5 @@ The assistants to unroll and vectorize are removed, and so is the misprediction 
 2. **SIMD (§8)**: done (below).
 3. **Addresses (§4)**: pointers (`p = &A[i]`, `x = *p`, byte arithmetic), views (aliasing), the size `half`, misaligned accesses.
 4. **Values in the interface (§2)**: done (§11).
-5. **Timing details**: `x = y` eliminated at rename (today it is an INT ARITH); the wrong path of executable programs (today, always stall).
+5. **Timing details**: done (§11).
 6. **Finishing**: error messages in Spanish and Catalan, help texts, the memory trace of the editor with the real addresses, and a lesson that uses executable programs.

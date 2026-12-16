@@ -2,9 +2,9 @@
   "name": "IF-simd",
   "description": "// lo = hi = 0 before the loop\nfor (int i=0; i<N; i++)\n  if (A[i] < T)\n    lo += A[i];\n  else\n    hi += A[i];",
   "sourceNote": {
-    "en": "executable: the values of IF-else, 8 at a time (256-bit registers) and without branches: a mask chooses the lanes added to each sum. N must be a multiple of 8",
-    "es": "ejecutable: los valores de IF-else, de 8 en 8 (registros de 256 bits) y sin saltos: una máscara elige los carriles que se suman en cada parte. N debe ser múltiplo de 8",
-    "ca": "executable: els valors de IF-else, de 8 en 8 (registres de 256 bits) i sense salts: una màscara tria els carrils que se sumen a cada part. N ha de ser múltiple de 8"
+    "en": "executable: the values of IF-else, 8 at a time (256-bit registers) and without branches: a mask chooses the lanes added to each sum. At the end, the 8 lanes of each sum are added in three steps of a shuffle and an addition. N must be a multiple of 8",
+    "es": "ejecutable: los valores de IF-else, de 8 en 8 (registros de 256 bits) y sin saltos: una máscara elige los carriles que se suman en cada parte. Al final, los 8 carriles de cada suma se suman en tres pasos de un shuffle y una suma. N debe ser múltiplo de 8",
+    "ca": "executable: els valors de IF-else, de 8 en 8 (registres de 256 bits) i sense salts: una màscara tria els carrils que se sumen a cada part. Al final, els 8 carrils de cada suma se sumen en tres passos d'un shuffle i una suma. N ha de ser múltiple de 8"
   },
   "compile": "",
   "N": 200,
@@ -73,6 +73,20 @@
       "role": "condition",
       "type": "INT",
       "size": "word"
+    },
+    {
+      "name": "h",
+      "role": "data",
+      "type": "INT",
+      "size": "word",
+      "lanes": 4
+    },
+    {
+      "name": "l",
+      "role": "data",
+      "type": "INT",
+      "size": "word",
+      "lanes": 4
     },
     {
       "name": "lo",
@@ -280,30 +294,186 @@
       "lanes": 1
     },
     {
-      "text": "lo = sum(vlo[0:7])",
+      "text": "h[0:3] = permute(vlo[0:7], [4, 5, 6, 7])",
       "type": "VINT",
-      "oper": "ARITH",
+      "oper": "PERMUTE",
       "size": "word",
-      "destin": "lo",
+      "destin": "h",
       "source1": "vlo",
       "source2": "",
       "source3": "",
       "constant": "",
       "stride": 1,
-      "lanes": 8
+      "lanes": 4
     },
     {
-      "text": "hi = sum(vhi[0:7])",
+      "text": "l[0:3] = vlo[0:3] + h[0:3]",
       "type": "VINT",
       "oper": "ARITH",
       "size": "word",
-      "destin": "hi",
+      "destin": "l",
+      "source1": "vlo",
+      "source2": "h",
+      "source3": "",
+      "constant": "",
+      "stride": 1,
+      "lanes": 4
+    },
+    {
+      "text": "h[0:3] = shuffle(l[0:3], [2, 3, 0, 1])",
+      "type": "VINT",
+      "oper": "SHUFFLE",
+      "size": "word",
+      "destin": "h",
+      "source1": "l",
+      "source2": "",
+      "source3": "",
+      "constant": "",
+      "stride": 1,
+      "lanes": 4
+    },
+    {
+      "text": "l[0:3] = l[0:3] + h[0:3]",
+      "type": "VINT",
+      "oper": "ARITH",
+      "size": "word",
+      "destin": "l",
+      "source1": "l",
+      "source2": "h",
+      "source3": "",
+      "constant": "",
+      "stride": 1,
+      "lanes": 4
+    },
+    {
+      "text": "h[0:3] = shuffle(l[0:3], [1, 0, 3, 2])",
+      "type": "VINT",
+      "oper": "SHUFFLE",
+      "size": "word",
+      "destin": "h",
+      "source1": "l",
+      "source2": "",
+      "source3": "",
+      "constant": "",
+      "stride": 1,
+      "lanes": 4
+    },
+    {
+      "text": "l[0:3] = l[0:3] + h[0:3]",
+      "type": "VINT",
+      "oper": "ARITH",
+      "size": "word",
+      "destin": "l",
+      "source1": "l",
+      "source2": "h",
+      "source3": "",
+      "constant": "",
+      "stride": 1,
+      "lanes": 4
+    },
+    {
+      "text": "lo = l[0]",
+      "type": "VINT",
+      "oper": "CVT",
+      "size": "word",
+      "destin": "lo",
+      "source1": "l",
+      "source2": "",
+      "source3": "",
+      "constant": "",
+      "stride": 1,
+      "lanes": 4
+    },
+    {
+      "text": "h[0:3] = permute(vhi[0:7], [4, 5, 6, 7])",
+      "type": "VINT",
+      "oper": "PERMUTE",
+      "size": "word",
+      "destin": "h",
       "source1": "vhi",
       "source2": "",
       "source3": "",
       "constant": "",
       "stride": 1,
-      "lanes": 8
+      "lanes": 4
+    },
+    {
+      "text": "l[0:3] = vhi[0:3] + h[0:3]",
+      "type": "VINT",
+      "oper": "ARITH",
+      "size": "word",
+      "destin": "l",
+      "source1": "vhi",
+      "source2": "h",
+      "source3": "",
+      "constant": "",
+      "stride": 1,
+      "lanes": 4
+    },
+    {
+      "text": "h[0:3] = shuffle(l[0:3], [2, 3, 0, 1])",
+      "type": "VINT",
+      "oper": "SHUFFLE",
+      "size": "word",
+      "destin": "h",
+      "source1": "l",
+      "source2": "",
+      "source3": "",
+      "constant": "",
+      "stride": 1,
+      "lanes": 4
+    },
+    {
+      "text": "l[0:3] = l[0:3] + h[0:3]",
+      "type": "VINT",
+      "oper": "ARITH",
+      "size": "word",
+      "destin": "l",
+      "source1": "l",
+      "source2": "h",
+      "source3": "",
+      "constant": "",
+      "stride": 1,
+      "lanes": 4
+    },
+    {
+      "text": "h[0:3] = shuffle(l[0:3], [1, 0, 3, 2])",
+      "type": "VINT",
+      "oper": "SHUFFLE",
+      "size": "word",
+      "destin": "h",
+      "source1": "l",
+      "source2": "",
+      "source3": "",
+      "constant": "",
+      "stride": 1,
+      "lanes": 4
+    },
+    {
+      "text": "l[0:3] = l[0:3] + h[0:3]",
+      "type": "VINT",
+      "oper": "ARITH",
+      "size": "word",
+      "destin": "l",
+      "source1": "l",
+      "source2": "h",
+      "source3": "",
+      "constant": "",
+      "stride": 1,
+      "lanes": 4
+    },
+    {
+      "text": "hi = l[0]",
+      "type": "VINT",
+      "oper": "CVT",
+      "size": "word",
+      "destin": "hi",
+      "source1": "l",
+      "source2": "",
+      "source3": "",
+      "constant": "",
+      "stride": 1,
+      "lanes": 4
     }
   ],
   "epilogue": []

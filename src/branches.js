@@ -1,8 +1,7 @@
 // Conditional forward branches inside the loop body: "if c skip k".
 // A conditional branch is a BRANCH that is not the last instruction (the last one is the loop
 // branch). Fields: source1 = condition, constant = k (instructions skipped when it is taken),
-// prob = probability of being taken, mispredict = misprediction rate (empty: the simulator uses
-// a 2-bit predictor). Mirrors Program.conditional_branches of RVCAT.
+// prob = probability of being taken (a 2-bit counter predicts it). Mirrors Program.conditional_branches of RVCAT.
 
 // (A program with labels has other branches: controlFlow.js.)
 import { hasLabels } from './controlFlow.js'

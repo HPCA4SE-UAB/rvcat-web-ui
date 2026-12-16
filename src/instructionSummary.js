@@ -33,10 +33,10 @@ function operationText(inst) {
   // (the lanes are said apart: "a[0:3]" is a)
   const lanes = shuffledLanes(inst.text)
   if (lanes) return t('Puts in the lanes of {v}, from lane 0: {list}', lanes)
-  const text = String(inst.text ?? '').replace(/\[[^\]]*\]/g, '').trim()
+  const text = String(inst.text ?? '').replace(/\[(?!0\])[^\]]*\]/g, '').trim()
   const [, v, e] = text.match(/^(\w+)\s*=\s*(?!=)(.+)$/) ?? []
   if (!v) return null
-  const X = '([\\w.]+)'
+  const X = '([\\w.]+(?:\\[0\\])?)'                                    // (x[0]: the lane 0 as a scalar)
   const is = (re) => e.match(new RegExp(`^${re.replaceAll(' ', '\\s*')}$`))
   let m
   if ((m = is(`(.+?) \\? (.+?) : (.+)`))) return t('If {c} is true, it leaves {x} in {v}, and if not, {y}: a choice without a branch', { c: m[1].trim(), x: m[2].trim(), y: m[3].trim(), v })
@@ -56,9 +56,6 @@ function operationText(inst) {
                          : t('Shifts {a} {bits} to the left (it multiplies by {p}), and leaves the result in {v}', k)
   }
   if ((m = is(`(double|single|byte|word|long) \\( ${X} \\)`))) return t('Converts {a} to {size}, and leaves the result in {v}', { a: m[2], size: m[1], v })
-  if ((m = is(`(sum|min|max) \\( ${X} \\)`)))
-    return m[1] === 'sum' ? t('Adds all the lanes of {a}, two by two, and leaves the result in {v}', { a: m[2], v })
-      : m[1] === 'min' ? t('Leaves in {v} the smallest lane of {a}', { a: m[2], v }) : t('Leaves in {v} the greatest lane of {a}', { a: m[2], v })
   if ((m = is(`any \\( ${X} \\)`))) return t('{v} is true if {a} is true in some lane', { a: m[1], v })
   if ((m = is(`all \\( ${X} \\)`))) return t('{v} is true if {a} is true in all the lanes', { a: m[1], v })
   if ((m = is(`none \\( ${X} \\)`))) return t('{v} is true if {a} is false in all the lanes', { a: m[1], v })
@@ -77,7 +74,7 @@ export function instructionSummary(list, index, { executable = false, after = fa
   if (!inst) return ''
   const lat   = Number.isFinite(inst.latency) ? inst.latency : null
   const ports = portsText(inst.ports)
-  const exec  = lat === null ? '' : ' ' + t('Latency {cycles}', { cycles: pl(lat, '1 cycle', '{n} cycles') }) + `${ports ? `, ${ports}` : ''}.`
+  const exec  = inst.oper === 'MOVE' ? ' ' + t('A copy: the register renaming does it at the dispatch, without a port and without latency.') : lat === null ? '' : ' ' + t('Latency {cycles}', { cycles: pl(lat, '1 cycle', '{n} cycles') }) + `${ports ? `, ${ports}` : ''}.`
   const L     = Number(inst.lanes) || 1
 
   const labels = hasLabels(list)
@@ -101,14 +98,13 @@ export function instructionSummary(list, index, { executable = false, after = fa
                { c: inst.source1 || 'c', ops: pl(S, '1 algorithmic operation', '{n} algorithmic operations') }) + exec
     }
     if (isConditionalBranch(list, index)) {
-      const m = inst.mispredict ?? ''
       const k = skipCount(inst) || 1
       if (executable)
         return t('Conditional branch: skips the next {k} if {c} is true.',
                  { c: inst.source1 || '?', k: pl(k, '1 instruction', '{n} instructions') }) + (predictor ? ' ' + t('Predicted by a 2-bit counter.') : '') + exec
       return t('Conditional branch on {c}: skips the next {k} with probability {p};',
                { c: inst.source1 || '?', k: pl(k, '1 instruction', '{n} instructions'), p: inst.prob ?? 0.5 }) + ' ' +
-             (m === '' ? t('mispredicted as a 2-bit predictor says.') : t('mispredicted at rate {m}.', { m })) + exec
+             t('mispredicted as a 2-bit predictor says.') + exec
     }
   }
 

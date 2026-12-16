@@ -884,7 +884,6 @@
   "locks": {
     "programEditor": true,
     "tutorialEditor": true,
-    "loopTransforms": true,
     "upload": true,
     "remove": true,
     "processor": "all",

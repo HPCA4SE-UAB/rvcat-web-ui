@@ -2,12 +2,12 @@
   "name": "Base",
   "description": "float Base(float V[], float W[], int N)\n{\n  float sum = 0;\n  for (int i=0; i<N; i++) {\n    sum = sum + V[i] + W[i];\n  }\n  return sum;\n}",
   "sourceNote": {
-    "en": "scalar, not unrolled: one element of each vector per iteration",
-    "es": "escalar, sin desenrollar: un elemento de cada vector por iteración",
-    "ca": "escalar, sense desenrotllar: un element de cada vector per iteració"
+    "en": "executable: random values; scalar, not unrolled: one element of each vector per iteration",
+    "es": "ejecutable: valores aleatorios; escalar, sin desenrollar: un elemento de cada vector por iteración",
+    "ca": "executable: valors aleatoris; escalar, sense desenrotllar: un element de cada vector per iteració"
   },
   "compile": "gcc -O2 sum.c -o Base",
-  "N": null,
+  "N": 1000,
   "vlen": null,
   "rep": 1,
   "repIndependent": true,
@@ -57,11 +57,63 @@
       "size": "word"
     }
   ],
-  "data": null,
+  "data": {
+    "seed": 2,
+    "arrays": {
+      "V": {
+        "length": "N",
+        "init": {
+          "kind": "random",
+          "min": 0,
+          "max": 1
+        }
+      },
+      "W": {
+        "length": "N",
+        "init": {
+          "kind": "random",
+          "min": 0,
+          "max": 1
+        }
+      }
+    },
+    "registers": {},
+    "results": [
+      "sum"
+    ]
+  },
   "instruction_list": [
     {
+      "text": "sum = 0.0",
+      "type": "FLOAT",
+      "oper": "ADD",
+      "size": "single",
+      "destin": "sum",
+      "source1": "",
+      "source2": "",
+      "source3": "",
+      "constant": "0.0",
+      "stride": 1,
+      "lanes": 1,
+      "cLine": 3
+    },
+    {
+      "text": "i = 0",
+      "type": "INT",
+      "oper": "ARITH",
+      "size": "word",
+      "destin": "i",
+      "source1": "",
+      "source2": "",
+      "source3": "",
+      "constant": "0",
+      "stride": 1,
+      "lanes": 1,
+      "cLine": 4
+    },
+    {
+      "label": "Loop",
       "text": "tmp = V[i]",
-      "cLine": 5,
       "type": "MEM",
       "oper": "LOAD",
       "size": "word",
@@ -70,12 +122,12 @@
       "source2": "V",
       "source3": "",
       "constant": "",
-      "stride": 1,
-      "lanes": 1
+      "stride": 0,
+      "lanes": 1,
+      "cLine": 5
     },
     {
       "text": "sum = sum + tmp",
-      "cLine": 5,
       "type": "FLOAT",
       "oper": "ADD",
       "size": "single",
@@ -83,11 +135,13 @@
       "source1": "sum",
       "source2": "tmp",
       "source3": "",
-      "constant": ""
+      "constant": "",
+      "stride": 1,
+      "lanes": 1,
+      "cLine": 5
     },
     {
       "text": "tmp = W[i]",
-      "cLine": 5,
       "type": "MEM",
       "oper": "LOAD",
       "size": "word",
@@ -96,12 +150,12 @@
       "source2": "W",
       "source3": "",
       "constant": "",
-      "stride": 1,
-      "lanes": 1
+      "stride": 0,
+      "lanes": 1,
+      "cLine": 5
     },
     {
       "text": "sum = sum + tmp",
-      "cLine": 5,
       "type": "FLOAT",
       "oper": "ADD",
       "size": "single",
@@ -109,11 +163,13 @@
       "source1": "sum",
       "source2": "tmp",
       "source3": "",
-      "constant": ""
+      "constant": "",
+      "stride": 1,
+      "lanes": 1,
+      "cLine": 5
     },
     {
       "text": "i = i + 1",
-      "cLine": 4,
       "type": "INT",
       "oper": "ARITH",
       "size": "word",
@@ -122,11 +178,12 @@
       "source2": "",
       "source3": "",
       "constant": "1",
-      "stride": 1
+      "stride": 1,
+      "lanes": 1,
+      "cLine": 4
     },
     {
       "text": "c = i != N",
-      "cLine": 4,
       "type": "INT",
       "oper": "ARITH",
       "size": "word",
@@ -135,11 +192,12 @@
       "source2": "N",
       "source3": "",
       "constant": "",
-      "stride": 1
+      "stride": 1,
+      "lanes": 1,
+      "cLine": 4
     },
     {
-      "text": "if c go back",
-      "cLine": 4,
+      "text": "if c go to Loop",
       "type": "BRANCH",
       "oper": "",
       "size": "",
@@ -148,7 +206,9 @@
       "source2": "",
       "source3": "",
       "constant": "",
-      "stride": 1
+      "stride": 1,
+      "lanes": 1,
+      "cLine": 4
     }
   ],
   "epilogue": []

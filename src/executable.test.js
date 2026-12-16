@@ -11,7 +11,7 @@ describe('executable programs (functional execution)', () => {
     expect(isExecutable(list)).toBe(true)
     expect(Object.keys(executionFields(list))).toEqual(['data', 'declarations'])
     expect(executionFields(list).data).not.toBe(list.data)        // a copy
-    expect(executionFields(program('Base'))).toEqual({})
+    expect(executionFields(program('f0'))).toEqual({})
   })
 
   it('validates the field data', () => {
@@ -22,7 +22,7 @@ describe('executable programs (functional execution)', () => {
 
   it('the examples are valid and listed', () => {
     const index = JSON.parse(fs.readFileSync('public/index.json', 'utf-8'))
-    for (const name of ['f1-random', 'f1-sorted', 'BSEARCH-data', 'LIST', 'MATRIX-sum', 'SORT-insertion',
+    for (const name of ['Base', 'V1', 'V2', 'f1-random', 'f1-sorted', 'BSEARCH-data', 'LIST', 'MATRIX-sum', 'SORT-insertion',
                         'SEARCH-linear', 'IF-else', 'SUM-unrolled']) {
       expect(index.program).toContain(name)
       expect(validateProgram(program(name))).toEqual([])

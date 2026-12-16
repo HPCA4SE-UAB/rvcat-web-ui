@@ -242,7 +242,6 @@
     if (instr1.lanes   !== instr2.lanes)    return false;
     if ((instr1.prob ?? '') !== (instr2.prob ?? ''))             return false;
     if ((instr1.mask ?? '') !== (instr2.mask ?? ''))             return false;
-    if ((instr1.mispredict ?? '') !== (instr2.mispredict ?? '')) return false;
     if ((instr1.access ?? '') !== (instr2.access ?? ''))         return false;
     if ((instr1.ahead ?? 0) !== (instr2.ahead ?? 0))             return false;
     if ((instr1.path ?? '') !== (instr2.path ?? ''))             return false;
@@ -868,7 +867,7 @@
                 <option value="greedy">greedy</option>
               </select>
             </label>
-            <label class="sim-setting" :title="t('What the processor does after a mispredicted conditional branch (programs with \'if c skip k\'): stall = dispatch stops until the branch resolves, plus the branch penalty of the processor; wrong path = it keeps dispatching and executing the wrong path until the branch resolves (or the ROB is full), then squashes it: its cache accesses act as prefetches or pollute the cache')">
+            <label class="sim-setting" :title="t('What the processor does after a mispredicted conditional branch: stall = dispatch stops until the branch resolves, plus the branch penalty of the processor; wrong path = it keeps dispatching and executing the wrong path until the branch resolves (or the ROB is full), then squashes it: its cache accesses act as prefetches or pollute the cache')">
               Mispredictions:
               <select v-model="settings.speculation" id="simulation-speculation" :disabled="!!fixedOption('speculation')">
                 <option value="stall">stall</option>

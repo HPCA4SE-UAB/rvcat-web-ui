@@ -122,9 +122,9 @@ is missing in the sources, the result is right and the cycles are wrong, and RVC
   the addresses. With labels, write 0. Without labels, the static analysis uses the stride: put the real one
   (1 for `A[i]`), and **0 if it depends on the data** (`A[j]` with j loaded from memory, `NEXT[p]`).
 
-**Pattern programs only.** `prob` of `if c skip k`: probability (0 to 1) that it is taken. `mispredict`:
-misprediction rate, when it was measured (without it, a 2-bit counter predicts). In an executable
-program both come from the execution; `prob` is still useful for the static analysis. For vector
+**Pattern programs only.** `prob` of `if c skip k`: probability (0 to 1) that it is taken; a 2-bit counter
+predicts it. In an executable program the outcomes come from the execution; `prob` is still useful for the
+static analysis. For vector
 instructions, `rep`, `epilogue` and masks, see `docs/program-editor-rules.md` in the repository.
 
 ## 4. Data of an executable program
@@ -190,7 +190,7 @@ the last one. Initialize the variables with instructions (`i = 0`) instead of `d
 | `if c go to L` | jumps when c ≠ 0 | BRANCH, source1 c |
 | `go to end`, `if c go to end` | ends the program | the same |
 | `i = 0`, `s = 0.0` | constant | INT ARITH / FLOAT ADD, constant "0" / "0.0", no sources |
-| `x = y` | copy | INT ARITH / FLOAT ADD, source1 y |
+| `x = y` | copy, done by the register renaming: no port, no latency, but it takes a ROB entry and a place in dispatch and retire | INT MOVE / FLOAT MOVE (VINT, VFLOAT: `x[0:7] = y[0:7]`), source1 y |
 
 - The **label** is a field of the instruction, not part of the text:
   `{ "label": "Lj", "text": "x = A[i][j]", "type": "MEM", ... }`. It cannot be repeated, nor be `end` or the name
@@ -283,7 +283,8 @@ the bytes of the registers (lanes × size: 8 lanes of a single are 32), and each
 | `x[0:7] = y[0:7] + z[0:7]` | VINT / VFLOAT | as the scalar ones | a scalar or a number can be an operand: `y[0:7] * k` |
 | `x[0:7] = 0.0` | VFLOAT / VINT | ADD / ARITH | constant "0.0" |
 | `x[0:7] = k` | VINT / VFLOAT | SHUFFLE | the same value in all the lanes |
-| `s = sum(x[0:7])`, `min`, `max` | VFLOAT / VINT | ADD / ARITH | destin s (a scalar), source1 x, `lanes` 8 |
+| `s = x[0] + y[0]` | FLOAT | as the scalar ones | the lane 0 of a FLOAT vector register is a scalar. `lanes` 1 |
+| `k = x[0]` | VINT | CVT | an INT lane 0 moved to a scalar register, before any other use. `lanes`: those of x |
 | `x[0:3] = shuffle(y[0:3], z[0:3], [0,4,1,5])` | VINT / VFLOAT | SHUFFLE | the list: lanes of y (0–3) and then of z (4–7). Inside each 128-bit block |
 | `x[0:7] = permute(y[0:7], [0,2,4,6,0,2,4,6])` | VINT / VFLOAT | PERMUTE | the same, across 128-bit blocks (slower) |
 | `m[0:7] = x[0:7] < y[0:7]` | VFLOAT / VINT | CMP / ARITH | m is an INT word with 8 lanes: 1 or 0 |
@@ -294,6 +295,9 @@ the bytes of the registers (lanes × size: 8 lanes of a single are 32), and each
 
 - The counter advances L elements (`i = i + 8`) and the branch of the loop has `stride` L.
 - N must be a multiple of L: say it in `sourceNote`, or add a loop for the remaining elements (§5, `SUM-unrolled`).
+- **No instruction adds all the lanes.** After the loop, write a shuffle and an addition for each halving. For 4 doubles:
+  `h[0:1] = permute(v[0:3], [2, 3])`, `l[0:1] = v[0:1] + h[0:1]`, `h[0:1] = shuffle(l[0:1], [1, 0])`,
+  `s = l[0] + h[0]`. For 8 words, see `IF-simd`.
 - A vector sum adds in another order: a FLOAT result has another rounding, and RVCAT says so in the comparison.
 
 ## 7. Steps
@@ -328,6 +332,7 @@ or, in the repository, copy it to `public/program/` and add its name to `"progra
 | Program (`public/program`) | Shows |
 |---|---|
 | [example-program.json](example-program.json) | indirect access `A[B[i]]`, FLOAT double, random indexes |
+| `Base`, `V1`, `V2` | labels: the sum of two vectors, with another order of the additions, and unrolled 2 times |
 | `LIST` | linked list: each LOAD depends on the previous one |
 | `f1-random`, `f1-sorted` | the same loop and values: an unpredictable and a predictable `if` |
 | `MATRIX-sum` | labels: two nested loops, 2D array |
@@ -339,4 +344,4 @@ or, in the repository, copy it to `public/program/` and add its name to `"progra
 | `f2`, `f2-AVX` | vectors: the even elements of an array, with permute and shuffle |
 | `IF-simd` | vectors: the `if-else` of `IF-else` with masks, without branches |
 | `BSEARCH-data` | binary search in 2^N sorted values, conditional move, `while` |
-| `Base`, `f1`, `f0-AVX` | pattern programs: scalar, with a conditional branch, vector |
+| `f0`, `f1`, `f0-AVX` | pattern programs: scalar, with a conditional branch, vector |

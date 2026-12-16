@@ -70,6 +70,16 @@ provide('worker', useWorker())
     justify-content: space-between;
   }
 
+  /* the Processor and the Program panels: a card each one, with its title on a coloured strip */
+  #process-panel { padding: 4px; box-sizing: border-box; }
+  #process-panel > .side-card {
+    border: 1px solid #8fa3c2; border-radius: 7px; background: #eff1f4; overflow: clip;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+  }
+  #process-panel > .side-card + .side-card { margin-top: 8px; }
+  #process-panel > .side-card > .header { background: #d3dff2; border-bottom: 1px solid #8fa3c2; padding: 3px 5px; }
+  #process-panel > .side-card > .header .header-title { color: #0b2e5c; }
+
   .section-title-and-info {
     display:     flex;
     align-items: center;

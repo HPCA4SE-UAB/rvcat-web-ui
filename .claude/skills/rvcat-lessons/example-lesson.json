@@ -33,8 +33,7 @@
   ],
   "locks": {
     "programEditor": true,
-    "tutorialEditor": true,
-    "loopTransforms": true,
+    "tutorialEditor": true,
     "upload": true,
     "remove": true,
     "processor": "all",

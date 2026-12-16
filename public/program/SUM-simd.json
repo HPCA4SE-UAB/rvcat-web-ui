@@ -2,9 +2,9 @@
   "name": "SUM-simd",
   "description": "double my_sum ( double V[], int N ) {\n  double s=0;\n  for ( int i=0; i<N; i++ )\n     s = s + V[i];\n  return s;\n}",
   "sourceNote": {
-    "en": "executable: the values of SUM-scalar; vectorized by gcc (AVX2: 4 doubles per 256-bit register): 4 elements per iteration, and the 4 sums are added at the end. N must be a multiple of 4",
-    "es": "ejecutable: los valores de SUM-scalar; vectorizado por gcc (AVX2: 4 doubles por registro de 256 bits): 4 elementos por iteración, y al final se suman las 4 sumas. N debe ser múltiplo de 4",
-    "ca": "executable: els valors de SUM-scalar; vectoritzat per gcc (AVX2: 4 doubles per registre de 256 bits): 4 elements per iteració, i al final se sumen les 4 sumes. N ha de ser múltiple de 4"
+    "en": "executable: the values of SUM-scalar; vectorized by gcc (AVX2: 4 doubles per 256-bit register): 4 elements per iteration. No instruction adds the 4 lanes at the end: the high half is added to the low one, and then the 2 lanes that remain. N must be a multiple of 4",
+    "es": "ejecutable: los valores de SUM-scalar; vectorizado por gcc (AVX2: 4 doubles por registro de 256 bits): 4 elementos por iteración. Ninguna instrucción suma los 4 carriles al final: se suma la mitad alta a la baja, y después los 2 carriles que quedan. N debe ser múltiplo de 4",
+    "ca": "executable: els valors de SUM-scalar; vectoritzat per gcc (AVX2: 4 doubles per registre de 256 bits): 4 elements per iteració. Cap instrucció suma els 4 carrils al final: se suma la meitat alta a la baixa, i després els 2 carrils que queden. N ha de ser múltiple de 4"
   },
   "compile": "gcc -Ofast -march=native SUM.c -o SUM-simd",
   "N": 1000,
@@ -51,6 +51,20 @@
       "role": "read-only",
       "type": "INT",
       "size": "word"
+    },
+    {
+      "name": "h",
+      "role": "data",
+      "type": "FLOAT",
+      "size": "double",
+      "lanes": 2
+    },
+    {
+      "name": "l",
+      "role": "data",
+      "type": "FLOAT",
+      "size": "double",
+      "lanes": 2
     },
     {
       "name": "s",
@@ -170,17 +184,56 @@
       "lanes": 1
     },
     {
-      "text": "s = sum(v[0:3])",
+      "text": "h[0:1] = permute(v[0:3], [2, 3])",
       "type": "VFLOAT",
-      "oper": "ADD",
+      "oper": "PERMUTE",
       "size": "double",
-      "destin": "s",
+      "destin": "h",
       "source1": "v",
       "source2": "",
       "source3": "",
       "constant": "",
       "stride": 1,
-      "lanes": 4
+      "lanes": 2
+    },
+    {
+      "text": "l[0:1] = v[0:1] + h[0:1]",
+      "type": "VFLOAT",
+      "oper": "ADD",
+      "size": "double",
+      "destin": "l",
+      "source1": "v",
+      "source2": "h",
+      "source3": "",
+      "constant": "",
+      "stride": 1,
+      "lanes": 2
+    },
+    {
+      "text": "h[0:1] = shuffle(l[0:1], [1, 0])",
+      "type": "VFLOAT",
+      "oper": "SHUFFLE",
+      "size": "double",
+      "destin": "h",
+      "source1": "l",
+      "source2": "",
+      "source3": "",
+      "constant": "",
+      "stride": 1,
+      "lanes": 2
+    },
+    {
+      "text": "s = l[0] + h[0]",
+      "type": "FLOAT",
+      "oper": "ADD",
+      "size": "double",
+      "destin": "s",
+      "source1": "l",
+      "source2": "h",
+      "source3": "",
+      "constant": "",
+      "stride": 1,
+      "lanes": 1
     }
   ],
   "epilogue": []

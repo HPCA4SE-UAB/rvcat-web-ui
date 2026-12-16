@@ -51,7 +51,9 @@ The text of an instruction is checked against its fields when it has one of the 
 | `x[0:3] = shuffle(y[0:3], z[0:3])` or `shuffle(y[0:3])` | VINT/VFLOAT SHUFFLE: combines the lanes of one or two vector registers |
 | `x[0:7] = permute(y[0:7], z[0:7])` or `permute(y[0:7])` | VINT/VFLOAT PERMUTE: the same, across 128-bit blocks |
 | `x[0:3] = shuffle(y[0:3], z[0:3], [0,4,1,5])` | with the lanes of the result: 0–3 are those of y, and 4–7 those of z. An executable program needs them |
-| `s = sum(x[0:3])`, `min(...)`, `max(...)` | VINT ARITH / VFLOAT ADD: a scalar from all the lanes |
+| `s = x[0] + y[0]` | programs with labels: FLOAT operation with the lane 0 of vector registers, as scalars |
+| `k = x[0]` | programs with labels: an INT lane moved to a scalar register, VINT CVT. In another operation with INT data, warning T7 |
+| `x = y`, `x[0:3] = y[0:3]` | programs with labels: a copy, MOVE. The register renaming does it: no port and no latency |
 | `x[0:3] = y`, `x[0:3] = 0.0` | programs with labels: the same value in all the lanes (VINT/VFLOAT SHUFFLE; a constant: ARITH/ADD) |
 | `x[0:3]` in any of the above | vector instruction with 4 lanes (VINT, VFLOAT, VMEM) |
 | `if c go back` | the final BRANCH |
@@ -119,6 +121,7 @@ When a program is uploaded, in the Program panel or in the editor, its declarati
 | T3 | Contradictory data types for variables with the same data (operations, fields or declarations). |
 | T5 | A vector register is used with different numbers of lanes (the halves read or written by conversions are not counted). |
 | T6 | A conversion between integers, or to the type and size it already has. |
+| T7 | Programs with labels: an INT lane (`x[0]`) used as an operand. It has to be moved to a scalar register first (`k = x[0]`). |
 
 ## Conditional branches
 
@@ -127,12 +130,7 @@ When a program is uploaded, in the Program panel or in the editor, its declarati
 - **Condition.** It is the variable in Source1, usually the result of a comparison: `t = a >= b` gives FLOAT.CMP when a and b are floats (it uses the ports and latency of FLOAT.ADD when the processor has no FLOAT.CMP), and INT.ARITH for integers.
 - **Indentation.** The instructions that can be skipped are indented in the editor and in the Program panel.
 
-RVCAT does not compute values, so each conditional branch has two fields, shown in the Stride and Lanes columns of the editor:
-
-| Field | Meaning |
-|---|---|
-| `prob` (p) | Probability that the branch is taken (it skips the block). The outcome of each execution is generated from p with a fixed seed, so simulations are reproducible. |
-| `mispredict` (m) | Misprediction rate, e.g. measured with perf. Empty: the simulator predicts the branch with a 2-bit saturating counter. |
+In a program without data, each conditional branch has the field `prob` (p, in the Stride column of the editor): the probability that the branch is taken (it skips the block). The outcome of each execution is generated from p with a fixed seed, so simulations are reproducible. In an executable program the outcomes come from the data. In both, a 2-bit saturating counter predicts the branch. (The former field `mispredict`, a misprediction rate, is ignored.)
 
 **Vector masks.** A vector loop can replace the branch of each element by a mask (example f1-AVX):
 
@@ -148,7 +146,7 @@ The mask is an extra source of the store (a data dependence). In the editor it i
 - **Branch penalty** (processor parameter `bPenalty`): cycles to refill the front-end after a mispredicted branch resolves. The distributed processors use 4 (B1), 6 (B2), 8 (B4) and 17 (GC).
 - **Mispredictions** (option of the simulation):
   - *stall*: dispatch stops until the branch resolves, plus the penalty;
-  - *wrong path*: dispatch continues along the wrong path until the branch resolves or the ROB is full. The later branches of the wrong path follow their actual direction, without nested mispredictions. Then the wrong-path instructions are squashed: their cache accesses in flight finish and install their blocks (prefetch or pollution), loads and stores update the LRU order, and stores request their block for ownership (RFO) but never write it.
+  - *wrong path*: dispatch continues along the wrong path until the branch resolves or the ROB is full. The later branches of the wrong path follow their actual direction, without nested mispredictions (in executable programs, the prediction of their counters). Then the wrong-path instructions are squashed: their cache accesses in flight finish and install their blocks (prefetch or pollution), loads and stores update the LRU order, and stores request their block for ownership (RFO) but never write it.
 - **Scheduler** (option of the simulation, no longer of the processor): optimal or greedy.
 - **Stored results** record the options of the simulation (scheduler, mispredictions) with the processor configuration.
 
@@ -166,9 +164,9 @@ An executable program can be written with labels and the branches `go to L` and 
 - **Label.** It has its own column; a text `Lj: x = A[i]` is separated into label and text.
 - **S.** Each branch that closes a loop has the field S in the Stride column: the algorithmic operations counted each time it is executed (default: 1 in an innermost loop, 0 in an outer one).
 - **Rows.** All of them can be edited, moved and removed, also the last one: there is no fixed loop branch.
-- **Constants and copies.** `x = 0` and `x = y` are analyzed (INT.ARITH or FLOAT.ADD).
+- **Constants and copies.** `x = 0` (INT.ARITH or FLOAT.ADD) and `x = y` (MOVE) are analyzed.
 - **Use labels** converts an executable program of one loop. The button appears only when the program has data.
-- E6 and W11 replace the rules about the strides and the loop branch (E1, E4, E5, W1 to W10). E2, E3 and the rules of the texts and data types (T1 to T6) also apply. The assistant, the repetitions and the memory trace are hidden.
+- E6 and W11 replace the rules about the strides and the loop branch (E1, E4, E5, W1 to W10). E2, E3 and the rules of the texts and data types (T1 to T7) also apply. The repetitions and the memory trace are hidden.
 
 ## Software prefetch and binary search
 
@@ -225,13 +223,6 @@ A vector instruction holds width / element size lanes: 32 bytes hold 8 single or
 - In the text, `x[4:7]` names the upper lanes of a register.
 - Writing the upper lanes of a register keeps the lower ones, so that instruction also reads it. This dependence is the reason why b is in *source2* of the second narrowing conversion.
 
-**Assistant.** When the loop mixes element sizes, *Vectorize with L lanes* counts L for the smallest elements:
-- L·(smallest size) is the register width, which becomes the program's *Vector regs*;
-- the instructions on elements k times larger are done in k parts of L/k lanes (variables `v_lo`, `v_hi`);
-- their memory accesses become k copies with stride k·s;
-- conversions read or write half a register;
-- reductions on larger elements become k partial vectors.
-
 ## Shuffle
 
 `x[0:3] = shuffle(y[0:3], z[0:3])` combines the lanes of one or two vector registers into a vector register.
@@ -249,23 +240,11 @@ In x86 AVX, the vector registers of 32 bytes (AVX2) or 64 bytes (AVX-512) are ma
 
 Examples that move data across blocks:
 - reversing a vector, as in `B[i] = A[N-1-i]`;
-- the horizontal reduction of a vector after a loop (not simulated);
+- the horizontal sum of a vector after a loop: its high half is added to the low one (`SUM-simd`);
 - the halves of a conversion between single and double;
 - matrix transposes;
 - deinterleaving structures (RGBRGB… → RRR…, GGG…);
 - sliding windows of 256 bits.
-
-**Assistant.** When a loop vectorized with registers of more than 16 bytes moves data across 128-bit blocks, the Unroll / Vectorize dialog asks which model to use. *Apply* is disabled until one is chosen.
-
-| Data move | AVX model | Generic model (no 128-bit blocks) |
-|---|---|---|
-| Upper half of a widening conversion | `x_up[0:3] = permute(x[0:7])`, then `y_hi[0:3] = double(x_up[0:3])` (the conversion reads the lowest elements) | `y_hi[0:3] = double(x[4:7])` |
-| Upper half of a narrowing conversion | `b_up[0:3] = single(a_hi[0:3])`, then `b[0:7] = permute(b[0:3], b_up[0:3])` | `b[4:7] = single(a_hi[0:3])` |
-| Backward vector combined with forward accesses (its lanes are in reverse order) | `t[0:7] = permute(t[0:7])` after a load, `t_rev[0:7] = permute(t[0:7])` before a store | the same with `shuffle` |
-
-- **Data inside one block.** A move that stays within a 128-bit block is a SHUFFLE also in the AVX model.
-- **Backward reductions.** A reduction of a backward access, such as `s = s + A[N-1-i]`, needs no reversal: the order of the lanes does not matter.
-- **Declarations.** The type of the generated instructions (VINT or VFLOAT) is the one of the data moved, taken from the declarations when the instructions do not say it.
 
 ## Source code
 
@@ -348,63 +327,3 @@ These rules cannot be checked from the program fields:
 - **Structural rules (E1–E3) can be enforced, and they are.** The fields that make no sense for an instruction are not editable, and S has its own validated field. A student can no longer produce these errors from the editor.
 - **E4 is a hard error.** It is checked live, and the program cannot be saved while it fails.
 - **The W-rules cannot be hard constraints.** Each one has legitimate exceptions (stencils, strided algorithms, fixed addresses, reused elements). Blocking them would make valid programs impossible to write. They are shown live, marked on the row, and confirmed before saving.
-
-The **Unroll / Vectorize assistant** goes one step further: it *derives* the fields instead of checking them. Programs generated with it satisfy W1, W3, W4, W5, W6 and W8 by construction. Manual editing is left for the special cases.
-
-## Unroll / Vectorize assistant
-
-The **Unroll / Vectorize…** button opens a dialog with these options:
-- **Vectorize** with L = 2, 4, 8 or 16 lanes;
-- **Unroll** U = 2, 3, 4, 6 or 8 times;
-- **Partial accumulators**, when the loop has reductions.
-
-The dialog shows the resulting program, its S, and the instructions per algorithmic operation before and after. It also shows the notes and checks of the result. **Apply** replaces the edited program, and **↶ Undo** restores the previous one. When both options are chosen, the loop is vectorized first and then unrolled, so S = L·U. The implementation is in `src/loopTransforms.js`.
-
-### Loop analysis
-
-- **Loop control.** These are the INT instructions that compute memory indexes or the branch condition, and the instructions they depend on: the counter `i = i + k` and the compare `c = i != N`. They are not vectorized, and they appear only once per iteration.
-- **Loop-carried variables.** A variable is loop-carried when it is read before being written in the body. There are two kinds:
-  - **Reduction:** `v = v ⊕ x`. Every instruction that writes v reads it once, with the same associative operation (ADD/FMA as the addend, or MUL), and no other instruction reads v. Example: `sum = sum + tmp`.
-  - **Recurrence:** any other loop-carried variable. Each iteration needs the result of the previous one.
-
-### Vectorize with L lanes
-
-The loop must be the original one: S = 1 and no vector instructions. The assistant applies these rules:
-
-| Element | Rule |
-|---|---|
-| Recurrences and indirect accesses | Refused. Recurrences cannot run in parallel lanes, and gathers are not supported. |
-| Data instructions (not loop control) | They become VINT/VMEM/VFLOAT with L lanes. |
-| Memory stride s | Unchanged: the access now advances L·s elements per iteration. |
-| Offset c of a backward access | Becomes c + L − 1, so the first vector covers elements N−c−L+1 … N−c. |
-| Accesses to a fixed address (s = 0) | Stay scalar: their value is shared by all the lanes. |
-| Counter | Advances k·L. |
-| S | Becomes L. |
-| Text | Rewritten in the usual form: `V[i]` → `V[i:i+3]`, `sum` → `sum[0:3]`. |
-| Reductions | Become L partial results. Combining them after the loop is not simulated. |
-
-### Unroll U times
-
-The assistant applies these rules:
-
-| Element | Rule |
-|---|---|
-| Body (except the loop control) | Repeated U times. Copy j of a memory access with lanes L, stride s and offset c gets offset c + j·L·s (backward: c − j·L·s), and its stride becomes U·s. |
-| Loads from a fixed address | Kept only in the first copy. |
-| Loop control | Kept once, after the copies. The counter advances k·U. |
-| S | Multiplied by U. |
-| Text | Index shifted: `V[i]` → `V[i+1]`, and `V[i:i+3]` → `V[i+4:i+7]`. |
-| Reductions, with *Partial accumulators* | Copy j uses its own variable (`sum`, `sum1`, …). This splits the dependence chain into U shorter ones, which divides the latency bound. Adding the partial results after the loop is not simulated. |
-| Reductions, without partial accumulators | The copies form a single chain, as in the original loop. |
-| Recurrences | The copies always form a single chain. |
-
-Applied to the distributed programs:
-- unrolling Base 2 times gives exactly V2;
-- vectorizing Base with 4 lanes gives exactly BaseSIMD.
-
-### Special cases left to manual editing
-
-- stencils (`A[i] + A[i+1]`);
-- strided or indirect accesses;
-- loops whose index is not a simple counter;
-- remainder iterations.

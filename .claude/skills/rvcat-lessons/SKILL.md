@@ -77,7 +77,7 @@ what is hidden at the start, and locks. Minimal shape (see example-lesson.json f
   "processors": ["B4"],
   "start": { "program": "Base", "processor": "B4", "N": 1000 },
   "hidden": ["analysis", "simulation", "simulationPanel", "timeline", "processorRevert"],
-  "locks": { "programEditor": true, "tutorialEditor": true, "loopTransforms": true, "upload": true,
+  "locks": { "programEditor": true, "tutorialEditor": true, "upload": true,
              "remove": true, "processor": "all", "N": { "fixed": 1000 },
              "simulation": { "sched": "optimal", "speculation": "stall" } },
   "tutorial": { "id": "L4-rob-tutorial", "name": "L4-rob", "flowVersion": 2, "steps": [ ...cards... ] }

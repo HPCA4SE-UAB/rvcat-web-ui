@@ -507,7 +507,7 @@
 
     for (const [rowIdx, [, , startCycle, port, states, , , flags]] of timeline.instructions.entries()) {
       const Index = states.indexOf("E");             // execution (loads and stores too)
-      if (Index < 0 && flags?.wrong) continue      // wrong-path instruction squashed before executing
+      if (Index < 0 && (flags?.wrong || flags?.eliminated)) continue   // squashed before executing, or a copy done by the renaming
       if (Index < 0) alert(t('Timeline problem: all instructions must traverse an E state'));
       const cycle = startCycle + Index;
 
@@ -3103,12 +3103,15 @@
       : t('it waits in the store buffer to be written into the cache, in program order')
   }
   const instrCellCol = (row, ch) => rowCells(row).find(c => c.char === ch)?.colIdx
+  // a register copy (MOVE), eliminated by the renaming
+  const isCopy = (cell) => instrAt(cell.instrIdx)?.oper === 'MOVE'
+  const copyText = (cell) => { const i = instrAt(cell.instrIdx); return { text: i?.text, x: i?.destin, y: i?.source1 } }
   function cellStatus(cell) {
     const p = simState.simulatedProcess ?? {}
     const kind = instrKind(cell.instrIdx)
     const sb = kind === 'store' && cacheEnabled.value
     switch (cell.char) {
-      case 'D': return t('Dispatch (up to {n} per cycle)', { n: p.dispatch }) + (sb ? ` · ${t('takes an entry of the store buffer')}` : '')
+      case 'D': return t('Dispatch (up to {n} per cycle)', { n: p.dispatch }) + (isCopy(cell) ? ` · ${t('the copy is done here')}` : '') + (sb ? ` · ${t('takes an entry of the store buffer')}` : '')
       case 'R':
         if (sb) return t('Retire: the STORE leaves the ROB') + ` · ${storeWriteText(cell.rowIdx)}`
         if (kind === 'branch') return t('Retire: the branch leaves the ROB')
@@ -3161,6 +3164,7 @@
     const sb = kind === 'store' && cacheEnabled.value
     switch (cell.char) {
       case 'D': return t('Dispatch: the instruction enters the ROB and the waiting buffer, in program order (up to {n} per cycle).', { n: p.dispatch }) +
+        (isCopy(cell) ? ' ' + t('It is a copy of a register, and the renaming does it now: {text} gives {x} the register that holds {y}. It takes no port and has no latency, and the instructions that read {x} wait for the one that computes {y}.', copyText(cell)) : '') +
         (sb ? ' ' + t('A STORE also takes an entry of the store buffer: if it is full, the dispatch waits.') : '')
       case 'E': return execCycleOf(cell) === 1
         ? t('It starts to execute in port P{p}: its operands are ready and the port is free. It takes {l} cycle(s) (latency).', { p: cell.port, l: instrAt(cell.instrIdx)?.latency ?? '?' }) +

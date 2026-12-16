@@ -2,7 +2,7 @@
   // Diagram of the execution engine of the processor, from top to bottom: the front-end (dispatch,
   // with the branch penalty), the ROB, the execution ports (with the operation types of each one)
   // joined to the memory (a single block), and the retire. Each box shows its value and, after a
-  // simulation, its usage (a bar and the percentage); a click opens a balloon next to it, with an
+  // simulation, its usage (its box filled up to the percentage); a click opens a balloon next to it, with an
   // explanation and the field to change the value (unless the lesson locks it). The memory opens
   // the window of the cache.
   import { computed, ref, reactive, nextTick, onMounted, onUnmounted } from 'vue'
@@ -33,7 +33,7 @@
   // ---- usage: the percentage, its bar and its colour ----
   const pct = (v) => (v === null || v === undefined || !Number.isFinite(v)) ? null : v
   const usageText = (v) => (pct(v) === null ? '' : `${v.toFixed(v < 10 ? 1 : 0)}%`)
-  const barStyle = (v) => ({ width: `${Math.min(100, Math.max(0, v))}%`, background: usageColor(v) })
+  const barStyle = (v) => ({ width: `${Math.min(100, Math.max(0, v))}%`, '--usage': usageColor(v) })
 
   // ---- the parameters with a field: dispatch, retire, ROB, branch penalty ----
   const FIELDS = {
@@ -347,9 +347,15 @@
   .pd-value { font-weight: 700; color: #0b2e5c; font-size: 0.95rem; }
   .pd-value small { font-weight: 400; color: #555; font-size: 0.75rem; margin-left: 2px; }
   .pd-pct   { font-weight: 700; font-size: 0.75rem; }
-  .pd-badge { margin-left: auto; padding: 1px 6px; font-size: 0.72rem; background: #fff; border-color: #b0b8c8; border-radius: 10px; }
+  .pd-badge { z-index: 1; margin-left: auto; padding: 1px 6px; font-size: 0.72rem; background: #fff; border-color: #b0b8c8; border-radius: 10px; }
   .pd-badge b { margin-left: 3px; }
-  .pd-bar { position: absolute; left: 0; bottom: 0; height: 3px; opacity: 0.85; }
+  /* the usage: the box filled from the left up to the percentage, with a solid line at the bottom and a
+     light colour that fades upwards. It multiplies what is below: the dark texts are still readable */
+  .pd-bar {
+    position: absolute; left: 0; bottom: 0; top: 0; box-sizing: border-box; pointer-events: none; mix-blend-mode: multiply;
+    border-bottom: 3px solid var(--usage); border-right: 1px solid color-mix(in srgb, var(--usage) 55%, white);
+    background: linear-gradient(to top, color-mix(in srgb, var(--usage) 36%, white), color-mix(in srgb, var(--usage) 11%, white));
+  }
   .pd-arrow { text-align: center; line-height: 1; color: #4a5a73; font-size: 0.8rem; height: 12px; }
   .pd-arrows { display: flex; justify-content: center; gap: 18px; }
   .pd-rob { display: flex; align-items: center; gap: 8px; padding: 3px 8px; background: #e9eef6; }

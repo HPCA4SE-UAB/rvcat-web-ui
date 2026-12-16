@@ -1,0 +1,155 @@
+{
+  "name": "Base",
+  "description": "float Base(float V[], float W[], int N)\n{\n  float sum = 0;\n  for (int i=0; i<N; i++) {\n    sum = sum + V[i] + W[i];\n  }\n  return sum;\n}",
+  "sourceNote": {
+    "en": "scalar, not unrolled: one element of each vector per iteration",
+    "es": "escalar, sin desenrollar: un elemento de cada vector por iteración",
+    "ca": "escalar, sense desenrotllar: un element de cada vector per iteració"
+  },
+  "compile": "gcc -O2 sum.c -o Base",
+  "N": null,
+  "vlen": null,
+  "rep": 1,
+  "repIndependent": true,
+  "repStrides": {},
+  "mapWidth": {},
+  "declarations": [
+    {
+      "name": "tmp",
+      "role": "data",
+      "type": "FLOAT",
+      "size": "single"
+    },
+    {
+      "name": "V",
+      "role": "array",
+      "type": "FLOAT",
+      "size": "single"
+    },
+    {
+      "name": "i",
+      "role": "index",
+      "type": "INT",
+      "size": "word"
+    },
+    {
+      "name": "sum",
+      "role": "data",
+      "type": "FLOAT",
+      "size": "single"
+    },
+    {
+      "name": "W",
+      "role": "array",
+      "type": "FLOAT",
+      "size": "single"
+    },
+    {
+      "name": "c",
+      "role": "condition",
+      "type": "INT",
+      "size": "word"
+    },
+    {
+      "name": "N",
+      "role": "read-only",
+      "type": "INT",
+      "size": "word"
+    }
+  ],
+  "data": null,
+  "instruction_list": [
+    {
+      "text": "tmp = V[i]",
+      "cLine": 5,
+      "type": "MEM",
+      "oper": "LOAD",
+      "size": "word",
+      "destin": "tmp",
+      "source1": "i",
+      "source2": "V",
+      "source3": "",
+      "constant": "",
+      "stride": 1,
+      "lanes": 1
+    },
+    {
+      "text": "sum = sum + tmp",
+      "cLine": 5,
+      "type": "FLOAT",
+      "oper": "ADD",
+      "size": "single",
+      "destin": "sum",
+      "source1": "sum",
+      "source2": "tmp",
+      "source3": "",
+      "constant": ""
+    },
+    {
+      "text": "tmp = W[i]",
+      "cLine": 5,
+      "type": "MEM",
+      "oper": "LOAD",
+      "size": "word",
+      "destin": "tmp",
+      "source1": "i",
+      "source2": "W",
+      "source3": "",
+      "constant": "",
+      "stride": 1,
+      "lanes": 1
+    },
+    {
+      "text": "sum = sum + tmp",
+      "cLine": 5,
+      "type": "FLOAT",
+      "oper": "ADD",
+      "size": "single",
+      "destin": "sum",
+      "source1": "sum",
+      "source2": "tmp",
+      "source3": "",
+      "constant": ""
+    },
+    {
+      "text": "i = i + 1",
+      "cLine": 4,
+      "type": "INT",
+      "oper": "ARITH",
+      "size": "word",
+      "destin": "i",
+      "source1": "i",
+      "source2": "",
+      "source3": "",
+      "constant": "1",
+      "stride": 1
+    },
+    {
+      "text": "c = i != N",
+      "cLine": 4,
+      "type": "INT",
+      "oper": "ARITH",
+      "size": "word",
+      "destin": "c",
+      "source1": "i",
+      "source2": "N",
+      "source3": "",
+      "constant": "",
+      "stride": 1
+    },
+    {
+      "text": "if c go back",
+      "cLine": 4,
+      "type": "BRANCH",
+      "oper": "",
+      "size": "",
+      "destin": "",
+      "source1": "c",
+      "source2": "",
+      "source3": "",
+      "constant": "",
+      "stride": 1
+    }
+  ],
+  "epilogue": []
+}

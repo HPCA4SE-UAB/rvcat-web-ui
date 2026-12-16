@@ -135,7 +135,12 @@ export const typeOperations = {
 
 // Operations of the instructions of a program: those of the processor, and PREFETCH (MEM), a software
 // prefetch, executed in the ports of MEM.LOAD and with its latency (it is not an operation of a port)
-export const instructionOperations = { ...typeOperations, MEM: [...typeOperations.MEM, 'PREFETCH'] }
+// and MOVE (INT, FLOAT and vectors), a register copy x = y: the renaming gives x the register of y, so it
+// takes no port and has no latency (it is dispatched, takes an entry of the ROB and retires)
+export const instructionOperations = {
+  ...typeOperations, MEM: [...typeOperations.MEM, 'PREFETCH'],
+  ...Object.fromEntries(['INT', 'VINT', 'FLOAT', 'VFLOAT'].map(type => [type, [...typeOperations[type], 'MOVE']])),
+}
 
 // Access pattern of a memory instruction (field "access"): "" the element advances a stride per
 // iteration; "search" a binary search over the array (the element probed depends on the key of each
@@ -227,6 +232,7 @@ const validLatency = (value) => (Number.isFinite(value) && value >= 1 ? value : 
 
 // Latency and port mask of an instruction in a processor (latencies, opToMask from its ports)
 export function instructionTiming(instr, latencies = {}, opToMask = {}) {
+  if (instr.oper === 'MOVE') return { latency: 0, ports: 0 }
   const keyOp = `${instr.type}.${instr.oper}`
   const fallback = FALLBACK[instr.oper]
   const fallbackOp = fallback?.op[instr.type] ?? null
@@ -379,11 +385,9 @@ export function validateProgram(program, options = {}) {
         const k = Number(String(instruction.constant ?? '').trim() || 1)
         if (!Number.isInteger(k) || k < 1 || index + k > n - 2)
           addInstructionError(t('a conditional branch skips k ≥ 1 instructions of the loop body (constant), at most {1}.', { 1: n - 2 - index }))
-        for (const field of ['prob', 'mispredict']) {
-          const v = instruction[field]
-          if (v !== undefined && v !== null && v !== '' && !(Number.isFinite(Number(v)) && Number(v) >= 0 && Number(v) <= 1))
-            addInstructionError(t('{1} of a conditional branch must be a number between 0 and 1.', { 1: field }))
-        }
+        const p = instruction.prob
+        if (p !== undefined && p !== null && p !== '' && !(Number.isFinite(Number(p)) && Number(p) >= 0 && Number(p) <= 1))
+          addInstructionError(t('{1} of a conditional branch must be a number between 0 and 1.', { 1: 'prob' }))
       }
       if (instruction.oper !== undefined && instruction.oper !== '') {
         addInstructionError(t('BRANCH oper must be empty.'))
@@ -549,7 +553,7 @@ export function getUnsupportedInstructions(process) {
   const opToMask = createOperationPortMasks(process.ports)
   return process.instruction_list.flatMap((instruction, index) => {
     const portMask = instructionTiming(instruction, process.latencies ?? {}, opToMask).ports
-    return portMask === 0 ? [{ index, instruction }] : []
+    return portMask === 0 && instruction.oper !== 'MOVE' ? [{ index, instruction }] : []
   })
 }
 
@@ -753,7 +757,7 @@ export function updateProcess(process) {
     instr.latency = timing.latency
     instr.ports   = timing.ports
 
-    if (instr.ports === 0) {
+    if (instr.ports === 0 && instr.oper !== 'MOVE') {
       console.warn(`⚠️ No ports found for instruction ${index} (${instr.type}.${instr.oper}). Check processor configuration.`)
       unsupportedInstructions.push({ index, instruction: instr })
     }

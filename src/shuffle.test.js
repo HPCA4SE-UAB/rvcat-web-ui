@@ -1,7 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { parseInstruction, analyzeProgramText, deriveRowFields } from './instructionText'
 import { checkProgram } from './programChecks'
-import { transformLoop } from './loopTransforms'
 import { instructionTiming, typeOperations } from './common'
 import B4 from '../public/processor/B4.json'
 
@@ -55,13 +54,5 @@ describe('shuffle instruction', () => {
     // processors without SHUFFLE: 1 cycle in the ports of VINT.LOGIC
     expect(instructionTiming({ type: 'VFLOAT', oper: 'SHUFFLE', size: 'single' }, {}, { 'VINT.LOGIC': 6 }))
       .toEqual({ latency: 1, ports: 6 })
-  })
-
-  it('is kept by the unroll assistant (the vectorizer refuses an already vectorized loop)', () => {
-    const r = transformLoop(COMPLEX, { unroll: 2 })
-    expect(r.program.filter(i => i.oper === 'SHUFFLE')).toHaveLength(4)
-    const a = analyzeProgramText(r.program)
-    expect([...a.warnings, ...a.infos, ...r.checks.warnings]).toEqual([])
-    expect(transformLoop(COMPLEX, { lanes: 2 }).errors.join(' ')).toMatch(/already vectorized/)
   })
 })

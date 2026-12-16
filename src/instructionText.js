@@ -11,7 +11,9 @@ import { t as tr } from '@/i18n'
 //   x[0:7] = permute(y[0:7], z[0:7])   the same, moving elements across 128-bit blocks
 //   x[0:3] = shuffle(y[0:3], z[0:3], [0, 4, 1, 5])   with the lanes of the result: 0-3 are those of y, and
 //                     4-7 those of z (an executable program needs them, to compute the values)
-//   s = sum(x[0:3])   a scalar from the lanes of a vector: sum(), min(), max()
+//   s = x[0] + y[0]   the lane 0 of a vector register, as a scalar (programs with labels). FLOAT: the scalar
+//                     registers are the lane 0 of the vector ones. INT: only k = x[0], a move to a scalar register.
+//                     No instruction adds all the lanes (sum(x[0:3])): shuffles and additions do it
 //   x[0:3] = y        the same value in all the lanes (programs with labels)
 //   t = none(m[0:7])  test of a vector mask: any(), none(), all() -> VINT.LOGIC (e.g. vptest)
 //   A[i:i+7] = x[0:7] if m[0:7]       masked store: only the lanes where the mask is true
@@ -37,7 +39,7 @@ const BINARY      = { '+': 'add', '-': 'add', '*': 'mul', '/': 'div', '&': 'logi
 export const CONVERSIONS = { single: ['FLOAT', 4], double: ['FLOAT', 8], byte: ['INT', 1], word: ['INT', 4], long: ['INT', 8] }
 // Tests of a vector mask (vptest): a scalar condition from the lanes of a mask register
 const MASK_TESTS = new Set(['any', 'none', 'all'])
-// A scalar from all the lanes of a vector register (in a processor, several shuffles and additions)
+// They are not instructions: the processors combine the lanes with several shuffles and additions
 const REDUCTIONS = new Set(['sum', 'min', 'max'])
 const OPER = {
   add:   { INT: 'ARITH', FLOAT: 'ADD' },  mul:   { INT: 'ARITH', FLOAT: 'MUL' },
@@ -48,15 +50,16 @@ const OPER = {
   shuffle: { INT: 'SHUFFLE', FLOAT: 'SHUFFLE' },
   permute: { INT: 'PERMUTE', FLOAT: 'PERMUTE' },
   test:    { INT: 'LOGIC',   FLOAT: null },
-  reduce:  { INT: 'ARITH',   FLOAT: 'ADD' },
+  lane:    { INT: 'CVT',     FLOAT: 'MOVE' },    // k = x[0]: from a vector register to a scalar one (FLOAT: the same register)
+  move:    { INT: 'MOVE',    FLOAT: 'MOVE' },    // x = y: eliminated by the renaming
   broadcast: { INT: 'SHUFFLE', FLOAT: 'SHUFFLE' },
-  set:     { INT: 'ARITH',   FLOAT: 'ADD' },     // x = 1, x = y (programs with labels)
+  set:     { INT: 'ARITH',   FLOAT: 'ADD' },     // x = 1 (programs with labels)
 }
 // Data type imposed by the operation itself
 // (a comparison gives an INT condition, but compares data of any type: FLOAT data -> FLOAT.CMP)
 const OP_KIND = { div: 'FLOAT', fma: 'FLOAT', sqrt: 'FLOAT', logic: 'INT', shift: 'INT', test: 'INT' }
 const OP_TEXT = { div: '/', fma: 'a*b + c', sqrt: 'sqrt', logic: 'logic operation', shift: 'shift',
-                  cmp: 'comparison', cvt: 'conversion', shuffle: 'shuffle', permute: 'permute', reduce: 'sum of the lanes', test: 'mask test', set: 'constant with decimals', mask: 'mask of a masked store', index: 'memory index', counter: 'loop counter', condition: 'branch condition',
+                  cmp: 'comparison', cvt: 'conversion', shuffle: 'shuffle', permute: 'permute', test: 'mask test', set: 'constant with decimals', mask: 'mask of a masked store', index: 'memory index', counter: 'loop counter', condition: 'branch condition',
                   size: 'array size in a backward index' }
 
 export const FIELD_LABELS = { type: 'Type', oper: 'Oper', size: 'Size', destin: 'Destin', source1: 'Source1',
@@ -142,34 +145,6 @@ function parseBracket(tokens) {
   return { lo, hi: hi ?? lo, range: colon >= 0 }
 }
 
-const fmtCoef = (a, v) => (a === 1 ? v : `${a}*${v}`)
-function formatIndex(ix) {
-  const b = ix.b > 0 ? `+${ix.b}` : ix.b < 0 ? `-${-ix.b}` : ''
-  if (ix.dir === 'fixed')   return String(ix.b)
-  if (ix.dir === 'forward') return `${fmtCoef(ix.a, ix.v)}${b}`
-  return `${ix.size}${b}-${fmtCoef(ix.a, ix.v)}`
-}
-
-// Text of an index shifted by `delta` elements (unrolled copies), or null if not canonical
-export function shiftIndexText(expr, delta) {
-  const tokens = tokenize(expr)
-  const br = tokens && parseBracket(tokens)
-  if (!br) return null
-  const shift = (ix) => formatIndex({ ...ix, b: ix.b + delta })
-  return br.range ? `${shift(br.lo)}:${shift(br.hi)}` : shift(br.lo)
-}
-
-// Text of a scalar index widened to L elements (vectorized access), or null if not canonical:
-// forward i+c -> i+c:i+c+L-1, backward N-c-i -> N-(c+L-1)-i:N-c-i
-export function vectorIndexText(expr, L) {
-  const tokens = tokenize(expr)
-  const br = tokens && parseBracket(tokens)
-  if (!br || br.range || br.lo.dir === 'fixed') return null
-  const lo = br.lo.dir === 'backward' ? { ...br.lo, b: br.lo.b - (L - 1) } : br.lo
-  const hi = br.lo.dir === 'backward' ? br.lo : { ...br.lo, b: br.lo.b + L - 1 }
-  return `${formatIndex(lo)}:${formatIndex(hi)}`
-}
-
 // ---------------------------------------------------------------------------------------------
 // Statement parser
 // ---------------------------------------------------------------------------------------------
@@ -177,7 +152,8 @@ class NotAnalyzed extends Error {}
 const fail = (reason) => { throw new NotAnalyzed(reason) }
 
 // Operand at tokens[i]: number, variable, vector register x[a:b], memory reference A[index]
-function parseOperand(tokens, i) {
+// (vectors: the names of the vector registers of the program, so that x[0] is a lane and A[0] an element)
+function parseOperand(tokens, i, vectors = null) {
   const x = tokens[i]
   if (!x) fail(tr('an operand is missing'))
   if (x.t === 'num') return { op: { k: 'num', v: x.v }, next: i + 1 }
@@ -198,12 +174,16 @@ function parseOperand(tokens, i) {
   }
   if (br.range && br.lo.dir === 'fixed')     // x[0:3]: vector register (x[4:7]: its upper lanes)
     return { op: { k: 'reg', name: x.v, L, lo: br.lo.b, hi: br.hi.b }, next: close + 1 }
+  if (!br.range && br.lo.dir === 'fixed' && vectors?.has(x.v)) {
+    if (br.lo.b !== 0) fail(tr('only the lane 0 of a vector register can be used as a scalar: move the lane with a shuffle or a permute'))
+    return { op: { k: 'lane', name: x.v }, next: close + 1 }
+  }
   return { op: { k: 'mem', array: x.v, ...br.lo, L: br.range ? L : 1 }, next: close + 1 }
 }
 
 // Parses the text of an instruction. Returns { ok: true, p } or { ok: false, reason, empty }
-// moves: x = 1 and x = y are instructions (programs with labels, which have code outside the loops)
-export function parseInstruction(text, { moves = false } = {}) {
+// moves: x = 1 and x = y (a copy, MOVE) are instructions (programs with labels, which have code outside the loops)
+export function parseInstruction(text, { moves = false, vectors = null } = {}) {
   let tokens = tokenize(text)
   if (tokens && !tokens.length) return { ok: false, empty: true, reason: 'empty text' }
   try {
@@ -239,7 +219,7 @@ export function parseInstruction(text, { moves = false } = {}) {
     // Right-hand side: operand list with operators
     const items = []
     let i = eq + 1
-    let sqrt = false, convert = null, shuffle = null, test = null, reduce = null, pattern = null
+    let sqrt = false, convert = null, shuffle = null, test = null, pattern = null
     const fn = tokens[i]?.v
     if ((fn === 'shuffle' || fn === 'permute') && tokens[i]?.t === 'id' && tokens[i + 1]?.v === '(') {
       let j = i + 2
@@ -269,21 +249,20 @@ export function parseInstruction(text, { moves = false } = {}) {
       shuffle = fn
       i = tokens.length
     }
-    if (!shuffle && (fn === 'sqrt' || CONVERSIONS[fn] || MASK_TESTS.has(fn) || REDUCTIONS.has(fn)) && tokens[i]?.t === 'id' && tokens[i + 1]?.v === '(') {
-      const o = parseOperand(tokens, i + 2)
+    if (REDUCTIONS.has(fn) && tokens[i + 1]?.v === '(') fail(tr('no instruction combines all the lanes of a register, as {1}() does: write its shuffles and additions', { 1: fn }))
+    if (!shuffle && (fn === 'sqrt' || CONVERSIONS[fn] || MASK_TESTS.has(fn)) && tokens[i]?.t === 'id' && tokens[i + 1]?.v === '(') {
+      const o = parseOperand(tokens, i + 2, vectors)
       if (tokens[o.next]?.v !== ')' || o.next + 1 !== tokens.length) fail(tr('expected {1}(x)', { 1: fn }))
       if (o.op.k === 'num') fail(tr('{1}() of a number: write the number in the type you need', { 1: fn }))
       if (MASK_TESTS.has(fn) && o.op.k !== 'reg') fail(tr('{1}() tests the lanes of a vector mask: t = {2}(m[0:7])', { 1: fn, 2: fn }))
-      if (REDUCTIONS.has(fn) && (o.op.k !== 'reg' || lhs.op.k !== 'var')) fail(tr('{1}() gives a scalar from the lanes of a vector register: s = {2}(x[0:7])', { 1: fn, 2: fn }))
       items.push(o.op)
-      if (REDUCTIONS.has(fn)) reduce = fn
-      else if (fn === 'sqrt') sqrt = true
+      if (fn === 'sqrt') sqrt = true
       else if (MASK_TESTS.has(fn)) test = fn
       else convert = fn
       i = tokens.length
     }
     while (i < tokens.length) {
-      const o = parseOperand(tokens, i)
+      const o = parseOperand(tokens, i, vectors)
       items.push(o.op)
       i = o.next
       if (i >= tokens.length) break
@@ -304,13 +283,14 @@ export function parseInstruction(text, { moves = false } = {}) {
     const p = { L, regs, ...(pattern ? { pattern } : {}) }
 
     if (lhs.op.k === 'mem') {                                  // store A[index] = x
-      if (operands.length !== 1 || ops.length || sqrt || convert || test || reduce) fail(tr('a store writes a variable: A[index] = x'))
+      if (operands.length !== 1 || ops.length || sqrt || convert || test) fail(tr('a store writes a variable: A[index] = x'))
       if (operands[0].k === 'num') fail(tr('a store writes a variable, not a number'))
+      if (operands[0].k === 'lane') fail(tr('a store writes a variable: A[index] = x'))
       if (operands[0].k === 'mem') fail(tr('memory-to-memory copy: load into a variable, then store it'))
       return { ok: true, p: { ...p, kind: 'store', value: operands[0].name, mem: lhs.op, mask: maskOp?.name ?? '' } }
     }
     if (mems.length) {                                         // load x = A[index]
-      if (operands.length !== 1 || ops.length || sqrt || convert || test || reduce) fail(tr('memory operands are only allowed in x = A[index] and A[index] = x'))
+      if (operands.length !== 1 || ops.length || sqrt || convert || test) fail(tr('memory operands are only allowed in x = A[index] and A[index] = x'))
       return { ok: true, p: { ...p, kind: 'load', dest: lhs.op.name, mem: operands[0] } }
     }
     // Operation
@@ -319,10 +299,12 @@ export function parseInstruction(text, { moves = false } = {}) {
     else if (convert) { op = 'cvt'; terms = operands }
     else if (shuffle) { op = shuffle; terms = operands }
     else if (test) { op = 'test'; terms = operands }
-    else if (reduce) { op = 'reduce'; terms = operands }
-    else if (!ops.length && moves) { op = lhs.op.k === 'reg' && operands[0].k === 'var' ? 'broadcast' : 'set'; terms = operands }
+    else if (!ops.length && operands[0].k === 'lane' && lhs.op.k === 'var') { op = 'lane'; terms = operands }
+    else if (!ops.length && moves && (lhs.op.k === 'var' ? operands[0].k === 'var'
+                                                        : operands[0].k === 'reg' && !lhs.op.lo && !operands[0].lo)) { op = 'move'; terms = operands }
+    else if (!ops.length && moves) { op = lhs.op.k === 'reg' && operands[0].k !== 'num' && operands[0].k !== 'reg' ? 'broadcast' : 'set'; terms = operands }
     else if (!ops.length) fail(operands[0].k === 'num' ? 'RVCAT has no instruction to set a constant'
-                                                        : 'copy: RVCAT has no move instruction')
+                                                        : 'copy: only in programs with labels')
     else if (ops.length === 1) { op = BINARY[ops[0]]; terms = operands }
     else if (ops.length === 2 && ops[0] === '*' && ops[1] === '+') { op = 'fma'; terms = operands }
     else if (ops.length === 2 && ops[0] === '+' && ops[1] === '*') { op = 'fma'; terms = [operands[1], operands[2], operands[0]] }
@@ -336,6 +318,7 @@ export function parseInstruction(text, { moves = false } = {}) {
     if (op === 'cvt') regs.forEach(r => { r.cvt = true })
     if (op === 'shuffle' || op === 'permute') regs.forEach(r => { if (r !== lhs.op) r.cvt = true })
     return { ok: true, p: { ...p, kind: 'compute', dest: lhs.op.name, op, symbol: ops[0] ?? op, sources, merge,
+                            lanes0: operands.filter(o => o.k === 'lane').map(o => o.name),
                             convert, constant: numbers[0]?.v ?? '' } }
   } catch (e) {
     if (e instanceof NotAnalyzed) return { ok: false, reason: e.message }
@@ -349,22 +332,35 @@ export function parseInstruction(text, { moves = false } = {}) {
 const norm = (v) => String(v ?? '').trim()
 const constantNumber = (v) => (norm(v) === '' ? 0 : Number(norm(v)))
 
+// The vector registers of a program with labels: the names whose texts give lanes (x[0:3]), except the
+// arrays (declared as such, or with an index that is a variable)
+function vectorRegisters(list, declarations) {
+  const names = new Set((declarations ?? []).filter(d => Number(d?.lanes) > 1).map(d => d.name))
+  const arrays = new Set((declarations ?? []).filter(d => d?.role === 'array').map(d => d.name))
+  for (const { text } of list.map(i => ({ text: String(i?.text ?? '') }))) {
+    for (const [, name] of text.matchAll(/([A-Za-z_]\w*)\s*\[\s*\d+\s*:\s*\d+\s*\]/g)) names.add(name)
+    for (const [, name] of text.matchAll(/([A-Za-z_]\w*)\s*\[[^\]]*[A-Za-z_]/g)) arrays.add(name)
+  }
+  return new Set([...names].filter(n => !arrays.has(n)))
+}
+
 // list: instruction list (the last one is the BRANCH). declarations: [{ name, type?, size? }]
 // ignoreFieldsOf: Set of instruction indexes whose Type/Size fields are not used as type seeds
 export function analyzeProgramText(list, declarations = [], { ignoreFieldsOf = null } = {}) {
   const instrs = Array.isArray(list) ? list : []
   const last   = instrs.length - 1
   const labels = hasLabels(instrs)
+  const vectors = labels ? vectorRegisters(instrs, declarations) : null
   const rows   = instrs.map((inst, index) => {
     if (index === last && inst?.type === 'BRANCH' && !labels) return { ok: true, p: { kind: 'branch', cond: inst.source1, L: 1, regs: [] } }
-    return parseInstruction(inst?.text, { moves: labels })
+    return parseInstruction(inst?.text, { moves: labels, vectors })
   })
 
   // Variables, roles and classes (union-find)
   const vars = new Map(), parent = new Map()
   const variable = (name, index, role) => {
     if (!name) return
-    if (!vars.has(name)) { vars.set(name, { name, first: index, uses: new Set(), roles: new Set(), written: false, lanes: new Set() }); parent.set(name, name) }
+    if (!vars.has(name)) { vars.set(name, { name, first: index, uses: new Set(), roles: new Set(), written: false, lanes: new Set(), lanesRead: new Set() }); parent.set(name, name) }
     const v = vars.get(name)
     v.uses.add(index)
     if (role) v.roles.add(role)
@@ -394,7 +390,10 @@ export function analyzeProgramText(list, declarations = [], { ignoreFieldsOf = n
     const p = r.p, inst = instrs[index]
     for (const reg of p.regs) {
       const v = variable(reg.name, index)
-      if (!reg.cvt && reg.lo === 0) v?.lanes.add(reg.L)     // conversions use halves of registers
+      if (reg.cvt || reg.lo !== 0 || !v) continue           // conversions use halves of registers
+      // with labels, x[0:1] reads a part of a larger register (a write says the lanes of the register)
+      const read = labels && !(p.dest === reg.name && reg === p.regs[0])
+      ;(read ? v.lanesRead : v.lanes).add(reg.L)
     }
     if (p.kind === 'goto' && p.cond === null) return
     if (p.kind === 'branch' || p.kind === 'cbranch' || p.kind === 'goto') { variable(p.cond, index, 'condition'); strong(p.cond, 'INT', index, 'condition'); return }
@@ -497,13 +496,20 @@ export function analyzeProgramText(list, declarations = [], { ignoreFieldsOf = n
   }
 
   for (const v of vars.values()) {
+    const most = Math.max(0, ...v.lanes)
+    for (const L of v.lanesRead) if (L > most) v.lanes.add(L)
     if (v.lanes.size > 1)
       warnings.push({ code: 'T5', index: v.first, message: tr('Vector register {v} is used with different numbers of lanes ({list}).', { v: v.name, list: [...v.lanes].join(', ') }) })
   }
 
+  rows.forEach((r, index) => {
+    if (r.ok && r.p.lanes0?.length && r.p.op !== 'lane' && r.p.L === 1 && classOf(r.p.lanes0[0]).kind === 'INT')
+      warnings.push({ code: 'T7', index, message: tr('The INT scalars are not in the vector registers: move first the lane to a scalar, k = {x}[0].', { x: r.p.lanes0[0] }) })
+  })
+
   // Derived fields and comparison with the edited ones
   const written = (v) => !!vars.get(v)?.written
-  const derived = rows.map((r, index) => (r.ok && r.p.kind !== 'branch' ? deriveFields(r.p, instrs[index], classOf, stepOf, written) : null))
+  const derived = rows.map((r, index) => (r.ok && r.p.kind !== 'branch' ? deriveFields(r.p, instrs[index], classOf, stepOf, written, (v) => Math.max(1, ...(vars.get(v)?.lanes ?? []))) : null))
   rows.forEach((r, index) => {
     if (index === last && !labels) return
     if (!r.ok) {
@@ -533,7 +539,7 @@ export function analyzeProgramText(list, declarations = [], { ignoreFieldsOf = n
 
 const show = (v) => (norm(v) === '' ? '(empty)' : `"${norm(v)}"`)
 
-function deriveFields(p, inst, classOf, stepOf, written = () => true) {
+function deriveFields(p, inst, classOf, stepOf, written = () => true, lanesOf = () => 1) {
   const vec = p.L > 1
   if (p.kind === 'goto')
     return { type: 'BRANCH', oper: '', size: '', destin: '', source1: p.cond ?? '', source2: '', source3: '',
@@ -582,6 +588,9 @@ function deriveFields(p, inst, classOf, stepOf, written = () => true) {
       constant: c === 0 ? '' : String(c), stride, lanes: p.L,
     }
   }
+  if (p.op === 'lane' && classOf(p.dest).kind === 'INT')       // k = x[0]: a vector instruction (vmovd)
+    return { type: 'VINT', oper: OPER.lane.INT, size: sizeName('INT', classOf(p.dest).bytes), destin: p.dest, source1: p.sources[0],
+             source2: '', source3: '', constant: '', stride: null, lanes: lanesOf(p.sources[0]) }
   const cls  = classOf(p.dest)
   const kind = OP_KIND[p.op] ?? cls.kind
   const type = kind ? (vec ? `V${kind}` : kind) : null

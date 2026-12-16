@@ -97,7 +97,6 @@ option stored by the simulator is in neither of its two lists.
 "locks": {
   "programEditor": false,
   "tutorialEditor": true,
-  "loopTransforms": true,
   "upload": true,
   "remove": true,
   "processor": "all",
@@ -110,7 +109,6 @@ option stored by the simulator is in neither of its two lists.
 |---|---|---|
 | `programEditor` | false | Hides *Edit Program* and 📝. |
 | `tutorialEditor` | true | Hides *Edit Tutorial* and ✎. |
-| `loopTransforms` | true | Hides the *Unroll / Vectorize* assistant of the program editor. |
 | `upload` | true | Hides *Add new* in the lists of programs and processors, and *ADD NEW TUTORIAL*. |
 | `remove` | true | Hides the 🧹 buttons. |
 | `processor` | `[]` | `"all"`, or a list of `dispatch`, `retire`, `rob`, `cache`, `bPenalty`, `ports`, `latencies`: those cells of the Processor panel cannot be changed. |

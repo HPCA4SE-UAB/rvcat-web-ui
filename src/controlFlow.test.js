@@ -3,7 +3,7 @@ import { describe, it, expect } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { join, resolve, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { flowOf, goTo, hasLabels, splitLabel, defaultOperations, flowErrors, unreachable, toLabels, programStride, pathText } from './controlFlow'
+import { flowOf, goTo, hasLabels, splitLabel, defaultOperations, flowErrors, unreachable, toLabels, programStride, pathText, foldedRows } from './controlFlow'
 import { parseInstruction, analyzeProgramText, deriveRowFields } from './instructionText'
 import { validateProgram, normalizeProgramDefaults, getLogicalElementCount } from './common'
 import { checkProgram } from './programChecks'
@@ -104,7 +104,7 @@ describe('texts', () => {
     expect(analyzeProgramText(list).infos).toEqual([])
     expect(deriveRowFields(list, 0)).toMatchObject({ type: 'FLOAT', oper: 'ADD', destin: 'x', source1: '', constant: '0.5' })
     expect(deriveRowFields(list, 1)).toMatchObject({ type: 'INT', oper: 'ARITH', size: 'word', constant: '0' })
-    expect(deriveRowFields(list, 2)).toMatchObject({ type: 'FLOAT', oper: 'ADD', destin: 'y', source1: 'x', constant: '' })
+    expect(deriveRowFields(list, 2)).toMatchObject({ type: 'FLOAT', oper: 'MOVE', destin: 'y', source1: 'x', constant: '' })
     expect(parseInstruction('i = 0').ok).toBe(false)
   })
   it('describes the branches and the accesses', () => {
@@ -127,5 +127,24 @@ describe('toLabels', () => {
     // the program of the distribution also initializes the index
     const texts = (l) => l.map(i => [i.label ?? '', i.text])
     expect(texts(list)).toEqual(texts(file('f1-random').instruction_list).slice(1))
+  })
+})
+
+describe('folding', () => {
+  // two nested loops: the blocks out of the inner one can be folded
+  const list = ['s = 0', 'i = 0', 'j = 0', 'x = A[i][j]', 's = s + x', 'j = j + 1', 'c = j < M', 'if c go to Lj', 'i = i + 1', 'c = i < N', 'if c go to Li']
+    .map((text, i) => ({ text, label: { 2: 'Li', 3: 'Lj' }[i] }))
+  const flow = flowOf(list)
+  it('finds the blocks that can be folded', () => {
+    // (not j = 0, of one instruction, and not 3-7, the whole inner loop)
+    expect(flow.blocks).toEqual([{ first: 0, last: 1, block: true, inner: false }, { first: 8, last: 10, block: true, inner: false }])
+    expect(flowOf([...list.slice(0, 4), { text: 'if x go to Sk' }, ...list.slice(4, 6), { ...list[6], label: 'Sk' }, ...list.slice(7)]).blocks.map(b => b.inner))
+      .toEqual([false, true, true, true, false])
+  })
+  it('gives the rows of the table', () => {
+    const rows = (...keys) => foldedRows(flow, list.length, new Set(keys)).map(r => (r.fold ? `${r.index}-${r.fold.last}` : r.index))
+    expect(rows('b0', 'b8')).toEqual(['0-1', 2, 3, 4, 5, 6, 7, '8-10'])
+    expect(rows('l2', 'b8')).toEqual([0, 1, '2-10'])              // (the outer loop hides its blocks)
+    expect(foldedRows(null, 2, new Set())).toHaveLength(2)
   })
 })

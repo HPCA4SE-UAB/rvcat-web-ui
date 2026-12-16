@@ -395,7 +395,7 @@
            :title="t('After a misprediction, the instructions that follow the branch are not useful from its dispatch until it resolves (estimated with the dependence chain that computes its condition in the iteration) and during the branch penalty. Cost per iteration = Σ mispredictions × (resolution + penalty). It is an approximation: part of the resolution time can overlap with useful work')">
         {{ t('Mispredictions') }}: <strong>{{ performanceData.MispredictionsPerIter.toFixed(3) }}</strong>/iter
         <span v-for="b in performanceData.Branches" :key="b.index" class="branch-info">
-          ({{ t('branch {i}', { i: b.index }) }}: p={{ ofLoop ? b.prob.toFixed(2) : b.prob }}, {{ b.estimated ? t('2-bit predictor') : ofLoop ? t('mispredicted') : t('given rate') }} {{ b.mispredict.toFixed(3) }};
+          ({{ t('branch {i}', { i: b.index }) }}: p={{ ofLoop ? b.prob.toFixed(2) : b.prob }}, {{ b.estimated ? t('2-bit predictor') : t('mispredicted') }} {{ b.mispredict.toFixed(3) }};
           {{ t('cost {r} resolution + {p} penalty = {c} cycles', { r: b.resolution ?? '?', p: performanceData.BranchPenalty, c: b.cost ?? performanceData.BranchPenalty }) }})
         </span>
         → {{ performanceData.MispredictTime.toFixed(2) }} cycles/iter

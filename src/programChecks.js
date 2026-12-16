@@ -111,11 +111,9 @@ export function checkProgram(instructionList, { vlen = null } = {}) {
       err('E5', index, t('A conditional branch skips k ≥ 1 of the next instructions (Constant), without skipping the loop branch: at most {1} here.', { 1: list.length - 2 - index }))
     if (!instr.source1)
       err('E5', index, t('A conditional branch reads its condition in Source1.'))
-    for (const [field, what] of [['prob', t('probability of being taken')], ['mispredict', t('misprediction rate')]]) {
-      const v = instr[field]
-      if (v !== undefined && v !== null && String(v).trim() !== '' && fraction(v) === null)
-        err('E5', index, t('The {1} of a conditional branch is a number between 0 and 1.', { 1: what }))
-    }
+    const p = instr.prob
+    if (p !== undefined && p !== null && String(p).trim() !== '' && fraction(p) === null)
+      err('E5', index, t('The {1} of a conditional branch is a number between 0 and 1.', { 1: t('probability of being taken') }))
   })
 
   if (errors.some(e => e.code === 'E1')) return { errors, warnings }

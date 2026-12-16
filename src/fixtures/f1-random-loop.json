@@ -147,8 +147,7 @@
       "constant": "1",
       "stride": 1,
       "lanes": 1,
-      "prob": 0.5,
-      "mispredict": 0.299
+      "prob": 0.5
     },
     {
       "text": "C[x] = a",

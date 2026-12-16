@@ -35,6 +35,8 @@ export const flowStripWidth = (loops) => 22 + FLOW_LANE * Math.max(0, ...loops.m
 //   rows:   [{ index, label, to (index of the target, n: the end), depth (loops around it), block, lead }]
 //           block: number of its basic block; lead: it is the first instruction of it
 //   loops:  [{ first, last, depth, inner }], the outer ones first; one for each target of backward branches
+//   blocks: [{ first, last, block: true, inner }], the basic blocks that can be folded: of 2 or more
+//           instructions, and not a whole loop (the loop is folded). inner: inside an innermost loop
 //   ends:   some branch goes to the end
 export function flowOf(list) {
   if (!hasLabels(list)) return null
@@ -62,7 +64,23 @@ export function flowOf(list) {
     r.block = block
     r.depth = loops.filter(l => l.first <= r.index && r.index <= l.last).length
   }
-  return { rows, loops, ends: rows.some(r => r.to === n) }
+  const blocks = rows.filter(r => r.lead).map(r => ({ first: r.index, last: rows.findLast(x => x.block === r.block).index, block: true }))
+    .filter(b => b.last > b.first && !loops.some(l => l.first === b.first && l.last === b.last))
+  for (const b of blocks) b.inner = loops.some(l => l.inner && l.first <= b.first && b.last <= l.last)
+  return { rows, loops, blocks, ends: rows.some(r => r.to === n) }
+}
+
+// The rows of the table of a program with labels, with some loops and basic blocks folded (a Set of
+// foldKey): [{ index, fold (the loop or the block folded in this row, or null) }]
+export const foldKey = (part) => (part.block ? 'b' : 'l') + part.first
+export function foldedRows(flow, count, folded) {
+  const rows = []
+  for (let i = 0; i < count; i++) {
+    const fold = [...(flow?.loops ?? []), ...(flow?.blocks ?? [])].find(p => p.first === i && folded.has(foldKey(p))) ?? null
+    rows.push({ index: i, fold })
+    if (fold) i = fold.last
+  }
+  return rows
 }
 
 // The S of each branch when it is not written: 1 in an innermost loop, 0 in the other branches
@@ -130,8 +148,8 @@ export function toLabels(list) {
     if (inst.type !== 'BRANCH') return
     const loop = i === n - 1
     const k = loop ? 0 : Math.min(i + 1 + (Number(inst.constant) || 1), n - 1)
-    const { prob, mispredict, ...rest } = inst              // (the outcome depends on the data)
-    void prob; void mispredict
+    const { prob, ...rest } = inst              // (the outcome depends on the data)
+    void prob
     out[i] = { ...rest, ...(out[i].label ? { label: out[i].label } : {}), constant: '', stride: loop ? Number(inst.stride) || 1 : 0 }
     out[i].text = `if ${inst.source1 || 'c'} go to ${labelAt(k, loop ? 'Loop' : 'Next')}`
   })

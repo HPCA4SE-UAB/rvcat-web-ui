@@ -5,7 +5,6 @@
   import { useDraggable, useResizeObserver}                 from '@vueuse/core'
   import HelpComponent                    from '@/components/helpComponent.vue'
   import { useRVCAT_Api }                                     from '@/rvcatAPI'
-  import { uiLocked }                                      from '@/authorMode'
   import { downloadJSON, uploadJSON, createGraphVizGraph, saveToLocalStorage,
            instructionTypes, instructionOperations as typeOperations, typeSizes,
            normalizeProgramDefaults, MAX_LOGICAL_ELEMENT_COUNT, MAX_REP_INSTRUCTIONS }  from '@/common'
@@ -18,7 +17,6 @@
   import { completeProgram }                                from '@/resourceFields'
   import { checkProgram, enforceStructure, VECTOR_TYPES, MEMORY_TYPES,
            VECTOR_WIDTHS, vectorWidth }                       from '@/programChecks'
-  import { analyzeLoop, vectorizeLoop, transformLoop }       from '@/loopTransforms'
   import { hasLabels, flowOf, splitLabel, goTo, defaultOperations, toLabels } from '@/controlFlow'
   import { conditionalDepth, fraction }                     from '@/branches'
 
@@ -228,7 +226,7 @@ function loadEditedProgram() {
         size:    inst.size    || '', destin:  inst.destin  || '',  source1:  inst.source1  || '',
         source2: inst.source2 || '', source3: inst.source3 || '',  constant: inst.constant || '',
         stride:  inst.stride  ?? 1,  lanes:   inst.lanes   ?? 1,
-        prob:    inst.prob ?? (inst.type === 'BRANCH' && !labels ? 0.5 : ''), mispredict: inst.mispredict ?? '',
+        prob:    inst.prob ?? (inst.type === 'BRANCH' && !labels ? 0.5 : ''), 
         mask:    inst.mask ?? '',
         ...(inst.cLine !== undefined ? { cLine: inst.cLine } : {}),
         ...(inst.access ? { access: inst.access, ahead: inst.ahead ?? 0, path: inst.path ?? '' } : {})
@@ -366,10 +364,8 @@ function normalizeInstruction(inst) {
     ...(inst.access ? { access: inst.access,
                         ...(inst.oper === 'PREFETCH' ? { ahead: Number(inst.ahead) || 0, path: String(inst.path ?? '') } : {}) }
                     : {}),
-    // conditional branch ("if c skip k"): probability of being taken, misprediction rate (empty: predictor)
-    ...(inst.type === 'BRANCH' && !goTo(inst.text) ? { prob: fraction(inst.prob) ?? 0.5,
-                                   ...(fraction(inst.mispredict) !== null ? { mispredict: fraction(inst.mispredict) } : {}) }
-                               : {})
+    // conditional branch ("if c skip k"): probability of being taken
+    ...(inst.type === 'BRANCH' && !goTo(inst.text) ? { prob: fraction(inst.prob) ?? 0.5 } : {})
   };
 }
 
@@ -496,54 +492,10 @@ function onTypeChange(inst) {
   enforceStructure(inst)
 }
 
-// ---- Unroll / vectorize assistant (src/loopTransforms.js) ----
-const showTransform    = ref(false)
-// blocks: model of the vector registers when data crosses 128-bit blocks ('avx', 'generic'; null: not chosen)
-const transformOptions = reactive({ lanes: 1, unroll: 2, splitAccumulators: false, blocks: null })
+// ---- Back to the program before Use labels ----
+const undoProgram = ref(null)
 let undoVlen = null
-const undoProgram      = ref(null)    // program before the last transformation
-
-const loopInfo = computed(() => analyzeLoop(editedProgram.value))
-// Why the loop cannot be vectorized ('' when it can)
-const vectorizeBlock = computed(() => vectorizeLoop(editedProgram.value, 4).errors.join(' '))
-const transformPreview = computed(() => {
-  if (transformOptions.lanes < 2 && transformOptions.unroll < 2) return null
-  return transformLoop(editedProgram.value, {
-    lanes:  vectorizeBlock.value ? 1 : transformOptions.lanes,
-    unroll: transformOptions.unroll,
-    splitAccumulators: transformOptions.splitAccumulators,
-    blocks:            transformOptions.blocks ?? 'generic',
-    declarations:      declarations.value,
-  })
-})
-// Instructions per algorithmic operation before and after the transformation
-const instrPerAlgOp = (list) => (list?.length ? list.length / (Number(list.at(-1).stride) || 1) : 0)
-
-function openTransform() {
-  transformOptions.lanes  = 1
-  transformOptions.unroll = 2
-  transformOptions.splitAccumulators = false
-  transformOptions.blocks = null
-  showTransform.value = true
-}
-
-function applyTransform() {
-  const result = transformPreview.value
-  if (!result?.program) return
-  undoProgram.value = editedProgram.value.map(inst => ({ ...inst }))
-  editedProgram.value = result.program.map(inst => ({
-    text:    inst.text    ?? '', type:    inst.type    ?? '', oper:     inst.oper     ?? '',
-    size:    inst.size    ?? '', destin:  inst.destin  ?? '', source1:  inst.source1  ?? '',
-    source2: inst.source2 ?? '', source3: inst.source3 ?? '', constant: String(inst.constant ?? ''),
-    stride:  Number(inst.stride ?? 1), lanes: Number(inst.lanes ?? 1),
-    ...(inst.cLine !== undefined ? { cLine: inst.cLine } : {})
-  }))
-  undoVlen = editedVlen.value
-  if (result.vlen) editedVlen.value = result.vlen
-  showTransform.value = false
-}
-
-function undoTransform() {
+function undoLabels() {
   if (!undoProgram.value) return
   editedProgram.value = undoProgram.value
   editedVlen.value = undoVlen
@@ -748,12 +700,7 @@ function snapshotProgram() {
               :title="t('Write the branches with labels (go to L, if c go to L): then the program can have several loops, and code before and after them')">
         {{ t('Use labels') }}
       </button>
-      <button v-if="!flow && !uiLocked(simState.lesson, 'loopTransforms', simState.lessonAllow ?? [])"
-              class="blue-button add-margin" id="open-loop-transform" @click="openTransform"
-              :title="t('Assistant: unroll and/or vectorize this loop, with a coherent loop stride, lanes, memory strides and offsets')">
-        {{ t('Unroll / Vectorize…') }}
-      </button>
-      <button v-if="undoProgram" class="blue-button add-margin" id="undo-loop-transform" @click="undoTransform"
+      <button v-if="undoProgram" class="blue-button add-margin" id="editor-undo-labels" @click="undoLabels"
               :title="t('Go back to the program before the last change of this kind')">
         {{ t('↶ Undo') }}
       </button>
@@ -903,9 +850,6 @@ function snapshotProgram() {
                 <td v-if="programEditOptions.showStrideLanes">
                   <input v-if="isVectorType(inst)" type="number" min="2" step="1" v-model.number="inst.lanes" class="table-input"
                          :title="t('Vector lanes L: elements processed by this vector instruction')" />
-                  <input v-else-if="inst.type === 'BRANCH' && !flow" type="number" step="0.01" min="0" max="1" v-model="inst.mispredict"
-                         class="table-input branch-field" placeholder="2-bit" :id="`branch-mispredict-${index}`"
-                         :title="t('m: misprediction rate of this conditional branch (0 to 1, e.g. measured with perf). Empty: the simulator predicts it with a 2-bit counter')" />
                   <span v-else class="table-input readonly" :title="t('Scalar instruction: 1 lane')">1</span>
                 </td>
 
@@ -1142,96 +1086,6 @@ function snapshotProgram() {
     </div>
   </div>
 
-  <div v-if="showTransform" class="modal-overlay" @click.self="showTransform = false">
-    <div class="modal transform-modal" id="loop-transform-dialog">
-      <h4>{{ t('Unroll / vectorize the loop') }}</h4>
-      <p class="transform-intro">
-        {{ t('Current loop:') }} S = {{ loopInfo.S }}<span v-if="loopInfo.vectorized">, {{ t('vectorized with {n} lanes', { n: loopInfo.lanes }) }}</span>,
-        {{ t('{n} instructions per iteration.', { n: editedProgram.length }) }}
-        {{ t('The assistant sets the loop stride, lanes, memory strides and offsets coherently; edit the result manually only for special cases.') }}
-      </p>
-
-      <div class="transform-options">
-        <label :title="t('Each vector holds L elements of the smallest data size of the loop (L iterations of the original loop): S × L. Elements twice as large use L/2 lanes, in two halves')">
-          {{ t('Vectorize:') }}
-          <select v-model.number="transformOptions.lanes" :disabled="!!vectorizeBlock" id="transform-lanes">
-            <option :value="1">{{ t('no') }}</option>
-            <option v-for="L in [2, 4, 8, 16]" :key="L" :value="L">{{ t('{n} lanes', { n: L }) }}</option>
-          </select>
-        </label>
-        <label :title="t('Each iteration repeats the body U times: S × U')">
-          {{ t('Unroll:') }}
-          <select v-model.number="transformOptions.unroll" id="transform-unroll">
-            <option :value="1">{{ t('no') }}</option>
-            <option v-for="U in [2, 3, 4, 6, 8]" :key="U" :value="U">{{ t('{n} times', { n: U }) }}</option>
-          </select>
-        </label>
-        <label v-if="loopInfo.reductions.length"
-               :title="t('Each unrolled copy accumulates in its own variable: the dependence chain is split into U shorter chains (the partial results are added after the loop)')">
-          <input type="checkbox" v-model="transformOptions.splitAccumulators" :disabled="transformOptions.unroll < 2"
-                 id="transform-split" />
-          {{ t('Partial accumulators for {list}', { list: loopInfo.reductions.join(', ') }) }}
-        </label>
-      </div>
-      <div v-if="vectorizeBlock" class="transform-why">{{ t('Cannot vectorize: {why}', { why: vectorizeBlock }) }}</div>
-      <div v-if="transformPreview?.rearrange?.question" class="transform-blocks" id="transform-blocks">
-        <div>
-          {{ t('This loop moves data across the 128-bit blocks of the vector registers: {reasons}. How should these moves be done?', { reasons: transformPreview.rearrange.reasons.join('; ') }) }}
-        </div>
-        <label :title="t('x86 AVX: registers made of 128-bit blocks. Moving elements across blocks needs PERMUTE instructions (3 cycles in Intel processors); within a block, SHUFFLE (1 cycle)')">
-          <input type="radio" value="avx" v-model="transformOptions.blocks" id="transform-blocks-avx" />
-          {{ t('AVX: generate the PERMUTE instructions (more latency than SHUFFLE)') }}
-        </label>
-        <label :title="t('Generic vector model, without 128-bit blocks: conversions read and write halves of registers directly, and reversals are SHUFFLE instructions')">
-          <input type="radio" value="generic" v-model="transformOptions.blocks" id="transform-blocks-generic" />
-          {{ t('Generic vector model, without 128-bit blocks') }}
-        </label>
-      </div>
-
-      <template v-if="transformPreview">
-        <div v-for="(e, k) in transformPreview.errors" :key="'te' + k" class="coherence-error">✖ {{ e }}</div>
-        <template v-if="transformPreview.program">
-          <div class="transform-summary" id="transform-summary">
-            {{ t('Result:') }} S = {{ transformPreview.program.at(-1).stride }} ·
-            <template v-if="transformPreview.vlen">{{ t('vector registers of {n} bytes', { n: transformPreview.vlen }) }} ·</template>
-            {{ t('{n} instructions per iteration', { n: transformPreview.program.length }) }} ·
-            {{ t('instructions per algorithmic operation') }} {{ instrPerAlgOp(editedProgram).toFixed(2) }} →
-            <strong>{{ instrPerAlgOp(transformPreview.program).toFixed(2) }}</strong>
-          </div>
-          <div v-for="(n, k) in transformPreview.notes" :key="'tn' + k" class="transform-note">• {{ n }}</div>
-          <div v-for="(w, k) in transformPreview.checks.warnings" :key="'tw' + k" class="coherence-warning">
-            ⚠ {{ w.code }}: {{ w.message }}
-          </div>
-          <div class="transform-preview">
-            <table class="instructions-table">
-              <thead>
-                <tr><th>#</th><th>{{ t('Text') }}</th><th>{{ t('Type') }}</th><th>{{ t('Oper') }}</th><th>Lanes</th><th>Stride</th><th>Constant</th></tr>
-              </thead>
-              <tbody>
-                <tr v-for="(inst, k) in transformPreview.program" :key="k">
-                  <td>{{ k }}</td><td class="preview-text">{{ inst.text }}</td><td>{{ inst.type }}</td><td>{{ inst.oper }}</td>
-                  <td>{{ inst.type === 'BRANCH' ? '' : (inst.lanes ?? 1) }}</td>
-                  <td>{{ inst.type === 'BRANCH' ? 'S=' + inst.stride : (['MEM', 'VMEM'].includes(inst.type) ? inst.stride : '') }}</td>
-                  <td>{{ inst.constant }}</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </template>
-      </template>
-      <div v-else class="transform-note">{{ t('Choose a number of lanes and/or an unrolling factor.') }}</div>
-
-      <div class="modal-actions">
-        <button class="blue-button" id="apply-loop-transform"
-                :disabled="!transformPreview?.program || (transformPreview.rearrange?.question && !transformOptions.blocks)"
-                :title="t('Replace the edited program with the transformed one (↶ Undo restores it)')" @click="applyTransform">
-          {{ t('Apply') }}
-        </button>
-        <button class="blue-button" :title="t('Close without changes')" @click="showTransform = false">{{ t('Cancel') }}</button>
-      </div>
-    </div>
-  </div>
-
   <div v-if="showModalClear" class="modal-overlay">
     <div class="modal">
       <p>{{ t('You may have unsaved changes. Do you want to clear current edited program?') }}</p>
@@ -1356,48 +1210,6 @@ function snapshotProgram() {
     border:        1px solid #ddd;
     border-radius: 5px;
   }
-  .transform-modal {
-    width:      min(56rem, 94vw);
-    max-height: 90vh;
-    overflow-y: auto;
-    box-sizing: border-box;
-    font-size:  0.875rem;
-  }
-  .transform-modal h4 { margin: 0 0 0.4em; }
-  .transform-intro    { margin: 0 0 0.6em; }
-  .transform-options {
-    display:   flex;
-    flex-wrap: wrap;
-    gap:       0.5em 1.5em;
-    align-items: center;
-    margin-bottom: 0.5em;
-    font-weight: 600;
-  }
-  .transform-options label {
-    display:     inline-flex;
-    align-items: center;
-    gap:         0.3em;
-  }
-  .transform-why     { color: #8a6d00; margin-bottom: 0.4em; }
-  .transform-blocks {
-    margin:        0.4em 0;
-    padding:       0.4em 0.6em;
-    border:        1px solid #c9a227;
-    border-radius: 5px;
-    background:    #fffbe6;
-  }
-  .modal .transform-blocks label { display: flex; align-items: center; gap: 0.4em; margin: 0.3em 0 0; font-weight: normal; }
-  .modal .transform-blocks input { width: auto; margin: 0; padding: 0; }
-  .transform-summary { margin: 0.4em 0; }
-  .transform-note    { color: #444; }
-  .transform-preview {
-    max-height: 40vh;
-    overflow:   auto;
-    margin-top: 0.5em;
-    border:     1px solid #ddd;
-  }
-  .transform-preview td { font-size: 0.875rem; padding: 1px 6px; }
-  .transform-preview .preview-text { text-align: left; white-space: nowrap; }
 
   .coherence-ok      { color: #2e7d32; }
   .coherence-error   { color: #b00020; }
