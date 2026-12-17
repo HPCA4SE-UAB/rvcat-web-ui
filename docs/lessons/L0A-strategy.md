@@ -92,8 +92,10 @@ why that model does not explain the measures.
 - **Before**: the latencies (2.1).
 - **To learn**: to read the timeline: one row for each instruction, one column for each cycle.
 - **How**: adds by hand 15 cycles of execution and 2 more (D and W) for each instruction, and then looks
-  for the result in the timeline: an animation follows a load cycle by cycle (D, E, W, R), shows that the
-  next instruction starts during the R of the previous one, and ends with the sum 12 + 8 + 9.
+  for the result in the timeline: the student follows a load stage by stage
+  (D, E, W, R) at their own pace (Enter or Space), shows that the
+  next instruction starts during the R of the previous one, and adds the cycles of the
+  seven instructions: 6 + 4 + 6 + 4 + 3 + 3 + 3.
 - **Awareness**: the number computed by hand, 29, is the one of the timeline.
 
 ### 2.3 The model fails twice (`q-seq-v1`)

@@ -1902,7 +1902,9 @@ function endGuide() {
   if (last.next && successorSteps.value.length && canProceed.value) nextStep(successorSteps.value[0].id)
   else if (which === 'guide' && !asGuide.value && step.guide.end && !choiceToRepeat(step)) {     // (the guide has changed what the card must not cover)
     placing.value = true
-    highlightCurrent().finally(() => { if (currentStep.value === step) placing.value = false })
+    // (its simulations are done; what it has drawn on the timeline gets its final state)
+    runCardActions(actionList(step.guide.end).filter(a => a.startsWith('timeline:')))
+      .then(async () => { if (currentStep.value === step) await highlightCurrent() }).finally(() => { if (currentStep.value === step) placing.value = false })
   }
   else if (which === 'guide' && !asGuide.value && choiceToRepeat(step)) {       // (the explanation, seen again)
     placing.value = true
@@ -1913,7 +1915,7 @@ function endGuide() {
 // (what an animation of the timeline hides or draws is only for its card)
 watch(currentStep, () => {
   // eslint-disable-next-line no-unused-vars
-  const { reveal, brace, now, ...rest } = simState.timelineLesson ?? {}
+  const { reveal, brace, cursor, ...rest } = simState.timelineLesson ?? {}
   if (reveal || brace) simState.timelineLesson = rest
 }, { flush: 'sync' })
 watch([currentStep, isActive], () => { guiding.value = null; guideFrom.value = 0; awaitSimulation(false) })

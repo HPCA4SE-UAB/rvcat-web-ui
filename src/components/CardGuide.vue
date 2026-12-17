@@ -12,9 +12,10 @@
   //    Over a list (select) and with selectProgram:X or selectProcessor:X, the list opens and X is chosen in it.
   //  - with "point": true: the cursor points at the first target and stays there, as the mouse of the student
   //    would do (e.g. a line of the C code marks its instructions).
-  //  - with "play": { "from": 7, "to": 13, "ms": 350 }: the timeline shows its letters cycle by cycle, and the
-  //    guide goes on by itself. An element of the text with data-from="8" appears in cycle 8 (there is
-  //    more time then to read it: "read" ms). "hold": ms before going on (also alone, without "play").
+  //  - with "walk": [[2, 7, 13], [3, 13, 17]]: a cursor goes along the timeline (the row 2, from cycle 7 to 13; then
+  //    the row 3), and the letters appear with it: one cell for each press of the button, Enter or Space
+  //    (Shift+Enter or ← go back), at the pace of the student. An element of the text with data-from="12"
+  //    appears when the cursor gets to cycle 12.
   // "actions" of a stop run when it is shown. While they play the accesses of the Cache panel
   // (cacheTrace:play), the button is Skip: the student can go on at any moment.
   // A card with "style": "guide" is shown here too, after its stops: its own stop (phase "card"), with the
@@ -167,29 +168,26 @@
     if (k.value + 1 < list.value.length) show(k.value + 1)
     else emit('done')
   }
-  // the letters of the timeline, cycle by cycle (simState.timelineLesson.reveal)
-  const auto = computed(() => !!(stop.value.press || stop.value.play || stop.value.hold))
-  const timed = () => [...(boxEl.value?.querySelectorAll('[data-from]') ?? [])]
-  const upTo = (cycle) => {
-    simState.timelineLesson = { ...(simState.timelineLesson ?? {}), reveal: cycle, now: cycle }
-    for (const e of timed()) e.style.visibility = Number(e.dataset.from) <= cycle ? '' : 'hidden'
+  // The walk along the timeline, cell by cell (simState.timelineLesson: "cursor", and "reveal", its cycle)
+  const at = ref(0)              // the cell of a stop with "walk"
+  const cellsOf = (s) => (s?.walk ?? []).flatMap(([row, from, to]) => Array.from({ length: to - from + 1 }, (_, i) => ({ row, col: from + i })))
+  const steps = computed(() => cellsOf(stop.value))
+  const stepping = computed(() => list.value.some(s => s.walk))
+  let steppedAt = -Infinity
+  function upTo(n) {
+    at.value = n
+    steppedAt = performance.now()
+    const cursor = steps.value[n]
+    simState.timelineLesson = { ...(simState.timelineLesson ?? {}), reveal: cursor.col, cursor }
+    for (const e of boxEl.value?.querySelectorAll('[data-from]') ?? []) e.style.visibility = Number(e.dataset.from) <= cursor.col ? '' : 'hidden'
   }
-  async function playStop({ play, hold = 800 }) {
-    const now = visit, current = () => !closed && now === visit
-    hurry = false
-    if (play) {
-      for (let cycle = play.from; cycle <= play.to; cycle++) {
-        upTo(cycle)
-        await pause((play.ms ?? 350) + (timed().some(e => Number(e.dataset.from) === cycle) ? play.read ?? 800 : 0))
-        if (!current()) return
-      }
-    }
-    await pause(hold)
-    if (!current()) return
-    if (k.value + 1 < list.value.length) show(k.value + 1)
-    else emit('done')
+  // (a stop before the walk: nothing of it is there yet)
+  function beforeWalk() {
+    at.value = 0
+    const first = cellsOf(list.value.slice(k.value).find(s => s.walk))[0]
+    if (first) simState.timelineLesson = { ...(simState.timelineLesson ?? {}), reveal: first.col - 1, cursor: null }
   }
-  async function show(n) {
+  async function show(n, last = false) {        // (last: coming back, at its last step)
     if (busy) return
     busy = true
     visit++
@@ -204,7 +202,8 @@
     k.value = n
     picked.value = null
     await nextTick()
-    if (stop.value.play) upTo(stop.value.play.from)
+    if (stop.value.walk) upTo(last ? steps.value.length - 1 : 0)
+    else if (stepping.value) beforeWalk()
     for (const s of targets.value) {          // the whole target in view: its end, and then its start
       const els = visible(s)
       for (const el of [els.at(-1), els[0]]) el?.scrollIntoView({ block: 'nearest' })
@@ -216,23 +215,26 @@
     const main = rootEl.value?.querySelector(waiting.value ? '.guide-pick' : onCard.value ? '.guide-next:not(:disabled)' : '#guide-next')
     ;(main ?? boxEl.value)?.focus({ preventScroll: true })
     if (stop.value.press) pressTarget(stop.value.press)
-    else if (stop.value.play || stop.value.hold) playStop(stop.value)
     else if (stop.value.point) pointTarget()
   }
   watch(() => props.phase, () => show(props.from))
   function next() {
     if (waiting.value) return
-    if (auto.value) { hurry = true; return }
+    if (stop.value.press) { hurry = true; return }
+    if (busy) return
+    if (at.value + 1 < steps.value.length) return upTo(at.value + 1)
     if (k.value + 1 < list.value.length) show(k.value + 1)
     else emit('done')
   }
   function previous() {
     if (busy) return
+    if (steps.value.length && at.value > 0) { upTo(at.value - 1); focusNext(); return }
     let n = k.value - 1
     while (n >= 0 && list.value[n].press) n--        // (it would go on again by itself)
-    if (n >= 0) show(n)
-    else emit('back')
+    if (n >= 0) show(n, true)
+    else if (props.back) emit('back')
   }
+  const focusNext = () => rootEl.value?.querySelector('#guide-next')?.focus({ preventScroll: true })
   async function choose(index) {
     if (stop.value.click) {
       const el = visible(targets.value[0])[0]
@@ -257,6 +259,16 @@
     // (the bar of the lesson, the header and their dialogs, e.g. a comment for the teacher, keep their keys)
     if (document.activeElement?.closest('#lesson-bar, header, .lesson-overlay') || document.querySelector('.lesson-overlay')) return
     const inside = rootEl.value.contains(document.activeElement)
+    // (a walk: Enter or Space go on, and Shift+Enter or ← go back, wherever the focus is. A key held down goes
+    // at a pace that can be followed, and it stops at the end of the stop, whose text must be read)
+    if (stepping.value && !onCard.value && (['Enter', ' ', 'ArrowRight', 'ArrowLeft'].includes(e.key)) && !document.activeElement?.matches('.guide-back')) {
+      e.preventDefault()
+      e.stopPropagation()
+      const back = e.key === 'ArrowLeft' || e.shiftKey
+      if (e.repeat && (performance.now() - steppedAt < 110 || (back ? at.value <= 0 : at.value + 1 >= steps.value.length))) return
+      back ? previous() : next()
+      return
+    }
     if (inside && (e.key === 'Enter' || e.key === ' ')) { e.stopPropagation(); return }
     e.preventDefault()
     e.stopPropagation()
@@ -266,14 +278,17 @@
     const now = buttons.indexOf(document.activeElement)
     buttons[now < 0 ? 0 : (now + step + buttons.length) % buttons.length].focus({ preventScroll: true })
   }
+  // (some browsers press the button when the Space key goes up)
+  const keysUp = (e) => { if (e.key === ' ' && stepping.value && !onCard.value && document.activeElement?.matches('#guide-next')) e.preventDefault() }
   let timer = null, opening = null
   onMounted(async () => {
     window.addEventListener('keydown', keys, true)
+    window.addEventListener('keyup', keysUp, true)
     timer = setInterval(measure, 150)
     opening = setTimeout(() => { started.value = true }, 80)
     await show(props.from)
   })
-  onUnmounted(() => { closed = true; pointAt(null); window.removeEventListener('keydown', keys, true); clearInterval(timer); clearTimeout(opening) })
+  onUnmounted(() => { closed = true; pointAt(null); window.removeEventListener('keydown', keys, true); window.removeEventListener('keyup', keysUp, true); clearInterval(timer); clearTimeout(opening) })
   watch([k, list], ([n]) => { if (!onCard.value) emit('event', { stop: n }) }, { immediate: true })
 </script>
 
@@ -321,10 +336,10 @@
       </div>
       <slot v-if="onCard" name="card"></slot>
       <div class="guide-actions">
-        <button v-if="back" class="guide-back" :id="onCard ? 'tutorial-previous' : 'guide-previous'" :data-track="onCard ? 'tutorial-previous' : 'guide-previous'" @click="previous">{{ t('Previous') }}</button>
+        <button v-if="back || (stepping && !onCard && (k > 0 || at > 0))" class="guide-back" :id="onCard ? 'tutorial-previous' : 'guide-previous'" :data-track="onCard ? 'tutorial-previous' : 'guide-previous'" @click="previous">{{ t('Previous') }}</button>
         <span class="guide-count">{{ total > 1 && (!onCard || phase === 'card') ? `${onCard ? total : k + 1} / ${total}` : '' }}</span>
         <slot v-if="onCard" name="buttons"></slot>
-        <button v-else-if="!waiting" class="guide-next" id="guide-next" data-track="guide-next" @click="next">{{ playing || auto ? t('Skip') + ' ⏭' : stop.next ? t('Continue') + ' ▶' : t('Understood') }}</button>
+        <button v-else-if="!waiting" class="guide-next" id="guide-next" data-track="guide-next" @click="next">{{ playing || stop.press ? t('Skip') + ' ⏭' : stepping ? t('Next') + ' ⏎' : stop.next ? t('Continue') + ' ▶' : t('Understood') }}</button>
       </div>
     </div>
   </div>

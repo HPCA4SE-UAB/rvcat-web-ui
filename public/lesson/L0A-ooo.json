@@ -1459,9 +1459,9 @@
           "ca": "cicles"
         },
         "numericCorrect": {
-          "en": "Right: 2 × (1+4+1) + 2 × (1+2+1) + 3 × (1+1+1) = 12 + 8 + 9 = 29 cycles. Seven times more than the 4 measured!",
-          "es": "Correcto: 2 × (1+4+1) + 2 × (1+2+1) + 3 × (1+1+1) = 12 + 8 + 9 = 29 ciclos. ¡Siete veces más que los 4 medidos!",
-          "ca": "Correcte: 2 × (1+4+1) + 2 × (1+2+1) + 3 × (1+1+1) = 12 + 8 + 9 = 29 cicles. Set vegades més que els 4 mesurats!"
+          "en": "Right: 2 LOAD × (1+4+1) + 2 FLOAT.ADD × (1+2+1) + 3 (INT+BRANCH) × (1+1+1) = 12 + 8 + 9 = 29 cycles. Seven times more than the 4 measured!",
+          "es": "Correcto: 2 LOAD × (1+4+1) + 2 FLOAT.ADD × (1+2+1) + 3 (INT+BRANCH) × (1+1+1) = 12 + 8 + 9 = 29 ciclos. ¡Siete veces más que los 4 medidos!",
+          "ca": "Correcte: 2 LOAD × (1+4+1) + 2 FLOAT.ADD × (1+2+1) + 3 (INT+BRANCH) × (1+1+1) = 12 + 8 + 9 = 29 cicles. Set vegades més que els 4 mesurats!"
         },
         "numericWrong": {
           "en": "Each instruction takes 1 + latency + 1 cycles, and they do not overlap: add the 7 instructions.",
@@ -1492,9 +1492,9 @@
         "position": "inside-right",
         "wWidth": 400,
         "description": {
-          "en": "<p class=\"card-key\">One iteration takes 12 + 8 + 9 = <b>29 cycles</b>, as calculated.</p><p>Point at the first cell of a row to see the information of its instruction.</p>",
-          "es": "<p class=\"card-key\">Una iteración tarda 12 + 8 + 9 = <b>29 ciclos</b>, como en el cálculo.</p><p>Apunta a la primera celda de una fila para ver la información de su instrucción.</p>",
-          "ca": "<p class=\"card-key\">Una iteració triga 12 + 8 + 9 = <b>29 cicles</b>, com en el càlcul.</p><p>Apunta a la primera cel·la d'una fila per veure la informació de la seva instrucció.</p>"
+          "en": "<p class=\"card-key\">One iteration takes 6 + 4 + 6 + 4 + 3 + 3 + 3 = <b>29 cycles</b>, as calculated.</p><p>Point at the first cell of a row to see the information of its instruction.</p>",
+          "es": "<p class=\"card-key\">Una iteración tarda 6 + 4 + 6 + 4 + 3 + 3 + 3 = <b>29 ciclos</b>, como en el cálculo.</p><p>Apunta a la primera celda de una fila para ver la información de su instrucción.</p>",
+          "ca": "<p class=\"card-key\">Una iteració triga 6 + 4 + 6 + 4 + 3 + 3 + 3 = <b>29 cicles</b>, com en el càlcul.</p><p>Apunta a la primera cel·la d'una fila per veure la informació de la seva instrucció.</p>"
         },
         "actions": [
           "setProcessor:ROBsize=1",
@@ -1507,6 +1507,7 @@
           "timeline:ports=off",
           "timeline:cycles=36",
           "timeline:fill=on",
+          "timeline:bare=on",
           "timeline:brace=off",
           "timeline:reveal=6"
         ],
@@ -1524,11 +1525,10 @@
               "targets": [
                 "#canvas-container"
               ],
-              "hold": 4000,
               "text": {
-                "en": "<p>The <b><span style=\"color:#c62828\">Timeline</span></b> shows each instruction (rows) cycle by cycle (columns).</p><p>Let's follow the instructions, one at a time.</p>",
-                "es": "<p>El <b><span style=\"color:#c62828\">Timeline</span></b> muestra cada instrucción (filas) ciclo a ciclo (columnas).</p><p>Sigamos las instrucciones, de una en una.</p>",
-                "ca": "<p>El <b><span style=\"color:#c62828\">Timeline</span></b> mostra cada instrucció (files) cicle a cicle (columnes).</p><p>Seguim les instruccions, d'una en una.</p>"
+                "en": "<p>The <b><span style=\"color:#c62828\">Timeline</span></b> shows each instruction (rows) cycle by cycle (columns).</p><p>Press <b>Enter</b> to go from cycle to cycle, or hold it down. <b>Shift + Enter</b> goes back.</p>",
+                "es": "<p>El <b><span style=\"color:#c62828\">Timeline</span></b> muestra cada instrucción (filas) ciclo a ciclo (columnas).</p><p>Pulsa <b>Intro</b> para ir de ciclo en ciclo, o mantenlo pulsado. <b>Mayús + Intro</b> retrocede.</p>",
+                "ca": "<p>El <b><span style=\"color:#c62828\">Timeline</span></b> mostra cada instrucció (files) cicle a cicle (columnes).</p><p>Prem <b>Retorn</b> per anar de cicle en cicle, o mantén-lo premut. <b>Maj + Retorn</b> torna enrere.</p>"
               }
             },
             {
@@ -1539,18 +1539,18 @@
                   }
                 }
               ],
-              "play": {
-                "from": 7,
-                "to": 13,
-                "ms": 350,
-                "read": 900
-              },
-              "hold": 900,
               "text": {
                 "en": "<p>A load, <b>tmp = V[i]</b>:</p><p data-from=\"7\"><b class=\"stage\">D</b> Dispatch</p><p data-from=\"8\"><b class=\"stage\">E</b> Execute: 4 cycles, its latency</p><p data-from=\"12\"><b class=\"stage\">W</b> Write the result</p><p data-from=\"13\"><b class=\"stage\">R</b> Retire</p>",
                 "es": "<p>Una carga, <b>tmp = V[i]</b>:</p><p data-from=\"7\"><b class=\"stage\">D</b> Dispatch (despacho)</p><p data-from=\"8\"><b class=\"stage\">E</b> Execute (ejecución): 4 ciclos, su latencia</p><p data-from=\"12\"><b class=\"stage\">W</b> Write (escribe el resultado)</p><p data-from=\"13\"><b class=\"stage\">R</b> Retire (retiro)</p>",
                 "ca": "<p>Una càrrega, <b>tmp = V[i]</b>:</p><p data-from=\"7\"><b class=\"stage\">D</b> Dispatch (despatx)</p><p data-from=\"8\"><b class=\"stage\">E</b> Execute (execució): 4 cicles, la seva latència</p><p data-from=\"12\"><b class=\"stage\">W</b> Write (escriu el resultat)</p><p data-from=\"13\"><b class=\"stage\">R</b> Retire (retirada)</p>"
-              }
+              },
+              "walk": [
+                [
+                  2,
+                  7,
+                  13
+                ]
+              ]
             },
             {
               "targets": [
@@ -1563,18 +1563,18 @@
                   }
                 }
               ],
-              "play": {
-                "from": 13,
-                "to": 17,
-                "ms": 400,
-                "read": 3000
-              },
-              "hold": 700,
               "text": {
-                "en": "<p data-from=\"13\">The next instruction starts (<b class=\"stage\">D</b>) while the previous one retires (<b class=\"stage\">R</b>): <b class=\"stage\">R</b> adds no time.</p>",
-                "es": "<p data-from=\"13\">La instrucción siguiente empieza (<b class=\"stage\">D</b>) mientras la anterior se retira (<b class=\"stage\">R</b>): <b class=\"stage\">R</b> no añade tiempo.</p>",
-                "ca": "<p data-from=\"13\">La instrucció següent comença (<b class=\"stage\">D</b>) mentre l'anterior es retira (<b class=\"stage\">R</b>): <b class=\"stage\">R</b> no afegeix temps.</p>"
-              }
+                "en": "<p data-from=\"13\">The next instruction starts (<b class=\"stage\">D</b>) while the previous one retires (<b class=\"stage\">R</b>): <b class=\"stage\">R</b> adds no time.</p><p data-from=\"14\">It is a float addition: <b class=\"stage\">E</b> lasts 2 cycles.</p>",
+                "es": "<p data-from=\"13\">La instrucción siguiente empieza (<b class=\"stage\">D</b>) mientras la anterior se retira (<b class=\"stage\">R</b>): <b class=\"stage\">R</b> no añade tiempo.</p><p data-from=\"14\">Es una suma de floats: <b class=\"stage\">E</b> dura 2 ciclos.</p>",
+                "ca": "<p data-from=\"13\">La instrucció següent comença (<b class=\"stage\">D</b>) mentre l'anterior es retira (<b class=\"stage\">R</b>): <b class=\"stage\">R</b> no afegeix temps.</p><p data-from=\"14\">És una suma de floats: <b class=\"stage\">E</b> dura 2 cicles.</p>"
+              },
+              "walk": [
+                [
+                  3,
+                  13,
+                  17
+                ]
+              ]
             },
             {
               "targets": [
@@ -1587,40 +1587,38 @@
                   }
                 }
               ],
-              "play": {
-                "from": 17,
-                "to": 35,
-                "ms": 200
-              },
-              "hold": 900,
               "text": {
-                "en": "<p>Only <b class=\"stage\">E</b> changes: 4, 2 or 1 cycles.</p>",
-                "es": "<p>Solo cambia <b class=\"stage\">E</b>: 4, 2 o 1 ciclos.</p>",
-                "ca": "<p>Només canvia <b class=\"stage\">E</b>: 4, 2 o 1 cicles.</p>"
-              }
-            },
-            {
-              "targets": [
-                {
-                  "timeline": {
-                    "rows": [
-                      2,
-                      8
-                    ]
-                  }
-                }
-              ],
-              "actions": [
-                "timeline:reveal=off",
-                "timeline:brace=7-35"
-              ],
-              "hold": 6000,
-              "text": {
-                "en": "<p>One iteration: 2 loads × 6 + 2 float additions × 4 + 3 others × 3</p><p>= 12 + 8 + 9 = <b>29 cycles</b></p>",
-                "es": "<p>Una iteración: 2 cargas × 6 + 2 sumas de floats × 4 + 3 más × 3</p><p>= 12 + 8 + 9 = <b>29 ciclos</b></p>",
-                "ca": "<p>Una iteració: 2 càrregues × 6 + 2 sumes de floats × 4 + 3 més × 3</p><p>= 12 + 8 + 9 = <b>29 cicles</b></p>"
+                "en": "<p>Only <b class=\"stage\">E</b> changes: 4, 2 or 1 cycles.</p><p>Cycles of each instruction, without <b class=\"stage\">R</b>:</p><p>6 + 4 <span data-from=\"23\">+ 6</span> <span data-from=\"27\">+ 4</span> <span data-from=\"30\">+ 3</span> <span data-from=\"33\">+ 3</span> <span data-from=\"35\">+ 3</span> <b data-from=\"35\">= 29 cycles</b></p>",
+                "es": "<p>Solo cambia <b class=\"stage\">E</b>: 4, 2 o 1 ciclos.</p><p>Ciclos de cada instrucción, sin <b class=\"stage\">R</b>:</p><p>6 + 4 <span data-from=\"23\">+ 6</span> <span data-from=\"27\">+ 4</span> <span data-from=\"30\">+ 3</span> <span data-from=\"33\">+ 3</span> <span data-from=\"35\">+ 3</span> <b data-from=\"35\">= 29 ciclos</b></p>",
+                "ca": "<p>Només canvia <b class=\"stage\">E</b>: 4, 2 o 1 cicles.</p><p>Cicles de cada instrucció, sense <b class=\"stage\">R</b>:</p><p>6 + 4 <span data-from=\"23\">+ 6</span> <span data-from=\"27\">+ 4</span> <span data-from=\"30\">+ 3</span> <span data-from=\"33\">+ 3</span> <span data-from=\"35\">+ 3</span> <b data-from=\"35\">= 29 cicles</b></p>"
               },
-              "wide": true
+              "walk": [
+                [
+                  4,
+                  17,
+                  23
+                ],
+                [
+                  5,
+                  23,
+                  27
+                ],
+                [
+                  6,
+                  27,
+                  30
+                ],
+                [
+                  7,
+                  30,
+                  33
+                ],
+                [
+                  8,
+                  33,
+                  35
+                ]
+              ]
             }
           ],
           "end": [
@@ -1759,7 +1757,8 @@
           "timeline:critical=off",
           "timeline:ports=off",
           "timeline:cycles=30",
-          "timeline:fill=off"
+          "timeline:fill=off",
+          "timeline:bare=off"
         ],
         "explore": true,
         "exploreHint": {

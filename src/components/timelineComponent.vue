@@ -29,6 +29,7 @@
   import { blockText } from '@/cacheTrace'
   import { setGuideTargets } from '@/guideTargets'
   import { unionRect } from '@/cardGuide'
+  import { chainStep } from '@/chainStep'
   import { record as logRecord } from '@/lessonLog'
   const simState            = inject('simulationState')
   // the name of a block with its addresses: B6 (384–447)
@@ -63,8 +64,12 @@
 
   const timelineOptions = reactive(defaultOptions)
   const DETAILS_KEY = 'timelineDetailsOpen'
+  // "timeline:bare=on" of a lesson: only the timeline, without the minimap and with the panel of details folded
+  const bare = computed(() => !!simState.lesson && !!simState.timelineLesson?.bare)
+  const minimapW = () => bare.value ? 0 : MINIMAP_W
   const detailsOpen = ref(true)
   try { detailsOpen.value = localStorage.getItem(DETAILS_KEY) !== 'false' } catch { /* default */ }
+  watch(bare, () => nextTick(() => window.dispatchEvent(new Event('resize'))))
   watch(detailsOpen, (v) => {
     try { localStorage.setItem(DETAILS_KEY, String(v)) } catch { /* ignore */ }
     nextTick(() => window.dispatchEvent(new Event('resize')))      // the timeline changes its width
@@ -111,15 +116,15 @@
     return Math.min(1.8, Math.max(0.5, fit * ZOOM_STEP ** (Number(timelineOptions.zoom) || 0)))
   }
   // "timeline:fill=on" of a lesson, with few cycles: the cells are as large as the width allows, and
-  // the rows take at most 60 % of the height (its card goes under them, or over the empty part)
+  // the rows take at most half of the height (its card goes under them, or over the empty part)
   function fillScale(h) {
     const lesson = simState.lesson ? simState.timelineLesson : null
     const wrapper = document.getElementById('canvas-container')
     if (!lesson?.fill || !lesson.cycles || isCompact() || !wrapper?.clientWidth || !timeline.value) return null
     const rows = (timeline.value.instructions ?? []).filter(i => i[2] < lesson.cycles).length + 1
     const label = 14 * 0.62 * (TEXT_CHARS + 2) + 8
-    const wide = (wrapper.clientWidth - MINIMAP_W - 30) / (label + 14 * lesson.cycles)
-    return Math.max(0.65, Math.min(2, wide, (h * 0.6) / (rows * 20)))
+    const wide = (wrapper.clientWidth - minimapW() - 30) / (label + 14 * lesson.cycles)
+    return Math.max(0.65, Math.min(2, wide, (h * 0.5) / (rows * 20)))
   }
   function zoomBy(step) {
     timelineOptions.zoom = step === 0 ? 0 : Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, (Number(timelineOptions.zoom) || 0) + step))
@@ -157,7 +162,7 @@
     if (!wrapper || !wrapper.clientWidth) return
     const scale = timelineOptions.canvasScale || 1
     const g = timelineGeometry()
-    const fitting = Math.floor(((wrapper.clientWidth - MINIMAP_W) / scale - 2 * 10 - g.labelW) / g.cellW)
+    const fitting = Math.floor(((wrapper.clientWidth - minimapW()) / scale - 2 * 10 - g.labelW) / g.cellW)
     timelineOptions.canvasOffsetX = 0
     // the whole timeline: the window moves along it (it follows the rows)
     timelineOptions.cycles = Math.min(maxCycles(), Math.max(10, fitting, timeline.value?.cycles ?? 0))
@@ -178,7 +183,7 @@
     const rowLength = lengths[Math.floor(lengths.length * 0.75)] ?? 10
     const { cellH: cellHeight, labelW: labelWidth } = compactBase(k)
     const visible = Math.max(5, Math.floor((wrapper.clientHeight - 20) / cellHeight) - resourceRowCount - 1)
-    const available = Math.max(100, wrapper.clientWidth - MINIMAP_W - 20 - labelWidth)
+    const available = Math.max(100, wrapper.clientWidth - minimapW() - 20 - labelWidth)
     return Math.max(1, Math.min(maxW, Math.floor(available / Math.max(1, slope * visible + rowLength))))
   }
   // the canvases of the world cannot be wider than about 32,000 pixels: very long timelines
@@ -198,7 +203,7 @@
     return [...(p?.instruction_list ?? []), ...(p?.epilogue ?? [])].some(i => i?.oper === 'STORE')
   })
 
-  let filled = false            // drawn with timeline:fill
+  let filled = 'false'          // drawn with timeline:fill, and timeline:bare
   function applyShownParts() {
     const lesson = simState.lesson ? (simState.timelineLesson ?? {}) : {}
     const hidden = simState.lesson?.hidden ?? []
@@ -215,7 +220,8 @@
     timelineOptions.autoFitCycles = !lesson.cycles
     if (lesson.cycles) timelineOptions.cycles = Math.min(lesson.cycles, all || lesson.cycles, maxCycles())
     else fitCycles()
-    if (timeline.value && timelineCanvas.value && !!lesson.fill !== filled) { filled = !!lesson.fill; scheduleDraw(timelineOptions.cycles, timelineOptions.cycles) }
+    const fill = String(lesson.fill ? `fill ${!!lesson.bare}` : false)
+    if (timeline.value && timelineCanvas.value && fill !== filled) { filled = fill; nextTick(() => scheduleDraw(timelineOptions.cycles, timelineOptions.cycles)) }
     nextTick(() => present())
   }
   watch(() => [simState.lesson ? 1 : 0, (simState.lesson?.hidden ?? []).join(','), JSON.stringify(simState.timelineLesson ?? {})],
@@ -648,7 +654,8 @@
   let prefetchInfo = null
   const prefetchView = () => isCompact() && prefetchOn.value
   const rowTop = (row) => (slotOfRow[row] >= 0 ? padY + (slotOfRow[row] + resourceRowCount + 1) * cellH : null)
-  let view = { scrollX: 0, scrollY: 0, topH: 0, worldTopH: 0, leftW: 0, w: 0, h: 0, gap: 0 }   // gap: see present
+  let view = { scrollX: 0, scrollY: 0, topH: 0, worldTopH: 0, leftW: 0, w: 0, h: 0, gap: 0, sel: null }   // gap: see present
+  // (sel: the row and the column of the cursor, larger: { col, slot, ex, ey }, see cursorOf)
   // (topH: the height of the fixed rows on the screen; worldTopH: in the world, where every row is whole)
 
   const visibleRowCount = () => Math.max(1, Math.floor((view.h - view.topH) / cellH))
@@ -758,7 +765,7 @@
     const canvas = timelineCanvas.value, overlay = overlayCanvas.value
     const wrapper = canvas?.parentElement
     if (!canvas || !overlay || !wrapper || !timeline.value) return
-    let w = Math.max(50, wrapper.clientWidth - MINIMAP_W)
+    let w = Math.max(50, wrapper.clientWidth - minimapW())
     const h = Math.max(50, wrapper.clientHeight)
     // a lesson can end the timeline at a fraction of the window (its cards are at the right)
     const fraction = simState.lesson ? Number(simState.timelineLesson?.width) : 0
@@ -795,9 +802,14 @@
       }
       scrollX = Math.min(Math.max(scrollX, minX), maxX)
     }
-    scrollX = Math.max(0, Math.min(scrollX, worldW - w))
+    const cursor = cursorOf(), slot = cursor ? slotOfRow[cursor.row] : -1
+    const extra = (size) => Math.round(size * (CURSOR_SCALE - 1))
+    scrollX = Math.max(0, Math.min(scrollX, worldW + (cursor ? extra(cellW) : 0) - w))
     view.gap = 0
     view.scrollX = scrollX
+    const inX = cursor && cursor.col >= 0 && cursor.col * cellW >= scrollX - 1 && (cursor.col + 1) * cellW <= scrollX + w - view.leftW
+    const inY = slot >= scrollRow.value && (slot - scrollRow.value + 1) * cellH <= h - view.topH
+    view.sel = cursor && inY ? { slot, ey: extra(cellH), col: inX ? cursor.col : -1, ex: inX ? extra(cellW) : 0 } : null
     for (const [target, source] of [[canvas, worldCanvas], [overlay, worldOverlay]]) {
       if (target.width !== w || target.height !== h) {
         target.width = w
@@ -815,13 +827,23 @@
         const cw = Math.min(sw, source.width - sx), ch = Math.min(sh, source.height - sy)
         if (cw > 0 && ch > 0) c.drawImage(source, sx, sy, cw, ch, dx, dy, dw * cw / sw, dh * ch / sh)
       }
-      blit(leftW + scrollX, worldTopH + scrollY, w - leftW - gap, h - topH, leftW + gap, topH)   // instructions × cycles
-      blit(0, worldTopH + scrollY, leftW, h - topH, 0, topH)                                    // first column
+      // (each axis in parts: before the band of the cursor, the band, and after it)
+      const parts = (from, to, origin, band) => {             // [position in the world, size, on the screen, size]
+        if (!band) return [[origin, to - from, from, to - from]]
+        const [b, size, ext] = band, at = (p) => origin + p - from
+        return [[origin, b - from, from, b - from], [at(b), size, b, size + ext],
+                [at(b + size), to - b - size - ext, b + size + ext, to - b - size - ext]].filter(p => p[1] > 0)
+      }
+      const xs = parts(leftW + gap, w, leftW + scrollX, bandX()), ys = parts(topH, h, worldTopH + scrollY, bandY())
+      for (const [wy, wh, dy, dh] of ys) {
+        for (const [wx, ww, dx, dw] of xs) blit(wx, wy, ww, wh, dx, dy, dw, dh)                 // instructions × cycles
+        blit(0, wy, leftW, wh, 0, dy, leftW, dh)                                                // first column
+      }
       for (const sg of topSegments) {                                                          // cycles and resources
-        blit(leftW + scrollX, sg.wy, w - leftW - gap, sg.wh, leftW + gap, sg.sy, w - leftW - gap, sg.sh)
+        for (const [wx, ww, dx, dw] of xs) blit(wx, sg.wy, ww, sg.wh, dx, sg.sy, dw, sg.sh)
         if (!sg.compressed || target !== canvas) blit(0, sg.wy, leftW, sg.wh, 0, sg.sy, leftW, sg.sh)
       }
-      if (target === canvas) { drawReveal(c); drawCompressedLabels(c) }
+      if (target === canvas) { drawReveal(c); drawCursor(c); drawCompressedLabels(c) }
       if (target === canvas) {         // the borders of the fixed parts
         c.strokeStyle = '#7a8aa3'
         c.lineWidth = 2
@@ -830,34 +852,111 @@
         c.moveTo(leftW, 0); c.lineTo(leftW, h)
         c.stroke()
       }
-      if (target === overlay) drawLabelFocus(c)
+      if (target === overlay) { drawLabelFocus(c); drawHint(c) }
     }
     drawMinimap()
   }
   // The first column of the compressed rows: a grey band per run, with the number of rows
-  // A lesson shows the cycles one after another ("play" of a stop of its guide, CardGuide.vue): the letters
-  // after the cycle "reveal" are not there yet, and the ones of the cycle that has just appeared ("now") have a frame. "brace=7-35":
+  // A lesson shows the cycles one after another ("walk" of a stop of its guide, CardGuide.vue): the letters
+  // after the cycle "reveal" are not there yet (nor, in that cycle, the ones of the rows under its "cursor"). "brace=7-35":
   // a brace under the rows, with the number of cycles that it embraces
   const BRACE_H = 2.2            // (in rows)
+  function hiddenByLesson(cell) {
+    const { reveal, cursor } = (simState.lesson && simState.timelineLesson) || {}
+    return Number.isFinite(reveal) && (cell.colIdx > reveal || (cell.colIdx === reveal && !!cursor && cell.rowIdx > cursor.row))
+  }
+  // The larger row and column of the cursor: their letters are written again (the image of a cell, stretched,
+  // is blurred), and its cell is the only one with a strong colour
+  function drawCursor(c) {
+    const cursor = view.sel ? cursorOf() : null
+    if (!cursor) return
+    const letter = (cell) => (cell.shown === '.' ? '·' : cell.shown)
+    const write = (text, { x, y, w, h }, scale, ink, bold = false) => {
+      c.font = `${bold ? 'bold ' : ''}${Math.round(fontSize * scale)}px monospace`
+      c.fillStyle = ink
+      c.fillText(text, x + w / 2, y + h / 2 + 1)
+    }
+    const bx = bandX(), by = bandY()
+    c.save()
+    c.beginPath()
+    c.rect(view.leftW - 10, 0, view.w - view.leftW + 10, view.h)
+    c.clip()
+    c.textAlign = 'center'
+    c.textBaseline = 'middle'
+    for (const cell of interactiveCells) {
+      if (cell.cellType || cell.colIdx < 0 || cell.rowIdx < 0 || (cell.rowIdx !== cursor.row && cell.colIdx !== cursor.col)) continue
+      const r = screenRect(cell)
+      if (r.y < view.topH - 1 || r.y > view.h || r.x < view.leftW - 1) continue
+      c.fillStyle = cell.bg
+      c.fillRect(r.x + 1, r.y + 1, r.w - 2, r.h - 2)
+      if (!hiddenByLesson(cell)) write(letter(cell), r, cell.rowIdx === cursor.row ? 1.25 : 1, cell.ink, cell.rowIdx === cursor.row)
+    }
+    c.fillStyle = 'rgba(255, 193, 7, 0.25)'
+    const right = screenX(view.leftW + totalCycles * cellW), bottom = screenY(view.worldTopH + shownRows.length * cellH)
+    c.fillRect(view.leftW, by[0], right - view.leftW, by[1] + by[2])
+    if (bx) {
+      c.fillRect(bx[0], view.topH, bx[1] + bx[2], bottom - view.topH)
+      const cell = instrCell(cursor.row, cursor.col), box = { x: bx[0], y: by[0], w: bx[1] + bx[2], h: by[1] + by[2] }
+      c.fillStyle = '#ffb300'
+      c.fillRect(box.x, box.y, box.w, box.h)
+      if (cell) write(letter(cell), box, 1.5, cell.ink, true)
+      c.strokeStyle = '#d84300'
+      c.lineWidth = 3
+      c.strokeRect(box.x + 0.5, box.y + 0.5, box.w - 1, box.h - 1)
+      // the number of its cycle, whole
+      c.font = `bold ${Math.round(fontSize * 1.15)}px monospace`
+      const w = Math.max(box.w, c.measureText(String(cursor.col)).width + 6)
+      const head = { x: box.x + box.w / 2 - w / 2, y: padY, w, h: cellH }
+      c.fillStyle = '#fff3c4'
+      c.strokeStyle = '#c79100'
+      c.lineWidth = 1.5
+      c.fillRect(head.x, head.y, head.w, head.h)
+      c.strokeRect(head.x, head.y, head.w, head.h)
+      write(String(cursor.col), head, 1.15, '#000', true)
+    }
+    c.restore()
+  }
+  // The only relation drawn for the pinned cell: a thin arrow, from the result to the instruction that uses it
+  function drawHint(c) {
+    const cell = selectedCell.value, hint = view.sel?.col >= 0 ? hintOf(cell) : null
+    const other = hint ? instrCell(hint.row, hint.col) : null
+    if (!other) return
+    const o = screenRect(other), me = screenRect(cell), [a, b] = hint.kind === 'consumer' ? [me, o] : [o, me]
+    c.save()
+    c.beginPath()
+    c.rect(view.leftW - 12, view.topH, view.w, view.h)
+    c.clip()
+    c.strokeStyle = c.fillStyle = COLORS[hint.kind][1]
+    c.lineWidth = 1.5
+    c.strokeRect(o.x + 1, o.y + 1, o.w - 2, o.h - 2)
+    const same = b.x < a.x + a.w - 1                           // in the same cycle (or before): an arc at their left
+    const x1 = same ? a.x : a.x + a.w, y1 = a.y + a.h / 2, x2 = b.x, y2 = b.y + b.h / 2
+    const bend = same ? cellW * 1.1 : Math.max(10, (x2 - x1) / 2)
+    c.beginPath()
+    c.moveTo(x1, y1)
+    c.bezierCurveTo(same ? x1 - bend : x1 + bend, y1, x2 - bend, y2, x2, y2)
+    c.stroke()
+    c.beginPath()
+    c.moveTo(x2, y2); c.lineTo(x2 - 7, y2 - 4); c.lineTo(x2 - 7, y2 + 4)
+    c.closePath()
+    c.fill()
+    c.restore()
+  }
   function drawReveal(c) {
     const lesson = simState.lesson ? simState.timelineLesson : null
     if (!lesson || isCompact()) return
-    const X = (col) => view.leftW + (view.gap ?? 0) + col * cellW - view.scrollX, dy = view.topH - view.worldTopH - view.scrollY
-    if (Number.isFinite(lesson.reveal)) for (const cell of interactiveCells) {
-      if (cell.cellType || cell.colIdx < lesson.reveal || cell.y + dy < view.topH - 1) continue
-      if (cell.colIdx > lesson.reveal) {
-        c.fillStyle = cell.bg
-        c.fillRect(X(cell.colIdx) + 1, cell.y + dy + 1, cellW - 2, cellH - 2)
-      } else if (lesson.now === cell.colIdx) {
-        c.strokeStyle = '#ff9800'
-        c.lineWidth = 3
-        c.strokeRect(X(cell.colIdx) + 1.5, cell.y + dy + 1.5, cellW - 3, cellH - 3)
-      }
+    const X = (col) => screenX(view.leftW + col * cellW)
+    for (const cell of interactiveCells) {
+      if (cell.cellType || cell.colIdx < 0 || !hiddenByLesson(cell)) continue
+      const { x, y, w, h } = screenRect(cell)
+      if (y < view.topH - 1) continue
+      c.fillStyle = cell.bg
+      c.fillRect(x + 1, y + 1, w - 2, h - 2)
     }
     const [from, to] = String(lesson.brace ?? '').split('-').map(Number)
     if (!lesson.brace || !(to >= from)) return
     const x0 = X(from), x1 = X(to + 1), mid = (x0 + x1) / 2, d = cellH * 0.35
-    const y = Math.max(...interactiveCells.filter(k => !k.cellType && k.rowIdx >= 0).map(k => k.y)) + cellH + dy + 6
+    const y = screenY(Math.max(...interactiveCells.filter(k => !k.cellType && k.rowIdx >= 0).map(k => k.y)) + cellH) + 6
     c.save()
     c.strokeStyle = c.fillStyle = '#c62828'
     c.lineWidth = 2.5
@@ -925,10 +1024,11 @@
     return interactiveCells.find(c => !c.cellType && c.rowIdx === row && c.colIdx === -1)?.instructionText ?? ''
   }
   function drawLabelFocus(c) {
-    if (labelFocusRow === null || slotOfRow[labelFocusRow] === undefined || slotOfRow[labelFocusRow] < 0) return
-    const y = rowTop(labelFocusRow) - view.scrollY - view.worldTopH + view.topH
-    if (y < view.topH || y > view.h - cellH) return
-    const text = rowLabelText(labelFocusRow)
+    const row = labelFocusRow ?? cursorOf()?.row ?? null       // (or the cursor of the guide of a lesson)
+    if (row === null || slotOfRow[row] === undefined || slotOfRow[row] < 0) return
+    const y = screenY(rowTop(row)), h = screenY(rowTop(row) + cellH) - y
+    if (y < view.topH || y > view.h - h) return
+    const text = rowLabelText(row)
     c.save()
     c.font = `bold ${fontSize}px monospace`
     c.textBaseline = 'top'
@@ -939,15 +1039,40 @@
     c.fillStyle = '#fff3c4'
     c.strokeStyle = '#c79100'
     c.lineWidth = 1.5
-    c.fillRect(padX, y, w, cellH)
-    c.strokeRect(padX, y, w, cellH)
+    c.fillRect(padX, y, w, h)
+    c.strokeRect(padX, y, w, h)
     c.fillStyle = '#000'
-    c.fillText(shown, padX + 4, y + fontYOffset)
+    c.fillText(shown, padX + 4, y + fontYOffset + (h - cellH) / 2)
     c.restore()
   }
 
   // screen point (in the visible canvas) -> point of the world
+  // ---- The cursor: the row and the column of the pinned cell (or the one of the guide of a lesson) are larger.
+  // The others keep their size: when the cursor moves, they do not move ----
+  const CURSOR_SCALE = 1.5
+  function cursorOf() {
+    if (isCompact()) return null
+    const cell = selectedCell.value
+    if (cell) return cell.cellType || cell.rowIdx < 0 ? null : { row: cell.rowIdx, col: cell.colIdx }
+    const lesson = simState.lesson ? simState.timelineLesson : null
+    return Number.isFinite(lesson?.reveal) ? lesson.cursor ?? null : null
+  }
+  // of an axis: the position of the larger band, its size and its extra size; where a point (of the world,
+  // already moved to the screen) is, and the opposite
+  const bandX = () => view.sel?.col >= 0 ? [view.leftW + (view.gap ?? 0) + view.sel.col * cellW - view.scrollX, cellW, view.sel.ex] : null
+  const bandY = () => view.sel ? [view.topH + view.sel.slot * cellH - view.scrollY, cellH, view.sel.ey] : null
+  const widen  = (p, band) => !band || p <= band[0] ? p : p >= band[0] + band[1] ? p + band[2] : band[0] + (p - band[0]) * (band[1] + band[2]) / band[1]
+  const narrow = (p, band) => !band || p <= band[0] ? p : p >= band[0] + band[1] + band[2] ? p - band[2] : band[0] + (p - band[0]) * band[1] / (band[1] + band[2])
+  const screenX = (worldX) => worldX < view.leftW ? worldX : widen(worldX - view.scrollX + (view.gap ?? 0), bandX())
+  const screenY = (worldY) => widen(worldY - view.worldTopH + view.topH - view.scrollY, bandY())
+  function screenRect(cell) {               // (a cell of the rows of the instructions)
+    const x = screenX(cell.x), y = screenY(cell.y)
+    const x1 = cell.colIdx === -1 ? cell.x + (cell.width ?? cellW) : screenX(cell.x + cellW)
+    return { x, y, w: x1 - x, h: screenY(cell.y + cellH) - y }
+  }
   function toWorld(sx, sy) {
+    sx = sx < view.leftW ? sx : narrow(sx, bandX())
+    sy = sy < view.topH ? sy : narrow(sy, bandY())
     const x = sx < view.leftW ? sx : sx - (view.gap ?? 0) + view.scrollX
     if (sy >= view.topH) return { x, y: sy - view.topH + view.worldTopH + view.scrollY }
     const sg = segmentAt(sy)
@@ -1000,6 +1125,7 @@
   function drawMinimap() {
     const canvas = minimapCanvas.value
     if (!canvas || !timeline.value) return
+    if (bare.value) return
     const h = view.h, w = MINIMAP_W - 6
     if (canvas.width !== w || canvas.height !== h) {
       canvas.width = w
@@ -1955,7 +2081,8 @@
         initCol, lengthCol,
         initRow: initRowList[i],
         lengthRow: lengthRowList[i],
-        char: ch, bg: rowBg,
+        char: ch, bg: ch === 'W' && flags?.mispredicted ? '#ffd600' : rowBg,
+        ink: wrongPath ? '#777' : criticalCycles.includes(i - startCycle) && timelineOptions.critical ? 'red' : '#000',
         // the character shown: the waits for the memory by what they wait for (f b m s c)
         shown: memoryLetter(ch, waitDetails.get(`${rowIdx}:${i}`)?.buffer_state),
         first_exec_stage: ch === 'E' && states[i - startCycle - 1] !== 'E',
@@ -2231,7 +2358,7 @@
   }
   function drawSelectedCell() {
     const cell = selectedCell.value
-    if (!cell) return
+    if (!cell || (!cell.cellType && cell.rowIdx >= 0 && !isCompact())) return         // (see drawCursor)
     const ctx = worldOverlay.getContext('2d')
     if (!ctx) return
     ctx.save()
@@ -2772,10 +2899,9 @@
     if (!canvas) return []
     const onScreen = (c) => {
       const label = c.colIdx === -1
-      const x = label ? c.x : c.x - view.scrollX + (view.gap ?? 0), y = c.y - view.scrollY - view.worldTopH + view.topH
-      const w = c.width ?? cellW
-      if (y < view.topH - 1 || y + cellH > view.h + 1 || x + w > view.w + 1 || (!label && x < view.leftW - 1)) return null
-      return { x: canvas.left + x, y: canvas.top + y, w, h: cellH }
+      const { x, y, w, h } = screenRect(c)
+      if (y < view.topH - 1 || y + h > view.h + 1 || x + w > view.w + 1 || (!label && x < view.leftW - 1)) return null
+      return { x: canvas.left + x, y: canvas.top + y, w, h }
     }
     const cells = (keep) => interactiveCells.filter(c => !c.cellType && keep(c)).map(onScreen).filter(Boolean)
     if (ports) {                           // the rows of the resources, with the numbers of the cycles
@@ -2861,8 +2987,10 @@
     return [...Array(32).keys()].filter(p => (mask >> p) & 1)
   }
 
-  function overlayContext() {
-    const ctx = worldOverlay.getContext('2d')
+  // (quiet: the relations of the pinned cell are not drawn, only one arrow (drawHint): a canvas that is not shown)
+  const scratch = document.createElement('canvas')
+  function overlayContext(quiet = false) {
+    const ctx = (quiet ? scratch : worldOverlay).getContext('2d')
     if (ctx) {
       ctx.font = `${fontSize}px monospace`
       ctx.textBaseline = 'top'           // as the texts of the timeline
@@ -3009,11 +3137,13 @@
               criticalLinkText(row),                // (critical path only: its link with the previous row)
               causeOfCell(cell) ? linkText(causeOfCell(cell)) : ''].filter(Boolean).join(' · '),   // (other views: a cell of the path)
     }
-    drawHoverOverlay(row, null, rowHeader ? row : cell.initRow, rowHeader ? 1 : cell.lengthRow, cell.initCol, cell.lengthCol)
-    showDataDependences(rowHeader ? null : cell)      // '.' and '*': producers / port conflict
-    const ctx = overlayContext()
-    if (!ctx) return
-    markRowLabel(ctx, row, 'self')
+    // the pinned cell: the cursor says where it is; its relations are not drawn, but the ones of the memory
+    const sel = selectedCell.value, quiet = !!sel && !sel.cellType && sel.rowIdx === row && sel.colIdx === col && !isCompact()
+    drawHoverOverlay(quiet ? null : row, null, rowHeader ? row : cell.initRow, rowHeader ? 1 : cell.lengthRow, cell.initCol, cell.lengthCol)
+    showDataDependences(rowHeader ? null : cell, quiet)      // '.' and '*': producers / port conflict
+    const ctx = overlayContext(), soft = overlayContext(quiet)
+    if (!ctx || !soft) return
+    markRowLabel(soft, row, 'self')
     // PREFETCH: the PREFETCH and the LOAD that used its block
     const pfLink = prefetchInfo ? prefetchLink(row) : null
     if (pfLink) {
@@ -3023,20 +3153,20 @@
     // a cell of the critical path held back by another instruction: the arrow from the cell of that one
     const cause = causeOfCell(cell)
     if (cause) {
-      drawLinkArrow(ctx, cause)
-      markRect(ctx, padX + labelW + cause.from.col * cellW, rowTop(cause.from.row), cellW, 'producer')
+      drawLinkArrow(soft, cause)
+      markRect(soft, padX + labelW + cause.from.col * cellW, rowTop(cause.from.row), cellW, 'producer')
     }
     if (rowHeader) {                       // the instruction: where its data come from, and where its result goes
       markMemory(ctx, row)
-      const names = markProducers(ctx, row)
-      markConsumers(ctx, row)
+      const names = markProducers(soft, row)
+      markConsumers(soft, row)
       const first = firstExec(row)
       if (first) markPortRow(ctx, first.port, first.colIdx, 'port')
       simState.dependenceHighlight = { producers: instrIdxOfRows(producersOf(row)), vars: names,
                                        consumers: instrIdxOfRows(consumersOf(row)) }
       return
     }
-    markCycle(ctx, col)
+    markCycle(soft, col)
 
     const detail = cell.waitDetail
     // the memory, only in this cycle: a LOAD, when it accesses the cache and while it waits for
@@ -3081,13 +3211,13 @@
       const dep = simState.dependenceHighlight
       if (cell.char === '.') {
         for (const r of new Set(detail.dependencies ?? [])) {
-          markRowLabel(ctx, r, 'producer')
+          markRowLabel(soft, r, 'producer')
           const own = instrAt(interactiveCells.find(c => c.rowIdx === r && c.colIdx === -1)?.instrIdx)?.destin
-          if (own) markLabelVariables(ctx, r, [own], 'producer')
+          if (own) markLabelVariables(soft, r, [own], 'producer')
         }
-        markLabelVariables(ctx, row, dep?.vars ?? [], 'producer')
+        markLabelVariables(soft, row, dep?.vars ?? [], 'producer')
       } else {
-        for (const { row: r } of portConflict(cell).conflicts) markRowLabel(ctx, r, 'port')
+        for (const { row: r } of portConflict(cell).conflicts) markRowLabel(soft, r, 'port')
       }
       const ports = cell.char === '*' ? (detail.ports ?? []) : portsOf(cell.instrIdx)
       for (const p of ports) markPortRow(ctx, p, col, 'port')
@@ -3098,19 +3228,19 @@
       // starts to execute: its port, the instructions that have just given it its operands, and
       // its latency and ports in the Program panel
       markPortRow(ctx, cell.port, col, 'port')
-      for (const c of rowCells(row)) if (c.char === 'E') markRect(ctx, c.x, c.y, cellW, 'self')
-      const names = markProducers(ctx, row)
+      for (const c of rowCells(row)) if (c.char === 'E') markRect(soft, c.x, c.y, cellW, 'self')
+      const names = markProducers(soft, row)
       simState.dependenceHighlight = { producers: instrIdxOfRows(producersOf(row)), vars: names }
       simState.programViewOverride = 'perf'
       simState.programHighlight    = { rows: [cell.instrIdx], field: ['latency', 'ports'] }
     } else if (cell.char === 'E') {
       // executing: its latency in the Program panel
-      for (const c of rowCells(row)) if (c.char === 'E') markRect(ctx, c.x, c.y, cellW, 'self')
+      for (const c of rowCells(row)) if (c.char === 'E') markRect(soft, c.x, c.y, cellW, 'self')
       simState.programViewOverride = 'perf'
       simState.programHighlight    = { rows: [cell.instrIdx], field: 'latency' }
     } else if (cell.char === 'W') {
       // its result: the instructions that receive it
-      markConsumers(ctx, row)
+      markConsumers(soft, row)
       simState.dependenceHighlight = { producers: [], vars: [], consumers: instrIdxOfRows(consumersOf(row)) }
     } else if (cell.char === 'D') {
       simState.highlightedStage = 'dispatch'
@@ -3119,8 +3249,8 @@
     } else if (cell.char === '-') {
       const blocker = retireBlocker(cell)
       if (blocker) {
-        markRowLabel(ctx, blocker.rowIdx, 'blocker')
-        markCell(ctx, blocker.rowIdx, col, 'blocker')
+        markRowLabel(soft, blocker.rowIdx, 'blocker')
+        markCell(soft, blocker.rowIdx, col, 'blocker')
       }
       simState.highlightedStage = 'retire'
     }
@@ -3242,7 +3372,7 @@
               ? t('The branch has evaluated its condition, and the prediction was WRONG: the instructions dispatched after it (the wrong path, in grey) are squashed, and the instructions of the right path are dispatched after the branch penalty ({n} cycles).', { n: p.bPenalty ?? '?' })
               : t('The branch has evaluated its condition, and the prediction was WRONG. With the option stall, the simulator does not dispatch the wrong path: the dispatch has stopped after the branch, and it resumes with the right path after the branch penalty ({n} cycles).', { n: p.bPenalty ?? '?' }))
           : t('The branch has evaluated its condition, and the prediction was correct: the instructions dispatched after it go on. A branch has no result for the registers.')
-        return t('It writes its result into the ROB. The instructions that wait for it receive it by the bypass, and can execute in the next cycle.') +
+        return t('It writes its result into the ROB. The instructions that wait for it receive it by the bypass, and can start to execute in this same cycle.') +
           (kind === 'load' && cacheEnabled.value ? ' ' + t('A LOAD gets its data from the line of the cache (a hit) or from the fill buffer that brought the block (a miss).') : '')
       case 'R':
         if (sb) return t('Retire: the STORE leaves the ROB, in program order. Now it can change the memory: its entry of the store buffer is written into the cache, in program order, when its block is in the cache, and then the entry is freed; {when}.', { when: storeWriteText(cell.rowIdx) })
@@ -3351,12 +3481,8 @@
   function relatedRows(cell) {
     const none = { before: [], after: [] }
     if (cell.cellType || cell.rowIdx < 0) return none
-    if (cell.colIdx < 0) return { before: producersOf(cell.rowIdx), after: consumersOf(cell.rowIdx) }
-    if (cell.char === '.' && cell.waitDetail?.reason === 'data') return { before: [...new Set(cell.waitDetail.dependencies ?? [])], after: [] }
-    if (cell.char === '-') { const b = retireBlocker(cell); return { before: b ? [b.rowIdx] : [], after: [] } }
-    if (cell.char === '*' && cell.waitDetail?.reason === 'ports') return { before: portConflict(cell).conflicts.map(c => c.row), after: [] }
-    if (cell.char === 'E' && execCycleOf(cell) === 1) return { before: producersOf(cell.rowIdx), after: [] }
-    if (cell.char === 'W') return { before: [], after: consumersOf(cell.rowIdx) }
+    const hint = hintOf(cell)
+    if (hint) return hint.kind === 'consumer' ? { before: [], after: [hint.row] } : { before: [hint.row], after: [] }
     if (['2', ':'].includes(cell.char) && instrKind(cell.instrIdx) === 'load') {
       const primary = primaryOf(cell.rowIdx)
       if (primary) return { before: [primary.row], after: [] }
@@ -3422,6 +3548,7 @@
     scheduleFollow(true)
   }
   function releasePin() {
+    forgetWay()
     pinned.value = null
     selectedCell.value = null
     focusedCell = null
@@ -3440,6 +3567,10 @@
   }
   // The panel of details is open until the user folds it (the pinned cell stays pinned); then it
   // stays folded, also in later sessions, until the user opens it again (»)
+  function openDetails() {
+    if (bare.value) simState.timelineLesson = { ...simState.timelineLesson, bare: false }
+    detailsOpen.value = true
+  }
   function foldDetails() {
     detailsOpen.value = false
   }
@@ -3497,16 +3628,62 @@
                cells.reduce((a, b) => (!a || Math.abs(b.colIdx - cur.colIdx) < Math.abs(a.colIdx - cur.colIdx) ? b : a), null)
       }
     }
-    if (!next) return true
-    // the row in the window (the cycles follow the rows; present() keeps the cell in view)
-    const visible = Math.max(1, visibleRowCount() - 1)
-    const slot = slotOfRow[next.rowIdx]
-    if (slot < scrollRow.value) scrollRow.value = slot
-    else if (slot >= scrollRow.value + visible) scrollRow.value = Math.min(maxScrollRow(), slot - visible + 1)
+    if (next) goToCell(next)
+    return true
+  }
+  // the row in the window (the cycles follow the rows; present() keeps the cell in view)
+  function goToCell(next) {
+    showRow(next.rowIdx)
     keepSelectionInView = true
     pinCell(next)
     present()
+  }
+  function showRow(row) {
+    const visible = Math.max(1, visibleRowCount() - 1)
+    const slot = slotOfRow[row]
+    if (slot < scrollRow.value) scrollRow.value = slot
+    else if (slot >= scrollRow.value + visible) scrollRow.value = Math.min(maxScrollRow(), slot - visible + 1)
+  }
+
+  // ---- Enter (or Space) and Shift+Enter: one cycle in each step, and from the W of an instruction to the one
+  // that was waiting for its result (src/chainStep.js) ----
+  let way = { 1: new Map(), '-1': new Map() }      // the instructions visited, to go back by the same path
+  const forgetWay = () => { way = { 1: new Map(), '-1': new Map() } }
+  const chainData = {
+    line: (row) => {
+      const r = slotOfRow[row] >= 0 ? timeline.value.instructions[row] : null
+      return r && r[2] < totalCycles ? { start: r[2], states: String(r[4]).slice(0, totalCycles - r[2]) } : null
+    },
+    producers: (row) => producersOf(row),
+    consumers: (row) => consumersOf(row),
+    critical:  (row, col) => !!instrCell(row, col)?.critical,
+    chosen:    (dir, row) => way[dir].get(row),
+  }
+  let lastStepAt = -Infinity
+  function followChain(dir, repeat) {
+    const cur = pinned.value?.cell
+    if (!cur || cur.cellType || cur.rowIdx < 0 || isCompact()) return false
+    const next = chainStep(dir, { row: cur.rowIdx, col: cur.colIdx }, chainData)
+    const cell = next && instrCell(next.row, next.col), now = performance.now()
+    // (the key held down: at a pace that can be followed, and it stops before going to another instruction)
+    if (!cell || (repeat && (next.row !== cur.rowIdx || now - lastStepAt < 110))) return true
+    lastStepAt = now
+    if (next.row !== cur.rowIdx) { way[dir].set(cur.rowIdx, next.row); way[-dir].set(next.row, cur.rowIdx) }
+    goToCell(cell)
     return true
+  }
+  // The instruction related to a cell, only one: where Enter or Shift+Enter goes from it, or the last one
+  // that a · waits for. { row, col, kind }, the cell at the other end of the arrow
+  function hintOf(cell) {
+    if (!cell || cell.cellType || cell.colIdx < 0 || isCompact()) return null
+    if (cell.char === '.') {
+      const ws = [...new Set(cell.waitDetail?.dependencies ?? [])].map(r => rowCells(r).find(x => x.char === 'W')).filter(Boolean)
+      const last = ws.reduce((a, b) => (!a || b.colIdx > a.colIdx ? b : a), null)
+      return last ? { row: last.rowIdx, col: last.colIdx, kind: 'producer' } : null
+    }
+    const dir = cell.char === 'W' ? 1 : cell.char === 'E' && execCycleOf(cell) === 1 ? -1 : 0
+    const to = dir ? chainStep(dir, { row: cell.rowIdx, col: cell.colIdx }, chainData) : null
+    return to && to.row !== cell.rowIdx ? { ...to, kind: dir > 0 ? 'consumer' : 'producer' } : null
   }
   // A move with an arrow 400 ms or more after the previous one is a deliberate step: the Program and
   // Processor panels show it at once; faster keys (or a key held down) wait until they stop (300 ms)
@@ -3575,6 +3752,13 @@
     if (e.key === 'Escape' && pinned.value) return releasePin()
     if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return
     if (!timeline.value || !timelineCanvas.value?.offsetParent) return
+    // (a button with the focus keeps its Enter and its Space)
+    if ((e.key === 'Enter' || e.key === ' ') && pinned.value && !e.ctrlKey && !e.altKey && !e.metaKey &&
+        !document.activeElement?.closest('button, a, summary, [role="button"], [contenteditable="true"]')) {
+      if (!e.repeat) markDeliberateStep()
+      if (followChain(e.shiftKey ? -1 : 1, e.repeat)) e.preventDefault()
+      return
+    }
     if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.key) && pinned.value) markDeliberateStep()
     if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.key) && moveSelection(e.key)) {
       e.preventDefault()
@@ -3589,9 +3773,9 @@
   // A cell where an instruction waits for data ('.'): the last execution cycle (E/L) of the
   // instructions it waits for is marked in the timeline (it executes in the next cycle, thanks to
   // the bypass), and the Program panel marks them and the variables (simState.dependenceHighlight)
-  function showDataDependences(cell) {
+  function showDataDependences(cell, quiet = false) {
     const detail = cell?.waitDetail
-    if (cell?.char === '*' && detail?.reason === 'ports') { showPortConflict(cell); return }
+    if (cell?.char === '*' && detail?.reason === 'ports') { showPortConflict(cell, quiet); return }
     if (!cell || cell.char !== '.' || detail?.reason !== 'data') { simState.dependenceHighlight = null; return }
     const rows = [...new Set(detail.dependencies ?? [])]
     const marks = [], producers = new Set()
@@ -3603,7 +3787,7 @@
     }
     const vars = [...producers].map(i => instrAt(i)?.destin).filter(Boolean)
     simState.dependenceHighlight = { producers: [...producers], vars }
-    const ctx = worldOverlay.getContext('2d')
+    const ctx = overlayContext(quiet)
     if (!ctx) return
     ctx.save()
     ctx.fillStyle   = 'rgba(21, 101, 192, 0.22)'
@@ -3754,7 +3938,7 @@
         .map(index => label(index))
       // (the instructions are emphasized in the timeline: only their identifiers)
       if (dependencies.length)
-        return t('Wait for data from the previous emphasized instructions ({list})', { list: dependencies.join(' & ') })
+        return t('Wait for data from the previous instructions ({list})', { list: dependencies.join(' & ') })
     }
     if (cell.char === '*' && detail?.reason === 'ports') {
       const ports = detail.ports.map(port => `P${port}`).join(', ')
@@ -3803,10 +3987,10 @@
   }
   // the instructions of the conflict are marked in the timeline (and their port, if its row is
   // shown) and in the Program panel (simState.dependenceHighlight with kind 'port')
-  function showPortConflict(cell) {
+  function showPortConflict(cell, quiet = false) {
     const { c, conflicts } = portConflict(cell)
     const instrs = new Set()
-    const ctx = worldOverlay.getContext('2d')
+    const ctx = overlayContext(quiet)
     if (ctx) {
       ctx.save()
       ctx.fillStyle = 'rgba(245, 124, 0, 0.25)'
@@ -3898,6 +4082,7 @@
     const same = (a, b) => a.rowIdx === b.rowIdx && a.colIdx === b.colIdx && a.cellType === b.cellType &&
                            (a.resourceIndex ?? null) === (b.resourceIndex ?? null)
     if (pinned.value && same(pinned.value.cell, cell)) return releasePin()
+    forgetWay()
     pinCell(cell)
   }
 
@@ -4007,14 +4192,14 @@
         <canvas ref="timelineCanvas"></canvas>
         <div v-if="timelineLoading" class="timeline-loading" id="timeline-loading">{{ t('Simulating the timeline…') }}</div>
         <canvas ref="overlayCanvas" class="timeline-overlay"></canvas>
-        <canvas ref="minimapCanvas" class="timeline-minimap" id="timeline-minimap"
+        <canvas v-show="!bare" ref="minimapCanvas" class="timeline-minimap" id="timeline-minimap"
                 :title="t('The whole timeline: click or drag to move the window. Wheel: one row; Page Up / Page Down: one iteration')"
                 @mousedown.stop="onMinimapDown" @mousemove.stop="onMinimapMove"></canvas>
       </div>
-      <button v-if="!detailsOpen && simState.timelineView !== 'compact'" class="details-strip" id="timeline-details-open" @click="detailsOpen = true"
+      <button v-if="(!detailsOpen || bare) && simState.timelineView !== 'compact'" class="details-strip" id="timeline-details-open" @click="openDetails"
               :title="t('Open the panel of details')">» <span>{{ t('Details') }}</span></button>
       <!-- (the compact view has no panel of details: it keeps its state for the detailed view) -->
-      <aside v-if="detailsOpen && simState.timelineView !== 'compact'" class="timeline-details" id="timeline-details">
+      <aside v-if="detailsOpen && !bare && simState.timelineView !== 'compact'" class="timeline-details" id="timeline-details">
         <div class="details-head">
           <b>{{ t('Details') }}</b>
           <button class="details-close" @click="foldDetails" :title="t('Fold the panel of details')">«</button>
