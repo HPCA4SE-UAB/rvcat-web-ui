@@ -64,12 +64,16 @@
 
   const timelineOptions = reactive(defaultOptions)
   const DETAILS_KEY = 'timelineDetailsOpen'
-  // "timeline:bare=on" of a lesson: only the timeline, without the minimap and with the panel of details folded
+  // "timeline:bare=on" of a lesson: only the timeline, without the minimap and the panel of details.
+  // No cell can be pinned: it is a picture to look at, not a timeline to navigate
   const bare = computed(() => !!simState.lesson && !!simState.timelineLesson?.bare)
   const minimapW = () => bare.value ? 0 : MINIMAP_W
   const detailsOpen = ref(true)
   try { detailsOpen.value = localStorage.getItem(DETAILS_KEY) !== 'false' } catch { /* default */ }
-  watch(bare, () => nextTick(() => window.dispatchEvent(new Event('resize'))))
+  watch(bare, (on) => {
+    if (on && pinned.value) releasePin()
+    nextTick(() => window.dispatchEvent(new Event('resize')))
+  })
   watch(detailsOpen, (v) => {
     try { localStorage.setItem(DETAILS_KEY, String(v)) } catch { /* ignore */ }
     nextTick(() => window.dispatchEvent(new Event('resize')))      // the timeline changes its width
@@ -3568,7 +3572,6 @@
   // The panel of details is open until the user folds it (the pinned cell stays pinned); then it
   // stays folded, also in later sessions, until the user opens it again (»)
   function openDetails() {
-    if (bare.value) simState.timelineLesson = { ...simState.timelineLesson, bare: false }
     detailsOpen.value = true
   }
   function foldDetails() {
@@ -4064,6 +4067,7 @@
     present()
   }
   function onClick(e) {
+    if (bare.value) return
     if (Math.abs(e.clientX - downX) > 4 || Math.abs(e.clientY - downY) > 4) return   // a drag
     // a compressed row: the window of its group moves to show it (centred)
     const rect = timelineCanvas.value.getBoundingClientRect()
@@ -4171,7 +4175,7 @@
         <span class="cl" style="background:#ffd600"></span>{{ t('mispredicted branch') }}
         <span class="dbl">· {{ t('double click: detailed view') }}</span>
       </span>
-      <span v-else class="status-hint">{{ t('Point at a cell to see its relations; click it to pin it and see its explanation.') }}</span>
+      <span v-else-if="!bare" class="status-hint">{{ t('Point at a cell to see its relations; click it to pin it and see its explanation.') }}</span>
       <!-- a text that does not fit: move it, or see it whole (a pinned cell; else a mark) -->
       <span v-if="statusText && statusOverflow && pinned" class="status-scroll" id="timeline-status-scroll">
         <button type="button" :disabled="statusAtStart" @click="scrollStatus(-1)" :title="t('Back: the start of the text')">◀</button>
@@ -4196,7 +4200,7 @@
                 :title="t('The whole timeline: click or drag to move the window. Wheel: one row; Page Up / Page Down: one iteration')"
                 @mousedown.stop="onMinimapDown" @mousemove.stop="onMinimapMove"></canvas>
       </div>
-      <button v-if="(!detailsOpen || bare) && simState.timelineView !== 'compact'" class="details-strip" id="timeline-details-open" @click="openDetails"
+      <button v-if="!detailsOpen && !bare && simState.timelineView !== 'compact'" class="details-strip" id="timeline-details-open" @click="openDetails"
               :title="t('Open the panel of details')">» <span>{{ t('Details') }}</span></button>
       <!-- (the compact view has no panel of details: it keeps its state for the detailed view) -->
       <aside v-if="detailsOpen && !bare && simState.timelineView !== 'compact'" class="timeline-details" id="timeline-details">

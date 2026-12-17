@@ -1492,9 +1492,9 @@
         "position": "inside-right",
         "wWidth": 400,
         "description": {
-          "en": "<p class=\"card-key\">One iteration takes 6 + 4 + 6 + 4 + 3 + 3 + 3 = <b>29 cycles</b>, as calculated.</p><p>Point at the first cell of a row to see the information of its instruction.</p>",
-          "es": "<p class=\"card-key\">Una iteración tarda 6 + 4 + 6 + 4 + 3 + 3 + 3 = <b>29 ciclos</b>, como en el cálculo.</p><p>Apunta a la primera celda de una fila para ver la información de su instrucción.</p>",
-          "ca": "<p class=\"card-key\">Una iteració triga 6 + 4 + 6 + 4 + 3 + 3 + 3 = <b>29 cicles</b>, com en el càlcul.</p><p>Apunta a la primera cel·la d'una fila per veure la informació de la seva instrucció.</p>"
+          "en": "<p class=\"card-key\">One iteration takes 6 + 4 + 6 + 4 + 3 + 3 + 3 = <b>29 cycles</b>, as calculated.</p>",
+          "es": "<p class=\"card-key\">Una iteración tarda 6 + 4 + 6 + 4 + 3 + 3 + 3 = <b>29 ciclos</b>, como en el cálculo.</p>",
+          "ca": "<p class=\"card-key\">Una iteració triga 6 + 4 + 6 + 4 + 3 + 3 + 3 = <b>29 cicles</b>, com en el càlcul.</p>"
         },
         "actions": [
           "setProcessor:ROBsize=1",
