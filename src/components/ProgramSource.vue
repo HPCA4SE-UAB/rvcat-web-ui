@@ -18,10 +18,9 @@
   const load = () => { try { open.value = localStorage.getItem(STORAGE_KEY) === '1' } catch { /* closed */ } }
   load()
   watch(open, (v) => { try { localStorage.setItem(STORAGE_KEY, v ? '1' : '0') } catch { /* not kept */ } })
-  const showCompile = ref(false)
   // a lesson starts or ends: the stored value (none: closed)
   const simState = inject('simulationState', null)
-  watch(() => simState?.panelNonce, () => { load(); showCompile.value = false })
+  watch(() => simState?.panelNonce, load)
 
   const code    = computed(() => String(props.process?.description ?? ''))
   const lines   = computed(() => code.value.replace(/\s+$/, '').split('\n'))
@@ -44,6 +43,8 @@
               :class="{ linked: linked.has(s.line), marked: isMarked(s.line) }"
               @mouseenter="emit('hover', [s.line])" @mouseleave="emit('hover', [])">{{ s.text }}</span>
       </span>
+      <code v-else-if="compile" class="ps-command" id="program-source-compile"
+            :title="t('Command that compiled the source code into this program')">{{ compile }}</code>
     </div>
     <div v-if="note && !open" class="ps-note-inline" :title="note">{{ note }}</div>
     <template v-if="open">
@@ -53,13 +54,6 @@
              @mouseenter="emit('hover', linked.has(i + 1) ? [i + 1] : [])"
              @mouseleave="emit('hover', [])"><span class="ps-num">{{ i + 1 }}</span>{{ l || ' ' }}</span></pre>
       <div v-if="note" class="ps-note" id="program-source-note">{{ note }}</div>
-      <div v-if="compile" class="ps-compile">
-        <button class="ps-toggle small" @click="showCompile = !showCompile"
-                :title="t('Command that compiled the source code into this program')">
-          {{ showCompile ? '▾' : '▸' }} {{ t('Compilation') }}
-        </button>
-        <code v-if="showCompile" class="ps-command" id="program-source-compile">{{ compile }}</code>
-      </div>
     </template>
   </div>
 </template>
@@ -78,7 +72,6 @@
     border: none; background: none; padding: 0 2px; cursor: pointer; color: #1f4e79; font-weight: 600;
     white-space: nowrap; flex: none;
   }
-  .ps-toggle.small { font-weight: 500; font-size: 0.85rem; }
   .ps-lang {
     font-family: monospace; padding: 0 4px; border-radius: 3px; background: #1f4e79; color: #fff; font-size: 0.8rem;
   }
@@ -101,9 +94,5 @@
   .ps-line.linked:hover, .ps-code.linked:hover, .marked { background: #fff3c4; }
   .marked { box-shadow: inset 3px 0 0 #e0a800; }
   .ps-note { color: #555; font-style: italic; margin: 2px 0 2px 0.3em; }
-  .ps-compile { margin: 2px 0; }
-  .ps-command {
-    display: block; margin: 2px 0 2px 1.2em; padding: 2px 6px; background: #fff; border-radius: 4px;
-    font-size: 0.8rem; white-space: pre-wrap; overflow-wrap: anywhere; color: #333;
-  }
+  .ps-command { min-width: 0; font-size: 0.8rem; white-space: pre-wrap; overflow-wrap: anywhere; color: #555; }
 </style>

@@ -12,7 +12,7 @@ each operation?
 **Final objective**: given a loop and the latencies, the student predicts its time from its
 dependences, without simulating.
 
-**What is left out, and the student is told so**: the limits of the resources. The second card says:
+**What is left out, and the student is told so**: the limits of the resources. The card `overlap` says:
 "for now, this processor has resources to spare: no instruction ever waits for a free place. Lesson 0B
 removes this assumption". Ports, `*`, dispatch width, throughput and the Static Analysis panel do not
 appear. Branch prediction: one sentence ("the processor goes on without waiting for the branch").
@@ -27,15 +27,35 @@ appear. Branch prediction: one sentence ("the processor goes on without waiting 
 | V2 (unrolled) | 11 | 2 | 4.01 | 2 |
 | V3 (unrolled, parentheses of V1) | 11 | 2 | 1.01 | 1/2 |
 
+## What is told, when, and why
+
+A piece of information enters only if the student uses it in that card or in the next ones, and never
+before the question that lets the student find it.
+
+| Information | Where | Why there |
+|---|---|---|
+| What the loop computes (C code) | `loop`, first stop | Without it, "4 cycles" is the time of nothing |
+| 4 cycles per operation | `loop`, after the simulation | It is the result on the screen, and the question of the lesson |
+| "A real processor also takes 4" | `loop`, after the measure | One sentence: the simulator can be trusted. Before the measure it told the result |
+| T0 + T1·N, Θ(N), seconds | optional `compiler-more` | Nothing in the lesson uses them, and the student knows O(N) |
+| 7 instructions; which line gives which | `compiler` | The next question and the paradox (1.4) count them. The total, 7,002, is not used: removed |
+| Type.Oper.Size decides the latency | removed | It is the subject of 2.1; in 1.2 nobody asks for it |
+| IPC, "several instructions at a time" (ILP) | removed (also `ilp-more`) | It is the conclusion that the student must reach in 2.3; IPC is never used |
+| Cycles per iteration are not comparable | `predict-v2`, its animation | It is the first program with 2 operations per iteration; the term *stride*, not used, removed |
+| Latencies | `latency` | The student needs them in the next card, to compute 29 |
+| "Real processors are not like this: multiple issue, out of order" | removed from `sequential` | The same conclusion of 2.3, told in advance |
+| Resources to spare | `overlap` | There the student sees for the first time instructions that could compete for a place |
+
 ## Part 1. Do fewer instructions take less time? (8–10 min)
 
 Objective: the student can reject, with their own measures, "fewer instructions, less time".
 
-### 1.1 The time of a loop is a number (`loop`, `simulate`, `n2000`; optional: `ilp-more`, `compiler-more`)
+### 1.1 The time of a loop is a number (`loop`; optional: `compiler-more`)
 - **Before**: reads C; thinks of time in seconds, or as O(N).
 - **To learn**: the constant of O(N) can be measured: cycles per algorithmic operation.
-- **How**: simulates Base with N = 1,000 (4,008 cycles) and predicts with one click the cycles for N = 2,000.
-- **Awareness**: simulates N = 2,000 and sees its number (8,008) confirmed.
+- **How**: an animation shows the loop, simulates it with 500 elements and points at the result (2,008
+  cycles); the student predicts with one click the cycles for 1,000.
+- **Awareness**: the simulation gives 4,008, and the same 4 cycles per operation.
 
 ### 1.2 The processor executes instructions, not C (`compiler`, `q-control`; optional: `isa-more`, `isa-what`, `asm-x86`, `asm-arm`, `asm-riscv`)
 - **Before**: the loop and its time (1.1).
@@ -44,10 +64,11 @@ Objective: the student can reject, with their own measures, "fewer instructions,
   if the loop added nothing.
 - **Awareness**: the 3 chosen are the ones that V2 saves in the next step.
 
-### 1.3 Two versions, two predictions (`predict-v1`, `v2-unrolled`, `predict-v2`)
+### 1.3 Two versions, two predictions (`predict-v1`, `predict-v2`)
 - **Before**: 7 instructions, 4 cycles. Wrong idea: the time follows the number of instructions.
 - **To learn**: V1 has the same instructions and takes half; V2 has fewer (5.5) and gains nothing.
-- **How**: predicts each one with one click (less, the same, more), and then simulates.
+- **How**: an animation chooses the version in the list and points at what changes, in C and in the
+  instructions; the student predicts with one click (less, the same, more), and then simulates.
 - **Awareness**: of not knowing: the predictions fail, and the card says that part 4 comes back to them.
 
 ### 1.4 The paradox (`paradox`)
@@ -64,14 +85,15 @@ why that model does not explain the measures.
 ### 2.1 The life of an instruction (`latency`)
 - **Before**: the 7 instructions and their types (1.2).
 - **To learn**: dispatch, execute, write, retire; the latency is the number of cycles in execute.
-- **How**: finds in the column Latency which instruction executes for the longest time (the load, 4).
+- **How**: an animation points at the column Latency; the card shows the stages. Both are used at once, in 2.2.
 - **Awareness**: 2.2 needs these numbers.
 
 ### 2.2 29 cycles (`sequential`, `seq-sim`)
 - **Before**: the latencies (2.1).
 - **To learn**: to read the timeline: one row for each instruction, one column for each cycle.
 - **How**: adds by hand 15 cycles of execution and 2 more (D and W) for each instruction, and then looks
-  for the result in the timeline.
+  for the result in the timeline: an animation follows a load cycle by cycle (D, E, W, R), shows that the
+  next instruction starts during the R of the previous one, and ends with the sum 12 + 8 + 9.
 - **Awareness**: the number computed by hand, 29, is the one of the timeline.
 
 ### 2.3 The model fails twice (`q-seq-v1`)

@@ -142,7 +142,6 @@ export default {
   "Show the whole source code from which the program was generated": { es: "Mostrar todo el código fuente del que se generó el programa", ca: "Mostra tot el codi font del qual es va generar el programa" },
   "Point it to mark the instructions that implement this line": { es: "Señálala para marcar las instrucciones que implementan esta línea", ca: "Assenyala-la per marcar les instruccions que implementen aquesta línia" },
   "Command that compiled the source code into this program": { es: "Orden que compiló el código fuente en este programa", ca: "Ordre que va compilar el codi font en aquest programa" },
-  "Compilation": { es: "Compilación", ca: "Compilació" },
   "Compiled as": { es: "Compilado como", ca: "Compilat com" },
   "e.g. unrolled 4 times with 4 accumulators": { es: "p. ej., desenrollado 4 veces con 4 acumuladores", ca: "p. ex., desenrotllat 4 vegades amb 4 acumuladors" },
   "Text in several languages: edit it in the JSON file of the program": { es: "Texto en varios idiomas: edítalo en el archivo JSON del programa", ca: "Text en diversos idiomes: edita'l al fitxer JSON del programa" },

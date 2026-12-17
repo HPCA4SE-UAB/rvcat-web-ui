@@ -31,7 +31,7 @@
             <div v-if="currentStep.doneDescription && validationMet && choiceMade" v-html="rt(currentStep.doneDescription)"></div>
           </div>
           <button v-if="guidePhase === 'card' && choiceMade && ((currentStep.guide && taskState.guideDone) || (currentStep.doneGuide && taskState.doneGuideDone))" class="guide-again" id="tutorial-guide-again"
-                  :disabled="actionsRunning" @click="guideAgain">👁 {{ t('See the explanation again') }}</button>
+                  :disabled="actionsRunning" @click="guideAgain">{{ guideAgainLabel }}</button>
         </template>
         <template #buttons>
           <span v-if="actionsRunning">⏳</span>
@@ -88,7 +88,7 @@
                v-html="rt(currentStep.todoDescription)"></div>
           <!-- second part of the card, shown when its validation is met (e.g. the results of the simulation) -->
           <!-- a demo of the card ("demo"): an animation on the simulator, with a large cursor -->
-          <button v-if="(currentStep?.guide && taskState.guideDone) || (currentStep?.doneGuide && taskState.doneGuideDone)" class="tutorial-btn card-demo" id="tutorial-guide-again" @click="guideAgain">👁 {{ t('See the explanation again') }}</button>
+          <button v-if="(currentStep?.guide && taskState.guideDone) || (currentStep?.doneGuide && taskState.doneGuideDone)" class="tutorial-btn card-demo" id="tutorial-guide-again" @click="guideAgain">{{ guideAgainLabel }}</button>
           <button v-if="currentStep?.demo && !currentStep.choices?.length" class="tutorial-btn card-demo" id="tutorial-demo" :disabled="demo.running" @click="startDemo">🎬 {{ rt(currentStep.demo.label) }}</button>
           <!-- the contents of the lesson ("contents"): its parts, one after the other -->
           <ol v-if="contents" class="card-contents" id="tutorial-contents">
@@ -210,10 +210,11 @@
     <!-- Question Overlay (centered like tutorial editor) -->
     <!-- a question with "position": "right" is a panel at the right that does not cover the simulator
          (e.g. to answer it looking at the timeline); otherwise it is a dialog over a dark background -->
-    <div v-if="currentTutorial && isActive && isQuestionStep" class="question-overlay"
+    <!-- (a question with a "guide" comes after its stops) -->
+    <div v-if="currentTutorial && isActive && isQuestionStep" v-show="!guiding && !questionGuideDue" class="question-overlay"
          :class="{ 'question-side': sideQuestion, 'question-side-left': currentStep?.position === 'left',
                    'question-side-bottom': currentStep?.position === 'bottom-right' }">
-      <div class="question-panel" ref="questionPanelRef" :style="questionStyle" @pointerdown="pinQuestionToResize">
+      <div class="question-panel" :class="{ 'question-measuring': !questionFit }" ref="questionPanelRef" :style="questionStyle" @pointerdown="pinQuestionToResize">
         <button @click="closeTutorial" class="question-close" data-track="tutorial-close">&times;</button>
 
         <div class="question-header" @pointerdown="startQuestionDrag" :title="t('Drag to move the window')">
@@ -224,6 +225,7 @@
 
         <div class="question-body">
           <div class="question-text" v-html="rt(currentStep?.questionText)"></div>
+          <button v-if="currentStep?.guide && taskState.guideDone" class="tutorial-btn card-demo" id="question-guide-again" data-track="guide-again" @click="guideAgain">{{ guideAgainLabel }}</button>
 
           <div v-if="currentStep?.image" class="question-image" @click="openLightbox(currentStep.image)">
             <img :src="currentStep.image" alt="Question image">
@@ -242,7 +244,7 @@
             <input v-model="numericAnswer" type="text" inputmode="decimal" id="tutorial-numeric-answer"
                    :disabled="questionAnswered" @keyup.enter="submitAnswer"
                    :placeholder="t('your answer')" />
-            <span v-if="currentStep?.numericUnit" class="numeric-unit">{{ currentStep.numericUnit }}</span>
+            <span v-if="currentStep?.numericUnit" class="numeric-unit">{{ localized(currentStep.numericUnit) }}</span>
             <div v-if="questionAnswered"
                  :class="['answer-feedback', isQuestionCorrect ? 'feedback-correct' : 'feedback-wrong']"
                  v-html="rt(isQuestionCorrect ? currentStep.numericCorrect : currentStep.numericWrong)">
@@ -472,6 +474,8 @@ import {
   initResource, removeFromLocalStorage, uploadJSON,
   migrateTutorialFlow
 } from '@/common'
+import { textScale } from '@/textScale'
+import { MAX_CARD_WIDTH, canvasObstacles, cardOptions, chooseFit, coveredArea, moveFrom, setCardSize } from '@/cardFit'
 import CardGuide                                                                from './CardGuide.vue'
 import SelfConclusions                                                          from './SelfConclusions.vue'
 import { renderTutorialText, tutorialNumber }                                    from '@/tutorialValues'
@@ -845,7 +849,10 @@ const clamp = (value, min, max) => Math.min(Math.max(value, min), Math.max(min, 
 // target, e.g. a panel used as an anchor). The highlighted target keeps a wider gap.
 const CONTENT_TAGS = new Set(['TABLE', 'svg', 'IMG', 'BUTTON', 'SELECT', 'INPUT', 'TEXTAREA', 'PRE', 'H1', 'H2', 'H3', 'H4', 'LABEL'])
 const CONTENT_GAP = 10
+const MINOR = 0.004             // the weight of what can be covered: it counts for the place, not for the print
+const mainOnes = (obstacles) => obstacles.filter(o => o.k !== MINOR)
 const TARGET_GAP  = 18
+const RESULTS_HEIGHT = 100      // the metrics of a simulation: the large ones and a row
 const inflate = (r, g) => ({ left: r.left - g, top: r.top - g, right: r.right + g, bottom: r.bottom + g })
 function contentObstacles(avoidRect) {
   const maxArea = window.innerWidth * window.innerHeight * 0.4
@@ -861,7 +868,8 @@ function contentObstacles(avoidRect) {
       const r = el.getBoundingClientRect()
       if (r.width < 2 || r.height < 2 || r.width * r.height > maxArea) continue
       if (r.bottom < 0 || r.top > window.innerHeight || r.right < 0 || r.left > window.innerWidth) continue
-      rects.push(inflate(r, CONTENT_GAP))
+      // (the legend and the minimap of the Timeline matter very little: covering them is better than a far jump)
+      rects.push(el.closest('#timeline-details, #timeline-minimap') ? { ...inflate(r, 0), k: MINOR } : inflate(r, CONTENT_GAP))
     }
   }
   // a pinned explanation (e.g. the C code of the program) is not covered either
@@ -870,21 +878,16 @@ function contentObstacles(avoidRect) {
     if (r.width > 0) rects.push(inflate(r, TARGET_GAP))
   }
   if (avoidRect) rects.push(inflate(avoidRect, TARGET_GAP))
+  // what is drawn in the Timeline
+  const timeline = document.querySelector('#canvas-container canvas')
+  if (timeline?.getClientRects().length) rects.push(...canvasObstacles(timeline))
+  // without results yet, the place where they will be: the card does not cover them after simulating
+  const empty = document.querySelector('#no-results')?.getBoundingClientRect()
+  if (empty?.width) rects.push(inflate({ left: empty.left, right: empty.right, top: empty.top, bottom: empty.top + RESULTS_HEIGHT }, CONTENT_GAP))
   return rects
 }
 
-function coveredArea(obstacles, left, top, width, height) {
-  let covered = 0
-  for (const o of obstacles) {
-    const w = Math.min(left + width, o.right) - Math.max(left, o.left)
-    if (w <= 0) continue
-    const h = Math.min(top + height, o.bottom) - Math.max(top, o.top)
-    if (h > 0) covered += w * h
-  }
-  return covered
-}
-
-function placeInEmptyZone(refRect, width, height, preferred, avoidRect, obstacles = contentObstacles(avoidRect)) {
+function placeInEmptyZone(refRect, width, height, preferred, avoidRect, obstacles = contentObstacles(avoidRect), near = null, tallest = height) {
   const margin = VIEWPORT_MARGIN
   const cx = refRect.left + refRect.width / 2, cy = refRect.top + refRect.height / 2
   const side = (preferred || 'bottom').replace('inside-', '')
@@ -906,11 +909,106 @@ function placeInEmptyZone(refRect, width, height, preferred, avoidRect, obstacle
       const dx = Math.max(left - point[0], 0, point[0] - left - width)
       const dy = Math.max(top - point[1], 0, point[1] - top - height)
       // (and, slightly, centered on that point)
-      const cost = covered * 4 + Math.hypot(dx, dy) + 0.01 * Math.hypot(left + width / 2 - point[0], top + height / 2 - point[1])
+      // near the card before ("near"): the eyes of the student do not have to look for the new one
+      const side = Math.hypot(dx, dy) + 0.01 * Math.hypot(left + width / 2 - point[0], top + height / 2 - point[1])
+      const cost = covered * 4 + (near ? moveFrom(near, left, top, width, height) + (avoidRect ? 0.3 : 0.05) * side : side)
+        // better where it will not have to go up when it grows (e.g. with the help of a question)
+        + 2 * Math.max(0, top + tallest - (window.innerHeight - margin))
       if (!best || cost < best.cost) best = { cost, covered, left, top }
     }
   }
   return best ?? { left: xMin, top: yMin, covered: 0 }
+}
+
+// The place of a card with a fixed "position" in the window (null: near its anchor or its target)
+function fixedPlace(step, width, height) {
+  const bottom = Math.max(HEADER_HEIGHT, window.innerHeight - height - VIEWPORT_MARGIN)
+  const main = document.querySelector('main.container')?.getBoundingClientRect()
+  switch (step.position) {
+    // "center": in the middle of the window; "bottom-center": at the bottom, centered ("xShift":
+    // a fraction of the width of the window to the right, e.g. 0.1)
+    case 'center':
+    case 'bottom-center':
+      return { left: (window.innerWidth - width) / 2 + (Number(step.xShift) || 0) * window.innerWidth,
+               top: step.position === 'center' ? (window.innerHeight - height) / 2 : bottom }
+    // "top-right": at the right of the simulator, at the top (in the Timeline, under the numbers of the cycles)
+    case 'top-right': {
+      const canvas = document.querySelector('#canvas-container')?.getBoundingClientRect()
+      return { left: (canvas?.right ?? main?.right ?? window.innerWidth) - width - VIEWPORT_MARGIN,
+               top: canvas ? canvas.top + 40 : (main?.top ?? 0) + VIEWPORT_MARGIN }
+    }
+    // "bottom-left" / "bottom-right": at the bottom of the window, at the left / right side of the simulator
+    case 'bottom-left':  return { left: (main?.left ?? 0) + VIEWPORT_MARGIN, top: bottom }
+    case 'bottom-right': return { left: (main?.right ?? window.innerWidth) - width - VIEWPORT_MARGIN, top: bottom }
+  }
+  return null
+}
+
+// The print and the width chosen for the card (src/cardFit.js), and the place of the card before
+// (or of the last stop of its guide): the next one appears near it, if it covers nothing there
+const cardFit = ref({ zoom: 1, width: null })
+let lastCard = null
+function rememberPlace() {
+  for (const el of [document.querySelector('.guide-box'), contentRef.value, questionPanelRef.value]) {
+    const r = el?.getBoundingClientRect()
+    if (r?.width && !el.matches('.tooltip-hidden, .question-measuring')) { lastCard = { left: r.left, top: r.top, right: r.right, bottom: r.bottom }; return }
+  }
+}
+
+// What a card may show later (the cases of src/cardFit.js; the first one is the usual, the right answer):
+// the reply of each choice, the second part of the card, the result of a prediction
+const replyHtml = (reply) => {
+  const html = rt(reply), mark = html.trim()[0]        // ✓ in green, ✗ in red
+  return mark === '✓' || mark === '✗' ? `<span class="${mark === '✓' ? 'reply-right' : 'reply-wrong'}">${html}</span>` : html
+}
+// (the results that are not there yet take the place of a number)
+const withNumbers = (text) => rt(text).replace(/…/g, '0.00')
+function stepCases(step, el) {
+  const state = taskState.value, actions = el.querySelector('.tutorial-actions'), box = actions?.parentElement
+  if (!box || state.solved) return []
+  const add = (html) => ({ in: box, before: actions, html }), always = [], cases = []
+  if ((step.guide && !state.guideDone) || (step.doneGuide && !state.doneGuideDone))
+    always.push(add(`<button class="tutorial-btn card-demo">${guideAgainLabel.value}</button>`))
+  if (step.doneDescription && !el.querySelector('.step-done-description')) {
+    always.push(add(`<div class="step-description step-done-description">${withNumbers(step.doneDescription)}</div>`))
+    const todo = el.querySelector('.step-todo-description')
+    if (todo) always.push({ hide: todo })
+  }
+  const choices = el.querySelector('.card-choices')
+  if (choices && state.choice === undefined)
+    for (const c of (step.choices ?? []).filter(c => c.reply).sort((a, b) => rt(b.reply).trim().startsWith('✓') - rt(a.reply).trim().startsWith('✓')))
+      cases.push([...always, { in: choices, html: `<span class="step-choice-reply">✓ ${replyHtml(c.reply)}</span>` }])
+  if (step.type === 'predict' && !state.result) {
+    const row = el.querySelector('.task-box') ? '' : `<div class="task-row"><label>${t('Your prediction:')}</label> <input type="text"> <button class="tutorial-btn">${t('Save')}</button></div>`
+    for (const comment of [step.predictGood, step.predictFar])
+      cases.push([...always, add(`<div class="task-box">${row}<div class="task-status">…</div>${comment ? `<div class="task-comment">${rt(comment)}</div>` : ''}${
+        step.resultDescription ? `<div class="step-description step-result-description">${withNumbers(step.resultDescription)}</div>` : ''}</div>`)])
+  }
+  return cases.length ? cases : always.length ? [always] : []
+}
+// The same for a question: the right answer, the right answer after the help, and each wrong answer (with the
+// right ones, if several can be chosen) with the help
+function questionCases(step, el) {
+  const body = el.querySelector('.question-body'), actions = el.querySelector('.question-actions')
+  if (!body || !actions || (questionAnswered.value && isQuestionCorrect.value)) return []
+  const feedback = (ok, html) => `<div class="answer-feedback feedback-${ok ? 'correct' : 'wrong'}">${rt(html)}</div>`
+  const result = (ok) => ({ in: body, html: `<div class="feedback-section"><div class="feedback-box feedback-${ok ? 'correct' : 'wrong'}"><h4>${ok ? t('✓ Correct!') : '✗ ' + t('Try again!')}</h4></div></div>` })
+  const buttons = (...labels) => [{ hide: actions }, { in: el, html: `<div class="question-actions">${[t('Previous'), ...labels].map(l => `<button class="tutorial-btn">${l}</button>`).join('')}</div>` }]
+  const next = successorSteps.value.length ? successorSteps.value.map(s => rt(s.label)) : [t('Finish')]
+  const numbers = el.querySelector('.numeric-answer'), fields = [...el.querySelectorAll('.numeric-field')], answers = [...el.querySelectorAll('.answer-wrapper')]
+  if (step.predictOnly)
+    return [[...(numbers && step.savedText ? [{ in: numbers, html: `<div class="answer-feedback feedback-saved">${rt(step.savedText)}</div>` }] : []), ...buttons(t('Change'), ...next)]]
+  const shown = [...el.querySelectorAll('.answer-feedback, .feedback-section, .help-box')].map(hide => ({ hide }))
+  const explain = (ok, list) => list.filter(k => shuffledAnswers.value[k].explanation).map(k => ({ in: answers[k], html: feedback(ok(k), shuffledAnswers.value[k].explanation) }))
+  const all = answers.map((_, k) => k), right = (k) => !!shuffledAnswers.value[k]?.isCorrect
+  const numeric = (ok) => fields.length ? fields.map((f, k) => ({ in: f, html: step.numericFields[k]?.[ok ? 'correct' : 'wrong'] })).filter(c => c.html).map(c => ({ ...c, html: feedback(ok, c.html) }))
+    : [{ in: numbers, html: feedback(ok, (ok ? step.numericCorrect : step.numericWrong) ?? '') }]
+  const good = [...shown, ...(answers.length ? explain(right, all.filter(right)) : numbers ? numeric(true) : []), ...buttons(...next), result(true)]
+  const bad = (answers.length ? all.filter(k => !right(k)).map(k => explain(right, step.answerMode === 'single' ? [k] : all.filter(j => j === k || right(j)))) : numbers ? [numeric(false)] : [])
+  const h = step.help, help = !h ? [] : [{ in: body, html: `<div class="help-box"><div class="help-buttons">${
+    ['💡 ' + t('Hint'), ...(h.show ? ['👁 ' + t('Show me how')] : []), '✔ ' + t('See the solution')].map(l => `<button class="tutorial-btn help-btn">${l}</button>`).join('')}</div>${
+    h.hint ? `<div class="help-text">${rt(h.hint)}</div>` : ''}${h.show?.text ? `<div class="help-text">${rt(h.show.text)}</div>` : ''}</div>` }]
+  return [good, ...(help.length ? [[...good, ...help]] : []), ...bad.map(c => [...shown, ...c, ...help, result(false), ...buttons(t('Try Again'))])]
 }
 
 const positionCurrentTooltip = async () => {
@@ -929,6 +1027,8 @@ const positionCurrentTooltip = async () => {
   const w = layout.w ?? size.w, h = layout.h ?? size.h
   step.wWidth  = w
   step.wHeight = h
+  cardFit.value = { zoom: 1, width: null }
+  contentRef.value.style.setProperty('--card-zoom', 1)
   contentRef.value.style.width  = w ? `${w}px` : ''
   contentRef.value.style.height = h ? `${h}px` : ''
   // the card is measured out of sight: it appears only at its final place
@@ -939,56 +1039,37 @@ const positionCurrentTooltip = async () => {
   await nextTick()
 
   try {
-    const tooltipRect = contentRef.value?.getBoundingClientRect()
-    if (!tooltipRect) { x.value = savedX; y.value = savedY; return }
-
-    tutorialOptions.windowWidth = tooltipRect.width
-    tutorialOptions.windowHeight = tooltipRect.height
-
-    if (Number.isFinite(step.x_pos) && Number.isFinite(step.y_pos)) {
-      x.value = clamp(step.x_pos, VIEWPORT_MARGIN, window.innerWidth - tooltipRect.width - VIEWPORT_MARGIN)
-      y.value = clamp(step.y_pos, HEADER_HEIGHT, window.innerHeight - tooltipRect.height - VIEWPORT_MARGIN)
-      return
+    const el = contentRef.value
+    if (!el) { x.value = savedX; y.value = savedY; return }
+    const placed = Number.isFinite(step.x_pos) && Number.isFinite(step.y_pos)
+    const ref = cardReference(step)
+    const centred = !ref || isTakeaway.value || (step.position === 'center' && !!step.contents)   // over a dark or empty simulator
+    const obstacles = centred ? [] : contentObstacles(ref.avoidRect)
+    const place = (width, height, tallest) => {
+      const at = placed ? { left: step.x_pos, top: step.y_pos } : fixedPlace(step, width, height)
+        ?? (ref ? placeInEmptyZone(ref.refRect, width, height, ref.preferred, ref.avoidRect, obstacles, lastCard, tallest)
+                : { left: (window.innerWidth - width) / 2, top: (window.innerHeight - height) / 2 })
+      const left = clamp(at.left, VIEWPORT_MARGIN, window.innerWidth - width - VIEWPORT_MARGIN)
+      const top = clamp(at.top, HEADER_HEIGHT, window.innerHeight - height - VIEWPORT_MARGIN)
+      return { left, top, covered: coveredArea(mainOnes(obstacles), left, top, width, height), move: centred ? 0 : moveFrom(lastCard, left, top, width, height) }
     }
-
-    // "center": in the middle of the window; "bottom-center": at the bottom, centered ("xShift":
-    // a fraction of the width of the window to the right, e.g. 0.1)
-    if (step.position === 'center' || step.position === 'bottom-center') {
-      const shift = (Number(step.xShift) || 0) * window.innerWidth
-      x.value = clamp((window.innerWidth - tooltipRect.width) / 2 + shift, VIEWPORT_MARGIN, window.innerWidth - tooltipRect.width - VIEWPORT_MARGIN)
-      y.value = step.position === 'center'
-        ? clamp((window.innerHeight - tooltipRect.height) / 2, HEADER_HEIGHT, window.innerHeight - tooltipRect.height - VIEWPORT_MARGIN)
-        : Math.max(HEADER_HEIGHT, window.innerHeight - tooltipRect.height - VIEWPORT_MARGIN)
-      return
+    // the largest print that fits in the free space (the student's own size, and style "big": as they are)
+    let best = null
+    if (!isBig.value && !layout.w && !h) {
+      // (the width of the file, with the size of the text of the page: A-/A+)
+      const scale = textScale.value, free = (ref?.refRect.width ?? MAX_CARD_WIDTH * scale) - 2 * VIEWPORT_MARGIN
+      const maxWidth = Math.min(window.innerWidth - 2 * VIEWPORT_MARGIN, Math.max(w ?? 0, free))
+      const options = cardOptions(el, { width: w && w * scale, maxWidth, scale, cases: stepCases(step, el), place })
+      best = chooseFit(options,
+                       window.innerHeight * (centred ? 0.85 : 0.65), window.innerHeight - HEADER_HEIGHT - VIEWPORT_MARGIN)
+      cardFit.value = { zoom: best.zoom, width: best.width }
+      setCardSize(el, best.width, best.zoom)
     }
-    // "top-right": at the right of the simulator, at the top (in the Timeline, under the numbers of the cycles)
-    if (step.position === 'top-right') {
-      const main = document.querySelector('main.container')?.getBoundingClientRect()
-      const canvas = document.querySelector('#canvas-container')?.getBoundingClientRect()
-      x.value = clamp((canvas?.right ?? main?.right ?? window.innerWidth) - tooltipRect.width - VIEWPORT_MARGIN, VIEWPORT_MARGIN, window.innerWidth - tooltipRect.width - VIEWPORT_MARGIN)
-      y.value = clamp(canvas ? canvas.top + 40 : (main?.top ?? 0) + VIEWPORT_MARGIN, HEADER_HEIGHT, Math.max(HEADER_HEIGHT, window.innerHeight - tooltipRect.height - VIEWPORT_MARGIN))
-      return
-    }
-    // "bottom-left" / "bottom-right": at the bottom of the window, at the left / right side of the simulator
-    if (step.position === 'bottom-left' || step.position === 'bottom-right') {
-      const main = document.querySelector('main.container')?.getBoundingClientRect()
-      const left = step.position === 'bottom-left' ? (main?.left ?? 0) + VIEWPORT_MARGIN
-                                                   : (main?.right ?? window.innerWidth) - tooltipRect.width - VIEWPORT_MARGIN
-      x.value = clamp(left, VIEWPORT_MARGIN, window.innerWidth - tooltipRect.width - VIEWPORT_MARGIN)
-      y.value = Math.max(HEADER_HEIGHT, window.innerHeight - tooltipRect.height - VIEWPORT_MARGIN)
-      return
-    }
-
-    const place = cardReference(step)
-    if (place) {
-      const position = placeInEmptyZone(place.refRect, tooltipRect.width, tooltipRect.height, place.preferred, place.avoidRect)
-      x.value = position.left
-      y.value = position.top
-      return
-    }
-
-    x.value = clamp((window.innerWidth - tooltipRect.width) / 2, VIEWPORT_MARGIN, window.innerWidth - tooltipRect.width - VIEWPORT_MARGIN)
-    y.value = clamp((window.innerHeight - tooltipRect.height) / 2, HEADER_HEIGHT, window.innerHeight - tooltipRect.height - VIEWPORT_MARGIN)
+    const rect = el.getBoundingClientRect(), at = best ?? place(rect.width, rect.height)
+    tutorialOptions.windowWidth = rect.width
+    tutorialOptions.windowHeight = rect.height
+    x.value = at.left
+    y.value = at.top
   } finally {
     measuring.value = false
     nextTick(requestSideWidth)
@@ -1033,7 +1114,7 @@ function replaceIfCovering() {
   const obstacles = contentObstacles(place.avoidRect)
   const now = coveredArea(obstacles, r.left, r.top, r.width, r.height)
   if (now === 0) return
-  const best = placeInEmptyZone(place.refRect, r.width, r.height, place.preferred, place.avoidRect, obstacles)
+  const best = placeInEmptyZone(place.refRect, r.width, r.height, place.preferred, place.avoidRect, obstacles, r)
   if (best.covered < now * 0.8) { x.value = best.left; y.value = best.top }
 }
 function observeContent() {
@@ -1072,7 +1153,7 @@ function fitToContent() {
     const r = el.getBoundingClientRect(), t = place?.avoidRect
     const covers = t && r.left < t.right && r.right > t.left && r.top < t.bottom && r.bottom > t.top
     if (covers && !Number.isFinite(layout?.x) && !Number.isFinite(step.x_pos)) {
-      const best = placeInEmptyZone(place.refRect, r.width, r.height, place.preferred, place.avoidRect)
+      const best = placeInEmptyZone(place.refRect, r.width, r.height, place.preferred, place.avoidRect, undefined, r)
       x.value = best.left; y.value = best.top
     }
   })
@@ -1094,8 +1175,9 @@ const isBig = computed(() => currentStep.value?.style === 'big')
 // Style of the card: width and height only when the card fixes them. A key given as undefined
 // would be cleared by Vue at every redraw (e.g. while the card is moved), undoing a manual resize
 const tooltipStyle = computed(() => {
-  const style = { left: x.value + 'px', top: y.value + 'px' }
-  if (currentStep.value?.wWidth)  style.width  = `${currentStep.value.wWidth}px`
+  const style = { left: x.value + 'px', top: y.value + 'px', '--card-zoom': cardFit.value.zoom }
+  const width = cardFit.value.width ?? currentStep.value?.wWidth
+  if (width) style.width = `${width}px`
   if (currentStep.value?.wHeight) style.height = `${currentStep.value.wHeight}px`
   return style
 })
@@ -1119,7 +1201,7 @@ function cardPointerUp() {
   if (!step || !el || measuring.value) return
   const w = parseFloat(el.style.width), h = parseFloat(el.style.height)
   let changed = false
-  if (Number.isFinite(w) && w !== step.wWidth)  { step.wWidth = Math.round(w); changed = true }
+  if (Number.isFinite(w) && w !== (cardFit.value.width ?? step.wWidth)) { step.wWidth = Math.round(w); cardFit.value = { ...cardFit.value, width: null }; changed = true }
   if (Number.isFinite(h) && h !== step.wHeight) { step.wHeight = Math.round(h); changed = true }
   if (changed) rememberLayout()
 }
@@ -1141,7 +1223,7 @@ function rememberLayout() {
   if (Number.isFinite(step.x_pos) && Number.isFinite(step.y_pos)) { layout.x = step.x_pos; layout.y = step.y_pos }
   const authored = authoredSize.get(toRaw(step)) ?? {}
   const w = parseFloat(el.style.width), h = parseFloat(el.style.height)
-  if (Number.isFinite(w) && w !== authored.w) layout.w = Math.round(w)
+  if (Number.isFinite(w) && w !== authored.w && w !== cardFit.value.width) layout.w = Math.round(w)
   if (Number.isFinite(h) && h !== authored.h) layout.h = Math.round(h)
   if (Object.keys(layout).length) setTask(step.id, { layout })
 }
@@ -1271,9 +1353,7 @@ const choiceFinal = computed(() => !!currentStep.value?.choices?.some(c => c.rep
 const choiceMade = computed(() => !currentStep.value?.choices?.length || taskState.value.choice !== undefined)
 const chosenReply = computed(() => {
   const c = currentStep.value?.choices?.[taskState.value.choice]
-  if (!c?.reply) return ''
-  const html = rt(c.reply), mark = html.trim()[0]        // ✓ in green, ✗ in red
-  return mark === '✓' || mark === '✗' ? `<span class="${mark === '✓' ? 'reply-right' : 'reply-wrong'}">${html}</span>` : html
+  return c?.reply ? replyHtml(c.reply) : ''
 })
 async function choose(k) {
   const step = currentStep.value
@@ -1283,6 +1363,16 @@ async function choose(k) {
   choosing.value = true
   try { await runCardActions(c.actions) } finally { choosing.value = false }
   setTask(step.id, { choice: k })
+}
+
+// Back in a card whose prediction was made: its results are not there any more, and its text talks
+// about them. Its actions (e.g. the simulation) run again
+const choiceToRepeat = (step) => step.choices?.find((c, k) => c.reply && k === taskStates.value[step.id]?.choice)
+async function repeatChoice(step) {
+  const c = choiceToRepeat(step)
+  if (!c) return
+  choosing.value = true
+  try { await runCardActions(c.actions) } finally { choosing.value = false }
 }
 
 async function runShowMe() {
@@ -1351,21 +1441,28 @@ const questionPlaced = computed(() => Number.isFinite(questionLayout.value.x) &&
 // ("bottom-right": at the right, at the bottom of the window)
 const sideQuestion = computed(() => ['right', 'left', 'bottom-right'].includes(currentStep.value?.position))
 const questionStyle = computed(() => {
-  const step = currentStep.value, l = questionLayout.value
+  const step = currentStep.value, l = questionLayout.value, fit = questionFit.value
   // "wWidth": "rightPanel": as wide as the right panel (e.g. a long question that would need a scroll bar)
   const rightWidth = () => Math.max(440, (document.querySelector('#right-panel')?.getBoundingClientRect().width ?? 800) - 32)
-  const width = l.w ?? (step?.wWidth === 'rightPanel' ? rightWidth() : sideQuestion.value ? step?.wWidth ?? 440 : 800)
-  const style = { width: `${width}px` }
+  const width = l.w ?? fit?.width ?? (step?.wWidth === 'rightPanel' ? rightWidth() : sideQuestion.value ? step?.wWidth ?? 440 : 800)
+  const style = { width: `${width}px`, '--card-zoom': fit?.zoom ?? 1 }
   if (l.h) style.height = `${l.h}px`
   // "wTop": a question at the right starts that many pixels lower (e.g. to leave Run Simulation free)
   if (sideQuestion.value && step?.wTop) style.marginTop = `${step.wTop}px`
   if (questionPlaced.value) {
     Object.assign(style, { position: 'fixed', left: `${l.x}px`, top: `${l.y}px`, margin: 0,
                            maxHeight: `calc(100vh - ${l.y + VIEWPORT_MARGIN}px)` })
+  } else if (Number.isFinite(fit?.left)) {
+    Object.assign(style, { position: 'fixed', left: `${fit.left}px`, top: `${fit.top}px`, margin: 0,
+                           maxHeight: `calc(100vh - ${HEADER_HEIGHT + VIEWPORT_MARGIN}px)` })
   }
   return style
 })
 
+// The print, the width and the place of a question (src/cardFit.js), once the simulator is ready and its guide
+// is over. With "position": "right", the place that covers the least, near the card before; the others, at their side
+const questionReady = ref(false)
+const questionFit = ref(null)           // { zoom, width, left, top }; null: not measured yet (it is not shown)
 function saveQuestionLayout() {
   const step = currentStep.value
   if (!step || !isQuestionStep.value) return
@@ -1414,6 +1511,11 @@ let questionSaveTimer = null
 useResizeObserver(questionPanelRef, () => {
   const el = questionPanelRef.value
   if (!el) return
+  if (!questionFit.value) return
+  // it grows with the feedback of the answers: it goes up to stay inside the window
+  const fit = questionFit.value, r = el.getBoundingClientRect()
+  if (!questionPlaced.value && Number.isFinite(fit.top) && r.bottom > window.innerHeight - VIEWPORT_MARGIN && fit.top > HEADER_HEIGHT)
+    questionFit.value = { ...fit, top: Math.max(HEADER_HEIGHT, window.innerHeight - VIEWPORT_MARGIN - r.height) }
   const bound = questionStyle.value, changed = {}
   if (el.style.width && el.style.width !== bound.width) changed.w = parseFloat(el.style.width)
   if (el.style.height && el.style.height !== (bound.height ?? '')) changed.h = parseFloat(el.style.height)
@@ -1741,6 +1843,10 @@ const doneGuideReady = computed(() => {
 })
 const doneGuideDue = computed(() => doneGuideReady.value || simulationAwaited.value)
 watch(doneGuideReady, (ready) => { if (ready) { awaitSimulation(false); guideFrom.value = 0; guiding.value = 'doneGuide' } })
+// a question with a guide not seen yet (not in the replay of a record: nobody would click on it)
+const questionGuideDue = computed(() => isQuestionStep.value && !!currentStep.value?.guide && !taskState.value.guideDone && !simState.lesson?.replay)
+// the button that shows it again ("again" of the guide: another text, e.g. for an animation)
+const guideAgainLabel = computed(() => currentStep.value?.guide?.again ? `🔁 ${rt(currentStep.value.guide.again)}` : `👁 ${t('See the explanation again')}`)
 function startGuide(from = 0) { guideFrom.value = from; guiding.value = 'guide' }
 
 // A card of style "guide": after the stops of its guide, its own stop, with its text, choices and buttons
@@ -1776,6 +1882,8 @@ function guideBack() {
 }
 async function guideAgain() {
   const step = currentStep.value
+  // (it starts from the program, N... of the card, and not from the ones of its last results)
+  if (step.guide && !asGuide.value) { await runCardActions(step.actions); if (currentStep.value !== step) return }
   // (the results of a prediction are simulated again: coming back to the card, they are not there)
   const chosen = asGuide.value && step.doneGuide ? step.choices?.[taskState.value.choice] : null
   if (chosen) { await runCardActions(chosen.actions); if (currentStep.value !== step) return }
@@ -1787,13 +1895,67 @@ function endGuide() {
   if (!step || !which) return
   const last = step[which].stops.at(-1)
   if (which === 'guide' && last.click && step.doneGuide) awaitSimulation(true)
+  rememberPlace()
   guiding.value = null
   guideFrom.value = 0
   setTask(step.id, { [`${which}Done`]: true })
   if (last.next && successorSteps.value.length && canProceed.value) nextStep(successorSteps.value[0].id)
+  else if (which === 'guide' && !asGuide.value && step.guide.end && !choiceToRepeat(step)) {     // (the guide has changed what the card must not cover)
+    placing.value = true
+    highlightCurrent().finally(() => { if (currentStep.value === step) placing.value = false })
+  }
+  else if (which === 'guide' && !asGuide.value && choiceToRepeat(step)) {       // (the explanation, seen again)
+    placing.value = true
+    repeatChoice(step).then(async () => { if (currentStep.value === step) await highlightCurrent() })
+      .finally(() => { if (currentStep.value === step) placing.value = false })
+  }
 }
+// (what an animation of the timeline hides or draws is only for its card)
+watch(currentStep, () => {
+  // eslint-disable-next-line no-unused-vars
+  const { reveal, brace, now, ...rest } = simState.timelineLesson ?? {}
+  if (reveal || brace) simState.timelineLesson = rest
+}, { flush: 'sync' })
 watch([currentStep, isActive], () => { guiding.value = null; guideFrom.value = 0; awaitSimulation(false) })
+// A question is measured and placed when it is going to be shown
+const questionShown = computed(() => isQuestionStep.value && isActive.value && questionReady.value && !guiding.value && !questionGuideDue.value)
+watch(questionShown, (shown) => { if (shown && !questionFit.value) fitQuestion() }, { flush: 'post' })
+// another size of the window, or of the text (A-/A+): the card is fitted again
+let refitTimer = null
+function refitCard() {
+  clearTimeout(refitTimer)
+  refitTimer = setTimeout(() => { if (questionShown.value && questionFit.value) fitQuestion() }, 200)
+}
+window.addEventListener('resize', refitCard)
+onUnmounted(() => { clearTimeout(refitTimer); window.removeEventListener('resize', refitCard) })
+watch(textScale, () => { if (isQuestionStep.value) refitCard(); else if (isActive.value && currentStep.value) nextTick(positionCurrentTooltip) })
+async function fitQuestion() {
+  const step = currentStep.value
+  await nextTick()
+  const el = questionPanelRef.value
+  if (!el || currentStep.value !== step) return
+  const l = questionLayout.value, panel = document.querySelector('#right-panel')?.getBoundingClientRect()
+  if (l.w || l.h || questionPlaced.value || step.wWidth === 'rightPanel' || !panel?.width) { questionFit.value = { zoom: 1 }; return }
+  const free = step.position === 'right' && !step.wTop
+  const obstacles = sideQuestion.value ? contentObstacles(null) : []
+  const place = (width, height, tallest) => {
+    if (free) {
+      const { left, top } = placeInEmptyZone(panel, width, height, 'inside-right', null, obstacles, lastCard, tallest)
+      return { left, top, covered: coveredArea(mainOnes(obstacles), left, top, width, height), move: moveFrom(lastCard, left, top, width, height) }
+    }
+    const r = el.getBoundingClientRect()
+    return { covered: coveredArea(obstacles, r.left, r.top, r.width, r.height) }
+  }
+  const scale = textScale.value, widen = free || !sideQuestion.value
+  const width = (sideQuestion.value ? step.wWidth ?? 440 : 800) * (widen ? scale : 1)
+  const options = cardOptions(el, { width, maxWidth: Math.max(width, panel.width - 2 * VIEWPORT_MARGIN), widen, scale, cases: questionCases(step, el), place })
+  const { zoom, width: w, left, top } = chooseFit(options, window.innerHeight * 0.65, window.innerHeight - (sideQuestion.value && !free ? 112 : HEADER_HEIGHT + VIEWPORT_MARGIN))
+  questionFit.value = { zoom, width: w, left, top }
+  // (Vue writes only what changes: the last size measured is not the one chosen)
+  setCardSize(el, w, zoom)
+}
 watch([currentStep, isActive], () => { cardReady.value = false }, { flush: 'sync' })
+watch(currentStep, () => { rememberPlace(); questionReady.value = false; questionFit.value = null }, { flush: 'sync' })
 
 // STOP AT AN ACCESS of the Cache panel: "cacheStop": { "step": N, "selector": "...", "title", "text" }.
 // When the student reaches the access N (or passes it: the panel goes back to N), the elements of
@@ -1972,8 +2134,14 @@ const showCurrentStep = async () => {
     clearHighlights()
     highlightElement.value = null
     stepSimulationStart = simulationCount.value
-    await runCardActions(currentStep.value.actions)
+    const question = currentStep.value
+    // (the question comes at its place when the simulator is ready, and not later than some seconds)
+    const late = setTimeout(() => { if (currentStep.value === question) questionReady.value = true }, 4000)
+    try { await runCardActions(question.actions) } finally { clearTimeout(late) }
+    if (currentStep.value !== question) return
+    questionReady.value = true
     recordView()
+    if (questionGuideDue.value && isActive.value) startGuide()
     return
   }
 
@@ -1996,7 +2164,13 @@ const showCurrentStep = async () => {
     if (currentStep.value !== step) return       // the student moved on meanwhile
     // (a guide that is not shown, e.g. coming back to the card: the simulator, as the guide leaves it)
     if (step.guide?.end && (taskStates.value[step.id]?.guideDone || simState.lesson?.replay)) {
-      await runCardActions(step.guide.end)
+      choosing.value = true     // its simulation is not blocked by a pending choice
+      try { await runCardActions(step.guide.end) } finally { choosing.value = false }
+      if (currentStep.value !== step) return
+    }
+    if (choiceToRepeat(step)) {
+      placing.value = true
+      await repeatChoice(step)
       if (currentStep.value !== step) return
     }
     await highlightCurrent()
@@ -2816,10 +2990,12 @@ const handleClickOutside = (e) => {
 // ============================================================================
 
 // The Run Simulation button is blocked while a prediction card waits for its prediction (also a
-// prediction with one click: choices with replies, whose actions simulate: flush sync)
+// prediction with one click: choices with replies, whose actions simulate: flush sync; and the
+// numbers of a question with predictOnly). Not during the guide of the card: its stops can simulate
 watch(() => !isActive.value ? ''
     : currentStep.value?.type === 'predict' && !taskState.value.result && !(validationMet.value && taskState.value.prediction !== undefined) ? 'save'
-    : choiceFinal.value && !choiceMade.value && !choosing.value ? 'choose' : '',
+    : isQuestionStep.value && currentStep.value?.predictOnly && !questionAnswered.value ? 'save'
+    : choiceFinal.value && !choiceMade.value && !choosing.value && guidePhase.value !== 'guide' ? 'choose' : '',
   (blocked) => { simState.simulationBlocked = blocked === 'save' ? t('First save your prediction (tutorial card)')
                                             : blocked === 'choose' ? t('First choose your prediction (tutorial card)') : '' },
   { immediate: true, flush: 'sync' })
@@ -2855,7 +3031,7 @@ onUnmounted(() => {
     transition: filter 0.3s, opacity 0.3s;
   }
   /* a demo of a card: the large cursor (it glides), its caption, a shield and Stop */
-  .card-demo { display: block; margin: 0.5em 0 0.2em; border: 1.5px solid #6a1b9a; background: #f6effa; color: #6a1b9a; font-weight: 600; }
+  .card-demo { display: block; width: fit-content; margin: 0.5em auto 1em; border: 1.5px solid #6a1b9a; background: #f6effa; color: #6a1b9a; font-weight: 600; }
   .demo-mark { outline: 3px solid #f57c00 !important; outline-offset: 3px; border-radius: 4px; background-color: #fff3c4 !important;
                animation: demo-mark 1s ease-in-out infinite; position: relative; z-index: 5; }
   @keyframes demo-mark { 0%, 100% { box-shadow: 0 0 0 0 rgba(245, 124, 0, 0.55); } 50% { box-shadow: 0 0 0 10px rgba(245, 124, 0, 0); } }
@@ -2889,6 +3065,11 @@ onUnmounted(() => {
 
   /* description of a card (HTML): paragraphs <p> are separated by a small space */
   .step-description         { margin: 0.2em 0 1em; color: #666; line-height: 1.5; }
+  /* the print of the cards, chosen by the free space (src/cardFit.js) */
+  .tutorial-tooltip > .tutorial-header, .tutorial-tooltip > .tutorial-content,
+  .question-panel > .question-header, .question-panel > .question-body, .question-panel > .question-actions { zoom: var(--card-zoom, 1); }
+  .card-one-line * { white-space: nowrap !important; }
+  .question-panel.question-measuring { visibility: hidden; animation: none; }
   .step-description pre     { margin: 0.3em 0 0.6em; padding: 6px 10px; background: #f6f8fa; border-radius: 4px; color: #333; font-size: 0.9em; line-height: 1.35; }
   .step-description p       { margin: 0 0 7.5px; }
   .step-description p:last-child { margin-bottom: 0; }
@@ -2972,7 +3153,8 @@ onUnmounted(() => {
   .card-contents .done .card-part-mark { background: #2e7d32; }
   .card-part-time { font-weight: 400; color: #78909c; }
   .card-contents-end { align-self: flex-end; }
-  .card-choices { display: flex; flex-wrap: wrap; gap: 8px; margin: 0.2em 0 0.8em; }
+  /* the buttons of a card are centred, and the ones of another action (see again / answer) are apart */
+  .card-choices { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 1.3em 0 1.4em; }
   .help-box { margin: 10px 0 4px; padding: 8px 10px; border: 1px dashed #c9a227; border-radius: 8px; background: #fffbea; }
   .help-buttons { display: flex; flex-wrap: wrap; gap: 6px; }
   .help-btn { border: 1px solid #c9a227; background: #fff; color: #7a5b00; padding: 3px 10px; }
@@ -2982,12 +3164,18 @@ onUnmounted(() => {
   .card-choice.chosen { background: #1a4fb3; color: #fff; border-color: #1a4fb3; }
   .card-choice:disabled:not(.chosen) { opacity: 0.55; cursor: default; }
   .card-choice.chosen:disabled { opacity: 1; cursor: default; }
-  .step-choice-reply { align-self: center; margin-left: 0.4em; font-weight: 600; color: #1a4fb3; }
-  .tutorial-tooltip.card-big .step-choice-reply { font-size: clamp(1rem, 2.4vh, 1.35rem); }
+  .step-choice-reply { flex: 0 0 100%; text-align: center; font-size: 1.45rem; line-height: 1.3; font-weight: 700; color: #1a4fb3; }
+  /* a point that starts with its own letter: (A), (B) */
+  .step-description .card-point { padding-left: 1.9em; text-indent: -1.9em; }
+  /* a discreet note */
+  .question-text .card-note, .step-description .card-note { margin: 0.5em 0 0; color: #777; font-size: 0.86em; font-weight: 400; line-height: 1.4; }
+  /* an important sentence of a card */
+  .card-key { margin: 0.7em 0 !important; padding: 0.5em 0.9em; border-left: 5px solid #f9a825; border-radius: 6px; background: #fff3c4; color: #333; font-size: 1.12em; font-weight: 600; }
+  .tutorial-tooltip.card-big .step-choice-reply { font-size: clamp(1.2rem, 3vh, 1.7rem); }
   /* style "big": large print and little text */
   .tutorial-tooltip.card-big .tutorial-header h3 { font-size: clamp(1.05rem, 3.4vh, 1.75rem); }
   .tutorial-tooltip.card-big .step-description { font-size: clamp(0.95rem, 2.6vh, 1.5rem); line-height: 1.4; color: #333; }
-  .tutorial-tooltip.card-big .step-description p { font-size: inherit; line-height: inherit; color: inherit; }
+  .tutorial-tooltip.card-big .step-description p, .tutorial-tooltip.card-big .tutorial-content .step-description li { font-size: inherit; line-height: inherit; color: inherit; }
   .tutorial-tooltip.card-big .card-choice { font-size: clamp(0.95rem, 2.4vh, 1.35rem); padding: 0.3em 0.9em; }
   .tutorial-tooltip.card-big .card-demo { font-size: clamp(0.95rem, 2.1vh, 1.2rem); }
   .tutorial-tooltip.card-big .tutorial-actions .tutorial-btn { font-size: clamp(0.95rem, 2vh, 1.15rem); }
@@ -3130,6 +3318,9 @@ onUnmounted(() => {
     font-size:   1rem;
   }
 
+  /* the points of a list, in the same print as the paragraphs */
+  .tutorial-tooltip:not(.card-takeaway) .tutorial-content .step-description li { color: #666; line-height: 1.5; font-size: 1rem; }
+
   .tutorial-content :deep(code) {
     background:    #f4f4f4;
     padding:       2px 4px;
@@ -3141,6 +3332,7 @@ onUnmounted(() => {
   .tutorial-actions {
     gap:     10px;
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
   }

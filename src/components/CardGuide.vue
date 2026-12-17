@@ -9,6 +9,12 @@
   //  - with "click": true: the student clicks the target itself, and the click is passed to it.
   //  - with "press": [actions]: nothing to do for the student: a large cursor goes to the target and presses
   //    it (the actions run then, e.g. runSimulation), and the guide goes on by itself. Skip: without waiting.
+  //    Over a list (select) and with selectProgram:X or selectProcessor:X, the list opens and X is chosen in it.
+  //  - with "point": true: the cursor points at the first target and stays there, as the mouse of the student
+  //    would do (e.g. a line of the C code marks its instructions).
+  //  - with "play": { "from": 7, "to": 13, "ms": 350 }: the timeline shows its letters cycle by cycle, and the
+  //    guide goes on by itself. An element of the text with data-from="8" appears in cycle 8 (there is
+  //    more time then to read it: "read" ms). "hold": ms before going on (also alone, without "play").
   // "actions" of a stop run when it is shown. While they play the accesses of the Cache panel
   // (cacheTrace:play), the button is Skip: the student can go on at any moment.
   // A card with "style": "guide" is shown here too, after its stops: its own stop (phase "card"), with the
@@ -100,6 +106,41 @@
   let busy = false, closed = false
   // The cursor of a stop with "press" (null: not shown)
   const cursor = ref(null)       // { x, y, down }
+  // The options of a list (the browser does not let a page open a real one): { x, y, w, options, now }
+  const menu = ref(null)
+  let pointed = null             // the element under the cursor of a stop with "point"
+  function pointAt(el) {
+    pointed?.dispatchEvent(new MouseEvent('mouseleave'))
+    pointed = el
+    pointed?.dispatchEvent(new MouseEvent('mouseenter'))
+  }
+  const centre = (el) => { const r = el?.getBoundingClientRect(); return r && { x: r.left + r.width / 2, y: r.top + r.height / 2 } }
+  async function pointTarget() {
+    const now = visit, el = visible(targets.value[0])[0]
+    if (!el) return
+    cursor.value = { x: size.value.w / 2, y: size.value.h * 0.7, down: false }
+    await new Promise(r => setTimeout(r, 400))
+    if (closed || now !== visit) return
+    const r = el.getBoundingClientRect()
+    cursor.value = { x: r.left + Math.min(r.width * 0.75, 330), y: r.top + r.height / 2, down: false }
+    await new Promise(r => setTimeout(r, 900))
+    if (!closed && now === visit) pointAt(el)
+  }
+  // opens the list and takes the cursor to the option chosen
+  async function openMenu(el, value, current) {
+    const r = el.getBoundingClientRect()
+    menu.value = { x: r.left, y: r.bottom, w: r.width, options: [...el.options].map(o => o.text), now: el.selectedIndex }
+    await pause(700)
+    const n = [...el.options].findIndex(o => o.value === value || o.text === value)
+    if (!current() || n < 0) return
+    await nextTick()
+    cursor.value = { ...(centre(rootEl.value?.querySelectorAll('.guide-menu > div')[n]) ?? cursor.value), down: false }
+    await pause(900)
+    if (!current()) return
+    menu.value = { ...menu.value, now: n }
+    cursor.value = { ...cursor.value, down: true }
+    await pause(450)
+  }
   let hurry = false, visit = 0
   async function pause(ms) {
     for (const end = performance.now() + ms; performance.now() < end && !hurry && !closed;) await new Promise(r => setTimeout(r, 40))
@@ -107,7 +148,7 @@
   async function pressTarget(actions) {
     const now = visit, current = () => !closed && now === visit
     hurry = false
-    const at = () => { const r = visible(targets.value[0])[0]?.getBoundingClientRect(); return r && { x: r.left + r.width / 2, y: r.top + r.height / 2 } }
+    const at = () => centre(visible(targets.value[0])[0])
     cursor.value = { x: size.value.w / 2, y: size.value.h * 0.7, down: false }
     await pause(700)
     if (!current()) return
@@ -117,8 +158,33 @@
     cursor.value = { ...(at() ?? cursor.value), down: true }
     await pause(350)
     if (!current()) return
+    const el = visible(targets.value[0])[0], option = actions.map(a => /^select(?:Program|Processor):(.+)$/.exec(a)?.[1]).find(Boolean)
+    if (el?.tagName === 'SELECT' && option && !hurry) await openMenu(el, option, current)
+    if (!current()) return
     busy = true
-    try { await props.run(actions) } finally { busy = false; cursor.value = null }
+    try { await props.run(actions) } finally { busy = false; cursor.value = null; menu.value = null }
+    if (!current()) return
+    if (k.value + 1 < list.value.length) show(k.value + 1)
+    else emit('done')
+  }
+  // the letters of the timeline, cycle by cycle (simState.timelineLesson.reveal)
+  const auto = computed(() => !!(stop.value.press || stop.value.play || stop.value.hold))
+  const timed = () => [...(boxEl.value?.querySelectorAll('[data-from]') ?? [])]
+  const upTo = (cycle) => {
+    simState.timelineLesson = { ...(simState.timelineLesson ?? {}), reveal: cycle, now: cycle }
+    for (const e of timed()) e.style.visibility = Number(e.dataset.from) <= cycle ? '' : 'hidden'
+  }
+  async function playStop({ play, hold = 800 }) {
+    const now = visit, current = () => !closed && now === visit
+    hurry = false
+    if (play) {
+      for (let cycle = play.from; cycle <= play.to; cycle++) {
+        upTo(cycle)
+        await pause((play.ms ?? 350) + (timed().some(e => Number(e.dataset.from) === cycle) ? play.read ?? 800 : 0))
+        if (!current()) return
+      }
+    }
+    await pause(hold)
     if (!current()) return
     if (k.value + 1 < list.value.length) show(k.value + 1)
     else emit('done')
@@ -128,6 +194,8 @@
     busy = true
     visit++
     cursor.value = null
+    menu.value = null
+    pointAt(null)
     const stops = props.stops
     try { if (stops[n].actions) await props.run(stops[n].actions) } finally { busy = false }
     if (closed) return
@@ -136,6 +204,7 @@
     k.value = n
     picked.value = null
     await nextTick()
+    if (stop.value.play) upTo(stop.value.play.from)
     for (const s of targets.value) {          // the whole target in view: its end, and then its start
       const els = visible(s)
       for (const el of [els.at(-1), els[0]]) el?.scrollIntoView({ block: 'nearest' })
@@ -147,11 +216,13 @@
     const main = rootEl.value?.querySelector(waiting.value ? '.guide-pick' : onCard.value ? '.guide-next:not(:disabled)' : '#guide-next')
     ;(main ?? boxEl.value)?.focus({ preventScroll: true })
     if (stop.value.press) pressTarget(stop.value.press)
+    else if (stop.value.play || stop.value.hold) playStop(stop.value)
+    else if (stop.value.point) pointTarget()
   }
   watch(() => props.phase, () => show(props.from))
   function next() {
     if (waiting.value) return
-    if (stop.value.press) { hurry = true; return }
+    if (auto.value) { hurry = true; return }
     if (k.value + 1 < list.value.length) show(k.value + 1)
     else emit('done')
   }
@@ -202,7 +273,7 @@
     opening = setTimeout(() => { started.value = true }, 80)
     await show(props.from)
   })
-  onUnmounted(() => { closed = true; window.removeEventListener('keydown', keys, true); clearInterval(timer); clearTimeout(opening) })
+  onUnmounted(() => { closed = true; pointAt(null); window.removeEventListener('keydown', keys, true); clearInterval(timer); clearTimeout(opening) })
   watch([k, list], ([n]) => { if (!onCard.value) emit('event', { stop: n }) }, { immediate: true })
 </script>
 
@@ -231,6 +302,9 @@
             :class="{ right: picked?.index === i && picked.right, wrong: picked?.index === i && !picked.right }"
             :disabled="!!picked?.right"
             :style="{ left: `${p.x}px`, top: `${p.y}px`, width: `${p.w}px`, height: `${p.h}px` }" @click="choose(i)"></button>
+    <div v-if="menu" class="guide-menu" :style="{ left: `${menu.x}px`, top: `${menu.y}px`, minWidth: `${menu.w}px` }" aria-hidden="true">
+      <div v-for="(o, i) in menu.options" :key="i" :class="{ now: i === menu.now }">{{ o }}</div>
+    </div>
     <div v-if="cursor" class="guide-cursor" id="guide-cursor" :class="{ down: cursor.down }" :style="{ left: `${cursor.x}px`, top: `${cursor.y}px` }">
       <span class="guide-ripple"></span>
       <svg viewBox="0 0 32 32" width="46" height="46"><path d="M5 2 L5 26 L11 20 L15 29 L19 27 L15 18 L23 18 Z" fill="#fff" stroke="#1a1a1a" stroke-width="2" stroke-linejoin="round"/></svg>
@@ -250,7 +324,7 @@
         <button v-if="back" class="guide-back" :id="onCard ? 'tutorial-previous' : 'guide-previous'" :data-track="onCard ? 'tutorial-previous' : 'guide-previous'" @click="previous">{{ t('Previous') }}</button>
         <span class="guide-count">{{ total > 1 && (!onCard || phase === 'card') ? `${onCard ? total : k + 1} / ${total}` : '' }}</span>
         <slot v-if="onCard" name="buttons"></slot>
-        <button v-else-if="!waiting" class="guide-next" id="guide-next" data-track="guide-next" @click="next">{{ playing || stop.press ? t('Skip') + ' ⏭' : stop.next ? t('Continue') + ' ▶' : t('Understood') }}</button>
+        <button v-else-if="!waiting" class="guide-next" id="guide-next" data-track="guide-next" @click="next">{{ playing || auto ? t('Skip') + ' ⏭' : stop.next ? t('Continue') + ' ▶' : t('Understood') }}</button>
       </div>
     </div>
   </div>
@@ -269,6 +343,9 @@
   .guide-ripple { position: absolute; left: -24px; top: -24px; width: 48px; height: 48px; border-radius: 50%; border: 4px solid #ff9800; box-sizing: border-box; opacity: 0; }
   .guide-cursor.down .guide-ripple { animation: guide-ripple 0.5s ease-out; }
   @keyframes guide-ripple { from { opacity: 1; transform: scale(0.3); } to { opacity: 0; transform: scale(1.7); } }
+  .guide-menu { position: fixed; box-sizing: border-box; background: white; color: #222; border: 1px solid #555; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4); font-size: 1rem; }
+  .guide-menu > div { padding: 3px 8px; }
+  .guide-menu > .now { background: #1a4fb3; color: white; }
   .guide-pick {
     position: fixed; padding: 0; margin: 0; background: transparent; border: 2px solid transparent;
     border-radius: 4px; cursor: pointer; box-sizing: border-box;
@@ -299,7 +376,7 @@
   .guide-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; min-height: 2.2em; }
   .guide-count { flex: 1 1 auto; color: #666; font-size: 0.9rem; }
   /* the choices and the buttons of a card (they come in the slots) */
-  .guide-box :deep(.guide-choices) { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0 4px; }
+  .guide-box :deep(.guide-choices) { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 16px 0 8px; }
   .guide-box :deep(.guide-choice) {
     flex: 1 1 0; padding: 10px 14px; font-size: 1.25rem; font-weight: 600; white-space: nowrap; cursor: pointer;
     border: 2px solid #1a4fb3; border-radius: 6px; background: #f4f8ff; color: #1a4fb3;
@@ -310,8 +387,9 @@
   .guide-box :deep(.guide-choice:disabled:not(.chosen)) { opacity: 0.5; }
   .guide-box :deep(.guide-choice:focus-visible) { outline: 3px solid #ff9800; outline-offset: 2px; }
   .guide-box :deep(.guide-done) { margin-top: 10px; }
+  .guide-box :deep(#tutorial-choice-reply) { display: block; text-align: center; font-size: 1.3em; }
   .guide-box :deep(ul) { margin: 0 0 8px; padding-left: 1.2em; }
-  .guide-box :deep(.guide-again) { background: none; border: none; padding: 4px 0; font-size: 1.05rem; color: #1a4fb3; cursor: pointer; text-decoration: underline; }
+  .guide-box :deep(.guide-again) { display: block; margin: 10px auto 0; background: none; border: none; padding: 4px 0; font-size: 1.05rem; color: #1a4fb3; cursor: pointer; text-decoration: underline; }
   .guide-back {
     background: white; color: #1a4fb3; border: 1.5px solid #9db8e8; border-radius: 6px; padding: 7px 14px; font-size: 1.1rem; cursor: pointer;
   }

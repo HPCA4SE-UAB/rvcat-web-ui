@@ -59,6 +59,8 @@ export function guideErrors(guide, name = 'guide') {
     if (s.next && i < stops.length - 1) errors.push(w + '"next" goes on to the next card: only in the last stop')
     if (s.press && (s.pick || s.click)) errors.push(w + '"press" goes on by itself: without "pick" or "click"')
     if (s.press && !(Array.isArray(s.press) && s.press.length)) errors.push(w + '"press" needs a list of actions, e.g. ["runSimulation"]')
+    if ((s.play || s.hold) && (s.pick || s.click || s.press)) errors.push(w + '"play" and "hold" go on by themselves: without "pick", "click" or "press"')
+    if (s.play && !(Number.isInteger(s.play.from) && s.play.to >= s.play.from)) errors.push(w + '"play" needs "from" and "to" (cycles of the timeline)')
     if (!s.pick) return
     if (!s.pick.options) errors.push(w + '"pick" needs "options" (a selector)')
     if (!s.pick.question) errors.push(w + '"pick" needs "question"')

@@ -142,6 +142,40 @@ Parts 2 and 3 of L4 and the older lessons do not follow all of them yet; part 1 
    times more), or none. Wrong options should come from typical errors, and their explanations should
    give a clue, not the answer.
 
+6. **Every piece of information has a use.** For each sentence, name the card where the student uses it
+   (this one or one of the next few). If there is none, remove it or move it to an optional card. If it
+   is the answer of a later question, remove it: the student must find it. Keep the table *what is
+   told, when, and why* in the strategy (example: `docs/lessons/L0A-strategy.md`). Cards copied from an
+   older lesson are the first ones to check.
+
+7. **Little to read before thinking.** Before an action that makes the student think for an open time (a
+   question, a prediction), the card has about **10 to 25 words** (answers and tables apart). More words
+   break the flow, and usually mean that something had to be explained before and in another way: in
+   the stops of a `guide`, or in an earlier card. What is shown does not need to be said: an animation
+   chooses the program in its list (`press`) and points at a line of the C code (`point`), instead of a
+   sentence that asks the student to do it. The text after the answer is short too.
+8. **The text looks tidy.** In a list, all the points take the same number of lines, one or two: choose the
+   width of the card (`wWidth`) and break the line between two ideas (`<br>`), not in the middle of one.
+   A card that asks for a simulation never covers its results: check it on the screen also after the
+   answer, when the card has grown.
+   RVCAT chooses the largest print that fits in the browser window, widens the card so that each sentence
+   takes one line, or else two, and places it near the card before. It counts all that the card may show:
+   every explanation, the hint and the help. So one long explanation, even of a wrong answer, makes the
+   print of the whole card smaller. Help it: few words, sentences and explanations under about 85
+   characters, 4 answers better than 6, and a fixed side (`left`, `bottom-right`, `center`) only when the
+   card must leave something free.
+9. **The buttons say what they do by their place.** RVCAT applies this to every card; do not work against
+   it with your own HTML. The buttons inside a card are centred. Two different actions, such as seeing the
+   explanation again and answering, are clearly apart, or they look like one group. The reply to a
+   prediction (`reply`: "✗ Surprise!", "✓ Right!") appears in its own line under the buttons, centred and
+   large, where the student expects it: keep it to two or three words, and explain in `doneDescription`.
+   For the one sentence of a card that must not be missed, use `<p class="card-key">…</p>` (a coloured
+   band, in larger print), once at most. Points of a list are paragraphs of the same size as the rest,
+   without bullets: `<p class="card-point"><b>(A)</b> …</p>`. A detail that only some students will ask
+   about goes in `<p class="card-note">…</p>` (small and grey).
+10. **Precise quantities.** Say "N = 500", not "500 elements" (of which vector?); "4 cycles per
+   operation", not "4"; "11 instructions inside the loop", not "11 instructions".
+
 These rules are about each card. The order of the cards comes from the strategy of the lesson
 ([strategy.md](strategy.md)), and above all from its fourth question: how does the student become aware
 of having learned it?
@@ -220,7 +254,7 @@ A good sequence: model (program, rule) -> question that applies it to a small ca
   translate with the terms of `docs/i18n/glossary.md` (ROB, dispatch, fill buffer... are kept in
   English; *latencia*, *puerto de ejecución*, *fallo*... are translated). Spanish and Catalan use
   the decimal comma in prose (2,01) and the dot in fields of numbers.
-- HTML in descriptions: `<p>`, `<b>`, `<ul><li>`, `<sup>`; short sentences, present tense,
+- HTML in descriptions: `<p>` (also with the classes of rule 9), `<b>`, `<sup>`; short sentences, present tense,
   second person ("Look at…", "Find…"). Say "the program V1", "the Processor panel", and the exact
   names of buttons (**Run Simulation**).
 - Each idea: ask (question or prediction) → simulate → explain with the numbers (rules of §3). Every question

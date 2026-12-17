@@ -16,7 +16,7 @@ export const TUTORIAL_ACTIONS = [
   ['openGraph',                'open the dependence graph window'],
   ['graphOption:KEY=VALUE',    'option of the dependence graph: iters=1..7, nonCyclic, latencies, text (whole instruction text), inputs (constants and inputs) = on|off'],
   ['closeGraph',               'close the dependence graph window'],
-  ['timeline:critical=on|off', 'what the timeline shows in the lesson: critical, ports, cache, cacheRows (unfold the cache lines) (on/off), cycles=NUMBER (only the first cycles; all: every cycle), or width=FRACTION (the timeline ends at that fraction of the window width); view=compact|critical|detailed (the view of the timeline; critical: compact, only the critical path); details=on|off (the panel of details)'],
+  ['timeline:critical=on|off', 'what the timeline shows in the lesson: critical, ports, cache, portRows (unfold the rows of the ports), cacheRows (unfold the cache lines) (on/off), cycles=NUMBER (only the first cycles; all: every cycle), or width=FRACTION (the timeline ends at that fraction of the window width), fill=on (large cells: the cycles of cycles=NUMBER fill the width), reveal=NUMBER (only the letters up to that cycle; off: all) and brace=7-35 (a brace under those cycles), both only for their card; view=compact|critical|detailed (the view of the timeline; critical: compact, only the critical path); details=on|off (the panel of details)'],
   ['expandPorts',              '(no effect: the diagram of the processor always shows the operation types of the ports)'],
   ['collapsePorts',            '(no effect: the diagram of the processor always shows the operation types of the ports)'],
   ['setLatency:TYPE.OPER=N',   'change a latency of the current processor (all ports)'],
@@ -59,6 +59,11 @@ export const isKnownAction = (text) => {
   const a = parseAction(text)
   return !!a && TUTORIAL_ACTIONS.some(([pattern]) => pattern.split(':')[0] === a.type)
 }
+
+// an option of the timeline of a lesson (simState.timelineLesson): timeline:cycles=30, timeline:critical=off...
+const isTimelineOption = (a) => a?.type === 'timeline' && !['view', 'details'].includes(a.key)
+const timelineValue = (a) => a.key === 'cycles' || a.key === 'width' || a.key === 'reveal' ? Number(a.value) || null
+  : a.key === 'brace' ? (a.value === 'off' ? null : a.value) : a.value !== 'off'
 
 const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms))
 
@@ -171,6 +176,7 @@ export function createActionRunner(ctx) {
     },
     async timeline(a) {
       // the timeline has no buttons: the lesson sets what it shows (simState.timelineLesson)
+      if (isTimelineOption(a) && simState.timelineLesson?.[a.key] === timelineValue(a) && $('#canvas-container')) return
       if (!$('#canvas-container')) await switchPanel('timelineComponent')
       if (a.key === 'view') {             // timeline:view=compact|critical|detailed
         // compact, critical (compact, critical path only) or detailed
@@ -185,8 +191,7 @@ export function createActionRunner(ctx) {
         if (button) { clickElement(button); await sleep(200) }
         return
       }
-      const value = a.key === 'cycles' || a.key === 'width' ? Number(a.value) || null : a.value !== 'off'
-      simState.timelineLesson = { ...(simState.timelineLesson ?? {}), [a.key]: value }
+      simState.timelineLesson = { ...(simState.timelineLesson ?? {}), [a.key]: timelineValue(a) }
       await sleep(250)
     },
     async cacheTrace(a) {
@@ -280,8 +285,15 @@ export function createActionRunner(ctx) {
 
   // Runs the actions in order; unknown actions are reported and skipped
   return async function run(list) {
-    for (const text of actionList(list)) {
-      const a = parseAction(text)
+    const actions = actionList(list), parsed = actions.map(parseAction)
+    const shows = parsed.findIndex(a => a?.type === 'switchTo' && a.arg === 'timelineComponent')
+    for (const [k, text] of actions.entries()) {
+      const a = parsed[k]
+      // the options of the timeline are set before it is shown: it is not drawn first with the old ones
+      if (k === shows) {
+        const options = parsed.slice(k + 1).filter(isTimelineOption).map(o => [o.key, timelineValue(o)])
+        if (options.length) simState.timelineLesson = { ...(simState.timelineLesson ?? {}), ...Object.fromEntries(options) }
+      }
       const handler = a && handlers[a.type]
       if (!handler) { console.warn(`👨‍🎓⚠️ Unknown tutorial action: ${text}`); continue }
       try {
@@ -289,6 +301,12 @@ export function createActionRunner(ctx) {
       } catch (e) {
         console.error(`👨‍🎓❌ Tutorial action ${text} failed:`, e)
       }
+    }
+    // (the card appears when the timeline is drawn, and not while it changes behind)
+    if (actions.length && $('#canvas-container')) {
+      await sleep(60)
+      await waitUntil(() => !$('#timeline-loading'), 8000)
+      await sleep(60)
     }
   }
 }

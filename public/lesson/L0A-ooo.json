@@ -521,120 +521,135 @@
         "id": "loop",
         "type": "step",
         "title": {
-          "en": "The loop: vector summation",
-          "es": "El bucle: suma de vectores",
-          "ca": "El bucle: suma de vectors"
+          "en": "Measuring a loop",
+          "es": "Medir un bucle",
+          "ca": "Mesurar un bucle"
         },
-        "selector": "#program-source",
+        "description": {
+          "en": "<p>With <b>N = 500</b>, the loop took <b>2,008 cycles</b>.</p><p><b>How many will it take with N = 1,000?</b></p>",
+          "es": "<p>Con <b>N = 500</b>, el bucle ha tardado <b>2.008 ciclos</b>.</p><p><b>¿Cuántos tardará con N = 1.000?</b></p>",
+          "ca": "<p>Amb <b>N = 500</b>, el bucle ha trigat <b>2.008 cicles</b>.</p><p><b>Quants en trigarà amb N = 1.000?</b></p>"
+        },
         "anchor": "#right-panel",
         "position": "inside-top-left",
         "wWidth": 620,
-        "description": {
-          "en": "<p><b>Click ▸ C, above the table of instructions, to see the C code of the loop</b> (needed to continue).</p>",
-          "es": "<p><b>Haz clic en ▸ C, encima de la tabla de instrucciones, para ver el código C del bucle</b> (necesario para continuar).</p>",
-          "ca": "<p><b>Fes clic a ▸ C, damunt de la taula d'instruccions, per veure el codi C del bucle</b> (necessari per continuar).</p>"
-        },
-        "validation": {
-          "type": "button_clicked",
-          "selector": "#program-source-toggle",
-          "message": {
-            "en": "Click ▸ C, above the table, to see the C code",
-            "es": "Haz clic en ▸ C, encima de la tabla, para ver el código C",
-            "ca": "Fes clic a ▸ C, damunt de la taula, per veure el codi C"
-          }
-        },
-        "next": [
-          "simulate"
+        "allow": [
+          "N"
         ],
-        "nextLabels": [
-          {
-            "en": "Continue",
-            "es": "Continuar",
-            "ca": "Continua"
-          }
+        "lock": [
+          "N"
         ],
-        "doneDescription": {
-          "en": "<p>The function computes a <b>vector summation</b>: it adds all the N elements of two vectors, V and W. This code is the <b>baseline version</b> of the program (Base).</p><p>Time grows with N: <b>T = T<sub>0</sub> + T<sub>1</sub>·N</b> (T<sub>0</sub>: constant time outside the loop; T<sub>1</sub>: time per iteration).<br>The loop has <b>linear <span style=\"color:#c62828\">time complexity</span>, Θ(N)</b>: doubling N approximately doubles the time.<br>Complexity does not depend on the processor; the constant T<sub>1</sub> does.</p><p>Measured on a real processor (Intel Core i5-12400), each loop iteration takes <b><span style=\"color:#c62828\">4 clock cycles</span></b>.<br><b>Where do those 4 cycles come from?</b><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;That is the question of this lesson.</p>",
-          "es": "<p>La función calcula una <b>suma de vectores</b>: suma todos los N elementos de dos vectores, V y W. Este código es la <b>versión de referencia</b> (baseline) del programa (Base).</p><p>El tiempo crece con N: <b>T = T<sub>0</sub> + T<sub>1</sub>·N</b> (T<sub>0</sub>: tiempo constante fuera del bucle; T<sub>1</sub>: tiempo por iteración).<br>El bucle tiene <b><span style=\"color:#c62828\">complejidad temporal</span> lineal, Θ(N)</b>: si N se duplica, el tiempo aproximadamente se duplica.<br>La complejidad no depende del procesador; la constante T<sub>1</sub>, sí.</p><p>Medido en un procesador real (Intel Core i5-12400), cada iteración del bucle tarda <b><span style=\"color:#c62828\">4 ciclos de reloj</span></b>.<br><b>¿De dónde salen esos 4 ciclos?</b><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Esa es la pregunta de esta lección.</p>",
-          "ca": "<p>La funció calcula una <b>suma de vectors</b>: suma tots els N elements de dos vectors, V i W. Aquest codi és la <b>versió de referència</b> (baseline) del programa (Base).</p><p>El temps creix amb N: <b>T = T<sub>0</sub> + T<sub>1</sub>·N</b> (T<sub>0</sub>: temps constant fora del bucle; T<sub>1</sub>: temps per iteració).<br>El bucle té <b><span style=\"color:#c62828\">complexitat temporal</span> lineal, Θ(N)</b>: si N es duplica, el temps aproximadament es duplica.<br>La complexitat no depèn del processador; la constant T<sub>1</sub>, sí.</p><p>Mesurat en un processador real (Intel Core i5-12400), cada iteració del bucle triga <b><span style=\"color:#c62828\">4 cicles de rellotge</span></b>.<br><b>D'on surten aquests 4 cicles?</b><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Aquesta és la pregunta d'aquesta lliçó.</p>"
-        },
-        "actions": [
-          "sourceCode:close"
-        ]
-      },
-      {
-        "id": "simulate",
-        "type": "step",
-        "title": {
-          "en": "Measure: simulate the loop",
-          "es": "Medir: simula el bucle",
-          "ca": "Mesurar: simula el bucle"
-        },
-        "selector": "#run-simulation-button",
-        "anchor": "#right-panel",
-        "position": "inside-top-left",
-        "wWidth": 620,
-        "description": {
-          "en": "<p><b>Simulate N = 1,000 iterations</b> of the loop: click the button \"Run Simulation\" (or ▶ Show me).</p><p>The simulated processor has the latencies of the real one and, for now, <b>resources to spare</b>: no instruction ever waits for a free place. Lesson 0B will remove this assumption.</p>",
-          "es": "<p><b>Simula N = 1.000 iteraciones</b> del bucle: haz clic en el botón \"Simular\" (o en ▶ Muéstramelo).</p><p>El procesador simulado tiene las latencias del real y, de momento, <b>recursos de sobra</b>: ninguna instrucción espera a que haya sitio para ella. La lección 0B quitará esta suposición.</p>",
-          "ca": "<p><b>Simula N = 1.000 iteracions</b> del bucle: fes clic al botó \"Simula\" (o a ▶ Mostra-m'ho).</p><p>El processador simulat té les latències del real i, de moment, <b>recursos de sobres</b>: cap instrucció no espera que hi hagi lloc per a ella. La lliçó 0B traurà aquesta suposició.</p>"
-        },
-        "doneDescription": {
-          "en": "<p><b>{{instructions}} instructions in {{cycles}} cycles: {{cyclesPerAlgOp}} cycles per algorithmic operation</b> (<b>Cycles/Alg Oper</b>), like the real processor. An <b>algorithmic operation</b> is the work that the algorithm repeats N times: here, adding one element of each vector, one iteration of the loop.</p><p><b>IPC = {{ipc}}</b> instructions per cycle: the processor executes almost 2 instructions every cycle.</p><p><b>Key: current processors can <span style=\"color:#c62828\">execute multiple instructions</span> at the same time</b> (Instruction-Level Parallelism, <b>ILP</b>).</p>",
-          "es": "<p><b>{{instructions}} instrucciones en {{cycles}} ciclos: {{cyclesPerAlgOp}} ciclos por operación algorítmica</b> (<b>Cycles/Alg Oper</b>), como el procesador real. Una <b>operación algorítmica</b> es el trabajo que el algoritmo repite N veces: aquí, sumar un elemento de cada vector, una iteración del bucle.</p><p><b>IPC = {{ipc}}</b> instrucciones por ciclo: el procesador ejecuta casi 2 instrucciones cada ciclo.</p><p><b>Clave: los procesadores actuales pueden <span style=\"color:#c62828\">ejecutar varias instrucciones</span> a la vez</b> (paralelismo a nivel de instrucción, <b>ILP</b>).</p>",
-          "ca": "<p><b>{{instructions}} instruccions en {{cycles}} cicles: {{cyclesPerAlgOp}} cicles per operació algorísmica</b> (<b>Cycles/Alg Oper</b>), com el processador real. Una <b>operació algorísmica</b> és la feina que l'algorisme repeteix N vegades: aquí, sumar un element de cada vector, una iteració del bucle.</p><p><b>IPC = {{ipc}}</b> instruccions per cicle: el processador executa gairebé 2 instruccions cada cicle.</p><p><b>Clau: els processadors actuals poden <span style=\"color:#c62828\">executar diverses instruccions</span> alhora</b> (paral·lelisme a nivell d'instrucció, <b>ILP</b>).</p>"
-        },
         "actions": [
           "revertProcessor",
           "selectProgram:Base",
-          "setN:1000",
-          "switchTo:simulationComponent"
+          "setN:500",
+          "sidePanel:show",
+          "switchTo:simulationComponent",
+          "sourceCode:open",
+          "clearStoredResults"
         ],
-        "showMe": [
-          "runSimulation"
-        ],
-        "validation": {
-          "type": "simulation_done",
-          "message": {
-            "en": "Run the simulation (or click ▶ Show me) to continue",
-            "es": "Ejecuta la simulación (o haz clic en ▶ Muéstramelo) para continuar",
-            "ca": "Executa la simulació (o fes clic a ▶ Mostra-m'ho) per continuar"
-          }
+        "guide": {
+          "stops": [
+            {
+              "targets": [
+                "#program-source-code"
+              ],
+              "text": {
+                "en": "<p>This loop adds all the elements of two vectors, <b>V</b> and <b>W</b>.</p><p>How long does it take? Let us measure it with <b>N = 500 elements</b>.</p>",
+                "es": "<p>Este bucle suma todos los elementos de dos vectores, <b>V</b> y <b>W</b>.</p><p>¿Cuánto tarda? Vamos a medirlo con <b>N = 500 elementos</b>.</p>",
+                "ca": "<p>Aquest bucle suma tots els elements de dos vectors, <b>V</b> i <b>W</b>.</p><p>Quant triga? Mesurem-ho amb <b>N = 500 elements</b>.</p>"
+              },
+              "mark": [
+                "#program-source .ps-line:nth-child(4), #program-source .ps-line:nth-child(5), #program-source .ps-line:nth-child(6)"
+              ]
+            },
+            {
+              "targets": [
+                "#run-simulation-button"
+              ],
+              "press": [
+                "runSimulation"
+              ],
+              "text": {
+                "en": "<p>We simulate the loop.</p>",
+                "es": "<p>Simulamos el bucle.</p>",
+                "ca": "<p>Simulem el bucle.</p>"
+              }
+            },
+            {
+              "targets": [
+                "#cycles-per-alg-op-item",
+                "#operations-item",
+                "#cycles-item"
+              ],
+              "text": {
+                "en": "<p><b>{{cycles}} clock cycles</b> for N = 500: <b>4 cycles for each element</b>.</p><p>The work that the loop repeats N times, here adding V[i] and W[i], is an <b><span style=\"color:#c62828\">algorithmic operation</span></b>. We will compare programs by their <b>cycles per operation</b>.</p>",
+                "es": "<p><b>{{cycles}} ciclos de reloj</b> para N = 500: <b>4 ciclos para cada elemento</b>.</p><p>El trabajo que el bucle repite N veces, aquí sumar V[i] y W[i], es una <b><span style=\"color:#c62828\">operación algorítmica</span></b>. Compararemos los programas por sus <b>ciclos por operación</b>.</p>",
+                "ca": "<p><b>{{cycles}} cicles de rellotge</b> per a N = 500: <b>4 cicles per a cada element</b>.</p><p>La feina que el bucle repeteix N vegades, aquí sumar V[i] i W[i], és una <b><span style=\"color:#c62828\">operació algorítmica</span></b>. Compararem els programes pels seus <b>cicles per operació</b>.</p>"
+              }
+            }
+          ],
+          "end": [
+            "runSimulation"
+          ]
         },
-        "next": [
-          "n2000",
-          "ilp-more"
-        ],
-        "nextLabels": [
+        "choices": [
           {
-            "en": "Continue",
-            "es": "Continuar",
-            "ca": "Continua"
+            "label": {
+              "en": "About 2,000 cycles",
+              "es": "Unos 2.000 ciclos",
+              "ca": "Uns 2.000 cicles"
+            },
+            "actions": [
+              "setN:1000",
+              "runSimulation"
+            ],
+            "reply": {
+              "en": "✗ Surprise!",
+              "es": "✗ ¡Sorpresa!",
+              "ca": "✗ Sorpresa!"
+            }
           },
           {
-            "en": "In depth: several instructions at a time",
-            "es": "En profundidad: varias instrucciones a la vez",
-            "ca": "En profunditat: diverses instruccions alhora"
+            "label": {
+              "en": "About 4,000 cycles",
+              "es": "Unos 4.000 ciclos",
+              "ca": "Uns 4.000 cicles"
+            },
+            "actions": [
+              "setN:1000",
+              "runSimulation"
+            ],
+            "reply": {
+              "en": "✓ Right!",
+              "es": "✓ ¡Bien visto!",
+              "ca": "✓ Ben vist!"
+            }
+          },
+          {
+            "label": {
+              "en": "About 8,000 cycles",
+              "es": "Unos 8.000 ciclos",
+              "ca": "Uns 8.000 cicles"
+            },
+            "actions": [
+              "setN:1000",
+              "runSimulation"
+            ],
+            "reply": {
+              "en": "✗ Surprise!",
+              "es": "✗ ¡Sorpresa!",
+              "ca": "✗ Sorpresa!"
+            }
           }
-        ]
-      },
-      {
-        "id": "ilp-more",
-        "type": "step",
-        "title": {
-          "en": "In depth: a processor that executes several instructions at once",
-          "es": "En profundidad: un procesador que ejecuta varias instrucciones a la vez",
-          "ca": "En profunditat: un processador que executa diverses instruccions alhora"
-        },
-        "selector": "#simulation-results-info",
-        "position": "bottom",
-        "description": {
-          "en": "<p>The program is a <b>sequence</b> of instructions, but the processor does not have to execute them one by one.</p><p>A <b>multiple-issue</b> (superscalar) processor starts and finishes <b>several instructions per cycle</b> (this one, up to 8),<br>has several <b>execution units</b> working in parallel, and keeps many instructions <b>in flight</b>, each one at a different stage.</p><p>The processor finds by itself which instructions are <b>independent</b> and overlaps their execution; the result is the same as executing them in order.</p><p>So <b>IPC can be greater than 1</b>, but only if there are enough independent instructions: the rest of the lesson shows what limits the IPC.</p>",
-          "es": "<p>El programa es una <b>secuencia</b> de instrucciones, pero el procesador no tiene por qué ejecutarlas una a una.</p><p>Un procesador <b>de emisión múltiple</b> (superescalar) empieza y termina <b>varias instrucciones por ciclo</b> (este, hasta 8),<br>tiene varias <b>unidades de ejecución</b> que trabajan en paralelo y mantiene muchas instrucciones <b>en vuelo</b>, cada una en una etapa distinta.</p><p>El procesador descubre por sí mismo qué instrucciones son <b>independientes</b> y solapa su ejecución; el resultado es el mismo que si las ejecutara en orden.</p><p>Por eso <b>el IPC puede ser mayor que 1</b>, pero solo si hay suficientes instrucciones independientes: el resto de la lección muestra qué limita el IPC.</p>",
-          "ca": "<p>El programa és una <b>seqüència</b> d'instruccions, però el processador no les ha d'executar una a una.</p><p>Un processador <b>d'emissió múltiple</b> (superescalar) comença i acaba <b>diverses instruccions per cicle</b> (aquest, fins a 8),<br>té diverses <b>unitats d'execució</b> que treballen en paral·lel i manté moltes instruccions <b>en vol</b>, cadascuna en una etapa diferent.</p><p>El processador descobreix per si mateix quines instruccions són <b>independents</b> i en solapa l'execució; el resultat és el mateix que si les executés en ordre.</p><p>Per això <b>l'IPC pot ser més gran que 1</b>, però només si hi ha prou instruccions independents: la resta de la lliçó mostra què limita l'IPC.</p>"
+        ],
+        "doneDescription": {
+          "en": "<p><b>{{cycles}} cycles</b>: twice the work, twice the time, and the same <b>{{cyclesPerAlgOp|1}} cycles per operation</b>. That number describes the loop, whatever N is.</p><p>A real processor (Intel Core i5-12400) also takes 4. <b>Why 4?</b> That is the question of this lesson.</p>",
+          "es": "<p><b>{{cycles}} ciclos</b>: el doble de trabajo, el doble de tiempo, y los mismos <b>{{cyclesPerAlgOp|1}} ciclos por operación</b>. Ese número describe el bucle, sea cual sea N.</p><p>Un procesador real (Intel Core i5-12400) también tarda 4. <b>¿Por qué 4?</b> Esa es la pregunta de esta lección.</p>",
+          "ca": "<p><b>{{cycles}} cicles</b>: el doble de feina, el doble de temps, i els mateixos <b>{{cyclesPerAlgOp|1}} cicles per operació</b>. Aquest número descriu el bucle, sigui quina sigui N.</p><p>Un processador real (Intel Core i5-12400) també en triga 4. <b>Per què 4?</b> Aquesta és la pregunta d'aquesta lliçó.</p>"
         },
         "next": [
-          "n2000",
+          "compiler",
           "compiler-more"
         ],
         "nextLabels": [
@@ -661,14 +676,14 @@
         "selector": "#program-source",
         "anchor": "#right-panel",
         "position": "inside-top-left",
-        "wWidth": 620,
+        "wWidth": 840,
         "description": {
-          "en": "<p>&bull; The processor works at the rate of a <b>clock</b>: one cycle typically lasts 0.2 to 1 ns (1 to 5 GHz).<br>&nbsp;&nbsp;&nbsp;We measure time in <b>cycles</b>: seconds = cycles / frequency.</p><p>&bull; Real measurements (Intel Core i5-12400, N = 5000):<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;20,020 cycles = 4 cycles per iteration (4.57 microseconds at 4.38 GHz).</p>",
-          "es": "<p>&bull; El procesador trabaja al ritmo de un <b>reloj</b>: un ciclo suele durar entre 0,2 y 1 ns (de 1 a 5 GHz).<br>&nbsp;&nbsp;&nbsp;Medimos el tiempo en <b>ciclos</b>: segundos = ciclos / frecuencia.</p><p>&bull; Medidas reales (Intel Core i5-12400, N = 5000):<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;20.020 ciclos = 4 ciclos por iteración (4,57 microsegundos a 4,38 GHz).</p>",
-          "ca": "<p>&bull; El processador treballa al ritme d'un <b>rellotge</b>: un cicle sol durar entre 0,2 i 1 ns (d'1 a 5 GHz).<br>&nbsp;&nbsp;&nbsp;Mesurem el temps en <b>cicles</b>: segons = cicles / freqüència.</p><p>&bull; Mesures reals (Intel Core i5-12400, N = 5000):<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;20.020 cicles = 4 cicles per iteració (4,57 microsegons a 4,38 GHz).</p>"
+          "en": "<p><b><span style=\"color:#c62828\">Time</span></b>: the time of the loop is <b>T<sub>0</sub> + T<sub>1</sub>·N</b>.</p><p><b><span style=\"color:#c62828\">Cycles</span></b>: the processor works at the rate of a clock: a cycle usually lasts from 0.2 to 1 ns (5 to 1 GHz).<br>We measure the time in cycles: <b>seconds = cycles / frequency</b>.</p><p><b><span style=\"color:#c62828\">Complexity</span></b>: linear algorithmic complexity, <b>Θ(N)</b>.</p><p>The constant T<sub>1</sub>, here 4 cycles, depends on the processor; the complexity does not.</p><p>Measured on an Intel Core i5-12400 at 4.38 GHz (N = 5,000):<br>20,020 cycles (4.57 microseconds), or 4 cycles per iteration.</p>",
+          "es": "<p><b><span style=\"color:#c62828\">Tiempo</span></b>: el tiempo del bucle es <b>T<sub>0</sub> + T<sub>1</sub>·N</b>.</p><p><b><span style=\"color:#c62828\">Ciclos</span></b>: el procesador trabaja al ritmo de un reloj: un ciclo suele durar de 0,2 a 1 ns (de 5 a 1 GHz).<br>Medimos el tiempo en ciclos: <b>segundos = ciclos / frecuencia</b>.</p><p><b><span style=\"color:#c62828\">Complejidad</span></b>: complejidad algorítmica lineal, <b>Θ(N)</b>.</p><p>La constante T<sub>1</sub>, aquí 4 ciclos, depende del procesador; la complejidad, no.</p><p>Medido en un Intel Core i5-12400 a 4,38 GHz (N = 5.000):<br>20.020 ciclos (4,57 microsegundos), o 4 ciclos por iteración.</p>",
+          "ca": "<p><b><span style=\"color:#c62828\">Temps</span></b>: el temps del bucle és <b>T<sub>0</sub> + T<sub>1</sub>·N</b>.</p><p><b><span style=\"color:#c62828\">Cicles</span></b>: el processador treballa al ritme d'un rellotge: un cicle sol durar de 0,2 a 1 ns (de 5 a 1 GHz).<br>Mesurem el temps en cicles: <b>segons = cicles / freqüència</b>.</p><p><b><span style=\"color:#c62828\">Complexitat</span></b>: complexitat algorísmica lineal, <b>Θ(N)</b>.</p><p>La constant T<sub>1</sub>, aquí 4 cicles, depèn del processador; la complexitat, no.</p><p>Mesurat en un Intel Core i5-12400 a 4,38 GHz (N = 5.000):<br>20.020 cicles (4,57 microsegons), o 4 cicles per iteració.</p>"
         },
         "next": [
-          "n2000"
+          "compiler"
         ],
         "nextLabels": [
           {
@@ -679,93 +694,6 @@
         ]
       },
       {
-        "id": "n2000",
-        "type": "step",
-        "title": {
-          "en": "Predict: twice as many elements",
-          "es": "Predice: el doble de elementos",
-          "ca": "Prediu: el doble d'elements"
-        },
-        "description": {
-          "en": "<p>With N = 1,000 the loop took <b>4,008 cycles</b>.</p><p><b>How many will it take with N = 2,000?</b></p>",
-          "es": "<p>Con N = 1.000 el bucle ha tardado <b>4.008 ciclos</b>.</p><p><b>¿Cuántos tardará con N = 2.000?</b></p>",
-          "ca": "<p>Amb N = 1.000 el bucle ha trigat <b>4.008 cicles</b>.</p><p><b>Quants en trigarà amb N = 2.000?</b></p>"
-        },
-        "anchor": "#right-panel",
-        "position": "inside-top-left",
-        "wWidth": 620,
-        "allow": [
-          "N"
-        ],
-        "lock": [
-          "N"
-        ],
-        "actions": [
-          "revertProcessor",
-          "selectProgram:Base",
-          "setN:1000",
-          "switchTo:simulationComponent"
-        ],
-        "choices": [
-          {
-            "label": {
-              "en": "About 4,000 cycles",
-              "es": "Unos 4.000 ciclos",
-              "ca": "Uns 4.000 cicles"
-            },
-            "actions": [
-              "setN:2000",
-              "runSimulation"
-            ],
-            "reply": {
-              "en": "✗ Surprise!",
-              "es": "✗ ¡Sorpresa!",
-              "ca": "✗ Sorpresa!"
-            }
-          },
-          {
-            "label": {
-              "en": "About 8,000 cycles",
-              "es": "Unos 8.000 ciclos",
-              "ca": "Uns 8.000 cicles"
-            },
-            "actions": [
-              "setN:2000",
-              "runSimulation"
-            ],
-            "reply": {
-              "en": "✓ Right!",
-              "es": "✓ ¡Bien visto!",
-              "ca": "✓ Ben vist!"
-            }
-          },
-          {
-            "label": {
-              "en": "About 16,000 cycles",
-              "es": "Unos 16.000 ciclos",
-              "ca": "Uns 16.000 cicles"
-            },
-            "actions": [
-              "setN:2000",
-              "runSimulation"
-            ],
-            "reply": {
-              "en": "✗ Surprise!",
-              "es": "✗ ¡Sorpresa!",
-              "ca": "✗ Sorpresa!"
-            }
-          }
-        ],
-        "doneDescription": {
-          "en": "<p><b>{{cycles}} cycles</b>: twice the work, twice the time, and the same <b>{{cyclesPerAlgOp|1}} cycles per operation</b>.</p><p>That number is what describes the loop: it does not depend on N. From now on we compare programs with it.</p>",
-          "es": "<p><b>{{cycles}} ciclos</b>: el doble de trabajo, el doble de tiempo, y los mismos <b>{{cyclesPerAlgOp|1}} ciclos por operación</b>.</p><p>Ese número es el que describe el bucle: no depende de N. A partir de ahora comparamos los programas con él.</p>",
-          "ca": "<p><b>{{cycles}} cicles</b>: el doble de feina, el doble de temps, i els mateixos <b>{{cyclesPerAlgOp|1}} cicles per operació</b>.</p><p>Aquest número és el que descriu el bucle: no depèn de N. A partir d'ara comparem els programes amb ell.</p>"
-        },
-        "next": [
-          "compiler"
-        ]
-      },
-      {
         "id": "compiler",
         "type": "step",
         "title": {
@@ -773,14 +701,13 @@
           "es": "Del C a las instrucciones máquina",
           "ca": "Del C a les instruccions màquina"
         },
-        "selector": ".program-container",
         "anchor": "#right-panel",
         "position": "inside-top-left",
         "wWidth": 620,
         "description": {
-          "en": "<p>The <b><span style=\"color:#c62828\">compiler</span></b> has translated the C loop into <b><span style=\"color:#c62828\">machine instructions</span></b>, one per row: two <b>loads</b> (V[i], W[i]), two <b>additions</b> of floats and the loop control (i = i + 1, compare and branch): <b>7 instructions per iteration</b>. The label <b>Loop</b> marks the start of the loop: the two rows above it (sum = 0.0, i = 0) execute only once. In all, 7,002 instructions.</p><p>The column <b>Type.Oper.Size</b> (for example, <b>FLOAT.ADD.single</b>) decides how long each one takes. Point a line of the C code to mark its instructions.</p>",
-          "es": "<p>El <b><span style=\"color:#c62828\">compilador</span></b> ha traducido el bucle C a <b><span style=\"color:#c62828\">instrucciones máquina</span></b>, una por fila: dos <b>cargas</b> (V[i], W[i]), dos <b>sumas</b> de floats y el control del bucle (i = i + 1, comparación y salto): <b>7 instrucciones por iteración</b>. La etiqueta <b>Loop</b> marca el inicio del bucle: las dos filas de encima (sum = 0.0, i = 0) se ejecutan una sola vez. En total, 7.002 instrucciones.</p><p>La columna <b>Tipo.Oper.Tamaño</b> (por ejemplo, <b>FLOAT.ADD.single</b>) decide cuánto tarda cada una. Señala una línea del código C para marcar sus instrucciones.</p>",
-          "ca": "<p>El <b><span style=\"color:#c62828\">compilador</span></b> ha traduït el bucle C a <b><span style=\"color:#c62828\">instruccions màquina</span></b>, una per fila: dues <b>càrregues</b> (V[i], W[i]), dues <b>sumes</b> de floats i el control del bucle (i = i + 1, comparació i salt): <b>7 instruccions per iteració</b>. L'etiqueta <b>Loop</b> marca l'inici del bucle: les dues files de sobre (sum = 0.0, i = 0) s'executen un sol cop. En total, 7.002 instruccions.</p><p>La columna <b>Tipus.Oper.Mida</b> (per exemple, <b>FLOAT.ADD.single</b>) decideix quant triga cadascuna. Assenyala una línia del codi C per marcar-ne les instruccions.</p>"
+          "en": "<p><b>7 instructions in each iteration, and 4 cycles.</b></p>",
+          "es": "<p><b>7 instrucciones en cada iteración, y 4 ciclos.</b></p>",
+          "ca": "<p><b>7 instruccions a cada iteració, i 4 cicles.</b></p>"
         },
         "next": [
           "q-control",
@@ -804,8 +731,36 @@
           "sidePanel:show",
           "reveal:programColumns",
           "programView:type",
-          "sourceCode:close"
-        ]
+          "switchTo:simulationComponent",
+          "sourceCode:open"
+        ],
+        "guide": {
+          "stops": [
+            {
+              "targets": [
+                "#program-source .ps-line:nth-child(5)",
+                "tr[data-instr=\"2\"], tr[data-instr=\"3\"], tr[data-instr=\"4\"], tr[data-instr=\"5\"]"
+              ],
+              "text": {
+                "en": "<p>The processor does not run C: the <b><span style=\"color:#c62828\">compiler</span></b> translates it into <b><span style=\"color:#c62828\">machine instructions</span></b>.</p><p>This line becomes <b>4 of them</b>: two loads from memory and two additions.</p>",
+                "es": "<p>El procesador no ejecuta C: el <b><span style=\"color:#c62828\">compilador</span></b> lo traduce a <b><span style=\"color:#c62828\">instrucciones máquina</span></b>.</p><p>Esta línea se convierte en <b>4</b>: dos cargas de memoria y dos sumas.</p>",
+                "ca": "<p>El processador no executa C: el <b><span style=\"color:#c62828\">compilador</span></b> el tradueix a <b><span style=\"color:#c62828\">instruccions màquina</span></b>.</p><p>Aquesta línia es converteix en <b>4</b>: dues càrregues de memòria i dues sumes.</p>"
+              },
+              "link": true,
+              "point": true
+            },
+            {
+              "targets": [
+                "tr[data-instr=\"2\"], tr[data-instr=\"3\"], tr[data-instr=\"4\"], tr[data-instr=\"5\"], tr[data-instr=\"6\"], tr[data-instr=\"7\"], tr[data-instr=\"8\"]"
+              ],
+              "text": {
+                "en": "<p>In all, each iteration of the loop is <b>7 instructions</b>, one per row. The two instructions above execute only once.</p>",
+                "es": "<p>En total, cada iteración del bucle son <b>7 instrucciones</b>, una por fila. Las dos instrucciones de encima se ejecutan una sola vez.</p>",
+                "ca": "<p>En total, cada iteració del bucle són <b>7 instruccions</b>, una per fila. Les dues instruccions de damunt s'executen una sola vegada.</p>"
+              }
+            }
+          ]
+        }
       },
       {
         "id": "isa-more",
@@ -818,9 +773,9 @@
         "selector": ".program-container",
         "position": "right",
         "description": {
-          "en": "<p>The compiler can transform the code to run faster, and the programmer controls it in two ways:</p><p>&bull; <b>(A) enabling or disabling strategies</b> with options (flags) added to the compilation command of gcc<br>&nbsp;&nbsp;&nbsp;or another compiler, e.g. <i>gcc -O2 sum.c</i>, or <i>-ffast-math</i>, which allows changing<br>&nbsp;&nbsp;&nbsp;the order of floating-point additions (it can change the rounding);</p><p>&bull; <b>(B) rewriting the source code by hand</b> to make the compiler's task easier.</p><p>The versions <b>V1</b> and <b>V2</b> that you will see are examples of (B).</p>",
-          "es": "<p>El compilador puede transformar el código para que se ejecute más rápido, y el programador lo controla de dos maneras:</p><p>&bull; <b>(A) activando o desactivando estrategias</b> con opciones (flags) añadidas a la orden de compilación de gcc<br>&nbsp;&nbsp;&nbsp;u otro compilador, p. ej. <i>gcc -O2 sum.c</i>, o <i>-ffast-math</i>, que permite cambiar<br>&nbsp;&nbsp;&nbsp;el orden de las sumas en coma flotante (puede cambiar el redondeo);</p><p>&bull; <b>(B) reescribiendo a mano el código fuente</b> para facilitar la tarea del compilador.</p><p>Las versiones <b>V1</b> y <b>V2</b> que verás son ejemplos de (B).</p>",
-          "ca": "<p>El compilador pot transformar el codi perquè s'executi més de pressa, i el programador el controla de dues maneres:</p><p>&bull; <b>(A) activant o desactivant estratègies</b> amb opcions (flags) afegides a l'ordre de compilació de gcc<br>&nbsp;&nbsp;&nbsp;o un altre compilador, p. ex. <i>gcc -O2 sum.c</i>, o <i>-ffast-math</i>, que permet canviar<br>&nbsp;&nbsp;&nbsp;l'ordre de les sumes en coma flotant (pot canviar l'arrodoniment);</p><p>&bull; <b>(B) reescrivint a mà el codi font</b> per facilitar la feina del compilador.</p><p>Les versions <b>V1</b> i <b>V2</b> que veuràs són exemples de (B).</p>"
+          "en": "<p>The <b>compiler</b> can transform the code to run faster, and the programmer controls it in two ways:</p><p class=\"card-point\"><b>(A) enabling or disabling strategies</b> with options (flags) added to the compilation command,<br>e.g. <i>gcc -O2 sum.c</i>, or <i>clang -O3 -ffast-math sum.c</i>;</p><p class=\"card-point\"><b>(B) rewriting the source code by hand</b><br>to make the compiler's task easier.</p><p>The versions <b>V1</b> and <b>V2</b> that you will see are examples of (B).</p>",
+          "es": "<p>El <b>compilador</b> puede transformar el código para que se ejecute más rápido, y el programador lo controla de dos maneras:</p><p class=\"card-point\"><b>(A) activando o desactivando estrategias</b> con opciones (flags) añadidas a la orden de compilación,<br>p. ej. <i>gcc -O2 sum.c</i>, o <i>clang -O3 -ffast-math sum.c</i>;</p><p class=\"card-point\"><b>(B) reescribiendo a mano el código fuente</b><br>para facilitar la tarea del compilador.</p><p>Las versiones <b>V1</b> y <b>V2</b> que verás son ejemplos de (B).</p>",
+          "ca": "<p>El <b>compilador</b> pot transformar el codi perquè s'executi més de pressa, i el programador el controla de dues maneres:</p><p class=\"card-point\"><b>(A) activant o desactivant estratègies</b> amb opcions (flags) afegides a l'ordre de compilació,<br>p. ex. <i>gcc -O2 sum.c</i>, o <i>clang -O3 -ffast-math sum.c</i>;</p><p class=\"card-point\"><b>(B) reescrivint a mà el codi font</b><br>per facilitar la feina del compilador.</p><p>Les versions <b>V1</b> i <b>V2</b> que veuràs són exemples de (B).</p>"
         },
         "next": [
           "q-control",
@@ -850,9 +805,9 @@
         "selector": ".program-container",
         "position": "right",
         "description": {
-          "en": "<p>A <b>machine instruction</b> is a simple operation, coded in binary, that the processor executes directly:<br>read or write a memory location, an arithmetic operation, a comparison, a branch to another instruction.</p><p>An <b>Instruction Set Architecture (ISA)</b> is the specification of the machine instructions that a family of processors<br>executes: their operations, operands, registers, memory addressing and binary format.<br>A program compiled for an ISA runs on every processor that implements it, whatever its internal design.</p><p>Common ISAs: <b>x86-64</b> (Intel and AMD: PCs and servers), <b>ARM</b> (AArch64: phones, Apple computers, servers)<br>and <b>RISC-V</b> (an open and free ISA: embedded systems, research, a growing number of processors).</p><p><i>RVCAT does not model a real ISA: it simulates abstract instructions, similar in all of them.</i><br>Optional cards show the machine code (assembly) of the loop of the program Base in each ISA.</p>",
-          "es": "<p>Una <b>instrucción máquina</b> es una operación simple, codificada en binario, que el procesador ejecuta directamente:<br>leer o escribir una posición de memoria, una operación aritmética, una comparación, un salto a otra instrucción.</p><p>Una <b>arquitectura del repertorio de instrucciones (ISA)</b> es la especificación de las instrucciones máquina que ejecuta una familia<br>de procesadores: sus operaciones, operandos, registros, direccionamiento de memoria y formato binario.<br>Un programa compilado para una ISA se ejecuta en cualquier procesador que la implemente, sea cual sea su diseño interno.</p><p>ISA habituales: <b>x86-64</b> (Intel y AMD: PC y servidores), <b>ARM</b> (AArch64: móviles, ordenadores Apple, servidores)<br>y <b>RISC-V</b> (una ISA abierta y libre: sistemas empotrados, investigación, cada vez más procesadores).</p><p><i>RVCAT no modela una ISA real: simula instrucciones abstractas, parecidas en todas ellas.</i><br>Las tarjetas opcionales muestran el código máquina (ensamblador) del bucle del programa Base en cada ISA.</p>",
-          "ca": "<p>Una <b>instrucció màquina</b> és una operació simple, codificada en binari, que el processador executa directament:<br>llegir o escriure una posició de memòria, una operació aritmètica, una comparació, un salt a una altra instrucció.</p><p>Una <b>arquitectura del joc d'instruccions (ISA)</b> és l'especificació de les instruccions màquina que executa una família<br>de processadors: les seves operacions, operands, registres, adreçament de memòria i format binari.<br>Un programa compilat per a una ISA s'executa en qualsevol processador que la implementi, sigui quin sigui el seu disseny intern.</p><p>ISA habituals: <b>x86-64</b> (Intel i AMD: PC i servidors), <b>ARM</b> (AArch64: mòbils, ordinadors Apple, servidors)<br>i <b>RISC-V</b> (una ISA oberta i lliure: sistemes encastats, recerca, cada cop més processadors).</p><p><i>RVCAT no modela una ISA real: simula instruccions abstractes, semblants en totes.</i><br>Les targetes opcionals mostren el codi màquina (assemblador) del bucle del programa Base en cada ISA.</p>"
+          "en": "<p>A <b>machine instruction</b> is a simple operation, coded in binary, that the processor executes directly:<br>read or write a memory location, an arithmetic operation, a comparison, a branch to another instruction.</p><p>An <b>Instruction Set Architecture (ISA)</b> is the specification of the machine instructions that a family of processors<br>executes: their operations, operands, registers, memory addressing and binary format.<br>A program compiled for an ISA runs on every processor that implements it, whatever its internal design.</p><p>Common ISAs: <b>x86-64</b> (Intel and AMD: PCs and servers), <b>ARM</b> (AArch64: phones, Apple computers, servers)<br>and <b>RISC-V</b> (an open and free ISA: embedded systems, research, a growing number of processors).</p><p class=\"card-key\">RVCAT does not model a real ISA: it simulates abstract instructions, similar in all of them.</p><p>Optional cards show the machine code (assembly) of the loop of the program Base in each ISA.</p>",
+          "es": "<p>Una <b>instrucción máquina</b> es una operación simple, codificada en binario, que el procesador ejecuta directamente:<br>leer o escribir una posición de memoria, una operación aritmética, una comparación, un salto a otra instrucción.</p><p>Una <b>arquitectura del repertorio de instrucciones (ISA)</b> es la especificación de las instrucciones máquina que ejecuta una familia<br>de procesadores: sus operaciones, operandos, registros, direccionamiento de memoria y formato binario.<br>Un programa compilado para una ISA se ejecuta en cualquier procesador que la implemente, sea cual sea su diseño interno.</p><p>ISA habituales: <b>x86-64</b> (Intel y AMD: PC y servidores), <b>ARM</b> (AArch64: móviles, ordenadores Apple, servidores)<br>y <b>RISC-V</b> (una ISA abierta y libre: sistemas empotrados, investigación, cada vez más procesadores).</p><p class=\"card-key\">RVCAT no modela una ISA real: simula instrucciones abstractas, parecidas en todas ellas.</p><p>Las tarjetas opcionales muestran el código máquina (ensamblador) del bucle del programa Base en cada ISA.</p>",
+          "ca": "<p>Una <b>instrucció màquina</b> és una operació simple, codificada en binari, que el processador executa directament:<br>llegir o escriure una posició de memòria, una operació aritmètica, una comparació, un salt a una altra instrucció.</p><p>Una <b>arquitectura del joc d'instruccions (ISA)</b> és l'especificació de les instruccions màquina que executa una família<br>de processadors: les seves operacions, operands, registres, adreçament de memòria i format binari.<br>Un programa compilat per a una ISA s'executa en qualsevol processador que la implementi, sigui quin sigui el seu disseny intern.</p><p>ISA habituals: <b>x86-64</b> (Intel i AMD: PC i servidors), <b>ARM</b> (AArch64: mòbils, ordinadors Apple, servidors)<br>i <b>RISC-V</b> (una ISA oberta i lliure: sistemes encastats, recerca, cada cop més processadors).</p><p class=\"card-key\">RVCAT no modela una ISA real: simula instruccions abstractes, semblants en totes.</p><p>Les targetes opcionals mostren el codi màquina (assemblador) del bucle del programa Base en cada ISA.</p>"
         },
         "next": [
           "q-control",
@@ -970,9 +925,9 @@
           "ca": "La feina i el control"
         },
         "questionText": {
-          "en": "<p>Imagine that the loop did not add anything: only <b>for (i = 0; i &lt; N; i++) { }</b>, with its body empty. Which of the 7 instructions of an iteration would still be there?</p>",
-          "es": "<p>Imagina que el bucle no sumara nada: solo <b>for (i = 0; i &lt; N; i++) { }</b>, con el cuerpo vacío. ¿Cuáles de las 7 instrucciones de una iteración seguirían ahí?</p>",
-          "ca": "<p>Imagina que el bucle no sumés res: només <b>for (i = 0; i &lt; N; i++) { }</b>, amb el cos buit. Quines de les 7 instruccions d'una iteració hi continuarien?</p>"
+          "en": "<p>If the body of the loop were empty, <b>for (…) { }</b>, which instructions of the iteration would still be there?</p>",
+          "es": "<p>Si el cuerpo del bucle estuviera vacío, <b>for (…) { }</b>, ¿qué instrucciones de la iteración seguirían ahí?</p>",
+          "ca": "<p>Si el cos del bucle fos buit, <b>for (…) { }</b>, quines instruccions de la iteració hi continuarien?</p>"
         },
         "answerMode": "single",
         "answers": [
@@ -1067,14 +1022,13 @@
           "es": "Predice: la versión V1",
           "ca": "Prediu: la versió V1"
         },
-        "selector": "#program-source",
         "anchor": "#right-panel",
         "position": "inside-top-left",
-        "wWidth": 620,
+        "wWidth": 760,
         "description": {
-          "en": "<p>The program <b>V1 only changes the order of the additions:</b>&nbsp;&nbsp; sum = sum + (V[i] + W[i]) (C code above the table).<br>Point that line of C to mark the 4 machine instructions that implement it.</p><p><b>How long will the program V1 take, compared with the program Base?</b></p>",
-          "es": "<p>El programa <b>V1 solo cambia el orden de las sumas:</b>&nbsp;&nbsp; sum = sum + (V[i] + W[i]) (código C encima de la tabla).<br>Señala esa línea de C para marcar las 4 instrucciones máquina que la implementan.</p><p><b>¿Cuánto tardará el programa V1, comparado con el programa Base?</b></p>",
-          "ca": "<p>El programa <b>V1 només canvia l'ordre de les sumes:</b>&nbsp;&nbsp; sum = sum + (V[i] + W[i]) (codi C damunt de la taula).<br>Assenyala aquesta línia de C per marcar les 4 instruccions màquina que la implementen.</p><p><b>Quant trigarà el programa V1, comparat amb el programa Base?</b></p>"
+          "en": "<p><b>How long will V1 take, compared with Base?</b></p>",
+          "es": "<p><b>¿Cuánto tardará V1, comparado con Base?</b></p>",
+          "ca": "<p><b>Quant trigarà V1, comparat amb Base?</b></p>"
         },
         "choices": [
           {
@@ -1124,44 +1078,77 @@
           }
         ],
         "doneDescription": {
-          "en": "<p>The program V1: <b>{{cyclesPerAlgOp}} cycles per algorithmic operation, half</b> of the 4 of the program Base, with the same number of instructions.</p><p>Could you explain why? You will, in part 4.</p>",
-          "es": "<p>El programa V1: <b>{{cyclesPerAlgOp}} ciclos por operación algorítmica, la mitad</b> que los 4 del programa Base, con el mismo número de instrucciones.</p><p>¿Sabrías explicar por qué? Lo harás en la parte 4.</p>",
-          "ca": "<p>El programa V1: <b>{{cyclesPerAlgOp}} cicles per operació algorísmica, la meitat</b> que els 4 del programa Base, amb el mateix nombre d'instruccions.</p><p>Sabries explicar per què? Ho faràs a la part 4.</p>"
+          "en": "<p><b>{{cyclesPerAlgOp}} cycles per operation: half</b> of the 4 cycles per op. of Base, with the same number of instructions.</p><p>Why? You will know in part 4.</p>",
+          "es": "<p><b>{{cyclesPerAlgOp}} ciclos por operación: la mitad</b> de los 4 ciclos por op. de Base, con el mismo número de instrucciones.</p><p>¿Por qué? Lo sabrás en la parte 4.</p>",
+          "ca": "<p><b>{{cyclesPerAlgOp}} cicles per operació: la meitat</b> dels 4 cicles per op. de Base, amb el mateix nombre d'instruccions.</p><p>Per què? Ho sabràs a la part 4.</p>"
         },
         "actions": [
-          "selectProgram:V1",
+          "setN:1000",
+          "selectProgram:Base",
+          "sidePanel:show",
           "switchTo:simulationComponent",
-          "sourceCode:open"
-        ],
-        "next": [
-          "v2-unrolled"
-        ]
-      },
-      {
-        "id": "v2-unrolled",
-        "type": "step",
-        "title": {
-          "en": "Version V2: a loop unrolled by hand",
-          "es": "La versión V2: un bucle desenrollado a mano",
-          "ca": "La versió V2: un bucle desenrotllat a mà"
-        },
-        "selector": "#program-source",
-        "anchor": "#right-panel",
-        "position": "inside-top-left",
-        "wWidth": 620,
-        "description": {
-          "en": "<p>The program <b>V2</b> is the loop <b>unrolled by hand</b>: each iteration does the work of <b>2 iterations</b> of the original loop (it adds V[i], W[i], V[i+1] and W[i+1]), and i advances by 2. This is the <b>loop stride</b>, <b>S = 2</b>: 2 algorithmic operations in each iteration.</p><p>N is still the number of elements: with N = 1,000, the program V2 runs only N/S = <b>500 iterations</b>, with 11 instructions each instead of 2 × 7 = 14: <b>fewer instructions</b> for the same work.</p><p>So the cycles per iteration of loops with a different S cannot be compared directly: we compare the <b>cycles per algorithmic operation</b>.</p>",
-          "es": "<p>El programa <b>V2</b> es el bucle <b>desenrollado a mano</b>: cada iteración hace el trabajo de <b>2 iteraciones</b> del bucle original (suma V[i], W[i], V[i+1] y W[i+1]), e i avanza de 2 en 2. Es el <b>paso del bucle</b> (loop stride), <b>S = 2</b>: 2 operaciones algorítmicas en cada iteración.</p><p>N sigue siendo el número de elementos: con N = 1.000, el programa V2 solo ejecuta N/S = <b>500 iteraciones</b>, con 11 instrucciones cada una en lugar de 2 × 7 = 14: <b>menos instrucciones</b> para el mismo trabajo.</p><p>Por eso los ciclos por iteración de bucles con S distinto no se pueden comparar directamente: comparamos los <b>ciclos por operación algorítmica</b>.</p>",
-          "ca": "<p>El programa <b>V2</b> és el bucle <b>desenrotllat a mà</b>: cada iteració fa la feina de <b>2 iteracions</b> del bucle original (suma V[i], W[i], V[i+1] i W[i+1]), i i avança de 2 en 2. És el <b>pas del bucle</b> (loop stride), <b>S = 2</b>: 2 operacions algorísmiques a cada iteració.</p><p>N continua sent el nombre d'elements: amb N = 1.000, el programa V2 només executa N/S = <b>500 iteracions</b>, amb 11 instruccions cadascuna en lloc de 2 × 7 = 14: <b>menys instruccions</b> per a la mateixa feina.</p><p>Per això els cicles per iteració de bucles amb S diferent no es poden comparar directament: comparem els <b>cicles per operació algorísmica</b>.</p>"
-        },
-        "actions": [
-          "selectProgram:V2",
-          "switchTo:simulationComponent",
-          "sourceCode:open"
+          "sourceCode:open",
+          "clearStoredResults"
         ],
         "next": [
           "predict-v2"
-        ]
+        ],
+        "guide": {
+          "stops": [
+            {
+              "targets": [
+                "#program-source .ps-line:nth-child(5)",
+                "tr[data-instr=\"2\"], tr[data-instr=\"3\"], tr[data-instr=\"4\"], tr[data-instr=\"5\"]"
+              ],
+              "text": {
+                "en": "<p><b>Base</b> adds V[i] to sum, and then W[i] to sum.</p>",
+                "es": "<p><b>Base</b> suma V[i] a sum, y después W[i] a sum.</p>",
+                "ca": "<p><b>Base</b> suma V[i] a sum, i després W[i] a sum.</p>"
+              },
+              "link": true,
+              "point": true,
+              "mark": [
+                "tr[data-instr=\"3\"]",
+                "tr[data-instr=\"5\"]"
+              ]
+            },
+            {
+              "targets": [
+                "#programs-list"
+              ],
+              "press": [
+                "selectProgram:V1",
+                "sourceCode:open"
+              ],
+              "text": {
+                "en": "<p>Another program: <b>V1</b>.</p>",
+                "es": "<p>Otro programa: <b>V1</b>.</p>",
+                "ca": "<p>Un altre programa: <b>V1</b>.</p>"
+              }
+            },
+            {
+              "targets": [
+                "#program-source .ps-line:nth-child(5)",
+                "tr[data-instr=\"2\"], tr[data-instr=\"3\"], tr[data-instr=\"4\"], tr[data-instr=\"5\"]"
+              ],
+              "text": {
+                "en": "<p><b>V1</b> adds V[i] + W[i] first, and then the result to sum.</p><p>The same instructions, in another order.</p>",
+                "es": "<p><b>V1</b> suma primero V[i] + W[i], y después el resultado a sum.</p><p>Las mismas instrucciones, en otro orden.</p>",
+                "ca": "<p><b>V1</b> suma primer V[i] + W[i], i després el resultat a sum.</p><p>Les mateixes instruccions, en un altre ordre.</p>"
+              },
+              "link": true,
+              "point": true,
+              "mark": [
+                "tr[data-instr=\"4\"]",
+                "tr[data-instr=\"5\"]"
+              ]
+            }
+          ],
+          "end": [
+            "selectProgram:V1",
+            "sourceCode:open"
+          ]
+        }
       },
       {
         "id": "predict-v2",
@@ -1171,14 +1158,13 @@
           "es": "Predice: la versión V2",
           "ca": "Prediu: la versió V2"
         },
-        "selector": "#program-source",
         "anchor": "#right-panel",
         "position": "inside-top-left",
-        "wWidth": 620,
+        "wWidth": 760,
         "description": {
-          "en": "<p>The program V2 executes fewer instructions than the program Base for the same work.</p><p><b>How long will the program V2 take, compared with the program Base?</b></p>",
-          "es": "<p>El programa V2 ejecuta menos instrucciones que el programa Base para el mismo trabajo.</p><p><b>¿Cuánto tardará el programa V2, comparado con el programa Base?</b></p>",
-          "ca": "<p>El programa V2 executa menys instruccions que el programa Base per a la mateixa feina.</p><p><b>Quant trigarà el programa V2, comparat amb el programa Base?</b></p>"
+          "en": "<p><b>How long will V2 take per operation, compared with Base?</b></p>",
+          "es": "<p><b>¿Cuánto tardará V2 por operación, comparado con Base?</b></p>",
+          "ca": "<p><b>Quant trigarà V2 per operació, comparat amb Base?</b></p>"
         },
         "choices": [
           {
@@ -1228,18 +1214,68 @@
           }
         ],
         "doneDescription": {
-          "en": "<p>The program V2: <b>{{cyclesPerAlgOp}} cycles per algorithmic operation, the same</b> as the program Base.</p><p>And it executes fewer instructions: {{instrPerAlgOp}} per algorithmic operation (<b>Instr/Alg Oper</b>), instead of 7.</p>",
-          "es": "<p>El programa V2: <b>{{cyclesPerAlgOp}} ciclos por operación algorítmica, los mismos</b> que el programa Base.</p><p>Y ejecuta menos instrucciones: {{instrPerAlgOp}} por operación algorítmica (<b>Instr/Alg Oper</b>), en lugar de 7.</p>",
-          "ca": "<p>El programa V2: <b>{{cyclesPerAlgOp}} cicles per operació algorísmica, els mateixos</b> que el programa Base.</p><p>I executa menys instruccions: {{instrPerAlgOp}} per operació algorísmica (<b>Instr/Alg Oper</b>), en lloc de 7.</p>"
+          "en": "<p><b>{{cyclesPerAlgOp}} cycles per operation: the same</b> as Base, with fewer instructions: {{instrPerAlgOp}} per operation, instead of 7.</p>",
+          "es": "<p><b>{{cyclesPerAlgOp}} ciclos por operación: los mismos</b> que Base, con menos instrucciones: {{instrPerAlgOp}} por operación, en lugar de 7.</p>",
+          "ca": "<p><b>{{cyclesPerAlgOp}} cicles per operació: els mateixos</b> que Base, amb menys instruccions: {{instrPerAlgOp}} per operació, en lloc de 7.</p>"
         },
         "actions": [
-          "selectProgram:V2",
+          "setN:1000",
+          "selectProgram:V1",
+          "sidePanel:show",
           "switchTo:simulationComponent",
-          "sourceCode:open"
+          "sourceCode:open",
+          "clearStoredResults"
         ],
         "next": [
           "paradox"
-        ]
+        ],
+        "guide": {
+          "stops": [
+            {
+              "targets": [
+                "#programs-list"
+              ],
+              "press": [
+                "selectProgram:V2",
+                "sourceCode:open"
+              ],
+              "text": {
+                "en": "<p>And another one: <b>V2</b>.</p>",
+                "es": "<p>Y otro más: <b>V2</b>.</p>",
+                "ca": "<p>I un altre més: <b>V2</b>.</p>"
+              }
+            },
+            {
+              "targets": [
+                "#program-source .ps-line:nth-child(5), #program-source .ps-line:nth-child(6)",
+                "tr[data-instr=\"2\"], tr[data-instr=\"3\"], tr[data-instr=\"4\"], tr[data-instr=\"5\"], tr[data-instr=\"6\"], tr[data-instr=\"7\"], tr[data-instr=\"8\"], tr[data-instr=\"9\"]"
+              ],
+              "text": {
+                "en": "<p>V2 is Base <b><span style=\"color:#c62828\">unrolled</span></b>: each iteration adds <b>two</b> elements of each vector. It does <b>2 algorithmic operations</b>.</p>",
+                "es": "<p>V2 es Base <b><span style=\"color:#c62828\">desenrollado</span></b>: cada iteración suma <b>dos</b> elementos de cada vector. Hace <b>2 operaciones algorítmicas</b>.</p>",
+                "ca": "<p>V2 és Base <b><span style=\"color:#c62828\">desenrotllat</span></b>: cada iteració suma <b>dos</b> elements de cada vector. Fa <b>2 operacions algorítmiques</b>.</p>"
+              },
+              "link": true
+            },
+            {
+              "targets": [
+                "#program-source .ps-line:nth-child(4)",
+                "tr[data-instr=\"10\"], tr[data-instr=\"11\"], tr[data-instr=\"12\"]"
+              ],
+              "text": {
+                "en": "<p>The control of the loop is done only <b>once every 2 operations</b>: 11 instructions inside the loop, not 14.</p>",
+                "es": "<p>El control del bucle se hace solo <b>una vez cada 2 operaciones</b>: 11 instrucciones dentro del bucle, y no 14.</p>",
+                "ca": "<p>El control del bucle es fa només <b>una vegada cada 2 operacions</b>: 11 instruccions dins del bucle, i no 14.</p>"
+              },
+              "link": true,
+              "point": true
+            }
+          ],
+          "end": [
+            "selectProgram:V2",
+            "sourceCode:open"
+          ]
+        }
       },
       {
         "id": "paradox",
@@ -1271,9 +1307,9 @@
           "ca": "Una paradoxa?"
         },
         "questionText": {
-          "en": "Per algorithmic operation (one element of each vector): the program Base runs 7 instructions in 4 cycles, the program V1 runs 7 instructions in 2 cycles, and the program V2 runs 5.5 instructions in 4 cycles. Which of these statements are true? Select <b>all</b> the true ones.",
-          "es": "Por operación algorítmica (un elemento de cada vector): el programa Base ejecuta 7 instrucciones en 4 ciclos, el programa V1 ejecuta 7 instrucciones en 2 ciclos y el programa V2 ejecuta 5,5 instrucciones en 4 ciclos. ¿Cuáles de estas afirmaciones son ciertas? Selecciona <b>todas</b> las ciertas.",
-          "ca": "Per operació algorísmica (un element de cada vector): el programa Base executa 7 instruccions en 4 cicles, el programa V1 executa 7 instruccions en 2 cicles i el programa V2 executa 5,5 instruccions en 4 cicles. Quines d'aquestes afirmacions són certes? Selecciona-les <b>totes</b>."
+          "en": "<table style=\"border-collapse:collapse;margin:6px 0\"><tr><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\">Per operation</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\">Instructions</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Cycles</th></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b>Base</b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\">7</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b>V1</b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\">7</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b>V2</b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\">5.5</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td></tr></table><p><b>Which statements are true?</b></p>",
+          "es": "<table style=\"border-collapse:collapse;margin:6px 0\"><tr><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\">Por operación</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\">Instrucciones</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Ciclos</th></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b>Base</b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\">7</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b>V1</b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\">7</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b>V2</b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\">5,5</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td></tr></table><p><b>¿Qué afirmaciones son ciertas?</b></p>",
+          "ca": "<table style=\"border-collapse:collapse;margin:6px 0\"><tr><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\">Per operació</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\">Instruccions</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Cicles</th></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b>Base</b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\">7</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b>V1</b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\">7</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b>V2</b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\">5,5</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td></tr></table><p><b>Quines afirmacions són certes?</b></p>"
         },
         "answerMode": "multiple",
         "answers": [
@@ -1335,48 +1371,52 @@
         ],
         "next": [
           "welcome"
-        ]
+        ],
+        "position": "right",
+        "wWidth": 620
       },
       {
         "id": "latency",
         "type": "step",
         "title": {
-          "en": "Latency",
-          "es": "Latencia",
-          "ca": "Latència"
+          "en": "What an instruction costs",
+          "es": "Lo que cuesta una instrucción",
+          "ca": "El que costa una instrucció"
         },
-        "selector": "#show-instr-operands",
         "anchor": "#right-panel",
         "position": "inside-left",
         "wWidth": 650,
         "description": {
-          "en": "<p>The processor handles each instruction going through several <b>stages</b> (states): the instruction is <b>fetched</b> from memory, <b>dispatched</b> into the execution engine, <b>executed</b>, its result is <b>written</b>, and finally it is <b>retired</b>.</p><svg viewBox=\"0 0 610 100\" width=\"610\" style=\"max-width:100%;display:block;margin:2px auto 8px\" font-family=\"sans-serif\" font-size=\"13\" role=\"img\" aria-label=\"Stages of an instruction\"><defs><marker id=\"l0-stage-arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#555\"/></marker></defs><rect x=\"4\" y=\"34\" width=\"104\" height=\"34\" rx=\"6\" fill=\"#eef3fb\" stroke=\"#7a96c2\" stroke-width=\"1.5\"/><text x=\"56\" y=\"56\" text-anchor=\"middle\" fill=\"#333\">Fetch</text><line x1=\"108\" y1=\"51\" x2=\"126\" y2=\"51\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#l0-stage-arrow)\"/><rect x=\"128\" y=\"34\" width=\"104\" height=\"34\" rx=\"6\" fill=\"#eef3fb\" stroke=\"#7a96c2\" stroke-width=\"1.5\"/><text x=\"180\" y=\"56\" text-anchor=\"middle\" fill=\"#333\">Dispatch</text><line x1=\"232\" y1=\"51\" x2=\"250\" y2=\"51\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#l0-stage-arrow)\"/><text x=\"180\" y=\"88\" text-anchor=\"middle\" fill=\"#777\" font-size=\"12\">timeline: <tspan font-weight=\"bold\" fill=\"#000\">D</tspan></text><rect x=\"252\" y=\"34\" width=\"104\" height=\"34\" rx=\"6\" fill=\"#fdecec\" stroke=\"#c62828\" stroke-width=\"1.5\"/><text x=\"304\" y=\"56\" text-anchor=\"middle\" fill=\"#333\">Execute</text><line x1=\"356\" y1=\"51\" x2=\"374\" y2=\"51\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#l0-stage-arrow)\"/><text x=\"304\" y=\"88\" text-anchor=\"middle\" fill=\"#777\" font-size=\"12\">timeline: <tspan font-weight=\"bold\" fill=\"#000\">E</tspan></text><rect x=\"376\" y=\"34\" width=\"104\" height=\"34\" rx=\"6\" fill=\"#eef3fb\" stroke=\"#7a96c2\" stroke-width=\"1.5\"/><text x=\"428\" y=\"56\" text-anchor=\"middle\" fill=\"#333\">Write result</text><line x1=\"480\" y1=\"51\" x2=\"498\" y2=\"51\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#l0-stage-arrow)\"/><text x=\"428\" y=\"88\" text-anchor=\"middle\" fill=\"#777\" font-size=\"12\">timeline: <tspan font-weight=\"bold\" fill=\"#000\">W</tspan></text><rect x=\"500\" y=\"34\" width=\"104\" height=\"34\" rx=\"6\" fill=\"#eef3fb\" stroke=\"#7a96c2\" stroke-width=\"1.5\"/><text x=\"552\" y=\"56\" text-anchor=\"middle\" fill=\"#333\">Retire</text><text x=\"552\" y=\"88\" text-anchor=\"middle\" fill=\"#777\" font-size=\"12\">timeline: <tspan font-weight=\"bold\" fill=\"#000\">R</tspan></text><path d=\"M286,34 C286,10 324,10 324,34\" fill=\"none\" stroke=\"#c62828\" stroke-width=\"1.5\" marker-end=\"url(#l0-stage-arrow)\"/><text x=\"340\" y=\"16\" fill=\"#c62828\" font-size=\"12\">latency: cycles in Execute</text></svg><p>The number of cycles that an instruction stays in the Execute stage is its <b><span style=\"color:#c62828\">latency</span></b>: in each processor, it depends on the <b>type.oper.size</b> of the instruction.</p><p><b>Click the type button</b> of the Program panel to see the latencies of these instructions in the configured processor.</p>",
-          "es": "<p>El procesador trata cada instrucción haciéndola pasar por varias <b>etapas</b> (estados): la instrucción se <b>busca</b> en memoria (fetch), se <b>despacha</b> al motor de ejecución (dispatch), se <b>ejecuta</b> (execute), se <b>escribe</b> su resultado (write) y, por último, se <b>retira</b> (retire).</p><svg viewBox=\"0 0 610 100\" width=\"610\" style=\"max-width:100%;display:block;margin:2px auto 8px\" font-family=\"sans-serif\" font-size=\"13\" role=\"img\" aria-label=\"Stages of an instruction\"><defs><marker id=\"l0-stage-arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#555\"/></marker></defs><rect x=\"4\" y=\"34\" width=\"104\" height=\"34\" rx=\"6\" fill=\"#eef3fb\" stroke=\"#7a96c2\" stroke-width=\"1.5\"/><text x=\"56\" y=\"56\" text-anchor=\"middle\" fill=\"#333\">Fetch</text><line x1=\"108\" y1=\"51\" x2=\"126\" y2=\"51\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#l0-stage-arrow)\"/><rect x=\"128\" y=\"34\" width=\"104\" height=\"34\" rx=\"6\" fill=\"#eef3fb\" stroke=\"#7a96c2\" stroke-width=\"1.5\"/><text x=\"180\" y=\"56\" text-anchor=\"middle\" fill=\"#333\">Dispatch</text><line x1=\"232\" y1=\"51\" x2=\"250\" y2=\"51\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#l0-stage-arrow)\"/><text x=\"180\" y=\"88\" text-anchor=\"middle\" fill=\"#777\" font-size=\"12\">timeline:<tspan font-weight=\"bold\" fill=\"#000\">D</tspan></text><rect x=\"252\" y=\"34\" width=\"104\" height=\"34\" rx=\"6\" fill=\"#fdecec\" stroke=\"#c62828\" stroke-width=\"1.5\"/><text x=\"304\" y=\"56\" text-anchor=\"middle\" fill=\"#333\">Execute</text><line x1=\"356\" y1=\"51\" x2=\"374\" y2=\"51\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#l0-stage-arrow)\"/><text x=\"304\" y=\"88\" text-anchor=\"middle\" fill=\"#777\" font-size=\"12\">timeline:<tspan font-weight=\"bold\" fill=\"#000\">E</tspan></text><rect x=\"376\" y=\"34\" width=\"104\" height=\"34\" rx=\"6\" fill=\"#eef3fb\" stroke=\"#7a96c2\" stroke-width=\"1.5\"/><text x=\"428\" y=\"56\" text-anchor=\"middle\" fill=\"#333\">Escribe resultado</text><line x1=\"480\" y1=\"51\" x2=\"498\" y2=\"51\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#l0-stage-arrow)\"/><text x=\"428\" y=\"88\" text-anchor=\"middle\" fill=\"#777\" font-size=\"12\">timeline:<tspan font-weight=\"bold\" fill=\"#000\">W</tspan></text><rect x=\"500\" y=\"34\" width=\"104\" height=\"34\" rx=\"6\" fill=\"#eef3fb\" stroke=\"#7a96c2\" stroke-width=\"1.5\"/><text x=\"552\" y=\"56\" text-anchor=\"middle\" fill=\"#333\">Retire</text><text x=\"552\" y=\"88\" text-anchor=\"middle\" fill=\"#777\" font-size=\"12\">timeline:<tspan font-weight=\"bold\" fill=\"#000\">R</tspan></text><path d=\"M286,34 C286,10 324,10 324,34\" fill=\"none\" stroke=\"#c62828\" stroke-width=\"1.5\" marker-end=\"url(#l0-stage-arrow)\"/><text x=\"340\" y=\"16\" fill=\"#c62828\" font-size=\"12\">latencia: ciclos en Execute</text></svg><p>El número de ciclos que una instrucción pasa en la etapa Execute es su <b><span style=\"color:#c62828\">latencia</span></b>: en cada procesador, depende del <b>tipo.oper.tamaño</b> de la instrucción.</p><p><b>Haz clic en el botón type</b> del panel Programa para ver las latencias de estas instrucciones en el procesador configurado.</p>",
-          "ca": "<p>El processador tracta cada instrucció fent-la passar per diverses <b>etapes</b> (estats): la instrucció es <b>busca</b> a memòria (fetch), es <b>despatxa</b> al motor d'execució (dispatch), s'<b>executa</b> (execute), se n'<b>escriu</b> el resultat (write) i, finalment, es <b>retira</b> (retire).</p><svg viewBox=\"0 0 610 100\" width=\"610\" style=\"max-width:100%;display:block;margin:2px auto 8px\" font-family=\"sans-serif\" font-size=\"13\" role=\"img\" aria-label=\"Stages of an instruction\"><defs><marker id=\"l0-stage-arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#555\"/></marker></defs><rect x=\"4\" y=\"34\" width=\"104\" height=\"34\" rx=\"6\" fill=\"#eef3fb\" stroke=\"#7a96c2\" stroke-width=\"1.5\"/><text x=\"56\" y=\"56\" text-anchor=\"middle\" fill=\"#333\">Fetch</text><line x1=\"108\" y1=\"51\" x2=\"126\" y2=\"51\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#l0-stage-arrow)\"/><rect x=\"128\" y=\"34\" width=\"104\" height=\"34\" rx=\"6\" fill=\"#eef3fb\" stroke=\"#7a96c2\" stroke-width=\"1.5\"/><text x=\"180\" y=\"56\" text-anchor=\"middle\" fill=\"#333\">Dispatch</text><line x1=\"232\" y1=\"51\" x2=\"250\" y2=\"51\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#l0-stage-arrow)\"/><text x=\"180\" y=\"88\" text-anchor=\"middle\" fill=\"#777\" font-size=\"12\">timeline:<tspan font-weight=\"bold\" fill=\"#000\">D</tspan></text><rect x=\"252\" y=\"34\" width=\"104\" height=\"34\" rx=\"6\" fill=\"#fdecec\" stroke=\"#c62828\" stroke-width=\"1.5\"/><text x=\"304\" y=\"56\" text-anchor=\"middle\" fill=\"#333\">Execute</text><line x1=\"356\" y1=\"51\" x2=\"374\" y2=\"51\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#l0-stage-arrow)\"/><text x=\"304\" y=\"88\" text-anchor=\"middle\" fill=\"#777\" font-size=\"12\">timeline:<tspan font-weight=\"bold\" fill=\"#000\">E</tspan></text><rect x=\"376\" y=\"34\" width=\"104\" height=\"34\" rx=\"6\" fill=\"#eef3fb\" stroke=\"#7a96c2\" stroke-width=\"1.5\"/><text x=\"428\" y=\"56\" text-anchor=\"middle\" fill=\"#333\">Escriu resultat</text><line x1=\"480\" y1=\"51\" x2=\"498\" y2=\"51\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#l0-stage-arrow)\"/><text x=\"428\" y=\"88\" text-anchor=\"middle\" fill=\"#777\" font-size=\"12\">timeline:<tspan font-weight=\"bold\" fill=\"#000\">W</tspan></text><rect x=\"500\" y=\"34\" width=\"104\" height=\"34\" rx=\"6\" fill=\"#eef3fb\" stroke=\"#7a96c2\" stroke-width=\"1.5\"/><text x=\"552\" y=\"56\" text-anchor=\"middle\" fill=\"#333\">Retire</text><text x=\"552\" y=\"88\" text-anchor=\"middle\" fill=\"#777\" font-size=\"12\">timeline:<tspan font-weight=\"bold\" fill=\"#000\">R</tspan></text><path d=\"M286,34 C286,10 324,10 324,34\" fill=\"none\" stroke=\"#c62828\" stroke-width=\"1.5\" marker-end=\"url(#l0-stage-arrow)\"/><text x=\"340\" y=\"16\" fill=\"#c62828\" font-size=\"12\">latència: cicles a Execute</text></svg><p>El nombre de cicles que una instrucció passa a l'etapa Execute és la seva <b><span style=\"color:#c62828\">latència</span></b>: en cada processador, depèn del <b>tipus.oper.mida</b> de la instrucció.</p><p><b>Fes clic al botó type</b> del panell Programa per veure les latències d'aquestes instruccions en el processador configurat.</p>"
-        },
-        "doneDescription": {
-          "en": "<p>The column <b>Latency</b> gives the cycles that each instruction takes to execute in this processor: memory load <b>4</b>, float addition <b>2</b>, integer operations and branch <b>1</b>.</p>",
-          "es": "<p>La columna <b>Latencia</b> da los ciclos que tarda cada instrucción en ejecutarse en este procesador: carga de memoria <b>4</b>, suma de floats <b>2</b>, operaciones enteras y salto <b>1</b>.</p>",
-          "ca": "<p>La columna <b>Latència</b> dona els cicles que triga cada instrucció a executar-se en aquest processador: càrrega de memòria <b>4</b>, suma de floats <b>2</b>, operacions enteres i salt <b>1</b>.</p>"
-        },
-        "validation": {
-          "type": "button_clicked",
-          "selector": "#show-instr-operands",
-          "message": {
-            "en": "Click the type button of the Program panel",
-            "es": "Haz clic en el botón type del panel Programa",
-            "ca": "Fes clic al botó type del panell Programa"
-          }
+          "en": "<p>Executing is only one of the <b>stages</b> needed to process an instruction. The processor fetches it, dispatches it, executes it, writes its result and retires it:</p><svg viewBox=\"0 0 610 100\" width=\"610\" style=\"max-width:100%;display:block;margin:2px auto 8px\" font-family=\"sans-serif\" font-size=\"17\" role=\"img\" aria-label=\"Stages of an instruction\"><defs><marker id=\"l0-stage-arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#555\"/></marker></defs><rect x=\"4\" y=\"34\" width=\"104\" height=\"34\" rx=\"6\" fill=\"#eef3fb\" stroke=\"#7a96c2\" stroke-width=\"1.5\"/><text x=\"56\" y=\"57\" text-anchor=\"middle\" fill=\"#333\">Fetch</text><line x1=\"108\" y1=\"51\" x2=\"126\" y2=\"51\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#l0-stage-arrow)\"/><rect x=\"128\" y=\"34\" width=\"104\" height=\"34\" rx=\"6\" fill=\"#eef3fb\" stroke=\"#7a96c2\" stroke-width=\"1.5\"/><text x=\"180\" y=\"57\" text-anchor=\"middle\" fill=\"#333\">Dispatch</text><line x1=\"232\" y1=\"51\" x2=\"250\" y2=\"51\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#l0-stage-arrow)\"/><text x=\"180\" y=\"89\" text-anchor=\"middle\" fill=\"#777\" font-size=\"15\">timeline: <tspan font-weight=\"bold\" fill=\"#000\">D</tspan></text><rect x=\"252\" y=\"34\" width=\"104\" height=\"34\" rx=\"6\" fill=\"#fdecec\" stroke=\"#c62828\" stroke-width=\"1.5\"/><text x=\"304\" y=\"57\" text-anchor=\"middle\" fill=\"#333\">Execute</text><line x1=\"356\" y1=\"51\" x2=\"374\" y2=\"51\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#l0-stage-arrow)\"/><text x=\"304\" y=\"89\" text-anchor=\"middle\" fill=\"#777\" font-size=\"15\">timeline: <tspan font-weight=\"bold\" fill=\"#000\">E</tspan></text><rect x=\"376\" y=\"34\" width=\"104\" height=\"34\" rx=\"6\" fill=\"#eef3fb\" stroke=\"#7a96c2\" stroke-width=\"1.5\"/><text x=\"428\" y=\"57\" text-anchor=\"middle\" fill=\"#333\">Write result</text><line x1=\"480\" y1=\"51\" x2=\"498\" y2=\"51\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#l0-stage-arrow)\"/><text x=\"428\" y=\"89\" text-anchor=\"middle\" fill=\"#777\" font-size=\"15\">timeline: <tspan font-weight=\"bold\" fill=\"#000\">W</tspan></text><rect x=\"500\" y=\"34\" width=\"104\" height=\"34\" rx=\"6\" fill=\"#eef3fb\" stroke=\"#7a96c2\" stroke-width=\"1.5\"/><text x=\"552\" y=\"57\" text-anchor=\"middle\" fill=\"#333\">Retire</text><text x=\"552\" y=\"89\" text-anchor=\"middle\" fill=\"#777\" font-size=\"15\">timeline: <tspan font-weight=\"bold\" fill=\"#000\">R</tspan></text><path d=\"M286,34 C286,10 324,10 324,34\" fill=\"none\" stroke=\"#c62828\" stroke-width=\"1.5\" marker-end=\"url(#l0-stage-arrow)\"/><text x=\"340\" y=\"16\" fill=\"#c62828\" font-size=\"15\">latency: cycles in Execute</text></svg><p>The other stages take <b>1 cycle each</b>. With this you can compute what an iteration costs.</p>",
+          "es": "<p>Ejecutarse es solo una de las <b>etapas</b> necesarias para procesar una instrucción. El procesador la busca, la despacha, la ejecuta, escribe su resultado y la retira:</p><svg viewBox=\"0 0 610 100\" width=\"610\" style=\"max-width:100%;display:block;margin:2px auto 8px\" font-family=\"sans-serif\" font-size=\"17\" role=\"img\" aria-label=\"Stages of an instruction\"><defs><marker id=\"l0-stage-arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#555\"/></marker></defs><rect x=\"4\" y=\"34\" width=\"104\" height=\"34\" rx=\"6\" fill=\"#eef3fb\" stroke=\"#7a96c2\" stroke-width=\"1.5\"/><text x=\"56\" y=\"57\" text-anchor=\"middle\" fill=\"#333\">Fetch</text><line x1=\"108\" y1=\"51\" x2=\"126\" y2=\"51\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#l0-stage-arrow)\"/><rect x=\"128\" y=\"34\" width=\"104\" height=\"34\" rx=\"6\" fill=\"#eef3fb\" stroke=\"#7a96c2\" stroke-width=\"1.5\"/><text x=\"180\" y=\"57\" text-anchor=\"middle\" fill=\"#333\">Dispatch</text><line x1=\"232\" y1=\"51\" x2=\"250\" y2=\"51\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#l0-stage-arrow)\"/><text x=\"180\" y=\"89\" text-anchor=\"middle\" fill=\"#777\" font-size=\"15\">timeline:<tspan font-weight=\"bold\" fill=\"#000\">D</tspan></text><rect x=\"252\" y=\"34\" width=\"104\" height=\"34\" rx=\"6\" fill=\"#fdecec\" stroke=\"#c62828\" stroke-width=\"1.5\"/><text x=\"304\" y=\"57\" text-anchor=\"middle\" fill=\"#333\">Execute</text><line x1=\"356\" y1=\"51\" x2=\"374\" y2=\"51\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#l0-stage-arrow)\"/><text x=\"304\" y=\"89\" text-anchor=\"middle\" fill=\"#777\" font-size=\"15\">timeline:<tspan font-weight=\"bold\" fill=\"#000\">E</tspan></text><rect x=\"376\" y=\"34\" width=\"104\" height=\"34\" rx=\"6\" fill=\"#eef3fb\" stroke=\"#7a96c2\" stroke-width=\"1.5\"/><text x=\"428\" y=\"57\" text-anchor=\"middle\" fill=\"#333\">Write</text><line x1=\"480\" y1=\"51\" x2=\"498\" y2=\"51\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#l0-stage-arrow)\"/><text x=\"428\" y=\"89\" text-anchor=\"middle\" fill=\"#777\" font-size=\"15\">timeline:<tspan font-weight=\"bold\" fill=\"#000\">W</tspan></text><rect x=\"500\" y=\"34\" width=\"104\" height=\"34\" rx=\"6\" fill=\"#eef3fb\" stroke=\"#7a96c2\" stroke-width=\"1.5\"/><text x=\"552\" y=\"57\" text-anchor=\"middle\" fill=\"#333\">Retire</text><text x=\"552\" y=\"89\" text-anchor=\"middle\" fill=\"#777\" font-size=\"15\">timeline:<tspan font-weight=\"bold\" fill=\"#000\">R</tspan></text><path d=\"M286,34 C286,10 324,10 324,34\" fill=\"none\" stroke=\"#c62828\" stroke-width=\"1.5\" marker-end=\"url(#l0-stage-arrow)\"/><text x=\"340\" y=\"16\" fill=\"#c62828\" font-size=\"15\">latencia: ciclos en Execute</text></svg><p>Las demás etapas tardan <b>1 ciclo cada una</b>. Con esto ya puedes calcular cuánto cuesta una iteración.</p>",
+          "ca": "<p>Executar-se és només una de les <b>etapes</b> necessàries per processar una instrucció. El processador la busca, la despatxa, l'executa, n'escriu el resultat i la retira:</p><svg viewBox=\"0 0 610 100\" width=\"610\" style=\"max-width:100%;display:block;margin:2px auto 8px\" font-family=\"sans-serif\" font-size=\"17\" role=\"img\" aria-label=\"Stages of an instruction\"><defs><marker id=\"l0-stage-arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#555\"/></marker></defs><rect x=\"4\" y=\"34\" width=\"104\" height=\"34\" rx=\"6\" fill=\"#eef3fb\" stroke=\"#7a96c2\" stroke-width=\"1.5\"/><text x=\"56\" y=\"57\" text-anchor=\"middle\" fill=\"#333\">Fetch</text><line x1=\"108\" y1=\"51\" x2=\"126\" y2=\"51\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#l0-stage-arrow)\"/><rect x=\"128\" y=\"34\" width=\"104\" height=\"34\" rx=\"6\" fill=\"#eef3fb\" stroke=\"#7a96c2\" stroke-width=\"1.5\"/><text x=\"180\" y=\"57\" text-anchor=\"middle\" fill=\"#333\">Dispatch</text><line x1=\"232\" y1=\"51\" x2=\"250\" y2=\"51\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#l0-stage-arrow)\"/><text x=\"180\" y=\"89\" text-anchor=\"middle\" fill=\"#777\" font-size=\"15\">timeline:<tspan font-weight=\"bold\" fill=\"#000\">D</tspan></text><rect x=\"252\" y=\"34\" width=\"104\" height=\"34\" rx=\"6\" fill=\"#fdecec\" stroke=\"#c62828\" stroke-width=\"1.5\"/><text x=\"304\" y=\"57\" text-anchor=\"middle\" fill=\"#333\">Execute</text><line x1=\"356\" y1=\"51\" x2=\"374\" y2=\"51\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#l0-stage-arrow)\"/><text x=\"304\" y=\"89\" text-anchor=\"middle\" fill=\"#777\" font-size=\"15\">timeline:<tspan font-weight=\"bold\" fill=\"#000\">E</tspan></text><rect x=\"376\" y=\"34\" width=\"104\" height=\"34\" rx=\"6\" fill=\"#eef3fb\" stroke=\"#7a96c2\" stroke-width=\"1.5\"/><text x=\"428\" y=\"57\" text-anchor=\"middle\" fill=\"#333\">Write</text><line x1=\"480\" y1=\"51\" x2=\"498\" y2=\"51\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#l0-stage-arrow)\"/><text x=\"428\" y=\"89\" text-anchor=\"middle\" fill=\"#777\" font-size=\"15\">timeline:<tspan font-weight=\"bold\" fill=\"#000\">W</tspan></text><rect x=\"500\" y=\"34\" width=\"104\" height=\"34\" rx=\"6\" fill=\"#eef3fb\" stroke=\"#7a96c2\" stroke-width=\"1.5\"/><text x=\"552\" y=\"57\" text-anchor=\"middle\" fill=\"#333\">Retire</text><text x=\"552\" y=\"89\" text-anchor=\"middle\" fill=\"#777\" font-size=\"15\">timeline:<tspan font-weight=\"bold\" fill=\"#000\">R</tspan></text><path d=\"M286,34 C286,10 324,10 324,34\" fill=\"none\" stroke=\"#c62828\" stroke-width=\"1.5\" marker-end=\"url(#l0-stage-arrow)\"/><text x=\"340\" y=\"16\" fill=\"#c62828\" font-size=\"15\">latència: cicles a Execute</text></svg><p>Les altres etapes triguen <b>1 cicle cadascuna</b>. Amb això ja pots calcular quant costa una iteració.</p>"
         },
         "actions": [
+          "revertProcessor",
+          "setN:1000",
+          "selectProgram:Base",
           "sidePanel:show",
           "reveal:programColumns",
-          "selectProgram:Base",
-          "programView:type"
+          "programView:perf",
+          "switchTo:simulationComponent"
         ],
         "next": [
           "sequential"
-        ]
+        ],
+        "guide": {
+          "stops": [
+            {
+              "targets": [
+                ".instructions-table th:nth-child(3), .instructions-table tbody td:nth-child(3)"
+              ],
+              "text": {
+                "en": "<p>How many cycles each instruction takes to execute: its <b><span style=\"color:#c62828\">latency</span></b>.</p><p>In this processor, a load from memory takes <b>4</b>; a float addition, <b>2</b>; the rest, <b>1</b>.</p>",
+                "es": "<p>Cuántos ciclos tarda en ejecutarse cada instrucción: su <b><span style=\"color:#c62828\">latencia</span></b>.</p><p>En este procesador, una carga de memoria tarda <b>4</b>; una suma de floats, <b>2</b>; el resto, <b>1</b>.</p>",
+                "ca": "<p>Quants cicles triga a executar-se cada instrucció: la seva <b><span style=\"color:#c62828\">latència</span></b>.</p><p>En aquest processador, una càrrega de memòria en triga <b>4</b>; una suma de floats, <b>2</b>; la resta, <b>1</b>.</p>"
+              }
+            }
+          ]
+        }
       },
       {
         "id": "sequential",
@@ -1405,15 +1445,19 @@
           "ca": "Una instrucció cada vegada"
         },
         "questionText": {
-          "en": "<p><b>A starting point: the sequential execution model.</b> It is the simplest possible design, and real processors do not work like this: we use it only for a moment, to compare it next with the <b>multiple-issue, out-of-order</b> execution of current processors.</p><p>Imagine the <b>execution engine</b> handles one instruction at a time:<br><b class=\"stage\">D</b>ispatch (1 cycle), <b class=\"stage\">E</b>xecute (its latency) and <b class=\"stage\">W</b>rite the result (1 cycle),<br>&nbsp;&nbsp;&nbsp;and only then dispatches the next instruction.</p><p>How many cycles does one iteration of program Base take (2 loads, 2 float additions, 3 integer/branch)?</p>",
-          "es": "<p><b>Un punto de partida: el modelo de ejecución secuencial.</b> Es el diseño más simple posible, y los procesadores reales no funcionan así: lo usamos solo un momento, para compararlo después con la ejecución <b>de emisión múltiple y fuera de orden</b> de los procesadores actuales.</p><p>Imagina que el <b>motor de ejecución</b> trata una instrucción cada vez:<br><b class=\"stage\">D</b>ispatch (1 ciclo), <b class=\"stage\">E</b>xecute (su latencia) y <b class=\"stage\">W</b>rite, escribir el resultado (1 ciclo),<br>&nbsp;&nbsp;&nbsp;y solo entonces despacha la instrucción siguiente.</p><p>¿Cuántos ciclos tarda una iteración del programa Base (2 cargas, 2 sumas de floats, 3 enteras/salto)?</p>",
-          "ca": "<p><b>Un punt de partida: el model d'execució seqüencial.</b> És el disseny més simple possible, i els processadors reals no funcionen així: el fem servir només un moment, per comparar-lo després amb l'execució <b>d'emissió múltiple i fora d'ordre</b> dels processadors actuals.</p><p>Imagina que el <b>motor d'execució</b> tracta una instrucció cada vegada:<br><b class=\"stage\">D</b>ispatch (1 cicle), <b class=\"stage\">E</b>xecute (la seva latència) i <b class=\"stage\">W</b>rite, escriure el resultat (1 cicle),<br>&nbsp;&nbsp;&nbsp;i només aleshores despatxa la instrucció següent.</p><p>Quants cicles triga una iteració del programa Base (2 càrregues, 2 sumes de floats, 3 enteres/salt)?</p>"
+          "en": "<p><b>One instruction at a time</b>: <b class=\"stage\">D</b> (1 cycle), <b class=\"stage\">E</b> (its latency), <b class=\"stage\">W</b> (1 cycle), and then the next one.</p><p><b>How many cycles does an iteration take?</b></p><p class=\"card-note\">Retire (<b class=\"stage\">R</b>) does not count: it overlaps the dispatch (<b class=\"stage\">D</b>) of the next instruction.</p>",
+          "es": "<p><b>Una sola instrucción cada vez</b>: <b class=\"stage\">D</b> (1 ciclo), <b class=\"stage\">E</b> (su latencia), <b class=\"stage\">W</b> (1 ciclo), y después la siguiente.</p><p><b>¿Cuántos ciclos tarda una iteración?</b></p><p class=\"card-note\">La etapa Retire (<b class=\"stage\">R</b>) no cuenta: se solapa con el dispatch (<b class=\"stage\">D</b>) de la instrucción siguiente.</p>",
+          "ca": "<p><b>Una sola instrucció cada vegada</b>: <b class=\"stage\">D</b> (1 cicle), <b class=\"stage\">E</b> (la seva latència), <b class=\"stage\">W</b> (1 cicle), i després la següent.</p><p><b>Quants cicles triga una iteració?</b></p><p class=\"card-note\">L'etapa Retire (<b class=\"stage\">R</b>) no compta: se solapa amb el dispatch (<b class=\"stage\">D</b>) de la instrucció següent.</p>"
         },
         "answerMode": "number",
         "answers": [],
         "numericValue": 29,
         "tolerance": 0.01,
-        "numericUnit": "cycles",
+        "numericUnit": {
+          "en": "cycles",
+          "es": "ciclos",
+          "ca": "cicles"
+        },
         "numericCorrect": {
           "en": "Right: 2 × (1+4+1) + 2 × (1+2+1) + 3 × (1+1+1) = 12 + 8 + 9 = 29 cycles. Seven times more than the 4 measured!",
           "es": "Correcto: 2 × (1+4+1) + 2 × (1+2+1) + 3 × (1+1+1) = 12 + 8 + 9 = 29 ciclos. ¡Siete veces más que los 4 medidos!",
@@ -1427,6 +1471,8 @@
         "next": [
           "seq-sim"
         ],
+        "position": "right",
+        "wWidth": 440,
         "actions": [
           "revertProcessor",
           "setN:1000",
@@ -1446,9 +1492,9 @@
         "position": "inside-right",
         "wWidth": 400,
         "description": {
-          "en": "<p>The <b><span style=\"color:#c62828\">Timeline</span></b> of the <b>sequential execution</b> of the program (simplified model) shows each instruction (rows) cycle by cycle (columns), as it passes through the different instruction processing stages:<br>&nbsp;&nbsp;&nbsp;&nbsp;<b class=\"stage\">D</b> dispatch<br>&nbsp;&nbsp;&nbsp;&nbsp;<b class=\"stage\">E</b> execute (also loads and stores)<br>&nbsp;&nbsp;&nbsp;&nbsp;<b class=\"stage\">W</b> write the result<br>&nbsp;&nbsp;&nbsp;&nbsp;<b class=\"stage\">R</b> retire</p><p>The two instructions before the loop take 7 cycles, only once. Then, each iteration takes <b>29 cycles</b> (the first one, cycles 7 to 35).</p><p>Hover the first cell of a row to see the information of its instruction.</p>",
-          "es": "<p>El <b><span style=\"color:#c62828\">Timeline</span></b> de la <b>ejecución secuencial</b> del programa (modelo simplificado) muestra cada instrucción (filas) ciclo a ciclo (columnas), a medida que pasa por las distintas etapas de su procesamiento:<br>&nbsp;&nbsp;&nbsp;&nbsp;<b class=\"stage\">D</b> dispatch, despacho<br>&nbsp;&nbsp;&nbsp;&nbsp;<b class=\"stage\">E</b> execute, ejecución (también de las cargas y los almacenamientos)<br>&nbsp;&nbsp;&nbsp;&nbsp;<b class=\"stage\">W</b> write, escritura del resultado<br>&nbsp;&nbsp;&nbsp;&nbsp;<b class=\"stage\">R</b> retire, retiro</p><p>Las dos instrucciones anteriores al bucle tardan 7 ciclos, una sola vez. Después, cada iteración tarda <b>29 ciclos</b> (la primera, del ciclo 7 al 35).</p><p>Pasa el ratón por la primera celda de una fila para ver la información de su instrucción.</p>",
-          "ca": "<p>El <b><span style=\"color:#c62828\">Timeline</span></b> de l'<b>execució seqüencial</b> del programa (model simplificat) mostra cada instrucció (files) cicle a cicle (columnes), a mesura que passa per les diferents etapes del seu processament:<br>&nbsp;&nbsp;&nbsp;&nbsp;<b class=\"stage\">D</b> dispatch, despatx<br>&nbsp;&nbsp;&nbsp;&nbsp;<b class=\"stage\">E</b> execute, execució (també de les càrregues i els emmagatzematges)<br>&nbsp;&nbsp;&nbsp;&nbsp;<b class=\"stage\">W</b> write, escriptura del resultat<br>&nbsp;&nbsp;&nbsp;&nbsp;<b class=\"stage\">R</b> retire, retirada</p><p>Les dues instruccions anteriors al bucle triguen 7 cicles, un sol cop. Després, cada iteració triga <b>29 cicles</b> (la primera, del cicle 7 al 35).</p><p>Passa el ratolí per la primera cel·la d'una fila per veure la informació de la seva instrucció.</p>"
+          "en": "<p class=\"card-key\">One iteration takes 12 + 8 + 9 = <b>29 cycles</b>, as calculated.</p><p>Point at the first cell of a row to see the information of its instruction.</p>",
+          "es": "<p class=\"card-key\">Una iteración tarda 12 + 8 + 9 = <b>29 ciclos</b>, como en el cálculo.</p><p>Apunta a la primera celda de una fila para ver la información de su instrucción.</p>",
+          "ca": "<p class=\"card-key\">Una iteració triga 12 + 8 + 9 = <b>29 cicles</b>, com en el càlcul.</p><p>Apunta a la primera cel·la d'una fila per veure la informació de la seva instrucció.</p>"
         },
         "actions": [
           "setProcessor:ROBsize=1",
@@ -1460,11 +1506,128 @@
           "switchTo:timelineComponent",
           "timeline:ports=off",
           "timeline:cycles=36",
-          "timeline:width=0.67"
+          "timeline:fill=on",
+          "timeline:brace=off",
+          "timeline:reveal=6"
         ],
         "next": [
           "q-seq-v1"
-        ]
+        ],
+        "guide": {
+          "again": {
+            "en": "Again",
+            "es": "Otra vez",
+            "ca": "Una altra vegada"
+          },
+          "stops": [
+            {
+              "targets": [
+                "#canvas-container"
+              ],
+              "hold": 4000,
+              "text": {
+                "en": "<p>The <b><span style=\"color:#c62828\">Timeline</span></b> shows each instruction (rows) cycle by cycle (columns).</p><p>Let's follow the instructions, one at a time.</p>",
+                "es": "<p>El <b><span style=\"color:#c62828\">Timeline</span></b> muestra cada instrucción (filas) ciclo a ciclo (columnas).</p><p>Sigamos las instrucciones, de una en una.</p>",
+                "ca": "<p>El <b><span style=\"color:#c62828\">Timeline</span></b> mostra cada instrucció (files) cicle a cicle (columnes).</p><p>Seguim les instruccions, d'una en una.</p>"
+              }
+            },
+            {
+              "targets": [
+                {
+                  "timeline": {
+                    "row": 2
+                  }
+                }
+              ],
+              "play": {
+                "from": 7,
+                "to": 13,
+                "ms": 350,
+                "read": 900
+              },
+              "hold": 900,
+              "text": {
+                "en": "<p>A load, <b>tmp = V[i]</b>:</p><p data-from=\"7\"><b class=\"stage\">D</b> Dispatch</p><p data-from=\"8\"><b class=\"stage\">E</b> Execute: 4 cycles, its latency</p><p data-from=\"12\"><b class=\"stage\">W</b> Write the result</p><p data-from=\"13\"><b class=\"stage\">R</b> Retire</p>",
+                "es": "<p>Una carga, <b>tmp = V[i]</b>:</p><p data-from=\"7\"><b class=\"stage\">D</b> Dispatch (despacho)</p><p data-from=\"8\"><b class=\"stage\">E</b> Execute (ejecución): 4 ciclos, su latencia</p><p data-from=\"12\"><b class=\"stage\">W</b> Write (escribe el resultado)</p><p data-from=\"13\"><b class=\"stage\">R</b> Retire (retiro)</p>",
+                "ca": "<p>Una càrrega, <b>tmp = V[i]</b>:</p><p data-from=\"7\"><b class=\"stage\">D</b> Dispatch (despatx)</p><p data-from=\"8\"><b class=\"stage\">E</b> Execute (execució): 4 cicles, la seva latència</p><p data-from=\"12\"><b class=\"stage\">W</b> Write (escriu el resultat)</p><p data-from=\"13\"><b class=\"stage\">R</b> Retire (retirada)</p>"
+              }
+            },
+            {
+              "targets": [
+                {
+                  "timeline": {
+                    "rows": [
+                      2,
+                      3
+                    ]
+                  }
+                }
+              ],
+              "play": {
+                "from": 13,
+                "to": 17,
+                "ms": 400,
+                "read": 3000
+              },
+              "hold": 700,
+              "text": {
+                "en": "<p data-from=\"13\">The next instruction starts (<b class=\"stage\">D</b>) while the previous one retires (<b class=\"stage\">R</b>): <b class=\"stage\">R</b> adds no time.</p>",
+                "es": "<p data-from=\"13\">La instrucción siguiente empieza (<b class=\"stage\">D</b>) mientras la anterior se retira (<b class=\"stage\">R</b>): <b class=\"stage\">R</b> no añade tiempo.</p>",
+                "ca": "<p data-from=\"13\">La instrucció següent comença (<b class=\"stage\">D</b>) mentre l'anterior es retira (<b class=\"stage\">R</b>): <b class=\"stage\">R</b> no afegeix temps.</p>"
+              }
+            },
+            {
+              "targets": [
+                {
+                  "timeline": {
+                    "rows": [
+                      2,
+                      8
+                    ]
+                  }
+                }
+              ],
+              "play": {
+                "from": 17,
+                "to": 35,
+                "ms": 200
+              },
+              "hold": 900,
+              "text": {
+                "en": "<p>Only <b class=\"stage\">E</b> changes: 4, 2 or 1 cycles.</p>",
+                "es": "<p>Solo cambia <b class=\"stage\">E</b>: 4, 2 o 1 ciclos.</p>",
+                "ca": "<p>Només canvia <b class=\"stage\">E</b>: 4, 2 o 1 cicles.</p>"
+              }
+            },
+            {
+              "targets": [
+                {
+                  "timeline": {
+                    "rows": [
+                      2,
+                      8
+                    ]
+                  }
+                }
+              ],
+              "actions": [
+                "timeline:reveal=off",
+                "timeline:brace=7-35"
+              ],
+              "hold": 6000,
+              "text": {
+                "en": "<p>One iteration: 2 loads × 6 + 2 float additions × 4 + 3 others × 3</p><p>= 12 + 8 + 9 = <b>29 cycles</b></p>",
+                "es": "<p>Una iteración: 2 cargas × 6 + 2 sumas de floats × 4 + 3 más × 3</p><p>= 12 + 8 + 9 = <b>29 ciclos</b></p>",
+                "ca": "<p>Una iteració: 2 càrregues × 6 + 2 sumes de floats × 4 + 3 més × 3</p><p>= 12 + 8 + 9 = <b>29 cicles</b></p>"
+              },
+              "wide": true
+            }
+          ],
+          "end": [
+            "timeline:reveal=off",
+            "timeline:brace=7-35"
+          ]
+        }
       },
       {
         "id": "q-seq-v1",
@@ -1475,9 +1638,9 @@
           "ca": "I el programa V1?"
         },
         "questionText": {
-          "en": "<p>According to this model, one instruction at a time, an iteration of Base takes 29 cycles. The simulator measured <b>4 for Base and 2 for V1</b>.</p><p>Now apply the model to <b>V1</b>: 2 loads, 2 float additions and 3 integer or branch instructions. What do you conclude?</p>",
-          "es": "<p>Según este modelo, de una en una, una iteración de Base tarda 29 ciclos. El simulador midió <b>4 para Base y 2 para V1</b>.</p><p>Aplica ahora el modelo a <b>V1</b>: 2 cargas, 2 sumas de floats y 3 instrucciones enteras o de salto. ¿Qué concluyes?</p>",
-          "ca": "<p>Segons aquest model, d'una en una, una iteració de Base triga 29 cicles. El simulador va mesurar <b>4 per a Base i 2 per a V1</b>.</p><p>Aplica ara el model a <b>V1</b>: 2 càrregues, 2 sumes de floats i 3 instruccions enteres o de salt. Què en conclous?</p>"
+          "en": "<p>One at a time, Base takes 29 cycles. Measured: 4 for Base and 2 for V1.</p><p><b>What does this model give for V1?</b></p>",
+          "es": "<p>De una en una, Base tarda 29 ciclos. Medidos: 4 en Base y 2 en V1.</p><p><b>¿Qué da este modelo para V1?</b></p>",
+          "ca": "<p>D'una en una, Base triga 29 cicles. Mesurats: 4 a Base i 2 a V1.</p><p><b>Què dona aquest model per a V1?</b></p>"
         },
         "answerMode": "single",
         "answers": [
@@ -1578,9 +1741,9 @@
           "ca": "Moltes instruccions alhora"
         },
         "description": {
-          "en": "<p>The program <b>Base</b> on our processor, with resources to spare: up to {{dispatch}} instructions enter each cycle (<b class=\"stage\">D</b>), <b>in program order</b>, and there is room to execute them all (<b class=\"stage\">E</b>). One colour for each iteration.</p><p><b>Point</b> at any cell: the line above the timeline says what it means, and the instructions related to it are marked. <b>Click</b> to pin it and read its explanation (Esc releases it). The wheel moves the timeline one row, Page Up / Page Down one iteration.</p><p>Two new symbols appear: <b>·</b> and <b>-</b>. Click <b>🔍 Explore</b> to give the timeline more room.</p>",
-          "es": "<p>El programa <b>Base</b> en nuestro procesador, con recursos de sobra: cada ciclo entran hasta {{dispatch}} instrucciones (<b class=\"stage\">D</b>), <b>en el orden del programa</b>, y hay sitio para ejecutarlas todas (<b class=\"stage\">E</b>). Un color por iteración.</p><p><b>Apunta</b> a cualquier celda: la línea de encima del timeline dice qué significa, y se marcan las instrucciones relacionadas con ella. <b>Haz clic</b> para fijarla y leer su explicación (Esc la suelta). La rueda mueve el timeline una fila, Re Pág / Av Pág una iteración.</p><p>Aparecen dos símbolos nuevos: <b>·</b> y <b>-</b>. Haz clic en <b>🔍 Explorar</b> para dar más espacio al timeline.</p>",
-          "ca": "<p>El programa <b>Base</b> al nostre processador, amb recursos de sobres: cada cicle entren fins a {{dispatch}} instruccions (<b class=\"stage\">D</b>), <b>en l'ordre del programa</b>, i hi ha lloc per executar-les totes (<b class=\"stage\">E</b>). Un color per iteració.</p><p><b>Apunta</b> a qualsevol cel·la: la línia de damunt del timeline diu què significa, i es marquen les instruccions que hi estan relacionades. <b>Fes clic</b> per fixar-la i llegir-ne l'explicació (Esc la deixa anar). La roda mou el timeline una fila, Re Pàg / Av Pàg una iteració.</p><p>Apareixen dos símbols nous: <b>·</b> i <b>-</b>. Fes clic a <b>🔍 Explora</b> per donar més espai al timeline.</p>"
+          "en": "<p>The program <b>Base</b> on our processor, with resources to spare: up to {{dispatch}} instructions enter each cycle (<b class=\"stage\">D</b>), <b>in program order</b>, and there is room to execute them all (<b class=\"stage\">E</b>); lesson 0B will remove this assumption. One colour for each iteration.</p><p><b>Point</b> at any cell: the line above the timeline says what it means, and the instructions related to it are marked. <b>Click</b> to pin it and read its explanation (Esc releases it). The wheel moves the timeline one row, Page Up / Page Down one iteration.</p><p>Two new symbols appear: <b>·</b> and <b>-</b>. Click <b>🔍 Explore</b> to give the timeline more room.</p>",
+          "es": "<p>El programa <b>Base</b> en nuestro procesador, con recursos de sobra: cada ciclo entran hasta {{dispatch}} instrucciones (<b class=\"stage\">D</b>), <b>en el orden del programa</b>, y hay sitio para ejecutarlas todas (<b class=\"stage\">E</b>); la lección 0B quitará esta suposición. Un color por iteración.</p><p><b>Apunta</b> a cualquier celda: la línea de encima del timeline dice qué significa, y se marcan las instrucciones relacionadas con ella. <b>Haz clic</b> para fijarla y leer su explicación (Esc la suelta). La rueda mueve el timeline una fila, Re Pág / Av Pág una iteración.</p><p>Aparecen dos símbolos nuevos: <b>·</b> y <b>-</b>. Haz clic en <b>🔍 Explorar</b> para dar más espacio al timeline.</p>",
+          "ca": "<p>El programa <b>Base</b> al nostre processador, amb recursos de sobres: cada cicle entren fins a {{dispatch}} instruccions (<b class=\"stage\">D</b>), <b>en l'ordre del programa</b>, i hi ha lloc per executar-les totes (<b class=\"stage\">E</b>); la lliçó 0B traurà aquesta suposició. Un color per iteració.</p><p><b>Apunta</b> a qualsevol cel·la: la línia de damunt del timeline diu què significa, i es marquen les instruccions que hi estan relacionades. <b>Fes clic</b> per fixar-la i llegir-ne l'explicació (Esc la deixa anar). La roda mou el timeline una fila, Re Pàg / Av Pàg una iteració.</p><p>Apareixen dos símbols nous: <b>·</b> i <b>-</b>. Fes clic a <b>🔍 Explora</b> per donar més espai al timeline.</p>"
         },
         "anchor": "#right-panel",
         "position": "inside-right",
@@ -1596,15 +1759,9 @@
           "timeline:critical=off",
           "timeline:ports=off",
           "timeline:cycles=30",
-          "timeline:width=0.67"
+          "timeline:fill=off"
         ],
         "explore": true,
-        "exploreActions": [
-          "timeline:width=0.97"
-        ],
-        "exploreEndActions": [
-          "timeline:width=0.67"
-        ],
         "exploreHint": {
           "en": "<p>When you are done exploring, click <b>Continue</b>: next, questions about what you see in the timeline.</p>",
           "es": "<p>Cuando acabes de explorar, haz clic en <b>Continuar</b>: a continuación, preguntas sobre lo que se ve en el timeline.</p>",
@@ -1623,9 +1780,9 @@
           "ca": "S'executa el programa en el seu ordre?"
         },
         "questionText": {
-          "en": "<p>Look at iteration 0 in the timeline. [0,3] is the instruction 3 of iteration 0.</p><p>Which instruction <b>starts to execute</b> (its first <b class=\"stage\">E</b>) <b>before an older one</b>, that is, one from a row above?</p>",
-          "es": "<p>Mira la iteración 0 en el timeline. [0,3] es la instrucción 3 de la iteración 0.</p><p>¿Qué instrucción <b>empieza a ejecutarse</b> (su primera <b class=\"stage\">E</b>) <b>antes que otra más antigua</b>, es decir, de una fila de más arriba?</p>",
-          "ca": "<p>Mira la iteració 0 al timeline. [0,3] és la instrucció 3 de la iteració 0.</p><p>Quina instrucció <b>comença a executar-se</b> (la seva primera <b class=\"stage\">E</b>) <b>abans que una altra de més antiga</b>, és a dir, d'una fila de més amunt?</p>"
+          "en": "<p>Which instruction of iteration 0 starts its <b class=\"stage\">E</b> <b>before an older one</b>?</p><p>([0,3]: iteration 0, instruction 3)</p>",
+          "es": "<p>¿Qué instrucción de la iteración 0 empieza su <b class=\"stage\">E</b> <b>antes que otra más antigua</b>?</p><p>([0,3]: iteración 0, instrucción 3)</p>",
+          "ca": "<p>Quina instrucció de la iteració 0 comença la seva <b class=\"stage\">E</b> <b>abans que una altra de més antiga</b>?</p><p>([0,3]: iteració 0, instrucció 3)</p>"
         },
         "answerMode": "single",
         "answers": [
@@ -1705,8 +1862,7 @@
           "selectProgram:Base",
           "switchTo:timelineComponent",
           "timeline:critical=off",
-          "timeline:cycles=30",
-          "timeline:width=0.68"
+          "timeline:cycles=30"
         ],
         "next": [
           "q-dot"
@@ -1716,9 +1872,9 @@
         "id": "q-dot",
         "help": {
           "hint": {
-            "en": "Point at a cell with that symbol in the timeline: the line above the timeline explains it. Click it to pin it, and the <b>Details</b> panel gives its full explanation and the legend of the symbols.",
-            "es": "Apunta a una celda con ese símbolo en el timeline: la línea de encima del timeline la explica. Haz clic para fijarla, y el panel <b>Detalles</b> da su explicación completa y la leyenda de los símbolos.",
-            "ca": "Apunta a una cel·la amb aquest símbol al timeline: la línia de sobre del timeline l'explica. Fes-hi clic per fixar-la, i el panell <b>Detalls</b> en dona l'explicació completa i la llegenda dels símbols."
+            "en": "Point at a cell with that symbol in the timeline: the line above the timeline explains it. Click it to pin it, and the <b>Details</b> panel gives its full explanation.",
+            "es": "Apunta a una celda con ese símbolo en el timeline: la línea de encima del timeline la explica. Haz clic para fijarla, y el panel <b>Detalles</b> da su explicación completa.",
+            "ca": "Apunta a una cel·la amb aquest símbol al timeline: la línia de sobre del timeline l'explica. Fes-hi clic per fixar-la, i el panell <b>Detalls</b> en dona l'explicació completa."
           },
           "show": {
             "text": {
@@ -1806,8 +1962,7 @@
           "selectProgram:Base",
           "switchTo:timelineComponent",
           "timeline:critical=off",
-          "timeline:cycles=30",
-          "timeline:width=0.68"
+          "timeline:cycles=30"
         ]
       },
       {
@@ -1927,8 +2082,7 @@
           "programView:perf",
           "switchTo:timelineComponent",
           "timeline:cycles=30",
-          "sidePanel:show",
-          "timeline:width=0.68"
+          "sidePanel:show"
         ],
         "next": [
           "q-tmp"
@@ -1943,9 +2097,9 @@
           "ca": "Dos valors de tmp alhora?"
         },
         "questionText": {
-          "en": "<p>The load [1,2], of the next iteration, writes its result in <b>tmp</b> in cycle 7 (<b class=\"stage\">W</b>). But the addition [0,5], older, reads <b>tmp</b> in cycle 8, and it needs the value of W[i] loaded by [0,4].</p><p>Why does [0,5] not add the wrong number?</p>",
-          "es": "<p>La carga [1,2], de la iteración siguiente, escribe su resultado en <b>tmp</b> en el ciclo 7 (<b class=\"stage\">W</b>). Pero la suma [0,5], más antigua, lee <b>tmp</b> en el ciclo 8, y necesita el valor de W[i] que ha cargado [0,4].</p><p>¿Por qué [0,5] no suma un número equivocado?</p>",
-          "ca": "<p>La càrrega [1,2], de la iteració següent, escriu el seu resultat a <b>tmp</b> al cicle 7 (<b class=\"stage\">W</b>). Però la suma [0,5], més antiga, llegeix <b>tmp</b> al cicle 8, i necessita el valor de W[i] que ha carregat [0,4].</p><p>Per què [0,5] no suma un número equivocat?</p>"
+          "en": "<p>[1,2] writes <b>tmp</b> in cycle 7. [0,5], older, reads it in cycle 8.</p><p><b>Why does [0,5] not add a wrong value?</b></p>",
+          "es": "<p>[1,2] escribe <b>tmp</b> en el ciclo 7. [0,5], más antigua, lo lee en el ciclo 8.</p><p><b>¿Por qué [0,5] no suma un valor equivocado?</b></p>",
+          "ca": "<p>[1,2] escriu <b>tmp</b> al cicle 7. [0,5], més antiga, el llegeix al cicle 8.</p><p><b>Per què [0,5] no suma un valor equivocat?</b></p>"
         },
         "answerMode": "single",
         "answers": [
@@ -2025,8 +2179,7 @@
           "selectProgram:Base",
           "switchTo:timelineComponent",
           "timeline:critical=off",
-          "timeline:cycles=30",
-          "timeline:width=0.68"
+          "timeline:cycles=30"
         ],
         "next": [
           "q-dash"
@@ -2041,9 +2194,9 @@
           "ca": "Acabades, però encara hi són"
         },
         "questionText": {
-          "en": "<p>The instructions of the loop control, such as [0,6] i = i + 1, finish very early, and then show many dashes <b>-</b> before their <b class=\"stage\">R</b> (retire).</p><p>Do those waits delay any other instruction?</p>",
-          "es": "<p>Las instrucciones de control del bucle, como [0,6] i = i + 1, acaban muy pronto, y luego muestran muchos guiones <b>-</b> antes de su <b class=\"stage\">R</b> (retire).</p><p>¿Retrasan esas esperas a alguna otra instrucción?</p>",
-          "ca": "<p>Les instruccions de control del bucle, com ara [0,6] i = i + 1, acaben molt aviat, i després mostren molts guions <b>-</b> abans de la seva <b class=\"stage\">R</b> (retire).</p><p>Endarrereixen aquestes esperes cap altra instrucció?</p>"
+          "en": "<p>[0,6] i = i + 1 finishes early, and then waits (<b>-</b>) until its <b class=\"stage\">R</b>.</p><p><b>Does that wait delay any other instruction?</b></p>",
+          "es": "<p>[0,6] i = i + 1 acaba pronto, y después espera (<b>-</b>) hasta su <b class=\"stage\">R</b>.</p><p><b>¿Retrasa esa espera a alguna otra instrucción?</b></p>",
+          "ca": "<p>[0,6] i = i + 1 acaba aviat, i després espera (<b>-</b>) fins a la seva <b class=\"stage\">R</b>.</p><p><b>Endarrereix aquesta espera cap altra instrucció?</b></p>"
         },
         "answerMode": "single",
         "answers": [
@@ -2123,8 +2276,7 @@
           "selectProgram:Base",
           "switchTo:timelineComponent",
           "timeline:critical=off",
-          "timeline:cycles=30",
-          "timeline:width=0.68"
+          "timeline:cycles=30"
         ],
         "next": [
           "by-hand",
@@ -2172,9 +2324,9 @@
           "ca": "Tu ets el processador"
         },
         "questionText": {
-          "en": "<p>Now the program <b>V1</b>, whose timeline you have not seen. The table gives its latencies. With resources to spare, the loads execute:</p><ul><li>iteration 0: in cycles 2, 3, 4 and <b>5</b>;</li><li>iteration 1: in cycles 3, 4, 5 and <b>6</b>.</li></ul><p>In which cycle is the <b>last E</b> of each of these additions?</p>",
-          "es": "<p>Ahora el programa <b>V1</b>, cuyo timeline no has visto. La tabla da sus latencias. Con recursos de sobra, las cargas se ejecutan:</p><ul><li>iteración 0: en los ciclos 2, 3, 4 y <b>5</b>;</li><li>iteración 1: en los ciclos 3, 4, 5 y <b>6</b>.</li></ul><p>¿En qué ciclo está la <b>última E</b> de cada una de estas sumas?</p>",
-          "ca": "<p>Ara el programa <b>V1</b>, el timeline del qual no has vist. La taula dona les seves latències. Amb recursos de sobres, les càrregues s'executen:</p><ul><li>iteració 0: als cicles 2, 3, 4 i <b>5</b>;</li><li>iteració 1: als cicles 3, 4, 5 i <b>6</b>.</li></ul><p>En quin cicle hi ha l'<b>última E</b> de cadascuna d'aquestes sumes?</p>"
+          "en": "<p>The loads of iteration 0 finish in cycle 5; those of iteration 1, in cycle 6.</p><p><b>In which cycle is the last <b class=\"stage\">E</b> of each addition?</b></p>",
+          "es": "<p>Las cargas de la iteración 0 acaban en el ciclo 5; las de la iteración 1, en el 6.</p><p><b>¿En qué ciclo está la última <b class=\"stage\">E</b> de cada suma?</b></p>",
+          "ca": "<p>Les càrregues de la iteració 0 acaben al cicle 5; les de la iteració 1, al 6.</p><p><b>En quin cicle hi ha l'última <b class=\"stage\">E</b> de cada suma?</b></p>"
         },
         "answerMode": "numbers",
         "answers": [],
@@ -2304,8 +2456,7 @@
           "selectProgram:V1",
           "switchTo:timelineComponent",
           "timeline:critical=off",
-          "timeline:cycles=30",
-          "timeline:width=0.67"
+          "timeline:cycles=30"
         ],
         "next": [
           "welcome"
@@ -2327,9 +2478,9 @@
           "ca": "Una iteració, i el bucle"
         },
         "questionText": {
-          "en": "<p>The timeline of the program <b>Base</b>. Measure two things:</p><p><b>(a)</b> How long does iteration 0 execute, from the first <b class=\"stage\">E</b> of its loads to the last <b class=\"stage\">E</b> of [0,5], both included?</p><p><b>(b)</b> Once the pattern repeats, how many cycles are there between an iteration and the next one (the same instruction in both)?</p>",
-          "es": "<p>El timeline del programa <b>Base</b>. Mide dos cosas:</p><p><b>(a)</b> ¿Cuánto tiempo se ejecuta la iteración 0, de la primera <b class=\"stage\">E</b> de sus cargas a la última <b class=\"stage\">E</b> de [0,5], ambas incluidas?</p><p><b>(b)</b> Cuando el patrón ya se repite, ¿cuántos ciclos separan una iteración de la siguiente (la misma instrucción en las dos)?</p>",
-          "ca": "<p>El timeline del programa <b>Base</b>. Mesura dues coses:</p><p><b>(a)</b> Quant temps s'executa la iteració 0, de la primera <b class=\"stage\">E</b> de les seves càrregues a l'última <b class=\"stage\">E</b> de [0,5], totes dues incloses?</p><p><b>(b)</b> Quan el patró ja es repeteix, quants cicles separen una iteració de la següent (la mateixa instrucció a totes dues)?</p>"
+          "en": "<p><b>(a)</b> How long does iteration 0 take, from its first <b class=\"stage\">E</b> to the last <b class=\"stage\">E</b> of [0,5]?</p><p><b>(b)</b> Later, every how many cycles does the pattern repeat?</p>",
+          "es": "<p><b>(a)</b> ¿Cuánto dura la iteración 0, de su primera <b class=\"stage\">E</b> a la última <b class=\"stage\">E</b> de [0,5]?</p><p><b>(b)</b> Más adelante, ¿cada cuántos ciclos se repite el patrón?</p>",
+          "ca": "<p><b>(a)</b> Quant dura la iteració 0, de la seva primera <b class=\"stage\">E</b> a l'última <b class=\"stage\">E</b> de [0,5]?</p><p><b>(b)</b> Més endavant, cada quants cicles es repeteix el patró?</p>"
         },
         "answerMode": "numbers",
         "answers": [],
@@ -2406,8 +2557,7 @@
           "selectProgram:Base",
           "switchTo:timelineComponent",
           "timeline:critical=off",
-          "timeline:cycles=36",
-          "timeline:width=0.68"
+          "timeline:cycles=36"
         ],
         "next": [
           "q-pace-v1"
@@ -2422,9 +2572,9 @@
           "ca": "Què és diferent a V1?"
         },
         "questionText": {
-          "en": "<p>And now the timeline of <b>V1</b>, that you computed by hand. Compare it with Base: iteration 0 took 8 cycles there, and there was one iteration every 4.</p><p>Why does V1 take half the time?</p>",
-          "es": "<p>Y ahora el timeline de <b>V1</b>, que calculaste a mano. Compáralo con Base: allí la iteración 0 duraba 8 ciclos, y había una iteración cada 4.</p><p>¿Por qué V1 tarda la mitad?</p>",
-          "ca": "<p>I ara el timeline de <b>V1</b>, que vas calcular a mà. Compara'l amb Base: allà la iteració 0 durava 8 cicles, i hi havia una iteració cada 4.</p><p>Per què V1 triga la meitat?</p>"
+          "en": "<p>In Base, iteration 0 takes 8 cycles, and there is one iteration every 4.</p><p><b>Why does V1 take half the time?</b></p>",
+          "es": "<p>En Base, la iteración 0 dura 8 ciclos, y hay una iteración cada 4.</p><p><b>¿Por qué V1 tarda la mitad?</b></p>",
+          "ca": "<p>A Base, la iteració 0 dura 8 cicles, i hi ha una iteració cada 4.</p><p><b>Per què V1 triga la meitat?</b></p>"
         },
         "answerMode": "single",
         "answers": [
@@ -2504,8 +2654,7 @@
           "selectProgram:V1",
           "switchTo:timelineComponent",
           "timeline:critical=off",
-          "timeline:cycles=36",
-          "timeline:width=0.68"
+          "timeline:cycles=36"
         ],
         "next": [
           "q-back"
@@ -2520,9 +2669,9 @@
           "ca": "Des del final, cap enrere"
         },
         "questionText": {
-          "en": "<p>Again the program <b>Base</b>. Start from the addition <b>[2,5]</b> and go back: who gave it the <b>last</b> of its data? And who gave that one the last of its own? And that one?</p>",
-          "es": "<p>Otra vez el programa <b>Base</b>. Parte de la suma <b>[2,5]</b> y ve hacia atrás: ¿quién le dio el <b>último</b> de sus datos? ¿Y a esa, quién le dio el último de los suyos? ¿Y a esa otra?</p>",
-          "ca": "<p>Una altra vegada el programa <b>Base</b>. Parteix de la suma <b>[2,5]</b> i ves cap enrere: qui li va donar l'<b>última</b> de les seves dades? I a aquesta, qui li va donar l'última de les seves? I a aquella altra?</p>"
+          "en": "<p>Start at the addition <b>[2,5]</b> and go back, each time to the one that gave its <b>last</b> data.</p><p><b>Which path do you get?</b></p>",
+          "es": "<p>Parte de la suma <b>[2,5]</b> y ve hacia atrás, siempre a quien le dio su <b>último</b> dato.</p><p><b>¿Qué camino sale?</b></p>",
+          "ca": "<p>Parteix de la suma <b>[2,5]</b> i ves cap enrere, sempre a qui li va donar l'<b>última</b> dada.</p><p><b>Quin camí surt?</b></p>"
         },
         "answerMode": "single",
         "answers": [
@@ -2602,8 +2751,7 @@
           "selectProgram:Base",
           "switchTo:timelineComponent",
           "timeline:critical=off",
-          "timeline:cycles=36",
-          "timeline:width=0.68"
+          "timeline:cycles=36"
         ],
         "next": [
           "critical"
@@ -2632,16 +2780,9 @@
           "reveal:timelineCritical",
           "switchTo:timelineComponent",
           "timeline:critical=on",
-          "timeline:cycles=36",
-          "timeline:width=0.67"
+          "timeline:cycles=36"
         ],
         "explore": true,
-        "exploreActions": [
-          "timeline:width=0.97"
-        ],
-        "exploreEndActions": [
-          "timeline:width=0.67"
-        ],
         "exploreHint": {
           "en": "<p>When you are done exploring, click <b>Continue</b>: next, an experiment.</p>",
           "es": "<p>Cuando acabes de explorar, haz clic en <b>Continuar</b>: a continuación, un experimento.</p>",
@@ -2660,9 +2801,9 @@
           "ca": "Prediu: unes càrregues molt més lentes"
         },
         "description": {
-          "en": "<p>An experiment with the processor: each <b>load</b> will take <b>20 cycles instead of 4</b>. There are two in each iteration of Base, which now takes 4 cycles.</p><p><b>How much will an iteration take?</b></p>",
-          "es": "<p>Un experimento con el procesador: cada <b>carga</b> tardará <b>20 ciclos en lugar de 4</b>. Hay dos en cada iteración de Base, que ahora tarda 4 ciclos.</p><p><b>¿Cuánto tardará una iteración?</b></p>",
-          "ca": "<p>Un experiment amb el processador: cada <b>càrrega</b> trigarà <b>20 cicles en lloc de 4</b>. N'hi ha dues a cada iteració de Base, que ara triga 4 cicles.</p><p><b>Quant trigarà una iteració?</b></p>"
+          "en": "<p>An iteration of Base takes 4 cycles. Now each <b>load</b> will take <b>20 cycles instead of 4</b>.</p><p><b>How long will an iteration take?</b></p>",
+          "es": "<p>Una iteración de Base tarda 4 ciclos. Ahora cada <b>carga</b> tardará <b>20 ciclos en lugar de 4</b>.</p><p><b>¿Cuánto tardará una iteración?</b></p>",
+          "ca": "<p>Una iteració de Base triga 4 cicles. Ara cada <b>càrrega</b> trigarà <b>20 cicles en lloc de 4</b>.</p><p><b>Quant trigarà una iteració?</b></p>"
         },
         "anchor": "#right-panel",
         "position": "inside-top-left",
@@ -2745,9 +2886,9 @@
           "ca": "Prediu: una suma més ràpida"
         },
         "description": {
-          "en": "<p>Now the opposite: the loads take 4 cycles again, and each <b>float addition</b> takes <b>1 cycle instead of 2</b>: only one cycle less.</p><p><b>How much will an iteration of Base take?</b></p>",
-          "es": "<p>Ahora lo contrario: las cargas vuelven a tardar 4 ciclos, y cada <b>suma de floats</b> tarda <b>1 ciclo en lugar de 2</b>: solo un ciclo menos.</p><p><b>¿Cuánto tardará una iteración de Base?</b></p>",
-          "ca": "<p>Ara al contrari: les càrregues tornen a trigar 4 cicles, i cada <b>suma de floats</b> triga <b>1 cicle en lloc de 2</b>: només un cicle menys.</p><p><b>Quant trigarà una iteració de Base?</b></p>"
+          "en": "<p>The loads take 4 cycles again. Each <b>float addition</b> will take <b>1 cycle instead of 2</b>.</p><p><b>How long will an iteration take?</b></p>",
+          "es": "<p>Las cargas vuelven a tardar 4 ciclos. Cada <b>suma de floats</b> tardará <b>1 ciclo en lugar de 2</b>.</p><p><b>¿Cuánto tardará una iteración?</b></p>",
+          "ca": "<p>Les càrregues tornen a trigar 4 cicles. Cada <b>suma de floats</b> trigarà <b>1 cicle en lloc de 2</b>.</p><p><b>Quant trigarà una iteració?</b></p>"
         },
         "anchor": "#right-panel",
         "position": "inside-top-left",
@@ -2831,9 +2972,9 @@
           "ca": "De tornada a la paradoxa"
         },
         "questionText": {
-          "en": "<p>The table of part 1, for each algorithmic operation:</p><table style=\"border-collapse:collapse;margin:6px 0\"><tr><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"></th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\">C code</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Instructions</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Cycles</th></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b>Base</b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><code>sum = sum + V[i] + W[i]</code></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">7</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b>V1</b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><code>sum = sum + (V[i] + W[i])</code></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">7</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b>V2</b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><code>sum = sum + V[i] + W[i] + V[i+1] + W[i+1]</code></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">5.5</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td></tr></table><p>A column is missing. <b>How many additions does the chain of <i>sum</i> have, for each algorithmic operation</b>, in each program? (V2 does 2 operations in each iteration.)</p>",
-          "es": "<p>La tabla de la parte 1, por operación algorítmica:</p><table style=\"border-collapse:collapse;margin:6px 0\"><tr><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"></th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\">Código C</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Instrucciones</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Ciclos</th></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b>Base</b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><code>sum = sum + V[i] + W[i]</code></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">7</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b>V1</b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><code>sum = sum + (V[i] + W[i])</code></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">7</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b>V2</b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><code>sum = sum + V[i] + W[i] + V[i+1] + W[i+1]</code></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">5,5</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td></tr></table><p>Falta una columna. <b>¿Cuántas sumas tiene la cadena de <i>sum</i>, por operación algorítmica</b>, en cada programa? (V2 hace 2 operaciones en cada iteración.)</p>",
-          "ca": "<p>La taula de la part 1, per operació algorísmica:</p><table style=\"border-collapse:collapse;margin:6px 0\"><tr><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"></th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\">Codi C</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Instruccions</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Cicles</th></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b>Base</b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><code>sum = sum + V[i] + W[i]</code></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">7</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b>V1</b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><code>sum = sum + (V[i] + W[i])</code></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">7</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b>V2</b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><code>sum = sum + V[i] + W[i] + V[i+1] + W[i+1]</code></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">5,5</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td></tr></table><p>Hi falta una columna. <b>Quantes sumes té la cadena de <i>sum</i>, per operació algorísmica</b>, a cada programa? (V2 fa 2 operacions a cada iteració.)</p>"
+          "en": "<table style=\"border-collapse:collapse;margin:6px 0\"><tr><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"></th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\">C code</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Instructions</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Cycles</th></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b>Base</b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><code>sum = sum + V[i] + W[i]</code></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">7</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b>V1</b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><code>sum = sum + (V[i] + W[i])</code></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">7</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b>V2</b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><code>sum = sum + V[i] + W[i] + V[i+1] + W[i+1]</code></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">5.5</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td></tr></table><p><b>How many additions does the chain of <i>sum</i> have, per operation?</b></p><p>(An iteration of V2 does 2 operations.)</p>",
+          "es": "<table style=\"border-collapse:collapse;margin:6px 0\"><tr><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"></th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\">Código C</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Instrucciones</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Ciclos</th></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b>Base</b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><code>sum = sum + V[i] + W[i]</code></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">7</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b>V1</b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><code>sum = sum + (V[i] + W[i])</code></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">7</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b>V2</b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><code>sum = sum + V[i] + W[i] + V[i+1] + W[i+1]</code></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">5,5</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td></tr></table><p><b>¿Cuántas sumas tiene la cadena de <i>sum</i>, por operación?</b></p><p>(Una iteración de V2 hace 2 operaciones.)</p>",
+          "ca": "<table style=\"border-collapse:collapse;margin:6px 0\"><tr><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"></th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\">Codi C</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Instruccions</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Cicles</th></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b>Base</b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><code>sum = sum + V[i] + W[i]</code></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">7</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b>V1</b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><code>sum = sum + (V[i] + W[i])</code></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">7</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b>V2</b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><code>sum = sum + V[i] + W[i] + V[i+1] + W[i+1]</code></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">5,5</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td></tr></table><p><b>Quantes sumes té la cadena de <i>sum</i>, per operació?</b></p><p>(Una iteració de V2 fa 2 operacions.)</p>"
         },
         "answerMode": "numbers",
         "answers": [],
@@ -2963,9 +3104,9 @@
           "ca": "Una altra cadena"
         },
         "questionText": {
-          "en": "<p>The program Base has another chain between iterations: <b>i = i + 1</b> needs the i of the previous iteration. It takes 1 cycle.</p><p>Why does it not appear in the time of the loop?</p>",
-          "es": "<p>El programa Base tiene otra cadena entre iteraciones: <b>i = i + 1</b> necesita el i de la iteración anterior. Tarda 1 ciclo.</p><p>¿Por qué no aparece en el tiempo del bucle?</p>",
-          "ca": "<p>El programa Base té una altra cadena entre iteracions: <b>i = i + 1</b> necessita el i de la iteració anterior. Triga 1 cicle.</p><p>Per què no apareix en el temps del bucle?</p>"
+          "en": "<p>Base has another chain: <b>i = i + 1</b>, 1 cycle per iteration.</p><p><b>Why does it not appear in the time of the loop?</b></p>",
+          "es": "<p>Base tiene otra cadena: <b>i = i + 1</b>, 1 ciclo por iteración.</p><p><b>¿Por qué no aparece en el tiempo del bucle?</b></p>",
+          "ca": "<p>Base té una altra cadena: <b>i = i + 1</b>, 1 cicle per iteració.</p><p><b>Per què no apareix en el temps del bucle?</b></p>"
         },
         "answerMode": "single",
         "answers": [
@@ -3045,8 +3186,7 @@
           "selectProgram:Base",
           "switchTo:timelineComponent",
           "timeline:critical=off",
-          "timeline:cycles=36",
-          "timeline:width=0.68"
+          "timeline:cycles=36"
         ],
         "next": [
           "rule"
@@ -3088,9 +3228,9 @@
           "ca": "Un bucle nou: V3"
         },
         "questionText": {
-          "en": "<p>The program <b>V3</b> is unrolled like V2, with 2 operations in each iteration, and has other parentheses:</p><p><code>sum = sum + ((V[i] + W[i]) + (V[i+1] + W[i+1]))</code></p><p>The table shows its instructions and their latencies. <b>How many cycles per algorithmic operation will it take?</b></p>",
-          "es": "<p>El programa <b>V3</b> está desenrollado como V2, con 2 operaciones en cada iteración, y tiene otros paréntesis:</p><p><code>sum = sum + ((V[i] + W[i]) + (V[i+1] + W[i+1]))</code></p><p>La tabla muestra sus instrucciones y sus latencias. <b>¿Cuántos ciclos por operación algorítmica tardará?</b></p>",
-          "ca": "<p>El programa <b>V3</b> està desenrotllat com V2, amb 2 operacions a cada iteració, i té altres parèntesis:</p><p><code>sum = sum + ((V[i] + W[i]) + (V[i+1] + W[i+1]))</code></p><p>La taula mostra les seves instruccions i les seves latències. <b>Quants cicles per operació algorísmica trigarà?</b></p>"
+          "en": "<p>V3 does 2 operations in each iteration:</p><p><code>sum = sum + ((V[i] + W[i]) + (V[i+1] + W[i+1]))</code></p><p><b>How many cycles per operation will it take?</b></p>",
+          "es": "<p>V3 hace 2 operaciones en cada iteración:</p><p><code>sum = sum + ((V[i] + W[i]) + (V[i+1] + W[i+1]))</code></p><p><b>¿Cuántos ciclos por operación tardará?</b></p>",
+          "ca": "<p>V3 fa 2 operacions a cada iteració:</p><p><code>sum = sum + ((V[i] + W[i]) + (V[i+1] + W[i+1]))</code></p><p><b>Quants cicles per operació trigarà?</b></p>"
         },
         "answerMode": "numbers",
         "answers": [],
@@ -3164,9 +3304,9 @@
           "ca": "I si continuem?"
         },
         "questionText": {
-          "en": "<p>Unroll the loop not 2 but <b>100 times</b>, with all the pairs inside the parentheses: 100 operations in each iteration and still a single addition in the chain. The rule gives 2 ÷ 100 = <b>0.02 cycles per operation</b>.</p><p>What would the processor need to reach it?</p>",
-          "es": "<p>Desenrolla el bucle no 2, sino <b>100 veces</b>, con todas las parejas dentro de los paréntesis: 100 operaciones en cada iteración y una sola suma en la cadena. La regla da 2 ÷ 100 = <b>0,02 ciclos por operación</b>.</p><p>¿Qué necesitaría el procesador para conseguirlo?</p>",
-          "ca": "<p>Desenrotlla el bucle no 2, sinó <b>100 vegades</b>, amb totes les parelles dins dels parèntesis: 100 operacions a cada iteració i una sola suma a la cadena. La regla dona 2 ÷ 100 = <b>0,02 cicles per operació</b>.</p><p>Què necessitaria el processador per aconseguir-ho?</p>"
+          "en": "<p>With 100 operations per iteration, and 1 addition in the chain, the rule gives <b>0.02 cycles per operation</b>.</p><p><b>What would the processor need?</b></p>",
+          "es": "<p>Con 100 operaciones por iteración, y 1 suma en la cadena, la regla da <b>0,02 ciclos por operación</b>.</p><p><b>¿Qué necesitaría el procesador?</b></p>",
+          "ca": "<p>Amb 100 operacions per iteració, i 1 suma a la cadena, la regla dona <b>0,02 cicles per operació</b>.</p><p><b>Què necessitaria el processador?</b></p>"
         },
         "answerMode": "single",
         "answers": [

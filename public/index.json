@@ -22,6 +22,7 @@
   "lesson": [
     "L0-tour",
     "L0A-ooo",
+    "L0B-bounds",
     "L0-intro",
     "L1-locality",
     "L2-cache",

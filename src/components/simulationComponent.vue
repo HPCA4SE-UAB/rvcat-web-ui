@@ -16,7 +16,7 @@
   import { buildResultContext, defaultResultName,
            resultMemoryColumns, resultContextLines, resultRepetitions } from '@/resultContext'
   import { countedOperations, isLabelsResult, resultStride, resultCyclesPerAlgOp, resultInstrPerAlgOp, speedupOver,
-           ALG_OP_HELP, ALG_OP_UNIT, algOpFormula } from '@/algOps'
+           ALG_OP_HELP, ALG_OP_UNIT } from '@/algOps'
 
   const { getExecutionResults } = useRVCAT_Api();
   const { registerHandler, registerProgressHandler, restartWorker } = inject('worker');
@@ -200,7 +200,7 @@
   }
 
   const displayText = computed(() => {
-    return t('Simulation: {program} on {processor}', { program: simState.simulatedProcess.name, processor: simState.processorName })
+    return t('Simulation: program {program} executed on {processor}', { program: simState.simulatedProcess.name, processor: simState.processorName })
   })
 
 /* ------------------------------------------------------------------
@@ -560,14 +560,12 @@
       ops:          ops ? ops.toLocaleString('en-US') : null,
       instrAlgOp:      instrAlgOp === null ? 'X' : instrAlgOp.toFixed(2),
       instrAlgOpTitle: instrAlgOp === null ? '' :
-        t('{instr} instructions / {ops} alg opers = {v} instr/alg oper', { instr: totalInstrs.toLocaleString('en-US'),
-          ops: (ops ?? nIters * stride).toLocaleString('en-US'), v: instrAlgOp.toFixed(2) }) +
-        (labels ? '' : ` (${t('{n} per iteration', { n: (totalInstrs / nIters).toFixed(2) })} ÷ ${stride})`),
+        t('{instr} instructions / {ops} algorithmic operations = {v}', { instr: totalInstrs.toLocaleString('en-US'),
+          ops: (ops ?? nIters * stride).toLocaleString('en-US'), v: instrAlgOp.toFixed(2) }),
       algOp:        algOp === null ? 'X' : algOp.toFixed(2),
       algOpTitle:   algOp === null ? '' :
-        labels ? t('{cycles} cycles / {ops} algorithmic operations = {v}: each loop counts S operations each time its branch is executed', {
-                   cycles: totalCycles.toLocaleString('en-US'), ops: ops?.toLocaleString('en-US'), v: algOp.toFixed(2) })
-               : `${algOpFormula(cpi, stride)}\n${t(ALG_OP_HELP)}`,
+        t('{cycles} cycles / {ops} algorithmic operations = {v}', { cycles: totalCycles.toLocaleString('en-US'),
+          ops: (ops ?? nIters * stride).toLocaleString('en-US'), v: algOp.toFixed(2) }),
       iters:        nIters.toLocaleString('en-US'),
       instructions: totalInstrs.toLocaleString('en-US'),
       cycles:       totalCycles.toLocaleString('en-US'),
@@ -606,10 +604,9 @@
   });
 
   const ipcTooltip = computed(() => {
-    const ipc = simState.executionResults?.["ipc"] ?? 0;
-    const dw  = simState.simulatedProcess?.dispatch || 1;
-    const efficiency = ((ipc / dw) * 100).toFixed(1);
-    return `IPC: ${ipc.toFixed(3)} | Dispatch Width: ${dw}\nEfficiency: ${efficiency}% of maximum possible IPC`;
+    const { instructions, cycles, ipc } = formattedResults.value
+    return t('{instr} instructions / {cycles} cycles = {v}. Maximum in this processor: {max}',
+             { instr: instructions, cycles, v: ipc, max: simState.simulatedProcess?.dispatch || 1 })
   });
 
   // there are results of the current program and processor
@@ -887,11 +884,15 @@
 
     <div id="simulation-results-info" class="results-info">
       <div v-if="!hasResults" class="no-results" id="no-results">
-        {{ t('No results yet: press ▶ Run Simulation to simulate {program} on {processor}.', { program: simState.simulatedProcess?.name ?? '', processor: simState.processorName ?? '' }) }}
+        {{ t('No results yet: press ▶ Run Simulation to execute program {program} on {processor}.', { program: simState.simulatedProcess?.name ?? '', processor: simState.processorName ?? '' }) }}
       </div>
       <template v-else>
         <!-- The main metrics, large -->
         <div class="key-metrics">
+          <div class="key-metric" id="cycles-item" :title="t('Total clock cycles')">
+            <span class="key-label">{{ t('Clock Cycles') }}</span>
+            <span class="key-value" id="cycles-output">{{ formattedResults.cycles }}</span>
+          </div>
           <div v-if="!formattedResults.labels" class="key-metric" id="cycles-per-iteration-item" :title="t('Clock cycles per loop iteration')">
             <span class="key-label">Cycles/iter</span>
             <span class="key-value" id="cycles-per-iteration-output">{{ formattedResults.cpi }}</span>
@@ -901,14 +902,14 @@
             <span class="key-value" id="cycles-per-alg-op-output">{{ formattedResults.algOp }}</span>
           </div>
           <div class="key-metric" id="IPC-item" :title="ipcTooltip">
-            <span class="key-label">IPC</span>
+            <span class="key-label">{{ t('IPC (Instr Per Cycle)') }}</span>
             <span class="key-value" id="IPC-output" :style="{ color: ipcColor }">{{ formattedResults.ipc }}</span>
           </div>
         </div>
         <div class="row">
-          <div v-if="formattedResults.ops" class="simulation-inline-item" id="operations-item">
+          <div v-if="formattedResults.ops" class="simulation-inline-item" id="operations-item" :title="t(ALG_OP_HELP)">
             <label>{{ t('Algorithmic operations:') }}</label>
-            <span id="operations-output" :title="t('Counted by the program: each loop adds S each time its branch is executed')">{{ formattedResults.ops }}</span>
+            <span id="operations-output">{{ formattedResults.ops }}</span>
           </div>
           <div v-if="!formattedResults.labels" class="simulation-inline-item" id="iterations-item">
             <label>{{ t('Iterations:') }}</label>
@@ -921,17 +922,13 @@
               {{ repetitions.reps }} × {{ (repetitions.itersPerRep ?? 0).toLocaleString('en-US') }}
             </span>
           </div>
-          <div class="simulation-inline-item" id="instructions-item">
+          <div class="simulation-inline-item" id="instructions-item" :title="t('Machine instructions executed by the processor')">
             <label>{{ t('Instructions:') }}</label>
-            <span id="instructions-output" :title="t('Total executed instructions')">{{ formattedResults.instructions }}</span>
+            <span id="instructions-output">{{ formattedResults.instructions }}</span>
           </div>
-          <div class="simulation-inline-item" id="cycles-item">
-            <label>{{ t('Clock Cycles:') }}</label>
-            <span id="cycles-output" :title="t('Total clock cycles')">{{ formattedResults.cycles }}</span>
-          </div>
-          <div v-if="formattedResults.stride > 1 || formattedResults.ops" class="simulation-inline-item">
+          <div v-if="formattedResults.stride > 1 || formattedResults.ops" class="simulation-inline-item" id="instr-per-alg-op-item" :title="formattedResults.instrAlgOpTitle">
             <label>Instr/Alg Oper:</label>
-            <span id="instr-per-alg-op-output" :title="formattedResults.instrAlgOpTitle">{{ formattedResults.instrAlgOp }}</span>
+            <span id="instr-per-alg-op-output">{{ formattedResults.instrAlgOp }}</span>
           </div>
         </div>
         <!-- branch statistics (programs with conditional branches) -->
@@ -1290,6 +1287,7 @@
     background:      #f0f0f0;
     border-radius:   6px;
   }
+  .simulation-inline-item[title] { cursor: help; }
   .simulation-inline-item label {
     flex:         1;
     margin-right: 0.4em;

@@ -452,7 +452,7 @@
     <!-- 1: title, options and the model (one line each) -->
     <div class="ct-head">
       <span class="info-icon" @click="showHelp = true" :title="t('Show Help')"><img src="/img/info.png" class="info-img"></span>
-      <span class="ct-title">{{ t('Cache trace') }}: <strong>{{ proc.name }}</strong></span>
+      <span class="ct-title">{{ t('Cache trace: program {program} executed on {processor}', { program: proc.name, processor: simState.processorName }) }}</span>
       <span class="ct-model" :title="t('Sequential execution, without time: only the LOADs and STOREs, in program order. The cache is fully associative with LRU replacement.')">
         <template v-if="hasCache">{{ Number(proc.nBlocks) === 1 ? t('Cache: 1 line of {b} B, LRU · sequential, no time: LOADs, STOREs and PREFETCHes', { b: proc.blkSize })
                                        : t('Cache: {n} lines × blocks of {b} B, fully associative, LRU · sequential, no time: LOADs, STOREs and PREFETCHes', { n: proc.nBlocks, b: proc.blkSize }) }}</template>

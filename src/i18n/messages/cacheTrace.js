@@ -69,6 +69,7 @@ export default {
   "capacity": { es: "capacidad", ca: "capacitat" },
   "Cache": { es: "Cache", ca: "Cache" },
   "Cache trace: which accesses hit or miss in the cache, step by step (sequential execution, without time)": { es: "Traza de cache: qué accesos aciertan o fallan en la cache, paso a paso (ejecución secuencial, sin tiempo)", ca: "Traça de cache: quins accessos encerten o fallen a la cache, pas a pas (execució seqüencial, sense temps)" },
+  "Cache trace: program {program} executed on {processor}": { es: "Traza de cache: programa {program} ejecutado en {processor}", ca: "Traça de cache: programa {program} executat a {processor}" },
   "Cache trace": { es: "Traza de cache", ca: "Traça de cache" },
   "{n} lines of {b} bytes": { es: "{n} líneas de {b} bytes", ca: "{n} línies de {b} bytes" },
   "1 line of {b} bytes": { es: "1 línea de {b} bytes", ca: "1 línia de {b} bytes" },

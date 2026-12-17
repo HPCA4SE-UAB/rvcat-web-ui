@@ -38,10 +38,8 @@ export function algOpFormula(cyclesPerIter, stride) {
 
 // Explanation used in headers and tooltips
 export const ALG_OP_HELP =
-  'Algorithmic operation = one iteration of the original loop (before unrolling or SIMD). ' +
-  'An O(N) algorithm performs N algorithmic operations. When each iteration does the work of ' +
-  'S original iterations (loop stride S), cycles/alg oper = cycles/iter ÷ S, which allows comparing ' +
-  'the baseline loop with its unrolled or vectorized versions.'
+  'Algorithmic operation: the work of one iteration of the original loop, before unrolling it or using SIMD. ' +
+  'Every version of the program does the same operations, so their cycles per operation can be compared.'
 
 // Loop stride of a stored simulation result: saved in its context, or deduced from N and the
 // executed iterations (older results). null when unknown.

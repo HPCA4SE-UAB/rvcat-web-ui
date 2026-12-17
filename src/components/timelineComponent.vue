@@ -105,8 +105,21 @@
   function cellScale(baseCellH) {
     const k = Math.max(0.75, (parseFloat(getComputedStyle(document.documentElement).fontSize) || 16) / 16)
     const h = document.getElementById('canvas-container')?.clientHeight || 0
+    const fill = fillScale(h)
+    if (fill) return Math.max(0.5, fill * ZOOM_STEP ** (Number(timelineOptions.zoom) || 0))
     const fit = h > 0 ? Math.max(0.65, Math.min(k, (h * (1 - RES_FRACTION)) / ((MIN_INSTR_ROWS + 1) * baseCellH))) : k
     return Math.min(1.8, Math.max(0.5, fit * ZOOM_STEP ** (Number(timelineOptions.zoom) || 0)))
+  }
+  // "timeline:fill=on" of a lesson, with few cycles: the cells are as large as the width allows, and
+  // the rows take at most 60 % of the height (its card goes under them, or over the empty part)
+  function fillScale(h) {
+    const lesson = simState.lesson ? simState.timelineLesson : null
+    const wrapper = document.getElementById('canvas-container')
+    if (!lesson?.fill || !lesson.cycles || isCompact() || !wrapper?.clientWidth || !timeline.value) return null
+    const rows = (timeline.value.instructions ?? []).filter(i => i[2] < lesson.cycles).length + 1
+    const label = 14 * 0.62 * (TEXT_CHARS + 2) + 8
+    const wide = (wrapper.clientWidth - MINIMAP_W - 30) / (label + 14 * lesson.cycles)
+    return Math.max(0.65, Math.min(2, wide, (h * 0.6) / (rows * 20)))
   }
   function zoomBy(step) {
     timelineOptions.zoom = step === 0 ? 0 : Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, (Number(timelineOptions.zoom) || 0) + step))
@@ -185,6 +198,7 @@
     return [...(p?.instruction_list ?? []), ...(p?.epilogue ?? [])].some(i => i?.oper === 'STORE')
   })
 
+  let filled = false            // drawn with timeline:fill
   function applyShownParts() {
     const lesson = simState.lesson ? (simState.timelineLesson ?? {}) : {}
     const hidden = simState.lesson?.hidden ?? []
@@ -192,6 +206,7 @@
     timelineOptions.critical  = !hidden.includes('timelineCritical') && lesson.critical !== false
     timelineOptions.showPorts = !hidden.includes('timelineResources') && lesson.ports !== false
     timelineOptions.showCache = !hidden.includes('timelineResources') && !hidden.includes('timelineCache') && lesson.cache !== false
+    if (lesson.portRows) timelineOptions.expandPorts = true   // a lesson unfolds the rows of the ports
     if (lesson.cacheRows) {                 // a lesson unfolds the memory and the lines of the cache
       timelineOptions.expandMemory = true
       timelineOptions.expandCache  = true
@@ -200,6 +215,7 @@
     timelineOptions.autoFitCycles = !lesson.cycles
     if (lesson.cycles) timelineOptions.cycles = Math.min(lesson.cycles, all || lesson.cycles, maxCycles())
     else fitCycles()
+    if (timeline.value && timelineCanvas.value && !!lesson.fill !== filled) { filled = !!lesson.fill; scheduleDraw(timelineOptions.cycles, timelineOptions.cycles) }
     nextTick(() => present())
   }
   watch(() => [simState.lesson ? 1 : 0, (simState.lesson?.hidden ?? []).join(','), JSON.stringify(simState.timelineLesson ?? {})],
@@ -805,7 +821,7 @@
         blit(leftW + scrollX, sg.wy, w - leftW - gap, sg.wh, leftW + gap, sg.sy, w - leftW - gap, sg.sh)
         if (!sg.compressed || target !== canvas) blit(0, sg.wy, leftW, sg.wh, 0, sg.sy, leftW, sg.sh)
       }
-      if (target === canvas) drawCompressedLabels(c)
+      if (target === canvas) { drawReveal(c); drawCompressedLabels(c) }
       if (target === canvas) {         // the borders of the fixed parts
         c.strokeStyle = '#7a8aa3'
         c.lineWidth = 2
@@ -819,6 +835,43 @@
     drawMinimap()
   }
   // The first column of the compressed rows: a grey band per run, with the number of rows
+  // A lesson shows the cycles one after another ("play" of a stop of its guide, CardGuide.vue): the letters
+  // after the cycle "reveal" are not there yet, and the ones of the cycle that has just appeared ("now") have a frame. "brace=7-35":
+  // a brace under the rows, with the number of cycles that it embraces
+  const BRACE_H = 2.2            // (in rows)
+  function drawReveal(c) {
+    const lesson = simState.lesson ? simState.timelineLesson : null
+    if (!lesson || isCompact()) return
+    const X = (col) => view.leftW + (view.gap ?? 0) + col * cellW - view.scrollX, dy = view.topH - view.worldTopH - view.scrollY
+    if (Number.isFinite(lesson.reveal)) for (const cell of interactiveCells) {
+      if (cell.cellType || cell.colIdx < lesson.reveal || cell.y + dy < view.topH - 1) continue
+      if (cell.colIdx > lesson.reveal) {
+        c.fillStyle = cell.bg
+        c.fillRect(X(cell.colIdx) + 1, cell.y + dy + 1, cellW - 2, cellH - 2)
+      } else if (lesson.now === cell.colIdx) {
+        c.strokeStyle = '#ff9800'
+        c.lineWidth = 3
+        c.strokeRect(X(cell.colIdx) + 1.5, cell.y + dy + 1.5, cellW - 3, cellH - 3)
+      }
+    }
+    const [from, to] = String(lesson.brace ?? '').split('-').map(Number)
+    if (!lesson.brace || !(to >= from)) return
+    const x0 = X(from), x1 = X(to + 1), mid = (x0 + x1) / 2, d = cellH * 0.35
+    const y = Math.max(...interactiveCells.filter(k => !k.cellType && k.rowIdx >= 0).map(k => k.y)) + cellH + dy + 6
+    c.save()
+    c.strokeStyle = c.fillStyle = '#c62828'
+    c.lineWidth = 2.5
+    c.beginPath()
+    c.moveTo(x0, y); c.quadraticCurveTo(x0, y + d, x0 + d, y + d); c.lineTo(mid - d, y + d)
+    c.quadraticCurveTo(mid, y + d, mid, y + 2 * d); c.quadraticCurveTo(mid, y + d, mid + d, y + d)
+    c.lineTo(x1 - d, y + d); c.quadraticCurveTo(x1, y + d, x1, y)
+    c.stroke()
+    c.font = `bold ${Math.round(cellH * 0.8)}px sans-serif`
+    c.textAlign = 'center'
+    c.textBaseline = 'top'
+    c.fillText(t('{n} cycles', { n: to - from + 1 }), mid, y + 2 * d + 4)
+    c.restore()
+  }
   function drawCompressedLabels(c) {
     c.save()
     let run = null
@@ -1902,7 +1955,7 @@
         initCol, lengthCol,
         initRow: initRowList[i],
         lengthRow: lengthRowList[i],
-        char: ch,
+        char: ch, bg: rowBg,
         // the character shown: the waits for the memory by what they wait for (f b m s c)
         shown: memoryLetter(ch, waitDetails.get(`${rowIdx}:${i}`)?.buffer_state),
         first_exec_stage: ch === 'E' && states[i - startCycle - 1] !== 'E',
@@ -2714,7 +2767,7 @@
                                                    .filter(i => i !== undefined))]
 
   // The rectangles of the window that the guide of a card lights (src/guideTargets.js)
-  function guideRects({ row, cycle, critical }) {
+  function guideRects({ row, rows: range, cycle, critical, ports }) {
     const canvas = timelineCanvas.value?.getBoundingClientRect()
     if (!canvas) return []
     const onScreen = (c) => {
@@ -2725,7 +2778,15 @@
       return { x: canvas.left + x, y: canvas.top + y, w, h: cellH }
     }
     const cells = (keep) => interactiveCells.filter(c => !c.cellType && keep(c)).map(onScreen).filter(Boolean)
+    if (ports) {                           // the rows of the resources, with the numbers of the cycles
+      const r = unionRect(cells(() => true))
+      return r ? [{ x: canvas.left, y: canvas.top, w: r.x + r.w - canvas.left, h: view.topH }] : []
+    }
     if (row !== undefined) return [unionRect(cells(c => c.rowIdx === row))].filter(Boolean)
+    if (range) {                           // several rows together (with the brace under them)
+      const r = unionRect(cells(c => c.rowIdx >= range[0] && c.rowIdx <= range[1]))
+      return r ? [{ ...r, h: r.h + (simState.timelineLesson?.brace ? BRACE_H * cellH : 0) }] : []
+    }
     if (cycle !== undefined) {
       const r = unionRect(cells(c => c.colIdx === cycle))
       return r ? [{ ...r, y: canvas.top, h: r.y + r.h - canvas.top }] : []
@@ -3260,7 +3321,7 @@
       state: cell.colIdx >= 0 ? cellStatus(cell) : '',
       text: cell.colIdx >= 0 ? cellExplanation(cell) : '',
       lines,
-      info: instructionTooltipLines(header),
+      info: instructionTooltipLines(header).filter(line => !line.ident),   // (the title already identifies it)
     }
   }
 
@@ -3860,7 +3921,7 @@
         <span ref="helpIcon1" class="info-icon" @click="openHelp1" :title="t('Show help')">
           <img src="/img/info.png" class="info-img">
         </span>
-        <span class="header-title">{{ t('Timeline: {program} on {processor}', { program: simState.simulatedProcess.name, processor: simState.processorName }) }}</span>
+        <span class="header-title">{{ t('Timeline: program {program} executed on {processor}', { program: simState.simulatedProcess.name, processor: simState.processorName }) }}</span>
       </div>
       <!-- The view: detailed (letters, the first instructions) or compact (colours, many iterations) -->
       <span class="timeline-zoom" id="timeline-zoom">
@@ -3960,38 +4021,30 @@
         </div>
         <template v-if="pinned">
           <div class="details-title">{{ pinned.title }}</div>
-          <!-- (one line per part: the parts of the status line are separated by ' · ') -->
-          <div v-if="pinned.cycle !== null" class="details-cycle">{{ t('Cycle {c}', { c: pinned.cycle }) }}</div>
-          <div v-for="(part, i) in String(pinned.state ?? '').split(' · ').filter(Boolean)" :key="'state' + i" class="details-cycle"><span v-for="(hm, k) in hitMissParts(part)" :key="k" :class="hm.cls">{{ hm.text }}</span></div>
-          <p v-if="pinned.text" class="details-text">{{ pinned.text }}</p>
-          <div v-if="pinned.lines.length" class="details-lines">
-            <div v-for="(line, i) in pinned.lines" :key="i">
-              <template v-for="(part, j) in line" :key="j"><span v-if="part.chip" :class="['sw', `sw-${part.chip}`]"></span><span :class="`tt-${part.kind}`">{{ part.text }}</span></template>
-            </div>
-          </div>
+          <!-- first what is the same in all the cells of the row, and then the cell, with room for its longest
+               texts: the texts do not go up and down when the student moves along the row -->
           <div v-if="pinned.info.length" class="details-info">
             <div v-for="(line, i) in pinned.info" :key="i">
               <span v-for="(part, j) in line" :key="j" :class="`tt-${part.kind}`">{{ part.text }}</span>
             </div>
           </div>
+          <div v-if="pinned.cycle !== null" class="details-cycle details-now">{{ t('Cycle {c}', { c: pinned.cycle }) }}</div>
+          <!-- (one line per part: the parts of the status line are separated by ' · ') -->
+          <div v-if="pinned.state" :class="{ 'details-state': pinned.cycle !== null }">
+            <div v-for="(part, i) in String(pinned.state).split(' · ').filter(Boolean)" :key="'state' + i" class="details-cycle"><span v-for="(hm, k) in hitMissParts(part)" :key="k" :class="hm.cls">{{ hm.text }}</span></div>
+          </div>
+          <p v-if="pinned.text" class="details-text" :class="{ 'details-text-cell': pinned.cycle !== null }">{{ pinned.text }}</p>
+          <div v-if="pinned.lines.length" class="details-lines">
+            <div v-for="(line, i) in pinned.lines" :key="i">
+              <template v-for="(part, j) in line" :key="j"><span v-if="part.chip" :class="['sw', `sw-${part.chip}`]"></span><span :class="`tt-${part.kind}`">{{ part.text }}</span></template>
+            </div>
+          </div>
         </template>
         <div v-else class="details-general">
-          <p class="details-hint">{{ t('Point at a cell to see its relations; click it to pin it and read here what it means and what it depends on. A second click, a click outside the cells or Esc release it; the arrows select the neighbouring cell.') }}</p>
-          <p class="details-hint">{{ t('Wheel: one row. Page Up / Page Down: one iteration. Minimap (right): the whole timeline. Click the name of a group of resources (Ports, Cache…) to show or hide its rows.') }}</p>
-          <div class="details-legend">
-            <div><b class="lt">D</b> {{ t('dispatch') }} · <b class="lt">E</b> {{ t('execute') }} · <b class="lt">W</b> {{ t('write the result') }} · <b class="lt">R</b> {{ t('retire') }}</div>
-            <div>{{ t('waits:') }} <b class="lt">·</b> {{ t('for data') }} · <b class="lt">*</b> {{ t('for a port') }} · <b class="lt">-</b> {{ t('to retire in order') }}</div>
-            <div v-if="cacheEnabled">{{ t('memory waits:') }} <b class="lt">f</b> {{ t('for a fill buffer') }} · <b class="lt">b</b> {{ t('for the MM bus') }} · <b class="lt">m</b> {{ t('for its block, from memory') }} · <b class="lt">s</b> {{ t('secondary miss') }} · <b class="lt">c</b> {{ t('for the cache return') }}</div>
-            <div class="critical-note"><b class="lt crit">E</b> {{ t('red letters: the critical path') }}</div>
-          </div>
-          <div class="details-legend">
-            <div><span class="sw sw-self"></span>{{ t('the instruction') }}</div>
-            <div><span class="sw sw-producer"></span>{{ t('instructions it waits for (data)') }}</div>
-            <div><span class="sw sw-consumer"></span>{{ t('instructions that receive its result') }}</div>
-            <div><span class="sw sw-port"></span>{{ t('ports, and instructions that use them') }}</div>
-            <div><span class="sw sw-blocker"></span>{{ t('older instruction that has not finished') }}</div>
-            <div v-if="cacheEnabled"><span class="sw sw-memory"></span>{{ t('memory: its block, fill buffer, MM transfer, store buffer') }}</div>
-          </div>
+          <p class="details-hint">{{ t('Click a cell to pin it and read here all the details of its execution.') }}</p>
+          <p class="details-hint">{{ t('Navigate the timeline using the keyboard arrows and Page Up / Page Down, or the mouse wheel.') }}</p>
+          <p class="details-hint">{{ t('The minimap (right) represents the whole timeline.') }}</p>
+          <p class="details-hint" v-if="timelineOptions.showPorts || (cacheEnabled && timelineOptions.showCache)">{{ t('Click the name of a group of resources (Ports, Cache…) to show or hide its rows.') }}</p>
         </div>
       </aside>
     </div>
@@ -4053,11 +4106,11 @@
   .hm-label.hm-miss, .hm-label.hm-secondary { background: #ffcdd2; }
   .details-text  { margin: 4px 0 8px; line-height: 1.4; }
   .details-lines, .details-info { margin: 6px 0; font-family: monospace; font-size: 0.875rem; }
-  .details-info { color: #444; border-top: 1px dashed #ccd; padding-top: 6px; }
+  .details-info { color: #444; border-bottom: 1px dashed #ccd; padding-bottom: 6px; }
+  .details-now { font-weight: 600; }
+  .details-state { min-height: 3.2em; }
+  .details-text-cell { min-height: 8.4em; }
   .details-hint { color: #555; line-height: 1.4; }
-  .details-legend { margin-top: 12px; font-size: 0.875rem; color: #444; display: grid; gap: 4px; }
-  .details-legend .lt { font-family: monospace; font-size: 1rem; color: #000; }
-  .details-legend .lt.crit { color: red; }
   .details-lines .sw { width: 11px; height: 11px; margin-right: 5px; }
   .details-strip {
     flex: 0 0 26px; border: none; border-left: 1px solid #d6dbe3; background: #e8eef6; color: #1a4fb3;

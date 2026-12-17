@@ -329,7 +329,7 @@
         <span ref="helpIcon1" class="info-icon" @click="openHelp1" :title="t('Show Help')" >
           <img src="/img/info.png" class="info-img">
         </span>
-        <span class="header-title">{{ t('Static analysis') }}: <strong>{{simState.simulatedProcess.name}}</strong></span>
+        <span class="header-title">{{ t('Static analysis: program {program} on {processor}', { program: simState.simulatedProcess.name, processor: simState.processorName }) }}</span>
       </div>
     </div>
 
