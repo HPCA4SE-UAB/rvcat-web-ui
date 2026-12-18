@@ -1917,6 +1917,7 @@ watch(currentStep, () => {
   // eslint-disable-next-line no-unused-vars
   const { reveal, brace, cursor, ...rest } = simState.timelineLesson ?? {}
   if (reveal || brace) simState.timelineLesson = rest
+  simState.timelineCardNonce++         // (each card starts with the timeline in Fit)
 }, { flush: 'sync' })
 watch([currentStep, isActive], () => { guiding.value = null; guideFrom.value = 0; awaitSimulation(false) })
 // A question is measured and placed when it is going to be shown

@@ -67,6 +67,7 @@
   // "timeline:bare=on" of a lesson: only the timeline, without the minimap and the panel of details.
   // No cell can be pinned: it is a picture to look at, not a timeline to navigate
   const bare = computed(() => !!simState.lesson && !!simState.timelineLesson?.bare)
+  const lessonFill = computed(() => !!simState.lesson && !!simState.timelineLesson?.fill)   // "timeline:fill=on"
   const minimapW = () => bare.value ? 0 : MINIMAP_W
   const detailsOpen = ref(true)
   try { detailsOpen.value = localStorage.getItem(DETAILS_KEY) !== 'false' } catch { /* default */ }
@@ -115,9 +116,9 @@
     const k = Math.max(0.75, (parseFloat(getComputedStyle(document.documentElement).fontSize) || 16) / 16)
     const h = document.getElementById('canvas-container')?.clientHeight || 0
     const fill = fillScale(h)
-    if (fill) return Math.max(0.5, fill * ZOOM_STEP ** (Number(timelineOptions.zoom) || 0))
+    if (fill) return Math.max(0.5, fill)      // (the lesson sets the size: without − / Fit / +, and the zoom of the user waits)
     const fit = h > 0 ? Math.max(0.65, Math.min(k, (h * (1 - RES_FRACTION)) / ((MIN_INSTR_ROWS + 1) * baseCellH))) : k
-    return Math.min(1.8, Math.max(0.5, fit * ZOOM_STEP ** (Number(timelineOptions.zoom) || 0)))
+    return Math.min(1.8, Math.max(0.5, fit * ZOOM_STEP ** (lessonFill.value ? 0 : Number(timelineOptions.zoom) || 0)))
   }
   // "timeline:fill=on" of a lesson, with few cycles: the cells are as large as the width allows, and
   // the rows take at most half of the height (its card goes under them, or over the empty part)
@@ -130,6 +131,8 @@
     const wide = (wrapper.clientWidth - minimapW() - 30) / (label + 14 * lesson.cycles)
     return Math.max(0.65, Math.min(2, wide, (h * 0.5) / (rows * 20)))
   }
+  // each card of a lesson starts with the timeline in Fit (− / + change it inside the card)
+  watch(() => simState.timelineCardNonce, () => { timelineOptions.zoom = 0 })
   function zoomBy(step) {
     timelineOptions.zoom = step === 0 ? 0 : Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, (Number(timelineOptions.zoom) || 0) + step))
   }
@@ -478,6 +481,7 @@
   onMounted(() => {
     cleanupHandleTimeline = registerHandler('get_timeline', handleTimeline)
     loadOptions()
+    if (simState.lesson) timelineOptions.zoom = 0     // (a card of a lesson starts in Fit)
     addCanvasWrapper()
     requestTimeline()  // generate timeline using RVCAT (if previous components are mounted)
     window.addEventListener('resize', onResizeFit)
@@ -4113,13 +4117,13 @@
         <span class="header-title">{{ t('Timeline: program {program} executed on {processor}', { program: simState.simulatedProcess.name, processor: simState.processorName }) }}</span>
       </div>
       <!-- The view: detailed (letters, the first instructions) or compact (colours, many iterations) -->
-      <span class="timeline-zoom" id="timeline-zoom">
+      <span v-if="!lessonFill" class="timeline-zoom" id="timeline-zoom">
         <button id="timeline-zoom-out" :disabled="(timelineOptions.zoom ?? 0) <= ZOOM_MIN" @click="zoomBy(-1)" :title="t('Smaller cells')">−</button>
         <button id="timeline-zoom-fit" :class="{ on: !(timelineOptions.zoom ?? 0) }" @click="zoomBy(0)"
                 :title="t('Fit: cells as large as the text allows, with at least {n} rows of instructions in view', { n: MIN_INSTR_ROWS })">{{ t('Fit') }}</button>
         <button id="timeline-zoom-in" :disabled="(timelineOptions.zoom ?? 0) >= ZOOM_MAX" @click="zoomBy(1)" :title="t('Larger cells')">+</button>
       </span>
-      <span class="view-switch" id="timeline-view" role="radiogroup"
+      <span v-if="!lessonFill" class="view-switch" id="timeline-view" role="radiogroup"
             :title="t('Detailed: every instruction, with letters. Compact: colours only, many iterations, only the instructions ticked in the Program panel')">
         <button :class="{ on: simState.timelineView !== 'compact' }" role="radio" :aria-checked="simState.timelineView !== 'compact'"
                 id="timeline-view-detailed" @click="simState.timelineView = 'detailed'">{{ t('Detailed') }}</button>

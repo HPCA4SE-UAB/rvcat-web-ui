@@ -27,6 +27,7 @@ const SimulationState = reactive({
   highlightedPort:     -1,
   highlightedPorts:    [],        // ports highlighted from the timeline (the ports an instruction can use)
   timelineReleaseNonce: 0,
+  timelineCardNonce: 0,       // another card of a lesson: the timeline goes back to Fit
   cacheTraceRequest:   null,      // a tutorial card asks the Cache panel for a step, the prediction mode or the grid
   cacheTraceInstr:     null,      // { index, next }: the instruction of the access shown by the Cache panel (Program panel)
   chainCard:           null,      // the instructions of a cyclic chain marked by the card shown ("chain": [1, 2, 4])
