@@ -15,7 +15,9 @@
   //  - with "walk": [[2, 7, 13], [3, 13, 17]]: a cursor goes along the timeline (the row 2, from cycle 7 to 13; then
   //    the row 3), and the letters appear with it: one cell for each press of the button, Enter or Space
   //    (Shift+Enter or ← go back), at the pace of the student. An element of the text with data-from="12"
-  //    appears when the cursor gets to cycle 12.
+  //    appears when the cursor gets to cycle 12. When something new appears (a text of the box, or a value of the
+  //    panel Program state of the Timeline), the walk stops a moment (HOLD) with it highlighted: the key goes on after
+  //    it (a key held down must be pressed again).
   // "actions" of a stop run when it is shown. While they play the accesses of the Cache panel
   // (cacheTrace:play), the button is Skip: the student can go on at any moment.
   // A card with "style": "guide" is shown here too, after its stops: its own stop (phase "card"), with the
@@ -182,16 +184,32 @@
   const steps = computed(() => cellsOf(stop.value))
   const stepping = computed(() => list.value.some(s => s.walk))
   let steppedAt = -Infinity
-  function upTo(n) {
+  const HOLD = 1200
+  const holding = ref(false)
+  let holdTimer = null, fresh = false        // (fresh: after a hold, a key held down must be pressed again)
+  async function upTo(n, forward = false) {
     at.value = n
     steppedAt = performance.now()
     const cursor = steps.value[n]
     simState.timelineLesson = { ...(simState.timelineLesson ?? {}), reveal: cursor.col, cursor }
     // (data-new: in red in the cycle when it appears)
+    const news = []
     for (const e of boxEl.value?.querySelectorAll('[data-from]') ?? []) {
       e.style.visibility = Number(e.dataset.from) <= cursor.col ? '' : 'hidden'
       if (e.hasAttribute('data-new')) e.classList.toggle('guide-new', Number(e.dataset.from) === cursor.col)
+      if (forward && Number(e.dataset.from) === cursor.col) news.push(e)
     }
+    if (!forward) return
+    await nextTick()
+    await nextTick()
+    const changed = [...document.querySelectorAll('#timeline-state .changed')]
+    if (!news.length && !changed.length) return
+    // what is new, highlighted a moment (the values of the panel flash by themselves: timelineComponent.vue)
+    for (const e of news) { e.classList.remove('guide-flash'); void e.offsetWidth; e.classList.add('guide-flash') }
+    holding.value = true
+    fresh = true
+    clearTimeout(holdTimer)
+    holdTimer = setTimeout(() => { holding.value = false; for (const e of news) e.classList.remove('guide-flash') }, HOLD)
   }
   // (a stop before the walk: nothing of it is there yet)
   function beforeWalk() {
@@ -234,7 +252,8 @@
     if (waiting.value) return
     if (stop.value.press) { hurry = true; return }
     if (busy) return
-    if (at.value + 1 < steps.value.length) return upTo(at.value + 1)
+    if (holding.value) return
+    if (at.value + 1 < steps.value.length) return upTo(at.value + 1, true)
     if (k.value + 1 < list.value.length) show(k.value + 1)
     else emit('done')
   }
@@ -277,6 +296,8 @@
       e.preventDefault()
       e.stopPropagation()
       const back = e.key === 'ArrowLeft' || e.shiftKey
+      if (!back && (holding.value || (e.repeat && fresh))) return
+      if (!e.repeat) fresh = false
       if (e.repeat && (performance.now() - steppedAt < 110 || (back ? at.value <= 0 : at.value + 1 >= steps.value.length))) return
       back ? previous() : next()
       return
@@ -300,7 +321,7 @@
     opening = setTimeout(() => { started.value = true }, 80)
     await show(props.from)
   })
-  onUnmounted(() => { closed = true; pointAt(null); window.removeEventListener('keydown', keys, true); window.removeEventListener('keyup', keysUp, true); clearInterval(timer); clearTimeout(opening) })
+  onUnmounted(() => { clearTimeout(holdTimer); closed = true; pointAt(null); window.removeEventListener('keydown', keys, true); window.removeEventListener('keyup', keysUp, true); clearInterval(timer); clearTimeout(opening) })
   watch([k, list], ([n]) => { if (!onCard.value) emit('event', { stop: n }) }, { immediate: true })
 </script>
 
@@ -351,7 +372,7 @@
         <button v-if="back || (stepping && !onCard && (k > 0 || at > 0))" class="guide-back" :id="onCard ? 'tutorial-previous' : 'guide-previous'" :data-track="onCard ? 'tutorial-previous' : 'guide-previous'" @click="previous">{{ t('Previous') }}</button>
         <span class="guide-count">{{ total > 1 && (!onCard || phase === 'card') ? `${onCard ? total : k + 1} / ${total}` : '' }}</span>
         <slot v-if="onCard" name="buttons"></slot>
-        <button v-else-if="!waiting" class="guide-next" id="guide-next" data-track="guide-next" @click="next">{{ playing || stop.press ? t('Skip') + ' ⏭' : stepping ? t('Next') + ' ⏎' : stop.next ? t('Continue') + ' ▶' : t('Understood') }}</button>
+        <button v-else-if="!waiting" class="guide-next" id="guide-next" data-track="guide-next" :disabled="holding && stepping" @click="next">{{ playing || stop.press ? t('Skip') + ' ⏭' : stepping ? t('Next') + ' ⏎' : stop.next ? t('Continue') + ' ▶' : t('Understood') }}</button>
       </div>
     </div>
   </div>
@@ -387,6 +408,8 @@
     box-shadow: 0 10px 36px rgba(0, 0, 0, 0.5);
   }
   .guide-box :deep(.guide-new) { color: #c62828; }
+  .guide-box :deep(.guide-flash) { animation: guide-flash 1.2s ease-out; border-radius: 4px; }
+  @keyframes guide-flash { 0%, 35% { background: #fff176; box-shadow: 0 0 0 3px #fff176; } 100% { background: transparent; box-shadow: 0 0 0 3px transparent; } }
   .guide-box.wide { width: min(760px, calc(100vw - 24px)); }
   .guide-box :deep(p) { margin: 0 0 8px; }
   .guide-title { font-weight: 700; color: #1a4fb3; margin-bottom: 6px; }

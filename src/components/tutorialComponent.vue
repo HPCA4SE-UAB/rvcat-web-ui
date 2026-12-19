@@ -69,7 +69,7 @@
       <div v-if="placing" class="tutorial-acting">⏳ {{ t('The tutorial is acting on the simulator…') }}</div>
       <!-- Tooltip -->
       <div v-if="!asGuide" class="tutorial-tooltip" ref="contentRef"
-        :class="{ 'tooltip-hidden': measuring || placing || exploring || guiding || doneGuideDue || demo.running, 'card-takeaway': isTakeaway, 'card-big': isBig }"
+        :class="{ 'tooltip-hidden': measuring || placing || exploring || guiding || doneGuideDue || demo.running, 'card-takeaway': isTakeaway, 'card-big': isBig, 'card-flat': currentStep?.position === 'under-timeline' }"
         :style="tooltipStyle">
         <div class="tutorial-header" ref="headerRef">
           <span v-if="isTakeaway" class="takeaway-badge">★ {{ t('Takeaway') }}</span>
@@ -1056,7 +1056,8 @@ const positionCurrentTooltip = async () => {
     }
     // the largest print that fits in the free space (the student's own size, and style "big": as they are)
     let best = null
-    if (!isBig.value && !layout.w && !h) {
+    if (step.position === 'under-timeline' && !placed && !layout.w && !h) best = underTimeline(el)
+    else if (!isBig.value && !layout.w && !h) {
       // (the width of the file, with the size of the text of the page: A-/A+)
       const scale = textScale.value, free = (ref?.refRect.width ?? MAX_CARD_WIDTH * scale) - 2 * VIEWPORT_MARGIN
       const maxWidth = Math.min(window.innerWidth - 2 * VIEWPORT_MARGIN, Math.max(w ?? 0, free))
@@ -1075,6 +1076,25 @@ const positionCurrentTooltip = async () => {
     measuring.value = false
     nextTick(requestSideWidth)
   }
+}
+// "position": "under-timeline": the card under what the Timeline draws (its rows, and the brace), without
+// covering it, and as wide as each paragraph needs to be in one line (at most the width of the window)
+function underTimeline(el) {
+  const canvas = document.querySelector('#canvas-container canvas'), box = document.querySelector('#canvas-container')?.getBoundingClientRect()
+  el.classList.add('one-line')
+  setCardSize(el, null, 1)
+  const need = Math.ceil(Math.max(...[...el.querySelectorAll('.step-description > *')].map(p => p.scrollWidth + 2), 0) +
+                         (el.getBoundingClientRect().width - (el.querySelector('.step-description')?.clientWidth ?? 0)))
+  el.classList.remove('one-line')
+  const width = Math.min(window.innerWidth - 2 * VIEWPORT_MARGIN, Math.max(need, 360))
+  cardFit.value = { zoom: 1, width }
+  setCardSize(el, width, 1)
+  const drawn = canvas ? canvasObstacles(canvas).filter(r => !r.k) : []
+  const bottom = drawn.length ? Math.max(...drawn.map(r => r.bottom)) : (box?.top ?? HEADER_HEIGHT)
+  const height = el.getBoundingClientRect().height
+  const left = clamp(box?.left ?? VIEWPORT_MARGIN, VIEWPORT_MARGIN, window.innerWidth - width - VIEWPORT_MARGIN)
+  const top = clamp(bottom + CONTENT_GAP, HEADER_HEIGHT, window.innerHeight - height - VIEWPORT_MARGIN)
+  return { left, top }
 }
 // "sideWidth": "card": the side panel is widened (the gutter moves right) until the card fits in it,
 // so that the card does not cover the panel at the right; the width of before comes back after the card
@@ -3177,6 +3197,16 @@ onUnmounted(() => {
   /* a discreet note */
   .question-text .card-note, .step-description .card-note { margin: 0.5em 0 0; color: #777; font-size: 0.86em; font-weight: 400; line-height: 1.4; }
   /* an important sentence of a card */
+  .one-line .step-description > * { white-space: nowrap; }
+  /* the cards under a short timeline: low, with less room around the header, the texts and the buttons */
+  .tutorial-tooltip.card-flat .tutorial-header { padding: 1px 16px; }
+  .tutorial-tooltip.card-flat .tutorial-header h3 { margin: 0.05em 0; }
+  .tutorial-tooltip.card-flat .tutorial-content { padding: 5px 10px 6px; }
+  .tutorial-tooltip.card-flat .step-description { margin: 0 0 0.25em; }
+  .tutorial-tooltip.card-flat .step-description p { margin-bottom: 2px; }
+  .tutorial-tooltip.card-flat .card-key { margin: 0.15em 0 0.3em !important; padding: 0.3em 0.9em; }
+  .tutorial-tooltip.card-flat .card-demo { margin: 0.1em auto 0.3em; padding-top: 2px; padding-bottom: 2px; }
+  .tutorial-tooltip.card-flat .tutorial-actions .tutorial-btn { padding-top: 2px; padding-bottom: 2px; }   /* (measured in one line: position under-timeline) */
   .card-key { margin: 0.7em 0 !important; padding: 0.5em 0.9em; border-left: 5px solid #f9a825; border-radius: 6px; background: #fff3c4; color: #333; font-size: 1.12em; font-weight: 600; }
   .tutorial-tooltip.card-big .step-choice-reply { font-size: clamp(1.2rem, 3vh, 1.7rem); }
   /* style "big": large print and little text */

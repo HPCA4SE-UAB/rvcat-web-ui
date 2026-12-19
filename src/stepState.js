@@ -64,7 +64,7 @@ export function stateAt(data, effects, col, current = null) {
   const reads = new Set((mine?.r ?? []).map(([name]) => name))
   const registers = order.map(name => ({
     name, value: regs.has(name) ? formatValue(regs.get(name), types[name]) : '–',
-    changed: changed.has(name), read: reads.has(name) }))
+    changed: changed.has(name), read: reads.has(name), writes: mine?.w?.[0] === name }))
   const used = mine ? parseElement(mine.e) : null
   const arrays = [...memory.values()].filter(a => a.values).map(a => {
     const length = a.values.length, mark = new Set(used?.name === a.name ? elementIndices(used, a.dims) : [])
@@ -77,6 +77,18 @@ export function stateAt(data, effects, col, current = null) {
     return { name: a.name, length, first, cells }
   })
   return { registers, arrays }
+}
+
+// The registers shown, in 2 columns and at most 3 lines (size 6): if there are more, a window that follows the
+// execution, by lines of 2, with the most important one: the register written in this cycle (first the one of
+// the instruction of the cursor: out of order, others can be written in the same cycle), else the one that the
+// instruction of the cursor writes, else one that it reads. { first, shown }
+export function registerWindow(registers, size = 6) {
+  if (registers.length <= size) return { first: 0, shown: registers }
+  const at = (...keys) => registers.findIndex(r => keys.every(k => r[k]))
+  const focus = [at('changed', 'writes'), at('changed'), at('writes'), at('read')].find(k => k >= 0) ?? 0
+  const first = Math.max(0, Math.min(Math.floor((focus - 2) / 2) * 2, registers.length - size))
+  return { first, shown: registers.slice(first, first + size) }
 }
 
 // The cursor in program order (Enter / Shift+Enter): the next cell of its row; after its last cell, the first

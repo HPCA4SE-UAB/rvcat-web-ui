@@ -13,7 +13,7 @@
     repetitionFields, executionFields
   } from '@/common'
   import { readsText, resultText, stepText } from '@/values'
-  import { stateAt, programStep, effectStep } from '@/stepState'
+  import { stateAt, programStep, effectStep, registerWindow } from '@/stepState'
   import { predictionText, outcomeText } from '@/branchPrediction'
   import {
     computeCriticalCycles,
@@ -3711,20 +3711,26 @@
     if (!stepView.value || !timeline.value) return null
     void selectedCell.value, void simState.timelineLesson
     const cursor = stepCursor(), last = Math.max(0, totalCycles - 1)
-    const where = cursor ? t('Cycle {c}', { c: cursor.col }) : t('At the end of cycle {c}', { c: last })
+    // (a lesson that shows the cycles one after another: the state in its last cycle shown, not at the end)
+    const lesson = simState.lesson ? simState.timelineLesson : null
+    const shown = !cursor && Number.isFinite(lesson?.reveal) ? Math.max(0, lesson.reveal) : null
+    const col = cursor ? cursor.col : shown ?? last
+    const where = cursor || shown !== null ? t('Program state in cycle {c}', { c: col }) : t('Program state at the end of cycle {c}', { c: last })
     const instruction = cursor ? rowName(cursor.row) : ''
     // (the registers that the program does not give, e.g. tmp, have no value until an instruction writes them)
     const given = new Set(['N', ...Object.keys(simState.simulatedProcess?.data?.registers ?? {})])
     const initial = timeline.value.initial && { ...timeline.value.initial,
       registers: Object.fromEntries(Object.entries(timeline.value.initial.registers ?? {}).filter(([name]) => given.has(name))) }
-    if (!initial) return { where, instruction, registers: [], arrays: [], none: true }
+    if (!initial) return { where, instruction, registers: [], arrays: [], none: true, window: { first: 0, shown: [] }, nameW: 1 }
     const effects = programRows().map(row => {
       const step = valuesOf(row), w = step && typeof step === 'object'
       const at = !w ? null : step.w ? lineCol(row, 'W') ?? lineCol(row, 'R') : 'v' in step ? effectCol(row) : null
       return { row, step, at: at ?? Infinity }
     })
     const [types, arrayTypes] = valueTypes()
-    return { where, instruction, ...stateAt({ initial, valueTypes: types, arrayTypes }, effects, cursor ? cursor.col : last, cursor?.row ?? null) }
+    const state = stateAt({ initial, valueTypes: types, arrayTypes }, effects, col, cursor?.row ?? null)
+    return { where, instruction, ...state, window: registerWindow(state.registers),
+             nameW: Math.max(1, ...state.registers.map(r => r.name.length)) }
   })
   // the status line: what the cell of the cursor does, in words of the lesson 0A (no ports, ROB...)
   const stepStatus = computed(() => {
@@ -4305,16 +4311,18 @@
       <!-- (the compact view has no panel of details: it keeps its state for the detailed view) -->
       <!-- Step by step: the state in the cycle of the cursor (also in a lesson that shows only the timeline) -->
       <aside v-if="stepView && stepState" class="timeline-details timeline-state" :class="{ large: lessonFill }" id="timeline-state">
-        <div class="details-head"><b>{{ t('State') }}</b></div>
-        <div class="details-cycle details-now">{{ stepState.where }}</div>
+        <div class="details-head state-head"><b>{{ stepState.where }}</b>
+          <span v-if="stepState.window.shown.length < stepState.registers.length" class="state-of" id="timeline-state-window">{{
+            t('registers {a}–{b} of {n}', { a: stepState.window.first + 1, b: stepState.window.first + stepState.window.shown.length, n: stepState.registers.length }) }}</span></div>
         <!-- (the lines keep their place while the cursor moves: always there, one line each) -->
         <div class="state-instr" :title="stepState.instruction">{{ stepState.instruction || '\u00a0' }}</div>
         <p v-if="stepState.none" class="details-hint">{{ t('This program has no data: the timeline has no values to show.') }}</p>
-        <table class="state-regs" id="timeline-state-registers">
-          <tr v-for="r in stepState.registers" :key="r.name" :class="{ changed: r.changed, read: r.read }">
-            <td class="state-name">{{ r.name }}</td><td class="state-value">{{ r.value }}</td>
-          </tr>
-        </table>
+        <!-- (2 columns, at most 3 lines: src/stepState.js, registerWindow) -->
+        <div class="state-regs" id="timeline-state-registers" :style="{ '--name': `${stepState.nameW}ch` }">
+          <div v-for="r in stepState.window.shown" :key="r.name" class="state-reg" :class="{ changed: r.changed, read: r.read }">
+            <span class="state-name">{{ r.name }}</span><span class="state-value">{{ r.value }}</span>
+          </div>
+        </div>
         <div v-for="a in stepState.arrays" :key="a.name" class="state-array" :id="`timeline-state-${a.name}`">
           <div class="state-array-name">{{ a.name }}<span v-if="a.cells.length < a.length" class="state-of">{{ t('{n} elements', { n: a.length }) }}</span></div>
           <div class="state-cells">
@@ -4425,15 +4433,19 @@
   .details-lines .sw { width: 11px; height: 11px; margin-right: 5px; }
   .timeline-state { flex-basis: 22rem; }
   .timeline-state.large { flex-basis: 26rem; font-size: 1.1rem; }
-  .timeline-state .details-now { white-space: nowrap; }
-  .state-instr { font-family: monospace; font-weight: bold; margin: 2px 0 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .state-regs { border-collapse: collapse; font-family: monospace; margin-bottom: 8px; }
-  .state-regs td { padding: 1px 8px 1px 4px; border-bottom: 1px solid #eee; white-space: nowrap; }
-  .state-regs td.state-value { min-width: 9ch; }
+  .state-head { margin-bottom: 1px; white-space: nowrap; }
+  .state-head .state-of { margin-left: auto; }
+  .state-instr { font-family: monospace; font-weight: bold; margin: 0 0 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .state-regs { display: grid; grid-template-columns: 1fr 1fr; column-gap: 10px; font-family: monospace; margin-bottom: 2px; }
+  .state-reg { display: flex; gap: 1ch; padding: 0 4px; border-bottom: 1px solid #eee; white-space: nowrap; overflow: hidden; }
+  .state-reg .state-name { min-width: var(--name); }
   .state-name { color: #555; }
-  .state-regs tr.read td { background: #e3f2fd; }
+  .state-reg.read { background: #e3f2fd; }
   .changed .state-value { color: #c62828; font-weight: bold; }
-  .state-array { margin-top: 6px; }
+  /* (a value that changes flashes a moment: the eyes go to it) */
+  .state-reg.changed, .state-cell.changed { animation: state-flash 1.2s ease-out; }
+  @keyframes state-flash { 0%, 35% { background: #fff176; } 100% { background: transparent; } }
+  .state-array { margin-top: 3px; }
   .state-array-name { font-family: monospace; font-weight: bold; }
   .state-of { font-weight: normal; color: #777; margin-left: 6px; font-family: sans-serif; font-size: 0.85em; }
   .state-cells { display: flex; flex-wrap: wrap; gap: 2px; margin-top: 2px; }

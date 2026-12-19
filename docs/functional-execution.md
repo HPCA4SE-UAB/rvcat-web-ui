@@ -257,7 +257,7 @@ Done in the simulator (`RVCAT/functional.py`, with `program.py` and `scheduler.p
 ### The view Step by step (2026-12-19)
 
 - RVCAT gives with the values of the timeline `initial`: the registers and the arrays before the execution (an array with at most 1024 elements).
-- The Timeline has a third view, **Step by step** (`timeline:view=step` in a lesson): the cursor goes in program order (Enter: one cycle; Page Down: one instruction, to the cycle in which it changes the state), and the panel **State** gives the registers and the memory in that cycle (`src/stepState.js`). A value appears in the W of its instruction (a store: when it writes the cache); a register that the program does not give (only N and `data.registers` are given) has no value until it is written. Lesson 0A uses it in card 16, with N = 4.
+- The Timeline has a third view, **Step by step** (`timeline:view=step` in a lesson): the cursor goes in program order (Enter: one cycle; Page Down: one instruction, to the cycle in which it changes the state), and the panel **Program state** (es "Estado del programa", ca "Estat del programa") gives the registers and the memory in that cycle (`src/stepState.js`). A value appears in the W of its instruction (a store: when it writes the cache); a register that the program does not give (only N and `data.registers` are given) has no value until it is written. Lesson 0A uses it in card 16, with N = 4.
 - Pending (agreed): with an out-of-order processor, the state of the R (architectural, in program order) next to the one of the W (lesson 1).
 
 ### Programs with labels (2026-12-16)

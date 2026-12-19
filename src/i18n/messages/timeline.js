@@ -283,10 +283,8 @@ export default {
   "the branch is not taken": { es: "el salto no se toma", ca: "el salt no es pren" },
   "Step by step": { es: "Paso a paso", ca: "Pas a pas" },
   "One instruction after another, with the values of the registers and of the memory": { es: "Una instrucción tras otra, con los valores de los registros y de la memoria", ca: "Una instrucció rere l'altra, amb els valors dels registres i de la memòria" },
-  "State": { es: "Estado", ca: "Estat" },
   "{n} elements": { es: "{n} elementos", ca: "{n} elements" },
   "Enter: one cycle. Page Down: one instruction. With Shift, or Page Up: back.": { es: "Intro: un ciclo. Av Pág: una instrucción. Con Mayús, o Re Pág: atrás.", ca: "Retorn: un cicle. Av Pàg: una instrucció. Amb Maj, o Re Pàg: enrere." },
-  "At the end of cycle {c}": { es: "Al final del ciclo {c}", ca: "Al final del cicle {c}" },
   "Dispatch (D)": { es: "Dispatch (D, despacho)", ca: "Dispatch (D, despatx)" },
   "Retire (R)": { es: "Retire (R, retiro)", ca: "Retire (R, retirada)" },
   "Waits for its data (·)": { es: "Espera sus datos (·)", ca: "Espera les seves dades (·)" },
@@ -296,4 +294,7 @@ export default {
   "Write the result (W)": { es: "Write (W, escribe el resultado)", ca: "Write (W, escriu el resultat)" },
   "reads {list}": { es: "lee {list}", ca: "llegeix {list}" },
   "This program has no data: the timeline has no values to show.": { es: "Este programa no tiene datos: el timeline no tiene valores que mostrar.", ca: "Aquest programa no té dades: el timeline no té valors per mostrar." },
+  "Program state in cycle {c}": { es: "Estado del programa en el ciclo {c}", ca: "Estat del programa al cicle {c}" },
+  "Program state at the end of cycle {c}": { es: "Estado del programa al final del ciclo {c}", ca: "Estat del programa al final del cicle {c}" },
+  "registers {a}–{b} of {n}": { es: "registros {a}–{b} de {n}", ca: "registres {a}–{b} de {n}" },
 }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { effectStep, elementIndices, parseElement, programStep, stateAt } from '@/stepState'
+import { effectStep, elementIndices, parseElement, programStep, registerWindow, stateAt } from '@/stepState'
 
 const data = {
   initial: { registers: { N: 4 }, arrays: [{ name: 'V', type: 'single', dims: ['N'], values: [0.5, 0.25, 1, 2] },
@@ -51,6 +51,20 @@ describe('the state in a cycle', () => {
     const s = stateAt(big, [{ row: 0, step: { r: [], w: ['x', 50], e: 'V[50]' }, at: 3 }], 4)
     expect(s.arrays[0].first).toBe(48)
     expect(s.arrays[0].cells).toHaveLength(8)
+  })
+})
+
+describe('the registers in 3 lines of 2', () => {
+  const regs = (n, flags = {}) => Array.from({ length: n }, (_, k) => ({ name: `r${k}`, ...(flags[k] ?? {}) }))
+  it('all of them when they fit', () => {
+    expect(registerWindow(regs(5)).shown).toHaveLength(5)
+  })
+  it('else a window, first with the register written, then with the one that the instruction writes or reads', () => {
+    expect(registerWindow(regs(10, { 7: { changed: true }, 1: { read: true } }))).toMatchObject({ first: 4 })
+    expect(registerWindow(regs(10, { 9: { writes: true } })).first).toBe(4)
+    expect(registerWindow(regs(10, { 0: { changed: true }, 8: { changed: true, writes: true } })).first).toBe(4)
+    expect(registerWindow(regs(10, { 3: { read: true } })).first).toBe(0)
+    expect(registerWindow(regs(10)).shown.map(r => r.name)).toEqual(['r0', 'r1', 'r2', 'r3', 'r4', 'r5'])
   })
 })
 

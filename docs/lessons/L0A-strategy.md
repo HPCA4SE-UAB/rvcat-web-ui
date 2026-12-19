@@ -27,6 +27,14 @@ appear. Branch prediction: one sentence ("the processor goes on without waiting 
 | V2 (unrolled) | 11 | 2 | 4.01 | 2 |
 | V3 (unrolled, parentheses of V1) | 11 | 2 | 1.01 | 1/2 |
 
+## Each new part of the simulator is introduced
+
+The student of 0A does not know the simulator (decided by the user on 2026-12-19). Before a card uses a
+new part of it (a panel, a view, a key), a very short stop of its animation says what that part is and
+how to use it, e.g. the timeline (`seq-sim`, stop 1) and the program state (`seq-sim`, stop 2). In the
+walk that follows, the animation stops for a moment (1.2 s) and highlights each new line of its box and
+each value that changes in the program state, and only then accepts Enter again.
+
 ## What is told, when, and why
 
 A piece of information enters only if the student uses it in that card or in the next ones, and never
@@ -96,9 +104,9 @@ why that model does not explain the measures.
   (D, E, W, R) at their own pace (Enter or Space), shows that the
   next instruction starts during the R of the previous one, and adds the cycles of the
   seven instructions: 6 + 4 + 6 + 4 + 3 + 3 + 3.
-  The timeline is in the view Step by step, with N = 4: the panel State shows each value when it is
+  The timeline is in the view Step by step, with N = 4: the panel Program state shows each value when it is
   written (tmp gets V[0] in its W), and at the end the student can go over the iteration again (Enter,
-  Page Down).
+  Page Down). The animation first introduces the timeline and then the program state (one stop each).
 - **Awareness**: the number computed by hand, 29, is the one of the timeline.
 
 ### 2.3 The model fails twice (`q-seq-v1`)

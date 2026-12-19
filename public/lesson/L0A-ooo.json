@@ -1489,12 +1489,12 @@
           "ca": "Comprova-ho: el timeline"
         },
         "anchor": "#right-panel",
-        "position": "inside-right",
+        "position": "under-timeline",
         "wWidth": 400,
         "description": {
-          "en": "<p class=\"card-key\">One iteration takes 6 + 4 + 6 + 4 + 3 + 3 + 3 = <b>29 cycles</b>, as calculated.</p><p>Go over it again: <b>Enter</b>, one cycle; <b>Page Down</b>, one instruction (with <b>Shift</b>, or <b>Page Up</b>: back). Watch how <b>sum</b> changes in the <b>State</b>.</p>",
-          "es": "<p class=\"card-key\">Una iteración tarda 6 + 4 + 6 + 4 + 3 + 3 + 3 = <b>29 ciclos</b>, como en el cálculo.</p><p>Recórrela otra vez: <b>Intro</b>, un ciclo; <b>Av Pág</b>, una instrucción (con <b>Mayús</b>, o <b>Re Pág</b>: atrás). Mira cómo cambia <b>sum</b> en el <b>Estado</b>.</p>",
-          "ca": "<p class=\"card-key\">Una iteració triga 6 + 4 + 6 + 4 + 3 + 3 + 3 = <b>29 cicles</b>, com en el càlcul.</p><p>Torna-la a recórrer: <b>Retorn</b>, un cicle; <b>Av Pàg</b>, una instrucció (amb <b>Maj</b>, o <b>Re Pàg</b>: enrere). Mira com canvia <b>sum</b> a l'<b>Estat</b>.</p>"
+          "en": "<p class=\"card-key\">One iteration takes 6 + 4 + 6 + 4 + 3 + 3 + 3 = <b>29 cycles</b>, as calculated.</p><p>Go over it again: <b>Enter</b>, one cycle; <b>Page Down</b>, one instruction (with <b>Shift</b>, or <b>Page Up</b>: back). Watch how <b>sum</b> changes in the <b>program state</b>.</p>",
+          "es": "<p class=\"card-key\">Una iteración tarda 6 + 4 + 6 + 4 + 3 + 3 + 3 = <b>29 ciclos</b>, como en el cálculo.</p><p>Recórrela otra vez: <b>Intro</b>, un ciclo; <b>Av Pág</b>, una instrucción (con <b>Mayús</b>, o <b>Re Pág</b>: atrás). Mira cómo cambia <b>sum</b> en el <b>estado del programa</b>.</p>",
+          "ca": "<p class=\"card-key\">Una iteració triga 6 + 4 + 6 + 4 + 3 + 3 + 3 = <b>29 cicles</b>, com en el càlcul.</p><p>Torna-la a recórrer: <b>Retorn</b>, un cicle; <b>Av Pàg</b>, una instrucció (amb <b>Maj</b>, o <b>Re Pàg</b>: enrere). Mira com canvia <b>sum</b> a l'<b>estat del programa</b>.</p>"
         },
         "allow": [
           "N"
@@ -1535,9 +1535,20 @@
                 "#canvas-container"
               ],
               "text": {
-                "en": "<p>The <b><span style=\"color:#c62828\">Timeline</span></b> shows each instruction (rows) cycle by cycle (columns).</p><p>Press <b>Enter</b> to go from cycle to cycle, or hold it down. <b>Shift + Enter</b> goes back.</p>",
-                "es": "<p>El <b><span style=\"color:#c62828\">Timeline</span></b> muestra cada instrucción (filas) ciclo a ciclo (columnas).</p><p>Pulsa <b>Intro</b> para ir de ciclo en ciclo, o mantenlo pulsado. <b>Mayús + Intro</b> retrocede.</p>",
-                "ca": "<p>El <b><span style=\"color:#c62828\">Timeline</span></b> mostra cada instrucció (files) cicle a cicle (columnes).</p><p>Prem <b>Retorn</b> per anar de cicle en cicle, o mantén-lo premut. <b>Maj + Retorn</b> torna enrere.</p>"
+                "en": "<p>The <b><span style=\"color:#c62828\">Timeline</span></b> shows each instruction (rows) cycle by cycle (columns).</p>",
+                "es": "<p>El <b><span style=\"color:#c62828\">Timeline</span></b> muestra cada instrucción (filas) ciclo a ciclo (columnas).</p>",
+                "ca": "<p>El <b><span style=\"color:#c62828\">Timeline</span></b> mostra cada instrucció (files) cicle a cicle (columnes).</p>"
+              }
+            },
+            {
+              "place": "bottom-right",
+              "targets": [
+                "#timeline-state"
+              ],
+              "text": {
+                "en": "<p>On the right, the <b>program state</b>: the value of each variable of the program, in the registers (sum, i, tmp…) and in memory (the vectors V and W, with N = 4 elements).</p><p>An instruction changes it when it writes its result (<b class=\"stage\">W</b>): the new value appears in red.</p><p>Press <b>Enter</b> to go from cycle to cycle, or hold it down. <b>Shift + Enter</b> goes back.</p>",
+                "es": "<p>A la derecha, el <b>estado del programa</b>: el valor de cada variable del programa, en los registros (sum, i, tmp…) y en la memoria (los vectores V y W, con N = 4 elementos).</p><p>Una instrucción lo cambia cuando escribe su resultado (<b class=\"stage\">W</b>): el valor nuevo aparece en rojo.</p><p>Pulsa <b>Intro</b> para ir de ciclo en ciclo, o mantenlo pulsado. <b>Mayús + Intro</b> retrocede.</p>",
+                "ca": "<p>A la dreta, l'<b>estat del programa</b>: el valor de cada variable del programa, als registres (sum, i, tmp…) i a la memòria (els vectors V i W, amb N = 4 elements).</p><p>Una instrucció el canvia quan escriu el seu resultat (<b class=\"stage\">W</b>): el valor nou apareix en vermell.</p><p>Prem <b>Retorn</b> per anar de cicle en cicle, o mantén-lo premut. <b>Maj + Retorn</b> torna enrere.</p>"
               }
             },
             {
@@ -1550,9 +1561,9 @@
                 "#timeline-state"
               ],
               "text": {
-                "en": "<p>A load, <b>tmp = V[i]</b>:</p><p data-from=\"7\"><b class=\"stage\">D</b> Dispatch</p><p data-from=\"8\"><b class=\"stage\">E</b> Execute: 4 cycles, its latency</p><p data-from=\"12\"><b class=\"stage\">W</b> Write the result: tmp gets V[0] (<b>State</b>, on the right)</p><p data-from=\"13\"><b class=\"stage\">R</b> Retire</p>",
-                "es": "<p>Una carga, <b>tmp = V[i]</b>:</p><p data-from=\"7\"><b class=\"stage\">D</b> Dispatch (despacho)</p><p data-from=\"8\"><b class=\"stage\">E</b> Execute (ejecución): 4 ciclos, su latencia</p><p data-from=\"12\"><b class=\"stage\">W</b> Write (escribe el resultado): tmp recibe V[0] (<b>Estado</b>, a la derecha)</p><p data-from=\"13\"><b class=\"stage\">R</b> Retire (retiro)</p>",
-                "ca": "<p>Una càrrega, <b>tmp = V[i]</b>:</p><p data-from=\"7\"><b class=\"stage\">D</b> Dispatch (despatx)</p><p data-from=\"8\"><b class=\"stage\">E</b> Execute (execució): 4 cicles, la seva latència</p><p data-from=\"12\"><b class=\"stage\">W</b> Write (escriu el resultat): tmp rep V[0] (<b>Estat</b>, a la dreta)</p><p data-from=\"13\"><b class=\"stage\">R</b> Retire (retirada)</p>"
+                "en": "<p>A load, <b>tmp = V[i]</b>:</p><p data-from=\"7\"><b class=\"stage\">D</b> Dispatch</p><p data-from=\"8\"><b class=\"stage\">E</b> Execute: 4 cycles, its latency</p><p data-from=\"12\"><b class=\"stage\">W</b> Write the result: tmp gets V[0] (<b>program state</b>, on the right)</p><p data-from=\"13\"><b class=\"stage\">R</b> Retire</p>",
+                "es": "<p>Una carga, <b>tmp = V[i]</b>:</p><p data-from=\"7\"><b class=\"stage\">D</b> Dispatch (despacho)</p><p data-from=\"8\"><b class=\"stage\">E</b> Execute (ejecución): 4 ciclos, su latencia</p><p data-from=\"12\"><b class=\"stage\">W</b> Write (escribe el resultado): tmp recibe V[0] (<b>estado del programa</b>, a la derecha)</p><p data-from=\"13\"><b class=\"stage\">R</b> Retire (retiro)</p>",
+                "ca": "<p>Una càrrega, <b>tmp = V[i]</b>:</p><p data-from=\"7\"><b class=\"stage\">D</b> Dispatch (despatx)</p><p data-from=\"8\"><b class=\"stage\">E</b> Execute (execució): 4 cicles, la seva latència</p><p data-from=\"12\"><b class=\"stage\">W</b> Write (escriu el resultat): tmp rep V[0] (<b>estat del programa</b>, a la dreta)</p><p data-from=\"13\"><b class=\"stage\">R</b> Retire (retirada)</p>"
               },
               "walk": [
                 [
@@ -1745,12 +1756,12 @@
           "ca": "V1, d'una en una"
         },
         "description": {
-          "en": "<p class=\"card-key\">V1, one instruction at a time, also takes 6 + 6 + 4 + 4 + 3 + 3 + 3 = <b>29 cycles</b>: in this model, the order of the additions changes nothing.</p><p>Go over it with <b>Enter</b> (one cycle) or <b>Page Down</b> (one instruction), and watch the <b>State</b>: <b>tmp</b> gets V[0] + W[0] before it is added to <b>sum</b>.</p>",
-          "es": "<p class=\"card-key\">V1, de una instrucción en una, también tarda 6 + 6 + 4 + 4 + 3 + 3 + 3 = <b>29 ciclos</b>: en este modelo, el orden de las sumas no cambia nada.</p><p>Recórrela con <b>Intro</b> (un ciclo) o <b>Av Pág</b> (una instrucción), y mira el <b>Estado</b>: <b>tmp</b> recibe V[0] + W[0] antes de sumarse a <b>sum</b>.</p>",
-          "ca": "<p class=\"card-key\">V1, d'una instrucció en una, també triga 6 + 6 + 4 + 4 + 3 + 3 + 3 = <b>29 cicles</b>: en aquest model, l'ordre de les sumes no canvia res.</p><p>Recorre-la amb <b>Retorn</b> (un cicle) o <b>Av Pàg</b> (una instrucció), i mira l'<b>Estat</b>: <b>tmp</b> rep V[0] + W[0] abans de sumar-se a <b>sum</b>.</p>"
+          "en": "<p class=\"card-key\">V1, one instruction at a time, also takes 6 + 6 + 4 + 4 + 3 + 3 + 3 = <b>29 cycles</b>: in this model, the order of the additions changes nothing.</p><p>Go over it with <b>Enter</b> (one cycle) or <b>Page Down</b> (one instruction), and watch the <b>program state</b>: <b>tmp</b> gets V[0] + W[0] before it is added to <b>sum</b>.</p>",
+          "es": "<p class=\"card-key\">V1, de una instrucción en una, también tarda 6 + 6 + 4 + 4 + 3 + 3 + 3 = <b>29 ciclos</b>: en este modelo, el orden de las sumas no cambia nada.</p><p>Recórrela con <b>Intro</b> (un ciclo) o <b>Av Pág</b> (una instrucción), y mira el <b>estado del programa</b>: <b>tmp</b> recibe V[0] + W[0] antes de sumarse a <b>sum</b>.</p>",
+          "ca": "<p class=\"card-key\">V1, d'una instrucció en una, també triga 6 + 6 + 4 + 4 + 3 + 3 + 3 = <b>29 cicles</b>: en aquest model, l'ordre de les sumes no canvia res.</p><p>Recorre-la amb <b>Retorn</b> (un cicle) o <b>Av Pàg</b> (una instrucció), i mira l'<b>estat del programa</b>: <b>tmp</b> rep V[0] + W[0] abans de sumar-se a <b>sum</b>.</p>"
         },
         "anchor": "#right-panel",
-        "position": "inside-right",
+        "position": "under-timeline",
         "wWidth": 400,
         "allow": [
           "N"
