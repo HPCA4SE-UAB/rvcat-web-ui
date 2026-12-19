@@ -474,9 +474,9 @@
                 "es": "¿Cuándo empieza cada instrucción?",
                 "ca": "Quan comença cada instrucció?"
               },
-              "minutes": "10–12",
+              "minutes": "15–18",
               "first": "overlap",
-              "last": "by-hand-check"
+              "last": "recap-3"
             },
             {
               "label": {
@@ -770,12 +770,12 @@
           "es": "En profundidad: qué puede hacer el compilador",
           "ca": "En profunditat: què pot fer el compilador"
         },
-        "selector": ".program-container",
+        "selector": "#program-source-compile",
         "position": "right",
         "description": {
-          "en": "<p>The <b>compiler</b> can transform the code to run faster, and the programmer controls it in two ways:</p><p class=\"card-point\"><b>(A) enabling or disabling strategies</b> with options (flags) added to the compilation command,<br>e.g. <i>gcc -O2 sum.c</i>, or <i>clang -O3 -ffast-math sum.c</i>;</p><p class=\"card-point\"><b>(B) rewriting the source code by hand</b><br>to make the compiler's task easier.</p><p>The versions <b>V1</b> and <b>V2</b> that you will see are examples of (B).</p>",
-          "es": "<p>El <b>compilador</b> puede transformar el código para que se ejecute más rápido, y el programador lo controla de dos maneras:</p><p class=\"card-point\"><b>(A) activando o desactivando estrategias</b> con opciones (flags) añadidas a la orden de compilación,<br>p. ej. <i>gcc -O2 sum.c</i>, o <i>clang -O3 -ffast-math sum.c</i>;</p><p class=\"card-point\"><b>(B) reescribiendo a mano el código fuente</b><br>para facilitar la tarea del compilador.</p><p>Las versiones <b>V1</b> y <b>V2</b> que verás son ejemplos de (B).</p>",
-          "ca": "<p>El <b>compilador</b> pot transformar el codi perquè s'executi més de pressa, i el programador el controla de dues maneres:</p><p class=\"card-point\"><b>(A) activant o desactivant estratègies</b> amb opcions (flags) afegides a l'ordre de compilació,<br>p. ex. <i>gcc -O2 sum.c</i>, o <i>clang -O3 -ffast-math sum.c</i>;</p><p class=\"card-point\"><b>(B) reescrivint a mà el codi font</b><br>per facilitar la feina del compilador.</p><p>Les versions <b>V1</b> i <b>V2</b> que veuràs són exemples de (B).</p>"
+          "en": "<p>The <b>compiler</b> can transform the code to run faster, and the programmer controls it in two ways:</p><p class=\"card-point\"><b>(A) enabling or disabling strategies</b> with options (flags) added to the compilation command,<br>e.g. <i>-O2</i> in the one of Base (highlighted, above its C code), or <i>clang -O3 -ffast-math sum.c</i>;</p><p class=\"card-point\"><b>(B) rewriting the source code by hand</b><br>to make the compiler's task easier.</p><p>The versions <b>V1</b> and <b>V2</b> that you will see are examples of (B).</p>",
+          "es": "<p>El <b>compilador</b> puede transformar el código para que se ejecute más rápido, y el programador lo controla de dos maneras:</p><p class=\"card-point\"><b>(A) activando o desactivando estrategias</b> con opciones (flags) añadidas a la orden de compilación,<br>p. ej. <i>-O2</i> en la de Base (resaltada, encima de su código C), o <i>clang -O3 -ffast-math sum.c</i>;</p><p class=\"card-point\"><b>(B) reescribiendo a mano el código fuente</b><br>para facilitar la tarea del compilador.</p><p>Las versiones <b>V1</b> y <b>V2</b> que verás son ejemplos de (B).</p>",
+          "ca": "<p>El <b>compilador</b> pot transformar el codi perquè s'executi més de pressa, i el programador el controla de dues maneres:</p><p class=\"card-point\"><b>(A) activant o desactivant estratègies</b> amb opcions (flags) afegides a l'ordre de compilació,<br>p. ex. <i>-O2</i> a la de Base (ressaltada, damunt del seu codi C), o <i>clang -O3 -ffast-math sum.c</i>;</p><p class=\"card-point\"><b>(B) reescrivint a mà el codi font</b><br>per facilitar la feina del compilador.</p><p>Les versions <b>V1</b> i <b>V2</b> que veuràs són exemples de (B).</p>"
         },
         "next": [
           "q-control",
@@ -792,6 +792,10 @@
             "es": "En profundidad: ISA y código ensamblador",
             "ca": "En profunditat: ISA i codi assemblador"
           }
+        ],
+        "anchor": ".program-container",
+        "actions": [
+          "sourceCode:open"
         ]
       },
       {
@@ -802,12 +806,11 @@
           "es": "En profundidad: instrucciones máquina e ISA",
           "ca": "En profunditat: instruccions màquina i ISA"
         },
-        "selector": ".program-container",
         "position": "right",
         "description": {
-          "en": "<p>A <b>machine instruction</b> is a simple operation, coded in binary, that the processor executes directly:<br>read or write a memory location, an arithmetic operation, a comparison, a branch to another instruction.</p><p>An <b>Instruction Set Architecture (ISA)</b> is the specification of the machine instructions that a family of processors<br>executes: their operations, operands, registers, memory addressing and binary format.<br>A program compiled for an ISA runs on every processor that implements it, whatever its internal design.</p><p>Common ISAs: <b>x86-64</b> (Intel and AMD: PCs and servers), <b>ARM</b> (AArch64: phones, Apple computers, servers)<br>and <b>RISC-V</b> (an open and free ISA: embedded systems, research, a growing number of processors).</p><p class=\"card-key\">RVCAT does not model a real ISA: it simulates abstract instructions, similar in all of them.</p><p>Optional cards show the machine code (assembly) of the loop of the program Base in each ISA.</p>",
-          "es": "<p>Una <b>instrucción máquina</b> es una operación simple, codificada en binario, que el procesador ejecuta directamente:<br>leer o escribir una posición de memoria, una operación aritmética, una comparación, un salto a otra instrucción.</p><p>Una <b>arquitectura del repertorio de instrucciones (ISA)</b> es la especificación de las instrucciones máquina que ejecuta una familia<br>de procesadores: sus operaciones, operandos, registros, direccionamiento de memoria y formato binario.<br>Un programa compilado para una ISA se ejecuta en cualquier procesador que la implemente, sea cual sea su diseño interno.</p><p>ISA habituales: <b>x86-64</b> (Intel y AMD: PC y servidores), <b>ARM</b> (AArch64: móviles, ordenadores Apple, servidores)<br>y <b>RISC-V</b> (una ISA abierta y libre: sistemas empotrados, investigación, cada vez más procesadores).</p><p class=\"card-key\">RVCAT no modela una ISA real: simula instrucciones abstractas, parecidas en todas ellas.</p><p>Las tarjetas opcionales muestran el código máquina (ensamblador) del bucle del programa Base en cada ISA.</p>",
-          "ca": "<p>Una <b>instrucció màquina</b> és una operació simple, codificada en binari, que el processador executa directament:<br>llegir o escriure una posició de memòria, una operació aritmètica, una comparació, un salt a una altra instrucció.</p><p>Una <b>arquitectura del joc d'instruccions (ISA)</b> és l'especificació de les instruccions màquina que executa una família<br>de processadors: les seves operacions, operands, registres, adreçament de memòria i format binari.<br>Un programa compilat per a una ISA s'executa en qualsevol processador que la implementi, sigui quin sigui el seu disseny intern.</p><p>ISA habituals: <b>x86-64</b> (Intel i AMD: PC i servidors), <b>ARM</b> (AArch64: mòbils, ordinadors Apple, servidors)<br>i <b>RISC-V</b> (una ISA oberta i lliure: sistemes encastats, recerca, cada cop més processadors).</p><p class=\"card-key\">RVCAT no modela una ISA real: simula instruccions abstractes, semblants en totes.</p><p>Les targetes opcionals mostren el codi màquina (assemblador) del bucle del programa Base en cada ISA.</p>"
+          "en": "<p class=\"card-key\">RVCAT does not model a real ISA: it simulates abstract instructions, similar in all of them.</p><p>Optional cards show the machine code (assembly) of the loop of the program Base in each ISA.</p>",
+          "es": "<p class=\"card-key\">RVCAT no modela una ISA real: simula instrucciones abstractas, parecidas en todas ellas.</p><p>Las tarjetas opcionales muestran el código máquina (ensamblador) del bucle del programa Base en cada ISA.</p>",
+          "ca": "<p class=\"card-key\">RVCAT no modela una ISA real: simula instruccions abstractes, semblants en totes.</p><p>Les targetes opcionals mostren el codi màquina (assemblador) del bucle del programa Base en cada ISA.</p>"
         },
         "next": [
           "q-control",
@@ -824,7 +827,102 @@
             "es": "En profundidad: código x86-64",
             "ca": "En profunditat: codi x86-64"
           }
-        ]
+        ],
+        "guide": {
+          "stops": [
+            {
+              "targets": [
+                "tr[data-instr=\"0\"], tr[data-instr=\"1\"], tr[data-instr=\"2\"], tr[data-instr=\"3\"], tr[data-instr=\"4\"], tr[data-instr=\"5\"], tr[data-instr=\"6\"], tr[data-instr=\"7\"], tr[data-instr=\"8\"]"
+              ],
+              "text": {
+                "en": "<p>A <b>machine instruction</b> is a simple operation, coded in binary, that the processor executes directly. Each row is one of them; let us see them by kind.</p>",
+                "es": "<p>Una <b>instrucción máquina</b> es una operación simple, codificada en binario, que el procesador ejecuta directamente. Cada fila es una; veámoslas por clases.</p>",
+                "ca": "<p>Una <b>instrucció màquina</b> és una operació simple, codificada en binari, que el processador executa directament. Cada fila és una; vegem-les per classes.</p>"
+              }
+            },
+            {
+              "targets": [
+                "tr[data-instr=\"2\"]",
+                "tr[data-instr=\"4\"]"
+              ],
+              "text": {
+                "en": "<p><b>Read memory</b> (a load): tmp = V[i] brings an element of V to a register of the processor.</p>",
+                "es": "<p><b>Leer la memoria</b> (una carga): tmp = V[i] trae un elemento de V a un registro del procesador.</p>",
+                "ca": "<p><b>Llegir la memòria</b> (una càrrega): tmp = V[i] porta un element de V a un registre del processador.</p>"
+              }
+            },
+            {
+              "targets": [
+                "tr[data-instr=\"0\"], tr[data-instr=\"1\"]",
+                "tr[data-instr=\"3\"]",
+                "tr[data-instr=\"5\"], tr[data-instr=\"6\"]"
+              ],
+              "text": {
+                "en": "<p><b>Arithmetic operations</b>: additions of real numbers (sum = sum + tmp) and of integers (i = i + 1), and first values (sum = 0.0, i = 0).</p>",
+                "es": "<p><b>Operaciones aritméticas</b>: sumas de reales (sum = sum + tmp) y de enteros (i = i + 1), y valores iniciales (sum = 0.0, i = 0).</p>",
+                "ca": "<p><b>Operacions aritmètiques</b>: sumes de reals (sum = sum + tmp) i d'enters (i = i + 1), i valors inicials (sum = 0.0, i = 0).</p>"
+              }
+            },
+            {
+              "targets": [
+                "tr[data-instr=\"7\"]"
+              ],
+              "text": {
+                "en": "<p>A <b>comparison</b>: c = i != N is true while the loop has not finished.</p>",
+                "es": "<p>Una <b>comparación</b>: c = i != N es cierta mientras el bucle no ha acabado.</p>",
+                "ca": "<p>Una <b>comparació</b>: c = i != N és certa mentre el bucle no ha acabat.</p>"
+              }
+            },
+            {
+              "targets": [
+                "tr[data-instr=\"8\"]"
+              ],
+              "text": {
+                "en": "<p>A <b>branch</b> to another instruction: while c is true, the processor goes back to Loop.</p>",
+                "es": "<p>Un <b>salto</b> a otra instrucción: mientras c es cierta, el procesador vuelve a Loop.</p>",
+                "ca": "<p>Un <b>salt</b> a una altra instrucció: mentre c és certa, el processador torna a Loop.</p>"
+              }
+            },
+            {
+              "targets": [
+                ".program-container"
+              ],
+              "wide": true,
+              "text": {
+                "en": "<p>An <b>Instruction Set Architecture (ISA)</b> specifies the machine instructions of a family of processors: operations, operands, registers, memory addressing and binary format. A program compiled for an ISA runs on every processor that implements it. Its instructions are of these kinds:</p><table class=\"guide-table\"><tr><th>Kind</th><th>Examples</th></tr><tr><td>Memory</td><td>load (read), store (write)</td></tr><tr><td>Arithmetic and logic</td><td>with integers, with real numbers (floating point), vector (SIMD: several elements at a time)</td></tr><tr><td>Comparison</td><td>i != N, x &lt; y</td></tr><tr><td>Control</td><td>branch, jump, call and return of a function</td></tr></table>",
+                "es": "<p>Una <b>arquitectura del repertorio de instrucciones (ISA)</b> especifica las instrucciones máquina de una familia de procesadores: operaciones, operandos, registros, direccionamiento de memoria y formato binario. Un programa compilado para una ISA se ejecuta en cualquier procesador que la implemente. Sus instrucciones son de estas clases:</p><table class=\"guide-table\"><tr><th>Clase</th><th>Ejemplos</th></tr><tr><td>Memoria</td><td>carga (leer), almacenamiento (escribir)</td></tr><tr><td>Aritméticas y lógicas</td><td>con enteros, con reales (coma flotante), vectoriales (SIMD: varios elementos a la vez)</td></tr><tr><td>Comparación</td><td>i != N, x &lt; y</td></tr><tr><td>Control</td><td>salto condicional, salto, llamada y retorno de una función</td></tr></table>",
+                "ca": "<p>Una <b>arquitectura del joc d'instruccions (ISA)</b> especifica les instruccions màquina d'una família de processadors: operacions, operands, registres, adreçament de memòria i format binari. Un programa compilat per a una ISA s'executa en qualsevol processador que la implementi. Les seves instruccions són d'aquestes classes:</p><table class=\"guide-table\"><tr><th>Classe</th><th>Exemples</th></tr><tr><td>Memòria</td><td>càrrega (llegir), emmagatzematge (escriure)</td></tr><tr><td>Aritmètiques i lògiques</td><td>amb enters, amb reals (coma flotant), vectorials (SIMD: diversos elements alhora)</td></tr><tr><td>Comparació</td><td>i != N, x &lt; y</td></tr><tr><td>Control</td><td>salt condicional, salt, crida i retorn d'una funció</td></tr></table>"
+              }
+            },
+            {
+              "targets": [
+                ".program-container"
+              ],
+              "wide": true,
+              "text": {
+                "en": "<p>Three common ISAs:</p><table class=\"guide-table\"><tr><th></th><th>x86-64</th><th>ARM (AArch64)</th><th>RISC-V</th></tr><tr><td>Who</td><td>Intel and AMD</td><td>Arm, licensed to many makers</td><td>open and free</td></tr><tr><td>Where</td><td>PCs and servers</td><td>phones, Apple computers, servers</td><td>embedded systems, research, more and more processors</td></tr><tr><td>Style</td><td>CISC: an instruction can also read memory</td><td>RISC: only loads and stores access memory</td><td>RISC</td></tr><tr><td>Length</td><td>1 to 15 bytes</td><td>4 bytes</td><td>4 bytes (2 if compressed)</td></tr><tr><td>Integer registers</td><td>16</td><td>31</td><td>32 (x0 is always 0)</td></tr></table>",
+                "es": "<p>Tres ISA habituales:</p><table class=\"guide-table\"><tr><th></th><th>x86-64</th><th>ARM (AArch64)</th><th>RISC-V</th></tr><tr><td>Quién</td><td>Intel y AMD</td><td>Arm, con licencias a muchos fabricantes</td><td>abierta y libre</td></tr><tr><td>Dónde</td><td>PC y servidores</td><td>móviles, ordenadores Apple, servidores</td><td>sistemas empotrados, investigación, cada vez más procesadores</td></tr><tr><td>Estilo</td><td>CISC: una instrucción también puede leer la memoria</td><td>RISC: solo las cargas y los almacenamientos acceden a memoria</td><td>RISC</td></tr><tr><td>Longitud</td><td>de 1 a 15 bytes</td><td>4 bytes</td><td>4 bytes (2 si está comprimida)</td></tr><tr><td>Registros enteros</td><td>16</td><td>31</td><td>32 (x0 siempre vale 0)</td></tr></table>",
+                "ca": "<p>Tres ISA habituals:</p><table class=\"guide-table\"><tr><th></th><th>x86-64</th><th>ARM (AArch64)</th><th>RISC-V</th></tr><tr><td>Qui</td><td>Intel i AMD</td><td>Arm, amb llicències a molts fabricants</td><td>oberta i lliure</td></tr><tr><td>On</td><td>PC i servidors</td><td>mòbils, ordinadors Apple, servidors</td><td>sistemes encastats, recerca, cada cop més processadors</td></tr><tr><td>Estil</td><td>CISC: una instrucció també pot llegir la memòria</td><td>RISC: només les càrregues i els emmagatzematges accedeixen a memòria</td><td>RISC</td></tr><tr><td>Longitud</td><td>d'1 a 15 bytes</td><td>4 bytes</td><td>4 bytes (2 si està comprimida)</td></tr><tr><td>Registres enters</td><td>16</td><td>31</td><td>32 (x0 sempre val 0)</td></tr></table>"
+              }
+            },
+            {
+              "targets": [
+                ".instructions-table th.type-col, .instructions-table td.oper-col"
+              ],
+              "wide": true,
+              "text": {
+                "en": "<p><b>RVCAT does not model a real ISA</b>: it simulates abstract instructions, similar in all of them. This column describes each one, <b>Type.Oper.Size</b>: MEM.LOAD.word is a load of a word. In the example programs:</p><table class=\"guide-table\"><tr><th>Type</th><th>Operations</th><th>Sizes</th></tr><tr><td>INT (integer)</td><td>ARITH, SHIFT</td><td>word (4 bytes)</td></tr><tr><td>FLOAT (real)</td><td>ADD, MUL, FMA, CMP, CVT</td><td>single (4), double (8)</td></tr><tr><td>MEM (memory)</td><td>LOAD, STORE, PREFETCH</td><td>word (4), long (8)</td></tr><tr><td>BRANCH</td><td>–</td><td>–</td></tr><tr><td>VINT, VFLOAT, VMEM (vector, SIMD)</td><td>the same, and LOGIC, PERMUTE, SHUFFLE</td><td>the same</td></tr></table>",
+                "es": "<p><b>RVCAT no modela una ISA real</b>: simula instrucciones abstractas, parecidas en todas ellas. Esta columna describe cada una, <b>Tipo.Oper.Tamaño</b>: MEM.LOAD.word es una carga de una palabra. En los programas de ejemplo:</p><table class=\"guide-table\"><tr><th>Tipo</th><th>Operaciones</th><th>Tamaños</th></tr><tr><td>INT (entero)</td><td>ARITH, SHIFT</td><td>word (4 bytes)</td></tr><tr><td>FLOAT (real)</td><td>ADD, MUL, FMA, CMP, CVT</td><td>single (4), double (8)</td></tr><tr><td>MEM (memoria)</td><td>LOAD, STORE, PREFETCH</td><td>word (4), long (8)</td></tr><tr><td>BRANCH</td><td>–</td><td>–</td></tr><tr><td>VINT, VFLOAT, VMEM (vectoriales, SIMD)</td><td>las mismas, y LOGIC, PERMUTE, SHUFFLE</td><td>los mismos</td></tr></table>",
+                "ca": "<p><b>RVCAT no modela una ISA real</b>: simula instruccions abstractes, semblants en totes. Aquesta columna descriu cadascuna, <b>Tipus.Oper.Mida</b>: MEM.LOAD.word és una càrrega d'una paraula. Als programes d'exemple:</p><table class=\"guide-table\"><tr><th>Tipus</th><th>Operacions</th><th>Mides</th></tr><tr><td>INT (enter)</td><td>ARITH, SHIFT</td><td>word (4 bytes)</td></tr><tr><td>FLOAT (real)</td><td>ADD, MUL, FMA, CMP, CVT</td><td>single (4), double (8)</td></tr><tr><td>MEM (memòria)</td><td>LOAD, STORE, PREFETCH</td><td>word (4), long (8)</td></tr><tr><td>BRANCH</td><td>–</td><td>–</td></tr><tr><td>VINT, VFLOAT, VMEM (vectorials, SIMD)</td><td>les mateixes, i LOGIC, PERMUTE, SHUFFLE</td><td>les mateixes</td></tr></table>"
+              }
+            }
+          ]
+        },
+        "actions": [
+          "selectProgram:Base",
+          "sourceCode:open"
+        ],
+        "anchor": ".program-container"
       },
       {
         "id": "asm-x86",
@@ -939,9 +1037,9 @@
             },
             "isCorrect": true,
             "explanation": {
-              "en": "Yes: 3 of the 7 instructions only control the loop; the work is done by the other 4. Could we save some of those 3?",
-              "es": "Sí: 3 de las 7 instrucciones solo controlan el bucle; el trabajo lo hacen las otras 4. ¿Podríamos ahorrarnos parte de esas 3?",
-              "ca": "Sí: 3 de les 7 instruccions només controlen el bucle; la feina la fan les altres 4. Ens podríem estalviar part d'aquestes 3?"
+              "en": "Yes: 3 of the 7 instructions only control the loop; the work is done by the other 4. Later you will see a way to save some of those 3.",
+              "es": "Sí: 3 de las 7 instrucciones solo controlan el bucle; el trabajo lo hacen las otras 4. Más adelante verás una forma de ahorrarse parte de esas 3.",
+              "ca": "Sí: 3 de les 7 instruccions només controlen el bucle; la feina la fan les altres 4. Més endavant veuràs una manera d'estalviar-se part d'aquestes 3."
             }
           },
           {
@@ -1263,9 +1361,9 @@
                 "tr[data-instr=\"10\"], tr[data-instr=\"11\"], tr[data-instr=\"12\"]"
               ],
               "text": {
-                "en": "<p>The control of the loop is done only <b>once every 2 operations</b>: 11 instructions inside the loop, not 14.</p>",
-                "es": "<p>El control del bucle se hace solo <b>una vez cada 2 operaciones</b>: 11 instrucciones dentro del bucle, y no 14.</p>",
-                "ca": "<p>El control del bucle es fa només <b>una vegada cada 2 operacions</b>: 11 instruccions dins del bucle, i no 14.</p>"
+                "en": "<p>The control of the loop is done only <b>once every 2 operations</b>: 11 instructions inside the loop, not 14. It is the saving announced before: some of the 3 of the control.</p>",
+                "es": "<p>El control del bucle se hace solo <b>una vez cada 2 operaciones</b>: 11 instrucciones dentro del bucle, y no 14. Es el ahorro anunciado antes: parte de las 3 del control.</p>",
+                "ca": "<p>El control del bucle es fa només <b>una vegada cada 2 operacions</b>: 11 instruccions dins del bucle, i no 14. És l'estalvi anunciat abans: part de les 3 del control.</p>"
               },
               "link": true,
               "point": true
@@ -1387,9 +1485,9 @@
         "position": "inside-left",
         "wWidth": 650,
         "description": {
-          "en": "<p>Executing is only one of the <b>stages</b> needed to process an instruction. The processor fetches it, dispatches it, executes it, writes its result and retires it:</p><svg viewBox=\"0 0 610 100\" width=\"610\" style=\"max-width:100%;display:block;margin:2px auto 8px\" font-family=\"sans-serif\" font-size=\"17\" role=\"img\" aria-label=\"Stages of an instruction\"><defs><marker id=\"l0-stage-arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#555\"/></marker></defs><rect x=\"4\" y=\"34\" width=\"104\" height=\"34\" rx=\"6\" fill=\"#eef3fb\" stroke=\"#7a96c2\" stroke-width=\"1.5\"/><text x=\"56\" y=\"57\" text-anchor=\"middle\" fill=\"#333\">Fetch</text><line x1=\"108\" y1=\"51\" x2=\"126\" y2=\"51\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#l0-stage-arrow)\"/><rect x=\"128\" y=\"34\" width=\"104\" height=\"34\" rx=\"6\" fill=\"#eef3fb\" stroke=\"#7a96c2\" stroke-width=\"1.5\"/><text x=\"180\" y=\"57\" text-anchor=\"middle\" fill=\"#333\">Dispatch</text><line x1=\"232\" y1=\"51\" x2=\"250\" y2=\"51\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#l0-stage-arrow)\"/><text x=\"180\" y=\"89\" text-anchor=\"middle\" fill=\"#777\" font-size=\"15\">timeline: <tspan font-weight=\"bold\" fill=\"#000\">D</tspan></text><rect x=\"252\" y=\"34\" width=\"104\" height=\"34\" rx=\"6\" fill=\"#fdecec\" stroke=\"#c62828\" stroke-width=\"1.5\"/><text x=\"304\" y=\"57\" text-anchor=\"middle\" fill=\"#333\">Execute</text><line x1=\"356\" y1=\"51\" x2=\"374\" y2=\"51\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#l0-stage-arrow)\"/><text x=\"304\" y=\"89\" text-anchor=\"middle\" fill=\"#777\" font-size=\"15\">timeline: <tspan font-weight=\"bold\" fill=\"#000\">E</tspan></text><rect x=\"376\" y=\"34\" width=\"104\" height=\"34\" rx=\"6\" fill=\"#eef3fb\" stroke=\"#7a96c2\" stroke-width=\"1.5\"/><text x=\"428\" y=\"57\" text-anchor=\"middle\" fill=\"#333\">Write result</text><line x1=\"480\" y1=\"51\" x2=\"498\" y2=\"51\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#l0-stage-arrow)\"/><text x=\"428\" y=\"89\" text-anchor=\"middle\" fill=\"#777\" font-size=\"15\">timeline: <tspan font-weight=\"bold\" fill=\"#000\">W</tspan></text><rect x=\"500\" y=\"34\" width=\"104\" height=\"34\" rx=\"6\" fill=\"#eef3fb\" stroke=\"#7a96c2\" stroke-width=\"1.5\"/><text x=\"552\" y=\"57\" text-anchor=\"middle\" fill=\"#333\">Retire</text><text x=\"552\" y=\"89\" text-anchor=\"middle\" fill=\"#777\" font-size=\"15\">timeline: <tspan font-weight=\"bold\" fill=\"#000\">R</tspan></text><path d=\"M286,34 C286,10 324,10 324,34\" fill=\"none\" stroke=\"#c62828\" stroke-width=\"1.5\" marker-end=\"url(#l0-stage-arrow)\"/><text x=\"340\" y=\"16\" fill=\"#c62828\" font-size=\"15\">latency: cycles in Execute</text></svg><p>The other stages take <b>1 cycle each</b>. With this you can compute what an iteration costs.</p>",
-          "es": "<p>Ejecutarse es solo una de las <b>etapas</b> necesarias para procesar una instrucción. El procesador la busca, la despacha, la ejecuta, escribe su resultado y la retira:</p><svg viewBox=\"0 0 610 100\" width=\"610\" style=\"max-width:100%;display:block;margin:2px auto 8px\" font-family=\"sans-serif\" font-size=\"17\" role=\"img\" aria-label=\"Stages of an instruction\"><defs><marker id=\"l0-stage-arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#555\"/></marker></defs><rect x=\"4\" y=\"34\" width=\"104\" height=\"34\" rx=\"6\" fill=\"#eef3fb\" stroke=\"#7a96c2\" stroke-width=\"1.5\"/><text x=\"56\" y=\"57\" text-anchor=\"middle\" fill=\"#333\">Fetch</text><line x1=\"108\" y1=\"51\" x2=\"126\" y2=\"51\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#l0-stage-arrow)\"/><rect x=\"128\" y=\"34\" width=\"104\" height=\"34\" rx=\"6\" fill=\"#eef3fb\" stroke=\"#7a96c2\" stroke-width=\"1.5\"/><text x=\"180\" y=\"57\" text-anchor=\"middle\" fill=\"#333\">Dispatch</text><line x1=\"232\" y1=\"51\" x2=\"250\" y2=\"51\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#l0-stage-arrow)\"/><text x=\"180\" y=\"89\" text-anchor=\"middle\" fill=\"#777\" font-size=\"15\">timeline:<tspan font-weight=\"bold\" fill=\"#000\">D</tspan></text><rect x=\"252\" y=\"34\" width=\"104\" height=\"34\" rx=\"6\" fill=\"#fdecec\" stroke=\"#c62828\" stroke-width=\"1.5\"/><text x=\"304\" y=\"57\" text-anchor=\"middle\" fill=\"#333\">Execute</text><line x1=\"356\" y1=\"51\" x2=\"374\" y2=\"51\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#l0-stage-arrow)\"/><text x=\"304\" y=\"89\" text-anchor=\"middle\" fill=\"#777\" font-size=\"15\">timeline:<tspan font-weight=\"bold\" fill=\"#000\">E</tspan></text><rect x=\"376\" y=\"34\" width=\"104\" height=\"34\" rx=\"6\" fill=\"#eef3fb\" stroke=\"#7a96c2\" stroke-width=\"1.5\"/><text x=\"428\" y=\"57\" text-anchor=\"middle\" fill=\"#333\">Write</text><line x1=\"480\" y1=\"51\" x2=\"498\" y2=\"51\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#l0-stage-arrow)\"/><text x=\"428\" y=\"89\" text-anchor=\"middle\" fill=\"#777\" font-size=\"15\">timeline:<tspan font-weight=\"bold\" fill=\"#000\">W</tspan></text><rect x=\"500\" y=\"34\" width=\"104\" height=\"34\" rx=\"6\" fill=\"#eef3fb\" stroke=\"#7a96c2\" stroke-width=\"1.5\"/><text x=\"552\" y=\"57\" text-anchor=\"middle\" fill=\"#333\">Retire</text><text x=\"552\" y=\"89\" text-anchor=\"middle\" fill=\"#777\" font-size=\"15\">timeline:<tspan font-weight=\"bold\" fill=\"#000\">R</tspan></text><path d=\"M286,34 C286,10 324,10 324,34\" fill=\"none\" stroke=\"#c62828\" stroke-width=\"1.5\" marker-end=\"url(#l0-stage-arrow)\"/><text x=\"340\" y=\"16\" fill=\"#c62828\" font-size=\"15\">latencia: ciclos en Execute</text></svg><p>Las demás etapas tardan <b>1 ciclo cada una</b>. Con esto ya puedes calcular cuánto cuesta una iteración.</p>",
-          "ca": "<p>Executar-se és només una de les <b>etapes</b> necessàries per processar una instrucció. El processador la busca, la despatxa, l'executa, n'escriu el resultat i la retira:</p><svg viewBox=\"0 0 610 100\" width=\"610\" style=\"max-width:100%;display:block;margin:2px auto 8px\" font-family=\"sans-serif\" font-size=\"17\" role=\"img\" aria-label=\"Stages of an instruction\"><defs><marker id=\"l0-stage-arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#555\"/></marker></defs><rect x=\"4\" y=\"34\" width=\"104\" height=\"34\" rx=\"6\" fill=\"#eef3fb\" stroke=\"#7a96c2\" stroke-width=\"1.5\"/><text x=\"56\" y=\"57\" text-anchor=\"middle\" fill=\"#333\">Fetch</text><line x1=\"108\" y1=\"51\" x2=\"126\" y2=\"51\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#l0-stage-arrow)\"/><rect x=\"128\" y=\"34\" width=\"104\" height=\"34\" rx=\"6\" fill=\"#eef3fb\" stroke=\"#7a96c2\" stroke-width=\"1.5\"/><text x=\"180\" y=\"57\" text-anchor=\"middle\" fill=\"#333\">Dispatch</text><line x1=\"232\" y1=\"51\" x2=\"250\" y2=\"51\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#l0-stage-arrow)\"/><text x=\"180\" y=\"89\" text-anchor=\"middle\" fill=\"#777\" font-size=\"15\">timeline:<tspan font-weight=\"bold\" fill=\"#000\">D</tspan></text><rect x=\"252\" y=\"34\" width=\"104\" height=\"34\" rx=\"6\" fill=\"#fdecec\" stroke=\"#c62828\" stroke-width=\"1.5\"/><text x=\"304\" y=\"57\" text-anchor=\"middle\" fill=\"#333\">Execute</text><line x1=\"356\" y1=\"51\" x2=\"374\" y2=\"51\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#l0-stage-arrow)\"/><text x=\"304\" y=\"89\" text-anchor=\"middle\" fill=\"#777\" font-size=\"15\">timeline:<tspan font-weight=\"bold\" fill=\"#000\">E</tspan></text><rect x=\"376\" y=\"34\" width=\"104\" height=\"34\" rx=\"6\" fill=\"#eef3fb\" stroke=\"#7a96c2\" stroke-width=\"1.5\"/><text x=\"428\" y=\"57\" text-anchor=\"middle\" fill=\"#333\">Write</text><line x1=\"480\" y1=\"51\" x2=\"498\" y2=\"51\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#l0-stage-arrow)\"/><text x=\"428\" y=\"89\" text-anchor=\"middle\" fill=\"#777\" font-size=\"15\">timeline:<tspan font-weight=\"bold\" fill=\"#000\">W</tspan></text><rect x=\"500\" y=\"34\" width=\"104\" height=\"34\" rx=\"6\" fill=\"#eef3fb\" stroke=\"#7a96c2\" stroke-width=\"1.5\"/><text x=\"552\" y=\"57\" text-anchor=\"middle\" fill=\"#333\">Retire</text><text x=\"552\" y=\"89\" text-anchor=\"middle\" fill=\"#777\" font-size=\"15\">timeline:<tspan font-weight=\"bold\" fill=\"#000\">R</tspan></text><path d=\"M286,34 C286,10 324,10 324,34\" fill=\"none\" stroke=\"#c62828\" stroke-width=\"1.5\" marker-end=\"url(#l0-stage-arrow)\"/><text x=\"340\" y=\"16\" fill=\"#c62828\" font-size=\"15\">latència: cicles a Execute</text></svg><p>Les altres etapes triguen <b>1 cicle cadascuna</b>. Amb això ja pots calcular quant costa una iteració.</p>"
+          "en": "<p>Executing is only one of the <b>stages</b> needed to process an instruction. The processor fetches it, dispatches it, executes it, writes its result and retires it:</p><svg viewBox=\"0 0 610 74\" width=\"610\" style=\"max-width:100%;display:block;margin:2px auto 8px\" font-family=\"sans-serif\" font-size=\"17\" role=\"img\" aria-label=\"Stages of an instruction\"><defs><marker id=\"l0-stage-arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#555\"/></marker></defs><rect x=\"4\" y=\"34\" width=\"104\" height=\"34\" rx=\"6\" fill=\"#eef3fb\" stroke=\"#7a96c2\" stroke-width=\"1.5\"/><text x=\"56\" y=\"57\" text-anchor=\"middle\" fill=\"#333\">Fetch</text><line x1=\"108\" y1=\"51\" x2=\"126\" y2=\"51\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#l0-stage-arrow)\"/><rect x=\"128\" y=\"34\" width=\"104\" height=\"34\" rx=\"6\" fill=\"#eef3fb\" stroke=\"#7a96c2\" stroke-width=\"1.5\"/><text x=\"180\" y=\"57\" text-anchor=\"middle\" fill=\"#333\"><tspan font-weight=\"bold\" font-size=\"21\" fill=\"#000\">D</tspan>ispatch</text><line x1=\"232\" y1=\"51\" x2=\"250\" y2=\"51\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#l0-stage-arrow)\"/><rect x=\"252\" y=\"34\" width=\"104\" height=\"34\" rx=\"6\" fill=\"#fdecec\" stroke=\"#c62828\" stroke-width=\"1.5\"/><text x=\"304\" y=\"57\" text-anchor=\"middle\" fill=\"#333\"><tspan font-weight=\"bold\" font-size=\"21\" fill=\"#000\">E</tspan>xecute</text><line x1=\"356\" y1=\"51\" x2=\"374\" y2=\"51\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#l0-stage-arrow)\"/><rect x=\"376\" y=\"34\" width=\"104\" height=\"34\" rx=\"6\" fill=\"#eef3fb\" stroke=\"#7a96c2\" stroke-width=\"1.5\"/><text x=\"428\" y=\"57\" text-anchor=\"middle\" fill=\"#333\"><tspan font-weight=\"bold\" font-size=\"21\" fill=\"#000\">W</tspan>rite result</text><line x1=\"480\" y1=\"51\" x2=\"498\" y2=\"51\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#l0-stage-arrow)\"/><rect x=\"500\" y=\"34\" width=\"104\" height=\"34\" rx=\"6\" fill=\"#eef3fb\" stroke=\"#7a96c2\" stroke-width=\"1.5\"/><text x=\"552\" y=\"57\" text-anchor=\"middle\" fill=\"#333\"><tspan font-weight=\"bold\" font-size=\"21\" fill=\"#000\">R</tspan>etire</text><path d=\"M286,34 C286,10 324,10 324,34\" fill=\"none\" stroke=\"#c62828\" stroke-width=\"1.5\" marker-end=\"url(#l0-stage-arrow)\"/><text x=\"340\" y=\"16\" fill=\"#c62828\" font-size=\"15\">latency: cycles in Execute</text></svg><p>The other stages take <b>1 cycle each</b>. With this you can compute what an iteration costs.</p>",
+          "es": "<p>Ejecutarse es solo una de las <b>etapas</b> necesarias para procesar una instrucción. El procesador la busca, la despacha, la ejecuta, escribe su resultado y la retira:</p><svg viewBox=\"0 0 610 74\" width=\"610\" style=\"max-width:100%;display:block;margin:2px auto 8px\" font-family=\"sans-serif\" font-size=\"17\" role=\"img\" aria-label=\"Stages of an instruction\"><defs><marker id=\"l0-stage-arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#555\"/></marker></defs><rect x=\"4\" y=\"34\" width=\"104\" height=\"34\" rx=\"6\" fill=\"#eef3fb\" stroke=\"#7a96c2\" stroke-width=\"1.5\"/><text x=\"56\" y=\"57\" text-anchor=\"middle\" fill=\"#333\">Fetch</text><line x1=\"108\" y1=\"51\" x2=\"126\" y2=\"51\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#l0-stage-arrow)\"/><rect x=\"128\" y=\"34\" width=\"104\" height=\"34\" rx=\"6\" fill=\"#eef3fb\" stroke=\"#7a96c2\" stroke-width=\"1.5\"/><text x=\"180\" y=\"57\" text-anchor=\"middle\" fill=\"#333\"><tspan font-weight=\"bold\" font-size=\"21\" fill=\"#000\">D</tspan>ispatch</text><line x1=\"232\" y1=\"51\" x2=\"250\" y2=\"51\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#l0-stage-arrow)\"/><rect x=\"252\" y=\"34\" width=\"104\" height=\"34\" rx=\"6\" fill=\"#fdecec\" stroke=\"#c62828\" stroke-width=\"1.5\"/><text x=\"304\" y=\"57\" text-anchor=\"middle\" fill=\"#333\"><tspan font-weight=\"bold\" font-size=\"21\" fill=\"#000\">E</tspan>xecute</text><line x1=\"356\" y1=\"51\" x2=\"374\" y2=\"51\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#l0-stage-arrow)\"/><rect x=\"376\" y=\"34\" width=\"104\" height=\"34\" rx=\"6\" fill=\"#eef3fb\" stroke=\"#7a96c2\" stroke-width=\"1.5\"/><text x=\"428\" y=\"57\" text-anchor=\"middle\" fill=\"#333\"><tspan font-weight=\"bold\" font-size=\"21\" fill=\"#000\">W</tspan>rite</text><line x1=\"480\" y1=\"51\" x2=\"498\" y2=\"51\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#l0-stage-arrow)\"/><rect x=\"500\" y=\"34\" width=\"104\" height=\"34\" rx=\"6\" fill=\"#eef3fb\" stroke=\"#7a96c2\" stroke-width=\"1.5\"/><text x=\"552\" y=\"57\" text-anchor=\"middle\" fill=\"#333\"><tspan font-weight=\"bold\" font-size=\"21\" fill=\"#000\">R</tspan>etire</text><path d=\"M286,34 C286,10 324,10 324,34\" fill=\"none\" stroke=\"#c62828\" stroke-width=\"1.5\" marker-end=\"url(#l0-stage-arrow)\"/><text x=\"340\" y=\"16\" fill=\"#c62828\" font-size=\"15\">latencia: ciclos en Execute</text></svg><p>Las demás etapas tardan <b>1 ciclo cada una</b>. Con esto ya puedes calcular cuánto cuesta una iteración.</p>",
+          "ca": "<p>Executar-se és només una de les <b>etapes</b> necessàries per processar una instrucció. El processador la busca, la despatxa, l'executa, n'escriu el resultat i la retira:</p><svg viewBox=\"0 0 610 74\" width=\"610\" style=\"max-width:100%;display:block;margin:2px auto 8px\" font-family=\"sans-serif\" font-size=\"17\" role=\"img\" aria-label=\"Stages of an instruction\"><defs><marker id=\"l0-stage-arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#555\"/></marker></defs><rect x=\"4\" y=\"34\" width=\"104\" height=\"34\" rx=\"6\" fill=\"#eef3fb\" stroke=\"#7a96c2\" stroke-width=\"1.5\"/><text x=\"56\" y=\"57\" text-anchor=\"middle\" fill=\"#333\">Fetch</text><line x1=\"108\" y1=\"51\" x2=\"126\" y2=\"51\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#l0-stage-arrow)\"/><rect x=\"128\" y=\"34\" width=\"104\" height=\"34\" rx=\"6\" fill=\"#eef3fb\" stroke=\"#7a96c2\" stroke-width=\"1.5\"/><text x=\"180\" y=\"57\" text-anchor=\"middle\" fill=\"#333\"><tspan font-weight=\"bold\" font-size=\"21\" fill=\"#000\">D</tspan>ispatch</text><line x1=\"232\" y1=\"51\" x2=\"250\" y2=\"51\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#l0-stage-arrow)\"/><rect x=\"252\" y=\"34\" width=\"104\" height=\"34\" rx=\"6\" fill=\"#fdecec\" stroke=\"#c62828\" stroke-width=\"1.5\"/><text x=\"304\" y=\"57\" text-anchor=\"middle\" fill=\"#333\"><tspan font-weight=\"bold\" font-size=\"21\" fill=\"#000\">E</tspan>xecute</text><line x1=\"356\" y1=\"51\" x2=\"374\" y2=\"51\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#l0-stage-arrow)\"/><rect x=\"376\" y=\"34\" width=\"104\" height=\"34\" rx=\"6\" fill=\"#eef3fb\" stroke=\"#7a96c2\" stroke-width=\"1.5\"/><text x=\"428\" y=\"57\" text-anchor=\"middle\" fill=\"#333\"><tspan font-weight=\"bold\" font-size=\"21\" fill=\"#000\">W</tspan>rite</text><line x1=\"480\" y1=\"51\" x2=\"498\" y2=\"51\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#l0-stage-arrow)\"/><rect x=\"500\" y=\"34\" width=\"104\" height=\"34\" rx=\"6\" fill=\"#eef3fb\" stroke=\"#7a96c2\" stroke-width=\"1.5\"/><text x=\"552\" y=\"57\" text-anchor=\"middle\" fill=\"#333\"><tspan font-weight=\"bold\" font-size=\"21\" fill=\"#000\">R</tspan>etire</text><path d=\"M286,34 C286,10 324,10 324,34\" fill=\"none\" stroke=\"#c62828\" stroke-width=\"1.5\" marker-end=\"url(#l0-stage-arrow)\"/><text x=\"340\" y=\"16\" fill=\"#c62828\" font-size=\"15\">latència: cicles a Execute</text></svg><p>Les altres etapes triguen <b>1 cicle cadascuna</b>. Amb això ja pots calcular quant costa una iteració.</p>"
         },
         "actions": [
           "revertProcessor",
@@ -1492,9 +1590,9 @@
         "position": "under-timeline",
         "wWidth": 400,
         "description": {
-          "en": "<p class=\"card-key\">One iteration takes 6 + 4 + 6 + 4 + 3 + 3 + 3 = <b>29 cycles</b>, as calculated.</p><p>Go over it again: <b>Enter</b>, one cycle; <b>Page Down</b>, one instruction (with <b>Shift</b>, or <b>Page Up</b>: back). Watch how <b>sum</b> changes in the <b>program state</b>.</p>",
-          "es": "<p class=\"card-key\">Una iteración tarda 6 + 4 + 6 + 4 + 3 + 3 + 3 = <b>29 ciclos</b>, como en el cálculo.</p><p>Recórrela otra vez: <b>Intro</b>, un ciclo; <b>Av Pág</b>, una instrucción (con <b>Mayús</b>, o <b>Re Pág</b>: atrás). Mira cómo cambia <b>sum</b> en el <b>estado del programa</b>.</p>",
-          "ca": "<p class=\"card-key\">Una iteració triga 6 + 4 + 6 + 4 + 3 + 3 + 3 = <b>29 cicles</b>, com en el càlcul.</p><p>Torna-la a recórrer: <b>Retorn</b>, un cicle; <b>Av Pàg</b>, una instrucció (amb <b>Maj</b>, o <b>Re Pàg</b>: enrere). Mira com canvia <b>sum</b> a l'<b>estat del programa</b>.</p>"
+          "en": "<p class=\"card-key\">One iteration takes 6 + 4 + 6 + 4 + 3 + 3 + 3 = <b>29 cycles</b>, as calculated.</p>",
+          "es": "<p class=\"card-key\">Una iteración tarda 6 + 4 + 6 + 4 + 3 + 3 + 3 = <b>29 ciclos</b>, como en el cálculo.</p>",
+          "ca": "<p class=\"card-key\">Una iteració triga 6 + 4 + 6 + 4 + 3 + 3 + 3 = <b>29 cicles</b>, com en el càlcul.</p>"
         },
         "allow": [
           "N"
@@ -1541,14 +1639,14 @@
               }
             },
             {
-              "place": "bottom-right",
+              "place": "bottom-left-of",
               "targets": [
                 "#timeline-state"
               ],
               "text": {
-                "en": "<p>On the right, the <b>program state</b>: the value of each variable of the program, in the registers (sum, i, tmp…) and in memory (the vectors V and W, with N = 4 elements).</p><p>An instruction changes it when it writes its result (<b class=\"stage\">W</b>): the new value appears in red.</p><p>Press <b>Enter</b> to go from cycle to cycle, or hold it down. <b>Shift + Enter</b> goes back.</p>",
-                "es": "<p>A la derecha, el <b>estado del programa</b>: el valor de cada variable del programa, en los registros (sum, i, tmp…) y en la memoria (los vectores V y W, con N = 4 elementos).</p><p>Una instrucción lo cambia cuando escribe su resultado (<b class=\"stage\">W</b>): el valor nuevo aparece en rojo.</p><p>Pulsa <b>Intro</b> para ir de ciclo en ciclo, o mantenlo pulsado. <b>Mayús + Intro</b> retrocede.</p>",
-                "ca": "<p>A la dreta, l'<b>estat del programa</b>: el valor de cada variable del programa, als registres (sum, i, tmp…) i a la memòria (els vectors V i W, amb N = 4 elements).</p><p>Una instrucció el canvia quan escriu el seu resultat (<b class=\"stage\">W</b>): el valor nou apareix en vermell.</p><p>Prem <b>Retorn</b> per anar de cicle en cicle, o mantén-lo premut. <b>Maj + Retorn</b> torna enrere.</p>"
+                "en": "<p>On the right, the <b>program state</b>: the value of each variable of the program, in the registers (sum, i, tmp…) and in memory (the vectors V and W, with N = 4 elements).</p><p>An instruction changes the program state when it writes its result (<b class=\"stage\">W</b>): the new value appears in red.</p><p>Press <b>Enter</b> to go from cycle to cycle, or hold it down. <b>Shift + Enter</b> goes back.</p>",
+                "es": "<p>A la derecha, el <b>estado del programa</b>: el valor de cada variable del programa, en los registros (sum, i, tmp…) y en la memoria (los vectores V y W, con N = 4 elementos).</p><p>Una instrucción cambia el estado del programa cuando escribe su resultado (<b class=\"stage\">W</b>): el valor nuevo aparece en rojo.</p><p>Pulsa <b>Intro</b> para ir de ciclo en ciclo, o mantenlo pulsado. <b>Mayús + Intro</b> retrocede.</p>",
+                "ca": "<p>A la dreta, l'<b>estat del programa</b>: el valor de cada variable del programa, als registres (sum, i, tmp…) i a la memòria (els vectors V i W, amb N = 4 elements).</p><p>Una instrucció canvia l'estat del programa quan escriu el seu resultat (<b class=\"stage\">W</b>): el valor nou apareix en vermell.</p><p>Prem <b>Retorn</b> per anar de cicle en cicle, o mantén-lo premut. <b>Maj + Retorn</b> torna enrere.</p>"
               }
             },
             {
@@ -1756,9 +1854,9 @@
           "ca": "V1, d'una en una"
         },
         "description": {
-          "en": "<p class=\"card-key\">V1, one instruction at a time, also takes 6 + 6 + 4 + 4 + 3 + 3 + 3 = <b>29 cycles</b>: in this model, the order of the additions changes nothing.</p><p>Go over it with <b>Enter</b> (one cycle) or <b>Page Down</b> (one instruction), and watch the <b>program state</b>: <b>tmp</b> gets V[0] + W[0] before it is added to <b>sum</b>.</p>",
-          "es": "<p class=\"card-key\">V1, de una instrucción en una, también tarda 6 + 6 + 4 + 4 + 3 + 3 + 3 = <b>29 ciclos</b>: en este modelo, el orden de las sumas no cambia nada.</p><p>Recórrela con <b>Intro</b> (un ciclo) o <b>Av Pág</b> (una instrucción), y mira el <b>estado del programa</b>: <b>tmp</b> recibe V[0] + W[0] antes de sumarse a <b>sum</b>.</p>",
-          "ca": "<p class=\"card-key\">V1, d'una instrucció en una, també triga 6 + 6 + 4 + 4 + 3 + 3 + 3 = <b>29 cicles</b>: en aquest model, l'ordre de les sumes no canvia res.</p><p>Recorre-la amb <b>Retorn</b> (un cicle) o <b>Av Pàg</b> (una instrucció), i mira l'<b>estat del programa</b>: <b>tmp</b> rep V[0] + W[0] abans de sumar-se a <b>sum</b>.</p>"
+          "en": "<p class=\"card-key\">V1, one instruction at a time, also takes 6 + 6 + 4 + 4 + 3 + 3 + 3 = <b>29 cycles</b>: in this model, the order of the additions changes nothing.</p><p>Go over the timeline with <b>Enter</b> (one cycle) or <b>Page Down</b> (one instruction), and watch the <b>program state</b>: <b>tmp</b> gets V[0] + W[0] before it is added to <b>sum</b>.</p>",
+          "es": "<p class=\"card-key\">V1, de una instrucción en una, también tarda 6 + 6 + 4 + 4 + 3 + 3 + 3 = <b>29 ciclos</b>: en este modelo, el orden de las sumas no cambia nada.</p><p>Recorre el timeline con <b>Intro</b> (un ciclo) o <b>Av Pág</b> (una instrucción), y mira el <b>estado del programa</b>: <b>tmp</b> recibe V[0] + W[0] antes de sumarse a <b>sum</b>.</p>",
+          "ca": "<p class=\"card-key\">V1, d'una instrucció en una, també triga 6 + 6 + 4 + 4 + 3 + 3 + 3 = <b>29 cicles</b>: en aquest model, l'ordre de les sumes no canvia res.</p><p>Recorre el timeline amb <b>Retorn</b> (un cicle) o <b>Av Pàg</b> (una instrucció), i mira l'<b>estat del programa</b>: <b>tmp</b> rep V[0] + W[0] abans de sumar-se a <b>sum</b>.</p>"
         },
         "anchor": "#right-panel",
         "position": "under-timeline",
@@ -1806,9 +1904,9 @@
           "ca": "Moltes instruccions alhora"
         },
         "description": {
-          "en": "<p>The program <b>Base</b> on our processor, with resources to spare: up to {{dispatch}} instructions enter each cycle (<b class=\"stage\">D</b>), <b>in program order</b>, and there is room to execute them all (<b class=\"stage\">E</b>); lesson 0B will remove this assumption. One colour for each iteration.</p><p><b>Point</b> at any cell: the line above the timeline says what it means, and the instructions related to it are marked. <b>Click</b> to pin it and read its explanation (Esc releases it). The wheel moves the timeline one row, Page Up / Page Down one iteration.</p><p>Two new symbols appear: <b>·</b> and <b>-</b>. Click <b>🔍 Explore</b> to give the timeline more room.</p>",
-          "es": "<p>El programa <b>Base</b> en nuestro procesador, con recursos de sobra: cada ciclo entran hasta {{dispatch}} instrucciones (<b class=\"stage\">D</b>), <b>en el orden del programa</b>, y hay sitio para ejecutarlas todas (<b class=\"stage\">E</b>); la lección 0B quitará esta suposición. Un color por iteración.</p><p><b>Apunta</b> a cualquier celda: la línea de encima del timeline dice qué significa, y se marcan las instrucciones relacionadas con ella. <b>Haz clic</b> para fijarla y leer su explicación (Esc la suelta). La rueda mueve el timeline una fila, Re Pág / Av Pág una iteración.</p><p>Aparecen dos símbolos nuevos: <b>·</b> y <b>-</b>. Haz clic en <b>🔍 Explorar</b> para dar más espacio al timeline.</p>",
-          "ca": "<p>El programa <b>Base</b> al nostre processador, amb recursos de sobres: cada cicle entren fins a {{dispatch}} instruccions (<b class=\"stage\">D</b>), <b>en l'ordre del programa</b>, i hi ha lloc per executar-les totes (<b class=\"stage\">E</b>); la lliçó 0B traurà aquesta suposició. Un color per iteració.</p><p><b>Apunta</b> a qualsevol cel·la: la línia de damunt del timeline diu què significa, i es marquen les instruccions que hi estan relacionades. <b>Fes clic</b> per fixar-la i llegir-ne l'explicació (Esc la deixa anar). La roda mou el timeline una fila, Re Pàg / Av Pàg una iteració.</p><p>Apareixen dos símbols nous: <b>·</b> i <b>-</b>. Fes clic a <b>🔍 Explora</b> per donar més espai al timeline.</p>"
+          "en": "<p>The program <b>Base</b> on our processor, with resources to spare: up to {{dispatch}} instructions enter each cycle (<b class=\"stage\">D</b>), <b>in program order</b>, and there is room to execute them all (<b class=\"stage\">E</b>); lesson 0B will remove this assumption. One colour for each iteration.</p>",
+          "es": "<p>El programa <b>Base</b> en nuestro procesador, con recursos de sobra: cada ciclo entran hasta {{dispatch}} instrucciones (<b class=\"stage\">D</b>), <b>en el orden del programa</b>, y hay sitio para ejecutarlas todas (<b class=\"stage\">E</b>); la lección 0B quitará esta suposición. Un color por iteración.</p>",
+          "ca": "<p>El programa <b>Base</b> al nostre processador, amb recursos de sobres: cada cicle entren fins a {{dispatch}} instruccions (<b class=\"stage\">D</b>), <b>en l'ordre del programa</b>, i hi ha lloc per executar-les totes (<b class=\"stage\">E</b>); la lliçó 0B traurà aquesta suposició. Un color per iteració.</p>"
         },
         "anchor": "#right-panel",
         "position": "inside-right",
@@ -1825,17 +1923,113 @@
           "timeline:ports=off",
           "timeline:cycles=30",
           "timeline:fill=off",
-          "timeline:bare=off"
+          "timeline:bare=off",
+          "timeline:details=off",
+          "timeline:iterations=2"
+        ],
+        "next": [
+          "explore-tl"
+        ]
+      },
+      {
+        "id": "explore-tl",
+        "type": "step",
+        "title": {
+          "en": "Explore the timeline",
+          "es": "Explora el timeline",
+          "ca": "Explora el timeline"
+        },
+        "anchor": "#right-panel",
+        "position": "inside-right",
+        "wWidth": 420,
+        "description": {
+          "en": "<p>Now explore the timeline freely: point at cells, pin them and move along.</p><p>Two new symbols appear, <span class=\"cell-sym\">·</span> and <span class=\"cell-sym\">-</span>: <b class=\"card-ask\">what do they mean?</b></p><p>Click <b>🔍 Explore</b> to give the timeline more room.</p>",
+          "es": "<p>Ahora explora libremente el timeline: señala celdas, fíjalas y muévete por él.</p><p>Aparecen dos símbolos nuevos, <span class=\"cell-sym\">·</span> y <span class=\"cell-sym\">-</span>: <b class=\"card-ask\">¿qué significan?</b></p><p>Pulsa <b>🔍 Explorar</b> para dar más espacio al timeline.</p>",
+          "ca": "<p>Ara explora lliurement el timeline: assenyala cel·les, fixa-les i mou-te per ell.</p><p>Apareixen dos símbols nous, <span class=\"cell-sym\">·</span> i <span class=\"cell-sym\">-</span>: <b class=\"card-ask\">què signifiquen?</b></p><p>Prem <b>🔍 Explora</b> per donar més espai al timeline.</p>"
+        },
+        "actions": [
+          "revertProcessor",
+          "setN:1000",
+          "selectProgram:Base",
+          "sidePanel:hide",
+          "programView:perf",
+          "reveal:timeline",
+          "switchTo:timelineComponent",
+          "timeline:critical=off",
+          "timeline:ports=off",
+          "timeline:cycles=30",
+          "timeline:fill=off",
+          "timeline:bare=off",
+          "timeline:details=off"
         ],
         "explore": true,
+        "next": [
+          "q-overtake"
+        ],
+        "guide": {
+          "stops": [
+            {
+              "targets": [
+                {
+                  "timeline": {
+                    "cell": [
+                      2,
+                      0
+                    ]
+                  }
+                },
+                "#timeline-status"
+              ],
+              "point": true,
+              "text": {
+                "en": "<p><b>Point</b> at a cell: the line above the timeline says what it means, and the instructions related to it are marked.</p>",
+                "es": "<p><b>Señala</b> una celda: la línea de encima del timeline dice qué significa, y se marcan las instrucciones relacionadas con ella.</p>",
+                "ca": "<p><b>Assenyala</b> una cel·la: la línia de damunt del timeline diu què significa, i es marquen les instruccions relacionades amb ella.</p>"
+              }
+            },
+            {
+              "targets": [
+                {
+                  "timeline": {
+                    "cell": [
+                      2,
+                      6
+                    ]
+                  }
+                },
+                "#timeline-status"
+              ],
+              "pin": true,
+              "text": {
+                "en": "<p><b>Click</b> it to pin it: the line keeps its explanation while you move the mouse. <b>Esc</b> releases it.</p>",
+                "es": "<p><b>Haz clic</b> para fijarla: la línea conserva su explicación mientras mueves el ratón. <b>Esc</b> la suelta.</p>",
+                "ca": "<p><b>Fes clic</b> per fixar-la: la línia conserva la seva explicació mentre mous el ratolí. <b>Esc</b> la deixa anar.</p>"
+              }
+            },
+            {
+              "targets": [
+                {
+                  "timeline": {
+                    "rows": [
+                      0,
+                      16
+                    ]
+                  }
+                }
+              ],
+              "text": {
+                "en": "<p>Experiment with the mouse <b>wheel</b>, <b>Enter</b>, <b>Space</b>, the <b>arrows</b> and <b>Page Up / Page Down</b>.</p>",
+                "es": "<p>Experimenta con la <b>rueda</b> del ratón, <b>Intro</b>, la <b>barra espaciadora</b>, las <b>flechas</b> y <b>Re Pág / Av Pág</b>.</p>",
+                "ca": "<p>Experimenta amb la <b>roda</b> del ratolí, <b>Retorn</b>, la <b>barra d'espai</b>, les <b>fletxes</b> i <b>Re Pàg / Av Pàg</b>.</p>"
+              }
+            }
+          ]
+        },
         "exploreHint": {
           "en": "<p>When you are done exploring, click <b>Continue</b>: next, questions about what you see in the timeline.</p>",
           "es": "<p>Cuando acabes de explorar, haz clic en <b>Continuar</b>: a continuación, preguntas sobre lo que se ve en el timeline.</p>",
           "ca": "<p>Quan acabis d'explorar, fes clic a <b>Continua</b>: tot seguit, preguntes sobre el que es veu al timeline.</p>"
-        },
-        "next": [
-          "q-overtake"
-        ]
+        }
       },
       {
         "id": "q-overtake",
@@ -1846,9 +2040,9 @@
           "ca": "S'executa el programa en el seu ordre?"
         },
         "questionText": {
-          "en": "<p>Which instruction of iteration 0 starts its <b class=\"stage\">E</b> <b>before an older one</b>?</p><p>([0,3]: iteration 0, instruction 3)</p>",
-          "es": "<p>¿Qué instrucción de la iteración 0 empieza su <b class=\"stage\">E</b> <b>antes que otra más antigua</b>?</p><p>([0,3]: iteración 0, instrucción 3)</p>",
-          "ca": "<p>Quina instrucció de la iteració 0 comença la seva <b class=\"stage\">E</b> <b>abans que una altra de més antiga</b>?</p><p>([0,3]: iteració 0, instrucció 3)</p>"
+          "en": "<p>Which instruction of iteration 0 starts its <b class=\"stage\">E</b> <b>before an older one</b>?</p></p></p>",
+          "es": "<p>¿Qué instrucción de la iteración 0 empieza su <b class=\"stage\">E</b> <b>antes que otra más antigua</b>?</p></p></p>",
+          "ca": "<p>Quina instrucció de la iteració 0 comença la seva <b class=\"stage\">E</b> <b>abans que una altra de més antiga</b>?</p></p></p>"
         },
         "answerMode": "single",
         "answers": [
@@ -1928,7 +2122,9 @@
           "selectProgram:Base",
           "switchTo:timelineComponent",
           "timeline:critical=off",
-          "timeline:cycles=30"
+          "timeline:cycles=30",
+          "timeline:details=off",
+          "timeline:iterations=2"
         ],
         "next": [
           "q-dot"
@@ -1938,9 +2134,9 @@
         "id": "q-dot",
         "help": {
           "hint": {
-            "en": "Point at a cell with that symbol in the timeline: the line above the timeline explains it. Click it to pin it, and the <b>Details</b> panel gives its full explanation.",
-            "es": "Apunta a una celda con ese símbolo en el timeline: la línea de encima del timeline la explica. Haz clic para fijarla, y el panel <b>Detalles</b> da su explicación completa.",
-            "ca": "Apunta a una cel·la amb aquest símbol al timeline: la línia de sobre del timeline l'explica. Fes-hi clic per fixar-la, i el panell <b>Detalls</b> en dona l'explicació completa."
+            "en": "Point at a cell with that symbol in the timeline: the line above the timeline explains it.",
+            "es": "Apunta a una celda con ese símbolo en el timeline: la línea de encima del timeline la explica.",
+            "ca": "Apunta a una cel·la amb aquest símbol al timeline: la línia de sobre del timeline l'explica."
           },
           "show": {
             "text": {
@@ -1948,7 +2144,7 @@
               "es": "<p>Busca un · en la fila de una suma, <i>sum = sum + tmp</i>, antes de su E: ¿qué le falta todavía para ejecutarse?</p>",
               "ca": "<p>Busca un · a la fila d'una suma, <i>sum = sum + tmp</i>, abans de la seva E: què li falta encara per executar-se?</p>"
             },
-            "selector": "#timeline-status, #timeline-details"
+            "selector": "#timeline-status"
           }
         },
         "type": "question",
@@ -1974,9 +2170,9 @@
             },
             "isCorrect": true,
             "explanation": {
-              "en": "Yes: it waits because of a data dependence. When the result it needs is ready, it executes.",
-              "es": "Sí: espera por una dependencia de datos. Cuando el resultado que necesita está listo, se ejecuta.",
-              "ca": "Sí: espera per una dependència de dades. Quan el resultat que necessita és a punt, s'executa."
+              "en": "Yes: it waits because of a data dependence. When the result it needs is ready, it executes. Click a <span class=\"cell-sym\">·</span>: an arrow comes from each instruction it is waiting for.",
+              "es": "Sí: espera por una dependencia de datos. Cuando el resultado que necesita está listo, se ejecuta. Haz clic en un <span class=\"cell-sym\">·</span>: le llega una flecha de cada instrucción a la que espera.",
+              "ca": "Sí: espera per una dependència de dades. Quan el resultat que necessita és a punt, s'executa. Fes clic en un <span class=\"cell-sym\">·</span>: li arriba una fletxa de cada instrucció que espera."
             }
           },
           {
@@ -2028,7 +2224,9 @@
           "selectProgram:Base",
           "switchTo:timelineComponent",
           "timeline:critical=off",
-          "timeline:cycles=30"
+          "timeline:cycles=30",
+          "timeline:details=off",
+          "timeline:iterations=2"
         ]
       },
       {
@@ -2050,9 +2248,9 @@
         },
         "type": "question",
         "title": {
-          "en": "Dependences and bypass",
-          "es": "Dependencias y bypass",
-          "ca": "Dependències i bypass"
+          "en": "Data dependences",
+          "es": "Dependencias de datos",
+          "ca": "Dependències de dades"
         },
         "position": "right",
         "wWidth": 440,
@@ -2104,15 +2302,15 @@
           },
           {
             "text": {
-              "en": "An instruction executes in the cycle after the last <b class=\"stage\">E</b> of the instruction it depends on (bypass)",
-              "es": "Una instrucción se ejecuta en el ciclo siguiente a la última <b class=\"stage\">E</b> de la instrucción de la que depende (bypass)",
-              "ca": "Una instrucció s'executa en el cicle següent a l'última <b class=\"stage\">E</b> de la instrucció de la qual depèn (bypass)"
+              "en": "An instruction starts executing in the cycle after the last <b class=\"stage\">E</b> of the <b>last</b> of the instructions it depends on",
+              "es": "Una instrucción empieza a ejecutarse en el ciclo siguiente a la última <b class=\"stage\">E</b> de la <b>última</b> de las instrucciones de las que depende",
+              "ca": "Una instrucció comença a executar-se en el cicle següent a l'última <b class=\"stage\">E</b> de l'<b>última</b> de les instruccions de les quals depèn"
             },
             "isCorrect": true,
             "explanation": {
-              "en": "Yes: the bypass gives it the result without waiting for W.",
-              "es": "Sí: el bypass le da el resultado sin esperar a W.",
-              "ca": "Sí: el bypass li dona el resultat sense esperar W."
+              "en": "Yes: it does not wait for their W. The next card shows how.",
+              "es": "Sí: no espera a su W. La tarjeta siguiente muestra cómo.",
+              "ca": "Sí: no espera la seva W. La targeta següent mostra com."
             }
           },
           {
@@ -2123,9 +2321,9 @@
             },
             "isCorrect": false,
             "explanation": {
-              "en": "No: look at the timeline: it executes right after the last <b class=\"stage\">E</b> of its producer.",
-              "es": "No: mira el timeline: se ejecuta justo después de la última <b class=\"stage\">E</b> de su productora.",
-              "ca": "No: mira el timeline: s'executa just després de l'última <b class=\"stage\">E</b> de la seva productora."
+              "en": "No: look at the timeline: it executes right after the last <b class=\"stage\">E</b> of the instruction it depends on.",
+              "es": "No: mira el timeline: se ejecuta justo después de la última <b class=\"stage\">E</b> de la instrucción de la que depende.",
+              "ca": "No: mira el timeline: s'executa just després de l'última <b class=\"stage\">E</b> de la instrucció de la qual depèn."
             }
           },
           {
@@ -2144,15 +2342,119 @@
         ],
         "actions": [
           "revertProcessor",
+          "sidePanel:hide",
           "selectProgram:Base",
-          "programView:perf",
           "switchTo:timelineComponent",
+          "timeline:critical=off",
           "timeline:cycles=30",
-          "sidePanel:show"
+          "timeline:details=off",
+          "timeline:iterations=2"
+        ],
+        "next": [
+          "bypass"
+        ]
+      },
+      {
+        "id": "bypass",
+        "type": "step",
+        "title": {
+          "en": "Without waiting for W: the bypass",
+          "es": "Sin esperar a W: el bypass",
+          "ca": "Sense esperar W: el bypass"
+        },
+        "anchor": "#right-panel",
+        "position": "inside-right",
+        "wWidth": 440,
+        "description": {
+          "en": "<p class=\"card-key\">An instruction starts in the cycle after the last E of the last instruction it depends on: the <b><span style=\"color:#c62828\">bypass</span></b> gives it the result.</p><p>The <b class=\"stage\">W</b> writes the result for the instructions that come later.</p>",
+          "es": "<p class=\"card-key\">Una instrucción empieza en el ciclo siguiente a la última E de la última instrucción de la que depende: el <b><span style=\"color:#c62828\">bypass</span></b> le da el resultado.</p><p>La <b class=\"stage\">W</b> escribe el resultado para las instrucciones que llegan más tarde.</p>",
+          "ca": "<p class=\"card-key\">Una instrucció comença en el cicle següent a l'última E de l'última instrucció de la qual depèn: el <b><span style=\"color:#c62828\">bypass</span></b> li dona el resultat.</p><p>La <b class=\"stage\">W</b> escriu el resultat per a les instruccions que arriben més tard.</p>"
+        },
+        "actions": [
+          "revertProcessor",
+          "sidePanel:hide",
+          "selectProgram:Base",
+          "switchTo:timelineComponent",
+          "timeline:critical=off",
+          "timeline:cycles=30",
+          "timeline:details=off",
+          "timeline:iterations=2"
         ],
         "next": [
           "q-tmp"
-        ]
+        ],
+        "guide": {
+          "stops": [
+            {
+              "targets": [
+                {
+                  "timeline": {
+                    "cell": [
+                      2,
+                      5
+                    ]
+                  }
+                }
+              ],
+              "text": {
+                "en": "<p>Cycle 5: the last <b class=\"stage\">E</b> of [0,2] <i>tmp = V[i]</i>. At the end of this cycle, its result, tmp, is ready.</p>",
+                "es": "<p>Ciclo 5: la última <b class=\"stage\">E</b> de [0,2] <i>tmp = V[i]</i>. Al final de este ciclo, su resultado, tmp, está listo.</p>",
+                "ca": "<p>Cicle 5: l'última <b class=\"stage\">E</b> de [0,2] <i>tmp = V[i]</i>. Al final d'aquest cicle, el seu resultat, tmp, és a punt.</p>"
+              }
+            },
+            {
+              "targets": [
+                {
+                  "timeline": {
+                    "cell": [
+                      2,
+                      6
+                    ]
+                  }
+                },
+                {
+                  "timeline": {
+                    "cell": [
+                      3,
+                      6
+                    ]
+                  }
+                }
+              ],
+              "text": {
+                "en": "<p>Cycle 6: [0,2] writes tmp (<b class=\"stage\">W</b>) and, <b>in the same cycle</b>, [0,3] <i>sum = sum + tmp</i> already executes with that tmp.</p>",
+                "es": "<p>Ciclo 6: [0,2] escribe tmp (<b class=\"stage\">W</b>) y, <b>en el mismo ciclo</b>, [0,3] <i>sum = sum + tmp</i> ya se ejecuta con ese tmp.</p>",
+                "ca": "<p>Cicle 6: [0,2] escriu tmp (<b class=\"stage\">W</b>) i, <b>en el mateix cicle</b>, [0,3] <i>sum = sum + tmp</i> ja s'executa amb aquest tmp.</p>"
+              }
+            },
+            {
+              "targets": [
+                {
+                  "timeline": {
+                    "cell": [
+                      2,
+                      6
+                    ]
+                  }
+                },
+                {
+                  "timeline": {
+                    "cell": [
+                      3,
+                      6
+                    ]
+                  }
+                }
+              ],
+              "wide": true,
+              "text": {
+                "en": "<p>How? The result goes from the output of the execution <b>directly</b> to the input of the instruction that waits for it, while it is being written. This shortcut is the <b><span style=\"color:#c62828\">bypass</span></b>:</p><svg viewBox=\"0 0 660 122\" width=\"610\" style=\"max-width:100%;display:block;margin:4px auto\" font-family=\"sans-serif\" font-size=\"15\" role=\"img\" aria-label=\"bypass\"><defs><marker id=\"l0-bp-arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#555\"/></marker><marker id=\"l0-bp-red\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#c62828\"/></marker></defs><text x=\"4\" y=\"26\" font-family=\"monospace\" font-size=\"14\" fill=\"#333\">[0,2] tmp = V[i]</text><rect x=\"150\" y=\"6\" width=\"84\" height=\"30\" rx=\"6\" fill=\"#eef3fb\" stroke=\"#7a96c2\" stroke-width=\"1.5\"/><text x=\"192.0\" y=\"27\" text-anchor=\"middle\" fill=\"#333\"><tspan font-weight=\"bold\" font-size=\"19\" fill=\"#000\">D</tspan>ispatch</text><line x1=\"234\" y1=\"21.0\" x2=\"252\" y2=\"21.0\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#l0-bp-arrow)\"/><rect x=\"254\" y=\"6\" width=\"84\" height=\"30\" rx=\"6\" fill=\"#fdecec\" stroke=\"#c62828\" stroke-width=\"1.5\"/><text x=\"296.0\" y=\"27\" text-anchor=\"middle\" fill=\"#333\"><tspan font-weight=\"bold\" font-size=\"19\" fill=\"#000\">E</tspan>xecute</text><line x1=\"338\" y1=\"21.0\" x2=\"356\" y2=\"21.0\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#l0-bp-arrow)\"/><rect x=\"358\" y=\"6\" width=\"84\" height=\"30\" rx=\"6\" fill=\"#eef3fb\" stroke=\"#7a96c2\" stroke-width=\"1.5\"/><text x=\"400.0\" y=\"27\" text-anchor=\"middle\" fill=\"#333\"><tspan font-weight=\"bold\" font-size=\"19\" fill=\"#000\">W</tspan>rite</text><line x1=\"442\" y1=\"21.0\" x2=\"460\" y2=\"21.0\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#l0-bp-arrow)\"/><rect x=\"462\" y=\"6\" width=\"84\" height=\"30\" rx=\"6\" fill=\"#eef3fb\" stroke=\"#7a96c2\" stroke-width=\"1.5\"/><text x=\"504.0\" y=\"27\" text-anchor=\"middle\" fill=\"#333\"><tspan font-weight=\"bold\" font-size=\"19\" fill=\"#000\">R</tspan>etire</text><text x=\"4\" y=\"106\" font-family=\"monospace\" font-size=\"14\" fill=\"#333\">[0,3] sum += tmp</text><rect x=\"254\" y=\"86\" width=\"84\" height=\"30\" rx=\"6\" fill=\"#eef3fb\" stroke=\"#7a96c2\" stroke-width=\"1.5\"/><text x=\"296.0\" y=\"107\" text-anchor=\"middle\" fill=\"#333\"><tspan font-weight=\"bold\" font-size=\"19\" fill=\"#000\">D</tspan>ispatch</text><line x1=\"338\" y1=\"101.0\" x2=\"356\" y2=\"101.0\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#l0-bp-arrow)\"/><rect x=\"358\" y=\"86\" width=\"84\" height=\"30\" rx=\"6\" fill=\"#fdecec\" stroke=\"#c62828\" stroke-width=\"1.5\"/><text x=\"400.0\" y=\"107\" text-anchor=\"middle\" fill=\"#333\"><tspan font-weight=\"bold\" font-size=\"19\" fill=\"#000\">E</tspan>xecute</text><line x1=\"442\" y1=\"101.0\" x2=\"460\" y2=\"101.0\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#l0-bp-arrow)\"/><rect x=\"462\" y=\"86\" width=\"84\" height=\"30\" rx=\"6\" fill=\"#eef3fb\" stroke=\"#7a96c2\" stroke-width=\"1.5\"/><text x=\"504.0\" y=\"107\" text-anchor=\"middle\" fill=\"#333\"><tspan font-weight=\"bold\" font-size=\"19\" fill=\"#000\">W</tspan>rite</text><line x1=\"546\" y1=\"101.0\" x2=\"564\" y2=\"101.0\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#l0-bp-arrow)\"/><rect x=\"566\" y=\"86\" width=\"84\" height=\"30\" rx=\"6\" fill=\"#eef3fb\" stroke=\"#7a96c2\" stroke-width=\"1.5\"/><text x=\"608.0\" y=\"107\" text-anchor=\"middle\" fill=\"#333\"><tspan font-weight=\"bold\" font-size=\"19\" fill=\"#000\">R</tspan>etire</text><path d=\"M332,36 C342,66 352,66 364,86\" fill=\"none\" stroke=\"#c62828\" stroke-width=\"2.5\" marker-end=\"url(#l0-bp-red)\"/><text x=\"324\" y=\"68\" text-anchor=\"end\" fill=\"#c62828\" font-weight=\"bold\">bypass</text><line x1=\"400.0\" y1=\"40\" x2=\"400.0\" y2=\"82\" stroke=\"#999\" stroke-dasharray=\"3 3\"/><text x=\"408.0\" y=\"64\" fill=\"#777\" font-size=\"13\">the same cycle</text></svg>",
+                "es": "<p>¿Cómo? El resultado va de la salida de la ejecución <b>directamente</b> a la entrada de la instrucción que lo espera, mientras se escribe. Este atajo es el <b><span style=\"color:#c62828\">bypass</span></b>:</p><svg viewBox=\"0 0 660 122\" width=\"610\" style=\"max-width:100%;display:block;margin:4px auto\" font-family=\"sans-serif\" font-size=\"15\" role=\"img\" aria-label=\"bypass\"><defs><marker id=\"l0-bp-arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#555\"/></marker><marker id=\"l0-bp-red\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#c62828\"/></marker></defs><text x=\"4\" y=\"26\" font-family=\"monospace\" font-size=\"14\" fill=\"#333\">[0,2] tmp = V[i]</text><rect x=\"150\" y=\"6\" width=\"84\" height=\"30\" rx=\"6\" fill=\"#eef3fb\" stroke=\"#7a96c2\" stroke-width=\"1.5\"/><text x=\"192.0\" y=\"27\" text-anchor=\"middle\" fill=\"#333\"><tspan font-weight=\"bold\" font-size=\"19\" fill=\"#000\">D</tspan>ispatch</text><line x1=\"234\" y1=\"21.0\" x2=\"252\" y2=\"21.0\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#l0-bp-arrow)\"/><rect x=\"254\" y=\"6\" width=\"84\" height=\"30\" rx=\"6\" fill=\"#fdecec\" stroke=\"#c62828\" stroke-width=\"1.5\"/><text x=\"296.0\" y=\"27\" text-anchor=\"middle\" fill=\"#333\"><tspan font-weight=\"bold\" font-size=\"19\" fill=\"#000\">E</tspan>xecute</text><line x1=\"338\" y1=\"21.0\" x2=\"356\" y2=\"21.0\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#l0-bp-arrow)\"/><rect x=\"358\" y=\"6\" width=\"84\" height=\"30\" rx=\"6\" fill=\"#eef3fb\" stroke=\"#7a96c2\" stroke-width=\"1.5\"/><text x=\"400.0\" y=\"27\" text-anchor=\"middle\" fill=\"#333\"><tspan font-weight=\"bold\" font-size=\"19\" fill=\"#000\">W</tspan>rite</text><line x1=\"442\" y1=\"21.0\" x2=\"460\" y2=\"21.0\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#l0-bp-arrow)\"/><rect x=\"462\" y=\"6\" width=\"84\" height=\"30\" rx=\"6\" fill=\"#eef3fb\" stroke=\"#7a96c2\" stroke-width=\"1.5\"/><text x=\"504.0\" y=\"27\" text-anchor=\"middle\" fill=\"#333\"><tspan font-weight=\"bold\" font-size=\"19\" fill=\"#000\">R</tspan>etire</text><text x=\"4\" y=\"106\" font-family=\"monospace\" font-size=\"14\" fill=\"#333\">[0,3] sum += tmp</text><rect x=\"254\" y=\"86\" width=\"84\" height=\"30\" rx=\"6\" fill=\"#eef3fb\" stroke=\"#7a96c2\" stroke-width=\"1.5\"/><text x=\"296.0\" y=\"107\" text-anchor=\"middle\" fill=\"#333\"><tspan font-weight=\"bold\" font-size=\"19\" fill=\"#000\">D</tspan>ispatch</text><line x1=\"338\" y1=\"101.0\" x2=\"356\" y2=\"101.0\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#l0-bp-arrow)\"/><rect x=\"358\" y=\"86\" width=\"84\" height=\"30\" rx=\"6\" fill=\"#fdecec\" stroke=\"#c62828\" stroke-width=\"1.5\"/><text x=\"400.0\" y=\"107\" text-anchor=\"middle\" fill=\"#333\"><tspan font-weight=\"bold\" font-size=\"19\" fill=\"#000\">E</tspan>xecute</text><line x1=\"442\" y1=\"101.0\" x2=\"460\" y2=\"101.0\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#l0-bp-arrow)\"/><rect x=\"462\" y=\"86\" width=\"84\" height=\"30\" rx=\"6\" fill=\"#eef3fb\" stroke=\"#7a96c2\" stroke-width=\"1.5\"/><text x=\"504.0\" y=\"107\" text-anchor=\"middle\" fill=\"#333\"><tspan font-weight=\"bold\" font-size=\"19\" fill=\"#000\">W</tspan>rite</text><line x1=\"546\" y1=\"101.0\" x2=\"564\" y2=\"101.0\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#l0-bp-arrow)\"/><rect x=\"566\" y=\"86\" width=\"84\" height=\"30\" rx=\"6\" fill=\"#eef3fb\" stroke=\"#7a96c2\" stroke-width=\"1.5\"/><text x=\"608.0\" y=\"107\" text-anchor=\"middle\" fill=\"#333\"><tspan font-weight=\"bold\" font-size=\"19\" fill=\"#000\">R</tspan>etire</text><path d=\"M332,36 C342,66 352,66 364,86\" fill=\"none\" stroke=\"#c62828\" stroke-width=\"2.5\" marker-end=\"url(#l0-bp-red)\"/><text x=\"324\" y=\"68\" text-anchor=\"end\" fill=\"#c62828\" font-weight=\"bold\">bypass</text><line x1=\"400.0\" y1=\"40\" x2=\"400.0\" y2=\"82\" stroke=\"#999\" stroke-dasharray=\"3 3\"/><text x=\"408.0\" y=\"64\" fill=\"#777\" font-size=\"13\">el mismo ciclo</text></svg>",
+                "ca": "<p>Com? El resultat va de la sortida de l'execució <b>directament</b> a l'entrada de la instrucció que l'espera, mentre s'escriu. Aquesta drecera és el <b><span style=\"color:#c62828\">bypass</span></b>:</p><svg viewBox=\"0 0 660 122\" width=\"610\" style=\"max-width:100%;display:block;margin:4px auto\" font-family=\"sans-serif\" font-size=\"15\" role=\"img\" aria-label=\"bypass\"><defs><marker id=\"l0-bp-arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#555\"/></marker><marker id=\"l0-bp-red\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#c62828\"/></marker></defs><text x=\"4\" y=\"26\" font-family=\"monospace\" font-size=\"14\" fill=\"#333\">[0,2] tmp = V[i]</text><rect x=\"150\" y=\"6\" width=\"84\" height=\"30\" rx=\"6\" fill=\"#eef3fb\" stroke=\"#7a96c2\" stroke-width=\"1.5\"/><text x=\"192.0\" y=\"27\" text-anchor=\"middle\" fill=\"#333\"><tspan font-weight=\"bold\" font-size=\"19\" fill=\"#000\">D</tspan>ispatch</text><line x1=\"234\" y1=\"21.0\" x2=\"252\" y2=\"21.0\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#l0-bp-arrow)\"/><rect x=\"254\" y=\"6\" width=\"84\" height=\"30\" rx=\"6\" fill=\"#fdecec\" stroke=\"#c62828\" stroke-width=\"1.5\"/><text x=\"296.0\" y=\"27\" text-anchor=\"middle\" fill=\"#333\"><tspan font-weight=\"bold\" font-size=\"19\" fill=\"#000\">E</tspan>xecute</text><line x1=\"338\" y1=\"21.0\" x2=\"356\" y2=\"21.0\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#l0-bp-arrow)\"/><rect x=\"358\" y=\"6\" width=\"84\" height=\"30\" rx=\"6\" fill=\"#eef3fb\" stroke=\"#7a96c2\" stroke-width=\"1.5\"/><text x=\"400.0\" y=\"27\" text-anchor=\"middle\" fill=\"#333\"><tspan font-weight=\"bold\" font-size=\"19\" fill=\"#000\">W</tspan>rite</text><line x1=\"442\" y1=\"21.0\" x2=\"460\" y2=\"21.0\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#l0-bp-arrow)\"/><rect x=\"462\" y=\"6\" width=\"84\" height=\"30\" rx=\"6\" fill=\"#eef3fb\" stroke=\"#7a96c2\" stroke-width=\"1.5\"/><text x=\"504.0\" y=\"27\" text-anchor=\"middle\" fill=\"#333\"><tspan font-weight=\"bold\" font-size=\"19\" fill=\"#000\">R</tspan>etire</text><text x=\"4\" y=\"106\" font-family=\"monospace\" font-size=\"14\" fill=\"#333\">[0,3] sum += tmp</text><rect x=\"254\" y=\"86\" width=\"84\" height=\"30\" rx=\"6\" fill=\"#eef3fb\" stroke=\"#7a96c2\" stroke-width=\"1.5\"/><text x=\"296.0\" y=\"107\" text-anchor=\"middle\" fill=\"#333\"><tspan font-weight=\"bold\" font-size=\"19\" fill=\"#000\">D</tspan>ispatch</text><line x1=\"338\" y1=\"101.0\" x2=\"356\" y2=\"101.0\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#l0-bp-arrow)\"/><rect x=\"358\" y=\"86\" width=\"84\" height=\"30\" rx=\"6\" fill=\"#fdecec\" stroke=\"#c62828\" stroke-width=\"1.5\"/><text x=\"400.0\" y=\"107\" text-anchor=\"middle\" fill=\"#333\"><tspan font-weight=\"bold\" font-size=\"19\" fill=\"#000\">E</tspan>xecute</text><line x1=\"442\" y1=\"101.0\" x2=\"460\" y2=\"101.0\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#l0-bp-arrow)\"/><rect x=\"462\" y=\"86\" width=\"84\" height=\"30\" rx=\"6\" fill=\"#eef3fb\" stroke=\"#7a96c2\" stroke-width=\"1.5\"/><text x=\"504.0\" y=\"107\" text-anchor=\"middle\" fill=\"#333\"><tspan font-weight=\"bold\" font-size=\"19\" fill=\"#000\">W</tspan>rite</text><line x1=\"546\" y1=\"101.0\" x2=\"564\" y2=\"101.0\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#l0-bp-arrow)\"/><rect x=\"566\" y=\"86\" width=\"84\" height=\"30\" rx=\"6\" fill=\"#eef3fb\" stroke=\"#7a96c2\" stroke-width=\"1.5\"/><text x=\"608.0\" y=\"107\" text-anchor=\"middle\" fill=\"#333\"><tspan font-weight=\"bold\" font-size=\"19\" fill=\"#000\">R</tspan>etire</text><path d=\"M332,36 C342,66 352,66 364,86\" fill=\"none\" stroke=\"#c62828\" stroke-width=\"2.5\" marker-end=\"url(#l0-bp-red)\"/><text x=\"324\" y=\"68\" text-anchor=\"end\" fill=\"#c62828\" font-weight=\"bold\">bypass</text><line x1=\"400.0\" y1=\"40\" x2=\"400.0\" y2=\"82\" stroke=\"#999\" stroke-dasharray=\"3 3\"/><text x=\"408.0\" y=\"64\" fill=\"#777\" font-size=\"13\">el mateix cicle</text></svg>"
+              }
+            }
+          ]
+        }
       },
       {
         "id": "q-tmp",
@@ -2245,11 +2547,59 @@
           "selectProgram:Base",
           "switchTo:timelineComponent",
           "timeline:critical=off",
-          "timeline:cycles=30"
+          "timeline:cycles=30",
+          "timeline:details=off",
+          "timeline:iterations=2"
         ],
         "next": [
           "q-dash"
-        ]
+        ],
+        "guide": {
+          "stops": [
+            {
+              "targets": [
+                {
+                  "timeline": {
+                    "cell": [
+                      9,
+                      7
+                    ]
+                  }
+                }
+              ],
+              "text": {
+                "en": "<p>Cycle 7: [1,2] <i>tmp = V[i]</i>, of iteration 1, writes a <b>new</b> tmp (<b class=\"stage\">W</b>).</p>",
+                "es": "<p>Ciclo 7: [1,2] <i>tmp = V[i]</i>, de la iteración 1, escribe un tmp <b>nuevo</b> (<b class=\"stage\">W</b>).</p>",
+                "ca": "<p>Cicle 7: [1,2] <i>tmp = V[i]</i>, de la iteració 1, escriu un tmp <b>nou</b> (<b class=\"stage\">W</b>).</p>"
+              }
+            },
+            {
+              "targets": [
+                {
+                  "timeline": {
+                    "cell": [
+                      9,
+                      7
+                    ]
+                  }
+                },
+                {
+                  "timeline": {
+                    "cell": [
+                      5,
+                      8
+                    ]
+                  }
+                }
+              ],
+              "text": {
+                "en": "<p>Cycle 8: [0,5] <i>sum = sum + tmp</i>, of iteration 0, starts executing: it reads tmp <b>after</b> the new one has been written.</p>",
+                "es": "<p>Ciclo 8: [0,5] <i>sum = sum + tmp</i>, de la iteración 0, empieza a ejecutarse: lee tmp <b>después</b> de que se haya escrito el nuevo.</p>",
+                "ca": "<p>Cicle 8: [0,5] <i>sum = sum + tmp</i>, de la iteració 0, comença a executar-se: llegeix tmp <b>després</b> que s'hagi escrit el nou.</p>"
+              }
+            }
+          ]
+        }
       },
       {
         "id": "q-dash",
@@ -2274,9 +2624,9 @@
             },
             "isCorrect": true,
             "explanation": {
-              "en": "Yes: out of order inside (<b class=\"stage\">E</b>), in order outside (<b class=\"stage\">D</b> and <b class=\"stage\">R</b>). From now on, the waits that matter are the dots.",
-              "es": "Sí: fuera de orden por dentro (<b class=\"stage\">E</b>), en orden por fuera (<b class=\"stage\">D</b> y <b class=\"stage\">R</b>). A partir de ahora, las esperas que importan son los puntos.",
-              "ca": "Sí: fora d'ordre per dins (<b class=\"stage\">E</b>), en ordre per fora (<b class=\"stage\">D</b> i <b class=\"stage\">R</b>). A partir d'ara, les esperes que importen són els punts."
+              "en": "Yes: out of order inside the execution engine (<b class=\"stage\">E</b>), in order outside the engine (<b class=\"stage\">D</b> and <b class=\"stage\">R</b>). From now on, the waits that matter are the dots.",
+              "es": "Sí: fuera de orden dentro del motor de ejecución (<b class=\"stage\">E</b>), en orden fuera del motor (<b class=\"stage\">D</b> y <b class=\"stage\">R</b>). A partir de ahora, las esperas que importan son los puntos.",
+              "ca": "Sí: fora d'ordre dins del motor d'execució (<b class=\"stage\">E</b>), en ordre fora del motor (<b class=\"stage\">D</b> i <b class=\"stage\">R</b>). A partir d'ara, les esperes que importen són els punts."
             }
           },
           {
@@ -2287,9 +2637,9 @@
             },
             "isCorrect": false,
             "explanation": {
-              "en": "Look for the first instruction that uses the new i, [1,2]: in which cycle does it start?",
-              "es": "Busca la primera instrucción que usa el nuevo i, [1,2]: ¿en qué ciclo empieza?",
-              "ca": "Busca la primera instrucció que fa servir el nou i, [1,2]: en quin cicle comença?"
+              "en": "Look for the instructions that use the new i, [0,7] and [1,2]: in which cycle do they start? And [0,6], when does it retire?",
+              "es": "Busca las instrucciones que usan el nuevo i, [0,7] y [1,2]: ¿en qué ciclo empiezan? ¿Y cuándo se retira [0,6]?",
+              "ca": "Busca les instruccions que fan servir el nou i, [0,7] i [1,2]: en quin cicle comencen? I quan es retira [0,6]?"
             }
           },
           {
@@ -2342,44 +2692,131 @@
           "selectProgram:Base",
           "switchTo:timelineComponent",
           "timeline:critical=off",
-          "timeline:cycles=30"
+          "timeline:cycles=30",
+          "timeline:details=off",
+          "timeline:iterations=2",
+          "timeline:pin=6,3"
         ],
         "next": [
-          "by-hand",
           "in-order"
-        ],
-        "nextLabels": [
-          {
-            "en": "Continue",
-            "es": "Continuar",
-            "ca": "Continua"
-          },
-          {
-            "en": "In depth: why in order?",
-            "es": "En profundidad: ¿por qué en orden?",
-            "ca": "En profunditat: per què en ordre?"
-          }
         ]
       },
       {
         "id": "in-order",
         "type": "step",
         "title": {
-          "en": "In depth: why dispatch and retire in order?",
-          "es": "En profundidad: ¿por qué despachar y retirar en orden?",
-          "ca": "En profunditat: per què despatxar i retirar en ordre?"
+          "en": "Why dispatch and retire in order?",
+          "es": "¿Por qué despachar y retirar en orden?",
+          "ca": "Per què despatxar i retirar en ordre?"
         },
         "anchor": "#right-panel",
         "position": "inside-right",
-        "wWidth": 460,
+        "wWidth": 440,
         "description": {
-          "en": "<p>The execution engine <b>dispatches</b> and <b>retires</b> the instructions <b>in program order</b>, but <b>executes</b> them <b>out of order</b>. Why?</p><p><b>Dispatch in order.</b> The processor takes the instructions in program order and, when it dispatches each one, connects it with the instructions that produce its input data (<b><span style=\"color:#c62828\">register renaming</span></b>): inside, it builds a graph of the dependences. Then each instruction can execute as soon as its inputs are ready, out of order.</p><p><b>Retire in order.</b> An instruction executed early may have to be <b>undone</b> (for instance after a mispredicted branch, or an exception). Its result becomes final only when it retires, in program order: if something goes wrong, the instructions after it are discarded, and the program behaves as if it were executed sequentially.</p>",
-          "es": "<p>El motor de ejecución <b>despacha</b> y <b>retira</b> las instrucciones <b>en el orden del programa</b>, pero las <b>ejecuta fuera de orden</b>. ¿Por qué?</p><p><b>Despachar en orden.</b> El procesador toma las instrucciones en el orden del programa y, al despachar cada una, la conecta con las instrucciones que producen sus datos de entrada (<b><span style=\"color:#c62828\">renombrado de registros</span></b>): por dentro, construye un grafo de las dependencias. Así, cada instrucción puede ejecutarse en cuanto sus entradas están listas, fuera de orden.</p><p><b>Retirar en orden.</b> Puede que haya que <b>deshacer</b> una instrucción ejecutada antes de tiempo (por ejemplo, tras un salto mal predicho, o una excepción). Su resultado solo es definitivo cuando se retira, en el orden del programa: si algo va mal, se descartan las instrucciones posteriores, y el programa se comporta como si se ejecutara secuencialmente.</p>",
-          "ca": "<p>El motor d'execució <b>despatxa</b> i <b>retira</b> les instruccions <b>en l'ordre del programa</b>, però les <b>executa fora d'ordre</b>. Per què?</p><p><b>Despatxar en ordre.</b> El processador pren les instruccions en l'ordre del programa i, quan despatxa cadascuna, la connecta amb les instruccions que produeixen les seves dades d'entrada (<b><span style=\"color:#c62828\">reanomenament de registres</span></b>): per dins, construeix un graf de les dependències. Així, cada instrucció pot executar-se tan bon punt les seves entrades són a punt, fora d'ordre.</p><p><b>Retirar en ordre.</b> Potser cal <b>desfer</b> una instrucció executada abans d'hora (per exemple, després d'un salt mal predit, o d'una excepció). El seu resultat només és definitiu quan es retira, en l'ordre del programa: si alguna cosa va malament, es descarten les instruccions posteriors, i el programa es comporta com si s'executés seqüencialment.</p>"
+          "en": "<p class=\"card-key\">In program order: <b class=\"stage\">D</b> and <b class=\"stage\">R</b>. Out of order: <b class=\"stage\">E</b>, as the graph of the dependences allows.</p>",
+          "es": "<p class=\"card-key\">En orden de programa: <b class=\"stage\">D</b> y <b class=\"stage\">R</b>. Fuera de orden: <b class=\"stage\">E</b>, como permite el grafo de las dependencias.</p>",
+          "ca": "<p class=\"card-key\">En ordre de programa: <b class=\"stage\">D</b> i <b class=\"stage\">R</b>. Fora d'ordre: <b class=\"stage\">E</b>, com permet el graf de les dependències.</p>"
         },
         "next": [
           "by-hand"
-        ]
+        ],
+        "actions": [
+          "revertProcessor",
+          "sidePanel:hide",
+          "selectProgram:Base",
+          "switchTo:timelineComponent",
+          "timeline:critical=off",
+          "timeline:cycles=30",
+          "timeline:details=off",
+          "timeline:iterations=2"
+        ],
+        "guide": {
+          "stops": [
+            {
+              "targets": [
+                {
+                  "timeline": {
+                    "rows": [
+                      2,
+                      8
+                    ]
+                  }
+                }
+              ],
+              "text": {
+                "en": "<p>The execution engine <b>dispatches</b> and <b>retires</b> the instructions <b>in program order</b>, but <b>executes</b> them <b>out of order</b>. Why?</p>",
+                "es": "<p>El motor de ejecución <b>despacha</b> y <b>retira</b> las instrucciones <b>en orden de programa</b>, pero las <b>ejecuta</b> <b>fuera de orden</b>. ¿Por qué?</p>",
+                "ca": "<p>El motor d'execució <b>despatxa</b> i <b>retira</b> les instruccions <b>en ordre de programa</b>, però les <b>executa</b> <b>fora d'ordre</b>. Per què?</p>"
+              }
+            },
+            {
+              "targets": [
+                {
+                  "timeline": {
+                    "cycle": 0
+                  }
+                }
+              ],
+              "wide": true,
+              "text": {
+                "en": "<p><b>Dispatch in order.</b> When it dispatches an instruction, the processor connects it with the instructions that produce its input data (<b><span style=\"color:#c62828\">register renaming</span></b>). So it builds the <b>graph of the dependences</b> of the program; for an iteration of Base:</p><svg viewBox=\"0 0 612 182\" width=\"600\" style=\"max-width:100%;display:block;margin:4px auto\" font-family=\"monospace\" font-size=\"13\" role=\"img\" aria-label=\"graph\"><defs><marker id=\"l0-g-arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1a4fb3\"/></marker></defs><rect x=\"10\" y=\"14\" width=\"160\" height=\"30\" rx=\"6\" fill=\"#f7f9fc\" stroke=\"#7a96c2\" stroke-width=\"1.5\"/><text x=\"18\" y=\"34\" fill=\"#222\">[0,2] tmp = V[i]</text><rect x=\"10\" y=\"74\" width=\"160\" height=\"30\" rx=\"6\" fill=\"#f7f9fc\" stroke=\"#7a96c2\" stroke-width=\"1.5\"/><text x=\"18\" y=\"94\" fill=\"#222\">[0,4] tmp = W[i]</text><rect x=\"215\" y=\"14\" width=\"185\" height=\"30\" rx=\"6\" fill=\"#f7f9fc\" stroke=\"#7a96c2\" stroke-width=\"1.5\"/><text x=\"223\" y=\"34\" fill=\"#222\">[0,3] sum = sum + tmp</text><rect x=\"215\" y=\"74\" width=\"185\" height=\"30\" rx=\"6\" fill=\"#f7f9fc\" stroke=\"#7a96c2\" stroke-width=\"1.5\"/><text x=\"223\" y=\"94\" fill=\"#222\">[0,5] sum = sum + tmp</text><rect x=\"10\" y=\"140\" width=\"160\" height=\"30\" rx=\"6\" fill=\"#f7f9fc\" stroke=\"#7a96c2\" stroke-width=\"1.5\"/><text x=\"18\" y=\"160\" fill=\"#222\">[0,6] i = i + 1</text><rect x=\"215\" y=\"140\" width=\"185\" height=\"30\" rx=\"6\" fill=\"#f7f9fc\" stroke=\"#7a96c2\" stroke-width=\"1.5\"/><text x=\"223\" y=\"160\" fill=\"#222\">[0,7] c = i != N</text><rect x=\"430\" y=\"140\" width=\"175\" height=\"30\" rx=\"6\" fill=\"#f7f9fc\" stroke=\"#7a96c2\" stroke-width=\"1.5\"/><text x=\"438\" y=\"160\" fill=\"#222\">[0,8] if c go to Loop</text><line x1=\"170\" y1=\"29\" x2=\"213\" y2=\"29\" stroke=\"#1a4fb3\" stroke-width=\"1.8\" marker-end=\"url(#l0-g-arrow)\"/><text x=\"178\" y=\"23\" fill=\"#1a4fb3\" font-family=\"sans-serif\" font-size=\"12\">tmp</text><line x1=\"170\" y1=\"89\" x2=\"213\" y2=\"89\" stroke=\"#1a4fb3\" stroke-width=\"1.8\" marker-end=\"url(#l0-g-arrow)\"/><text x=\"178\" y=\"83\" fill=\"#1a4fb3\" font-family=\"sans-serif\" font-size=\"12\">tmp</text><line x1=\"307\" y1=\"44\" x2=\"307\" y2=\"72\" stroke=\"#1a4fb3\" stroke-width=\"1.8\" marker-end=\"url(#l0-g-arrow)\"/><text x=\"313\" y=\"63\" fill=\"#1a4fb3\" font-family=\"sans-serif\" font-size=\"12\">sum</text><line x1=\"400\" y1=\"89\" x2=\"470\" y2=\"89\" stroke=\"#1a4fb3\" stroke-width=\"1.8\" stroke-dasharray=\"5 4\" marker-end=\"url(#l0-g-arrow)\"/><text x=\"420\" y=\"83\" fill=\"#1a4fb3\" font-family=\"sans-serif\" font-size=\"12\">sum</text><text x=\"474\" y=\"93\" fill=\"#1a4fb3\" font-family=\"sans-serif\" font-size=\"12\">next iteration</text><line x1=\"170\" y1=\"155\" x2=\"213\" y2=\"155\" stroke=\"#1a4fb3\" stroke-width=\"1.8\" marker-end=\"url(#l0-g-arrow)\"/><text x=\"188\" y=\"149\" fill=\"#1a4fb3\" font-family=\"sans-serif\" font-size=\"12\">i</text><line x1=\"400\" y1=\"155\" x2=\"428\" y2=\"155\" stroke=\"#1a4fb3\" stroke-width=\"1.8\" marker-end=\"url(#l0-g-arrow)\"/><text x=\"410\" y=\"149\" fill=\"#1a4fb3\" font-family=\"sans-serif\" font-size=\"12\">c</text></svg>",
+                "es": "<p><b>Despacho en orden.</b> Al despachar una instrucción, el procesador la conecta con las instrucciones que producen sus datos de entrada (<b><span style=\"color:#c62828\">renombrado de registros</span></b>). Así construye el <b>grafo de las dependencias</b> del programa; para una iteración de Base:</p><svg viewBox=\"0 0 612 182\" width=\"600\" style=\"max-width:100%;display:block;margin:4px auto\" font-family=\"monospace\" font-size=\"13\" role=\"img\" aria-label=\"graph\"><defs><marker id=\"l0-g-arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1a4fb3\"/></marker></defs><rect x=\"10\" y=\"14\" width=\"160\" height=\"30\" rx=\"6\" fill=\"#f7f9fc\" stroke=\"#7a96c2\" stroke-width=\"1.5\"/><text x=\"18\" y=\"34\" fill=\"#222\">[0,2] tmp = V[i]</text><rect x=\"10\" y=\"74\" width=\"160\" height=\"30\" rx=\"6\" fill=\"#f7f9fc\" stroke=\"#7a96c2\" stroke-width=\"1.5\"/><text x=\"18\" y=\"94\" fill=\"#222\">[0,4] tmp = W[i]</text><rect x=\"215\" y=\"14\" width=\"185\" height=\"30\" rx=\"6\" fill=\"#f7f9fc\" stroke=\"#7a96c2\" stroke-width=\"1.5\"/><text x=\"223\" y=\"34\" fill=\"#222\">[0,3] sum = sum + tmp</text><rect x=\"215\" y=\"74\" width=\"185\" height=\"30\" rx=\"6\" fill=\"#f7f9fc\" stroke=\"#7a96c2\" stroke-width=\"1.5\"/><text x=\"223\" y=\"94\" fill=\"#222\">[0,5] sum = sum + tmp</text><rect x=\"10\" y=\"140\" width=\"160\" height=\"30\" rx=\"6\" fill=\"#f7f9fc\" stroke=\"#7a96c2\" stroke-width=\"1.5\"/><text x=\"18\" y=\"160\" fill=\"#222\">[0,6] i = i + 1</text><rect x=\"215\" y=\"140\" width=\"185\" height=\"30\" rx=\"6\" fill=\"#f7f9fc\" stroke=\"#7a96c2\" stroke-width=\"1.5\"/><text x=\"223\" y=\"160\" fill=\"#222\">[0,7] c = i != N</text><rect x=\"430\" y=\"140\" width=\"175\" height=\"30\" rx=\"6\" fill=\"#f7f9fc\" stroke=\"#7a96c2\" stroke-width=\"1.5\"/><text x=\"438\" y=\"160\" fill=\"#222\">[0,8] if c go to Loop</text><line x1=\"170\" y1=\"29\" x2=\"213\" y2=\"29\" stroke=\"#1a4fb3\" stroke-width=\"1.8\" marker-end=\"url(#l0-g-arrow)\"/><text x=\"178\" y=\"23\" fill=\"#1a4fb3\" font-family=\"sans-serif\" font-size=\"12\">tmp</text><line x1=\"170\" y1=\"89\" x2=\"213\" y2=\"89\" stroke=\"#1a4fb3\" stroke-width=\"1.8\" marker-end=\"url(#l0-g-arrow)\"/><text x=\"178\" y=\"83\" fill=\"#1a4fb3\" font-family=\"sans-serif\" font-size=\"12\">tmp</text><line x1=\"307\" y1=\"44\" x2=\"307\" y2=\"72\" stroke=\"#1a4fb3\" stroke-width=\"1.8\" marker-end=\"url(#l0-g-arrow)\"/><text x=\"313\" y=\"63\" fill=\"#1a4fb3\" font-family=\"sans-serif\" font-size=\"12\">sum</text><line x1=\"400\" y1=\"89\" x2=\"470\" y2=\"89\" stroke=\"#1a4fb3\" stroke-width=\"1.8\" stroke-dasharray=\"5 4\" marker-end=\"url(#l0-g-arrow)\"/><text x=\"420\" y=\"83\" fill=\"#1a4fb3\" font-family=\"sans-serif\" font-size=\"12\">sum</text><text x=\"474\" y=\"93\" fill=\"#1a4fb3\" font-family=\"sans-serif\" font-size=\"12\">iteración siguiente</text><line x1=\"170\" y1=\"155\" x2=\"213\" y2=\"155\" stroke=\"#1a4fb3\" stroke-width=\"1.8\" marker-end=\"url(#l0-g-arrow)\"/><text x=\"188\" y=\"149\" fill=\"#1a4fb3\" font-family=\"sans-serif\" font-size=\"12\">i</text><line x1=\"400\" y1=\"155\" x2=\"428\" y2=\"155\" stroke=\"#1a4fb3\" stroke-width=\"1.8\" marker-end=\"url(#l0-g-arrow)\"/><text x=\"410\" y=\"149\" fill=\"#1a4fb3\" font-family=\"sans-serif\" font-size=\"12\">c</text></svg>",
+                "ca": "<p><b>Despatx en ordre.</b> En despatxar una instrucció, el processador la connecta amb les instruccions que produeixen les seves dades d'entrada (<b><span style=\"color:#c62828\">reanomenament de registres</span></b>). Així construeix el <b>graf de les dependències</b> del programa; per a una iteració de Base:</p><svg viewBox=\"0 0 612 182\" width=\"600\" style=\"max-width:100%;display:block;margin:4px auto\" font-family=\"monospace\" font-size=\"13\" role=\"img\" aria-label=\"graph\"><defs><marker id=\"l0-g-arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#1a4fb3\"/></marker></defs><rect x=\"10\" y=\"14\" width=\"160\" height=\"30\" rx=\"6\" fill=\"#f7f9fc\" stroke=\"#7a96c2\" stroke-width=\"1.5\"/><text x=\"18\" y=\"34\" fill=\"#222\">[0,2] tmp = V[i]</text><rect x=\"10\" y=\"74\" width=\"160\" height=\"30\" rx=\"6\" fill=\"#f7f9fc\" stroke=\"#7a96c2\" stroke-width=\"1.5\"/><text x=\"18\" y=\"94\" fill=\"#222\">[0,4] tmp = W[i]</text><rect x=\"215\" y=\"14\" width=\"185\" height=\"30\" rx=\"6\" fill=\"#f7f9fc\" stroke=\"#7a96c2\" stroke-width=\"1.5\"/><text x=\"223\" y=\"34\" fill=\"#222\">[0,3] sum = sum + tmp</text><rect x=\"215\" y=\"74\" width=\"185\" height=\"30\" rx=\"6\" fill=\"#f7f9fc\" stroke=\"#7a96c2\" stroke-width=\"1.5\"/><text x=\"223\" y=\"94\" fill=\"#222\">[0,5] sum = sum + tmp</text><rect x=\"10\" y=\"140\" width=\"160\" height=\"30\" rx=\"6\" fill=\"#f7f9fc\" stroke=\"#7a96c2\" stroke-width=\"1.5\"/><text x=\"18\" y=\"160\" fill=\"#222\">[0,6] i = i + 1</text><rect x=\"215\" y=\"140\" width=\"185\" height=\"30\" rx=\"6\" fill=\"#f7f9fc\" stroke=\"#7a96c2\" stroke-width=\"1.5\"/><text x=\"223\" y=\"160\" fill=\"#222\">[0,7] c = i != N</text><rect x=\"430\" y=\"140\" width=\"175\" height=\"30\" rx=\"6\" fill=\"#f7f9fc\" stroke=\"#7a96c2\" stroke-width=\"1.5\"/><text x=\"438\" y=\"160\" fill=\"#222\">[0,8] if c go to Loop</text><line x1=\"170\" y1=\"29\" x2=\"213\" y2=\"29\" stroke=\"#1a4fb3\" stroke-width=\"1.8\" marker-end=\"url(#l0-g-arrow)\"/><text x=\"178\" y=\"23\" fill=\"#1a4fb3\" font-family=\"sans-serif\" font-size=\"12\">tmp</text><line x1=\"170\" y1=\"89\" x2=\"213\" y2=\"89\" stroke=\"#1a4fb3\" stroke-width=\"1.8\" marker-end=\"url(#l0-g-arrow)\"/><text x=\"178\" y=\"83\" fill=\"#1a4fb3\" font-family=\"sans-serif\" font-size=\"12\">tmp</text><line x1=\"307\" y1=\"44\" x2=\"307\" y2=\"72\" stroke=\"#1a4fb3\" stroke-width=\"1.8\" marker-end=\"url(#l0-g-arrow)\"/><text x=\"313\" y=\"63\" fill=\"#1a4fb3\" font-family=\"sans-serif\" font-size=\"12\">sum</text><line x1=\"400\" y1=\"89\" x2=\"470\" y2=\"89\" stroke=\"#1a4fb3\" stroke-width=\"1.8\" stroke-dasharray=\"5 4\" marker-end=\"url(#l0-g-arrow)\"/><text x=\"420\" y=\"83\" fill=\"#1a4fb3\" font-family=\"sans-serif\" font-size=\"12\">sum</text><text x=\"474\" y=\"93\" fill=\"#1a4fb3\" font-family=\"sans-serif\" font-size=\"12\">iteració següent</text><line x1=\"170\" y1=\"155\" x2=\"213\" y2=\"155\" stroke=\"#1a4fb3\" stroke-width=\"1.8\" marker-end=\"url(#l0-g-arrow)\"/><text x=\"188\" y=\"149\" fill=\"#1a4fb3\" font-family=\"sans-serif\" font-size=\"12\">i</text><line x1=\"400\" y1=\"155\" x2=\"428\" y2=\"155\" stroke=\"#1a4fb3\" stroke-width=\"1.8\" marker-end=\"url(#l0-g-arrow)\"/><text x=\"410\" y=\"149\" fill=\"#1a4fb3\" font-family=\"sans-serif\" font-size=\"12\">c</text></svg>"
+              }
+            },
+            {
+              "targets": [
+                {
+                  "timeline": {
+                    "rows": [
+                      2,
+                      8
+                    ]
+                  }
+                }
+              ],
+              "text": {
+                "en": "<p>Then each instruction executes as soon as its inputs are ready: in the order that the graph allows, not in the order of the program.</p>",
+                "es": "<p>Después, cada instrucción se ejecuta en cuanto sus entradas están listas: en el orden que permite el grafo, no en el orden del programa.</p>",
+                "ca": "<p>Després, cada instrucció s'executa tan bon punt les seves entrades són a punt: en l'ordre que permet el graf, no en l'ordre del programa.</p>"
+              }
+            },
+            {
+              "targets": [
+                {
+                  "timeline": {
+                    "rows": [
+                      2,
+                      8
+                    ]
+                  }
+                }
+              ],
+              "text": {
+                "en": "<p><b>Retire in order.</b> An instruction executed early may have to be <b>undone</b> (for instance after a mispredicted branch, or an exception). Its result becomes final only when it retires, in program order: if something goes wrong, the instructions after it are discarded, and the program behaves as if it were executed sequentially.</p>",
+                "es": "<p><b>Retirada en orden.</b> Una instrucción ejecutada antes de tiempo puede tener que <b>deshacerse</b> (por ejemplo, tras un salto mal predicho o una excepción). Su resultado es definitivo solo cuando se retira, en orden de programa: si algo va mal, se descartan las instrucciones posteriores, y el programa se comporta como si se ejecutara secuencialmente.</p>",
+                "ca": "<p><b>Retirada en ordre.</b> Una instrucció executada abans d'hora pot haver de <b>desfer-se</b> (per exemple, després d'un salt mal predit o una excepció). El seu resultat és definitiu només quan es retira, en ordre de programa: si alguna cosa va malament, es descarten les instruccions posteriors, i el programa es comporta com si s'executés seqüencialment.</p>"
+              }
+            },
+            {
+              "targets": [
+                {
+                  "timeline": {
+                    "rows": [
+                      2,
+                      8
+                    ]
+                  }
+                }
+              ],
+              "text": {
+                "en": "<p>To keep the program order from <b class=\"stage\">D</b> to <b class=\"stage\">R</b>, the processor keeps the instructions in a queue, the <b>ROB</b> (ReOrder Buffer). It will be explained later.</p>",
+                "es": "<p>Para mantener el orden del programa de <b class=\"stage\">D</b> a <b class=\"stage\">R</b>, el procesador guarda las instrucciones en una cola, el <b>ROB</b> (ReOrder Buffer). Se explicará más adelante.</p>",
+                "ca": "<p>Per mantenir l'ordre del programa de <b class=\"stage\">D</b> a <b class=\"stage\">R</b>, el processador guarda les instruccions en una cua, el <b>ROB</b> (ReOrder Buffer). S'explicarà més endavant.</p>"
+              }
+            }
+          ]
+        }
       },
       {
         "id": "by-hand",
@@ -2390,9 +2827,9 @@
           "ca": "Tu ets el processador"
         },
         "questionText": {
-          "en": "<p>The loads of iteration 0 finish in cycle 5; those of iteration 1, in cycle 6.</p><p><b>In which cycle is the last <b class=\"stage\">E</b> of each addition?</b></p>",
-          "es": "<p>Las cargas de la iteración 0 acaban en el ciclo 5; las de la iteración 1, en el 6.</p><p><b>¿En qué ciclo está la última <b class=\"stage\">E</b> de cada suma?</b></p>",
-          "ca": "<p>Les càrregues de la iteració 0 acaben al cicle 5; les de la iteració 1, al 6.</p><p><b>En quin cicle hi ha l'última <b class=\"stage\">E</b> de cada suma?</b></p>"
+          "en": "<p>The loads of iteration 0 finish in cycle 5; those of iteration 1, in cycle 6.</p><p><b>In which cycle is the last <b class=\"stage\">E</b> of each addition?</b></p><p>Draw on paper the rows of the loads and of the FLOAT additions, cycle by cycle: it helps.</p>",
+          "es": "<p>Las cargas de la iteración 0 acaban en el ciclo 5; las de la iteración 1, en el 6.</p><p><b>¿En qué ciclo está la última <b class=\"stage\">E</b> de cada suma?</b></p><p>Dibuja en papel las filas de las cargas y de las sumas FLOAT, ciclo a ciclo: ayuda.</p>",
+          "ca": "<p>Les càrregues de la iteració 0 acaben al cicle 5; les de la iteració 1, al 6.</p><p><b>En quin cicle hi ha l'última <b class=\"stage\">E</b> de cada suma?</b></p><p>Dibuixa en paper les files de les càrregues i de les sumes FLOAT, cicle a cicle: ajuda.</p>"
         },
         "answerMode": "numbers",
         "answers": [],
@@ -2508,9 +2945,9 @@
           "ca": "Compara-ho amb el timeline"
         },
         "description": {
-          "en": "<p>The timeline of V1. Look for your three numbers, <b>{{answer.by-hand.0}}</b>, <b>{{answer.by-hand.1}}</b> and <b>{{answer.by-hand.2}}</b>: the last E of [0,4], [0,5] and [1,5].</p><p>You have done the work of the processor, for a program whose timeline you had not seen, with a single rule: <b>each instruction starts when the last of its data is ready</b>.</p><p>With this rule you can say, for any row of any timeline, when it starts and who it was waiting for.</p>",
-          "es": "<p>El timeline de V1. Busca tus tres números, <b>{{answer.by-hand.0}}</b>, <b>{{answer.by-hand.1}}</b> y <b>{{answer.by-hand.2}}</b>: la última E de [0,4], de [0,5] y de [1,5].</p><p>Has hecho el trabajo del procesador, para un programa cuyo timeline no habías visto, con una sola regla: <b>cada instrucción empieza cuando está listo el último de sus datos</b>.</p><p>Con esta regla puedes decir, para cualquier fila de cualquier timeline, cuándo empieza y a quién esperaba.</p>",
-          "ca": "<p>El timeline de V1. Busca els teus tres números, <b>{{answer.by-hand.0}}</b>, <b>{{answer.by-hand.1}}</b> i <b>{{answer.by-hand.2}}</b>: l'última E de [0,4], de [0,5] i de [1,5].</p><p>Has fet la feina del processador, per a un programa el timeline del qual no havies vist, amb una sola regla: <b>cada instrucció comença quan està llesta l'última de les seves dades</b>.</p><p>Amb aquesta regla pots dir, per a qualsevol fila de qualsevol timeline, quan comença i qui esperava.</p>"
+          "en": "<p>Your three numbers were <b>{{answer.by-hand.0}}</b>, <b>{{answer.by-hand.1}}</b> and <b>{{answer.by-hand.2}}</b>.</p><p>You have done the work of the processor, for a program whose timeline you had not seen, with a single rule: <b>each instruction starts when the last of its data is ready</b>.</p><p>With this rule you can say, for any row of any timeline, when it starts and who it was waiting for.</p>",
+          "es": "<p>Tus tres números eran <b>{{answer.by-hand.0}}</b>, <b>{{answer.by-hand.1}}</b> y <b>{{answer.by-hand.2}}</b>.</p><p>Has hecho el trabajo del procesador, para un programa cuyo timeline no habías visto, con una sola regla: <b>cada instrucción empieza cuando está listo el último de sus datos</b>.</p><p>Con esta regla puedes decir, para cualquier fila de cualquier timeline, cuándo empieza y a quién esperaba.</p>",
+          "ca": "<p>Els teus tres números eren <b>{{answer.by-hand.0}}</b>, <b>{{answer.by-hand.1}}</b> i <b>{{answer.by-hand.2}}</b>.</p><p>Has fet la feina del processador, per a un programa el timeline del qual no havies vist, amb una sola regla: <b>cada instrucció comença quan està llesta l'última de les seves dades</b>.</p><p>Amb aquesta regla pots dir, per a qualsevol fila de qualsevol timeline, quan comença i qui esperava.</p>"
         },
         "anchor": "#right-panel",
         "position": "inside-right",
@@ -2522,7 +2959,458 @@
           "selectProgram:V1",
           "switchTo:timelineComponent",
           "timeline:critical=off",
-          "timeline:cycles=30"
+          "timeline:cycles=30",
+          "timeline:details=off",
+          "timeline:iterations=2"
+        ],
+        "next": [
+          "recap-start"
+        ],
+        "guide": {
+          "stops": [
+            {
+              "targets": [
+                {
+                  "timeline": {
+                    "cell": [
+                      2,
+                      5
+                    ]
+                  }
+                },
+                {
+                  "timeline": {
+                    "cell": [
+                      3,
+                      5
+                    ]
+                  }
+                },
+                {
+                  "timeline": {
+                    "cell": [
+                      4,
+                      6
+                    ]
+                  }
+                },
+                {
+                  "timeline": {
+                    "cell": [
+                      4,
+                      7
+                    ]
+                  }
+                }
+              ],
+              "text": {
+                "en": "<p>[0,4] needs the two loads of iteration 0. Their last <b class=\"stage\">E</b> is in cycle 5: it executes in 6 and <b>7</b>.</p>",
+                "es": "<p>[0,4] necesita las dos cargas de la iteración 0. Su última <b class=\"stage\">E</b> está en el ciclo 5: se ejecuta en el 6 y el <b>7</b>.</p>",
+                "ca": "<p>[0,4] necessita les dues càrregues de la iteració 0. La seva última <b class=\"stage\">E</b> és al cicle 5: s'executa al 6 i al <b>7</b>.</p>"
+              }
+            },
+            {
+              "targets": [
+                {
+                  "timeline": {
+                    "cell": [
+                      4,
+                      7
+                    ]
+                  }
+                },
+                {
+                  "timeline": {
+                    "cell": [
+                      5,
+                      8
+                    ]
+                  }
+                },
+                {
+                  "timeline": {
+                    "cell": [
+                      5,
+                      9
+                    ]
+                  }
+                }
+              ],
+              "text": {
+                "en": "<p>[0,5] needs the tmp of [0,4], ready after cycle 7: it executes in 8 and <b>9</b>.</p>",
+                "es": "<p>[0,5] necesita el tmp de [0,4], listo tras el ciclo 7: se ejecuta en el 8 y el <b>9</b>.</p>",
+                "ca": "<p>[0,5] necessita el tmp de [0,4], a punt després del cicle 7: s'executa al 8 i al <b>9</b>.</p>"
+              }
+            },
+            {
+              "targets": [
+                {
+                  "timeline": {
+                    "cell": [
+                      9,
+                      6
+                    ]
+                  }
+                },
+                {
+                  "timeline": {
+                    "cell": [
+                      10,
+                      6
+                    ]
+                  }
+                },
+                {
+                  "timeline": {
+                    "cell": [
+                      11,
+                      7
+                    ]
+                  }
+                },
+                {
+                  "timeline": {
+                    "cell": [
+                      11,
+                      8
+                    ]
+                  }
+                }
+              ],
+              "text": {
+                "en": "<p>In iteration 1 the loads end in cycle 6: [1,4] executes in 7 and 8.</p>",
+                "es": "<p>En la iteración 1 las cargas acaban en el ciclo 6: [1,4] se ejecuta en el 7 y el 8.</p>",
+                "ca": "<p>A la iteració 1 les càrregues acaben al cicle 6: [1,4] s'executa al 7 i al 8.</p>"
+              }
+            },
+            {
+              "targets": [
+                {
+                  "timeline": {
+                    "cell": [
+                      11,
+                      8
+                    ]
+                  }
+                },
+                {
+                  "timeline": {
+                    "cell": [
+                      5,
+                      9
+                    ]
+                  }
+                },
+                {
+                  "timeline": {
+                    "cell": [
+                      12,
+                      10
+                    ]
+                  }
+                },
+                {
+                  "timeline": {
+                    "cell": [
+                      12,
+                      11
+                    ]
+                  }
+                }
+              ],
+              "text": {
+                "en": "<p>[1,5] needs two data: the tmp of [1,4], ready after cycle 8, and the sum of [0,5], ready after cycle 9. It waits for the <b>last</b> one: 10 and <b>11</b>.</p>",
+                "es": "<p>[1,5] necesita dos datos: el tmp de [1,4], listo tras el ciclo 8, y la sum de [0,5], lista tras el ciclo 9. Espera al <b>último</b>: 10 y <b>11</b>.</p>",
+                "ca": "<p>[1,5] necessita dues dades: el tmp de [1,4], a punt després del cicle 8, i la sum de [0,5], a punt després del cicle 9. Espera l'<b>última</b>: 10 i <b>11</b>.</p>"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "recap-start",
+        "type": "question",
+        "position": "right",
+        "wWidth": 440,
+        "title": {
+          "en": "Recap: when does it start?",
+          "es": "Repaso: ¿cuándo empieza?",
+          "ca": "Repàs: quan comença?"
+        },
+        "questionText": {
+          "en": "<p>An instruction needs the results of two instructions. The last <b class=\"stage\">E</b> of one is in cycle 5; that of the other, in cycle 7.</p><p><b>In which cycle is its first <b class=\"stage\">E</b>?</b></p>",
+          "es": "<p>Una instrucción necesita los resultados de dos instrucciones. La última <b class=\"stage\">E</b> de una está en el ciclo 5; la de la otra, en el ciclo 7.</p><p><b>¿En qué ciclo está su primera <b class=\"stage\">E</b>?</b></p>",
+          "ca": "<p>Una instrucció necessita els resultats de dues instruccions. L'última <b class=\"stage\">E</b> d'una és al cicle 5; la de l'altra, al cicle 7.</p><p><b>En quin cicle hi ha la seva primera <b class=\"stage\">E</b>?</b></p>"
+        },
+        "answerMode": "number",
+        "answers": [],
+        "numericValue": 8,
+        "tolerance": 0.01,
+        "numericUnit": {
+          "en": "cycle",
+          "es": "ciclo",
+          "ca": "cicle"
+        },
+        "numericCorrect": {
+          "en": "Yes: it waits for the last of its data, ready after cycle 7, and the bypass gives it the result in cycle 8, without waiting for the W.",
+          "es": "Sí: espera al último de sus datos, listo tras el ciclo 7, y el bypass le da el resultado en el ciclo 8, sin esperar a la W.",
+          "ca": "Sí: espera l'última de les seves dades, a punt després del cicle 7, i el bypass li dona el resultat al cicle 8, sense esperar la W."
+        },
+        "numericWrong": {
+          "en": "It waits for the <b>last</b> of its data. Does it wait for the W of that instruction?",
+          "es": "Espera al <b>último</b> de sus datos. ¿Espera a la W de esa instrucción?",
+          "ca": "Espera l'<b>última</b> de les seves dades. Espera la W d'aquesta instrucció?"
+        },
+        "help": {
+          "hint": {
+            "en": "Remember [1,5] of V1: it needed tmp and sum, and it started after the last of the two.",
+            "es": "Recuerda [1,5] de V1: necesitaba tmp y sum, y empezó después del último de los dos.",
+            "ca": "Recorda [1,5] de V1: necessitava tmp i sum, i va començar després de l'última de les dues."
+          }
+        },
+        "actions": [
+          "sidePanel:hide",
+          "selectProgram:V1",
+          "switchTo:timelineComponent",
+          "timeline:critical=off",
+          "timeline:details=off"
+        ],
+        "next": [
+          "recap-rename"
+        ]
+      },
+      {
+        "id": "recap-rename",
+        "type": "question",
+        "position": "right",
+        "wWidth": 460,
+        "title": {
+          "en": "Recap: which tmp?",
+          "es": "Repaso: ¿qué tmp?",
+          "ca": "Repàs: quin tmp?"
+        },
+        "questionText": {
+          "en": "<p>In Base, [0,2] <i>tmp = V[i]</i> and [0,4] <i>tmp = W[i]</i> both write tmp, and [1,2] writes it again in the next iteration.</p><p><b>Which tmp does [0,5] <i>sum = sum + tmp</i> use?</b></p>",
+          "es": "<p>En Base, [0,2] <i>tmp = V[i]</i> y [0,4] <i>tmp = W[i]</i> escriben tmp, y [1,2] lo vuelve a escribir en la iteración siguiente.</p><p><b>¿Qué tmp usa [0,5] <i>sum = sum + tmp</i>?</b></p>",
+          "ca": "<p>A Base, [0,2] <i>tmp = V[i]</i> i [0,4] <i>tmp = W[i]</i> escriuen tmp, i [1,2] el torna a escriure a la iteració següent.</p><p><b>Quin tmp fa servir [0,5] <i>sum = sum + tmp</i>?</b></p>"
+        },
+        "answerMode": "single",
+        "answers": [
+          {
+            "text": {
+              "en": "The one of [0,4]: the last instruction before it, in program order, that writes tmp",
+              "es": "El de [0,4]: la última instrucción anterior, en orden de programa, que escribe tmp",
+              "ca": "El de [0,4]: l'última instrucció anterior, en ordre de programa, que escriu tmp"
+            },
+            "isCorrect": true,
+            "explanation": {
+              "en": "Yes: when it is dispatched, <b><span style=\"color:#c62828\">register renaming</span></b> connects it with that result, whatever the order of execution.",
+              "es": "Sí: al despacharla, el <b><span style=\"color:#c62828\">renombrado de registros</span></b> la conecta con ese resultado, sea cual sea el orden de ejecución.",
+              "ca": "Sí: en despatxar-la, el <b><span style=\"color:#c62828\">reanomenament de registres</span></b> la connecta amb aquest resultat, sigui quin sigui l'ordre d'execució."
+            }
+          },
+          {
+            "text": {
+              "en": "The one written last in time: that of [1,2], whose W comes before",
+              "es": "El último escrito en el tiempo: el de [1,2], cuya W llega antes",
+              "ca": "L'últim escrit en el temps: el de [1,2], la W del qual arriba abans"
+            },
+            "isCorrect": false,
+            "explanation": {
+              "en": "No: [1,2] writes another copy of tmp. Remember the two values of tmp at the same time.",
+              "es": "No: [1,2] escribe otra copia de tmp. Recuerda los dos valores de tmp a la vez.",
+              "ca": "No: [1,2] escriu una altra còpia de tmp. Recorda els dos valors de tmp alhora."
+            }
+          },
+          {
+            "text": {
+              "en": "The one of [0,2], the first that writes tmp",
+              "es": "El de [0,2], la primera que escribe tmp",
+              "ca": "El de [0,2], la primera que escriu tmp"
+            },
+            "isCorrect": false,
+            "explanation": {
+              "en": "[0,3] uses that one. After [0,4], the name tmp refers to the result of [0,4].",
+              "es": "[0,3] usa ese. Después de [0,4], el nombre tmp se refiere al resultado de [0,4].",
+              "ca": "[0,3] fa servir aquest. Després de [0,4], el nom tmp es refereix al resultat de [0,4]."
+            }
+          },
+          {
+            "text": {
+              "en": "It waits until all of them have written tmp",
+              "es": "Espera a que todas hayan escrito tmp",
+              "ca": "Espera que totes hagin escrit tmp"
+            },
+            "isCorrect": false,
+            "explanation": {
+              "en": "No: it only waits for the result it needs.",
+              "es": "No: solo espera al resultado que necesita.",
+              "ca": "No: només espera el resultat que necessita."
+            }
+          }
+        ],
+        "help": {
+          "hint": {
+            "en": "Read the program in order: which instruction gave tmp its value just before [0,5]?",
+            "es": "Lee el programa en orden: ¿qué instrucción dio a tmp su valor justo antes de [0,5]?",
+            "ca": "Llegeix el programa en ordre: quina instrucció va donar a tmp el seu valor just abans de [0,5]?"
+          }
+        },
+        "actions": [
+          "sidePanel:hide",
+          "selectProgram:V1",
+          "switchTo:timelineComponent",
+          "timeline:critical=off",
+          "timeline:details=off"
+        ],
+        "next": [
+          "recap-order"
+        ]
+      },
+      {
+        "id": "recap-order",
+        "type": "question",
+        "position": "right",
+        "wWidth": 440,
+        "title": {
+          "en": "Recap: what goes in order?",
+          "es": "Repaso: ¿qué va en orden?",
+          "ca": "Repàs: què va en ordre?"
+        },
+        "questionText": {
+          "en": "<p><b>Which stages happen in program order?</b> Select <b>all</b> of them.</p>",
+          "es": "<p><b>¿Qué etapas ocurren en orden de programa?</b> Selecciona <b>todas</b>.</p>",
+          "ca": "<p><b>Quines etapes passen en ordre de programa?</b> Selecciona-les <b>totes</b>.</p>"
+        },
+        "answerMode": "multiple",
+        "answers": [
+          {
+            "text": {
+              "en": "<b class=\"stage\">D</b> Dispatch",
+              "es": "<b class=\"stage\">D</b> Dispatch (despacho)",
+              "ca": "<b class=\"stage\">D</b> Dispatch (despatx)"
+            },
+            "isCorrect": true,
+            "explanation": {
+              "en": "Yes: in program order, so that each instruction is connected with the instructions that produce its data.",
+              "es": "Sí: en orden de programa, para conectar cada instrucción con las instrucciones que producen sus datos.",
+              "ca": "Sí: en ordre de programa, per connectar cada instrucció amb les instruccions que produeixen les seves dades."
+            }
+          },
+          {
+            "text": {
+              "en": "<b class=\"stage\">E</b> Execute",
+              "es": "<b class=\"stage\">E</b> Execute (ejecución)",
+              "ca": "<b class=\"stage\">E</b> Execute (execució)"
+            },
+            "isCorrect": false,
+            "explanation": {
+              "en": "No: an instruction executes as soon as its data are ready, as the graph of the dependences allows.",
+              "es": "No: una instrucción se ejecuta en cuanto sus datos están listos, como permite el grafo de las dependencias.",
+              "ca": "No: una instrucció s'executa tan bon punt les seves dades són a punt, com permet el graf de les dependències."
+            }
+          },
+          {
+            "text": {
+              "en": "<b class=\"stage\">W</b> Write the result",
+              "es": "<b class=\"stage\">W</b> Write (escribe el resultado)",
+              "ca": "<b class=\"stage\">W</b> Write (escriu el resultat)"
+            },
+            "isCorrect": false,
+            "explanation": {
+              "en": "No: W comes right after the last E, so it is out of order, like E.",
+              "es": "No: W llega justo después de la última E, así que va fuera de orden, como E.",
+              "ca": "No: W arriba just després de l'última E, així que va fora d'ordre, com E."
+            }
+          },
+          {
+            "text": {
+              "en": "<b class=\"stage\">R</b> Retire",
+              "es": "<b class=\"stage\">R</b> Retire (retirada)",
+              "ca": "<b class=\"stage\">R</b> Retire (retirada)"
+            },
+            "isCorrect": true,
+            "explanation": {
+              "en": "Yes: the result becomes final in program order; the ROB keeps that order.",
+              "es": "Sí: el resultado es definitivo en orden de programa; el ROB mantiene ese orden.",
+              "ca": "Sí: el resultat és definitiu en ordre de programa; el ROB manté aquest ordre."
+            }
+          }
+        ],
+        "help": {
+          "hint": {
+            "en": "In the timeline, which letters never go back from one row to the next?",
+            "es": "En el timeline, ¿qué letras nunca retroceden de una fila a la siguiente?",
+            "ca": "Al timeline, quines lletres no retrocedeixen mai d'una fila a la següent?"
+          }
+        },
+        "actions": [
+          "sidePanel:hide",
+          "selectProgram:V1",
+          "switchTo:timelineComponent",
+          "timeline:critical=off",
+          "timeline:details=off"
+        ],
+        "next": [
+          "recap-3"
+        ]
+      },
+      {
+        "id": "recap-3",
+        "type": "step",
+        "style": "takeaway",
+        "position": "center",
+        "wWidth": 720,
+        "title": {
+          "en": "What you have learned",
+          "es": "Lo que has aprendido",
+          "ca": "El que has après"
+        },
+        "selfCheck": {
+          "prompt": {
+            "en": "<p>Before you read the conclusions of this part, <b>write your own</b>, in 2 to 4 sentences:</p><p>When does an instruction start executing? What happens in program order, and what does not?</p>",
+            "es": "<p>Antes de leer las conclusiones de esta parte, <b>escribe las tuyas</b>, en 2 a 4 frases:</p><p>¿Cuándo empieza a ejecutarse una instrucción? ¿Qué ocurre en orden de programa, y qué no?</p>",
+            "ca": "<p>Abans de llegir les conclusions d'aquesta part, <b>escriu les teves</b>, en 2 a 4 frases:</p><p>Quan comença a executar-se una instrucció? Què passa en ordre de programa, i què no?</p>"
+          },
+          "ideas": [
+            {
+              "en": "An instruction <b>waits for its data</b> (·): it starts after the last E of the last instruction it depends on.",
+              "es": "Una instrucción <b>espera a sus datos</b> (·): empieza después de la última E de la última instrucción de la que depende.",
+              "ca": "Una instrucció <b>espera les seves dades</b> (·): comença després de l'última E de l'última instrucció de la qual depèn."
+            },
+            {
+              "en": "The <b>bypass</b> gives it the result in the next cycle, without waiting for the W.",
+              "es": "El <b>bypass</b> le da el resultado en el ciclo siguiente, sin esperar a la W.",
+              "ca": "El <b>bypass</b> li dona el resultat al cicle següent, sense esperar la W."
+            },
+            {
+              "en": "<b>Register renaming</b>: each result has its own place; using a name again (tmp) is not a dependence.",
+              "es": "<b>Renombrado de registros</b>: cada resultado tiene su propio lugar; volver a usar un nombre (tmp) no es una dependencia.",
+              "ca": "<b>Reanomenament de registres</b>: cada resultat té el seu propi lloc; tornar a fer servir un nom (tmp) no és una dependència."
+            },
+            {
+              "en": "<b>Out-of-order execution</b>: an instruction can execute before older ones, as the graph of the dependences allows.",
+              "es": "<b>Ejecución fuera de orden</b>: una instrucción puede ejecutarse antes que otras más antiguas, como permite el grafo de las dependencias.",
+              "ca": "<b>Execució fora d'ordre</b>: una instrucció pot executar-se abans que altres de més antigues, com permet el graf de les dependències."
+            },
+            {
+              "en": "<b>Dispatch and retire in program order</b>: the waits to retire (-) delay no other instruction.",
+              "es": "<b>Despacho y retirada en orden de programa</b>: las esperas para retirarse (-) no retrasan a ninguna otra instrucción.",
+              "ca": "<b>Despatx i retirada en ordre de programa</b>: les esperes per retirar-se (-) no retarden cap altra instrucció."
+            }
+          ]
+        },
+        "description": {
+          "en": "<p class=\"card-key\">Now you can say, for any row of a timeline, when it starts and who it waits for: you did it for V1 without seeing its timeline.</p><p class=\"card-point\"><b>Data dependence</b>: an instruction starts after the last E of the last instruction it depends on.</p><p class=\"card-point\"><b>Bypass</b>: the result goes from the execution to the instruction that waits for it, without waiting for the W.</p><p class=\"card-point\"><b>Register renaming</b>: each result has its own place; reusing a name is not a dependence.</p><p class=\"card-point\"><b>Out of order inside, in order outside</b>: E follows the graph of the dependences; D and R follow the program, and the dashes (-) delay nobody.</p>",
+          "es": "<p class=\"card-key\">Ahora puedes decir, para cualquier fila de un timeline, cuándo empieza y a quién espera: lo has hecho para V1 sin ver su timeline.</p><p class=\"card-point\"><b>Dependencia de datos</b>: una instrucción empieza después de la última E de la última instrucción de la que depende.</p><p class=\"card-point\"><b>Bypass</b>: el resultado va de la ejecución a la instrucción que lo espera, sin esperar a la W.</p><p class=\"card-point\"><b>Renombrado de registros</b>: cada resultado tiene su propio lugar; reutilizar un nombre no es una dependencia.</p><p class=\"card-point\"><b>Fuera de orden por dentro, en orden por fuera</b>: E sigue el grafo de las dependencias; D y R siguen el programa, y los guiones (-) no retrasan a nadie.</p>",
+          "ca": "<p class=\"card-key\">Ara pots dir, per a qualsevol fila d'un timeline, quan comença i qui espera: ho has fet per a V1 sense veure'n el timeline.</p><p class=\"card-point\"><b>Dependència de dades</b>: una instrucció comença després de l'última E de l'última instrucció de la qual depèn.</p><p class=\"card-point\"><b>Bypass</b>: el resultat va de l'execució a la instrucció que l'espera, sense esperar la W.</p><p class=\"card-point\"><b>Reanomenament de registres</b>: cada resultat té el seu propi lloc; reutilitzar un nom no és una dependència.</p><p class=\"card-point\"><b>Fora d'ordre per dins, en ordre per fora</b>: E segueix el graf de les dependències; D i R segueixen el programa, i els guions (-) no retarden ningú.</p>"
+        },
+        "actions": [
+          "sidePanel:hide",
+          "selectProgram:V1",
+          "switchTo:timelineComponent",
+          "timeline:critical=off",
+          "timeline:details=off"
         ],
         "next": [
           "welcome"

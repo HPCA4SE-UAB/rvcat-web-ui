@@ -6,10 +6,15 @@
 import { actionList, parseAction } from '@/tutorialActions'
 import { PROCESSOR_DEFAULTS } from '@/resourceFields'
 
+// The options of the timeline that are only for their card (as the tutorial does when it changes of
+// card): the view Step by step, the letters shown, the brace and the rows of some iterations
+const CARD_ONLY = ['reveal', 'brace', 'cursor', 'iterations']
 export function cardState(steps, index, initialHidden = []) {
   const hidden = new Set(initialHidden)
   const st = { program: null, processor: null, overrides: {}, sidePanel: null, programView: null, sourceCode: null, processorPanel: null, N: null, rep: null, timeline: {} }
   for (const step of (steps ?? []).slice(0, Math.max(0, index))) {
+    for (const k of CARD_ONLY) delete st.timeline[k]
+    if (st.timeline.view === 'step') delete st.timeline.view
     for (const text of actionList(step.actions)) {
       const a = parseAction(text)
       if (!a) continue

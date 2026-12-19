@@ -35,7 +35,7 @@ export default {
   "Close the editor": { es: "Cerrar el editor", ca: "Tancar l'editor" },
   "Close the tutorial editor and go back to the simulator": { es: "Cerrar el editor de tutoriales y volver al simulador", ca: "Tancar l'editor de tutorials i tornar al simulador" },
   "Open the tutorial editor": { es: "Abrir el editor de tutoriales", ca: "Obrir l'editor de tutorials" },
-  "Author mode: the editors and the structure of the processor are shown. Click to leave it (open the page with ?author to enter it again).": { es: "Modo autor: se muestran los editores y la estructura del procesador. Haz clic para salir (abre la página con ?author para volver a entrar).", ca: "Mode autor: es mostren els editors i l'estructura del processador. Fes clic per sortir-ne (obre la pàgina amb ?author per tornar-hi a entrar)." },
+  "Author mode: the editors and the structure of the processor are shown. Click to leave author mode (open the page with ?author to enter it again).": { es: "Modo autor: se muestran los editores y la estructura del procesador. Haz clic para salir del modo autor (abre la página con ?author para volver a entrar).", ca: "Mode autor: es mostren els editors i l'estructura del processador. Fes clic per sortir del mode autor (obre la pàgina amb ?author per tornar-hi a entrar)." },
   "Author": { es: "Autor", ca: "Autor" },
   "Size of the text": { es: "Tamaño del texto", ca: "Mida del text" },
   "Smaller text": { es: "Texto más pequeño", ca: "Text més petit" },

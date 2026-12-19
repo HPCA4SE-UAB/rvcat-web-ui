@@ -173,8 +173,14 @@ Parts 2 and 3 of L4 and the older lessons do not follow all of them yet; part 1 
    band, in larger print), once at most. Points of a list are paragraphs of the same size as the rest,
    without bullets: `<p class="card-point"><b>(A)</b> …</p>`. A detail that only some students will ask
    about goes in `<p class="card-note">…</p>` (small and grey).
+   A symbol of the timeline in a text goes in a square, as in the timeline: `<span class="cell-sym">·</span>`;
+   the question the student must think about, `<b class="card-ask">what do they mean?</b>` (bold, a little larger).
 10. **Precise quantities.** Say "N = 500", not "500 elements" (of which vector?); "4 cycles per
    operation", not "4"; "11 instructions inside the loop", not "11 instructions".
+11. **No far pronouns.** When more than about 10 words separate a noun from the pronoun that refers to
+   it ("it", "they"; in Spanish and Catalan also "lo", "la", "el"), repeat the noun: "An instruction
+   changes the program state when…", not "…changes it when…". Keep the pronoun only when the space is
+   really scarce. The same holds for the help and the long tooltips of the UI.
 
 These rules are about each card. The order of the cards comes from the strategy of the lesson
 ([strategy.md](strategy.md)), and above all from its fourth question: how does the student become aware

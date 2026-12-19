@@ -345,7 +345,7 @@ onUnmounted(() => {
         </div>
         <div class="header-tools">
           <span v-if="authorMode" class="author-badge" id="author-badge"
-                :title="t('Author mode: the editors and the structure of the processor are shown. Click to leave it (open the page with ?author to enter it again).')"
+                :title="t('Author mode: the editors and the structure of the processor are shown. Click to leave author mode (open the page with ?author to enter it again).')"
                 @click="authorMode = false">✎ {{ t('Author') }} ✕</span>
           <span class="text-size" :title="t('Size of the text')">
             <button class="text-size-button" id="text-smaller" :disabled="!canShrink()" @click="changeTextScale(-1)"

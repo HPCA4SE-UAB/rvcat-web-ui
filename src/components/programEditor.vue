@@ -768,7 +768,7 @@ function snapshotProgram() {
                   <input type="text" v-model="inst.text" class="table-input" @change="applyText(index)"
                          :class="{ conditional: blockDepth[index] > 0, 'with-labels': flow }"
                          :style="blockDepth[index] ? { paddingLeft: `${0.4 + 1.6 * blockDepth[index]}em` } : null"
-                         :title="t('Text of the instruction, e.g. sum = sum + tmp, tmp = V[i+1], V[N-1-i] = x, x[0:3] = y[0:3] * z[0:3]. When it changes, the fields deduced from it are filled in (help: Instruction text)')" />
+                         :title="t('Text of the instruction, e.g. sum = sum + tmp, tmp = V[i+1], V[N-1-i] = x, x[0:3] = y[0:3] * z[0:3]. When the text changes, the fields deduced from the text are filled in (help: Instruction text)')" />
                 </td>
 
                 <td>
@@ -839,7 +839,7 @@ function snapshotProgram() {
                          :title="t('Memory stride s: the access advances lanes × s elements per iteration (negative: backwards from the end of the array; 0: the same elements in every iteration or, in an executable program, elements that depend on the data). Usually lanes × s = S.')" />
                   <input v-else-if="flow && closesLoop(index)" type="number" step="1" min="0" v-model.number="inst.stride"
                          class="table-input branch-field" :id="`branch-operations-${index}`"
-                         :title="t('S: algorithmic operations counted each time this branch is executed (usually 1 in an inner loop, U if it is unrolled U times, and 0 in an outer loop)')" />
+                         :title="t('S: algorithmic operations counted each time this branch is executed (usually 1 in an inner loop, U if the loop is unrolled U times, and 0 in an outer loop)')" />
                   <span v-else-if="flow" class="table-input readonly">–</span>
                   <input v-else-if="inst.type === 'BRANCH'" type="number" step="0.05" min="0" max="1" v-model.number="inst.prob"
                          class="table-input branch-field" :id="`branch-prob-${index}`"

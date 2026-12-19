@@ -14,6 +14,10 @@ describe('size and place of the cards', () => {
     expect(chooseFit([o(1.25, 600, 0), o(1.125, 450, 0), o(1, 300, 0)], 500).zoom).toBe(1.125)
     expect(chooseFit([o(1.25, 400, 9000), o(1.125, 350, 5000), o(1, 300, 0)], 500).zoom).toBe(1)
     expect(chooseFit([o(1.25, 900, 0), o(1, 800, 0)], 500).zoom).toBe(1)
+
+    // (a row of buttons in two lines: a smaller print, unless all of them do it)
+    expect(chooseFit([{ ...o(1.25, 400, 0), wraps: true }, o(1.125, 350, 0), o(1, 300, 0)], 500).zoom).toBe(1.125)
+    expect(chooseFit([{ ...o(1.25, 400, 0), wraps: true }, { ...o(1, 300, 0), wraps: true }], 500).zoom).toBe(1.25)
   })
   it('the limit of the width follows the window (the free width), the print and the size of the text', () => {
     expect(widthLimit(1, 1242)).toBe(900)

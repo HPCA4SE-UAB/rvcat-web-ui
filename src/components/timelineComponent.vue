@@ -68,7 +68,10 @@
   // "timeline:bare=on" of a lesson: only the timeline, without the minimap and the panel of details.
   // No cell can be pinned: it is a picture to look at, not a timeline to navigate
   const bare = computed(() => !!simState.lesson && !!simState.timelineLesson?.bare)
-  const lessonFill = computed(() => !!simState.lesson && !!simState.timelineLesson?.fill)   // "timeline:fill=on"
+  // "timeline:iterations=N" of a card: only the rows of the first N iterations (and a row ⋮ under
+  // them), as large as the panel allows, and as many cycles as fit in its width
+  const lessonIters = () => (simState.lesson && !isCompact() ? Number(simState.timelineLesson?.iterations) || null : null)
+  const lessonFill = computed(() => !!simState.lesson && (!!simState.timelineLesson?.fill || !!lessonIters()))   // "timeline:fill=on"
   const minimapW = () => bare.value ? 0 : MINIMAP_W
   const detailsOpen = ref(true)
   try { detailsOpen.value = localStorage.getItem(DETAILS_KEY) !== 'false' } catch { /* default */ }
@@ -128,6 +131,11 @@
   function fillScale(h) {
     const lesson = simState.lesson ? simState.timelineLesson : null
     const wrapper = document.getElementById('canvas-container')
+    const iters = lessonIters()
+    if (iters && wrapper?.clientWidth && timeline.value) {   // (the rows of the iterations, the header and ⋮: 85 % of the height)
+      const rows = (timeline.value.instructions ?? []).filter(i => i[0] < iters).length + 2
+      return Math.max(0.65, Math.min(2, (h * 0.85) / (rows * 20)))
+    }
     if (!lesson?.fill || !lesson.cycles || isCompact() || !wrapper?.clientWidth || !timeline.value) return null
     const rows = (timeline.value.instructions ?? []).filter(i => i[2] < lesson.cycles).length + 1
     const label = 14 * 0.62 * (TEXT_CHARS + 2) + 8
@@ -177,7 +185,17 @@
     // the whole timeline: the window moves along it (it follows the rows)
     timelineOptions.cycles = Math.min(maxCycles(), Math.max(10, fitting, timeline.value?.cycles ?? 0))
   }
-  function onResizeFit()   { if (timelineOptions.autoFitCycles) fitCycles() }
+  function onResizeFit()   { if (lessonIters()) fitIterationCycles(); else if (timelineOptions.autoFitCycles) fitCycles() }
+  // "timeline:iterations=N": the cycles that fill the width with the size of its cells (at least those of cycles=)
+  function fitIterationCycles() {
+    const wrapper = document.getElementById('canvas-container')
+    if (!wrapper?.clientWidth) return
+    const g = timelineGeometry()
+    const fitting = Math.floor((wrapper.clientWidth - minimapW() - 2 * 10 - g.labelW) / g.cellW)
+    const lesson = simState.timelineLesson ?? {}
+    timelineOptions.canvasOffsetX = 0
+    timelineOptions.cycles = Math.min(maxCycles(), Math.max(10, Number(lesson.cycles) || 0, fitting))
+  }
   // Compact view: the width of a cell (1 to 5 px) such that the rows that fit in the height of the
   // window fit also in its width: each row shown starts some cycles after the one above (the slope)
   // and lasts some cycles (a long one: the 75th percentile)
@@ -228,9 +246,10 @@
     }
     const all = timeline.value?.cycles ?? timelineOptions.cycles
     timelineOptions.autoFitCycles = !lesson.cycles
-    if (lesson.cycles) timelineOptions.cycles = Math.min(lesson.cycles, all || lesson.cycles, maxCycles())
+    if (lessonIters()) fitIterationCycles()
+    else if (lesson.cycles) timelineOptions.cycles = Math.min(lesson.cycles, all || lesson.cycles, maxCycles())
     else fitCycles()
-    const fill = String(lesson.fill ? `fill ${!!lesson.bare}` : false)
+    const fill = String(lesson.fill || lessonIters() ? `fill ${!!lesson.bare} ${lessonIters()}` : false)
     if (timeline.value && timelineCanvas.value && fill !== filled) { filled = fill; nextTick(() => scheduleDraw(timelineOptions.cycles, timelineOptions.cycles)) }
     nextTick(() => present())
   }
@@ -655,6 +674,7 @@
   // The rows of instructions drawn, in order (the compact view shows only some instructions of the
   // program), and the position of each row among them (-1: not drawn)
   let shownRows = []                 // (-1: a band of the ROB, critical path only: see gapBands)
+  let moreRowsBelow = false          // "timeline:iterations=N": rows not shown under them (a row ⋮)
   let slotOfRow = []
   let criticalLinksOfRow = null       // critical path only: the link into each row (see criticalLinks)
   let gapBands = new Map()            // critical path only: slot -> instructions between two rows (ROB)
@@ -816,10 +836,12 @@
     const cursor = cursorOf(), slot = cursor ? slotOfRow[cursor.row] : -1
     const extra = (size) => Math.round(size * (CURSOR_SCALE - 1))
     scrollX = Math.max(0, Math.min(scrollX, worldW + (cursor ? extra(cellW) : 0) - w))
-    view.gap = 0
     view.scrollX = scrollX
     const inX = cursor && cursor.col >= 0 && cursor.col * cellW >= scrollX - 1 && (cursor.col + 1) * cellW <= scrollX + w - view.leftW
     const inY = slot >= scrollRow.value && (slot - scrollRow.value + 1) * cellH <= h - view.topH
+    // (the cursor in the first column: that column is wider by the extra width of the band of the
+    // cursor, so the cells after the first cycle do not move when the cursor goes from one to the other)
+    view.gap = cursor && cursor.col < 0 && slot >= 0 ? extra(cellW) : 0
     view.sel = cursor && inY ? { slot, ey: extra(cellH), col: inX ? cursor.col : -1, ex: inX ? extra(cellW) : 0 } : null
     for (const [target, source] of [[canvas, worldCanvas], [overlay, worldOverlay]]) {
       if (target.width !== w || target.height !== h) {
@@ -860,7 +882,7 @@
         c.lineWidth = 2
         c.beginPath()
         c.moveTo(0, topH); c.lineTo(w, topH)
-        c.moveTo(leftW, 0); c.lineTo(leftW, h)
+        c.moveTo(leftW + gap, 0); c.lineTo(leftW + gap, h)
         c.stroke()
       }
       if (target === overlay) { drawLabelFocus(c); drawHint(c) }
@@ -1044,7 +1066,7 @@
     c.font = `bold ${fontSize}px monospace`
     c.textBaseline = 'top'
     // (as wide as the first column: the timeline does not move; a long text is cut with …)
-    const w = labelW
+    const w = labelW + (view.gap ?? 0)
     let shown = text
     while (shown.length > 1 && c.measureText(shown).width > w - 8) shown = shown.slice(0, -2) + '…'
     c.fillStyle = '#fff3c4'
@@ -1490,8 +1512,10 @@
         shownRows.push(r)
       }
     } else {
+      const iters = criticalOnlyView() ? null : lessonIters()
       for (let r = 0; r < totalInstr; r++)
-        if (!shownSet || shownSet.has(instructions[r][1])) { slotOfRow[r] = shownRows.length; shownRows.push(r) }
+        if ((!shownSet || shownSet.has(instructions[r][1])) && !(iters && instructions[r][0] >= iters)) { slotOfRow[r] = shownRows.length; shownRows.push(r) }
+      moreRowsBelow = !!iters && instructions.slice(0, totalInstr).some(i => i[0] >= iters)
     }
 
     // Compact view: the width of the cells for these rows (a new width changes the cycles that fit)
@@ -1526,7 +1550,7 @@
     const maxRows = Math.floor((MAX_WORLD_AREA / canvasWidth - padY * 2) / cellH) - resourceRowCount - 1
     if (shownRows.length > maxRows)
       for (const r of shownRows.splice(Math.max(0, maxRows))) slotOfRow[r] = -1
-    const canvasHeight = Math.ceil(padY*2 + (shownRows.length+resourceRowCount+1)*cellH)
+    const canvasHeight = Math.ceil(padY*2 + (shownRows.length+resourceRowCount+1+(moreRowsBelow ? 1 : 0))*cellH)
     // (a new size allocates new memory for the canvas: only when it changes; they are cleared below)
     for (const canvas of [worldCanvas, worldOverlay]) {
       if (canvas.width  !== canvasWidth)  canvas.width  = canvasWidth
@@ -1688,7 +1712,7 @@
         const fill = resource.bufferType === 'fill'
         return { title: `${fill ? 'Fill buffer' : 'Write buffer'} ${resource.bufferIndex}`,
                  explain: fill
-                   ? t('A fill buffer holds a missing block from its request to MM until every instruction waiting for it has received its data. The misses to the same block share it.')
+                   ? t('A fill buffer holds a missing block from its request to MM until every instruction waiting for it has received its data. The misses to the same block share the fill buffer.')
                    : t('A write buffer holds an evicted dirty block until it is written into MM.'),
                  stats: [t('busy {p}', { p: pctOf(countCycles(c => !!entry(c)?.valid)) }),
                          t(fill ? '{n} fills' : '{n} dirty blocks written', { n: blocksIn(c => (entry(c)?.valid ? entry(c).address : null)) })] }
@@ -2192,7 +2216,19 @@
     }
     if (criticalOnlyView() && criticalLinksOfRow) drawCriticalLinks(ctx)
     if (prefetchInfo) drawPrefetchLinks(ctx)
+    if (moreRowsBelow) drawMoreRows(ctx)
     drawSelectedCell()
+  }
+  // "timeline:iterations=N": under the rows shown, a row ⋮ (the timeline goes on)
+  function drawMoreRows(ctx) {
+    const y = padY + (shownRows.length + resourceRowCount + 1) * cellH
+    ctx.save()
+    ctx.fillStyle = '#555'
+    ctx.font = `bold ${Math.round(fontSize * 1.3)}px sans-serif`
+    ctx.textAlign = 'center'
+    ctx.textBaseline = 'middle'
+    for (const x of [padX + labelW / 2, padX + labelW + 3.5 * cellW, padX + labelW + 10.5 * cellW]) ctx.fillText('⋮', x, y + cellH / 2)
+    ctx.restore()
   }
 
   // ---- PREFETCH (compact view) ----
@@ -2336,13 +2372,14 @@
   }
   // the link of a row of the critical path with the instruction that held it back, explained
   function criticalLinkText(row) {
-    const link = criticalOnlyView() ? criticalLinksOfRow?.get(row) : null
+    const link = criticalOnlyView() && timelineOptions.critical ? criticalLinksOfRow?.get(row) : null
     return link ? linkText(link) : ''
   }
   // The other views (V2): a cell of the critical path reached from another instruction (the one
   // that held it back): its link (null: it follows its own instruction, or it is not critical)
   function causeOfCell(cell) {
-    if (criticalOnlyView() || !cell || cell.cellType || cell.colIdx < 0 || !cell.critical) return null
+    // (only when the critical path is drawn: a lesson that has not presented it does not name it)
+    if (criticalOnlyView() || !timelineOptions.critical || !cell || cell.cellType || cell.colIdx < 0 || !cell.critical) return null
     return visibleCriticalPath?.linkAt?.get(`${cell.rowIdx}:${cell.colIdx}`) ?? null
   }
   function linkText(link) {
@@ -2905,7 +2942,7 @@
                                                    .filter(i => i !== undefined))]
 
   // The rectangles of the window that the guide of a card lights (src/guideTargets.js)
-  function guideRects({ row, rows: range, cycle, critical, ports }) {
+  function guideRects({ row, rows: range, cycle, critical, ports, cell }) {
     const canvas = timelineCanvas.value?.getBoundingClientRect()
     if (!canvas) return []
     const onScreen = (c) => {
@@ -2919,6 +2956,7 @@
       const r = unionRect(cells(() => true))
       return r ? [{ x: canvas.left, y: canvas.top, w: r.x + r.w - canvas.left, h: view.topH }] : []
     }
+    if (cell) return cells(c => c.rowIdx === cell[0] && c.colIdx === cell[1]).slice(0, 1)     // one cell: [row, cycle]
     if (row !== undefined) return [unionRect(cells(c => c.rowIdx === row))].filter(Boolean)
     if (range) {                           // several rows together (with the brace under them)
       const r = unionRect(cells(c => c.rowIdx >= range[0] && c.rowIdx <= range[1]))
@@ -3345,7 +3383,8 @@
         const k = execCycleOf(cell)
         const mem = k === 1 && kind === 'load' ? memoryInfo(cell.rowIdx) : null
         return k === 1
-          ? t('Starts executing in P{p}', { p: cell.port }) + (lat ? ` · ${t('latency {l}', { l: lat })}` : '') +
+          // (the port is named when the timeline shows the ports: a lesson that hides them has not presented them)
+          ? (timelineOptions.showPorts ? t('Starts executing in P{p}', { p: cell.port }) : t('Starts executing')) + (lat ? ` · ${t('latency {l}', { l: lat })}` : '') +
             (mem ? ` · ${memoryText(mem, cell.colIdx, cell.rowIdx)}` : '')
           : t('Executes: cycle {k} of {l}', { k, l: lat ?? '?' })
       }
@@ -3369,14 +3408,16 @@
         (isCopy(cell) ? ' ' + t('It is a copy of a register, and the renaming does it now: {text} gives {x} the register that holds {y}. It takes no port and has no latency, and the instructions that read {x} wait for the one that computes {y}.', copyText(cell)) : '') +
         (sb ? ' ' + t('A STORE also takes an entry of the store buffer: if it is full, the dispatch waits.') : '')
       case 'E': return execCycleOf(cell) === 1
-        ? t('It starts to execute in port P{p}: its operands are ready and the port is free. It takes {l} cycle(s) (latency).', { p: cell.port, l: instrAt(cell.instrIdx)?.latency ?? '?' }) +
+        ? (timelineOptions.showPorts
+            ? t('It starts to execute in port P{p}: its operands are ready and the port is free. It takes {l} cycle(s) (latency).', { p: cell.port, l: instrAt(cell.instrIdx)?.latency ?? '?' })
+            : t('It starts to execute: its operands are ready. It takes {l} cycle(s) (latency).', { l: instrAt(cell.instrIdx)?.latency ?? '?' })) +
           (kind === 'load' && cacheEnabled.value ? ' ' + t('A LOAD accesses the cache: if its block is there (a hit), it has its data at the end of its latency; if not (a miss), after its latency it waits for the block (f b m c).') : '') +
           (kind === 'store' ? ' ' + t('A STORE computes its address: it does not access the cache until it retires.') : '')
         : t('It is executing: cycle {k} of {l} of its latency.', { k: execCycleOf(cell), l: instrAt(cell.instrIdx)?.latency ?? '?' })
       case 'W':
         if (kind === 'prefetch') return t('The PREFETCH is done: it has no result, and no instruction waits for it nor for its block. If its block is in the cache (HIT) or already coming (2ary MISS), it does nothing more; if not (MISS), its block has been requested to the main memory with a fill buffer, and it will be placed in a line of the cache.')
         if (kind === 'store') return sb
-          ? t('The STORE writes its address and its data into its entry of the store buffer. It has no result: it writes nothing into the ROB or the registers, and no instruction waits for it. The cache is written after it retires.')
+          ? t('The STORE writes its address and its data into its entry of the store buffer. It has no result: it writes nothing into the ROB or the registers, and no instruction waits for it. The cache is written after the STORE retires.')
           : t('The STORE has its address and its data. It has no result: it writes nothing into the ROB or the registers, and no instruction waits for it.')
         if (kind === 'branch') return isMispredicted(cell.rowIdx)
           ? (simState.simulationSettings?.speculation === 'wrong-path'
@@ -3397,7 +3438,7 @@
         (kind === 'store' ? ' ' + t('In RVCAT a STORE waits for its address and its data before it executes. A real processor handles them separately (STA and STD): it computes the address as soon as its operands are ready, and the data can arrive later.') : '')
       case '*': return d?.reason === 'issue-bandwidth'
         ? t('Its operands are ready, but the issue width is full in this cycle.')
-        : t('Its operands are ready, but every port that can execute it is busy in this cycle: the older instructions have priority (in orange, the ones that use them).')
+        : t('Its operands are ready, but every port that can execute it is busy in this cycle: the older instructions have priority (in orange, the ones that use those ports).')
       case '!': case '2': case ':': case '@': return memoryWaitExplain(cell, kind)
       default: return formatProcessingTooltip(cell)
     }
@@ -3409,9 +3450,9 @@
         : t('The miss cannot request its block yet: it waits to be admitted. A miss is admitted when there are a free fill buffer and a free line of the cache (if the line holds a dirty block, a free write buffer too), first the LOADs, by age; then the stores of the store buffer (they have retired), by age; the software prefetches last. A real processor keeps these LOADs in its load queue and issues them again; RVCAT simplifies it with a queue ordered by age. The LOAD waits (it keeps its entries of the ROB and of the load queue, and the dispatch goes on).')
       case 'b': return t('Cache miss: it has its fill buffer (and the line of the cache where its block will be placed), and its request waits for the bus of MM (b): the requests use the bus one after another, {n} cycles each (memory issue time). If the line held a dirty block, that block is written into MM first. Then its block comes from memory (m).',
                          { n: simState.simulatedProcess?.mIssueTime ?? '?' })
-      case 's': return t('Secondary miss (s): its block is not in the cache, but another miss to the same block has already requested it, and it shares its fill buffer. It waits with that miss (f) until the block gets a fill buffer, shows s in that cycle (or at once, if it already has it), and then m while the block comes from memory.')
+      case 's': return t('Secondary miss (s): its block is not in the cache, but another miss to the same block has already requested the block, and the two misses share the fill buffer of that other miss. It waits with that miss (f) until the block gets a fill buffer, shows s in that cycle (or at once, if the block already has one), and then m while the block comes from memory.')
       case 'm': return t('Its block comes from the main memory (m): it has a fill buffer, and it waits until the block arrives.')
-      case 'c': return t('Its block has arrived, but the return throughput of the cache limits how many waiting LOAD instructions receive their data per cycle (c): it waits its turn, by age.')
+      case 'c': return t('Its block has arrived, but the return throughput of the cache limits how many waiting LOAD instructions receive their data per cycle (c): this LOAD waits its turn, by age.')
       default: return formatProcessingTooltip(cell)
     }
   }
@@ -3571,6 +3612,14 @@
     focusedCell = null
     clearFocus()
   }
+  // a card of a lesson pins a cell (timeline:pin=ROW,CYCLE), now or when the timeline is drawn
+  watch(() => simState.timelinePinRequest, (req) => {
+    if (!req) return
+    simState.timelinePinRequest = null
+    if (req.off) { if (pinned.value) { releasePin(); present() } return }
+    pendingFocus = { rowIdx: req.row, colIdx: req.col }
+    if (timeline.value && interactiveCells.length) applyPendingFocus()
+  })
   // the button "type" of the Program panel releases the cell that showed the perf view
   watch(() => simState.timelineReleaseNonce, () => { if (pinned.value) { releasePin(); present() } else clearFocus() })
   // after the timeline is drawn again (other options, zoom): the pinned cell is found again
@@ -4137,10 +4186,12 @@
     const lines = [
       ident([{ text: `${instrId(cell.rowIdx)} `, kind: 'id' },
              { text: cell.instructionText || t('Instruction description unavailable'), kind: 'instr' }]),
-      [{ text: t('Port: {p}', { p: port }), kind: 'perf' }],
+      // (the port and the memory address, when the timeline shows the ports and the memory:
+      // a lesson that hides them has not presented them)
+      ...(timelineOptions.showPorts ? [[{ text: t('Port: {p}', { p: port }), kind: 'perf' }]] : []),
       [{ text: lat === 1 ? t('Latency: 1 cycle') : t('Latency: {l} cycles', { l: lat }), kind: 'perf' }],
     ]
-    if (cell.memoryOperation && Number.isFinite(cell.addr) && cell.addr >= 0)
+    if (timelineOptions.showCache && cell.memoryOperation && Number.isFinite(cell.addr) && cell.addr >= 0)
       lines.push([{ text: `${cell.memoryOperation === 'Store to' ? 'STORE' : cell.memoryOperation === 'Prefetch of' ? 'PREFETCH' : 'LOAD'} MEMORY address: ${cell.addr}`, kind: 'mem' }])
     if (cell.wrongPath || cell.mispredicted)
       lines.push([{ text: cell.wrongPath ? t('wrong path (squashed)') : t('mispredicted branch'), kind: 'note' }])

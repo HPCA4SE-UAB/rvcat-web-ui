@@ -510,11 +510,11 @@
             {{ t('Record my use of the lesson, to help to improve it (voluntary).') }}</label>
           <label class="lesson-check" :class="{ off: !logImprove }"><input type="checkbox" id="lesson-log-research" v-model="logResearch" :disabled="!logImprove">
             {{ t('I also agree that the record is used, anonymously, for research in teaching.') }}</label>
-          <p v-if="logImprove" class="lesson-note" id="lesson-comment-note">💬 {{ t('During the lesson you can add comments for your teacher, on the use of the simulator or on the contents of the lesson, with the button 💬 Comment of the bar of the lesson: they are kept in the record, and you send them with it at the end.') }}</p>
+          <p v-if="logImprove" class="lesson-note" id="lesson-comment-note">💬 {{ t('During the lesson you can add comments for your teacher, on the use of the simulator or on the contents of the lesson, with the button 💬 Comment of the bar of the lesson: the comments are kept in the record, and you send them with the record at the end.') }}</p>
           <details class="lesson-note">
             <summary>{{ t('What is recorded?') }}</summary>
             <p>{{ t('The cards you see and how long, your answers and the help you use, the simulations, the buttons and controls you use, the conclusions you write and how you compare them with the ones of the lesson, the comments you add, and, in summary, where the pointer rests and where you click. Not recorded: the position of the pointer, your name, or any other text you write.') }}</p>
-            <p>{{ t('During the lesson you can add comments for your teacher, on the use of the simulator or on the contents of the lesson, with the button 💬 Comment of the bar of the lesson: they are kept in the record, and you send them with it at the end.') }}</p>
+            <p>{{ t('During the lesson you can add comments for your teacher, on the use of the simulator or on the contents of the lesson, with the button 💬 Comment of the bar of the lesson: the comments are kept in the record, and you send them with the record at the end.') }}</p>
             <p>{{ t('Nothing leaves your computer by itself: at the end you download a file, with an identifier of your choice, and you decide whether to send it to your teacher. You can see your summary and the contents of the file before.') }}</p>
           </details>
         </div>
@@ -543,7 +543,7 @@
     <div v-if="showCommentHint" class="lesson-overlay" id="lesson-comment-hint" @click.self="showCommentHint = false">
       <div class="lesson-dialog">
         <h4>💬 {{ t('Comments for your teacher') }}</h4>
-        <p>{{ t('During the lesson you can add comments for your teacher, on the use of the simulator or on the contents of the lesson, with the button 💬 Comment of the bar of the lesson: they are kept in the record, and you send them with it at the end.') }}</p>
+        <p>{{ t('During the lesson you can add comments for your teacher, on the use of the simulator or on the contents of the lesson, with the button 💬 Comment of the bar of the lesson: the comments are kept in the record, and you send them with the record at the end.') }}</p>
         <div class="lesson-actions"><button class="blue-button" id="lesson-comment-hint-ok" @click="showCommentHint = false">{{ t('Understood') }}</button></div>
       </div>
     </div>

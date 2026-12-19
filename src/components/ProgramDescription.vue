@@ -27,7 +27,7 @@
   <div class="program-description" id="program-description">
     <div class="desc-header">
       <button class="desc-toggle" id="program-description-toggle" @click="options.open = !options.open"
-              :title="t('Show/hide the source code (e.g. C) of the loop from which the program was generated. It is saved with the program and shown in the header of the Program panel')">
+              :title="t('Show/hide the source code (e.g. C) of the loop from which the program was generated. The source code is saved with the program and shown in the header of the Program panel')">
         {{ options.open ? '▾' : '▸' }} Source code
       </button>
       <span v-if="!options.open" class="desc-summary">

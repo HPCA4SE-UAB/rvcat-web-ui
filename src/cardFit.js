@@ -47,6 +47,8 @@ export function cardWidth(needs, width, zoom, maxWidth, shrink = false, scale = 
 // The first option (from the largest print) that is not too tall, that fits in the window in all its cases
 // ("tallest" <= "room"), and that covers no more than the normal size
 export function chooseFit(options, maxHeight, room = Infinity) {
+  // (a row of buttons in two lines, e.g. with a large print: only if every option does it)
+  if (options.some(o => !o.wraps)) options = options.filter(o => !o.wraps)
   const tallest = (o) => o.tallest ?? o.height
   const normal = options.filter(o => o.zoom === 1), inWindow = normal.filter(o => tallest(o) <= room)
   // the normal print: the width that covers the least; if none fits in the window, the lowest one
@@ -92,6 +94,14 @@ export function canvasObstacles(canvas, cell = 24) {
 const BLOCKS = 'p, li, .answer-text, .question-text, .step-description, .answer-feedback, .help-text, .task-comment'
 const ROWS = '.card-choices, .tutorial-actions, .question-actions'     // buttons, better in one line
 const WIDE_CONTENT = 'svg, table, pre, img, ol, input'
+
+// A row of buttons that does not fit in one line: one of them is below another one
+export function rowsWrap(el) {
+  return [...el.querySelectorAll(ROWS)].some(row => {
+    const r = [...row.children].filter(c => c.getClientRects().length).map(c => c.getBoundingClientRect())
+    return r.some(a => r.some(b => b.top >= a.bottom - 1))
+  })
+}
 
 export function setCardSize(el, width, zoom) {
   el.style.width = width ? `${width}px` : ''
@@ -156,7 +166,7 @@ export function cardOptions(el, { width, maxWidth, widen = true, scale = 1, case
       setCardSize(el, w, zoom)
       const r = el.getBoundingClientRect(), grown = cases.map(c => withCase(c, height))
       const tallest = Math.max(r.height, ...grown)
-      options.push({ zoom, width: w, height: r.height, tallest, ...place(r.width, Math.max(r.height, grown[0] ?? 0), tallest) })
+      options.push({ zoom, width: w, height: r.height, tallest, wraps: rowsWrap(el), ...place(r.width, Math.max(r.height, grown[0] ?? 0), tallest) })
     }
   }
   el.style.maxHeight = maxHeight

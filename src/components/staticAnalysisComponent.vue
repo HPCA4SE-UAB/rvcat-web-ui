@@ -376,7 +376,7 @@
 
     <div v-if="performanceData.LatencyRange || performanceData.Branches" class="branch-analysis" id="branch-analysis">
       <div v-if="ofLoop && performanceData.LatencyRange" id="paths-range"
-           :title="t('Each instruction and each chain of dependences counts with the fraction of the iterations that execute it. The range gives the bounds of the iterations of each path')">
+           :title="t('Each instruction and each chain of dependences counts with the fraction of the iterations that execute that instruction or chain. The range gives the bounds of the iterations of each path')">
         {{ t('The iterations follow different paths: latency bound from {a} to {b}, throughput bound from {c} to {d}',
              { a: performanceData.LatencyRange.min.toFixed(2), b: performanceData.LatencyRange.max.toFixed(2),
                c: performanceData.ThroughputRange.min.toFixed(2), d: performanceData.ThroughputRange.max.toFixed(2) }) }}.
@@ -392,7 +392,7 @@
         ({{ t('with the conditional blocks {a}, without them {b}', { a: performanceData.ThroughputRange.with_blocks.toFixed(2), b: performanceData.ThroughputRange.without_blocks.toFixed(2) }) }}).
       </div>
       <div id="mispredict-cost"
-           :title="t('After a misprediction, the instructions that follow the branch are not useful from its dispatch until it resolves (estimated with the dependence chain that computes its condition in the iteration) and during the branch penalty. Cost per iteration = Σ mispredictions × (resolution + penalty). It is an approximation: part of the resolution time can overlap with useful work')">
+           :title="t('After a misprediction, the instructions that follow the branch are not useful from the dispatch of the branch until the branch resolves (estimated with the dependence chain that computes its condition in the iteration) and during the branch penalty. Cost per iteration = Σ mispredictions × (resolution + penalty). It is an approximation: part of the resolution time can overlap with useful work')">
         {{ t('Mispredictions') }}: <strong>{{ performanceData.MispredictionsPerIter.toFixed(3) }}</strong>/iter
         <span v-for="b in performanceData.Branches" :key="b.index" class="branch-info">
           ({{ t('branch {i}', { i: b.index }) }}: p={{ ofLoop ? b.prob.toFixed(2) : b.prob }}, {{ b.estimated ? t('2-bit predictor') : t('mispredicted') }} {{ b.mispredict.toFixed(3) }};

@@ -864,7 +864,7 @@
                 <option value="greedy">greedy</option>
               </select>
             </label>
-            <label class="sim-setting" :title="t('What the processor does after a mispredicted conditional branch: stall = dispatch stops until the branch resolves, plus the branch penalty of the processor; wrong path = it keeps dispatching and executing the wrong path until the branch resolves (or the ROB is full), then squashes it: its cache accesses act as prefetches or pollute the cache')">
+            <label class="sim-setting" :title="t('What the processor does after a mispredicted conditional branch: stall = dispatch stops until the branch resolves, plus the branch penalty of the processor; wrong path = the processor keeps dispatching and executing the wrong path until the branch resolves (or the ROB is full), then squashes the wrong path: the cache accesses of the wrong path act as prefetches or pollute the cache')">
               Mispredictions:
               <select v-model="settings.speculation" id="simulation-speculation" :disabled="!!fixedOption('speculation')">
                 <option value="stall">stall</option>
@@ -938,7 +938,7 @@
           <div class="simulation-inline-item stat-branch" id="mispredicted-branches-item">
             <label>{{ t('Mispredicted branches:') }}</label>
             <span id="mispredicted-branches-output"
-                  :title="t('Mispredicted branches: the conditional branches inside the loop, and the final branch when it leaves the loop (once at the end of each repetition)')">
+                  :title="t('Mispredicted branches: the conditional branches inside the loop, and the final branch when the execution leaves the loop (once at the end of each repetition)')">
               {{ simState.executionResults.branch.mispredictions.toLocaleString('en-US') }}
               ({{ t('inside the loop') }} {{ (simState.executionResults.branch.mispredictions - (simState.executionResults.branch.exit_mispredictions ?? 0)).toLocaleString('en-US') }} ·
               {{ t('exit of the loop') }} {{ (simState.executionResults.branch.exit_mispredictions ?? 0).toLocaleString('en-US') }})
@@ -982,7 +982,7 @@
           <div v-if="simState.executionResults?.sw_prefetch" class="simulation-inline-item stat-cache" id="sw-prefetch-item">
             <label>{{ t('PREFETCH instructions:') }}</label>
             <span id="sw-prefetch-output"
-                  :title="t('PREFETCH instructions executed, and the blocks they requested to MM (the others were in the cache or on the way): useful (a LOAD found the block in the cache), late (the LOAD waited for the block on the way) and not used (replaced before a LOAD used it, or never used); cancelled: a PREFETCH that could not get a fill buffer while a miss of a LOAD or a STORE waited for one (they have priority)')">
+                  :title="t('PREFETCH instructions executed, and the blocks they requested to MM (the others were in the cache or on the way): useful (a LOAD found the block in the cache), late (the LOAD waited for the block on the way) and not used (replaced before a LOAD used it, or never used); cancelled: a PREFETCH that could not get a fill buffer while a miss of a LOAD or a STORE waited for one (the misses have priority)')">
               {{ simState.executionResults.sw_prefetch.executed }} ·
               {{ t('requests') }} {{ simState.executionResults.sw_prefetch.issued }} ·
               {{ t('useful') }} {{ simState.executionResults.sw_prefetch.useful }} ·

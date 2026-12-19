@@ -16,7 +16,7 @@ export const TUTORIAL_ACTIONS = [
   ['openGraph',                'open the dependence graph window'],
   ['graphOption:KEY=VALUE',    'option of the dependence graph: iters=1..7, nonCyclic, latencies, text (whole instruction text), inputs (constants and inputs) = on|off'],
   ['closeGraph',               'close the dependence graph window'],
-  ['timeline:critical=on|off', 'what the timeline shows in the lesson: critical, ports, cache, portRows (unfold the rows of the ports), cacheRows (unfold the cache lines) (on/off), cycles=NUMBER (only the first cycles; all: every cycle), or width=FRACTION (the timeline ends at that fraction of the window width), fill=on (large cells: the cycles of cycles=NUMBER fill the width), bare=on (without the minimap, and with the panel of details folded), reveal=NUMBER (only the letters up to that cycle; off: all) and brace=7-35 (a brace under those cycles), both only for their card; view=compact|critical|detailed (the view of the timeline; critical: compact, only the critical path); details=on|off (the panel of details)'],
+  ['timeline:critical=on|off', 'what the timeline shows in the lesson: critical, ports, cache, portRows (unfold the rows of the ports), cacheRows (unfold the cache lines) (on/off), cycles=NUMBER (only the first cycles; all: every cycle), or width=FRACTION (the timeline ends at that fraction of the window width), fill=on (large cells: the cycles of cycles=NUMBER fill the width), bare=on (without the minimap, and with the panel of details folded), reveal=NUMBER (only the letters up to that cycle; off: all) and brace=7-35 (a brace under those cycles), both only for their card; iterations=NUMBER (only the rows of the first iterations, and a row ⋮ under them, as large as the panel allows and with the cycles that fit in its width; only for the cards that ask for it); view=compact|critical|detailed (the view of the timeline; critical: compact, only the critical path); details=on|off (the panel of details); pin=ROW,CYCLE (pins that cell, as a click; off: releases it)'],
   ['expandPorts',              '(no effect: the diagram of the processor always shows the operation types of the ports)'],
   ['collapsePorts',            '(no effect: the diagram of the processor always shows the operation types of the ports)'],
   ['setLatency:TYPE.OPER=N',   'change a latency of the current processor (all ports)'],
@@ -61,8 +61,8 @@ export const isKnownAction = (text) => {
 }
 
 // an option of the timeline of a lesson (simState.timelineLesson): timeline:cycles=30, timeline:critical=off...
-const isTimelineOption = (a) => a?.type === 'timeline' && !['view', 'details'].includes(a.key)
-const timelineValue = (a) => a.key === 'cycles' || a.key === 'width' || a.key === 'reveal' ? Number(a.value) || null
+const isTimelineOption = (a) => a?.type === 'timeline' && !['view', 'details', 'pin'].includes(a.key)
+const timelineValue = (a) => ['cycles', 'width', 'reveal', 'iterations'].includes(a.key) ? Number(a.value) || null
   : a.key === 'brace' ? (a.value === 'off' ? null : a.value) : a.value !== 'off'
 
 const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms))
@@ -183,6 +183,12 @@ export function createActionRunner(ctx) {
         simState.timelineView = a.value === 'compact' || a.value === 'critical' ? 'compact' : a.value === 'step' ? 'step' : 'detailed'
         simState.timelineCriticalOnly = a.value === 'critical'
         await sleep(600)
+        return
+      }
+      if (a.key === 'pin') {              // timeline:pin=ROW,CYCLE (a cell of the timeline, pinned) or off
+        const [row, col] = a.value.split(',').map(Number)
+        simState.timelinePinRequest = a.value === 'off' ? { off: true } : Number.isInteger(row) && Number.isInteger(col) ? { row, col } : null
+        await sleep(300)
         return
       }
       if (a.key === 'details') {          // timeline:details=on|off (the panel of details, detailed view)

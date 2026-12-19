@@ -95,6 +95,8 @@
     // (what it speaks of is hidden for a moment, e.g. simulating: the box stays where it was)
     if (b && stop.value.place === 'bottom-right')        // (the box in a corner, not beside its targets)
       boxPlace.value = { side: 'corner', left: Math.round(size.value.w - b.width - 16), top: Math.round(size.value.h - b.height - 16) }
+    else if (b && stop.value.place === 'bottom-left-of' && holes.value.length)   // (at the left of its targets, at the bottom: e.g. the panel Program state)
+      boxPlace.value = { side: 'corner', left: Math.round(Math.max(16, unionRect(holes.value).x - b.width - 16)), top: Math.round(size.value.h - b.height - 16) }
     else if (b && (holes.value.length || !placed || !targets.value.length)) boxPlace.value = placeBox(unionRect(placeBy), { w: b.width, h: b.height }, room, 64, holes.value)
     if (b && holes.value.length) placed = true
   }
@@ -126,7 +128,33 @@
     pointed?.dispatchEvent(new MouseEvent('mouseenter'))
   }
   const centre = (el) => { const r = el?.getBoundingClientRect(); return r && { x: r.left + r.width / 2, y: r.top + r.height / 2 } }
+  // a cell of a canvas (e.g. { timeline: { cell: [2, 3] } }): the cursor goes to it, and the canvas gets the
+  // movement of the mouse there (what a student who points at it sees); "pin": it also clicks
+  async function pointCell(target, pin) {
+    const now = visit, r = canvasRects(target)[0]
+    if (!r) return
+    cursor.value = { x: size.value.w / 2, y: size.value.h * 0.7, down: false }
+    await new Promise(res => setTimeout(res, 400))
+    if (closed || now !== visit) return
+    const x = r.x + r.w / 2, y = r.y + r.h / 2
+    cursor.value = { x, y, down: false }
+    await new Promise(res => setTimeout(res, 900))
+    if (closed || now !== visit) return
+    const canvases = document.elementsFromPoint(x, y).filter(e => e.tagName === 'CANVAS' && !rootEl.value?.contains(e))
+    const send = (type) => canvases.forEach(c => c.dispatchEvent(new MouseEvent(type, { clientX: x, clientY: y, bubbles: true })))
+    send('mousemove')
+    if (!pin) return
+    await new Promise(res => setTimeout(res, 700))
+    if (closed || now !== visit) return
+    cursor.value = { x, y, down: true }
+    send('mousedown')
+    send('click')
+    await new Promise(res => setTimeout(res, 250))
+    if (!closed && now === visit) cursor.value = { x, y, down: false }
+    measure()
+  }
   async function pointTarget() {
+    if (typeof targets.value[0] !== 'string') return pointCell(targets.value[0], !!stop.value.pin)
     const now = visit, el = visible(targets.value[0])[0]
     if (!el) return
     cursor.value = { x: size.value.w / 2, y: size.value.h * 0.7, down: false }
@@ -245,7 +273,7 @@
     const main = rootEl.value?.querySelector(waiting.value ? '.guide-pick' : onCard.value ? '.guide-next:not(:disabled)' : '#guide-next')
     ;(main ?? boxEl.value)?.focus({ preventScroll: true })
     if (stop.value.press) pressTarget(stop.value.press)
-    else if (stop.value.point) pointTarget()
+    else if (stop.value.point || stop.value.pin) pointTarget()
   }
   watch(() => props.phase, () => show(props.from))
   function next() {
@@ -412,6 +440,10 @@
   @keyframes guide-flash { 0%, 35% { background: #fff176; box-shadow: 0 0 0 3px #fff176; } 100% { background: transparent; box-shadow: 0 0 0 3px transparent; } }
   .guide-box.wide { width: min(760px, calc(100vw - 24px)); }
   .guide-box :deep(p) { margin: 0 0 8px; }
+  .guide-box :deep(.guide-table) { border-collapse: collapse; font-size: 0.8em; line-height: 1.3; margin: 2px 0 8px; width: 100%; }
+  .guide-box :deep(.guide-table th), .guide-box :deep(.guide-table td) { padding: 3px 8px; text-align: left; vertical-align: top; border-bottom: 1px solid #e3e3e3; }
+  .guide-box :deep(.guide-table th) { color: #1a4fb3; border-bottom: 2px solid #c5d3ec; }
+  .guide-box :deep(.guide-table td:first-child) { font-weight: 600; }
   .guide-title { font-weight: 700; color: #1a4fb3; margin-bottom: 6px; }
   .guide-box:focus { outline: none; }
   .guide-intro { font-weight: 600; margin-bottom: 6px; }

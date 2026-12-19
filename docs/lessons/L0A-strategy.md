@@ -127,37 +127,55 @@ why that model does not explain the measures.
 Objective: given the program, the student can compute the cycle in which any instruction executes, and
 say which instruction it was waiting for.
 
-### 3.1 An instruction overtakes an older one (`overlap`, `q-overtake`)
+### 3.1 An instruction overtakes an older one (`overlap`, `explore-tl`, `q-overtake`)
 - **Before**: to read the timeline (2.2). Wrong idea: the program runs in its order.
 - **To learn**: an instruction starts as soon as its data are ready, not when its turn comes.
-- **How**: looks in the timeline of Base for an instruction whose first E comes before that of an older one.
+- **How**: from `overlap` to `by-hand-check`, the timeline shows only two iterations, large (`timeline:iterations=2`), without the panel of details. `overlap` only says what the timeline shows. `explore-tl` introduces how to explore it
+  (a short animation: the cursor points at a D, then pins a W; the wheel and Page Up / Page Down) and lets the student
+  explore freely (· and -: what do they mean?). Then the student looks for an instruction whose first E comes before
+  that of an older one.
 - **Awareness**: the student has found the case: the second load starts in cycle 2, the first addition in cycle 6.
 
 ### 3.2 Who waits for whom (`q-dot`, `q-dep`)
 - **Before**: the rule "when its data are ready" (3.1).
 - **To learn**: the dependences of the program, also between iterations, and the `·` of a row that waits.
   A result can be used in the cycle after the last E.
-- **How**: checks statements of the type "A waits for B" by following the arrows.
+- **How**: checks statements of the type "A waits for B" by following the arrows (the word bypass is not in
+  the options). Then `bypass` shows, on the timeline and with the diagram of the stages of card 14, why the
+  instruction does not wait for the W: the result goes from the execution to the waiting instruction.
 - **Awareness**: each statement is checked in the timeline, not in the text.
 
 ### 3.3 Two values of tmp at the same time (`q-tmp`)
 - **Before**: an instruction can overtake an older one (3.1).
 - **To learn**: renaming: using the same register again is not a dependence; only needing its value is.
-- **How**: explains a fact that looks like an error: the load [1,2] writes `tmp` in cycle 7, before the older
+- **How**: an animation first marks the W of [1,2] and the first E of [0,5]; then the student explains a fact that looks like an error: the load [1,2] writes `tmp` in cycle 7, before the older
   addition [0,5] reads `tmp` in cycle 8. (With resources to spare, the case of `i` of L0-intro does not happen.)
 - **Awareness**: the student solves an apparent contradiction with "who produces my data?".
 
-### 3.4 Out of order inside, in order outside (`q-dash`; optional: `in-order`)
+### 3.4 Out of order inside, in order outside (`q-dash`, `in-order`)
 - **Before**: E is out of order (3.1).
 - **To learn**: `-`: finished, waiting for the older ones to retire. It does not delay any other instruction.
-- **How**: decides whether the many dashes of `i = i + 1` delay the next iteration.
+- **How**: decides whether the many dashes of `i = i + 1` (its W pinned) delay the next iteration. Then
+  `in-order` (compulsory), step by step: dispatch in order builds the graph of the dependences (register
+  renaming; the graph of an iteration of Base, drawn), execution follows the graph, retire in order makes the
+  result final (the ROB keeps the order: explained later).
 - **Awareness**: it separates the waits that matter (`·`) from those that do not (`-`): part 4 uses it.
 
 ### 3.5 Close: the student does the work of the processor (`by-hand`, `by-hand-check`)
 - **Before**: the dependences (3.2), the latencies (2.1). Given: the cycles of the loads of V1.
 - **To learn**: nothing new: the rule is enough to compute a timeline.
 - **How**: with the timeline hidden, computes the last E of [0,4], [0,5] and [1,5] of **V1**, whose timeline
-  has not been seen: 7, 9 and 11.
+  has not been seen: 7, 9 and 11 (drawing the rows on paper helps). `by-hand-check` follows the chain on the
+  timeline of V1, stop by stop, before the card.
+
+### 3.6 Recapitulation (`recap-start`, `recap-rename`, `recap-order`, `recap-3`)
+- **Before**: all of part 3.
+- **To learn**: nothing new: the concepts are named and fixed: data dependence, bypass, register renaming,
+  out-of-order execution, dispatch and retire in order.
+- **How**: three short questions (the first E after two producers: 8; which tmp [0,5] uses; which stages go
+  in order: D and R), then `recap-3`: the student writes their own conclusions (`selfCheck`) and compares them
+  with five ideas; the card names what the student can do now.
+- **Awareness**: the self-assessment against the five ideas, and the evidence of `by-hand` (V1 without its timeline).
 - **Awareness**: a new case without help: the timeline appears with the three numbers. The usual error in the
   third one (to forget that it also waits for the previous `sum`) has its own explanation.
 

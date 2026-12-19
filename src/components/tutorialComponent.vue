@@ -1938,6 +1938,12 @@ watch(currentStep, () => {
   // eslint-disable-next-line no-unused-vars
   const { reveal, brace, cursor, ...rest } = simState.timelineLesson ?? {}
   if (reveal || brace) simState.timelineLesson = rest
+  // (the rows of some iterations: a card that does not ask for them shows all the rows)
+  if (simState.timelineLesson?.iterations && !(currentStep.value?.actions ?? []).some(a => String(a).startsWith('timeline:iterations='))) {
+    // eslint-disable-next-line no-unused-vars
+    const { iterations, ...others } = simState.timelineLesson
+    simState.timelineLesson = others
+  }
   // (the view Step by step, too: a card that does not ask for it shows the detailed view)
   if (simState.lesson && simState.timelineView === 'step' && !(currentStep.value?.actions ?? []).includes('timeline:view=step'))
     simState.timelineView = 'detailed'
@@ -2102,6 +2108,9 @@ async function startExplore() {
   rememberLayout()
   exploring.value = true
   exploreCompact.value = false
+  // (the hint at its usual place, not at the corner where the button Continue was left)
+  explorePos.value = null
+  exploreMoving.value = false
   exploreHint.value = true
   clearTimeout(exploreHintTimer)
   // a hint written by the card (how to explore) stays until it is closed; the general one, 10 s
@@ -2141,11 +2150,14 @@ async function applyCardState() {
     lesson.hidden = state.hidden.filter(part => part in LESSON_PARTS)
   if (!restoring) return
   restoring = false
+  // (the simulator as the card leaves it: the cards before it and its own actions; its actions, run
+  // later, change nothing then, instead of a program or a view of an older card shown for a moment)
+  const after = cardState(steps, stepIndex.value + 1, initial ?? [])
   let stored = null
-  try { stored = JSON.parse(localStorage.getItem(`processor.${state.processor ?? simState.processorName}`)) } catch { stored = null }
-  const acts = restoreActions(state, simState, stored)
+  try { stored = JSON.parse(localStorage.getItem(`processor.${after.processor ?? simState.processorName}`)) } catch { stored = null }
+  const acts = restoreActions(after, simState, stored)
   const view = taskStates.value[step.id]?.view
-  if (view === 'timelineComponent') acts.push(...timelineActions(state))
+  if (view === 'timelineComponent') acts.push(...timelineActions(after))
   else if (view) emit('requestSwitchPanel', view)
   if (acts.length) {
     if (step.type !== 'question') placing.value = true
@@ -3167,6 +3179,11 @@ onUnmounted(() => {
   }
   /* letters of the stages of an instruction (D, E, L, W, R) in the texts of the cards */
   .stage { font-weight: bold; color: #000; }
+  /* a symbol of a cell of the timeline (· -), in a square, as in the timeline */
+  .cell-sym { display: inline-block; min-width: 1.35em; height: 1.35em; line-height: 1.25em; text-align: center; vertical-align: middle;
+              border: 1.5px solid #555; border-radius: 3px; background: #fff; font-family: monospace; font-weight: bold; color: #000; margin: 0 0.1em; }
+  /* the question that a card asks the student to think about */
+  .card-ask { font-size: 1.15em; }
   .question-text p { margin: 0 0 6px; }
   .question-text p:last-child { margin-bottom: 0; }
   .step-done-description    { margin-top: 0.6em; padding-top: 0.6em; border-top: 1px solid #e5e7eb; }
