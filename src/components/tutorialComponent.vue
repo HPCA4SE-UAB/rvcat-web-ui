@@ -1932,16 +1932,26 @@ function endGuide() {
     repeatChoice(step).then(async () => { if (currentStep.value === step) await highlightCurrent() })
       .finally(() => { if (currentStep.value === step) placing.value = false })
   }
+  else if (which === 'doneGuide' && step.doneGuide.end) {         // (e.g. back to the results, after the timeline)
+    placing.value = true
+    runCardActions(actionList(step.doneGuide.end))
+      .then(async () => { if (currentStep.value === step) await highlightCurrent() }).finally(() => { if (currentStep.value === step) placing.value = false })
+  }
 }
 // (what an animation of the timeline hides or draws is only for its card)
 watch(currentStep, () => {
   // eslint-disable-next-line no-unused-vars
-  const { reveal, brace, cursor, ...rest } = simState.timelineLesson ?? {}
-  if (reveal || brace) simState.timelineLesson = rest
+  const { reveal, brace, cursor, spans, marks, ...rest } = simState.timelineLesson ?? {}
+  if (reveal || brace || spans || marks) simState.timelineLesson = rest
   // (the rows of some iterations: a card that does not ask for them shows all the rows)
   if (simState.timelineLesson?.iterations && !(currentStep.value?.actions ?? []).some(a => String(a).startsWith('timeline:iterations='))) {
     // eslint-disable-next-line no-unused-vars
     const { iterations, ...others } = simState.timelineLesson
+    simState.timelineLesson = others
+  }
+  if (simState.timelineLesson?.scaleIterations && !(currentStep.value?.actions ?? []).some(a => String(a).startsWith('timeline:scaleIterations='))) {
+    // eslint-disable-next-line no-unused-vars
+    const { scaleIterations, ...others } = simState.timelineLesson
     simState.timelineLesson = others
   }
   // (the view Step by step, too: a card that does not ask for it shows the detailed view)
@@ -2540,6 +2550,11 @@ const submitAnswer = () => {
     markTask(currentStep.value.id, isNumericQuestion.value ? { answer: Number(numericAnswer.value.replace(',', '.')) }
                                                            : { answer: [...selectedAnswers.value] })
 }
+
+// "solvedActions" of a question: they run when it is answered right (e.g. timeline:spans=..., what the
+// explanation of the answer speaks of)
+watch(() => isActive.value && questionAnswered.value && isQuestionCorrect.value && currentStep.value?.solvedActions ? currentStep.value : null,
+      (step) => { if (step) runCardActions(step.solvedActions) })
 
 const resetQuestionState = () => {
   selectedAnswers.value  = []

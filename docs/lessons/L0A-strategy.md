@@ -130,8 +130,8 @@ say which instruction it was waiting for.
 ### 3.1 An instruction overtakes an older one (`overlap`, `explore-tl`, `q-overtake`)
 - **Before**: to read the timeline (2.2). Wrong idea: the program runs in its order.
 - **To learn**: an instruction starts as soon as its data are ready, not when its turn comes.
-- **How**: from `overlap` to `by-hand-check`, the timeline shows only two iterations, large (`timeline:iterations=2`), without the panel of details. `overlap` only says what the timeline shows. `explore-tl` introduces how to explore it
-  (a short animation: the cursor points at a D, then pins a W; the wheel and Page Up / Page Down) and lets the student
+- **How**: from `overlap` to the end of the part (except `by-hand`, which hides it), the timeline has always the same size: only two iterations, large (`timeline:iterations=2`), without the panel of details. `overlap` only says what the timeline shows. `explore-tl` introduces how to explore it
+  (a short animation: the cursor points at a D, then pins a W; Enter, Space, the arrows and Page Up / Page Down; no wheel, since all the rows fit) and lets the student
   explore freely (· and -: what do they mean?). Then the student looks for an instruction whose first E comes before
   that of an older one.
 - **Awareness**: the student has found the case: the second load starts in cycle 2, the first addition in cycle 6.
@@ -155,10 +155,13 @@ say which instruction it was waiting for.
 ### 3.4 Out of order inside, in order outside (`q-dash`, `in-order`)
 - **Before**: E is out of order (3.1).
 - **To learn**: `-`: finished, waiting for the older ones to retire. It does not delay any other instruction.
-- **How**: decides whether the many dashes of `i = i + 1` (its W pinned) delay the next iteration. Then
-  `in-order` (compulsory), step by step: dispatch in order builds the graph of the dependences (register
-  renaming; the graph of an iteration of Base, drawn), execution follows the graph, retire in order makes the
-  result final (the ROB keeps the order: explained later).
+- **How**: decides whether the many dashes of `i = i + 1` delay the next iteration (no cell pinned, in this card
+  nor in the next one). Then `in-order` (compulsory), step by step: dispatch in order builds the graph of the
+  dependences (register renaming; the graph of an iteration of Base, drawn); execution follows the graph (the E of
+  iteration 0 are marked one after the other, in the order they execute, and the text writes it: 2 | 4 | 6, 7, 8,
+  3, 5; the explanation comes after the animation); retire in order makes the result final (the R marked in their
+  order: 2, 3 | 4, 5 | 6 | 7 | 8; then why); the ROB
+  keeps the order (a diagram: the ROB, a queue joined to D and R; explained later).
 - **Awareness**: it separates the waits that matter (`·`) from those that do not (`-`): part 4 uses it.
 
 ### 3.5 Close: the student does the work of the processor (`by-hand`, `by-hand-check`)
@@ -166,7 +169,10 @@ say which instruction it was waiting for.
 - **To learn**: nothing new: the rule is enough to compute a timeline.
 - **How**: with the timeline hidden, computes the last E of [0,4], [0,5] and [1,5] of **V1**, whose timeline
   has not been seen: 7, 9 and 11 (drawing the rows on paper helps). `by-hand-check` follows the chain on the
-  timeline of V1, stop by stop, before the card.
+  timeline of V1, stop by stop, before the card, with arrows from the E of each producer to the first E of its
+  consumer.
+- **Awareness**: a new case without help: the timeline appears with the three numbers. The usual error in the
+  third one (to forget that it also waits for the previous `sum`) has its own explanation.
 
 ### 3.6 Recapitulation (`recap-start`, `recap-rename`, `recap-order`, `recap-3`)
 - **Before**: all of part 3.
@@ -176,8 +182,7 @@ say which instruction it was waiting for.
   in order: D and R), then `recap-3`: the student writes their own conclusions (`selfCheck`) and compares them
   with five ideas; the card names what the student can do now.
 - **Awareness**: the self-assessment against the five ideas, and the evidence of `by-hand` (V1 without its timeline).
-- **Awareness**: a new case without help: the timeline appears with the three numbers. The usual error in the
-  third one (to forget that it also waits for the previous `sum`) has its own explanation.
+  `recap-rename` asks about Base: the panel of the program Base is shown beside its timeline.
 
 ## Part 4. The chain that sets the time (10–12 min)
 
@@ -187,20 +192,31 @@ it the paradox of part 1.
 ### 4.1 Iterations just as long, loops twice as fast (`q-pace`, `q-pace-v1`)
 - **Before**: to compute when each instruction executes (3.5).
 - **To learn**: the time per iteration is the distance between two iterations, not the length of one.
-- **How**: measures both in Base and V1. Length of iteration 0, from its first E to its last: 8 and 8 (4 + 2 + 2).
-  Distance: 4 and 2.
+- **How**: the timeline, as in part 3, with two iterations, large, without the panel of details (also in the
+  rest of the part). Measures both in Base and V1. Length of iteration 0, from its first E to its last: 8 and 8
+  (4 + 2 + 2). What iteration 1 adds: 4 and 2. When `q-pace` is answered right, lines with arrows under the rows
+  (`solvedActions`: `timeline:spans`) show iteration 0 (8 cycles, 2 to 9), iteration 1 (11 cycles, 3 to 13),
+  their overlap (shaded) and the 4 cycles that iteration 1 adds; `q-pace-v1` the same for V1 (8, 9 and +2).
 - **Awareness**: the distances are the measures of part 1; the lengths do not distinguish the programs.
 
-### 4.2 From the end, backwards (`q-back`, `critical`)
+### 4.2 From the end, backwards (`q-back`, `walk-sum`, `walk-load`, `critical`)
 - **Before**: each wait has a cause (3.2).
 - **To learn**: the critical path: from the last instruction, who was it waiting for? And that one?
-- **How**: follows three links by hand, and then shows the path in red.
+- **How**: with three iterations in the timeline (it must reach [2,5]), as large as with two (the rest, with the scroll): follows three links by hand, from [2,5]
+  back to [1,3]; when it is right, their E are marked in red (`timeline:marks`). Then the same with the keyboard:
+  pins the last E of [2,5] and goes back with Shift+Enter to the beginning, counting 6 additions and 2 other
+  instructions (`walk-sum`); from the last load, [2,4], the way goes through i = i + 1 twice (`walk-load`): the
+  other chain, short. `critical` names the path and shows it in red (nothing to explore: it is seen at once).
 - **Awareness**: the red path goes through the links that the student followed: the additions of `sum`.
 
 ### 4.3 What if the loads took 20 cycles? (`slow-loads`, `fast-add`)
 - **Before**: the critical path (4.2). Wrong idea: the slowest instruction is the problem.
 - **To learn**: only the instructions of the chain matter; the others run in parallel with it.
-- **How**: predicts the time of Base with LOAD = 20, changes the latency and simulates.
+- **How**: predicts the time of Base with LOAD = 20, changes the latency and simulates. After the answer, an
+  animation: the column % crit. of the program (loads 0 %, additions 50 % each); then the whole timeline (three
+  iterations) with the critical path: only the first load is on it; the other loads execute at the same time;
+  then the chain of additions, 2 + 2 cycles per iteration (marked one after the other). Back to the results for
+  the card (`end` of the `doneGuide`).
 - **Awareness**: strong: instructions 5 times slower, and the loop goes from 4.01 to 4.02. The same
   change in the addition (2 to 1) takes it to 2.01.
 

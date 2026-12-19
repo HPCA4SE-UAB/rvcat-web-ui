@@ -70,7 +70,35 @@
     return r
   }
   const pad = (r, p) => ({ x: r.x - p, y: r.y - p, w: r.w + 2 * p, h: r.h + 2 * p })
-  const targets = computed(() => [].concat(stop.value.targets ?? []))
+  // "seq": [[targets], [targets], ...]: groups of targets marked one after the other, by themselves (SEQ_MS),
+  // e.g. the E of some instructions in the order they execute; an element of the text with data-seq="n"
+  // appears with the group n. The button skips to the end.
+  const SEQ_MS = 1100
+  const seqAt = ref(-1)          // the last group shown
+  const seqGroups = computed(() => stop.value.seq ?? [])
+  const sequencing = computed(() => seqAt.value + 1 < seqGroups.value.length)
+  const targets = computed(() => [].concat(stop.value.targets ?? [], ...seqGroups.value.slice(0, seqAt.value + 1)))
+  let seqTimer = null
+  function seqText() {
+    for (const e of boxEl.value?.querySelectorAll('[data-seq]') ?? []) e.style.visibility = Number(e.dataset.seq) <= seqAt.value ? '' : 'hidden'
+  }
+  function seqTo(n) {
+    clearTimeout(seqTimer)
+    seqAt.value = n
+    seqText()
+    nextTick(measure)
+    if (n + 1 < seqGroups.value.length) seqTimer = setTimeout(() => seqTo(n + 1), SEQ_MS)
+    else nextTick(() => rootEl.value?.querySelector('#guide-next')?.focus({ preventScroll: true }))
+  }
+  // "arrows": [[a, b], ...]: an arrow from the target a to the target b (indexes of "targets"), e.g. from the
+  // last E of an instruction to the first E of the one that uses its result
+  const zonesOf = ref([])        // the rectangle of each target
+  const arrows = computed(() => [].concat(stop.value.arrows ?? []).map(([a, b]) => {
+    const p = zonesOf.value[a], q = zonesOf.value[b]
+    if (!p || !q) return ''
+    const x1 = p.x + p.w, y1 = p.y + p.h / 2, x2 = q.x, y2 = q.y + q.h / 2, bend = Math.max(28, Math.abs(y2 - y1) / 3)
+    return `M ${x1} ${y1} C ${x1 + bend} ${y1}, ${x2 - bend} ${y2}, ${x2 - 3} ${y2}`
+  }).filter(Boolean))
 
   let placed = false             // the box has its place beside the zones of this stop
   // The places are measured all the time: the window, the size of the text or the panels can change
@@ -81,6 +109,7 @@
     const zones = (list) => list.flatMap(s => typeof s === 'string' ? [unionRect(visible(s).map(seenRect).filter(Boolean))].filter(Boolean).map(r => pad(r, PAD))
       : canvasRects(s).map(r => pad(r, 2)))
     holes.value = zones(targets.value)
+    zonesOf.value = stop.value.arrows ? targets.value.map(s => unionRect(zones([s]))) : []
     // (a walk: the box goes beside the rows of the timeline, its first target, not beside all of them)
     // (and the other targets at its right, e.g. the panel State, are not covered: the box stays at their left)
     const placeBy = stop.value.walk ? zones(targets.value.slice(0, 1)) : holes.value
@@ -256,10 +285,13 @@
     try { if (stops[n].actions) await props.run(stops[n].actions) } finally { busy = false }
     if (closed) return
     placed = false
+    clearTimeout(seqTimer)
+    seqAt.value = -1
     list.value = stops
     k.value = n
     picked.value = null
     await nextTick()
+    seqText()
     if (stop.value.walk) upTo(last ? steps.value.length - 1 : 0)
     else if (stepping.value) beforeWalk()
     for (const s of targets.value) {          // the whole target in view: its end, and then its start
@@ -274,6 +306,10 @@
     ;(main ?? boxEl.value)?.focus({ preventScroll: true })
     if (stop.value.press) pressTarget(stop.value.press)
     else if (stop.value.point || stop.value.pin) pointTarget()
+    if (seqGroups.value.length) {             // (coming back: all of it at once)
+      if (last) seqTo(seqGroups.value.length - 1)
+      else seqTimer = setTimeout(() => seqTo(0), SEQ_MS)
+    }
   }
   watch(() => props.phase, () => show(props.from))
   function next() {
@@ -281,6 +317,7 @@
     if (stop.value.press) { hurry = true; return }
     if (busy) return
     if (holding.value) return
+    if (sequencing.value) return seqTo(seqGroups.value.length - 1)
     if (at.value + 1 < steps.value.length) return upTo(at.value + 1, true)
     if (k.value + 1 < list.value.length) show(k.value + 1)
     else emit('done')
@@ -349,7 +386,7 @@
     opening = setTimeout(() => { started.value = true }, 80)
     await show(props.from)
   })
-  onUnmounted(() => { clearTimeout(holdTimer); closed = true; pointAt(null); window.removeEventListener('keydown', keys, true); window.removeEventListener('keyup', keysUp, true); clearInterval(timer); clearTimeout(opening) })
+  onUnmounted(() => { clearTimeout(holdTimer); clearTimeout(seqTimer); closed = true; pointAt(null); window.removeEventListener('keydown', keys, true); window.removeEventListener('keyup', keysUp, true); clearInterval(timer); clearTimeout(opening) })
   watch([k, list], ([n]) => { if (!onCard.value) emit('event', { stop: n }) }, { immediate: true })
 </script>
 
@@ -372,6 +409,7 @@
             :style="{ x: `${h.x}px`, y: `${h.y}px`, width: `${h.w}px`, height: `${h.h}px` }" />
       <rect v-for="(m, i) in marks" :key="'m' + i" class="guide-mark" rx="3" :x="m.x" :y="m.y" :width="m.w" :height="m.h" />
       <path v-if="link" class="guide-link" :d="link" marker-end="url(#guide-arrow)" />
+      <path v-for="(a, i) in arrows" :key="'a' + i" class="guide-link guide-arrow" :d="a" marker-end="url(#guide-arrow)" />
     </svg>
     <button v-for="(p, i) in picks" :key="i" class="guide-pick" :data-k="i" :aria-label="p.text"
             :data-track="stop.click && p.id ? p.id : `guide-pick-${i}`"
@@ -400,7 +438,7 @@
         <button v-if="back || (stepping && !onCard && (k > 0 || at > 0))" class="guide-back" :id="onCard ? 'tutorial-previous' : 'guide-previous'" :data-track="onCard ? 'tutorial-previous' : 'guide-previous'" @click="previous">{{ t('Previous') }}</button>
         <span class="guide-count">{{ total > 1 && (!onCard || phase === 'card') ? `${onCard ? total : k + 1} / ${total}` : '' }}</span>
         <slot v-if="onCard" name="buttons"></slot>
-        <button v-else-if="!waiting" class="guide-next" id="guide-next" data-track="guide-next" :disabled="holding && stepping" @click="next">{{ playing || stop.press ? t('Skip') + ' ⏭' : stepping ? t('Next') + ' ⏎' : stop.next ? t('Continue') + ' ▶' : t('Understood') }}</button>
+        <button v-else-if="!waiting" class="guide-next" id="guide-next" data-track="guide-next" :disabled="holding && stepping" @click="next">{{ playing || stop.press || sequencing ? t('Skip') + ' ⏭' : stepping ? t('Next') + ' ⏎' : stop.next ? t('Continue') + ' ▶' : t('Understood') }}</button>
       </div>
     </div>
   </div>
@@ -413,6 +451,7 @@
   .guide-frame { fill: none; stroke: #ff9800; stroke-width: 3; }
   .guide-mark { fill: none; stroke: #ff9800; stroke-width: 2.5; stroke-dasharray: 6 3; }
   .guide-link { fill: none; stroke: #ff9800; stroke-width: 4; }
+  .guide-arrow { stroke-width: 3; }
   .guide-cursor { position: fixed; z-index: 2; pointer-events: none; transition: left 0.85s ease, top 0.85s ease; }
   .guide-cursor svg { display: block; position: relative; transform-origin: 5px 2px; transition: transform 0.12s; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.5)); margin: -2px 0 0 -7px; }
   .guide-cursor.down svg { transform: scale(0.8); }

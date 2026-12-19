@@ -53,7 +53,7 @@ export function guideErrors(guide, name = 'guide') {
   stops.forEach((s, i) => {
     const w = `${name}, stop ${i + 1}: `
     if (!s.text) errors.push(w + 'no "text"')
-    if (!s.targets?.length) errors.push(w + 'no "targets" (selectors of what it shows)')
+    if (!s.targets?.length && !s.seq?.some(g => g?.length)) errors.push(w + 'no "targets" (selectors of what it shows)')
     if (s.pick && s.click) errors.push(w + '"pick" or "click", not both')
     if (s.click && i < stops.length - 1) errors.push(w + '"click" ends the guide: only in the last stop')
     if (s.next && i < stops.length - 1) errors.push(w + '"next" goes on to the next card: only in the last stop')

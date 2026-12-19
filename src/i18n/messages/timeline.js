@@ -65,6 +65,8 @@ export default {
   "reads (fills) {p}, {n} blocks": { es: "lecturas (fills) {p}, {n} bloques", ca: "lectures (fills) {p}, {n} blocs" },
   "writes (dirty blocks) {p}, {n} blocks": { es: "escrituras (bloques modificados) {p}, {n} bloques", ca: "escriptures (blocs modificats) {p}, {n} blocs" },
   "Execution port {p}: X marks the cycles in which an instruction starts to execute in it.": { es: "Puerto de ejecución {p}: X marca los ciclos en que una instrucción empieza a ejecutarse en él.", ca: "Port d'execució {p}: X marca els cicles en què una instrucció comença a executar-s'hi." },
+  "Iteration {i}: {n} cycles": { es: "Iteración {i}: {n} ciclos", ca: "Iteració {i}: {n} cicles" },
+  "+{n} cycles": { es: "+{n} ciclos", ca: "+{n} cicles" },
   "used in {u} of {n} cycles ({p})": { es: "usado en {u} de {n} ciclos ({p})", ca: "usat en {u} de {n} cicles ({p})" },
   "Cache line {i}": { es: "Línea de cache {i}", ca: "Línia de cache {i}" },
   "A line of the cache. C: a clean block; D: a dirty block (written by a STORE); r / w: a block arriving from MM, for a LOAD / a STORE. Each block has the same colour in all the rows.": { es: "Una línea de la cache. C: un bloque limpio; D: un bloque modificado (escrito por un STORE); r / w: un bloque que llega de la MM, para un LOAD / un STORE. Cada bloque tiene el mismo color en todas las filas.", ca: "Una línia de la cache. C: un bloc net; D: un bloc modificat (escrit per un STORE); r / w: un bloc que arriba de la MM, per a un LOAD / un STORE. Cada bloc té el mateix color a totes les files." },

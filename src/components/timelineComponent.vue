@@ -133,7 +133,9 @@
     const wrapper = document.getElementById('canvas-container')
     const iters = lessonIters()
     if (iters && wrapper?.clientWidth && timeline.value) {   // (the rows of the iterations, the header and ⋮: 85 % of the height)
-      const rows = (timeline.value.instructions ?? []).filter(i => i[0] < iters).length + 2
+      // ("scaleIterations=2": as large as with 2 iterations; the rest of the rows, with the scroll)
+      const sized = Math.min(iters, Number(lesson?.scaleIterations) || iters)
+      const rows = (timeline.value.instructions ?? []).filter(i => i[0] < sized).length + 2
       return Math.max(0.65, Math.min(2, (h * 0.85) / (rows * 20)))
     }
     if (!lesson?.fill || !lesson.cycles || isCompact() || !wrapper?.clientWidth || !timeline.value) return null
@@ -249,7 +251,7 @@
     if (lessonIters()) fitIterationCycles()
     else if (lesson.cycles) timelineOptions.cycles = Math.min(lesson.cycles, all || lesson.cycles, maxCycles())
     else fitCycles()
-    const fill = String(lesson.fill || lessonIters() ? `fill ${!!lesson.bare} ${lessonIters()}` : false)
+    const fill = String(lesson.fill || lessonIters() ? `fill ${!!lesson.bare} ${lessonIters()} ${lesson.scaleIterations ?? ''}` : false)
     if (timeline.value && timelineCanvas.value && fill !== filled) { filled = fill; nextTick(() => scheduleDraw(timelineOptions.cycles, timelineOptions.cycles)) }
     nextTick(() => present())
   }
@@ -876,7 +878,7 @@
         for (const [wx, ww, dx, dw] of xs) blit(wx, sg.wy, ww, sg.wh, dx, sg.sy, dw, sg.sh)
         if (!sg.compressed || target !== canvas) blit(0, sg.wy, leftW, sg.wh, 0, sg.sy, leftW, sg.sh)
       }
-      if (target === canvas) { drawReveal(c); drawCursor(c); drawCompressedLabels(c) }
+      if (target === canvas) { drawReveal(c); drawMarks(c); drawSpans(c); drawCursor(c); drawCompressedLabels(c) }
       if (target === canvas) {         // the borders of the fixed parts
         c.strokeStyle = '#7a8aa3'
         c.lineWidth = 2
@@ -1002,6 +1004,95 @@
     c.textAlign = 'center'
     c.textBaseline = 'top'
     c.fillText(t('{n} cycles', { n: to - from + 1 }), mid, y + 2 * d + 4)
+    c.restore()
+  }
+  // "timeline:spans=2-9/0,3-13/1,10-13/+": under the rows (and the row ⋮), a line for each span of cycles, with an
+  // arrow at each end and its length (/0: "Iteration 0: 8 cycles"; /+: "+4 cycles"); dashed lines go up from its
+  // ends to the header, and the overlap of two consecutive iterations is shaded
+  // "timeline:marks=19:16-17,17:14-15": those cells (ROW:FROM-TO) marked in red, e.g. the E of a path of dependences
+  function drawMarks(c) {
+    const lesson = simState.lesson ? simState.timelineLesson : null
+    if (!lesson?.marks || isCompact()) return
+    const marks = String(lesson.marks).split(',').map(s => {
+      const [row, range = ''] = s.split(':'), [from, to = from] = range.split('-').map(Number)
+      return { row: Number(row), from, to }
+    }).filter(m => Number.isInteger(m.row) && m.to >= m.from)
+    c.save()
+    for (const m of marks) {
+      const rs = interactiveCells.filter(k => !k.cellType && k.rowIdx === m.row && k.colIdx >= m.from && k.colIdx <= m.to)
+        .map(screenRect).filter(r => r.y >= view.topH - 1 && r.y + r.h <= view.h + 1)
+      if (!rs.length) continue
+      const x0 = Math.min(...rs.map(r => r.x)), x1 = Math.max(...rs.map(r => r.x + r.w)), y = rs[0].y, h = rs[0].h
+      c.fillStyle = 'rgba(229, 57, 53, 0.3)'
+      c.fillRect(x0, y, x1 - x0, h)
+      c.strokeStyle = '#c62828'
+      c.lineWidth = 2.5
+      c.strokeRect(x0 + 1, y + 1, x1 - x0 - 2, h - 2)
+    }
+    c.restore()
+  }
+  const SPAN_COLORS = ['#1a4fb3', '#2e7d32', '#6a1b9a']
+  function drawSpans(c) {
+    const lesson = simState.lesson ? simState.timelineLesson : null
+    if (!lesson?.spans || isCompact()) return
+    const spans = String(lesson.spans).split(',').map(s => {
+      const [range, kind = ''] = s.split('/'), [from, to] = range.split('-').map(Number)
+      return { from, to, kind: kind.trim() }
+    }).filter(s => s.to >= s.from)
+    if (!spans.length) return
+    const X = (col) => screenX(view.leftW + col * cellW)
+    const rows = interactiveCells.filter(k => !k.cellType && k.rowIdx >= 0)
+    if (!rows.length) return
+    const bottom = screenY(Math.max(...rows.map(k => k.y)) + cellH) + (moreRowsBelow ? cellH : 0)
+    const gapY = Math.max(24, Math.min(cellH * 1.05, (view.h - bottom - 6) / spans.length))
+    const ys = spans.map((_, i) => bottom + gapY * (i + 0.55))
+    const color = (s, i) => s.kind === '+' ? '#c62828' : SPAN_COLORS[i % SPAN_COLORS.length]
+    const labels = []
+    c.save()
+    for (let i = 1; i < spans.length; i++) {         // the overlap of two iterations
+      const a = spans[i - 1], b = spans[i]
+      if (!/^\d+$/.test(a.kind) || !/^\d+$/.test(b.kind)) continue
+      const from = Math.max(a.from, b.from), to = Math.min(a.to, b.to)
+      if (to < from) continue
+      c.fillStyle = 'rgba(255, 152, 0, 0.22)'
+      c.fillRect(X(from), ys[i - 1], X(to + 1) - X(from), ys[i] - ys[i - 1])
+    }
+    spans.forEach((s, i) => {
+      const x0 = X(s.from), x1 = X(s.to + 1), y = ys[i], col = color(s, i), head = Math.min(9, (x1 - x0) / 3)
+      c.strokeStyle = c.fillStyle = col
+      c.globalAlpha = 0.55
+      c.lineWidth = 1.5
+      c.setLineDash([4, 4])
+      c.beginPath()
+      for (const x of [x0, x1]) { c.moveTo(x, view.topH); c.lineTo(x, y) }
+      c.stroke()
+      c.setLineDash([])
+      c.globalAlpha = 1
+      c.lineWidth = 2.5
+      c.beginPath()
+      c.moveTo(x0, y); c.lineTo(x1, y)
+      c.moveTo(x0, y - 7); c.lineTo(x0, y + 7)
+      c.moveTo(x1, y - 7); c.lineTo(x1, y + 7)
+      c.stroke()
+      c.beginPath()
+      c.moveTo(x0, y); c.lineTo(x0 + head, y - head * 0.55); c.lineTo(x0 + head, y + head * 0.55); c.closePath()
+      c.moveTo(x1, y); c.lineTo(x1 - head, y - head * 0.55); c.lineTo(x1 - head, y + head * 0.55); c.closePath()
+      c.fill()
+      const n = s.to - s.from + 1
+      const text = s.kind === '+' ? t('+{n} cycles', { n }) : /^\d+$/.test(s.kind) ? t('Iteration {i}: {n} cycles', { i: s.kind, n }) : t('{n} cycles', { n })
+      c.font = `bold ${Math.round(Math.min(cellH * 0.62, gapY * 0.62))}px sans-serif`
+      c.textAlign = 'left'
+      c.textBaseline = 'middle'
+      labels.push({ text, x: x1 + 10, y, col, font: c.font })
+    })
+    for (const l of labels) {               // (over the dashed lines)
+      c.font = l.font
+      const w = c.measureText(l.text).width, h = gapY * 0.8
+      c.fillStyle = 'white'
+      c.fillRect(l.x - 4, l.y - h / 2, w + 8, h)
+      c.fillStyle = l.col
+      c.fillText(l.text, l.x, l.y)
+    }
     c.restore()
   }
   function drawCompressedLabels(c) {
@@ -2942,7 +3033,7 @@
                                                    .filter(i => i !== undefined))]
 
   // The rectangles of the window that the guide of a card lights (src/guideTargets.js)
-  function guideRects({ row, rows: range, cycle, critical, ports, cell }) {
+  function guideRects({ row, rows: range, cycle, critical, ports, cell, cells: span }) {
     const canvas = timelineCanvas.value?.getBoundingClientRect()
     if (!canvas) return []
     const onScreen = (c) => {
@@ -2957,6 +3048,7 @@
       return r ? [{ x: canvas.left, y: canvas.top, w: r.x + r.w - canvas.left, h: view.topH }] : []
     }
     if (cell) return cells(c => c.rowIdx === cell[0] && c.colIdx === cell[1]).slice(0, 1)     // one cell: [row, cycle]
+    if (span) return [unionRect(cells(c => c.rowIdx === span[0] && c.colIdx >= span[1] && c.colIdx <= span[2]))].filter(Boolean)   // [row, from, to]
     if (row !== undefined) return [unionRect(cells(c => c.rowIdx === row))].filter(Boolean)
     if (range) {                           // several rows together (with the brace under them)
       const r = unionRect(cells(c => c.rowIdx >= range[0] && c.rowIdx <= range[1]))

@@ -484,7 +484,7 @@
                 "es": "¿Quién marca el tiempo del bucle?",
                 "ca": "Qui marca el temps del bucle?"
               },
-              "minutes": "10–12",
+              "minutes": "13–16",
               "first": "q-pace",
               "last": "rule"
             },
@@ -1960,7 +1960,8 @@
           "timeline:cycles=30",
           "timeline:fill=off",
           "timeline:bare=off",
-          "timeline:details=off"
+          "timeline:details=off",
+          "timeline:iterations=2"
         ],
         "explore": true,
         "next": [
@@ -2018,9 +2019,9 @@
                 }
               ],
               "text": {
-                "en": "<p>Experiment with the mouse <b>wheel</b>, <b>Enter</b>, <b>Space</b>, the <b>arrows</b> and <b>Page Up / Page Down</b>.</p>",
-                "es": "<p>Experimenta con la <b>rueda</b> del ratón, <b>Intro</b>, la <b>barra espaciadora</b>, las <b>flechas</b> y <b>Re Pág / Av Pág</b>.</p>",
-                "ca": "<p>Experimenta amb la <b>roda</b> del ratolí, <b>Retorn</b>, la <b>barra d'espai</b>, les <b>fletxes</b> i <b>Re Pàg / Av Pàg</b>.</p>"
+                "en": "<p>Experiment with <b>Enter</b>, <b>Space</b>, the <b>arrows</b> and <b>Page Up / Page Down</b>.</p>",
+                "es": "<p>Experimenta con <b>Intro</b>, la <b>barra espaciadora</b>, las <b>flechas</b> y <b>Re Pág / Av Pág</b>.</p>",
+                "ca": "<p>Experimenta amb <b>Retorn</b>, la <b>barra d'espai</b>, les <b>fletxes</b> i <b>Re Pàg / Av Pàg</b>.</p>"
               }
             }
           ]
@@ -2695,7 +2696,7 @@
           "timeline:cycles=30",
           "timeline:details=off",
           "timeline:iterations=2",
-          "timeline:pin=6,3"
+          "timeline:pin=off"
         ],
         "next": [
           "in-order"
@@ -2728,7 +2729,8 @@
           "timeline:critical=off",
           "timeline:cycles=30",
           "timeline:details=off",
-          "timeline:iterations=2"
+          "timeline:iterations=2",
+          "timeline:pin=off"
         ],
         "guide": {
           "stops": [
@@ -2776,10 +2778,86 @@
                 }
               ],
               "text": {
-                "en": "<p>Then each instruction executes as soon as its inputs are ready: in the order that the graph allows, not in the order of the program.</p>",
-                "es": "<p>Después, cada instrucción se ejecuta en cuanto sus entradas están listas: en el orden que permite el grafo, no en el orden del programa.</p>",
-                "ca": "<p>Després, cada instrucció s'executa tan bon punt les seves entrades són a punt: en l'ordre que permet el graf, no en l'ordre del programa.</p>"
-              }
+                "en": "<p>Order of execution in iteration 0: <b><span data-seq=\"0\">2 | 4 | 6</span><span data-seq=\"1\">, 7</span><span data-seq=\"2\">, 8</span><span data-seq=\"3\">, 3</span><span data-seq=\"4\">, 5</span></b></p><p data-seq=\"0\" style=\"font-size:0.85em;color:#555\">(|: in the same cycle)</p><p data-seq=\"5\">Each instruction executes as soon as its inputs are ready: in the order that the graph allows, not in the order of the program.</p>",
+                "es": "<p>Orden de ejecución en la iteración 0: <b><span data-seq=\"0\">2 | 4 | 6</span><span data-seq=\"1\">, 7</span><span data-seq=\"2\">, 8</span><span data-seq=\"3\">, 3</span><span data-seq=\"4\">, 5</span></b></p><p data-seq=\"0\" style=\"font-size:0.85em;color:#555\">(|: en el mismo ciclo)</p><p data-seq=\"5\">Cada instrucción se ejecuta en cuanto sus entradas están listas: en el orden que permite el grafo, no en el orden del programa.</p>",
+                "ca": "<p>Ordre d'execució a la iteració 0: <b><span data-seq=\"0\">2 | 4 | 6</span><span data-seq=\"1\">, 7</span><span data-seq=\"2\">, 8</span><span data-seq=\"3\">, 3</span><span data-seq=\"4\">, 5</span></b></p><p data-seq=\"0\" style=\"font-size:0.85em;color:#555\">(|: al mateix cicle)</p><p data-seq=\"5\">Cada instrucció s'executa tan bon punt les seves entrades són a punt: en l'ordre que permet el graf, no en l'ordre del programa.</p>"
+              },
+              "seq": [
+                [
+                  {
+                    "timeline": {
+                      "cells": [
+                        2,
+                        2,
+                        5
+                      ]
+                    }
+                  },
+                  {
+                    "timeline": {
+                      "cells": [
+                        4,
+                        2,
+                        5
+                      ]
+                    }
+                  },
+                  {
+                    "timeline": {
+                      "cells": [
+                        6,
+                        2,
+                        2
+                      ]
+                    }
+                  }
+                ],
+                [
+                  {
+                    "timeline": {
+                      "cells": [
+                        7,
+                        3,
+                        3
+                      ]
+                    }
+                  }
+                ],
+                [
+                  {
+                    "timeline": {
+                      "cells": [
+                        8,
+                        4,
+                        4
+                      ]
+                    }
+                  }
+                ],
+                [
+                  {
+                    "timeline": {
+                      "cells": [
+                        3,
+                        6,
+                        7
+                      ]
+                    }
+                  }
+                ],
+                [
+                  {
+                    "timeline": {
+                      "cells": [
+                        5,
+                        8,
+                        9
+                      ]
+                    }
+                  }
+                ],
+                []
+              ]
             },
             {
               "targets": [
@@ -2793,10 +2871,82 @@
                 }
               ],
               "text": {
-                "en": "<p><b>Retire in order.</b> An instruction executed early may have to be <b>undone</b> (for instance after a mispredicted branch, or an exception). Its result becomes final only when it retires, in program order: if something goes wrong, the instructions after it are discarded, and the program behaves as if it were executed sequentially.</p>",
-                "es": "<p><b>Retirada en orden.</b> Una instrucción ejecutada antes de tiempo puede tener que <b>deshacerse</b> (por ejemplo, tras un salto mal predicho o una excepción). Su resultado es definitivo solo cuando se retira, en orden de programa: si algo va mal, se descartan las instrucciones posteriores, y el programa se comporta como si se ejecutara secuencialmente.</p>",
-                "ca": "<p><b>Retirada en ordre.</b> Una instrucció executada abans d'hora pot haver de <b>desfer-se</b> (per exemple, després d'un salt mal predit o una excepció). El seu resultat és definitiu només quan es retira, en ordre de programa: si alguna cosa va malament, es descarten les instruccions posteriors, i el programa es comporta com si s'executés seqüencialment.</p>"
-              }
+                "en": "<p><b>Retire in order</b>: <b><span data-seq=\"0\">2</span><span data-seq=\"1\">, 3 | 4</span><span data-seq=\"2\">, 5 | 6 | 7 | 8</span></b></p><p data-seq=\"3\">Why? An instruction executed early may have to be <b>undone</b> (for instance after a mispredicted branch, or an exception). Its result becomes final only when it retires, in program order: if something goes wrong, the instructions after it are discarded, and the program behaves as if it were executed sequentially.</p>",
+                "es": "<p><b>Retirada en orden</b>: <b><span data-seq=\"0\">2</span><span data-seq=\"1\">, 3 | 4</span><span data-seq=\"2\">, 5 | 6 | 7 | 8</span></b></p><p data-seq=\"3\">¿Por qué? Una instrucción ejecutada antes de tiempo puede tener que <b>deshacerse</b> (por ejemplo, tras un salto mal predicho o una excepción). Su resultado es definitivo solo cuando se retira, en orden de programa: si algo va mal, se descartan las instrucciones posteriores, y el programa se comporta como si se ejecutara secuencialmente.</p>",
+                "ca": "<p><b>Retirada en ordre</b>: <b><span data-seq=\"0\">2</span><span data-seq=\"1\">, 3 | 4</span><span data-seq=\"2\">, 5 | 6 | 7 | 8</span></b></p><p data-seq=\"3\">Per què? Una instrucció executada abans d'hora pot haver de <b>desfer-se</b> (per exemple, després d'un salt mal predit o una excepció). El seu resultat és definitiu només quan es retira, en ordre de programa: si alguna cosa va malament, es descarten les instruccions posteriors, i el programa es comporta com si s'executés seqüencialment.</p>"
+              },
+              "seq": [
+                [
+                  {
+                    "timeline": {
+                      "cells": [
+                        2,
+                        7,
+                        7
+                      ]
+                    }
+                  }
+                ],
+                [
+                  {
+                    "timeline": {
+                      "cells": [
+                        3,
+                        9,
+                        9
+                      ]
+                    }
+                  },
+                  {
+                    "timeline": {
+                      "cells": [
+                        4,
+                        9,
+                        9
+                      ]
+                    }
+                  }
+                ],
+                [
+                  {
+                    "timeline": {
+                      "cells": [
+                        5,
+                        11,
+                        11
+                      ]
+                    }
+                  },
+                  {
+                    "timeline": {
+                      "cells": [
+                        6,
+                        11,
+                        11
+                      ]
+                    }
+                  },
+                  {
+                    "timeline": {
+                      "cells": [
+                        7,
+                        11,
+                        11
+                      ]
+                    }
+                  },
+                  {
+                    "timeline": {
+                      "cells": [
+                        8,
+                        11,
+                        11
+                      ]
+                    }
+                  }
+                ],
+                []
+              ]
             },
             {
               "targets": [
@@ -2810,10 +2960,11 @@
                 }
               ],
               "text": {
-                "en": "<p>To keep the program order from <b class=\"stage\">D</b> to <b class=\"stage\">R</b>, the processor keeps the instructions in a queue, the <b>ROB</b> (ReOrder Buffer). It will be explained later.</p>",
-                "es": "<p>Para mantener el orden del programa de <b class=\"stage\">D</b> a <b class=\"stage\">R</b>, el procesador guarda las instrucciones en una cola, el <b>ROB</b> (ReOrder Buffer). Se explicará más adelante.</p>",
-                "ca": "<p>Per mantenir l'ordre del programa de <b class=\"stage\">D</b> a <b class=\"stage\">R</b>, el processador guarda les instruccions en una cua, el <b>ROB</b> (ReOrder Buffer). S'explicarà més endavant.</p>"
-              }
+                "en": "<p>To keep the program order from <b class=\"stage\">D</b> to <b class=\"stage\">R</b>, the processor keeps the instructions in a queue, the <b>ROB</b> (ReOrder Buffer): each instruction gets its place in the ROB when it is dispatched, and leaves the ROB when it retires, the oldest first. The ROB will be explained later.</p><svg viewBox=\"0 0 600 176\" width=\"580\" style=\"max-width:100%;display:block;margin:4px auto\" font-family=\"sans-serif\" font-size=\"15\" role=\"img\" aria-label=\"ROB\"><defs><marker id=\"l0-rob-arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#555\"/></marker><marker id=\"l0-rob-o\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#e65100\"/></marker></defs><rect x=\"30\" y=\"10\" width=\"90\" height=\"30\" rx=\"6\" fill=\"#eef3fb\" stroke=\"#7a96c2\" stroke-width=\"1.5\"/><text x=\"75\" y=\"31\" text-anchor=\"middle\" fill=\"#333\"><tspan font-weight=\"bold\" font-size=\"19\" fill=\"#000\">D</tspan>ispatch</text><line x1=\"120\" y1=\"25\" x2=\"168\" y2=\"25\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#l0-rob-arrow)\"/><rect x=\"170\" y=\"10\" width=\"90\" height=\"30\" rx=\"6\" fill=\"#eef3fb\" stroke=\"#7a96c2\" stroke-width=\"1.5\"/><text x=\"215\" y=\"31\" text-anchor=\"middle\" fill=\"#333\"><tspan font-weight=\"bold\" font-size=\"19\" fill=\"#000\">E</tspan>xecute</text><line x1=\"260\" y1=\"25\" x2=\"308\" y2=\"25\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#l0-rob-arrow)\"/><rect x=\"310\" y=\"10\" width=\"90\" height=\"30\" rx=\"6\" fill=\"#eef3fb\" stroke=\"#7a96c2\" stroke-width=\"1.5\"/><text x=\"355\" y=\"31\" text-anchor=\"middle\" fill=\"#333\"><tspan font-weight=\"bold\" font-size=\"19\" fill=\"#000\">W</tspan>rite</text><line x1=\"400\" y1=\"25\" x2=\"448\" y2=\"25\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#l0-rob-arrow)\"/><rect x=\"450\" y=\"10\" width=\"90\" height=\"30\" rx=\"6\" fill=\"#eef3fb\" stroke=\"#7a96c2\" stroke-width=\"1.5\"/><text x=\"495\" y=\"31\" text-anchor=\"middle\" fill=\"#333\"><tspan font-weight=\"bold\" font-size=\"19\" fill=\"#000\">R</tspan>etire</text><rect x=\"30\" y=\"104\" width=\"510\" height=\"40\" rx=\"6\" fill=\"#fff3e0\" stroke=\"#e65100\" stroke-width=\"2\"/><text x=\"44\" y=\"130\" font-weight=\"bold\" fill=\"#e65100\" font-size=\"17\">ROB</text><rect x=\"110\" y=\"110\" width=\"50\" height=\"28\" rx=\"4\" fill=\"white\" stroke=\"#e0a070\"/><text x=\"135\" y=\"130\" text-anchor=\"middle\" font-family=\"monospace\" fill=\"#333\">[0,8]</text><rect x=\"166\" y=\"110\" width=\"50\" height=\"28\" rx=\"4\" fill=\"white\" stroke=\"#e0a070\"/><text x=\"191\" y=\"130\" text-anchor=\"middle\" font-family=\"monospace\" fill=\"#333\">[0,7]</text><rect x=\"222\" y=\"110\" width=\"50\" height=\"28\" rx=\"4\" fill=\"white\" stroke=\"#e0a070\"/><text x=\"247\" y=\"130\" text-anchor=\"middle\" font-family=\"monospace\" fill=\"#333\">[0,6]</text><rect x=\"278\" y=\"110\" width=\"50\" height=\"28\" rx=\"4\" fill=\"white\" stroke=\"#e0a070\"/><text x=\"303\" y=\"130\" text-anchor=\"middle\" font-family=\"monospace\" fill=\"#333\">[0,5]</text><rect x=\"334\" y=\"110\" width=\"50\" height=\"28\" rx=\"4\" fill=\"white\" stroke=\"#e0a070\"/><text x=\"359\" y=\"130\" text-anchor=\"middle\" font-family=\"monospace\" fill=\"#333\">[0,4]</text><rect x=\"390\" y=\"110\" width=\"50\" height=\"28\" rx=\"4\" fill=\"white\" stroke=\"#e0a070\"/><text x=\"415\" y=\"130\" text-anchor=\"middle\" font-family=\"monospace\" fill=\"#333\">[0,3]</text><rect x=\"446\" y=\"110\" width=\"50\" height=\"28\" rx=\"4\" fill=\"white\" stroke=\"#e0a070\"/><text x=\"471\" y=\"130\" text-anchor=\"middle\" font-family=\"monospace\" fill=\"#333\">[0,2]</text><line x1=\"75\" y1=\"42\" x2=\"75\" y2=\"101\" stroke=\"#e65100\" stroke-width=\"2\" marker-end=\"url(#l0-rob-o)\"/><line x1=\"495\" y1=\"102\" x2=\"495\" y2=\"44\" stroke=\"#e65100\" stroke-width=\"2\" marker-end=\"url(#l0-rob-o)\"/><text x=\"83\" y=\"78\" fill=\"#e65100\" font-size=\"13\">enter in order</text><text x=\"487\" y=\"78\" text-anchor=\"end\" fill=\"#e65100\" font-size=\"13\">leave in order</text></svg>",
+                "es": "<p>Para mantener el orden del programa de <b class=\"stage\">D</b> a <b class=\"stage\">R</b>, el procesador guarda las instrucciones en una cola, el <b>ROB</b> (ReOrder Buffer): cada instrucción ocupa su lugar en el ROB cuando se despacha, y sale del ROB cuando se retira, la más antigua primero. El ROB se explicará más adelante.</p><svg viewBox=\"0 0 600 176\" width=\"580\" style=\"max-width:100%;display:block;margin:4px auto\" font-family=\"sans-serif\" font-size=\"15\" role=\"img\" aria-label=\"ROB\"><defs><marker id=\"l0-rob-arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#555\"/></marker><marker id=\"l0-rob-o\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#e65100\"/></marker></defs><rect x=\"30\" y=\"10\" width=\"90\" height=\"30\" rx=\"6\" fill=\"#eef3fb\" stroke=\"#7a96c2\" stroke-width=\"1.5\"/><text x=\"75\" y=\"31\" text-anchor=\"middle\" fill=\"#333\"><tspan font-weight=\"bold\" font-size=\"19\" fill=\"#000\">D</tspan>ispatch</text><line x1=\"120\" y1=\"25\" x2=\"168\" y2=\"25\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#l0-rob-arrow)\"/><rect x=\"170\" y=\"10\" width=\"90\" height=\"30\" rx=\"6\" fill=\"#eef3fb\" stroke=\"#7a96c2\" stroke-width=\"1.5\"/><text x=\"215\" y=\"31\" text-anchor=\"middle\" fill=\"#333\"><tspan font-weight=\"bold\" font-size=\"19\" fill=\"#000\">E</tspan>xecute</text><line x1=\"260\" y1=\"25\" x2=\"308\" y2=\"25\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#l0-rob-arrow)\"/><rect x=\"310\" y=\"10\" width=\"90\" height=\"30\" rx=\"6\" fill=\"#eef3fb\" stroke=\"#7a96c2\" stroke-width=\"1.5\"/><text x=\"355\" y=\"31\" text-anchor=\"middle\" fill=\"#333\"><tspan font-weight=\"bold\" font-size=\"19\" fill=\"#000\">W</tspan>rite</text><line x1=\"400\" y1=\"25\" x2=\"448\" y2=\"25\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#l0-rob-arrow)\"/><rect x=\"450\" y=\"10\" width=\"90\" height=\"30\" rx=\"6\" fill=\"#eef3fb\" stroke=\"#7a96c2\" stroke-width=\"1.5\"/><text x=\"495\" y=\"31\" text-anchor=\"middle\" fill=\"#333\"><tspan font-weight=\"bold\" font-size=\"19\" fill=\"#000\">R</tspan>etire</text><rect x=\"30\" y=\"104\" width=\"510\" height=\"40\" rx=\"6\" fill=\"#fff3e0\" stroke=\"#e65100\" stroke-width=\"2\"/><text x=\"44\" y=\"130\" font-weight=\"bold\" fill=\"#e65100\" font-size=\"17\">ROB</text><rect x=\"110\" y=\"110\" width=\"50\" height=\"28\" rx=\"4\" fill=\"white\" stroke=\"#e0a070\"/><text x=\"135\" y=\"130\" text-anchor=\"middle\" font-family=\"monospace\" fill=\"#333\">[0,8]</text><rect x=\"166\" y=\"110\" width=\"50\" height=\"28\" rx=\"4\" fill=\"white\" stroke=\"#e0a070\"/><text x=\"191\" y=\"130\" text-anchor=\"middle\" font-family=\"monospace\" fill=\"#333\">[0,7]</text><rect x=\"222\" y=\"110\" width=\"50\" height=\"28\" rx=\"4\" fill=\"white\" stroke=\"#e0a070\"/><text x=\"247\" y=\"130\" text-anchor=\"middle\" font-family=\"monospace\" fill=\"#333\">[0,6]</text><rect x=\"278\" y=\"110\" width=\"50\" height=\"28\" rx=\"4\" fill=\"white\" stroke=\"#e0a070\"/><text x=\"303\" y=\"130\" text-anchor=\"middle\" font-family=\"monospace\" fill=\"#333\">[0,5]</text><rect x=\"334\" y=\"110\" width=\"50\" height=\"28\" rx=\"4\" fill=\"white\" stroke=\"#e0a070\"/><text x=\"359\" y=\"130\" text-anchor=\"middle\" font-family=\"monospace\" fill=\"#333\">[0,4]</text><rect x=\"390\" y=\"110\" width=\"50\" height=\"28\" rx=\"4\" fill=\"white\" stroke=\"#e0a070\"/><text x=\"415\" y=\"130\" text-anchor=\"middle\" font-family=\"monospace\" fill=\"#333\">[0,3]</text><rect x=\"446\" y=\"110\" width=\"50\" height=\"28\" rx=\"4\" fill=\"white\" stroke=\"#e0a070\"/><text x=\"471\" y=\"130\" text-anchor=\"middle\" font-family=\"monospace\" fill=\"#333\">[0,2]</text><line x1=\"75\" y1=\"42\" x2=\"75\" y2=\"101\" stroke=\"#e65100\" stroke-width=\"2\" marker-end=\"url(#l0-rob-o)\"/><line x1=\"495\" y1=\"102\" x2=\"495\" y2=\"44\" stroke=\"#e65100\" stroke-width=\"2\" marker-end=\"url(#l0-rob-o)\"/><text x=\"83\" y=\"78\" fill=\"#e65100\" font-size=\"13\">entran en orden</text><text x=\"487\" y=\"78\" text-anchor=\"end\" fill=\"#e65100\" font-size=\"13\">salen en orden</text></svg>",
+                "ca": "<p>Per mantenir l'ordre del programa de <b class=\"stage\">D</b> a <b class=\"stage\">R</b>, el processador guarda les instruccions en una cua, el <b>ROB</b> (ReOrder Buffer): cada instrucció ocupa el seu lloc al ROB quan es despatxa, i surt del ROB quan es retira, la més antiga primer. El ROB s'explicarà més endavant.</p><svg viewBox=\"0 0 600 176\" width=\"580\" style=\"max-width:100%;display:block;margin:4px auto\" font-family=\"sans-serif\" font-size=\"15\" role=\"img\" aria-label=\"ROB\"><defs><marker id=\"l0-rob-arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#555\"/></marker><marker id=\"l0-rob-o\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#e65100\"/></marker></defs><rect x=\"30\" y=\"10\" width=\"90\" height=\"30\" rx=\"6\" fill=\"#eef3fb\" stroke=\"#7a96c2\" stroke-width=\"1.5\"/><text x=\"75\" y=\"31\" text-anchor=\"middle\" fill=\"#333\"><tspan font-weight=\"bold\" font-size=\"19\" fill=\"#000\">D</tspan>ispatch</text><line x1=\"120\" y1=\"25\" x2=\"168\" y2=\"25\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#l0-rob-arrow)\"/><rect x=\"170\" y=\"10\" width=\"90\" height=\"30\" rx=\"6\" fill=\"#eef3fb\" stroke=\"#7a96c2\" stroke-width=\"1.5\"/><text x=\"215\" y=\"31\" text-anchor=\"middle\" fill=\"#333\"><tspan font-weight=\"bold\" font-size=\"19\" fill=\"#000\">E</tspan>xecute</text><line x1=\"260\" y1=\"25\" x2=\"308\" y2=\"25\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#l0-rob-arrow)\"/><rect x=\"310\" y=\"10\" width=\"90\" height=\"30\" rx=\"6\" fill=\"#eef3fb\" stroke=\"#7a96c2\" stroke-width=\"1.5\"/><text x=\"355\" y=\"31\" text-anchor=\"middle\" fill=\"#333\"><tspan font-weight=\"bold\" font-size=\"19\" fill=\"#000\">W</tspan>rite</text><line x1=\"400\" y1=\"25\" x2=\"448\" y2=\"25\" stroke=\"#555\" stroke-width=\"1.5\" marker-end=\"url(#l0-rob-arrow)\"/><rect x=\"450\" y=\"10\" width=\"90\" height=\"30\" rx=\"6\" fill=\"#eef3fb\" stroke=\"#7a96c2\" stroke-width=\"1.5\"/><text x=\"495\" y=\"31\" text-anchor=\"middle\" fill=\"#333\"><tspan font-weight=\"bold\" font-size=\"19\" fill=\"#000\">R</tspan>etire</text><rect x=\"30\" y=\"104\" width=\"510\" height=\"40\" rx=\"6\" fill=\"#fff3e0\" stroke=\"#e65100\" stroke-width=\"2\"/><text x=\"44\" y=\"130\" font-weight=\"bold\" fill=\"#e65100\" font-size=\"17\">ROB</text><rect x=\"110\" y=\"110\" width=\"50\" height=\"28\" rx=\"4\" fill=\"white\" stroke=\"#e0a070\"/><text x=\"135\" y=\"130\" text-anchor=\"middle\" font-family=\"monospace\" fill=\"#333\">[0,8]</text><rect x=\"166\" y=\"110\" width=\"50\" height=\"28\" rx=\"4\" fill=\"white\" stroke=\"#e0a070\"/><text x=\"191\" y=\"130\" text-anchor=\"middle\" font-family=\"monospace\" fill=\"#333\">[0,7]</text><rect x=\"222\" y=\"110\" width=\"50\" height=\"28\" rx=\"4\" fill=\"white\" stroke=\"#e0a070\"/><text x=\"247\" y=\"130\" text-anchor=\"middle\" font-family=\"monospace\" fill=\"#333\">[0,6]</text><rect x=\"278\" y=\"110\" width=\"50\" height=\"28\" rx=\"4\" fill=\"white\" stroke=\"#e0a070\"/><text x=\"303\" y=\"130\" text-anchor=\"middle\" font-family=\"monospace\" fill=\"#333\">[0,5]</text><rect x=\"334\" y=\"110\" width=\"50\" height=\"28\" rx=\"4\" fill=\"white\" stroke=\"#e0a070\"/><text x=\"359\" y=\"130\" text-anchor=\"middle\" font-family=\"monospace\" fill=\"#333\">[0,4]</text><rect x=\"390\" y=\"110\" width=\"50\" height=\"28\" rx=\"4\" fill=\"white\" stroke=\"#e0a070\"/><text x=\"415\" y=\"130\" text-anchor=\"middle\" font-family=\"monospace\" fill=\"#333\">[0,3]</text><rect x=\"446\" y=\"110\" width=\"50\" height=\"28\" rx=\"4\" fill=\"white\" stroke=\"#e0a070\"/><text x=\"471\" y=\"130\" text-anchor=\"middle\" font-family=\"monospace\" fill=\"#333\">[0,2]</text><line x1=\"75\" y1=\"42\" x2=\"75\" y2=\"101\" stroke=\"#e65100\" stroke-width=\"2\" marker-end=\"url(#l0-rob-o)\"/><line x1=\"495\" y1=\"102\" x2=\"495\" y2=\"44\" stroke=\"#e65100\" stroke-width=\"2\" marker-end=\"url(#l0-rob-o)\"/><text x=\"83\" y=\"78\" fill=\"#e65100\" font-size=\"13\">entren en ordre</text><text x=\"487\" y=\"78\" text-anchor=\"end\" fill=\"#e65100\" font-size=\"13\">surten en ordre</text></svg>"
+              },
+              "wide": true
             }
           ]
         }
@@ -2961,7 +3112,8 @@
           "timeline:critical=off",
           "timeline:cycles=30",
           "timeline:details=off",
-          "timeline:iterations=2"
+          "timeline:iterations=2",
+          "timeline:pin=off"
         ],
         "next": [
           "recap-start"
@@ -2972,7 +3124,8 @@
               "targets": [
                 {
                   "timeline": {
-                    "cell": [
+                    "cells": [
+                      2,
                       2,
                       5
                     ]
@@ -2980,24 +3133,18 @@
                 },
                 {
                   "timeline": {
-                    "cell": [
+                    "cells": [
                       3,
+                      2,
                       5
                     ]
                   }
                 },
                 {
                   "timeline": {
-                    "cell": [
+                    "cells": [
                       4,
-                      6
-                    ]
-                  }
-                },
-                {
-                  "timeline": {
-                    "cell": [
-                      4,
+                      6,
                       7
                     ]
                   }
@@ -3007,30 +3154,34 @@
                 "en": "<p>[0,4] needs the two loads of iteration 0. Their last <b class=\"stage\">E</b> is in cycle 5: it executes in 6 and <b>7</b>.</p>",
                 "es": "<p>[0,4] necesita las dos cargas de la iteración 0. Su última <b class=\"stage\">E</b> está en el ciclo 5: se ejecuta en el 6 y el <b>7</b>.</p>",
                 "ca": "<p>[0,4] necessita les dues càrregues de la iteració 0. La seva última <b class=\"stage\">E</b> és al cicle 5: s'executa al 6 i al <b>7</b>.</p>"
-              }
+              },
+              "arrows": [
+                [
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  2
+                ]
+              ]
             },
             {
               "targets": [
                 {
                   "timeline": {
-                    "cell": [
+                    "cells": [
                       4,
+                      6,
                       7
                     ]
                   }
                 },
                 {
                   "timeline": {
-                    "cell": [
+                    "cells": [
                       5,
-                      8
-                    ]
-                  }
-                },
-                {
-                  "timeline": {
-                    "cell": [
-                      5,
+                      8,
                       9
                     ]
                   }
@@ -3040,38 +3191,39 @@
                 "en": "<p>[0,5] needs the tmp of [0,4], ready after cycle 7: it executes in 8 and <b>9</b>.</p>",
                 "es": "<p>[0,5] necesita el tmp de [0,4], listo tras el ciclo 7: se ejecuta en el 8 y el <b>9</b>.</p>",
                 "ca": "<p>[0,5] necessita el tmp de [0,4], a punt després del cicle 7: s'executa al 8 i al <b>9</b>.</p>"
-              }
+              },
+              "arrows": [
+                [
+                  0,
+                  1
+                ]
+              ]
             },
             {
               "targets": [
                 {
                   "timeline": {
-                    "cell": [
+                    "cells": [
                       9,
+                      3,
                       6
                     ]
                   }
                 },
                 {
                   "timeline": {
-                    "cell": [
+                    "cells": [
                       10,
+                      3,
                       6
                     ]
                   }
                 },
                 {
                   "timeline": {
-                    "cell": [
+                    "cells": [
                       11,
-                      7
-                    ]
-                  }
-                },
-                {
-                  "timeline": {
-                    "cell": [
-                      11,
+                      7,
                       8
                     ]
                   }
@@ -3081,38 +3233,43 @@
                 "en": "<p>In iteration 1 the loads end in cycle 6: [1,4] executes in 7 and 8.</p>",
                 "es": "<p>En la iteración 1 las cargas acaban en el ciclo 6: [1,4] se ejecuta en el 7 y el 8.</p>",
                 "ca": "<p>A la iteració 1 les càrregues acaben al cicle 6: [1,4] s'executa al 7 i al 8.</p>"
-              }
+              },
+              "arrows": [
+                [
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  2
+                ]
+              ]
             },
             {
               "targets": [
                 {
                   "timeline": {
-                    "cell": [
+                    "cells": [
                       11,
+                      7,
                       8
                     ]
                   }
                 },
                 {
                   "timeline": {
-                    "cell": [
+                    "cells": [
                       5,
+                      8,
                       9
                     ]
                   }
                 },
                 {
                   "timeline": {
-                    "cell": [
+                    "cells": [
                       12,
-                      10
-                    ]
-                  }
-                },
-                {
-                  "timeline": {
-                    "cell": [
-                      12,
+                      10,
                       11
                     ]
                   }
@@ -3122,7 +3279,17 @@
                 "en": "<p>[1,5] needs two data: the tmp of [1,4], ready after cycle 8, and the sum of [0,5], ready after cycle 9. It waits for the <b>last</b> one: 10 and <b>11</b>.</p>",
                 "es": "<p>[1,5] necesita dos datos: el tmp de [1,4], listo tras el ciclo 8, y la sum de [0,5], lista tras el ciclo 9. Espera al <b>último</b>: 10 y <b>11</b>.</p>",
                 "ca": "<p>[1,5] necessita dues dades: el tmp de [1,4], a punt després del cicle 8, i la sum de [0,5], a punt després del cicle 9. Espera l'<b>última</b>: 10 i <b>11</b>.</p>"
-              }
+              },
+              "arrows": [
+                [
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  2
+                ]
+              ]
             }
           ]
         }
@@ -3173,7 +3340,10 @@
           "selectProgram:V1",
           "switchTo:timelineComponent",
           "timeline:critical=off",
-          "timeline:details=off"
+          "timeline:details=off",
+          "timeline:cycles=30",
+          "timeline:iterations=2",
+          "timeline:pin=off"
         ],
         "next": [
           "recap-rename"
@@ -3257,11 +3427,15 @@
           }
         },
         "actions": [
-          "sidePanel:hide",
-          "selectProgram:V1",
+          "sidePanel:show",
+          "selectProgram:Base",
+          "programView:perf",
           "switchTo:timelineComponent",
           "timeline:critical=off",
-          "timeline:details=off"
+          "timeline:details=off",
+          "timeline:cycles=30",
+          "timeline:iterations=2",
+          "timeline:pin=off"
         ],
         "next": [
           "recap-order"
@@ -3349,7 +3523,10 @@
           "selectProgram:V1",
           "switchTo:timelineComponent",
           "timeline:critical=off",
-          "timeline:details=off"
+          "timeline:details=off",
+          "timeline:cycles=30",
+          "timeline:iterations=2",
+          "timeline:pin=off"
         ],
         "next": [
           "recap-3"
@@ -3410,7 +3587,10 @@
           "selectProgram:V1",
           "switchTo:timelineComponent",
           "timeline:critical=off",
-          "timeline:details=off"
+          "timeline:details=off",
+          "timeline:cycles=30",
+          "timeline:iterations=2",
+          "timeline:pin=off"
         ],
         "next": [
           "welcome"
@@ -3432,9 +3612,9 @@
           "ca": "Una iteració, i el bucle"
         },
         "questionText": {
-          "en": "<p><b>(a)</b> How long does iteration 0 take, from its first <b class=\"stage\">E</b> to the last <b class=\"stage\">E</b> of [0,5]?</p><p><b>(b)</b> Later, every how many cycles does the pattern repeat?</p>",
-          "es": "<p><b>(a)</b> ¿Cuánto dura la iteración 0, de su primera <b class=\"stage\">E</b> a la última <b class=\"stage\">E</b> de [0,5]?</p><p><b>(b)</b> Más adelante, ¿cada cuántos ciclos se repite el patrón?</p>",
-          "ca": "<p><b>(a)</b> Quant dura la iteració 0, de la seva primera <b class=\"stage\">E</b> a l'última <b class=\"stage\">E</b> de [0,5]?</p><p><b>(b)</b> Més endavant, cada quants cicles es repeteix el patró?</p>"
+          "en": "<p><b>(a)</b> How long does iteration 0 take, from its first <b class=\"stage\">E</b> to the last <b class=\"stage\">E</b> of [0,5]?</p><p><b>(b)</b> How many cycles does iteration 1 add: how much later than iteration 0 does it end?</p>",
+          "es": "<p><b>(a)</b> ¿Cuánto dura la iteración 0, desde su primera <b class=\"stage\">E</b> hasta la última <b class=\"stage\">E</b> de [0,5]?</p><p><b>(b)</b> ¿Cuántos ciclos añade la iteración 1: cuánto más tarde que la iteración 0 acaba?</p>",
+          "ca": "<p><b>(a)</b> Quant dura la iteració 0, des de la seva primera <b class=\"stage\">E</b> fins a l'última <b class=\"stage\">E</b> de [0,5]?</p><p><b>(b)</b> Quants cicles afegeix la iteració 1: quant més tard que la iteració 0 acaba?</p>"
         },
         "answerMode": "numbers",
         "answers": [],
@@ -3453,9 +3633,9 @@
               "ca": "cicles"
             },
             "correct": {
-              "en": "Yes: from cycle 2 to cycle 9: a load (4) and two additions (2 + 2).",
-              "es": "Sí: del ciclo 2 al 9: una carga (4) y dos sumas (2 + 2).",
-              "ca": "Sí: del cicle 2 al 9: una càrrega (4) i dues sumes (2 + 2)."
+              "en": "Yes: from cycle 2 to cycle 9 (the blue line): a load (4) and two additions (2 + 2).",
+              "es": "Sí: del ciclo 2 al ciclo 9 (la línea azul): una carga (4) y dos sumas (2 + 2).",
+              "ca": "Sí: del cicle 2 al cicle 9 (la línia blava): una càrrega (4) i dues sumes (2 + 2)."
             },
             "wrong": {
               "en": "The loads start in cycle 2. In which cycle is the last E of [0,5]? Count both ends.",
@@ -3465,9 +3645,9 @@
           },
           {
             "label": {
-              "en": "(b) Between iterations",
-              "es": "(b) Entre iteraciones",
-              "ca": "(b) Entre iteracions"
+              "en": "(b) Iteration 1 adds",
+              "es": "(b) La iteración 1 añade",
+              "ca": "(b) La iteració 1 afegeix"
             },
             "value": 4,
             "tolerance": 0.01,
@@ -3477,14 +3657,14 @@
               "ca": "cicles"
             },
             "correct": {
-              "en": "Yes: one iteration every 4 cycles, the 4 cycles measured in part 1. The time of the loop is the <b>distance</b> between iterations, not the length of one.",
-              "es": "Sí: una iteración cada 4 ciclos, los 4 ciclos medidos en la parte 1. El tiempo del bucle es la <b>distancia</b> entre iteraciones, no la duración de una.",
-              "ca": "Sí: una iteració cada 4 cicles, els 4 cicles mesurats a la part 1. El temps del bucle és la <b>distància</b> entre iteracions, no la durada d'una."
+              "en": "Yes: iteration 1 executes during 11 cycles (the green line), but 7 of them are the same as those of iteration 0 (in orange): it only adds <b>4</b> (the red line), the 4 cycles measured in part 1. The time of the loop is the <b>distance</b> between iterations, not the length of one.",
+              "es": "Sí: la iteración 1 se ejecuta durante 11 ciclos (la línea verde), pero 7 de ellos son los mismos que los de la iteración 0 (en naranja): solo añade <b>4</b> (la línea roja), los 4 ciclos medidos en la parte 1. El tiempo del bucle es la <b>distancia</b> entre iteraciones, no la duración de una.",
+              "ca": "Sí: la iteració 1 s'executa durant 11 cicles (la línia verda), però 7 d'ells són els mateixos que els de la iteració 0 (en taronja): només n'afegeix <b>4</b> (la línia vermella), els 4 cicles mesurats a la part 1. El temps del bucle és la <b>distància</b> entre iteracions, no la durada d'una."
             },
             "wrong": {
-              "en": "Compare, for example, the last E of [1,5] and that of [2,5].",
-              "es": "Compara, por ejemplo, la última E de [1,5] y la de [2,5].",
-              "ca": "Compara, per exemple, l'última E de [1,5] i la de [2,5]."
+              "en": "Iteration 1 ends with the last E of [1,5]. Compare it with that of [0,5].",
+              "es": "La iteración 1 acaba con la última E de [1,5]. Compárala con la de [0,5].",
+              "ca": "La iteració 1 acaba amb l'última E de [1,5]. Compara-la amb la de [0,5]."
             }
           }
         ],
@@ -3496,9 +3676,9 @@
           },
           "show": {
             "text": {
-              "en": "<p>The last E of [0,5], [1,5] and [2,5] are in cycles 9, 13 and 17.</p>",
-              "es": "<p>Las últimas E de [0,5], [1,5] y [2,5] están en los ciclos 9, 13 y 17.</p>",
-              "ca": "<p>Les últimes E de [0,5], [1,5] i [2,5] són als cicles 9, 13 i 17.</p>"
+              "en": "<p>The last E of [0,5] and of [1,5] are in cycles 9 and 13.</p>",
+              "es": "<p>La última E de [0,5] y la de [1,5] están en los ciclos 9 y 13.</p>",
+              "ca": "<p>L'última E de [0,5] i la de [1,5] són als cicles 9 i 13.</p>"
             },
             "selector": "#canvas-container"
           }
@@ -3511,10 +3691,16 @@
           "selectProgram:Base",
           "switchTo:timelineComponent",
           "timeline:critical=off",
-          "timeline:cycles=36"
+          "timeline:cycles=30",
+          "timeline:details=off",
+          "timeline:iterations=2",
+          "timeline:pin=off"
         ],
         "next": [
           "q-pace-v1"
+        ],
+        "solvedActions": [
+          "timeline:spans=2-9/0,3-13/1,10-13/+"
         ]
       },
       {
@@ -3540,9 +3726,9 @@
             },
             "isCorrect": true,
             "explanation": {
-              "en": "Yes: the iterations are not shorter: they <b>overlap more</b>. What stops those of Base from doing the same?",
-              "es": "Sí: las iteraciones no son más cortas: se <b>solapan más</b>. ¿Qué impide a las de Base hacer lo mismo?",
-              "ca": "Sí: les iteracions no són més curtes: se <b>solapen més</b>. Què impedeix a les de Base fer el mateix?"
+              "en": "Yes: the iterations are not shorter: they <b>overlap more</b>. Iteration 1 executes during 9 cycles (the green line), 7 of them at the same time as iteration 0 (in orange): it only adds <b>2</b> (the red line). What stops those of Base from doing the same?",
+              "es": "Sí: las iteraciones no son más cortas: <b>se solapan más</b>. La iteración 1 se ejecuta durante 9 ciclos (la línea verde), 7 de ellos a la vez que la iteración 0 (en naranja): solo añade <b>2</b> (la línea roja). ¿Qué impide que las de Base hagan lo mismo?",
+              "ca": "Sí: les iteracions no són més curtes: <b>se solapen més</b>. La iteració 1 s'executa durant 9 cicles (la línia verda), 7 d'ells alhora que la iteració 0 (en taronja): només n'afegeix <b>2</b> (la línia vermella). Què impedeix que les de Base facin el mateix?"
             }
           },
           {
@@ -3593,9 +3779,9 @@
           },
           "show": {
             "text": {
-              "en": "<p>The last E of [0,5], [1,5] and [2,5] are in cycles 9, 11 and 13.</p>",
-              "es": "<p>Las últimas E de [0,5], [1,5] y [2,5] están en los ciclos 9, 11 y 13.</p>",
-              "ca": "<p>Les últimes E de [0,5], [1,5] i [2,5] són als cicles 9, 11 i 13.</p>"
+              "en": "<p>The last E of [0,5] and of [1,5] are in cycles 9 and 11.</p>",
+              "es": "<p>La última E de [0,5] y la de [1,5] están en los ciclos 9 y 11.</p>",
+              "ca": "<p>L'última E de [0,5] i la de [1,5] són als cicles 9 i 11.</p>"
             },
             "selector": "#canvas-container"
           }
@@ -3608,10 +3794,16 @@
           "selectProgram:V1",
           "switchTo:timelineComponent",
           "timeline:critical=off",
-          "timeline:cycles=36"
+          "timeline:cycles=30",
+          "timeline:details=off",
+          "timeline:iterations=2",
+          "timeline:pin=off"
         ],
         "next": [
           "q-back"
+        ],
+        "solvedActions": [
+          "timeline:spans=2-9/0,3-11/1,10-11/+"
         ]
       },
       {
@@ -3623,9 +3815,9 @@
           "ca": "Des del final, cap enrere"
         },
         "questionText": {
-          "en": "<p>Start at the addition <b>[2,5]</b> and go back, each time to the one that gave its <b>last</b> data.</p><p><b>Which path do you get?</b></p>",
-          "es": "<p>Parte de la suma <b>[2,5]</b> y ve hacia atrás, siempre a quien le dio su <b>último</b> dato.</p><p><b>¿Qué camino sale?</b></p>",
-          "ca": "<p>Parteix de la suma <b>[2,5]</b> i ves cap enrere, sempre a qui li va donar l'<b>última</b> dada.</p><p><b>Quin camí surt?</b></p>"
+          "en": "<p style=\"font-size:0.9em;color:#555\">Iteration 2 is lower down: if you do not see it, scroll the timeline with the mouse wheel.</p><p>Start at the addition <b>[2,5]</b> and go back, each time to the one that gave its <b>last</b> data.</p><p><b>Which path do you get?</b></p>",
+          "es": "<p style=\"font-size:0.9em;color:#555\">La iteración 2 está más abajo: si no la ves, desplaza el timeline con la rueda del ratón.</p><p>Parte de la suma <b>[2,5]</b> y ve hacia atrás, siempre a quien le dio su <b>último</b> dato.</p><p><b>¿Qué camino sale?</b></p>",
+          "ca": "<p style=\"font-size:0.9em;color:#555\">La iteració 2 és més avall: si no la veus, desplaça el timeline amb la roda del ratolí.</p><p>Parteix de la suma <b>[2,5]</b> i ves cap enrere, sempre a qui li va donar l'<b>última</b> dada.</p><p><b>Quin camí surt?</b></p>"
         },
         "answerMode": "single",
         "answers": [
@@ -3637,9 +3829,9 @@
             },
             "isCorrect": true,
             "explanation": {
-              "en": "Yes: an unbroken chain of additions to <i>sum</i>, two in each iteration, that crosses from one iteration to the next.",
-              "es": "Sí: una cadena ininterrumpida de sumas a <i>sum</i>, dos en cada iteración, que pasa de una iteración a la siguiente.",
-              "ca": "Sí: una cadena ininterrompuda de sumes a <i>sum</i>, dues a cada iteració, que passa d'una iteració a la següent."
+              "en": "Yes: an unbroken chain of additions to <i>sum</i>, two in each iteration, that crosses from one iteration to the next. Their <b class=\"stage\">E</b> are in red in the timeline.",
+              "es": "Sí: una cadena ininterrumpida de sumas a <i>sum</i>, dos en cada iteración, que pasa de una iteración a la siguiente. Sus <b class=\"stage\">E</b> están en rojo en el timeline.",
+              "ca": "Sí: una cadena ininterrompuda de sumes a <i>sum</i>, dues a cada iteració, que passa d'una iteració a la següent. Les seves <b class=\"stage\">E</b> són en vermell al timeline."
             }
           },
           {
@@ -3705,7 +3897,187 @@
           "selectProgram:Base",
           "switchTo:timelineComponent",
           "timeline:critical=off",
-          "timeline:cycles=36"
+          "timeline:cycles=30",
+          "timeline:details=off",
+          "timeline:pin=off",
+          "timeline:iterations=3",
+          "timeline:scaleIterations=2"
+        ],
+        "next": [
+          "walk-sum"
+        ],
+        "solvedActions": [
+          "timeline:marks=19:16-17,17:14-15,12:12-13,10:10-11"
+        ]
+      },
+      {
+        "id": "walk-sum",
+        "type": "question",
+        "position": "right",
+        "wWidth": 460,
+        "title": {
+          "en": "Backwards, with the keyboard",
+          "es": "Hacia atrás, con el teclado",
+          "ca": "Cap enrere, amb el teclat"
+        },
+        "questionText": {
+          "en": "<p>Click the last <b class=\"stage\">E</b> of <b>[2,5]</b>, the last <i>sum = sum + tmp</i>, to pin it. Then press <b>Shift+Enter</b> again and again: the cursor goes back cell by cell and, from the first <b class=\"stage\">E</b>, to the <b class=\"stage\">W</b> of the instruction that gave the last data, until the beginning.</p><p><b>How many additions <i>sum = sum + tmp</i> are on the way, [2,5] included? And how many other instructions?</b></p>",
+          "es": "<p>Haz clic en la última <b class=\"stage\">E</b> de <b>[2,5]</b>, la última <i>sum = sum + tmp</i>, para fijarla. Después pulsa <b>Mayús+Intro</b> una y otra vez: el cursor retrocede celda a celda y, desde la primera <b class=\"stage\">E</b>, va a la <b class=\"stage\">W</b> de la instrucción que dio el último dato, hasta el principio.</p><p><b>¿Cuántas sumas <i>sum = sum + tmp</i> hay en el camino, [2,5] incluida? ¿Y cuántas instrucciones de otro tipo?</b></p>",
+          "ca": "<p>Fes clic a l'última <b class=\"stage\">E</b> de <b>[2,5]</b>, l'última <i>sum = sum + tmp</i>, per fixar-la. Després prem <b>Maj+Retorn</b> un cop i un altre: el cursor retrocedeix cel·la a cel·la i, des de la primera <b class=\"stage\">E</b>, va a la <b class=\"stage\">W</b> de la instrucció que va donar l'última dada, fins al principi.</p><p><b>Quantes sumes <i>sum = sum + tmp</i> hi ha al camí, [2,5] inclosa? I quantes instruccions d'un altre tipus?</b></p>"
+        },
+        "answerMode": "numbers",
+        "answers": [],
+        "numericFields": [
+          {
+            "label": {
+              "en": "(a) Additions",
+              "es": "(a) Sumas",
+              "ca": "(a) Sumes"
+            },
+            "value": 6,
+            "tolerance": 0.01,
+            "correct": {
+              "en": "Yes: [2,5], [2,3], [1,5], [1,3], [0,5] and [0,3]: two in each iteration.",
+              "es": "Sí: [2,5], [2,3], [1,5], [1,3], [0,5] y [0,3]: dos en cada iteración.",
+              "ca": "Sí: [2,5], [2,3], [1,5], [1,3], [0,5] i [0,3]: dues a cada iteració."
+            },
+            "wrong": {
+              "en": "Count the rows sum = sum + tmp that the cursor visits, from [2,5] to iteration 0.",
+              "es": "Cuenta las filas sum = sum + tmp que visita el cursor, de [2,5] a la iteración 0.",
+              "ca": "Compta les files sum = sum + tmp que visita el cursor, de [2,5] a la iteració 0."
+            }
+          },
+          {
+            "label": {
+              "en": "(b) Other instructions",
+              "es": "(b) Otras instrucciones",
+              "ca": "(b) Altres instruccions"
+            },
+            "value": 2,
+            "tolerance": 0.01,
+            "correct": {
+              "en": "Yes: the load [0,2] and i = 0, at the beginning. All the rest of the way is additions.",
+              "es": "Sí: la carga [0,2] e i = 0, al principio. Todo el resto del camino son sumas.",
+              "ca": "Sí: la càrrega [0,2] i i = 0, al principi. Tota la resta del camí són sumes."
+            },
+            "wrong": {
+              "en": "Look at the beginning of the way, after [0,3]: which instructions does the cursor visit?",
+              "es": "Mira el principio del camino, después de [0,3]: ¿qué instrucciones visita el cursor?",
+              "ca": "Mira el principi del camí, després de [0,3]: quines instruccions visita el cursor?"
+            }
+          }
+        ],
+        "help": {
+          "hint": {
+            "en": "If the cursor does not move, click the cell again: the keys act on the pinned cell.",
+            "es": "Si el cursor no se mueve, vuelve a hacer clic en la celda: las teclas actúan sobre la celda fijada.",
+            "ca": "Si el cursor no es mou, torna a fer clic a la cel·la: les tecles actuen sobre la cel·la fixada."
+          }
+        },
+        "actions": [
+          "revertProcessor",
+          "sidePanel:hide",
+          "selectProgram:Base",
+          "switchTo:timelineComponent",
+          "timeline:critical=off",
+          "timeline:cycles=30",
+          "timeline:details=off",
+          "timeline:pin=off",
+          "timeline:iterations=3",
+          "timeline:scaleIterations=2"
+        ],
+        "next": [
+          "walk-load"
+        ]
+      },
+      {
+        "id": "walk-load",
+        "type": "question",
+        "position": "right",
+        "wWidth": 460,
+        "title": {
+          "en": "Another way back",
+          "es": "Otro camino hacia atrás",
+          "ca": "Un altre camí enrere"
+        },
+        "questionText": {
+          "en": "<p>Now do the same from the last <b class=\"stage\">E</b> of <b>[2,4]</b> <i>tmp = W[i]</i>, the last load of the timeline.</p><p><b>Which instruction appears most times on this way?</b></p>",
+          "es": "<p>Ahora haz lo mismo desde la última <b class=\"stage\">E</b> de <b>[2,4]</b> <i>tmp = W[i]</i>, la última carga del timeline.</p><p><b>¿Qué instrucción aparece más veces en este camino?</b></p>",
+          "ca": "<p>Ara fes el mateix des de l'última <b class=\"stage\">E</b> de <b>[2,4]</b> <i>tmp = W[i]</i>, l'última càrrega del timeline.</p><p><b>Quina instrucció apareix més vegades en aquest camí?</b></p>"
+        },
+        "answerMode": "single",
+        "answers": [
+          {
+            "text": {
+              "en": "i = i + 1",
+              "es": "i = i + 1",
+              "ca": "i = i + 1"
+            },
+            "isCorrect": true,
+            "explanation": {
+              "en": "Yes: [2,4] needs the i of [1,6], which needs that of [0,6]: another chain, of i, that also crosses the iterations, but with 1 cycle per iteration, against the 4 of the chain of sum.",
+              "es": "Sí: [2,4] necesita el i de [1,6], que necesita el de [0,6]: otra cadena, la de i, que también cruza las iteraciones, pero con 1 ciclo por iteración, frente a los 4 de la cadena de sum.",
+              "ca": "Sí: [2,4] necessita la i de [1,6], que necessita la de [0,6]: una altra cadena, la de i, que també travessa les iteracions, però amb 1 cicle per iteració, davant dels 4 de la cadena de sum."
+            }
+          },
+          {
+            "text": {
+              "en": "tmp = W[i]",
+              "es": "tmp = W[i]",
+              "ca": "tmp = W[i]"
+            },
+            "isCorrect": false,
+            "explanation": {
+              "en": "There is only one: [2,4]. Which instruction gives it its i?",
+              "es": "Solo hay una: [2,4]. ¿Qué instrucción le da su i?",
+              "ca": "Només n'hi ha una: [2,4]. Quina instrucció li dona la seva i?"
+            }
+          },
+          {
+            "text": {
+              "en": "sum = sum + tmp",
+              "es": "sum = sum + tmp",
+              "ca": "sum = sum + tmp"
+            },
+            "isCorrect": false,
+            "explanation": {
+              "en": "A load does not read sum: which data does it need?",
+              "es": "Una carga no lee sum: ¿qué dato necesita?",
+              "ca": "Una càrrega no llegeix sum: quina dada necessita?"
+            }
+          },
+          {
+            "text": {
+              "en": "i = 0",
+              "es": "i = 0",
+              "ca": "i = 0"
+            },
+            "isCorrect": false,
+            "explanation": {
+              "en": "It appears once, at the beginning. Which instructions does the cursor visit before it?",
+              "es": "Aparece una vez, al principio. ¿Qué instrucciones visita el cursor antes?",
+              "ca": "Apareix un cop, al principi. Quines instruccions visita el cursor abans?"
+            }
+          }
+        ],
+        "help": {
+          "hint": {
+            "en": "A load needs only the index i: who writes i?",
+            "es": "Una carga solo necesita el índice i: ¿quién escribe i?",
+            "ca": "Una càrrega només necessita l'índex i: qui escriu i?"
+          }
+        },
+        "actions": [
+          "revertProcessor",
+          "sidePanel:hide",
+          "selectProgram:Base",
+          "switchTo:timelineComponent",
+          "timeline:critical=off",
+          "timeline:cycles=30",
+          "timeline:details=off",
+          "timeline:pin=off",
+          "timeline:iterations=3",
+          "timeline:scaleIterations=2"
         ],
         "next": [
           "critical"
@@ -3734,14 +4106,12 @@
           "reveal:timelineCritical",
           "switchTo:timelineComponent",
           "timeline:critical=on",
-          "timeline:cycles=36"
+          "timeline:cycles=30",
+          "timeline:details=off",
+          "timeline:pin=off",
+          "timeline:iterations=3",
+          "timeline:scaleIterations=2"
         ],
-        "explore": true,
-        "exploreHint": {
-          "en": "<p>When you are done exploring, click <b>Continue</b>: next, an experiment.</p>",
-          "es": "<p>Cuando acabes de explorar, haz clic en <b>Continuar</b>: a continuación, un experimento.</p>",
-          "ca": "<p>Quan acabis d'explorar, fes clic a <b>Continua</b>: tot seguit, un experiment.</p>"
-        },
         "next": [
           "slow-loads"
         ]
@@ -3823,13 +4193,204 @@
           }
         ],
         "doneDescription": {
-          "en": "<p><b>{{cyclesPerAlgOp}} cycles</b>: loads 5 times slower, and the loop does not notice. Only the first iteration waits for them; the rest are loaded in advance, while the chain of additions goes on.</p><p>The table now gives the part of the critical path of each instruction (<b>% crit.</b>): the loads, the slowest ones, have practically 0 %.</p>",
-          "es": "<p><b>{{cyclesPerAlgOp}} ciclos</b>: cargas 5 veces más lentas, y el bucle ni lo nota. Solo la primera iteración las espera; las demás se cargan por adelantado, mientras avanza la cadena de sumas.</p><p>La tabla da ahora la parte del camino crítico de cada instrucción (<b>% crit.</b>): las cargas, las más lentas, tienen prácticamente un 0 %.</p>",
-          "ca": "<p><b>{{cyclesPerAlgOp}} cicles</b>: càrregues 5 vegades més lentes, i el bucle ni se n'adona. Només la primera iteració les espera; les altres es carreguen per endavant, mentre avança la cadena de sumes.</p><p>La taula dona ara la part del camí crític de cada instrucció (<b>% crit.</b>): les càrregues, les més lentes, tenen pràcticament un 0 %.</p>"
+          "en": "<p><b>{{cyclesPerAlgOp}} cycles</b>: loads 5 times slower, and the loop does not notice. Only the first iteration waits for them; the rest are loaded in advance, while the chain of additions goes on.</p>",
+          "es": "<p><b>{{cyclesPerAlgOp}} ciclos</b>: cargas 5 veces más lentas, y el bucle ni lo nota. Solo la primera iteración las espera; las demás se cargan por adelantado, mientras avanza la cadena de sumas.</p>",
+          "ca": "<p><b>{{cyclesPerAlgOp}} cicles</b>: càrregues 5 vegades més lentes, i el bucle ni se n'adona. Només la primera iteració les espera; les altres es carreguen per endavant, mentre avança la cadena de sumes.</p>"
         },
         "next": [
           "fast-add"
-        ]
+        ],
+        "doneGuide": {
+          "stops": [
+            {
+              "targets": [
+                "table.instructions-table"
+              ],
+              "text": {
+                "en": "<p>The table of the program now gives the part of the critical path of each instruction (<b>% crit.</b>): the loads, the slowest ones, have practically 0&nbsp;%; the two additions, 50&nbsp;% each.</p>",
+                "es": "<p>La tabla del programa da ahora la parte del camino crítico de cada instrucción (<b>% crít.</b>): las cargas, las más lentas, tienen prácticamente un 0&nbsp;%; las dos sumas, un 50&nbsp;% cada una.</p>",
+                "ca": "<p>La taula del programa dona ara la part del camí crític de cada instrucció (<b>% crít.</b>): les càrregues, les més lentes, tenen pràcticament un 0&nbsp;%; les dues sumes, un 50&nbsp;% cadascuna.</p>"
+              },
+              "mark": [
+                "#critical-header, td.critical-cell"
+              ]
+            },
+            {
+              "actions": [
+                "sidePanel:hide",
+                "switchTo:timelineComponent",
+                "timeline:critical=on",
+                "timeline:details=off",
+                "timeline:iterations=3"
+              ],
+              "targets": [
+                {
+                  "timeline": {
+                    "cells": [
+                      2,
+                      2,
+                      21
+                    ]
+                  }
+                },
+                {
+                  "timeline": {
+                    "cells": [
+                      3,
+                      22,
+                      23
+                    ]
+                  }
+                }
+              ],
+              "arrows": [
+                [
+                  0,
+                  1
+                ]
+              ],
+              "text": {
+                "en": "<p>Why? In the timeline, the critical path is in red. The first load, [0,2], is on it: the first addition waits for its 20 cycles.</p>",
+                "es": "<p>¿Por qué? En el timeline, el camino crítico está en rojo. La primera carga, [0,2], está en él: la primera suma espera sus 20 ciclos.</p>",
+                "ca": "<p>Per què? Al timeline, el camí crític és en vermell. La primera càrrega, [0,2], hi és: la primera suma espera els seus 20 cicles.</p>"
+              }
+            },
+            {
+              "targets": [
+                {
+                  "timeline": {
+                    "cells": [
+                      4,
+                      2,
+                      21
+                    ]
+                  }
+                },
+                {
+                  "timeline": {
+                    "cells": [
+                      9,
+                      3,
+                      22
+                    ]
+                  }
+                },
+                {
+                  "timeline": {
+                    "cells": [
+                      11,
+                      3,
+                      22
+                    ]
+                  }
+                },
+                {
+                  "timeline": {
+                    "cells": [
+                      16,
+                      4,
+                      23
+                    ]
+                  }
+                },
+                {
+                  "timeline": {
+                    "cells": [
+                      18,
+                      4,
+                      23
+                    ]
+                  }
+                }
+              ],
+              "text": {
+                "en": "<p>The other loads execute <b>at the same time</b> as the first one: when the additions need their data, they finished long ago. They are not on the critical path.</p>",
+                "es": "<p>Las otras cargas se ejecutan <b>a la vez</b> que la primera: cuando las sumas necesitan sus datos, hace tiempo que acabaron. No están en el camino crítico.</p>",
+                "ca": "<p>Les altres càrregues s'executen <b>alhora</b> que la primera: quan les sumes necessiten les seves dades, fa temps que van acabar. No són al camí crític.</p>"
+              }
+            },
+            {
+              "seq": [
+                [
+                  {
+                    "timeline": {
+                      "cells": [
+                        3,
+                        22,
+                        23
+                      ]
+                    }
+                  }
+                ],
+                [
+                  {
+                    "timeline": {
+                      "cells": [
+                        5,
+                        24,
+                        25
+                      ]
+                    }
+                  }
+                ],
+                [
+                  {
+                    "timeline": {
+                      "cells": [
+                        10,
+                        26,
+                        27
+                      ]
+                    }
+                  }
+                ],
+                [
+                  {
+                    "timeline": {
+                      "cells": [
+                        12,
+                        28,
+                        29
+                      ]
+                    }
+                  }
+                ],
+                [
+                  {
+                    "timeline": {
+                      "cells": [
+                        17,
+                        30,
+                        31
+                      ]
+                    }
+                  }
+                ],
+                [
+                  {
+                    "timeline": {
+                      "cells": [
+                        19,
+                        32,
+                        33
+                      ]
+                    }
+                  }
+                ],
+                []
+              ],
+              "text": {
+                "en": "<p>From then on, the critical path is the chain of additions.</p><p data-seq=\"6\"><b>2 + 2 cycles per iteration</b>: the same 4 cycles as with loads of 4 cycles.</p>",
+                "es": "<p>A partir de ahí, el camino crítico es la cadena de sumas.</p><p data-seq=\"6\"><b>2 + 2 ciclos por iteración</b>: los mismos 4 ciclos que con cargas de 4 ciclos.</p>",
+                "ca": "<p>A partir d'aquí, el camí crític és la cadena de sumes.</p><p data-seq=\"6\"><b>2 + 2 cicles per iteració</b>: els mateixos 4 cicles que amb càrregues de 4 cicles.</p>"
+              }
+            }
+          ],
+          "end": [
+            "sidePanel:show",
+            "switchTo:simulationComponent"
+          ]
+        }
       },
       {
         "id": "fast-add",
@@ -4125,9 +4686,9 @@
           },
           "show": {
             "text": {
-              "en": "<p>Look in the timeline at the rows i = i + 1 of several iterations: they advance 1 cycle per iteration, far ahead of the additions.</p>",
-              "es": "<p>Mira en el timeline las filas i = i + 1 de varias iteraciones: avanzan 1 ciclo por iteración, muy por delante de las sumas.</p>",
-              "ca": "<p>Mira al timeline les files i = i + 1 de diverses iteracions: avancen 1 cicle per iteració, molt per davant de les sumes.</p>"
+              "en": "<p>Look in the timeline at the rows i = i + 1 of the two iterations: they advance 1 cycle per iteration, far ahead of the additions.</p>",
+              "es": "<p>Mira en el timeline las filas i = i + 1 de las dos iteraciones: avanzan 1 ciclo por iteración, muy por delante de las sumas.</p>",
+              "ca": "<p>Mira al timeline les files i = i + 1 de les dues iteracions: avancen 1 cicle per iteració, molt per davant de les sumes.</p>"
             },
             "selector": "#canvas-container"
           }
@@ -4140,7 +4701,10 @@
           "selectProgram:Base",
           "switchTo:timelineComponent",
           "timeline:critical=off",
-          "timeline:cycles=36"
+          "timeline:cycles=30",
+          "timeline:details=off",
+          "timeline:iterations=2",
+          "timeline:pin=off"
         ],
         "next": [
           "rule"
