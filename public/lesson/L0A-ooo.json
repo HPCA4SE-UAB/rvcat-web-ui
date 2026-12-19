@@ -1492,21 +1492,28 @@
         "position": "inside-right",
         "wWidth": 400,
         "description": {
-          "en": "<p class=\"card-key\">One iteration takes 6 + 4 + 6 + 4 + 3 + 3 + 3 = <b>29 cycles</b>, as calculated.</p>",
-          "es": "<p class=\"card-key\">Una iteración tarda 6 + 4 + 6 + 4 + 3 + 3 + 3 = <b>29 ciclos</b>, como en el cálculo.</p>",
-          "ca": "<p class=\"card-key\">Una iteració triga 6 + 4 + 6 + 4 + 3 + 3 + 3 = <b>29 cicles</b>, com en el càlcul.</p>"
+          "en": "<p class=\"card-key\">One iteration takes 6 + 4 + 6 + 4 + 3 + 3 + 3 = <b>29 cycles</b>, as calculated.</p><p>Go over it again: <b>Enter</b>, one cycle; <b>Page Down</b>, one instruction (with <b>Shift</b>, or <b>Page Up</b>: back). Watch how <b>sum</b> changes in the <b>State</b>.</p>",
+          "es": "<p class=\"card-key\">Una iteración tarda 6 + 4 + 6 + 4 + 3 + 3 + 3 = <b>29 ciclos</b>, como en el cálculo.</p><p>Recórrela otra vez: <b>Intro</b>, un ciclo; <b>Av Pág</b>, una instrucción (con <b>Mayús</b>, o <b>Re Pág</b>: atrás). Mira cómo cambia <b>sum</b> en el <b>Estado</b>.</p>",
+          "ca": "<p class=\"card-key\">Una iteració triga 6 + 4 + 6 + 4 + 3 + 3 + 3 = <b>29 cicles</b>, com en el càlcul.</p><p>Torna-la a recórrer: <b>Retorn</b>, un cicle; <b>Av Pàg</b>, una instrucció (amb <b>Maj</b>, o <b>Re Pàg</b>: enrere). Mira com canvia <b>sum</b> a l'<b>Estat</b>.</p>"
         },
+        "allow": [
+          "N"
+        ],
+        "lock": [
+          "N"
+        ],
         "actions": [
           "setProcessor:ROBsize=1",
           "setProcessor:dispatch=1",
           "setProcessor:retire=1",
           "selectProgram:Base",
+          "setN:4",
           "reveal:timeline",
           "sidePanel:hide",
           "switchTo:timelineComponent",
           "timeline:ports=off",
           "timeline:cycles=36",
-          "timeline:view=detailed",
+          "timeline:view=step",
           "timeline:fill=on",
           "timeline:bare=on",
           "timeline:brace=off",
@@ -1523,6 +1530,7 @@
           },
           "stops": [
             {
+              "place": "bottom-right",
               "targets": [
                 "#canvas-container"
               ],
@@ -1538,12 +1546,13 @@
                   "timeline": {
                     "row": 2
                   }
-                }
+                },
+                "#timeline-state"
               ],
               "text": {
-                "en": "<p>A load, <b>tmp = V[i]</b>:</p><p data-from=\"7\"><b class=\"stage\">D</b> Dispatch</p><p data-from=\"8\"><b class=\"stage\">E</b> Execute: 4 cycles, its latency</p><p data-from=\"12\"><b class=\"stage\">W</b> Write the result</p><p data-from=\"13\"><b class=\"stage\">R</b> Retire</p>",
-                "es": "<p>Una carga, <b>tmp = V[i]</b>:</p><p data-from=\"7\"><b class=\"stage\">D</b> Dispatch (despacho)</p><p data-from=\"8\"><b class=\"stage\">E</b> Execute (ejecución): 4 ciclos, su latencia</p><p data-from=\"12\"><b class=\"stage\">W</b> Write (escribe el resultado)</p><p data-from=\"13\"><b class=\"stage\">R</b> Retire (retiro)</p>",
-                "ca": "<p>Una càrrega, <b>tmp = V[i]</b>:</p><p data-from=\"7\"><b class=\"stage\">D</b> Dispatch (despatx)</p><p data-from=\"8\"><b class=\"stage\">E</b> Execute (execució): 4 cicles, la seva latència</p><p data-from=\"12\"><b class=\"stage\">W</b> Write (escriu el resultat)</p><p data-from=\"13\"><b class=\"stage\">R</b> Retire (retirada)</p>"
+                "en": "<p>A load, <b>tmp = V[i]</b>:</p><p data-from=\"7\"><b class=\"stage\">D</b> Dispatch</p><p data-from=\"8\"><b class=\"stage\">E</b> Execute: 4 cycles, its latency</p><p data-from=\"12\"><b class=\"stage\">W</b> Write the result: tmp gets V[0] (<b>State</b>, on the right)</p><p data-from=\"13\"><b class=\"stage\">R</b> Retire</p>",
+                "es": "<p>Una carga, <b>tmp = V[i]</b>:</p><p data-from=\"7\"><b class=\"stage\">D</b> Dispatch (despacho)</p><p data-from=\"8\"><b class=\"stage\">E</b> Execute (ejecución): 4 ciclos, su latencia</p><p data-from=\"12\"><b class=\"stage\">W</b> Write (escribe el resultado): tmp recibe V[0] (<b>Estado</b>, a la derecha)</p><p data-from=\"13\"><b class=\"stage\">R</b> Retire (retiro)</p>",
+                "ca": "<p>Una càrrega, <b>tmp = V[i]</b>:</p><p data-from=\"7\"><b class=\"stage\">D</b> Dispatch (despatx)</p><p data-from=\"8\"><b class=\"stage\">E</b> Execute (execució): 4 cicles, la seva latència</p><p data-from=\"12\"><b class=\"stage\">W</b> Write (escriu el resultat): tmp rep V[0] (<b>Estat</b>, a la dreta)</p><p data-from=\"13\"><b class=\"stage\">R</b> Retire (retirada)</p>"
               },
               "walk": [
                 [
@@ -1562,7 +1571,8 @@
                       3
                     ]
                   }
-                }
+                },
+                "#timeline-state"
               ],
               "text": {
                 "en": "<p data-from=\"13\">The next instruction starts (<b class=\"stage\">D</b>) while the previous one retires (<b class=\"stage\">R</b>): <b class=\"stage\">R</b> adds no time.</p><p data-from=\"14\">It is a float addition: <b class=\"stage\">E</b> lasts 2 cycles.</p>",
@@ -1586,12 +1596,13 @@
                       8
                     ]
                   }
-                }
+                },
+                "#timeline-state"
               ],
               "text": {
-                "en": "<p>Only <b class=\"stage\">E</b> changes: 4, 2 or 1 cycles.</p><p>Cycles of each instruction, without <b class=\"stage\">R</b>:</p><p>6 + 4 <span data-from=\"23\">+ 6</span> <span data-from=\"27\">+ 4</span> <span data-from=\"30\">+ 3</span> <span data-from=\"33\">+ 3</span> <span data-from=\"35\">+ 3</span> <b data-from=\"35\">= 29 cycles</b></p>",
-                "es": "<p>Solo cambia <b class=\"stage\">E</b>: 4, 2 o 1 ciclos.</p><p>Ciclos de cada instrucción, sin <b class=\"stage\">R</b>:</p><p>6 + 4 <span data-from=\"23\">+ 6</span> <span data-from=\"27\">+ 4</span> <span data-from=\"30\">+ 3</span> <span data-from=\"33\">+ 3</span> <span data-from=\"35\">+ 3</span> <b data-from=\"35\">= 29 ciclos</b></p>",
-                "ca": "<p>Només canvia <b class=\"stage\">E</b>: 4, 2 o 1 cicles.</p><p>Cicles de cada instrucció, sense <b class=\"stage\">R</b>:</p><p>6 + 4 <span data-from=\"23\">+ 6</span> <span data-from=\"27\">+ 4</span> <span data-from=\"30\">+ 3</span> <span data-from=\"33\">+ 3</span> <span data-from=\"35\">+ 3</span> <b data-from=\"35\">= 29 cicles</b></p>"
+                "en": "<p>Only <b class=\"stage\">E</b> changes: 4, 2 or 1 cycles.</p><p>Cycles of each instruction, without <b class=\"stage\">R</b>:</p><p>6 + 4 <span data-from=\"23\" data-new>+ 6</span> <span data-from=\"27\" data-new>+ 4</span> <span data-from=\"30\" data-new>+ 3</span> <span data-from=\"33\" data-new>+ 3</span> <span data-from=\"35\" data-new>+ 3</span> <b data-from=\"35\" data-new>= 29 cycles</b></p>",
+                "es": "<p>Solo cambia <b class=\"stage\">E</b>: 4, 2 o 1 ciclos.</p><p>Ciclos de cada instrucción, sin <b class=\"stage\">R</b>:</p><p>6 + 4 <span data-from=\"23\" data-new>+ 6</span> <span data-from=\"27\" data-new>+ 4</span> <span data-from=\"30\" data-new>+ 3</span> <span data-from=\"33\" data-new>+ 3</span> <span data-from=\"35\" data-new>+ 3</span> <b data-from=\"35\" data-new>= 29 ciclos</b></p>",
+                "ca": "<p>Només canvia <b class=\"stage\">E</b>: 4, 2 o 1 cicles.</p><p>Cicles de cada instrucció, sense <b class=\"stage\">R</b>:</p><p>6 + 4 <span data-from=\"23\" data-new>+ 6</span> <span data-from=\"27\" data-new>+ 4</span> <span data-from=\"30\" data-new>+ 3</span> <span data-from=\"33\" data-new>+ 3</span> <span data-from=\"35\" data-new>+ 3</span> <b data-from=\"35\" data-new>= 29 cicles</b></p>"
               },
               "walk": [
                 [
@@ -1715,10 +1726,54 @@
         "wWidth": 440,
         "actions": [
           "revertProcessor",
+          "setN:1000",
           "sidePanel:show",
           "selectProgram:V1",
           "programView:perf",
           "switchTo:simulationComponent"
+        ],
+        "next": [
+          "seq-v1"
+        ]
+      },
+      {
+        "id": "seq-v1",
+        "type": "step",
+        "title": {
+          "en": "V1, one at a time",
+          "es": "V1, de una en una",
+          "ca": "V1, d'una en una"
+        },
+        "description": {
+          "en": "<p class=\"card-key\">V1, one instruction at a time, also takes 6 + 6 + 4 + 4 + 3 + 3 + 3 = <b>29 cycles</b>: in this model, the order of the additions changes nothing.</p><p>Go over it with <b>Enter</b> (one cycle) or <b>Page Down</b> (one instruction), and watch the <b>State</b>: <b>tmp</b> gets V[0] + W[0] before it is added to <b>sum</b>.</p>",
+          "es": "<p class=\"card-key\">V1, de una instrucción en una, también tarda 6 + 6 + 4 + 4 + 3 + 3 + 3 = <b>29 ciclos</b>: en este modelo, el orden de las sumas no cambia nada.</p><p>Recórrela con <b>Intro</b> (un ciclo) o <b>Av Pág</b> (una instrucción), y mira el <b>Estado</b>: <b>tmp</b> recibe V[0] + W[0] antes de sumarse a <b>sum</b>.</p>",
+          "ca": "<p class=\"card-key\">V1, d'una instrucció en una, també triga 6 + 6 + 4 + 4 + 3 + 3 + 3 = <b>29 cicles</b>: en aquest model, l'ordre de les sumes no canvia res.</p><p>Recorre-la amb <b>Retorn</b> (un cicle) o <b>Av Pàg</b> (una instrucció), i mira l'<b>Estat</b>: <b>tmp</b> rep V[0] + W[0] abans de sumar-se a <b>sum</b>.</p>"
+        },
+        "anchor": "#right-panel",
+        "position": "inside-right",
+        "wWidth": 400,
+        "allow": [
+          "N"
+        ],
+        "lock": [
+          "N"
+        ],
+        "actions": [
+          "setProcessor:ROBsize=1",
+          "setProcessor:dispatch=1",
+          "setProcessor:retire=1",
+          "selectProgram:V1",
+          "setN:4",
+          "reveal:timeline",
+          "sidePanel:hide",
+          "switchTo:timelineComponent",
+          "timeline:ports=off",
+          "timeline:cycles=36",
+          "timeline:view=step",
+          "timeline:fill=on",
+          "timeline:bare=on",
+          "timeline:reveal=off",
+          "timeline:brace=7-35"
         ],
         "next": [
           "welcome"

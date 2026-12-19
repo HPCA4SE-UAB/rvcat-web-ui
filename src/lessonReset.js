@@ -75,7 +75,7 @@ export function resetForLesson(simState, storage) {
 // The end of a lesson: the stored state of before is already back in the storage (the right panel is off)
 export function restoreAfterLesson(simState, storage) {
   Object.assign(simState, LESSON_STATE(), {
-    timelineView:         storage.getItem('timelineView') === 'compact' ? 'compact' : 'detailed',
+    timelineView:         ['compact', 'step'].includes(storage.getItem('timelineView')) ? storage.getItem('timelineView') : 'detailed',
     timelineCriticalOnly: storage.getItem('timelineCriticalOnly') === 'true',
     timelinePrefetch:     storage.getItem('timelinePrefetch') === 'true',
     processorFolded:      storage.getItem('processorFolded') === '1',

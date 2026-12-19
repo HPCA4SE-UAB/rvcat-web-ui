@@ -178,9 +178,9 @@ export function createActionRunner(ctx) {
       // the timeline has no buttons: the lesson sets what it shows (simState.timelineLesson)
       if (isTimelineOption(a) && simState.timelineLesson?.[a.key] === timelineValue(a) && $('#canvas-container')) return
       if (!$('#canvas-container')) await switchPanel('timelineComponent')
-      if (a.key === 'view') {             // timeline:view=compact|critical|detailed
-        // compact, critical (compact, critical path only) or detailed
-        simState.timelineView = a.value === 'compact' || a.value === 'critical' ? 'compact' : 'detailed'
+      if (a.key === 'view') {             // timeline:view=compact|critical|detailed|step
+        // compact, critical (compact, critical path only), step (step by step, with the state) or detailed
+        simState.timelineView = a.value === 'compact' || a.value === 'critical' ? 'compact' : a.value === 'step' ? 'step' : 'detailed'
         simState.timelineCriticalOnly = a.value === 'critical'
         await sleep(600)
         return

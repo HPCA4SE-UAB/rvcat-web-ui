@@ -254,6 +254,12 @@ Done in the simulator (`RVCAT/functional.py`, with `program.py` and `scheduler.p
 - Not yet: Rep > 1 and the epilogue (they raise an error: they are written as loops with labels); the memory trace of the program editor still uses the strides, and so does the static analysis of the programs without labels.
 - There is no editor of the data, by decision of the author: programs are written by an AI with the instructions of `.claude/skills/rvcat-lessons/programs.md`, and checked with `src/programFiles.test.js`.
 
+### The view Step by step (2026-12-19)
+
+- RVCAT gives with the values of the timeline `initial`: the registers and the arrays before the execution (an array with at most 1024 elements).
+- The Timeline has a third view, **Step by step** (`timeline:view=step` in a lesson): the cursor goes in program order (Enter: one cycle; Page Down: one instruction, to the cycle in which it changes the state), and the panel **State** gives the registers and the memory in that cycle (`src/stepState.js`). A value appears in the W of its instruction (a store: when it writes the cache); a register that the program does not give (only N and `data.registers` are given) has no value until it is written. Lesson 0A uses it in card 16, with N = 4.
+- Pending (agreed): with an out-of-order processor, the state of the R (architectural, in program order) next to the one of the W (lesson 1).
+
 ### Programs with labels (2026-12-16)
 
 - Simulator: labels, the two branches, the iterations of nested loops, the count of operations, and the error of an endless loop with the name of its loop (`tests/test_labels.py`).

@@ -96,6 +96,9 @@ why that model does not explain the measures.
   (D, E, W, R) at their own pace (Enter or Space), shows that the
   next instruction starts during the R of the previous one, and adds the cycles of the
   seven instructions: 6 + 4 + 6 + 4 + 3 + 3 + 3.
+  The timeline is in the view Step by step, with N = 4: the panel State shows each value when it is
+  written (tmp gets V[0] in its W), and at the end the student can go over the iteration again (Enter,
+  Page Down).
 - **Awareness**: the number computed by hand, 29, is the one of the timeline.
 
 ### 2.3 The model fails twice (`q-seq-v1`)
@@ -105,6 +108,11 @@ why that model does not explain the measures.
 - **How**: computes the same for V1, a program not analysed yet: also 29. Chooses what this model cannot
   explain: the 4 cycles, and the difference between Base and V1.
 - **Awareness**: closes the part with a new case: the student finds the limit of their own model.
+
+### 2.4 V1, one at a time (`seq-v1`)
+- After the answer: V1 in the view Step by step, also 29 cycles (6 + 6 + 4 + 4 + 3 + 3 + 3); the student
+  sees in the State that tmp gets V[0] + W[0] before it is added to sum: the order of the additions
+  changes nothing in this model.
 
 ## Part 3. When does each instruction start? (10–12 min)
 

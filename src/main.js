@@ -15,7 +15,7 @@ function loadSimulationSettings() {
 
 // The view of the timeline, remembered between sessions
 function loadTimelineView() {
-  try { return localStorage.getItem('timelineView') === 'compact' ? 'compact' : 'detailed' } catch { return 'detailed' }
+  try { const v = localStorage.getItem('timelineView'); return ['compact', 'step'].includes(v) ? v : 'detailed' } catch { return 'detailed' }
 }
 
 // Create reactive state: data shared between components; changes provoke reactions
@@ -45,7 +45,7 @@ const SimulationState = reactive({
   timelineFit:         null,
   timelineLesson:      {},        // a lesson limits the timeline: { cycles, critical, ports, cache, width } (actions timeline:...)
   helpRequest:         null,      // { topic: 'cache', nonce }: open a help (the timeline asks for the help of the cache)
-  timelineView:        loadTimelineView(),  // 'detailed' | 'compact' (colours only, many iterations, some instructions)
+  timelineView:        loadTimelineView(),  // 'detailed' | 'compact' (colours only, many iterations, some instructions) | 'step' (step by step, with the state)
   timelineCriticalOnly: (() => { try { return localStorage.getItem('timelineCriticalOnly') === 'true' } catch { return false } })(),
                                   // compact view: only the instructions of the critical path, and their links
   timelinePrefetch:    (() => { try { return localStorage.getItem('timelinePrefetch') === 'true' } catch { return false } })(),

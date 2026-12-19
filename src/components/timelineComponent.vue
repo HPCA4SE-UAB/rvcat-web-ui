@@ -13,6 +13,7 @@
     repetitionFields, executionFields
   } from '@/common'
   import { readsText, resultText, stepText } from '@/values'
+  import { stateAt, programStep, effectStep } from '@/stepState'
   import { predictionText, outcomeText } from '@/branchPrediction'
   import {
     computeCriticalCycles,
@@ -96,6 +97,8 @@
   // The compact view: cells of 5 × 12, no letters; the first column gives only the number of the
   // instruction (and the names of the resources)
   const isCompact = () => simState.timelineView === 'compact'
+  // the view Step by step: the detailed one, with the cursor in program order and the panel State (src/stepState.js)
+  const stepView = computed(() => simState.timelineView === 'step')
   // The width of the cells of the compact view (1 to 5 px) adapts to the timeline: the rows that
   // fit in the height of the window fit also in its width (see compactCellWidth)
   let compactCellW = null
@@ -121,7 +124,7 @@
     return Math.min(1.8, Math.max(0.5, fit * ZOOM_STEP ** (lessonFill.value ? 0 : Number(timelineOptions.zoom) || 0)))
   }
   // "timeline:fill=on" of a lesson, with few cycles: the cells are as large as the width allows, and
-  // the rows take at most half of the height (its card goes under them, or over the empty part)
+  // the rows take at most 46 % of the height (its card goes under them, or over the empty part)
   function fillScale(h) {
     const lesson = simState.lesson ? simState.timelineLesson : null
     const wrapper = document.getElementById('canvas-container')
@@ -129,7 +132,7 @@
     const rows = (timeline.value.instructions ?? []).filter(i => i[2] < lesson.cycles).length + 1
     const label = 14 * 0.62 * (TEXT_CHARS + 2) + 8
     const wide = (wrapper.clientWidth - minimapW() - 30) / (label + 14 * lesson.cycles)
-    return Math.max(0.65, Math.min(2, wide, (h * 0.5) / (rows * 20)))
+    return Math.max(0.65, Math.min(2, wide, (h * 0.46) / (rows * 20)))
   }
   // each card of a lesson starts with the timeline in Fit (− / + change it inside the card)
   watch(() => simState.timelineCardNonce, () => { timelineOptions.zoom = 0 })
@@ -802,7 +805,7 @@
       const x0 = sel.colIdx * cellW, x1 = x0 + cellW
       const minX = x1 + MARGIN - bodyW, maxX = x0 - MARGIN      // the positions that keep the cursor inside
       scrollX = view.scrollX                                    // (the cycles stay where they were)
-      const cols = sel.cellType ? [] : relatedCols(sel)
+      const cols = sel.cellType || stepView.value ? [] : relatedCols(sel)
       if (cols.length) {                                        // the related cells, if they fit with the cursor
         const lo = Math.min(...cols) * cellW, hi = (Math.max(...cols) + 1) * cellW
         if (lo < scrollX) scrollX = lo - cellW
@@ -926,7 +929,7 @@
   }
   // The only relation drawn for the pinned cell: a thin arrow, from the result to the instruction that uses it
   function drawHint(c) {
-    const cell = selectedCell.value, hint = view.sel?.col >= 0 ? hintOf(cell) : null
+    const cell = selectedCell.value, hint = view.sel?.col >= 0 && !stepView.value ? hintOf(cell) : null
     const other = hint ? instrCell(hint.row, hint.col) : null
     if (!other) return
     const o = screenRect(other), me = screenRect(cell), [a, b] = hint.kind === 'consumer' ? [me, o] : [o, me]
@@ -2956,7 +2959,7 @@
   }
 
   function onMouseMove(e) {
-    if (pinned.value) return
+    if (pinned.value || bare.value || stepView.value) return        // (timeline:bare: only to look at; step by step: the cursor)
     const cell = cellAtEvent(e)
     if (cell === focusedCell) return
     focusedCell = cell
@@ -3466,6 +3469,7 @@
   // status line: what the pointer (or the pinned cell) shows
   const STATUS_SEPARATOR = '   ;   '
   const statusText = computed(() => {
+    if (stepView.value) return stepStatus.value
     // (the cycle and the instruction are not repeated: the header and the first column show them;
     // the parts are separated by a semicolon with spaces, the middle dot is a symbol of the timeline)
     // An instruction (its first cell or another one): first its identifier (detailed view: the first
@@ -3548,6 +3552,11 @@
     logRecord('timeline-pin', { kind: cell.cellType ?? 'instruction', ...(cell.char ? { char: cell.char } : {}) })
     selectedCell.value = cell
     focusedCell = cell
+    if (stepView.value && !cell.cellType && cell.rowIdx >= 0) {     // (step by step: only the cursor, and the state)
+      pinned.value = { cell, ...buildDetails(cell) }
+      present()
+      return
+    }
     showRelatedRows(cell)
     showBlockWaitRows(cell)
     focusCell(cell)
@@ -3604,7 +3613,8 @@
     return true
   }
   // The arrows move the pinned instruction or cell: ← → the previous / next cell of its row (from
-  // the instruction: → its first cell, ← its last one; ← from the first cell: the instruction);
+  // the instruction: → its first cell; ← from the first cell: the instruction; they do not go round:
+  // from the last cell → stays, and from the instruction ← stays);
   // ↑ ↓ the row above / below (the same cycle, or the nearest cell of that row). The timeline
   // moves to show it. Without anything pinned (or a cycle or a resource pinned): false
   function moveSelection(key) {
@@ -3617,11 +3627,11 @@
     if (key === 'ArrowLeft' || key === 'ArrowRight') {
       const cells = cellsOf(cur.rowIdx)
       if (!cells.length) return true
-      if (cur.colIdx < 0) next = key === 'ArrowRight' ? cells[0] : cells[cells.length - 1]
+      if (cur.colIdx < 0) next = key === 'ArrowRight' ? cells[0] : null
       else {
         const i = cells.findIndex(c => c.colIdx === cur.colIdx)
-        // → from the last cell (R) and ← from the first one: the instruction (its first column)
-        next = key === 'ArrowRight' ? (cells[i + 1] ?? header(cur.rowIdx)) : (i > 0 ? cells[i - 1] : header(cur.rowIdx))
+        // ← from the first one: the instruction (its first column); → from the last cell (R): nothing
+        next = key === 'ArrowRight' ? (cells[i + 1] ?? null) : (i > 0 ? cells[i - 1] : header(cur.rowIdx))
       }
     } else {
       let slot = slotOfRow[cur.rowIdx] + (key === 'ArrowDown' ? 1 : -1)     // the row drawn above / below
@@ -3676,6 +3686,85 @@
     if (!cell || (repeat && (next.row !== cur.rowIdx || now - lastStepAt < 110))) return true
     lastStepAt = now
     if (next.row !== cur.rowIdx) { way[dir].set(cur.rowIdx, next.row); way[-dir].set(next.row, cur.rowIdx) }
+    goToCell(cell)
+    return true
+  }
+  // ---- Step by step: the cursor in program order, and the state in its cycle (src/stepState.js) ----
+  // the rows shown, in program order
+  const programRows = () => (timeline.value?.instructions ?? []).map((_, r) => r).filter(r => chainData.line(r))
+  const lineCol = (row, letter) => {
+    const l = chainData.line(row), k = l ? l.states.indexOf(letter) : -1
+    return k < 0 ? null : l.start + k
+  }
+  // the cycle in which an instruction changes the state: its W (a copy, without W: its R); a store, when it
+  // writes the cache; the others (a branch...): their R, so that Page Down stops at each instruction
+  function effectCol(row) {
+    const step = valuesOf(row)
+    if (step && typeof step === 'object' && 'v' in step) return storeWriteCycle(row) ?? lineCol(row, 'R')
+    return lineCol(row, 'W') ?? lineCol(row, 'R')
+  }
+  const stepCursor = () => {
+    const c = cursorOf()
+    return c && c.col >= 0 ? c : null
+  }
+  const stepState = computed(() => {
+    if (!stepView.value || !timeline.value) return null
+    void selectedCell.value, void simState.timelineLesson
+    const cursor = stepCursor(), last = Math.max(0, totalCycles - 1)
+    const where = cursor ? t('Cycle {c}', { c: cursor.col }) : t('At the end of cycle {c}', { c: last })
+    const instruction = cursor ? rowName(cursor.row) : ''
+    // (the registers that the program does not give, e.g. tmp, have no value until an instruction writes them)
+    const given = new Set(['N', ...Object.keys(simState.simulatedProcess?.data?.registers ?? {})])
+    const initial = timeline.value.initial && { ...timeline.value.initial,
+      registers: Object.fromEntries(Object.entries(timeline.value.initial.registers ?? {}).filter(([name]) => given.has(name))) }
+    if (!initial) return { where, instruction, registers: [], arrays: [], none: true }
+    const effects = programRows().map(row => {
+      const step = valuesOf(row), w = step && typeof step === 'object'
+      const at = !w ? null : step.w ? lineCol(row, 'W') ?? lineCol(row, 'R') : 'v' in step ? effectCol(row) : null
+      return { row, step, at: at ?? Infinity }
+    })
+    const [types, arrayTypes] = valueTypes()
+    return { where, instruction, ...stateAt({ initial, valueTypes: types, arrayTypes }, effects, cursor ? cursor.col : last, cursor?.row ?? null) }
+  })
+  // the status line: what the cell of the cursor does, in words of the lesson 0A (no ports, ROB...)
+  const stepStatus = computed(() => {
+    void selectedCell.value, void simState.timelineLesson
+    const cursor = stepCursor(), cell = cursor && instrCell(cursor.row, cursor.col)
+    if (!cell) return ''
+    const l = chainData.line(cursor.row), latency = l ? [...l.states].filter(ch => ch === 'E').length : 0
+    const k = cell.char === 'E' ? execCycleOf(cell) : 0
+    const text = { D: t('Dispatch (D)'), R: t('Retire (R)'), '.': t('Waits for its data (·)'), '-': t('Waits to retire, in order (-)'),
+                   E: t('Execute (E): cycle {k} of {n}', { k, n: latency }),
+                   W: rowResult(cursor.row) ? t('Write (W): {result}', { result: rowResult(cursor.row) }) : t('Write the result (W)') }[cell.char] ?? ''
+    const reads = k === 1 ? rowReads(cursor.row) : ''
+    return [instrId(cursor.row), text, reads && t('reads {list}', { list: reads })].filter(Boolean).join(STATUS_SEPARATOR)
+  })
+  let lastProgramStepAt = -Infinity
+  // Enter / Shift+Enter: one cycle in program order; Page Down / Page Up: one instruction (where it changes the
+  // state). Nothing pinned: the first cell. (A walk of a lesson moves its own cursor: the keys are its own)
+  function stepKey(e) {
+    if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName) || isCompact()) return false
+    if (!timeline.value || !timelineCanvas.value?.offsetParent || e.ctrlKey || e.altKey || e.metaKey) return false
+    const enter = e.key === 'Enter' || e.key === ' ', page = e.key === 'PageDown' || e.key === 'PageUp'
+    if (!enter && !page) return false
+    if (enter && document.activeElement?.closest('button, a, summary, [role="button"], [contenteditable="true"]')) return false
+    const lesson = simState.lesson ? simState.timelineLesson : null
+    if (Number.isFinite(lesson?.reveal)) return false
+    e.preventDefault()
+    const rows = programRows(), cur = pinned.value?.cell
+    const dir = enter ? (e.shiftKey ? -1 : 1) : e.key === 'PageDown' ? 1 : -1
+    let next
+    if (!cur || cur.cellType || cur.rowIdx < 0) {
+      const first = rows[0]
+      if (first === undefined) return true
+      next = enter ? { row: first, col: chainData.line(first).start } : { row: first, col: effectCol(first) }
+    }
+    else next = enter ? programStep(dir, { row: cur.rowIdx, col: cur.colIdx }, chainData.line, rows)
+                      : effectStep(dir, { row: cur.rowIdx, col: cur.colIdx }, effectCol, rows)
+    const cell = next && instrCell(next.row, next.col), now = performance.now()
+    // (held down: at a pace that can be followed, and it stops at the end of the instruction)
+    if (!cell || (e.repeat && ((cur && next.row !== cur.rowIdx) || now - lastProgramStepAt < 110))) return true
+    lastProgramStepAt = now
     goToCell(cell)
     return true
   }
@@ -3759,6 +3848,10 @@
     if (e.key === 'Escape' && pinned.value) return releasePin()
     if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return
     if (!timeline.value || !timelineCanvas.value?.offsetParent) return
+    if (stepView.value && stepKey(e)) return
+    // (Page Down / Page Up with a cell of an instruction pinned, in the detailed view too: one instruction)
+    if (!stepView.value && (e.key === 'PageDown' || e.key === 'PageUp') && pinned.value && !pinned.value.cell.cellType &&
+        pinned.value.cell.rowIdx >= 0 && stepKey(e)) return
     // (a button with the focus keeps its Enter and its Space)
     if ((e.key === 'Enter' || e.key === ' ') && pinned.value && !e.ctrlKey && !e.altKey && !e.metaKey &&
         !document.activeElement?.closest('button, a, summary, [role="button"], [contenteditable="true"]')) {
@@ -4071,7 +4164,7 @@
     present()
   }
   function onClick(e) {
-    if (bare.value) return
+    if (bare.value && !stepView.value) return
     if (Math.abs(e.clientX - downX) > 4 || Math.abs(e.clientY - downY) > 4) return   // a drag
     // a compressed row: the window of its group moves to show it (centred)
     const rect = timelineCanvas.value.getBoundingClientRect()
@@ -4125,10 +4218,13 @@
       </span>
       <span v-if="!lessonFill" class="view-switch" id="timeline-view" role="radiogroup"
             :title="t('Detailed: every instruction, with letters. Compact: colours only, many iterations, only the instructions ticked in the Program panel')">
-        <button :class="{ on: simState.timelineView !== 'compact' }" role="radio" :aria-checked="simState.timelineView !== 'compact'"
+        <button :class="{ on: simState.timelineView === 'detailed' }" role="radio" :aria-checked="simState.timelineView === 'detailed'"
                 id="timeline-view-detailed" @click="simState.timelineView = 'detailed'">{{ t('Detailed') }}</button>
         <button :class="{ on: simState.timelineView === 'compact' }" role="radio" :aria-checked="simState.timelineView === 'compact'"
                 id="timeline-view-compact" @click="simState.timelineView = 'compact'">{{ t('Compact') }}</button>
+        <button :class="{ on: simState.timelineView === 'step' }" role="radio" :aria-checked="simState.timelineView === 'step'"
+                id="timeline-view-step" @click="simState.timelineView = 'step'; $event.currentTarget.blur()"
+                :title="t('One instruction after another, with the values of the registers and of the memory')">{{ t('Step by step') }}</button>
       </span>
       <!-- compact view: only the instructions of the critical path, and the links between them -->
       <span v-if="simState.timelineView === 'compact'" class="view-switch">
@@ -4179,7 +4275,7 @@
         <span class="cl" style="background:#ffd600"></span>{{ t('mispredicted branch') }}
         <span class="dbl">· {{ t('double click: detailed view') }}</span>
       </span>
-      <span v-else-if="!bare" class="status-hint">{{ t('Point at a cell to see its relations; click it to pin it and see its explanation.') }}</span>
+      <span v-else-if="!bare && !stepView" class="status-hint">{{ t('Point at a cell to see its relations; click it to pin it and see its explanation.') }}</span>
       <!-- a text that does not fit: move it, or see it whole (a pinned cell; else a mark) -->
       <span v-if="statusText && statusOverflow && pinned" class="status-scroll" id="timeline-status-scroll">
         <button type="button" :disabled="statusAtStart" @click="scrollStatus(-1)" :title="t('Back: the start of the text')">◀</button>
@@ -4204,10 +4300,32 @@
                 :title="t('The whole timeline: click or drag to move the window. Wheel: one row; Page Up / Page Down: one iteration')"
                 @mousedown.stop="onMinimapDown" @mousemove.stop="onMinimapMove"></canvas>
       </div>
-      <button v-if="!detailsOpen && !bare && simState.timelineView !== 'compact'" class="details-strip" id="timeline-details-open" @click="openDetails"
+      <button v-if="!detailsOpen && !bare && simState.timelineView === 'detailed'" class="details-strip" id="timeline-details-open" @click="openDetails"
               :title="t('Open the panel of details')">» <span>{{ t('Details') }}</span></button>
       <!-- (the compact view has no panel of details: it keeps its state for the detailed view) -->
-      <aside v-if="detailsOpen && !bare && simState.timelineView !== 'compact'" class="timeline-details" id="timeline-details">
+      <!-- Step by step: the state in the cycle of the cursor (also in a lesson that shows only the timeline) -->
+      <aside v-if="stepView && stepState" class="timeline-details timeline-state" :class="{ large: lessonFill }" id="timeline-state">
+        <div class="details-head"><b>{{ t('State') }}</b></div>
+        <div class="details-cycle details-now">{{ stepState.where }}</div>
+        <!-- (the lines keep their place while the cursor moves: always there, one line each) -->
+        <div class="state-instr" :title="stepState.instruction">{{ stepState.instruction || '\u00a0' }}</div>
+        <p v-if="stepState.none" class="details-hint">{{ t('This program has no data: the timeline has no values to show.') }}</p>
+        <table class="state-regs" id="timeline-state-registers">
+          <tr v-for="r in stepState.registers" :key="r.name" :class="{ changed: r.changed, read: r.read }">
+            <td class="state-name">{{ r.name }}</td><td class="state-value">{{ r.value }}</td>
+          </tr>
+        </table>
+        <div v-for="a in stepState.arrays" :key="a.name" class="state-array" :id="`timeline-state-${a.name}`">
+          <div class="state-array-name">{{ a.name }}<span v-if="a.cells.length < a.length" class="state-of">{{ t('{n} elements', { n: a.length }) }}</span></div>
+          <div class="state-cells">
+            <div v-for="c in a.cells" :key="c.index" class="state-cell" :class="{ changed: c.changed, used: c.used }">
+              <span class="state-index">{{ c.index }}</span><span class="state-value">{{ c.value }}</span>
+            </div>
+          </div>
+        </div>
+        <p v-if="!simState.lesson" class="details-hint state-keys">{{ t('Enter: one cycle. Page Down: one instruction. With Shift, or Page Up: back.') }}</p>
+      </aside>
+      <aside v-else-if="detailsOpen && !bare && simState.timelineView === 'detailed'" class="timeline-details" id="timeline-details">
         <div class="details-head">
           <b>{{ t('Details') }}</b>
           <button class="details-close" @click="foldDetails" :title="t('Fold the panel of details')">«</button>
@@ -4305,6 +4423,25 @@
   .details-text-cell { min-height: 8.4em; }
   .details-hint { color: #555; line-height: 1.4; }
   .details-lines .sw { width: 11px; height: 11px; margin-right: 5px; }
+  .timeline-state { flex-basis: 22rem; }
+  .timeline-state.large { flex-basis: 26rem; font-size: 1.1rem; }
+  .timeline-state .details-now { white-space: nowrap; }
+  .state-instr { font-family: monospace; font-weight: bold; margin: 2px 0 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .state-regs { border-collapse: collapse; font-family: monospace; margin-bottom: 8px; }
+  .state-regs td { padding: 1px 8px 1px 4px; border-bottom: 1px solid #eee; white-space: nowrap; }
+  .state-regs td.state-value { min-width: 9ch; }
+  .state-name { color: #555; }
+  .state-regs tr.read td { background: #e3f2fd; }
+  .changed .state-value { color: #c62828; font-weight: bold; }
+  .state-array { margin-top: 6px; }
+  .state-array-name { font-family: monospace; font-weight: bold; }
+  .state-of { font-weight: normal; color: #777; margin-left: 6px; font-family: sans-serif; font-size: 0.85em; }
+  .state-cells { display: flex; flex-wrap: wrap; gap: 2px; margin-top: 2px; }
+  .state-cell { display: flex; flex-direction: column; align-items: center; width: 9.5ch; overflow: hidden; font-size: 0.85em; border: 1px solid #cfd8dc; border-radius: 3px; padding: 1px 3px; font-family: monospace; }
+  /* (the frame does not change the size of the cell: the others do not move) */
+  .state-cell.used { border-color: #1565c0; box-shadow: inset 0 0 0 1px #1565c0; background: #e3f2fd; }
+  .state-index { font-size: 0.75em; color: #777; }
+  .state-keys { margin-top: 10px; }
   .details-strip {
     flex: 0 0 26px; border: none; border-left: 1px solid #d6dbe3; background: #e8eef6; color: #1a4fb3;
     font-weight: 700; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 8px; padding-top: 8px;

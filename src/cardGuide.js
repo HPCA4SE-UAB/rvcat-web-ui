@@ -62,6 +62,7 @@ export function guideErrors(guide, name = 'guide') {
     if (s.walk && (s.pick || s.click || s.press)) errors.push(w + '"walk" goes on step by step: without "pick", "click" or "press"')
     if (s.walk && !(Array.isArray(s.walk) && s.walk.length && s.walk.every(p => Array.isArray(p) && p.length === 3 && p.every(Number.isInteger) && p[2] >= p[1])))
       errors.push(w + '"walk" needs a list of [row, first cycle, last cycle] of the timeline, e.g. [[2, 7, 13]]')
+    if (s.place && s.place !== 'bottom-right') errors.push(w + '"place" can only be "bottom-right"')
     if (!s.pick) return
     if (!s.pick.options) errors.push(w + '"pick" needs "options" (a selector)')
     if (!s.pick.question) errors.push(w + '"pick" needs "question"')

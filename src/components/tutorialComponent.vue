@@ -880,7 +880,8 @@ function contentObstacles(avoidRect) {
   if (avoidRect) rects.push(inflate(avoidRect, TARGET_GAP))
   // what is drawn in the Timeline
   const timeline = document.querySelector('#canvas-container canvas')
-  if (timeline?.getClientRects().length) rects.push(...canvasObstacles(timeline))
+  // (with the gap of the other content: the lower part of a letter can stay out of the cells found)
+  if (timeline?.getClientRects().length) rects.push(...canvasObstacles(timeline).map(r => (r.k ? r : inflate(r, CONTENT_GAP))))
   // without results yet, the place where they will be: the card does not cover them after simulating
   const empty = document.querySelector('#no-results')?.getBoundingClientRect()
   if (empty?.width) rects.push(inflate({ left: empty.left, right: empty.right, top: empty.top, bottom: empty.top + RESULTS_HEIGHT }, CONTENT_GAP))
@@ -1917,6 +1918,9 @@ watch(currentStep, () => {
   // eslint-disable-next-line no-unused-vars
   const { reveal, brace, cursor, ...rest } = simState.timelineLesson ?? {}
   if (reveal || brace) simState.timelineLesson = rest
+  // (the view Step by step, too: a card that does not ask for it shows the detailed view)
+  if (simState.lesson && simState.timelineView === 'step' && !(currentStep.value?.actions ?? []).includes('timeline:view=step'))
+    simState.timelineView = 'detailed'
   simState.timelineCardNonce++         // (each card starts with the timeline in Fit)
 }, { flush: 'sync' })
 watch([currentStep, isActive], () => { guiding.value = null; guideFrom.value = 0; awaitSimulation(false) })

@@ -79,13 +79,21 @@
     const zones = (list) => list.flatMap(s => typeof s === 'string' ? [unionRect(visible(s).map(seenRect).filter(Boolean))].filter(Boolean).map(r => pad(r, PAD))
       : canvasRects(s).map(r => pad(r, 2)))
     holes.value = zones(targets.value)
+    // (a walk: the box goes beside the rows of the timeline, its first target, not beside all of them)
+    // (and the other targets at its right, e.g. the panel State, are not covered: the box stays at their left)
+    const placeBy = stop.value.walk ? zones(targets.value.slice(0, 1)) : holes.value
+    const others = stop.value.walk ? holes.value.filter(h => !placeBy.some(p => p.x === h.x && p.y === h.y)) : []
+    const first = unionRect(placeBy), right = others.filter(h => first && h.x >= first.x + first.w - 1).map(h => h.x)
+    const room = right.length ? { ...size.value, w: Math.min(...right) } : size.value
     if (!holes.value.length) holes.value = zones([].concat(stop.value.otherTargets ?? []))
     marks.value = [].concat(stop.value.mark ?? []).map(s => unionRect(visible(s).map(rectOf))).filter(Boolean)
     const list = stop.value.pick ? visible(stop.value.pick.options) : stop.value.click ? visible(targets.value[0]).slice(0, 1) : []
     picks.value = list.map(el => ({ ...rectOf(el), id: el.id, text: el.textContent.trim().replace(/\s+/g, ' ') }))
     const b = boxEl.value?.getBoundingClientRect()
     // (what it speaks of is hidden for a moment, e.g. simulating: the box stays where it was)
-    if (b && (holes.value.length || !placed || !targets.value.length)) boxPlace.value = placeBox(unionRect(holes.value), { w: b.width, h: b.height }, size.value, 64, holes.value)
+    if (b && stop.value.place === 'bottom-right')        // (the box in a corner, not beside its targets)
+      boxPlace.value = { side: 'corner', left: Math.round(size.value.w - b.width - 16), top: Math.round(size.value.h - b.height - 16) }
+    else if (b && (holes.value.length || !placed || !targets.value.length)) boxPlace.value = placeBox(unionRect(placeBy), { w: b.width, h: b.height }, room, 64, holes.value)
     if (b && holes.value.length) placed = true
   }
   const shownHoles = computed(() => started.value ? holes.value
@@ -179,7 +187,11 @@
     steppedAt = performance.now()
     const cursor = steps.value[n]
     simState.timelineLesson = { ...(simState.timelineLesson ?? {}), reveal: cursor.col, cursor }
-    for (const e of boxEl.value?.querySelectorAll('[data-from]') ?? []) e.style.visibility = Number(e.dataset.from) <= cursor.col ? '' : 'hidden'
+    // (data-new: in red in the cycle when it appears)
+    for (const e of boxEl.value?.querySelectorAll('[data-from]') ?? []) {
+      e.style.visibility = Number(e.dataset.from) <= cursor.col ? '' : 'hidden'
+      if (e.hasAttribute('data-new')) e.classList.toggle('guide-new', Number(e.dataset.from) === cursor.col)
+    }
   }
   // (a stop before the walk: nothing of it is there yet)
   function beforeWalk() {
@@ -374,6 +386,7 @@
     border: 3px solid #ff9800; border-radius: 10px; padding: 14px 18px; font-size: 1.25rem; line-height: 1.4;
     box-shadow: 0 10px 36px rgba(0, 0, 0, 0.5);
   }
+  .guide-box :deep(.guide-new) { color: #c62828; }
   .guide-box.wide { width: min(760px, calc(100vw - 24px)); }
   .guide-box :deep(p) { margin: 0 0 8px; }
   .guide-title { font-weight: 700; color: #1a4fb3; margin-bottom: 6px; }
