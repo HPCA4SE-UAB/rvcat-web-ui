@@ -3,7 +3,7 @@
   // RVCAT executes both with the same N, without time, and compares the final values of the registers and
   // arrays of "results" (data of the program), or of the arrays that they write (functional.compare).
   import { computed, inject, onMounted, onUnmounted, ref, toRaw, watch } from 'vue'
-  import { t } from '@/i18n'
+  import { t, fmtNum } from '@/i18n'
   import { useRVCAT_Api } from '@/rvcatAPI'
   import { executionFields, isExecutable } from '@/common'
   import { formatValue } from '@/values'
@@ -89,7 +89,7 @@
           <tr v-for="r in rows" :key="r.name" :class="r.result">
             <td>{{ r.shown }}</td><td>{{ r.values?.a ?? '' }}</td><td>{{ r.values?.b ?? '' }}</td><td class="compare-note">{{ r.note }}</td>
           </tr>
-          <tr v-if="result.a"><td class="compare-note">{{ t('instructions') }}</td><td>{{ result.a.instructions.toLocaleString('en-US') }}</td><td>{{ result.b.instructions.toLocaleString('en-US') }}</td><td></td></tr>
+          <tr v-if="result.a"><td class="compare-note">{{ t('instructions') }}</td><td>{{ fmtNum(result.a.instructions) }}</td><td>{{ fmtNum(result.b.instructions) }}</td><td></td></tr>
         </tbody>
       </table>
       <div v-if="result?.inputs?.length" class="compare-verdict bad">⚠ {{ t('The initial values of {names} are not the same in both programs.', { names: result.inputs.join(', ') }) }}</div>

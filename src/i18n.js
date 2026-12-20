@@ -54,3 +54,13 @@ export function localized(value) {
     return value[locale.value] ?? value.en ?? Object.values(value)[0] ?? ''
   return value
 }
+
+// A number as it is written in the language: 7,002 and 1.747 in English; 7.002 and 1,747 in Spanish and Catalan
+// (also with 4 digits). decimals: a fixed number of them (null: as many as it has, at most 3)
+export function fmtNum(value, decimals = null) {
+  if (value === null || value === undefined) return null
+  const n = Number(value)
+  if (!Number.isFinite(n)) return String(value)
+  const en = n.toLocaleString('en-US', decimals === null ? { maximumFractionDigits: 3 } : { minimumFractionDigits: decimals, maximumFractionDigits: decimals })
+  return locale.value === 'en' ? en : en.replace(/[.,]/g, c => (c === '.' ? ',' : '.'))
+}

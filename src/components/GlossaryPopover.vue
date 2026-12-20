@@ -38,7 +38,8 @@
 <template>
   <Teleport to="body">
     <div v-if="shown" ref="box" class="glossary-popover" role="tooltip" :style="{ left: `${shown.left}px`, top: `${shown.top}px` }">
-      <b>{{ shown.term }}</b>: <span v-html="shown.def"></span>
+      <div class="glossary-term">{{ shown.term }}</div>
+      <div class="glossary-def" v-html="shown.def"></div>
     </div>
   </Teleport>
 </template>
@@ -46,7 +47,10 @@
 <style>
   [data-term] { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; cursor: help; }
   [data-term]:hover { color: #1565c0; }
-  .glossary-popover { position: fixed; z-index: 20000; max-width: min(460px, calc(100vw - 16px)); padding: 10px 14px;
+  .glossary-popover { position: fixed; z-index: 20000; max-width: min(560px, calc(100vw - 16px)); max-height: 70vh; overflow-y: auto; padding: 10px 14px;
                       background: #fffde7; color: #222; border: 1px solid #f9a825; border-radius: 8px;
                       box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25); font-size: 1rem; line-height: 1.4; text-align: left; }
+  .glossary-term { font-weight: bold; color: #1565c0; margin-bottom: 4px; }
+  .glossary-def p { margin: 0 0 6px; }
+  .glossary-def p:last-child { margin-bottom: 0; }
 </style>

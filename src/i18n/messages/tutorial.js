@@ -9,6 +9,7 @@ export default {
   "See the explanation again": { es: "Ver otra vez la explicación", ca: "Torna a veure l'explicació" },
   "Understood": { es: "Entendido", ca: "Entesos" },
   "Next": { es: "Siguiente", ca: "Següent" },
+  "Answer": { es: "Respuesta", ca: "Resposta" },
   "Skip": { es: "Saltar", ca: "Salta" },
   "Predict in the Cache panel whether each access hits or misses: {k} of {n} answered.": { es: "Predice en el panel Cache si cada acceso acierta o falla: {k} de {n} respondidos.", ca: "Prediu al panell Cache si cada accés encerta o falla: {k} de {n} responsos." },
   "Skip the task: the trace is not asked, and the results and the summary are shown": { es: "Saltar la tarea: no se pregunta la traza, y se muestran los resultados y el resumen", ca: "Salta la tasca: no es pregunta la traça, i es mostren els resultats i el resum" },

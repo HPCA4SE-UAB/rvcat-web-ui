@@ -1,7 +1,7 @@
 <script setup>
   import { goTo } from '@/controlFlow'
   import { record as logRecord } from '@/lessonLog'
-  import { t } from '@/i18n'
+  import { t, fmtNum } from '@/i18n'
   import { ref, toRaw, computed, onMounted, onUnmounted, onBeforeUnmount,
            nextTick, inject, watch, reactive }                       from "vue"
   import HelpComponent                    from '@/components/helpComponent.vue'
@@ -62,7 +62,7 @@
       return t('{p}% done · about {s} s left', { p: Math.round(100 * p.fraction), s: Math.max(0, Math.round(left)) })
     }
     if (p.estimate) return t('Estimated time: about {s} s', { s: Math.max(1, Math.round(p.estimate / 1000)) })
-    return t('Simulating {n} instructions…', { n: p.instructions.toLocaleString('en-US') })
+    return t('Simulating {n} instructions…', { n: fmtNum(p.instructions) })
   })
   async function abortSimulation() {
     endProgress(null)
@@ -103,11 +103,11 @@
       const stride = resultStride(result)
       return value === null
         ? { value: 'X', title: t('Unknown: these results were saved without the simulated program') }
-        : { value: value.toFixed(2),
-            title: isLabelsResult(result) ? `${result.total_cycles.toLocaleString('en-US')} / ${result.operations.toLocaleString('en-US')} = ${value.toFixed(2)} ${ALG_OP_UNIT}`
+        : { value: fmtNum(value, 2),
+            title: isLabelsResult(result) ? `${fmtNum(result.total_cycles)} / ${fmtNum(result.operations)} = ${fmtNum(value, 2)} ${ALG_OP_UNIT}`
               : t('{cycles} cycles / ({iters} iterations × {s} alg opers/iter) = {v} {unit}',
-                     { cycles: result.total_cycles.toLocaleString('en-US'), iters: result.total_iterations.toLocaleString('en-US'),
-                       s: stride, v: value.toFixed(2), unit: ALG_OP_UNIT }) }
+                     { cycles: fmtNum(result.total_cycles), iters: fmtNum(result.total_iterations),
+                       s: stride, v: fmtNum(value, 2), unit: ALG_OP_UNIT }) }
     })
   )
   const algOpHeaderTitle = computed(() => `${t('Cycles per algorithmic operation.')} ${t(ALG_OP_HELP)}`)
@@ -122,12 +122,12 @@
       const value  = resultInstrPerAlgOp(result)
       return value === null
         ? { value: 'X', title: t('Unknown: these results were saved without the simulated program') }
-        : { value: value.toFixed(2),
+        : { value: fmtNum(value, 2),
             title: t('{instr} instructions / {ops} alg opers = {v} instr/alg oper',
-                     { instr: result.total_instructions.toLocaleString('en-US'),
-                       ops: (countedOperations(result) ?? result.total_iterations * resultStride(result)).toLocaleString('en-US'), v: value.toFixed(2) }) + '\n' +
-                   `${value.toFixed(2)} instr/alg oper ÷ IPC ${result.ipc?.toFixed(3)} = ` +
-                   `${resultCyclesPerAlgOp(result).toFixed(2)} ${ALG_OP_UNIT}` }
+                     { instr: fmtNum(result.total_instructions),
+                       ops: fmtNum((countedOperations(result) ?? result.total_iterations * resultStride(result))), v: fmtNum(value, 2) }) + '\n' +
+                   `${fmtNum(value, 2)} instr/alg oper ÷ IPC ${fmtNum(result.ipc, 3)} = ` +
+                   `${fmtNum(resultCyclesPerAlgOp(result), 2)} ${ALG_OP_UNIT}` }
     })
   )
 
@@ -140,10 +140,10 @@
       const value = speedupOver(reference, showResultsInfo.value[index])
       return value === null
         ? { isRef: false, value: 'X', title: t('Unknown: these results were saved without the simulated program') }
-        : { isRef: false, value: value.toFixed(2),
-            title: `${resultCyclesPerAlgOp(reference).toFixed(2)} (${simulationOptions.referenceResult}) ÷ ` +
-                   `${resultCyclesPerAlgOp(showResultsInfo.value[index]).toFixed(2)} ${ALG_OP_UNIT} = ` +
-                   t('{v}× faster', { v: value.toFixed(2) }) }
+        : { isRef: false, value: fmtNum(value, 2),
+            title: `${fmtNum(resultCyclesPerAlgOp(reference), 2)} (${simulationOptions.referenceResult}) ÷ ` +
+                   `${fmtNum(resultCyclesPerAlgOp(showResultsInfo.value[index]), 2)} ${ALG_OP_UNIT} = ` +
+                   t('{v}× faster', { v: fmtNum(value, 2) }) }
     })
   })
 
@@ -534,9 +534,9 @@
     const MM_writes   = results["MM_Writes"]
 
     // total a+b (the detail goes to the tooltip), or 'X' when a value is missing
-    const formatSum = (a, b) => (Number.isFinite(a) && Number.isFinite(b)) ? (a + b).toLocaleString('en-US') : 'X'
+    const formatSum = (a, b) => (Number.isFinite(a) && Number.isFinite(b)) ? fmtNum((a + b)) : 'X'
     const formatDetail = (a, b, first, second) => (Number.isFinite(a) && Number.isFinite(b))
-      ? `${first} ${a.toLocaleString('en-US')} + ${second} ${b.toLocaleString('en-US')} = ${(a + b).toLocaleString('en-US')}` : ''
+      ? `${first} ${fmtNum(a)} + ${second} ${fmtNum(b)} = ${fmtNum((a + b))}` : ''
 
     const mmUsagePercent = Number.isFinite(results.MM_usage_percent)
       ? results.MM_usage_percent
@@ -557,27 +557,27 @@
 
     return {
       stride, labels,
-      ops:          ops ? ops.toLocaleString('en-US') : null,
-      instrAlgOp:      instrAlgOp === null ? 'X' : instrAlgOp.toFixed(2),
+      ops:          ops ? fmtNum(ops) : null,
+      instrAlgOp:      instrAlgOp === null ? 'X' : fmtNum(instrAlgOp, 2),
       instrAlgOpTitle: instrAlgOp === null ? '' :
-        t('{instr} instructions / {ops} algorithmic operations = {v}', { instr: totalInstrs.toLocaleString('en-US'),
-          ops: (ops ?? nIters * stride).toLocaleString('en-US'), v: instrAlgOp.toFixed(2) }),
-      algOp:        algOp === null ? 'X' : algOp.toFixed(2),
+        t('{instr} instructions / {ops} algorithmic operations = {v}', { instr: fmtNum(totalInstrs),
+          ops: fmtNum((ops ?? nIters * stride)), v: fmtNum(instrAlgOp, 2) }),
+      algOp:        algOp === null ? 'X' : fmtNum(algOp, 2),
       algOpTitle:   algOp === null ? '' :
-        t('{cycles} cycles / {ops} algorithmic operations = {v}', { cycles: totalCycles.toLocaleString('en-US'),
-          ops: (ops ?? nIters * stride).toLocaleString('en-US'), v: algOp.toFixed(2) }),
-      iters:        nIters.toLocaleString('en-US'),
-      instructions: totalInstrs.toLocaleString('en-US'),
-      cycles:       totalCycles.toLocaleString('en-US'),
-      cpi:          cpi.toFixed(2),
-      ipc:          ipc.toFixed(3),
+        t('{cycles} cycles / {ops} algorithmic operations = {v}', { cycles: fmtNum(totalCycles),
+          ops: fmtNum((ops ?? nIters * stride)), v: fmtNum(algOp, 2) }),
+      iters:        fmtNum(nIters),
+      instructions: fmtNum(totalInstrs),
+      cycles:       fmtNum(totalCycles),
+      cpi:          fmtNum(cpi, 2),
+      ipc:          fmtNum(ipc, 3),
       primary:      formatSum(results.read_primary_misses,   results.write_primary_misses),
       secondary:    formatSum(results.read_secondary_misses, results.write_secondary_misses),
-      MM:           mmTransfers === 'X' ? 'X' : `${mmTransfers} (${mmUsagePercent.toFixed(1)}%)`,
+      MM:           mmTransfers === 'X' ? 'X' : `${mmTransfers} (${fmtNum(mmUsagePercent, 1)}%)`,
       primaryTitle:   formatDetail(results.read_primary_misses, results.write_primary_misses, 'LD', 'ST'),
       secondaryTitle: formatDetail(results.read_secondary_misses, results.write_secondary_misses, 'LD', 'ST'),
       MMTitle:        formatDetail(MM_reads, MM_writes, 'Rd', 'Wr') +
-                      (mmTransfers === 'X' ? '' : ' · ' + t('Main Memory busy {p}% of the cycles', { p: mmUsagePercent.toFixed(1) })),
+                      (mmTransfers === 'X' ? '' : ' · ' + t('Main Memory busy {p}% of the cycles', { p: fmtNum(mmUsagePercent, 1) })),
     };
   });
 
@@ -918,8 +918,8 @@
           <div v-if="repetitions" class="simulation-inline-item" id="calls-item">
             <label>{{ t('Repetitions:') }}</label>
             <span id="calls-output"
-                  :title="t('The loop runs {r} times (calls of the function, or iterations of an outer loop), {i} iterations each; {kind}', { r: repetitions.reps, i: (repetitions.itersPerRep ?? 0).toLocaleString('en-US'), kind: simState.simulatedProcess?.repIndependent === false ? t('each repetition uses the results of the previous one') : t('independent repetitions: they can overlap') })">
-              {{ repetitions.reps }} × {{ (repetitions.itersPerRep ?? 0).toLocaleString('en-US') }}
+                  :title="t('The loop runs {r} times (calls of the function, or iterations of an outer loop), {i} iterations each; {kind}', { r: repetitions.reps, i: fmtNum((repetitions.itersPerRep ?? 0)), kind: simState.simulatedProcess?.repIndependent === false ? t('each repetition uses the results of the previous one') : t('independent repetitions: they can overlap') })">
+              {{ repetitions.reps }} × {{ fmtNum((repetitions.itersPerRep ?? 0)) }}
             </span>
           </div>
           <div class="simulation-inline-item" id="instructions-item" :title="t('Machine instructions executed by the processor')">
@@ -939,25 +939,25 @@
             <label>{{ t('Mispredicted branches:') }}</label>
             <span id="mispredicted-branches-output"
                   :title="t('Mispredicted branches: the conditional branches inside the loop, and the final branch when the execution leaves the loop (once at the end of each repetition)')">
-              {{ simState.executionResults.branch.mispredictions.toLocaleString('en-US') }}
-              ({{ t('inside the loop') }} {{ (simState.executionResults.branch.mispredictions - (simState.executionResults.branch.exit_mispredictions ?? 0)).toLocaleString('en-US') }} ·
-              {{ t('exit of the loop') }} {{ (simState.executionResults.branch.exit_mispredictions ?? 0).toLocaleString('en-US') }})
+              {{ fmtNum(simState.executionResults.branch.mispredictions) }}
+              ({{ t('inside the loop') }} {{ fmtNum((simState.executionResults.branch.mispredictions - (simState.executionResults.branch.exit_mispredictions ?? 0))) }} ·
+              {{ t('exit of the loop') }} {{ fmtNum((simState.executionResults.branch.exit_mispredictions ?? 0)) }})
             </span>
           </div>
           <div v-if="!formattedResults.labels" class="simulation-inline-item stat-branch">
             <label>{{ t('Mispredictions/iter:') }}</label>
             <span id="mispredictions-output"
-                  :title="t('{m} mispredicted of {n} conditional branches. Branch penalty {p} cycles; after a misprediction: {s}', { m: (simState.executionResults.branch.mispredictions - (simState.executionResults.branch.exit_mispredictions ?? 0)).toLocaleString('en-US'), n: simState.executionResults.branch.branches.toLocaleString('en-US'), p: simState.executionResults.branch.penalty, s: simState.executionResults.branch.speculation }) +
+                  :title="t('{m} mispredicted of {n} conditional branches. Branch penalty {p} cycles; after a misprediction: {s}', { m: fmtNum((simState.executionResults.branch.mispredictions - (simState.executionResults.branch.exit_mispredictions ?? 0))), n: fmtNum(simState.executionResults.branch.branches), p: simState.executionResults.branch.penalty, s: simState.executionResults.branch.speculation }) +
                           (simState.executionResults.branch.exit_mispredictions ? ' ' + t('Also {x} mispredicted exits of the loop, one at the end of each repetition.', { x: simState.executionResults.branch.exit_mispredictions }) : '')">
-              {{ simState.executionResults.branch.mispredictions_per_iteration.toFixed(3) }}
+              {{ fmtNum(simState.executionResults.branch.mispredictions_per_iteration, 3) }}
             </span>
           </div>
           <div v-if="simState.executionResults?.branch?.speculation === 'wrong-path'" class="simulation-inline-item stat-branch">
             <label>{{ t('Wrong path:') }}</label>
             <span id="wrong-path-output"
-                  :title="t('Wrong-path instructions: {d} dispatched, {e} started executing. Loads: {r} ({rm} misses); stores (RFO): {w} ({wm} misses)', { d: simState.executionResults.branch.wrong_path_dispatched.toLocaleString('en-US'), e: simState.executionResults.branch.wrong_path_executed.toLocaleString('en-US'), r: simState.executionResults.branch.wrong_path_reads.toLocaleString('en-US'), rm: simState.executionResults.branch.wrong_path_read_misses.toLocaleString('en-US'), w: simState.executionResults.branch.wrong_path_writes.toLocaleString('en-US'), wm: simState.executionResults.branch.wrong_path_write_misses.toLocaleString('en-US') })">
-              {{ simState.executionResults.branch.wrong_path_dispatched.toLocaleString('en-US') }} instr ·
-              {{ (simState.executionResults.branch.wrong_path_read_misses + simState.executionResults.branch.wrong_path_write_misses).toLocaleString('en-US') }} {{ t('misses') }}
+                  :title="t('Wrong-path instructions: {d} dispatched, {e} started executing. Loads: {r} ({rm} misses); stores (RFO): {w} ({wm} misses)', { d: fmtNum(simState.executionResults.branch.wrong_path_dispatched), e: fmtNum(simState.executionResults.branch.wrong_path_executed), r: fmtNum(simState.executionResults.branch.wrong_path_reads), rm: fmtNum(simState.executionResults.branch.wrong_path_read_misses), w: fmtNum(simState.executionResults.branch.wrong_path_writes), wm: fmtNum(simState.executionResults.branch.wrong_path_write_misses) })">
+              {{ fmtNum(simState.executionResults.branch.wrong_path_dispatched) }} instr ·
+              {{ fmtNum((simState.executionResults.branch.wrong_path_read_misses + simState.executionResults.branch.wrong_path_write_misses)) }} {{ t('misses') }}
             </span>
           </div>
         </div>
@@ -999,16 +999,16 @@
           <div v-if="repetitions && repetitions.firstMisses !== null" class="simulation-inline-item stat-cache" id="misses-per-call-item">
             <label>{{ t('Misses per repetition:') }}</label>
             <span id="misses-per-call-output"
-                  :title="t('Primary misses of each repetition: {list}', { list: repetitions.missesList.slice(0, 40).map(m => m.toLocaleString('en-US')).join(', ') + (repetitions.missesList.length > 40 ? ', …' : '') })">
-              {{ t('1st') }} {{ repetitions.firstMisses.toLocaleString('en-US') }} ·
-              {{ t('next') }} {{ repetitions.nextMisses === null ? '—' : Number(repetitions.nextMisses.toFixed(1)).toLocaleString('en-US') }}
+                  :title="t('Primary misses of each repetition: {list}', { list: repetitions.missesList.slice(0, 40).map(m => fmtNum(m)).join(', ') + (repetitions.missesList.length > 40 ? ', …' : '') })">
+              {{ t('1st') }} {{ fmtNum(repetitions.firstMisses) }} ·
+              {{ t('next') }} {{ repetitions.nextMisses === null ? '—' : fmtNum(Number(repetitions.nextMisses.toFixed(1))) }}
             </span>
           </div>
           <div v-if="simState.executionResults?.store_buffer_full_cycles > 0" class="simulation-inline-item stat-cache" id="sb-full-item">
             <label>{{ t('SB full:') }}</label>
             <span id="sb-full-output"
                   :title="t('Cycles in which dispatch waited for a free entry of the store buffer ({n} entries)', { n: simState.simulatedProcess?.nStoreBuffers ?? 16 })">
-              {{ simState.executionResults.store_buffer_full_cycles.toLocaleString('en-US') }} {{ t('cycles') }}
+              {{ fmtNum(simState.executionResults.store_buffer_full_cycles) }} {{ t('cycles') }}
             </span>
           </div>
           <div class="simulation-inline-item stat-cache">
@@ -1110,16 +1110,16 @@
                 />
               </td>
               <td v-if="columns.all" :title="t('Total loop iterations executed')">
-                {{ isLabelsResult(showResultsInfo[index]) ? '—' : showResultsInfo[index]?.total_iterations?.toLocaleString('en-US') ?? '—' }}
+                {{ isLabelsResult(showResultsInfo[index]) ? '—' : fmtNum(showResultsInfo[index]?.total_iterations) ?? '—' }}
               </td>
               <td v-if="columns.all" :title="t('Total machine instructions executed')">
-                {{ showResultsInfo[index]?.total_instructions?.toLocaleString('en-US') ?? '—' }}
+                {{ fmtNum(showResultsInfo[index]?.total_instructions) ?? '—' }}
               </td>
               <td v-if="columns.all" :title="t('Total clock cycles taken')">
-                {{ showResultsInfo[index]?.total_cycles?.toLocaleString('en-US') ?? '—' }}
+                {{ fmtNum(showResultsInfo[index]?.total_cycles) ?? '—' }}
               </td>
               <td :title="t('Cycles per loop iteration')">
-                {{ isLabelsResult(showResultsInfo[index]) ? '—' : showResultsInfo[index]?.cycles_per_iteration?.toFixed(2) ?? '—' }}
+                {{ isLabelsResult(showResultsInfo[index]) ? '—' : fmtNum(showResultsInfo[index]?.cycles_per_iteration, 2) ?? '—' }}
               </td>
               <td v-if="columns.all" :title="storedInstrAlgOps[index]?.title">
                 {{ storedInstrAlgOps[index]?.value ?? '—' }}
@@ -1134,10 +1134,10 @@
                 <span :title="storedSpeedups[index]?.title">{{ storedSpeedups[index]?.value }}{{ storedSpeedups[index]?.value && storedSpeedups[index]?.value !== 'X' ? '×' : '' }}</span>
               </td>
               <td :title="t('Instructions Per cycle (IPC)')">
-                {{ showResultsInfo[index]?.ipc?.toFixed(3) ?? '—' }}
+                {{ fmtNum(showResultsInfo[index]?.ipc, 3) ?? '—' }}
               </td>
-              <td v-if="columns.branch" :title="showResultsInfo[index]?.branch ? t('{m} mispredicted of {n} conditional branches; after a misprediction: {s}', { m: showResultsInfo[index].branch.mispredictions.toLocaleString('en-US'), n: showResultsInfo[index].branch.branches.toLocaleString('en-US'), s: showResultsInfo[index].branch.speculation }) : t('No conditional branches')">
-                {{ showResultsInfo[index]?.branch && !isLabelsResult(showResultsInfo[index]) ? showResultsInfo[index].branch.mispredictions_per_iteration.toFixed(3) : '—' }}
+              <td v-if="columns.branch" :title="showResultsInfo[index]?.branch ? t('{m} mispredicted of {n} conditional branches; after a misprediction: {s}', { m: fmtNum(showResultsInfo[index].branch.mispredictions), n: fmtNum(showResultsInfo[index].branch.branches), s: showResultsInfo[index].branch.speculation }) : t('No conditional branches')">
+                {{ showResultsInfo[index]?.branch && !isLabelsResult(showResultsInfo[index]) ? fmtNum(showResultsInfo[index].branch.mispredictions_per_iteration, 3) : '—' }}
               </td>
               <td v-if="columns.cache" :title="storedMemoryColumns[index]?.primaryDetail || t('Primary cache misses')">
                 {{ storedMemoryColumns[index]?.primary ?? '—' }}

@@ -46,10 +46,10 @@ before the question that lets the student find it.
 | Problem size N | `loop`, first stop | The time grows with N; the cycles per operation do not |
 | 4 cycles per operation | `loop`, after the simulation, hidden 3 s | It is the result on the screen, and the question of the lesson; the student thinks about it first |
 | "A real processor also takes 4" | `loop`, after the measure | One sentence: the simulator can be trusted. Before the measure it told the result |
-| T0 + T1·N, Θ(N), seconds | optional `compiler-more` | Nothing in the lesson uses them, and the student knows O(N) |
-| 7 instructions; which line gives which | `compiler` | The next question and the paradox (1.4) count them. The total, 7,002, is not used: removed |
+| Linear complexity Θ(N); T0 + T1·N; seconds | `loop`, answer of the fourth stop (Θ(N), glossary term *complexity*: T0 + T1·N); seconds and the Intel measure in the glossary term *clock cycles*. The optional card `compiler-more` was removed (2026-12-20) | Doubling N doubles the time: that is the moment; the student knows O(N), so one sentence links it |
+| 7 instructions; which line gives which | `loop` (measured: 7,002 and 7 per operation; then which line gives which, and 2 before the loop) | The next question and the paradox (1.4) count them |
 | Type.Oper.Size decides the latency | removed | It is the subject of 2.1; in 1.2 nobody asks for it |
-| IPC, "several instructions at a time" (ILP) | removed (also `ilp-more`) | It is the conclusion that the student must reach in 2.3; IPC is never used |
+| IPC, "several instructions at a time" (ILP) | `loop`, last stop (the user's decision, 2026-12-20) | The metric is on the screen; part 2 explains how (the sequential model gives 29 cycles, not 4) |
 | Cycles per iteration are not comparable | `predict-v2`, its animation | It is the first program with 2 operations per iteration; the term *stride*, not used, removed |
 | Latencies | `latency` | The student needs them in the next card, to compute 29 |
 | "Real processors are not like this: multiple issue, out of order" | removed from `sequential` | The same conclusion of 2.3, told in advance |
@@ -59,19 +59,26 @@ before the question that lets the student find it.
 
 Objective: the student can reject, with their own measures, "fewer instructions, less time".
 
-### 1.1 The time of a loop is a number (`loop`; optional: `compiler-more`)
+### 1.1 The time of a loop is a number (`loop`; optional: `isa-more`)
 - **Before**: reads C; thinks of time in seconds, or as O(N).
 - **To learn**: the constant of O(N) can be measured: cycles per algorithmic operation.
-- **How**: an animation in 4 stops. It shows the loop and the **problem size**, N = 500, and simulates it.
+- **How**: an animation in 8 stops (the card `compiler` was merged into `loop`, 2026-12-20). It shows the loop and the **problem size**, N = 500, and simulates it.
   The third stop points at the result (2,008 cycles) and at the N algorithmic operations, and asks how
-  many cycles an operation takes, with that value hidden; it appears after 3 s. The fourth asks the
-  cycles for N = 1,000; after 3 s the cursor presses Run Simulation. No answer is given in either one;
-  a key or a click shortens the 3 s. The card has no options: it closes with "4.0 cycles per operation
-  describe the loop's performance, whatever the problem size N".
+  many cycles an operation takes, with that value hidden: the button Answer shows it. The fourth asks the
+  cycles for N = 1,000; after 3 s (a key or a click shortens them) the cursor presses Run Simulation, and the answer names
+  the linear complexity, Θ(N), whose constant is Cycles/Alg Oper. The
+  fifth shows the machine instructions (7,002) and the instructions per operation (7). The sixth shows
+  that the compiler turns the line of the sum into 4 of them; the seventh, the 7 instructions of an
+  iteration, and the 2 before the loop (7,002, not 7,000). The eighth shows the IPC (1.747) and asks
+  what it says about the processor; Answer: several instructions execute in parallel. The terms clock
+  cycles, algorithmic operation, complexity, machine instruction and IPC are underlined: a click gives their
+  definition (glossary of the lesson). The card has no options: it closes with "4.0 cycles per operation
+  describe the loop's performance, whatever the problem size N", and "each operation is one iteration
+  of 7 machine instructions".
 - **Awareness**: the simulation gives 4,008, and the same 4 cycles per operation.
 
-### 1.2 The processor executes instructions, not C (`compiler`, `q-control`; optional: `isa-more`, `isa-what`, `asm-x86`, `asm-arm`, `asm-riscv`)
-- **Before**: the loop and its time (1.1).
+### 1.2 The processor executes instructions, not C (`q-control`; optional: `isa-what`, `asm-x86`, `asm-arm`, `asm-riscv`)
+- **Before**: the loop, its time and its 7 instructions (1.1).
 - **To learn**: an iteration is 7 instructions, and 3 of them only control the loop.
 - **How**: points at each line of C and finds its instructions; chooses which ones would still be there
   if the loop added nothing.

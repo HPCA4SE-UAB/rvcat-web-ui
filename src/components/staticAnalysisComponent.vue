@@ -1,5 +1,5 @@
 <script setup>
-  import { t } from '@/i18n'
+  import { t, fmtNum } from '@/i18n'
   import { ref, toRaw, onMounted, onUnmounted, onBeforeUnmount,
            nextTick, inject, watch, reactive, computed }      from 'vue'
   import HelpComponent             from '@/components/helpComponent.vue'
@@ -345,8 +345,8 @@
         <option v-for="(l, k) in loops" :key="k" :value="k">{{ l.label }} ({{ l.first }}–{{ l.last }})</option>
       </select>
       <strong v-else>{{ loops[0].label }} ({{ loops[0].first }}–{{ loops[0].last }})</strong>
-      · {{ t('{n} iterations', { n: loops[performanceData.Loop].iterations.toLocaleString('en-US') }) }}
-      · {{ t('{n} instructions executed', { n: loops[performanceData.Loop].instructions.toLocaleString('en-US') }) }}
+      · {{ t('{n} iterations', { n: fmtNum(loops[performanceData.Loop].iterations) }) }}
+      · {{ t('{n} instructions executed', { n: fmtNum(loops[performanceData.Loop].instructions) }) }}
     </div>
     <!-- Summary: one line -->
     <div class="bounds-summary">

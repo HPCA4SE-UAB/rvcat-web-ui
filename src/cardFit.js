@@ -172,3 +172,35 @@ export function cardOptions(el, { width, maxWidth, widen = true, scale = 1, case
   el.style.maxHeight = maxHeight
   return options
 }
+
+// The lines of each paragraph of the texts of a card (the different heights of its pieces of text; also
+// with the zoom of the card)
+export function linesOf(p) {
+  const range = document.createRange()
+  range.selectNodeContents(p)
+  const tops = []
+  for (const r of [...range.getClientRects()].filter(r => r.width > 0 && r.height > 0).sort((a, b) => a.top - b.top))
+    if (!tops.length || r.top - tops.at(-1).top > 0.6 * Math.min(r.height, tops.at(-1).height)) tops.push(r)
+  return tops.length
+}
+export function paragraphLines(el) {
+  return [...el.querySelectorAll('.step-description > p, .step-description > div, .step-description > li')].map(linesOf)
+}
+// Fewer lines: a card a little wider (at most WIDER) when that saves a line to some paragraph and adds
+// none to the others, e.g. a paragraph of 3 lines whose last one has two words. In every language and
+// size of the print: it is measured. Returns the width, or the same one.
+export const WIDER = 1.15
+export function fewerLines(el, width, maxWidth, set = (w) => { el.style.width = `${w}px` }) {
+  if (!width) return width
+  set(width)
+  const before = paragraphLines(el)
+  if (!before.some(n => n > 1)) return width
+  const top = Math.min(maxWidth, Math.round(width * WIDER))
+  for (let w = width + 10; w <= top; w += 10) {
+    set(w)
+    const now = paragraphLines(el)
+    if (now.length === before.length && now.every((n, i) => n <= before[i]) && now.some((n, i) => n < before[i])) return w
+  }
+  set(width)
+  return width
+}

@@ -170,7 +170,7 @@
             <span class="image-hint">{{ t('Click to enlarge') }}</span>
           </div>
           <div class="tutorial-actions">
-            <button @click="previousStep" :disabled="!canGoBack" data-track="tutorial-previous"
+            <button v-if="!onContents" @click="previousStep" :disabled="!canGoBack" data-track="tutorial-previous"
                :title="t('Go to previous step on the tutorial')"
                class="tutorial-btn">
               {{ t('Previous') }}
@@ -326,7 +326,7 @@
         </div>
 
         <div class="question-actions">
-          <button @click="previousStep" :disabled="!canGoBack" data-track="tutorial-previous"
+          <button v-if="!onContents" @click="previousStep" :disabled="!canGoBack" data-track="tutorial-previous"
                :title="t('Go to previous step on the tutorial')"
                class="tutorial-btn">
             {{ t('Previous') }}
@@ -477,12 +477,12 @@ import {
   migrateTutorialFlow
 } from '@/common'
 import { textScale } from '@/textScale'
-import { MAX_CARD_WIDTH, canvasObstacles, cardOptions, chooseFit, coveredArea, moveFrom, setCardSize } from '@/cardFit'
+import { MAX_CARD_WIDTH, canvasObstacles, cardOptions, chooseFit, coveredArea, moveFrom, setCardSize, fewerLines } from '@/cardFit'
 import CardGuide                                                                from './CardGuide.vue'
 import GlossaryPopover                                                          from './GlossaryPopover.vue'
 import SelfConclusions                                                          from './SelfConclusions.vue'
 import { renderTutorialText, tutorialNumber }                                    from '@/tutorialValues'
-import { t, localized }                                                          from '@/i18n'
+import { t, localized, fmtNum }                                                  from '@/i18n'
 import { createActionRunner, actionList, takeSnapshot, savedSnapshot, clearSnapshot } from '@/tutorialActions'
 import { processorDraftFrom, processorSignature }                               from '@/editDrafts'
 import { evaluateCondition, LESSON_PARTS }                                      from '@/lessons'
@@ -668,10 +668,11 @@ const successorSteps = computed(() => {
     .filter(Boolean)
 })
 
-const canGoBack = computed(() =>
+// (the card with the contents of a lesson: no Previous; the parts start from it, and come back to it)
+const canGoBack = computed(() => !onContents.value && (
   (Array.isArray(tutorialOptions.progressHistory) && tutorialOptions.progressHistory.length > 0)
   || predecessorIndex() !== -1
-)
+))
 // the first card that leads to the current one (Previous when the history was lost)
 function predecessorIndex() {
   const steps = currentTutorial.value?.steps ?? []
@@ -1067,8 +1068,14 @@ const positionCurrentTooltip = async () => {
       const options = cardOptions(el, { width: w && w * scale, maxWidth, scale, cases: stepCases(step, el), place })
       best = chooseFit(options,
                        window.innerHeight * (centred ? 0.85 : 0.65), window.innerHeight - HEADER_HEIGHT - VIEWPORT_MARGIN)
-      cardFit.value = { zoom: best.zoom, width: best.width }
       setCardSize(el, best.width, best.zoom)
+      // (a little wider if that saves a line to a paragraph: src/cardFit.js)
+      const wider = fewerLines(el, best.width, maxWidth)
+      if (wider !== best.width) {
+        const r = el.getBoundingClientRect()
+        best = { ...best, ...place(wider, r.height), width: wider }
+      }
+      cardFit.value = { zoom: best.zoom, width: best.width }
     }
     const rect = el.getBoundingClientRect(), at = best ?? place(rect.width, rect.height)
     tutorialOptions.windowWidth = rect.width
@@ -1339,6 +1346,7 @@ async function startPart(k) {
 // The part of each card (the parts of the card with contents, by the order of the file), for the bar
 // of the lesson: { k, n } (k: 0-based; null outside the parts), and whether the contents can be shown
 const contentsStepIndex = computed(() => (currentTutorial.value?.steps ?? []).findIndex(s => Array.isArray(s.contents?.parts) && s.contents.parts.length))
+const onContents = computed(() => contentsStepIndex.value >= 0 && stepIndex.value === contentsStepIndex.value)
 function partOf(stepId) {
   const steps = currentTutorial.value?.steps ?? [], at = steps.findIndex(s => s.id === stepId)
   const parts = steps[contentsStepIndex.value]?.contents?.parts ?? []
@@ -1559,7 +1567,7 @@ function keepQuestionInside() {
     y: clamp(l.y, HEADER_HEIGHT, Math.max(HEADER_HEIGHT, window.innerHeight - HEADER_HEIGHT - VIEWPORT_MARGIN)) }
 }
 window.addEventListener('resize', keepQuestionInside)
-const formatNumber = (v) => (typeof v === 'number' ? Number(v.toFixed(3)).toLocaleString('en-US') : String(v ?? '…'))
+const formatNumber = (v) => (typeof v === 'number' ? fmtNum(Number(v.toFixed(3))) : String(v ?? '…'))
 
 // the card shown, for the record of the lesson
 watch(() => [isActive.value, currentStep.value?.id], () => {

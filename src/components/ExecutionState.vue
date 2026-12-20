@@ -2,7 +2,7 @@
   // The state at the end of the functional execution of an executable program (a program with
   // data): the registers (named variables), the outcome of each branch and the first elements of
   // each array. RVCAT gives it in results.execution (docs/functional-execution.md).
-  import { t } from '@/i18n'
+  import { t, fmtNum } from '@/i18n'
   import { computed, reactive, ref, watch } from 'vue'
   import { formatValue } from '@/values'
   import { hasLabels } from '@/controlFlow'
@@ -66,9 +66,9 @@
             :title="t('The values computed by the program (an executable program: its data are real)')">
       {{ options.open ? '▾' : '▸' }} {{ t('Functional execution') }}
       <span class="exec-summary">
-        <template v-if="!labels">{{ t('{n} iterations', { n: execution.iterations?.toLocaleString('en-US') }) }} ·</template>
-        <template v-else-if="execution.operations">{{ t('{n} algorithmic operations', { n: execution.operations.toLocaleString('en-US') }) }} ·</template>
-        {{ t('{n} instructions', { n: execution.instructions?.toLocaleString('en-US') }) }}
+        <template v-if="!labels">{{ t('{n} iterations', { n: fmtNum(execution.iterations) }) }} ·</template>
+        <template v-else-if="execution.operations">{{ t('{n} algorithmic operations', { n: fmtNum(execution.operations) }) }} ·</template>
+        {{ t('{n} instructions', { n: fmtNum(execution.instructions) }) }}
       </span>
     </button>
     <div v-if="options.open" class="exec-body">
@@ -87,9 +87,9 @@
         <div class="exec-title">{{ t('Branches') }}</div>
         <div v-for="b in branches" :key="b.index" class="exec-branch" :data-branch="b.index">
           <span class="branch-text">{{ b.index }}: {{ b.text }}</span>
-          <span :title="t('Times the branch was taken, of the times it was executed')">{{ t('taken {taken} of {executed} ({p}%)', { taken: b.taken.toLocaleString('en-US'),
-                     executed: b.executed.toLocaleString('en-US'), p: b.percent }) }}</span>
-          <span v-if="b.wrong !== null" class="branch-wrong prediction-part">{{ t('mispredicted {m} ({p}%)', { m: b.wrong.toLocaleString('en-US'), p: b.wrongPercent }) }}</span>
+          <span :title="t('Times the branch was taken, of the times it was executed')">{{ t('taken {taken} of {executed} ({p}%)', { taken: fmtNum(b.taken),
+                     executed: fmtNum(b.executed), p: b.percent }) }}</span>
+          <span v-if="b.wrong !== null" class="branch-wrong prediction-part">{{ t('mispredicted {m} ({p}%)', { m: fmtNum(b.wrong), p: b.wrongPercent }) }}</span>
           <div v-if="b.history.length" class="branch-strip" :class="{ letters: b.history.length <= LETTERS }" @mouseover="pointStrip($event, b)" @mouseleave="pointStrip({ target: {} }, b)">
             <span v-for="(h, k) in b.history" :key="k" :data-k="k" :class="{ taken: h.taken, wrong: h.wrong }">{{ b.history.length <= LETTERS ? (h.taken ? 'T' : 'N') : '' }}</span>
             <template v-if="b.executed > b.history.length">…</template>

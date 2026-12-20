@@ -1,5 +1,5 @@
 <script setup>
-  import { t, localized } from '@/i18n'
+  import { t, localized, fmtNum } from '@/i18n'
   import { ref, onMounted, onUnmounted, nextTick, inject, reactive, watch, computed } from "vue"
   import HelpComponent                                     from '@/components/helpComponent.vue'
   import ProgramSource                                     from '@/components/ProgramSource.vue'
@@ -771,12 +771,12 @@
           <span v-if="!flow" class="stride-label" id="program-loop-stride"
                 :class="{ unrolled: programOptions.stride > 1 }"
                 :title="t('S = loop stride = algorithmic operations per loop iteration (set in the program editor).') +
-                        ' ' + t('The loop runs N/S = {n} iterations.', { n: (programOptions.N / programOptions.stride).toLocaleString('en-US') }) +
+                        ' ' + t('The loop runs N/S = {n} iterations.', { n: fmtNum((programOptions.N / programOptions.stride)) }) +
                         (programOptions.stride > 1 ? ' ' + t('Each iteration does the work of {s} iterations of the original loop (unrolled or vectorized).', { s: programOptions.stride }) : '')">
             S={{ programOptions.stride }}
           </span>
           <span v-if="!flow" class="iters-label rep-part" id="program-rep-label"
-                :title="t('Rep = repetitions of the whole loop (calls of the function, or iterations of an outer loop), 1 - {max}: the simulator runs Rep × N/S iterations, at most {limit} instructions in all.', { max: maxRep, limit: MAX_REP_INSTRUCTIONS.toLocaleString('en-US') }) +
+                :title="t('Rep = repetitions of the whole loop (calls of the function, or iterations of an outer loop), 1 - {max}: the simulator runs Rep × N/S iterations, at most {limit} instructions in all.', { max: maxRep, limit: fmtNum(MAX_REP_INSTRUCTIONS) }) +
                         (simState.simulatedProcess?.epilogue?.length ? ' ' + t('After each repetition of the loop, the block of instructions below it.') : '')">
             Rep:
           </span>

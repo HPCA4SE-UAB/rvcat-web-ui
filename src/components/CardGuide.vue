@@ -19,6 +19,7 @@
   //    panel Program state of the Timeline), the walk stops a moment (HOLD) with it highlighted: the key goes on after
   //    it (a key held down must be pressed again).
   // "wait": { "ms": 3000, "press": [actions] }: a question to think about, without an answer to give: the text with
+  //    ("answer": true: no time; the button Answer shows it, and then it is Continue)
   //    data-wait and the button appear after ms (or at once, with any key or click); then the cursor presses the
   //    first target ("press", optional), and the elements of "hide" appear.
   // "ask": true: the text ends with a question to think about: the button is Next, not Understood.
@@ -221,6 +222,7 @@
   }
   // "wait" and "hide" ('waiting': the time to think; 'pressing': the cursor goes to press the target)
   const waitState = ref(null)
+  const byButton = computed(() => !!stop.value.wait?.answer)     // (the answer comes with the button Answer)
   let waitTimer = null, hidden = []
   function hideAll(selectors) {
     unhide()
@@ -343,7 +345,7 @@
       if (last) seqTo(seqGroups.value.length - 1)
       else seqTimer = setTimeout(() => seqTo(0), SEQ_MS)
     }
-    if (waitState.value === 'waiting') { boxEl.value?.focus({ preventScroll: true }); waitTimer = setTimeout(endWait, stop.value.wait.ms ?? 3000) }
+    if (waitState.value === 'waiting' && !byButton.value) { boxEl.value?.focus({ preventScroll: true }); waitTimer = setTimeout(endWait, stop.value.wait.ms ?? 3000) }
   }
   watch(() => props.phase, () => show(props.from))
   function next() {
@@ -390,7 +392,7 @@
     // (the bar of the lesson, the header and their dialogs, e.g. a comment for the teacher, keep their keys)
     if (document.activeElement?.closest('#lesson-bar, header, .lesson-overlay') || document.querySelector('.lesson-overlay')) return
     // (the time to think: any key ends it)
-    if (waitState.value && !['Shift', 'Tab'].includes(e.key)) { e.preventDefault(); e.stopPropagation(); if (!e.repeat) endWait(); return }
+    if (waitState.value && !byButton.value && !['Shift', 'Tab'].includes(e.key)) { e.preventDefault(); e.stopPropagation(); if (!e.repeat) endWait(); return }
     const inside = rootEl.value.contains(document.activeElement)
     // (a walk: Enter or Space go on, and Shift+Enter or ← go back, wherever the focus is. A key held down goes
     // at a pace that can be followed, and it stops at the end of the stop, whose text must be read)
@@ -429,7 +431,7 @@
 
 <template>
   <div class="tutorial-guide" id="tutorial-guide" ref="rootEl" role="dialog" aria-modal="true" aria-labelledby="guide-text"
-       :style="{ top: `${size.top}px` }" @pointerdown="waitState && endWait()">
+       :style="{ top: `${size.top}px` }" @pointerdown="waitState && !byButton && endWait()">
     <svg class="guide-dark" :width="size.w" :height="size.h">
       <defs>
         <mask id="guide-mask" maskUnits="userSpaceOnUse" x="0" y="0" :width="size.w" :height="size.h">
@@ -475,7 +477,7 @@
         <button v-if="back || (stepping && !onCard && (k > 0 || at > 0))" class="guide-back" :id="onCard ? 'tutorial-previous' : 'guide-previous'" :data-track="onCard ? 'tutorial-previous' : 'guide-previous'" @click="previous">{{ t('Previous') }}</button>
         <span class="guide-count">{{ total > 1 && (!onCard || phase === 'card') ? `${onCard ? total : k + 1} / ${total}` : '' }}</span>
         <slot v-if="onCard" name="buttons"></slot>
-        <button v-else-if="!waiting" v-show="!waitState" class="guide-next" id="guide-next" data-track="guide-next" :disabled="holding && stepping" @click="next">{{ playing || stop.press || sequencing ? t('Skip') + ' ⏭' : stepping ? t('Next') + ' ⏎' : stop.ask ? t('Next') + ' ▶' : stop.next ? t('Continue') + ' ▶' : t('Understood') }}</button>
+        <button v-else-if="!waiting" v-show="!waitState || byButton" class="guide-next" id="guide-next" data-track="guide-next" :disabled="holding && stepping" @click="next">{{ byButton && waitState ? t('Answer') : stop.wait?.answer ? t('Continue') + ' ▶' : playing || stop.press || sequencing ? t('Skip') + ' ⏭' : stepping ? t('Next') + ' ⏎' : stop.ask ? t('Next') + ' ▶' : stop.next ? t('Continue') + ' ▶' : t('Understood') }}</button>
       </div>
     </div>
   </div>

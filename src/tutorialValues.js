@@ -14,6 +14,7 @@
 //                     critical.K (% of the critical path of instruction K),
 //                     patternFrom, patternTo, patternCycles, mispredPerIter
 
+import { fmtNum } from '@/i18n'
 import { programStride } from './controlFlow.js'
 import { countedOperations, resultCyclesPerAlgOp, resultInstrPerAlgOp } from './algOps.js'
 
@@ -26,7 +27,7 @@ export const TUTORIAL_VALUE_NAMES = [
 
 const MISSING = '…'
 const num = (v) => (v === null || v === undefined || v === '' || !Number.isFinite(Number(v)) ? null : Number(v))
-const fixed = (v, d) => (num(v) === null ? null : Number(v).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }))
+const fixed = (v, d) => (num(v) === null ? null : fmtNum(v, d))
 
 // Raw value of a name: { value, decimals } (decimals = default format), or null
 export function tutorialValue(name, simState, extra = {}) {
