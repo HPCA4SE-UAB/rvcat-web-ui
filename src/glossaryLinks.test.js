@@ -21,6 +21,7 @@ describe('linkTerms', () => {
     expect(linkTerms('<p>el ipc y el IPC</p>', g, 'es')).toBe('<p>el ipc y el <u data-term="ipc" data-auto>IPC</u></p>')
     expect(linkTerms('<p><span class="prog">ISA</span> y la ISA</p>', g, 'es')).toBe('<p><span class="prog">ISA</span> y la <u data-term="isa" data-auto>ISA</u></p>')
     expect(linkTerms('<code>ISA</code>', g, 'es')).toBe('<code>ISA</code>')
+    expect(linkTerms('<svg><text>ISA</text></svg> ISA', g, 'es')).toBe('<svg><text>ISA</text></svg> <u data-term="isa" data-auto>ISA</u>')
   })
   it('does nothing without forms in that language', () => {
     expect(linkTerms('<p>machine instruction</p>', g, 'en')).toBe('<p>machine instruction</p>')

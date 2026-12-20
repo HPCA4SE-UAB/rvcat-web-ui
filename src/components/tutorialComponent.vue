@@ -177,7 +177,7 @@
             </button>
             <span class="tutorial-progress"
                   :title="isBranchingTutorial ? t('This tutorial lets you choose the level of detail: not all cards are visited') : ''">
-              <template v-if="isBranchingTutorial">{{ t('Card {n}', { n: stepIndex + 1 }) }}</template>
+              <template v-if="isBranchingTutorial">{{ t('Card {n}', { n: cardNumber }) }}</template>
               <template v-else>{{ stepIndex + 1 }} / {{ currentTutorial.steps.length }}</template>
             </span>
             <button v-if="showMeActions.length && !taskAccomplished && showMeReady" @click="runShowMe" :disabled="actionsRunning"
@@ -220,7 +220,7 @@
         <button @click="closeTutorial" class="question-close" data-track="tutorial-close">&times;</button>
 
         <div class="question-header" @pointerdown="startQuestionDrag" :title="t('Drag to move the window')">
-          <span class="question-badge">{{ t('Question {n}', { n: stepIndex + 1 }) }}</span>
+          <span class="question-badge">{{ t('Question {n}', { n: cardNumber }) }}</span>
           <span v-if="previewMode" class="preview-badge">PREVIEW</span>
           <h2 v-html="rt(currentStep?.title)"></h2>
         </div>
@@ -484,6 +484,7 @@ import SelfConclusions                                                          
 import { renderTutorialText, tutorialNumber }                                    from '@/tutorialValues'
 import { t, localized, fmtNum, locale }                                          from '@/i18n'
 import { linkTerms, firstTermsOnly }                                             from '@/glossaryLinks'
+import { cardNumbers }                                                           from '@/cardNumbers'
 import { createActionRunner, actionList, takeSnapshot, savedSnapshot, clearSnapshot } from '@/tutorialActions'
 import { processorDraftFrom, processorSignature }                               from '@/editDrafts'
 import { evaluateCondition, LESSON_PARTS }                                      from '@/lessons'
@@ -720,6 +721,9 @@ const rt = (text) => renderTutorialText(answerValues(localized(text)), simState)
 const rtg = (text) => linkTerms(rt(text), currentTutorial.value?.glossary, locale.value)
 // (in a card, each term of the glossary is underlined once: its first occurrence)
 onUpdated(() => firstTermsOnly(contentRef.value))
+// the number of the card, in the order of the lesson (cardNumbers.js: 3a for an optional card after the 3)
+const numbers = computed(() => cardNumbers(currentTutorial.value))
+const cardNumber = computed(() => numbers.value[currentStep.value?.id] ?? String(stepIndex.value + 1))
 const plain = (html) => String(html ?? '').replace(/<[^>]*>/g, '')
 
 // Numeric questions (answerMode "number"): numericValue (a number or a live value such as

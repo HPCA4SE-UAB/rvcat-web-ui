@@ -84,6 +84,9 @@ Objective: the student can reject, with their own measures, "fewer instructions,
   iteration is 7 instructions, and 3 of them only control the loop. Both cards are mandatory since
   2026-12-20, the ISA before the compiler; the optional cards of assembly code go out of `isa-what`
   and come back to `isa-more`.
+- **Program panel**: the C code is folded from the seventh stop of `loop` (the 7 rows of the iteration in
+  view) through `isa-what`; `isa-more` unfolds it (the compilation command), and `q-control` folds it again
+  (its hint asks to unfold it to point at the line of the `for`).
 - **How**: `q-control` points at each line of C and finds its instructions; chooses which ones would still be there
   if the loop added nothing.
 - **Awareness**: the 3 chosen are the ones that V2 saves in the next step.

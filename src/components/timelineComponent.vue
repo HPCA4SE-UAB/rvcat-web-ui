@@ -132,11 +132,11 @@
     const lesson = simState.lesson ? simState.timelineLesson : null
     const wrapper = document.getElementById('canvas-container')
     const iters = lessonIters()
-    if (iters && wrapper?.clientWidth && timeline.value) {   // (the rows of the iterations, the header and ⋮: 85 % of the height)
+    if (iters && wrapper?.clientWidth && timeline.value) {   // (the rows of the iterations, the header and ⋮: 95 % of the height)
       // ("scaleIterations=2": as large as with 2 iterations; the rest of the rows, with the scroll)
       const sized = Math.min(iters, Number(lesson?.scaleIterations) || iters)
       const rows = (timeline.value.instructions ?? []).filter(i => i[0] < sized).length + 2
-      return Math.max(0.65, Math.min(2, (h * 0.85) / (rows * 20)))
+      return Math.max(0.65, Math.min(2, (h * 0.95) / (rows * 20)))
     }
     if (!lesson?.fill || !lesson.cycles || isCompact() || !wrapper?.clientWidth || !timeline.value) return null
     const rows = (timeline.value.instructions ?? []).filter(i => i[2] < lesson.cycles).length + 1

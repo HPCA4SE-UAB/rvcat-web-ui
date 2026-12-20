@@ -1,5 +1,6 @@
 <script setup>
   import { t, localized } from '@/i18n'
+  import { cardNumbers } from '@/cardNumbers'
   // Lessons: menu (load a lesson file, start, export a self-contained copy, remove), the bar of
   // the lesson in progress (student, tasks, completion code, exit) and their dialogs.
   import { ref, computed, inject, watch, nextTick, onMounted } from 'vue'
@@ -405,8 +406,11 @@
   const jumpCards = computed(() => {
     if (!authorMode.value || !lesson.value?.tutorial) return []
     try {
-      const steps = JSON.parse(localStorage.getItem(`tutorial.${lesson.value.tutorial}`))?.steps ?? []
-      return steps.map((s, i) => ({ id: s.id, label: `${i + 1}. ${plainText(localized(s.title)).slice(0, 60)}` }))
+      const tutorial = JSON.parse(localStorage.getItem(`tutorial.${lesson.value.tutorial}`)) ?? {}
+      // (in the order of the lesson, with its numbers: an optional card, 3a, after the 3)
+      const numbers = cardNumbers(tutorial), key = (n) => [parseInt(n, 10), n.replace(/^\d+/, '')]
+      return (tutorial.steps ?? []).map(s => ({ id: s.id, n: numbers[s.id], label: `${numbers[s.id]}. ${plainText(localized(s.title)).slice(0, 60)}` }))
+        .sort((a, b) => key(a.n)[0] - key(b.n)[0] || key(a.n)[1].localeCompare(key(b.n)[1]))
     } catch { return [] }
   })
   function jumpTo(event) {

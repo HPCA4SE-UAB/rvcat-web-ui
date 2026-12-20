@@ -634,6 +634,203 @@
           "es": "<p>La implementación física y lógica concreta de una ISA (Instruction Set Architecture) dentro de un chip: define cómo se decodifican, planifican, ejecutan y retiran las instrucciones, y cómo se organiza la jerarquía de memoria interna.</p><p>Si la ISA es el qué (el contrato), la microarquitectura es el cómo (la ingeniería que determina latencia, IPC, área y consumo).</p><p><b>Bloques clave</b></p><p><b>Frontend</b>: captura (fetch), predicción de saltos, decodificación, caché de μops y traducción de instrucciones a micro-operaciones.</p><p><b>Motor de ejecución</b>: renombrado de registros, cola de planificación out-of-order, puertos y unidades funcionales (ALU, FMA, SIMD, carga/almacenamiento).</p><p><b>Subsistema de memoria y coherencia</b>: cachés L1/L2/L3, TLBs, prefetchers, buffers de escritura, interconexión (ring/mesh) y protocolos de coherencia.</p><p><b>Backend / retire</b>: reorder buffer (ROB), manejo especulativo de excepciones y control de energía/frecuencia (DVFS, throttling).</p><p><b>Impacto directo en rendimiento</b></p><p>Dos CPUs con la misma ISA (p. ej., dos generaciones de x86-64 o ARM64) pueden diferir drásticamente en CPI, ancho de banda de memoria, latencia de dependencias o sensibilidad a branch mispredicts.</p>",
           "ca": "<p>La implementació física i lògica concreta d'una ISA (Instruction Set Architecture) dins d'un xip: defineix com es descodifiquen, planifiquen, executen i retiren les instruccions, i com s'organitza la jerarquia de memòria interna.</p><p>Si la ISA és el què (el contracte), la microarquitectura és el com (l'enginyeria que determina latència, IPC, àrea i consum).</p><p><b>Blocs clau</b></p><p><b>Frontend</b>: captura (fetch), predicció de salts, descodificació, memòria cau de μops i traducció d'instruccions a micro-operacions.</p><p><b>Motor d'execució</b>: reanomenament de registres, cua de planificació out-of-order, ports i unitats funcionals (ALU, FMA, SIMD, càrrega/emmagatzematge).</p><p><b>Subsistema de memòria i coherència</b>: memòries cau L1/L2/L3, TLB, prefetchers, buffers d'escriptura, interconnexió (ring/mesh) i protocols de coherència.</p><p><b>Backend / retire</b>: reorder buffer (ROB), gestió especulativa d'excepcions i control d'energia/freqüència (DVFS, throttling).</p><p><b>Impacte directe en el rendiment</b></p><p>Dues CPU amb la mateixa ISA (p. ex., dues generacions de x86-64 o ARM64) poden diferir dràsticament en CPI, amplada de banda de memòria, latència de dependències o sensibilitat a branch mispredicts.</p>"
         }
+      },
+      "latency": {
+        "term": {
+          "en": "Latency",
+          "es": "Latencia (latency)",
+          "ca": "Latència (latency)"
+        },
+        "forms": {
+          "en": [
+            "latency",
+            "latencies"
+          ],
+          "es": [
+            "latencia",
+            "latencias"
+          ],
+          "ca": [
+            "latència",
+            "latències"
+          ]
+        },
+        "def": {
+          "en": "<p>The time, usually measured in clock cycles or nanoseconds, from the moment an operation (an instruction, a micro-operation or a memory request) is issued or started until its result is available to be consumed.</p><p><b>Latency of an instruction / functional unit</b>: the cycles that an operation takes to produce its data (e.g. an integer addition usually takes 1 cycle, an FMA 3–5 cycles, and a division or a square root quite a lot more).</p><p><b>Latency of memory / of the hierarchy</b>: the time from a cache miss until the data arrives from L2, L3, DRAM or a remote node (NUMA).</p>",
+          "es": "<p>Es el tiempo —medido normalmente en ciclos de reloj o en nanosegundos— que transcurre desde que se emite o inicia una operación (una instrucción, una micro-operación o una petición de memoria) hasta que su resultado está disponible para ser consumido.</p><p><b>Latencia de instrucción / unidad funcional</b>: los ciclos que tarda una operación en producir su dato (por ejemplo, una suma entera suele ser de 1 ciclo, un FMA de 3–5 ciclos y una división o raíz cuadrada bastante más).</p><p><b>Latencia de memoria / jerarquía</b>: el tiempo desde un fallo de caché hasta recibir el dato desde L2, L3, DRAM o un nodo remoto (NUMA).</p>",
+          "ca": "<p>És el temps —mesurat normalment en cicles de rellotge o en nanosegons— que passa des que s'emet o s'inicia una operació (una instrucció, una micro-operació o una petició de memòria) fins que el seu resultat està disponible per ser consumit.</p><p><b>Latència d'instrucció / unitat funcional</b>: els cicles que triga una operació a produir la seva dada (per exemple, una suma entera sol ser d'1 cicle, un FMA de 3–5 cicles i una divisió o arrel quadrada força més).</p><p><b>Latència de memòria / jerarquia</b>: el temps des d'una fallada de memòria cau fins a rebre la dada des de L2, L3, DRAM o un node remot (NUMA).</p>"
+        }
+      },
+      "timeline": {
+        "term": {
+          "en": "Timeline",
+          "es": "Timeline (línea temporal)",
+          "ca": "Timeline (línia temporal)"
+        },
+        "forms": {
+          "en": [
+            "timeline",
+            "timelines"
+          ],
+          "es": [
+            "timeline",
+            "timelines"
+          ],
+          "ca": [
+            "timeline",
+            "timelines"
+          ]
+        },
+        "def": {
+          "en": "<p>The ordered representation in time, usually in clock cycles or nanoseconds, of when instructions, micro-operations, memory accesses or synchronization events are issued, executed, wait or retire, in one or several cores.</p><p>It shows where and why the bottleneck appears in a given stretch of execution.</p><p><b>What it usually shows</b></p><p><b>Execution</b>: issue windows, occupation of ports, resolution of dependences, flushes after mispredictions, and retirement.</p><p><b>Memory hierarchy and I/O</b>: cache/TLB misses, saturated miss status holding registers (MSHR), DMA transfers or queues in the ring/mesh.</p><p><b>Parallelism and queues</b>: timelines of threads or of network/GPU queues.</p><p><b>What it is used for in practice</b></p><p><b>Detecting stalls that averages hide</b>: a loop can have a good global IPC but suffer periodic peaks of DRAM stalls or thermal throttling.</p><p><b>Measuring the critical path and the slack</b>: telling which instruction or task blocks the real progress of the others.</p><p><b>Validating transformations</b>: checking before and after unrolling, vectorizing or aligning data whether the bubble shrinks or only moves.</p>",
+          "es": "<p>Es la representación temporal ordenada —normalmente en ciclos de reloj o nanosegundos— de cuándo se emiten, ejecutan, esperan o retiran instrucciones, micro-operaciones, accesos a memoria o eventos de sincronización en uno o varios núcleos.</p><p>Sirve para ver dónde y por qué aparece el cuello de botella en un tramo concreto de ejecución.</p><p><b>Qué suele mostrar</b></p><p><b>Ejecución</b>: ventanas de issue, ocupación de puertos, resolución de dependencias, flushes por predicción fallida y retirement.</p><p><b>Jerarquía de memoria y E/S</b>: misses de caché/TLB, miss status holding registers (MSHR) saturados, transferencias DMA o colas en ring/mesh.</p><p><b>Paralelismo y colas</b>: timeline de hilos o de colas de red/GPU.</p><p><b>Para qué se usa en la práctica</b></p><p><b>Detectar stalls no visibles en promedios</b>: un bucle puede tener buen IPC global pero sufrir picos periódicos de DRAM stall o thermal throttling.</p><p><b>Medir critical path y slack</b>: distinguir qué instrucción o tarea bloquea el avance real de las demás.</p><p><b>Validar transformaciones</b>: comprobar antes/después de desenrollar, vectorizar o alinear datos si la burbuja se reduce o solo se desplaza.</p>",
+          "ca": "<p>És la representació temporal ordenada —normalment en cicles de rellotge o nanosegons— de quan s'emeten, executen, esperen o retiren instruccions, micro-operacions, accessos a memòria o esdeveniments de sincronització en un o diversos nuclis.</p><p>Serveix per veure on i per què apareix el coll d'ampolla en un tram concret d'execució.</p><p><b>Què sol mostrar</b></p><p><b>Execució</b>: finestres d'issue, ocupació de ports, resolució de dependències, flushes per predicció fallida i retirement.</p><p><b>Jerarquia de memòria i E/S</b>: misses de memòria cau/TLB, miss status holding registers (MSHR) saturats, transferències DMA o cues en ring/mesh.</p><p><b>Paral·lelisme i cues</b>: timeline de fils o de cues de xarxa/GPU.</p><p><b>Per a què s'usa a la pràctica</b></p><p><b>Detectar stalls no visibles en les mitjanes</b>: un bucle pot tenir un bon IPC global però patir pics periòdics de DRAM stall o thermal throttling.</p><p><b>Mesurar el critical path i el slack</b>: distingir quina instrucció o tasca bloqueja l'avanç real de les altres.</p><p><b>Validar transformacions</b>: comprovar abans/després de desenrotllar, vectoritzar o alinear dades si la bombolla es redueix o només es desplaça.</p>"
+        }
+      },
+      "pipeline": {
+        "term": {
+          "en": "Pipeline",
+          "es": "Pipeline (cauce o segmentación)",
+          "ca": "Pipeline (segmentació)"
+        },
+        "forms": {
+          "en": [
+            "pipeline",
+            "pipelines",
+            "pipelined",
+            "pipelining"
+          ],
+          "es": [
+            "pipeline",
+            "segmentación",
+            "segmentada",
+            "segmentado"
+          ],
+          "ca": [
+            "pipeline",
+            "segmentació",
+            "segmentada",
+            "segmentat"
+          ]
+        },
+        "def": {
+          "en": "<p>A microarchitectural technique that divides the processing of instructions, or the work of a functional unit, into independent sequential stages separated by intermediate registers, so that several instructions advance in parallel in different clock cycles.</p><p><b>Latency vs. throughput</b>: a pipelined functional unit can accept a new operation every cycle (throughput = 1 op/cycle) although each operation takes 4 cycles to complete (latency = 4 cycles). The throughput rules the sustained volume of independent loops; the latency rules the critical path of dependent chains (such as reductions or graph traversals).</p>",
+          "es": "<p>Una técnica microarquitectónica que divide el procesamiento de instrucciones —o el trabajo de una unidad funcional— en etapas secuenciales independientes separadas por registros intermedios, de modo que varias instrucciones avancen en paralelo en distintos ciclos de reloj.</p><p><b>Latencia vs. throughput</b>: una unidad funcional pipelined puede aceptar una operación nueva por ciclo (throughput = 1 op/ciclo) aunque cada operación individual tarde 4 ciclos en completarse (latencia = 4 ciclos). El throughput gobierna el volumen sostenido de bucles independientes; la latencia gobierna el camino crítico de cadenas dependientes (como reducciones o recorridos de grafos).</p>",
+          "ca": "<p>Una tècnica microarquitectònica que divideix el processament d'instruccions —o la feina d'una unitat funcional— en etapes seqüencials independents separades per registres intermedis, de manera que diverses instruccions avancin en paral·lel en cicles de rellotge diferents.</p><p><b>Latència vs. throughput</b>: una unitat funcional pipelined pot acceptar una operació nova per cicle (throughput = 1 op/cicle) encara que cada operació individual trigui 4 cicles a completar-se (latència = 4 cicles). El throughput governa el volum sostingut de bucles independents; la latència governa el camí crític de cadenes dependents (com reduccions o recorreguts de grafs).</p>"
+        }
+      },
+      "ooo": {
+        "term": {
+          "en": "Out-of-order execution (OoO)",
+          "es": "Ejecución fuera de orden (out-of-order execution, OoO)",
+          "ca": "Execució fora d'ordre (out-of-order execution, OoO)"
+        },
+        "forms": {
+          "en": [
+            "out-of-order execution",
+            "out of order",
+            "out-of-order",
+            "OoO"
+          ],
+          "es": [
+            "ejecución fuera de orden",
+            "fuera de orden",
+            "out-of-order",
+            "OoO"
+          ],
+          "ca": [
+            "execució fora d'ordre",
+            "fora d'ordre",
+            "out-of-order",
+            "OoO"
+          ]
+        },
+        "def": {
+          "en": "<p>A microarchitectural technique in which the processor decodes and renames instructions in program order, but schedules and executes them as soon as their operands are ready and there are free functional units, without waiting for earlier blocked instructions to finish.</p><p>The goal is to hide latencies (such as cache misses or long dependences) and to sustain a higher IPC without requiring the compiler or the programmer to reorder everything by hand.</p><p><b>How it keeps the program correct</b></p><p><b>Register renaming</b>: it removes false dependences by assigning different physical registers, leaving only the true dependences.</p><p><b>Window / scheduler</b>: it keeps ready instructions in buffers and dispatches them to the available ports.</p><p><b>Reordering at retirement (ROB)</b>: the reorder buffer commits and writes the architectural state in program order, so that interrupts, exceptions and branch mispredictions are handled exactly.</p>",
+          "es": "<p>Una técnica microarquitectónica en la que el procesador decodifica y renombra instrucciones en orden de programa, pero las planifica y ejecuta tan pronto como sus operandos están listos y hay unidades funcionales libres, sin esperar a que terminen instrucciones anteriores bloqueadas.</p><p>El objetivo es ocultar latencias (como cache misses o dependencias largas) y sostener un mayor IPC sin exigir que el compilador o el programador reordenen todo a mano.</p><p><b>Cómo mantiene la corrección</b></p><p><b>Renombrado de registros</b>: elimina dependencias falsas asignando registros físicos distintos, dejando solo las dependencias verdaderas.</p><p><b>Ventana / scheduler</b>: mantiene instrucciones listas en buffers y las despacha a puertos disponibles.</p><p><b>Reordenación al retiro (ROB)</b>: el Reorder Buffer confirma y escribe el estado arquitectónico en orden de programa, de modo que interrupciones, excepciones y predicciones fallidas de salto se manejan de forma exacta.</p>",
+          "ca": "<p>Una tècnica microarquitectònica en què el processador descodifica i reanomena instruccions en ordre de programa, però les planifica i executa tan aviat com els seus operands estan a punt i hi ha unitats funcionals lliures, sense esperar que acabin instruccions anteriors bloquejades.</p><p>L'objectiu és amagar latències (com cache misses o dependències llargues) i sostenir un IPC més alt sense exigir que el compilador o el programador ho reordenin tot a mà.</p><p><b>Com manté la correcció</b></p><p><b>Reanomenament de registres</b>: elimina dependències falses assignant registres físics diferents, i deixa només les dependències veritables.</p><p><b>Finestra / scheduler</b>: manté les instruccions a punt en buffers i les envia als ports disponibles.</p><p><b>Reordenació a la retirada (ROB)</b>: el Reorder Buffer confirma i escriu l'estat arquitectònic en ordre de programa, de manera que les interrupcions, les excepcions i les prediccions fallides de salt es gestionen de forma exacta.</p>"
+        }
+      },
+      "bypass": {
+        "term": {
+          "en": "Bypass (forwarding)",
+          "es": "Bypass (forwarding o cortocircuito de datos)",
+          "ca": "Bypass (forwarding o curtcircuit de dades)"
+        },
+        "forms": {
+          "en": [
+            "bypass",
+            "bypasses",
+            "forwarding"
+          ],
+          "es": [
+            "bypass",
+            "cortocircuito"
+          ],
+          "ca": [
+            "bypass",
+            "curtcircuit"
+          ]
+        },
+        "def": {
+          "en": "<p>An internal wired path in the processor that sends the result of an operation directly from the output of the functional unit (or execution stage) to the input of a dependent instruction, without waiting for the data to go through the register file or to be retired. It is the piece that lets dependences be chained with the smallest possible penalty.</p><p><b>What it solves in practice</b></p><p><b>It avoids write/read bubbles</b>: in a classic pipeline, if instruction B needs the result of A, it does not have to wait for Write Back; the bypass delivers it at the start of Execute.</p><p><b>It defines the effective latency of a chain</b>: in an out-of-order core, the bypass determines when the scheduler wakes up the dependent instructions and how many cycles a chain add → add → add takes.</p><p><b>It is not always 0 extra cycles</b>: crossing between different domains of functional units (e.g. from an integer unit to a vector/SIMD one, or from a load to an ALU) can add an extra bypass cycle or a latency penalty.</p>",
+          "es": "<p>Una ruta cableada interna en el procesador que envía el resultado de una operación directamente desde la salida de la unidad funcional (o etapa de ejecución) a la entrada de una instrucción dependiente, sin esperar a que el dato pase por el banco de registros o se retire. Es la pieza que permite encadenar dependencias con la mínima penalización posible.</p><p><b>Qué resuelve en la práctica</b></p><p><b>Evita burbujas de escritura/lectura</b>: en un cauce clásico, si la instrucción B necesita el resultado de A, no tiene que esperar a Write Back; el bypass se lo entrega al inicio de Execute.</p><p><b>Define la latencia efectiva de cadena</b>: en un núcleo out-of-order, el bypass condiciona cuándo despierta el scheduler a las instrucciones dependientes y cuántos ciclos tarda una cadena add → add → add.</p><p><b>No siempre es de 0 ciclos extra</b>: cruzar entre distintos dominios de unidades funcionales (por ejemplo, de una unidad entera a una vectorial/SIMD o de load a ALU) puede añadir un ciclo extra de bypass o penalización de latencia.</p>",
+          "ca": "<p>Una ruta cablejada interna del processador que envia el resultat d'una operació directament des de la sortida de la unitat funcional (o etapa d'execució) a l'entrada d'una instrucció dependent, sense esperar que la dada passi pel banc de registres o es retiri. És la peça que permet encadenar dependències amb la mínima penalització possible.</p><p><b>Què resol a la pràctica</b></p><p><b>Evita bombolles d'escriptura/lectura</b>: en un pipeline clàssic, si la instrucció B necessita el resultat d'A, no ha d'esperar a Write Back; el bypass li lliura a l'inici d'Execute.</p><p><b>Defineix la latència efectiva d'una cadena</b>: en un nucli out-of-order, el bypass condiciona quan el scheduler desperta les instruccions dependents i quants cicles triga una cadena add → add → add.</p><p><b>No sempre és de 0 cicles extra</b>: creuar entre diferents dominis d'unitats funcionals (per exemple, d'una unitat entera a una de vectorial/SIMD o de load a ALU) pot afegir un cicle extra de bypass o una penalització de latència.</p>"
+        }
+      },
+      "renaming": {
+        "term": {
+          "en": "Register renaming",
+          "es": "Renombrado de registros (register renaming)",
+          "ca": "Reanomenament de registres (register renaming)"
+        },
+        "forms": {
+          "en": [
+            "register renaming",
+            "renaming"
+          ],
+          "es": [
+            "renombrado de registros",
+            "renombrado"
+          ],
+          "ca": [
+            "reanomenament de registres",
+            "reanomenament"
+          ]
+        },
+        "def": {
+          "en": "<p>A microarchitectural technique that dynamically maps each architectural register (the name visible in the ISA, such as rax or ymm0) to a different physical register inside a much larger internal file, in order to remove false dependences between instructions.</p><p>It is the indispensable complement of out-of-order execution: without renaming, the scheduler would be held back by clashes of names that do not reflect a real flow of data.</p><p><b>How it is implemented in practice</b></p><p><b>Mapping tables (RAT / Register Alias Table) and free list</b>: they translate architectural names into physical ones during rename, and recycle physical registers when the instructions retire or are discarded by a flush.</p><p><b>Coverage of flags / state</b>: in x86-64 it usually also renames the flags (or parts of registers) to avoid implicit serializations.</p><p><b>Limit of capacity</b>: even with many physical registers, the size of the free list, the ROB and the scheduling window still bound how much real parallelism can be exploited.</p>",
+          "es": "<p>Una técnica microarquitectónica que asocia de forma dinámica cada registro arquitectónico (el nombre visible en la ISA, como rax o ymm0) a un registro físico distinto dentro de un banco interno mucho mayor, con el fin de eliminar dependencias falsas entre instrucciones.</p><p>Es el complemento indispensable de la ejecución fuera de orden (out-of-order): sin renombrado, el scheduler se vería frenado por colisiones de nombres que no reflejan un flujo real de datos.</p><p><b>Cómo se implementa en la práctica</b></p><p><b>Tablas de mapeo (RAT / Register Alias Table) y freelist</b>: traducen nombres arquitectónicos a físicos durante el rename y reciclan físicos cuando las instrucciones se retiran o se descartan por un flush.</p><p><b>Cobertura de flags / estado</b>: en x86-64, suele incluir también el renombrado de flags (o partes de registro) para evitar serializaciones implícitas.</p><p><b>Límite de capacidad</b>: aunque haya muchos registros físicos, el tamaño de la freelist, el ROB y la ventana de planificación siguen acotando cuánto paralelismo real se puede explotar.</p>",
+          "ca": "<p>Una tècnica microarquitectònica que associa de manera dinàmica cada registre arquitectònic (el nom visible a la ISA, com rax o ymm0) a un registre físic diferent dins d'un banc intern molt més gran, per tal d'eliminar dependències falses entre instruccions.</p><p>És el complement indispensable de l'execució fora d'ordre (out-of-order): sense reanomenament, el scheduler es veuria frenat per col·lisions de noms que no reflecteixen un flux real de dades.</p><p><b>Com s'implementa a la pràctica</b></p><p><b>Taules de mapatge (RAT / Register Alias Table) i freelist</b>: tradueixen noms arquitectònics a físics durant el rename i reciclen els físics quan les instruccions es retiren o es descarten per un flush.</p><p><b>Cobertura de flags / estat</b>: en x86-64, sol incloure també el reanomenament de flags (o parts de registre) per evitar serialitzacions implícites.</p><p><b>Límit de capacitat</b>: encara que hi hagi molts registres físics, la mida de la freelist, el ROB i la finestra de planificació continuen limitant quant paral·lelisme real es pot explotar.</p>"
+        }
+      },
+      "rob": {
+        "term": {
+          "en": "ROB (Reorder Buffer)",
+          "es": "ROB (Reorder Buffer, o búfer de reordenación)",
+          "ca": "ROB (Reorder Buffer, o búfer de reordenació)"
+        },
+        "forms": {
+          "en": [
+            "ROB",
+            "reorder buffer"
+          ],
+          "es": [
+            "ROB",
+            "reorder buffer",
+            "búfer de reordenación"
+          ],
+          "ca": [
+            "ROB",
+            "reorder buffer",
+            "búfer de reordenació"
+          ]
+        },
+        "def": {
+          "en": "<p>A circular structure in the back end of an out-of-order processor that records all the instructions in flight in program order, to guarantee that they commit and modify the architectural state (retire) in that same order.</p><p>It lets instructions execute out of order without losing the exact semantics of the ISA.</p><p><b>What it does in practice</b></p><p><b>Retirement in order</b>: although a later instruction finishes earlier, it waits for its turn at the head of the ROB to free resources and make its effect visible.</p><p><b>Precise exceptions and flushes</b>: if an instruction fails (an exception, a page fault or a mispredicted branch), the ROB discards at once all the later speculative entries and restores a clean state.</p><p><b>Bound of speculation</b>: its size (number of entries) limits how many instructions can coexist from rename to retire, together with the free list of physical registers, the load/store buffer and the scheduling window.</p>",
+          "es": "<p>Una estructura circular en el backend de un procesador out-of-order que registra todas las instrucciones en vuelo en orden de programa para garantizar que se confirmen y modifiquen el estado arquitectónico (retire) en ese mismo orden.</p><p>Permite ejecutar instrucciones fuera de orden sin perder la semántica exacta de la ISA.</p><p><b>Qué hace en la práctica</b></p><p><b>Retiro ordenado</b>: aunque una instrucción posterior termine antes, espera su turno en la cabeza del ROB para liberar recursos y hacer visible su efecto.</p><p><b>Excepciones precisas y flushes</b>: si una instrucción falla (excepción, fallo de página o salto mal predicho), el ROB descarta de golpe todas las entradas posteriores especulativas y restaura el estado limpio.</p><p><b>Cota de especulación</b>: su tamaño (número de entradas) limita cuántas instrucciones pueden convivir desde el rename hasta el retire —junto con la freelist de registros físicos, el load/store buffer y la ventana de planificación.</p>",
+          "ca": "<p>Una estructura circular al backend d'un processador out-of-order que registra totes les instruccions en vol en ordre de programa per garantir que es confirmin i modifiquin l'estat arquitectònic (retire) en aquest mateix ordre.</p><p>Permet executar instruccions fora d'ordre sense perdre la semàntica exacta de la ISA.</p><p><b>Què fa a la pràctica</b></p><p><b>Retirada ordenada</b>: encara que una instrucció posterior acabi abans, espera el seu torn al cap del ROB per alliberar recursos i fer visible el seu efecte.</p><p><b>Excepcions precises i flushes</b>: si una instrucció falla (excepció, fallada de pàgina o salt mal predit), el ROB descarta de cop totes les entrades posteriors especulatives i restaura l'estat net.</p><p><b>Cota d'especulació</b>: la seva mida (nombre d'entrades) limita quantes instruccions poden conviure des del rename fins al retire —juntament amb la freelist de registres físics, el load/store buffer i la finestra de planificació.</p>"
+        }
       }
     },
     "steps": [
@@ -791,9 +988,9 @@
                 "answer": true
               },
               "text": {
-                "en": "<p><b>{{cycles}} <u data-term=\"clock\">clock cycles</u></b> for N = 500 <b><u data-term=\"algop\" style=\"color:#c62828\">algorithmic operations</u></b>.</p><p>Here, an <u data-term=\"algop\">algorithmic operation</u> is adding V[i] and W[i] to sum.</p><p>How many clock cycles does an algorithmic operation take, on average?</p><p data-wait><b>{{cyclesPerAlgOp|1}} clock cycles.</b></p>",
-                "es": "<p><b>{{cycles}} <u data-term=\"clock\">ciclos de reloj</u></b> para N = 500 <b><u data-term=\"algop\" style=\"color:#c62828\">operaciones algorítmicas</u></b>.</p><p>Aquí, una <u data-term=\"algop\">operación algorítmica</u> es sumar V[i] y W[i] a sum.</p><p>¿Cuántos ciclos de reloj tarda una operación algorítmica, de media?</p><p data-wait><b>{{cyclesPerAlgOp|1}} ciclos de reloj.</b></p>",
-                "ca": "<p><b>{{cycles}} <u data-term=\"clock\">cicles de rellotge</u></b> per a N = 500 <b><u data-term=\"algop\" style=\"color:#c62828\">operacions algorísmiques</u></b>.</p><p>Aquí, una <u data-term=\"algop\">operació algorísmica</u> és sumar V[i] i W[i] a sum.</p><p>Quants cicles de rellotge triga una operació algorísmica, de mitjana?</p><p data-wait><b>{{cyclesPerAlgOp|1}} cicles de rellotge.</b></p>"
+                "en": "<p><b>{{cycles}} <u data-term=\"clock\">clock cycles</u></b> for N = 500 <b><u data-term=\"algop\" style=\"color:#c62828\">algorithmic operations</u></b>.</p><p>Here, an algorithmic operation is adding V[i] and W[i] to sum.</p><p>How many clock cycles does an algorithmic operation take, on average?</p><p data-wait><b>{{cyclesPerAlgOp|1}} clock cycles.</b></p>",
+                "es": "<p><b>{{cycles}} <u data-term=\"clock\">ciclos de reloj</u></b> para N = 500 <b><u data-term=\"algop\" style=\"color:#c62828\">operaciones algorítmicas</u></b>.</p><p>Aquí, una operación algorítmica es sumar V[i] y W[i] a sum.</p><p>¿Cuántos ciclos de reloj tarda una operación algorítmica, de media?</p><p data-wait><b>{{cyclesPerAlgOp|1}} ciclos de reloj.</b></p>",
+                "ca": "<p><b>{{cycles}} <u data-term=\"clock\">cicles de rellotge</u></b> per a N = 500 <b><u data-term=\"algop\" style=\"color:#c62828\">operacions algorísmiques</u></b>.</p><p>Aquí, una operació algorísmica és sumar V[i] i W[i] a sum.</p><p>Quants cicles de rellotge triga una operació algorísmica, de mitjana?</p><p data-wait><b>{{cyclesPerAlgOp|1}} cicles de rellotge.</b></p>"
               }
             },
             {
@@ -855,7 +1052,10 @@
                 "en": "<p>In all, each iteration of the loop is <b>7 instructions</b>, one per row: the 7 instructions per operation that you measured. The two instructions above execute only once: that is why a total of 7,002 execute instead of 7,000.</p>",
                 "es": "<p>En total, cada iteración del bucle son <b>7 instrucciones</b>, una por fila: las 7 instrucciones por operación que has medido. Las dos instrucciones de encima se ejecutan una sola vez: por eso se ejecutan un total de 7.002 en lugar de 7.000.</p>",
                 "ca": "<p>En total, cada iteració del bucle són <b>7 instruccions</b>, una per fila: les 7 instruccions per operació que has mesurat. Les dues instruccions de damunt s'executen una sola vegada: per això se n'executen un total de 7.002 en lloc de 7.000.</p>"
-              }
+              },
+              "actions": [
+                "sourceCode:close"
+              ]
             },
             {
               "targets": [
@@ -870,6 +1070,11 @@
                 "ca": "<p>De mitjana, les {{instructions}} instruccions màquina, que codifiquen 1.000 operacions algorísmiques, s'executen a un ritme de <b>{{ipc}} <u data-term=\"ipc\">instruccions per cicle (IPC)</u></b>.</p><p>Què et diu aquest valor (IPC = {{ipc}}) sobre el funcionament del processador?</p><p data-wait><b>S'executen múltiples instruccions en paral·lel.</b></p>"
               }
             }
+          ],
+          "end": [
+            "reveal:programColumns",
+            "programView:type",
+            "sourceCode:close"
           ]
         },
         "next": [
@@ -1005,7 +1210,7 @@
         },
         "actions": [
           "selectProgram:Base",
-          "sourceCode:open",
+          "sourceCode:close",
           "reveal:programColumns",
           "programView:type"
         ],
@@ -1201,9 +1406,9 @@
         ],
         "help": {
           "hint": {
-            "en": "Point at the line of the <b>for</b> in the C code: its instructions are marked in the table.",
-            "es": "Señala la línea del <b>for</b> en el código C: se marcan sus instrucciones en la tabla.",
-            "ca": "Assenyala la línia del <b>for</b> al codi C: es marquen les seves instruccions a la taula."
+            "en": "Unfold the C code (▸) and point at the line of the <b>for</b>: its instructions are marked in the table.",
+            "es": "Despliega el código C (▸) y señala la línea del <b>for</b>: sus instrucciones se marcan en la tabla.",
+            "ca": "Desplega el codi C (▸) i assenyala la línia del <b>for</b>: les seves instruccions es marquen a la taula."
           },
           "show": {
             "text": {
@@ -1223,7 +1428,7 @@
           "setN:1000",
           "selectProgram:Base",
           "switchTo:simulationComponent",
-          "sourceCode:open"
+          "sourceCode:close"
         ],
         "next": [
           "predict-v1"

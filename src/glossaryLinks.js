@@ -1,16 +1,16 @@
 // The terms of the glossary of a lesson, marked by themselves in its texts (GlossaryPopover.vue opens them).
-// An entry of tutorial.glossary may have "forms": { en: ["machine instruction", "machine instructions"], es: [...], ca: [...] }:
+// An entry of tutorial.glossary may have "forms": { en: ["machine instruction", "machine instructions"], ... }:
 // the first of them that appears in a text (a card, a stop of its animation, a question...) is underlined,
-// unless the text already marks that term (<u data-term="key">). In a card, only the first one of each term
-// (firstTermsOnly: a card shows several texts together; every card, and every box of an animation, has its
-// own). A form in capitals (IPC, ISA) must match exactly; the rest, without regard to case. Never inside a tag, a link, a name of a program or processor,
-// or code.
+// unless the text already marks that term (<u data-term="key">). A form in capitals (IPC, ISA) must match
+// exactly; the rest, without regard to case. Never inside a tag, a link, a name of a program or processor,
+// or code. In a card, only the first one of each term, also of the ones marked by hand (firstTermsOnly: a card
+// shows several texts together; every card, and every box of an animation, has its own).
 
 const LETTER = '\\p{L}\\p{N}'
 const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 
-// tags whose text is not searched: <u data-term>, <a>, <code>, and the names (<span class="prog|cpu">)
-const SKIP_OPEN = /^<(u\b[^>]*data-term|a\b|code\b|span\b[^>]*class="(?:prog|cpu)")/i
+// tags whose text is not searched: <u data-term>, <a>, <code>, a drawing (<svg>), and the names (<span class="prog|cpu">)
+const SKIP_OPEN = /^<(u\b[^>]*data-term|a\b|code\b|svg\b|span\b[^>]*class="(?:prog|cpu)")/i
 
 function patternsOf(glossary, lang) {
   const list = []
@@ -59,14 +59,20 @@ export function linkTerms(html, glossary, lang) {
   return parts.join('')
 }
 
-// In a card (or a box of its animation), only the first underlined occurrence of each term: the next ones that
-// were underlined by themselves (data-auto) go back to plain text. The ones written by hand stay.
+// In a card (or a box of its animation), only the first underlined occurrence of each term: the next ones go
+// back to plain text, also the ones marked by hand (a colour of theirs stays, in a <span>)
 export function firstTermsOnly(root) {
   if (!root) return
   const seen = new Set()
   for (const u of root.querySelectorAll('u[data-term]')) {
     const key = u.getAttribute('data-term')
-    if (seen.has(key) && u.hasAttribute('data-auto')) u.replaceWith(...u.childNodes)
-    else seen.add(key)
+    if (!seen.has(key)) { seen.add(key); continue }
+    const style = u.getAttribute('style')
+    if (style) {
+      const span = document.createElement('span')
+      span.setAttribute('style', style)
+      span.append(...u.childNodes)
+      u.replaceWith(span)
+    } else u.replaceWith(...u.childNodes)
   }
 }
