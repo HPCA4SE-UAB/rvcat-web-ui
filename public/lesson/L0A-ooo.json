@@ -629,6 +629,20 @@
           "es": "Microarquitectura (del procesador)",
           "ca": "Microarquitectura (del processador)"
         },
+        "forms": {
+          "en": [
+            "microarchitecture",
+            "microarchitectures"
+          ],
+          "es": [
+            "microarquitectura",
+            "microarquitecturas"
+          ],
+          "ca": [
+            "microarquitectura",
+            "microarquitectures"
+          ]
+        },
         "def": {
           "en": "<p>The concrete physical and logical implementation of an ISA (Instruction Set Architecture) inside a chip: it defines how instructions are decoded, scheduled, executed and retired, and how the internal memory hierarchy is organized.</p><p>If the ISA is the what (the contract), the microarchitecture is the how (the engineering that sets latency, IPC, area and power).</p><p><b>Key blocks</b></p><p><b>Front end</b>: fetch, branch prediction, decoding, μop cache, and translation of instructions into micro-operations.</p><p><b>Execution engine</b>: register renaming, out-of-order scheduling queue, ports and functional units (ALU, FMA, SIMD, load/store).</p><p><b>Memory subsystem and coherence</b>: L1/L2/L3 caches, TLBs, prefetchers, write buffers, interconnect (ring/mesh) and coherence protocols.</p><p><b>Back end / retire</b>: reorder buffer (ROB), speculative handling of exceptions, and power/frequency control (DVFS, throttling).</p><p><b>Direct impact on performance</b></p><p>Two CPUs with the same ISA (e.g. two generations of x86-64 or ARM64) can differ drastically in CPI, memory bandwidth, dependence latency or sensitivity to branch mispredictions.</p>",
           "es": "<p>La implementación física y lógica concreta de una ISA (Instruction Set Architecture) dentro de un chip: define cómo se decodifican, planifican, ejecutan y retiran las instrucciones, y cómo se organiza la jerarquía de memoria interna.</p><p>Si la ISA es el qué (el contrato), la microarquitectura es el cómo (la ingeniería que determina latencia, IPC, área y consumo).</p><p><b>Bloques clave</b></p><p><b>Frontend</b>: captura (fetch), predicción de saltos, decodificación, caché de μops y traducción de instrucciones a micro-operaciones.</p><p><b>Motor de ejecución</b>: renombrado de registros, cola de planificación out-of-order, puertos y unidades funcionales (ALU, FMA, SIMD, carga/almacenamiento).</p><p><b>Subsistema de memoria y coherencia</b>: cachés L1/L2/L3, TLBs, prefetchers, buffers de escritura, interconexión (ring/mesh) y protocolos de coherencia.</p><p><b>Backend / retire</b>: reorder buffer (ROB), manejo especulativo de excepciones y control de energía/frecuencia (DVFS, throttling).</p><p><b>Impacto directo en rendimiento</b></p><p>Dos CPUs con la misma ISA (p. ej., dos generaciones de x86-64 o ARM64) pueden diferir drásticamente en CPI, ancho de banda de memoria, latencia de dependencias o sensibilidad a branch mispredicts.</p>",
@@ -830,6 +844,56 @@
           "en": "<p>A circular structure in the back end of an out-of-order processor that records all the instructions in flight in program order, to guarantee that they commit and modify the architectural state (retire) in that same order.</p><p>It lets instructions execute out of order without losing the exact semantics of the ISA.</p><p><b>What it does in practice</b></p><p><b>Retirement in order</b>: although a later instruction finishes earlier, it waits for its turn at the head of the ROB to free resources and make its effect visible.</p><p><b>Precise exceptions and flushes</b>: if an instruction fails (an exception, a page fault or a mispredicted branch), the ROB discards at once all the later speculative entries and restores a clean state.</p><p><b>Bound of speculation</b>: its size (number of entries) limits how many instructions can coexist from rename to retire, together with the free list of physical registers, the load/store buffer and the scheduling window.</p>",
           "es": "<p>Una estructura circular en el backend de un procesador out-of-order que registra todas las instrucciones en vuelo en orden de programa para garantizar que se confirmen y modifiquen el estado arquitectónico (retire) en ese mismo orden.</p><p>Permite ejecutar instrucciones fuera de orden sin perder la semántica exacta de la ISA.</p><p><b>Qué hace en la práctica</b></p><p><b>Retiro ordenado</b>: aunque una instrucción posterior termine antes, espera su turno en la cabeza del ROB para liberar recursos y hacer visible su efecto.</p><p><b>Excepciones precisas y flushes</b>: si una instrucción falla (excepción, fallo de página o salto mal predicho), el ROB descarta de golpe todas las entradas posteriores especulativas y restaura el estado limpio.</p><p><b>Cota de especulación</b>: su tamaño (número de entradas) limita cuántas instrucciones pueden convivir desde el rename hasta el retire —junto con la freelist de registros físicos, el load/store buffer y la ventana de planificación.</p>",
           "ca": "<p>Una estructura circular al backend d'un processador out-of-order que registra totes les instruccions en vol en ordre de programa per garantir que es confirmin i modifiquin l'estat arquitectònic (retire) en aquest mateix ordre.</p><p>Permet executar instruccions fora d'ordre sense perdre la semàntica exacta de la ISA.</p><p><b>Què fa a la pràctica</b></p><p><b>Retirada ordenada</b>: encara que una instrucció posterior acabi abans, espera el seu torn al cap del ROB per alliberar recursos i fer visible el seu efecte.</p><p><b>Excepcions precises i flushes</b>: si una instrucció falla (excepció, fallada de pàgina o salt mal predit), el ROB descarta de cop totes les entrades posteriors especulatives i restaura l'estat net.</p><p><b>Cota d'especulació</b>: la seva mida (nombre d'entrades) limita quantes instruccions poden conviure des del rename fins al retire —juntament amb la freelist de registres físics, el load/store buffer i la finestra de planificació.</p>"
+        }
+      },
+      "frontend": {
+        "term": {
+          "en": "Front-end (of the processor)",
+          "es": "Front-end (del procesador)",
+          "ca": "Front-end (del processador)"
+        },
+        "forms": {
+          "en": [
+            "front-end",
+            "front end",
+            "frontend"
+          ],
+          "es": [
+            "front-end",
+            "frontend"
+          ],
+          "ca": [
+            "front-end",
+            "frontend"
+          ]
+        },
+        "def": {
+          "en": "<p>The part of the processor that supplies instructions to the execution engine, in program order: it fetches them from the instruction cache, predicts the branches to know which instructions come next, decodes them (in x86-64, into micro-operations, often from a μop cache) and delivers them to the rename/dispatch stage.</p><p><b>What it includes</b></p><p><b>Fetch and branch prediction</b>: the instruction cache, the instruction TLB and the predictors, which guess the path before the branches execute.</p><p><b>Decode</b>: the decoders, the μop cache and the queue of instructions ready to be dispatched.</p><p><b>What matters when measuring performance</b></p><p>Its throughput is measured in instructions (or μops) delivered per cycle. If it does not deliver enough (misses in the instruction cache or TLB, mispredicted branches, complex decoding), the execution engine runs out of work although it has free resources: the program is <i>front-end bound</i>.</p>",
+          "es": "<p>La parte del procesador que suministra instrucciones al motor de ejecución, en orden de programa: las busca en la caché de instrucciones (fetch), predice los saltos para saber qué instrucciones vienen después, las decodifica (en x86-64, en micro-operaciones, a menudo desde una caché de μops) y las entrega a la etapa de rename/dispatch.</p><p><b>Qué incluye</b></p><p><b>Búsqueda y predicción de saltos</b>: la caché de instrucciones, el TLB de instrucciones y los predictores, que adivinan el camino antes de que se ejecuten los saltos.</p><p><b>Decodificación</b>: los decodificadores, la caché de μops y la cola de instrucciones listas para despacharse.</p><p><b>Qué importa al medir rendimiento</b></p><p>Su rendimiento se mide en instrucciones (o μops) entregadas por ciclo. Si no entrega suficientes (fallos de la caché de instrucciones o del TLB, saltos mal predichos, decodificación compleja), el motor de ejecución se queda sin trabajo aunque tenga recursos libres: el programa está limitado por el front-end (<i>front-end bound</i>).</p>",
+          "ca": "<p>La part del processador que subministra instruccions al motor d'execució, en ordre de programa: les cerca a la memòria cau d'instruccions (fetch), prediu els salts per saber quines instruccions vénen després, les descodifica (en x86-64, en micro-operacions, sovint des d'una memòria cau de μops) i les lliura a l'etapa de rename/dispatch.</p><p><b>Què inclou</b></p><p><b>Cerca i predicció de salts</b>: la memòria cau d'instruccions, el TLB d'instruccions i els predictors, que endevinen el camí abans que s'executin els salts.</p><p><b>Descodificació</b>: els descodificadors, la memòria cau de μops i la cua d'instruccions a punt per ser despatxades.</p><p><b>Què importa en mesurar el rendiment</b></p><p>El seu rendiment es mesura en instruccions (o μops) lliurades per cicle. Si no en lliura prou (fallades de la memòria cau d'instruccions o del TLB, salts mal predits, descodificació complexa), el motor d'execució es queda sense feina encara que tingui recursos lliures: el programa està limitat pel front-end (<i>front-end bound</i>).</p>"
+        }
+      },
+      "engine": {
+        "term": {
+          "en": "Execution engine (back-end)",
+          "es": "Motor de ejecución (execution engine, back-end)",
+          "ca": "Motor d'execució (execution engine, back-end)"
+        },
+        "forms": {
+          "en": [
+            "execution engine"
+          ],
+          "es": [
+            "motor de ejecución"
+          ],
+          "ca": [
+            "motor d'execució"
+          ]
+        },
+        "def": {
+          "en": "<p>The part of the processor that receives the instructions from the front-end and executes them: it renames their registers, keeps them in the ROB and in the scheduling window, sends them to the ports and functional units (ALU, FMA, SIMD, load/store) as soon as their operands are ready, out of order, and retires them in order.</p><p><b>What it includes</b></p><p><b>Rename and allocation</b>: the register alias table, the physical registers and the entries of the ROB and of the load/store buffers.</p><p><b>Scheduling and execution</b>: the scheduler (reservation stations), the ports, the functional units and the bypass network between them.</p><p><b>Retirement</b>: the head of the ROB, which commits the results in program order.</p><p><b>What matters when measuring performance</b></p><p>Its throughput is limited by the dependences between instructions (their latencies), by the number of ports and units of each kind, and by the size of the ROB, the scheduler and the buffers: when one of them stops the work, the program is <i>back-end bound</i>.</p>",
+          "es": "<p>La parte del procesador que recibe las instrucciones del front-end y las ejecuta: renombra sus registros, las guarda en el ROB y en la ventana de planificación, las envía a los puertos y unidades funcionales (ALU, FMA, SIMD, carga/almacenamiento) en cuanto sus operandos están listos, fuera de orden, y las retira en orden.</p><p><b>Qué incluye</b></p><p><b>Renombrado y asignación</b>: la tabla de renombrado, los registros físicos y las entradas del ROB y de los buffers de carga/almacenamiento.</p><p><b>Planificación y ejecución</b>: el scheduler (estaciones de reserva), los puertos, las unidades funcionales y la red de bypass entre ellas.</p><p><b>Retiro</b>: la cabeza del ROB, que confirma los resultados en orden de programa.</p><p><b>Qué importa al medir rendimiento</b></p><p>Su rendimiento lo limitan las dependencias entre instrucciones (sus latencias), el número de puertos y de unidades de cada tipo, y el tamaño del ROB, del scheduler y de los buffers: cuando uno de ellos frena el trabajo, el programa está limitado por el back-end (<i>back-end bound</i>).</p>",
+          "ca": "<p>La part del processador que rep les instruccions del front-end i les executa: reanomena els seus registres, les guarda al ROB i a la finestra de planificació, les envia als ports i a les unitats funcionals (ALU, FMA, SIMD, càrrega/emmagatzematge) tan aviat com els seus operands estan a punt, fora d'ordre, i les retira en ordre.</p><p><b>Què inclou</b></p><p><b>Reanomenament i assignació</b>: la taula de reanomenament, els registres físics i les entrades del ROB i dels buffers de càrrega/emmagatzematge.</p><p><b>Planificació i execució</b>: el scheduler (estacions de reserva), els ports, les unitats funcionals i la xarxa de bypass entre elles.</p><p><b>Retirada</b>: el cap del ROB, que confirma els resultats en ordre de programa.</p><p><b>Què importa en mesurar el rendiment</b></p><p>El seu rendiment el limiten les dependències entre instruccions (les seves latències), el nombre de ports i d'unitats de cada tipus, i la mida del ROB, del scheduler i dels buffers: quan un d'ells frena la feina, el programa està limitat pel back-end (<i>back-end bound</i>).</p>"
         }
       }
     },
@@ -3036,9 +3100,9 @@
         "position": "inside-right",
         "wWidth": 440,
         "description": {
-          "en": "<p class=\"card-key\">In program order: <b class=\"stage\">D</b> and <b class=\"stage\">R</b>. Out of order: <b class=\"stage\">E</b>, as the graph of the dependences allows.</p>",
-          "es": "<p class=\"card-key\">En orden de programa: <b class=\"stage\">D</b> y <b class=\"stage\">R</b>. Fuera de orden: <b class=\"stage\">E</b>, como permite el grafo de las dependencias.</p>",
-          "ca": "<p class=\"card-key\">En ordre de programa: <b class=\"stage\">D</b> i <b class=\"stage\">R</b>. Fora d'ordre: <b class=\"stage\">E</b>, com permet el graf de les dependències.</p>"
+          "en": "<p class=\"card-key\">In program order: <b class=\"stage\">D</b> and <b class=\"stage\">R</b>. Out of order: <b class=\"stage\">E</b>, as the graph of the dependences allows.</p><p>This way of working, invisible in the ISA, is part of the <u data-term=\"uarch\">microarchitecture</u> of the processor: two processors with the same ISA can take different times for the same program.</p>",
+          "es": "<p class=\"card-key\">En orden de programa: <b class=\"stage\">D</b> y <b class=\"stage\">R</b>. Fuera de orden: <b class=\"stage\">E</b>, como permite el grafo de las dependencias.</p><p>Esta forma de trabajar, invisible en la ISA, forma parte de la <u data-term=\"uarch\">microarquitectura</u> del procesador: dos procesadores con la misma ISA pueden tardar tiempos distintos en el mismo programa.</p>",
+          "ca": "<p class=\"card-key\">En ordre de programa: <b class=\"stage\">D</b> i <b class=\"stage\">R</b>. Fora d'ordre: <b class=\"stage\">E</b>, com permet el graf de les dependències.</p><p>Aquesta manera de treballar, invisible a la ISA, forma part de la <u data-term=\"uarch\">microarquitectura</u> del processador: dos processadors amb la mateixa ISA poden trigar temps diferents en el mateix programa.</p>"
         },
         "next": [
           "by-hand"
