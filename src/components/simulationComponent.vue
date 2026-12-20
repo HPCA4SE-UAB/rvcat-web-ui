@@ -1,7 +1,7 @@
 <script setup>
   import { goTo } from '@/controlFlow'
   import { record as logRecord } from '@/lessonLog'
-  import { t, fmtNum } from '@/i18n'
+  import { t, tNames, fmtNum } from '@/i18n'
   import { ref, toRaw, computed, onMounted, onUnmounted, onBeforeUnmount,
            nextTick, inject, watch, reactive }                       from "vue"
   import HelpComponent                    from '@/components/helpComponent.vue'
@@ -200,7 +200,7 @@
   }
 
   const displayText = computed(() => {
-    return t('Simulation: program {program} executed on {processor}', { program: simState.simulatedProcess.name, processor: simState.processorName })
+    return tNames('Simulation: program {program} executed on {processor}', { program: simState.simulatedProcess.name, processor: simState.processorName })
   })
 
 /* ------------------------------------------------------------------
@@ -844,7 +844,7 @@
         <span ref="helpIcon1" class="info-icon" @click="openHelp1" :title="t('Show help')">
            <img src="/img/info.png" class="info-img">
         </span>
-        <span class="header-title">{{displayText}}</span>
+        <span class="header-title" v-html="displayText"></span>
       </div>
       <div class="iters-run">
         <button class="run-button" @click="reloadExecutionResults" :disabled="!!simState.simulationBlocked"
@@ -884,7 +884,7 @@
 
     <div id="simulation-results-info" class="results-info">
       <div v-if="!hasResults" class="no-results" id="no-results">
-        {{ t('No results yet: press ▶ Run Simulation to execute program {program} on {processor}.', { program: simState.simulatedProcess?.name ?? '', processor: simState.processorName ?? '' }) }}
+        <span v-html="tNames('No results yet: press ▶ Run Simulation to execute program {program} on {processor}.', { program: simState.simulatedProcess?.name ?? '', processor: simState.processorName ?? '' })"></span>
       </div>
       <template v-else>
         <!-- The main metrics, large -->

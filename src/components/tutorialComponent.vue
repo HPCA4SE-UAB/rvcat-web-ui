@@ -21,16 +21,16 @@
       <CardGuide v-if="guidePhase" :key="asGuide ? currentStep.id : guiding" :phase="guidePhase" :from="guideFrom" :total="guideTotal"
                  :class="{ 'guide-replay': simState.lesson?.replay }"
                  :stops="guidePhase === 'card' ? [cardStop] : currentStep[guiding].stops" :title="asGuide ? rt(currentStep.title) : ''" :back="asGuide && canGoBack"
-                 :rt="rt" :run="runCardActions" :intro="guiding === 'doneGuide' ? chosenReply : ''"
+                 :rt="rtg" :run="runCardActions" :intro="guiding === 'doneGuide' ? chosenReply : ''"
                  @done="endGuide" @back="guideBack" @event="e => logRecord('guide', { ...e, ...(guiding === 'doneGuide' ? { after: true } : {}) })">
         <template #card>
           <div v-if="currentStep.choices?.length" class="guide-choices" id="tutorial-choices">
             <button v-for="(c, k) in currentStep.choices" :key="k" class="guide-choice" :id="`tutorial-choice-${k}`" :class="{ chosen: taskState.choice === k }"
-                    :disabled="choosing || (choiceFinal && taskState.choice !== undefined)" @click="choose(k)">{{ rt(c.label) }}</button>
+                    :disabled="choosing || (choiceFinal && taskState.choice !== undefined)" @click="choose(k)"><span v-html="rt(c.label)"></span></button>
           </div>
           <div v-if="guidePhase === 'card' && (chosenReply || (currentStep.doneDescription && validationMet && choiceMade))" class="guide-done">
             <b v-if="chosenReply" id="tutorial-choice-reply" v-html="chosenReply"></b>
-            <div v-if="currentStep.doneDescription && validationMet && choiceMade" v-html="rt(currentStep.doneDescription)"></div>
+            <div v-if="currentStep.doneDescription && validationMet && choiceMade" v-html="rtg(currentStep.doneDescription)"></div>
           </div>
           <button v-if="guidePhase === 'card' && choiceMade && ((currentStep.guide && taskState.guideDone) || (currentStep.doneGuide && taskState.doneGuideDone))" class="guide-again" id="tutorial-guide-again"
                   :disabled="actionsRunning" @click="guideAgain">{{ guideAgainLabel }}</button>
@@ -39,7 +39,7 @@
           <span v-if="actionsRunning">⏳</span>
           <!-- (a question waits for its answer: without a button to go on) -->
           <template v-else-if="choiceMade">
-            <button v-for="target in successorSteps" :key="target.id" class="guide-next" data-track="tutorial-next" :disabled="!canProceed" @click="nextStep(target.id)">{{ rt(target.label) }}</button>
+            <button v-for="target in successorSteps" :key="target.id" class="guide-next" data-track="tutorial-next" :disabled="!canProceed" @click="nextStep(target.id)"><span v-html="rt(target.label)"></span></button>
             <button v-if="!successorSteps.length" class="guide-next" data-track="tutorial-finish" :disabled="!canProceed" @click="completeTutorial">{{ t('Finish') }}</button>
           </template>
           <button v-if="!simState.lesson || previewMode" class="guide-back" :title="t('Close tutorial, but can be resumed later')" @click="closeTutorial">&times;</button>
@@ -51,7 +51,7 @@
       <div v-if="cacheStopShown" class="cache-stop-backdrop" @click.self="flashCacheStop">
         <div class="cache-stop" id="tutorial-cache-stop" role="dialog">
           <div v-if="currentStep?.cacheStop?.title" class="cache-stop-title">{{ localized(currentStep.cacheStop.title) }}</div>
-          <div class="cache-stop-text" v-html="rt(currentStep?.cacheStop?.text)"></div>
+          <div class="cache-stop-text" v-html="rtg(currentStep?.cacheStop?.text)"></div>
           <button class="tutorial-btn tutorial-btn-primary" id="tutorial-cache-stop-ok" data-track="tutorial-cache-stop-ok" @click="closeCacheStop()">{{ t('Understood') }}</button>
         </div>
       </div>
@@ -62,7 +62,7 @@
       <div v-if="exploring && !cacheStopShown" class="explore-done" :class="{ compact: exploreCompact, 'explore-intro': exploreIntro, 'explore-moving': exploreMoving }" :style="explorePlace">
         <div v-if="exploreHint" class="explore-hint">
           <button class="explore-hint-close" data-track="explore-hint-close" @click="exploreHint = false" :title="t('Close')">✕</button>
-          <div v-if="currentStep?.exploreHint" class="explore-hint-text" v-html="rt(currentStep.exploreHint)"></div>
+          <div v-if="currentStep?.exploreHint" class="explore-hint-text" v-html="rtg(currentStep.exploreHint)"></div>
           <div v-else>{{ t('Explore the simulator freely. When you are done, close this window and click ✔ Continue to go on with the lesson.') }}</div>
         </div>
         <button v-if="!exploreHint" class="explore-done-btn" id="tutorial-explore-done" @click="exploreDoneClick" @pointerdown="exploreDragStart"
@@ -82,12 +82,12 @@
         </div>
         <div class="tutorial-content">
           <!-- the conclusions of the student first ("selfCheck"), and then the ones of the lesson -->
-          <div v-if="!selfCheckDue" class="step-description" v-html="rt(currentStep?.description)"></div>
+          <div v-if="!selfCheckDue" class="step-description" v-html="rtg(currentStep?.description)"></div>
           <SelfConclusions v-if="currentStep?.selfCheck && !simState.lesson?.replay" :key="currentStep.id" :check="currentStep.selfCheck" :state="taskState.own ?? {}"
                            :rt="rt" :recording="lessonLog.active" @change="own => setTask(currentStep.id, { own })" @event="e => logRecord('conclusions', e)" />
           <!-- what the student must still do (e.g. click a button): only while the validation is not met -->
           <div v-if="currentStep?.todoDescription && !validationMet && !taskState.solved" class="step-description step-todo-description"
-               v-html="rt(currentStep.todoDescription)"></div>
+               v-html="rtg(currentStep.todoDescription)"></div>
           <!-- second part of the card, shown when its validation is met (e.g. the results of the simulation) -->
           <!-- a demo of the card ("demo"): an animation on the simulator, with a large cursor -->
           <button v-if="(currentStep?.guide && taskState.guideDone) || (currentStep?.doneGuide && taskState.doneGuideDone)" class="tutorial-btn card-demo" id="tutorial-guide-again" @click="guideAgain">{{ guideAgainLabel }}</button>
@@ -98,29 +98,29 @@
               <button class="tutorial-btn card-part" :id="`tutorial-part-${k}`" :disabled="!p.done && k !== contents.next" @click="startPart(k)"
                       :title="p.done ? t('Part done: click to review it') : k === contents.next ? t('Start this part') : t('Do the parts in order: first the previous ones')">
                 <span class="card-part-mark">{{ p.done ? '✓' : k + 1 }}</span>
-                <span class="card-part-text">{{ rt(p.label) }}<span v-if="p.minutes" class="card-part-time"> · {{ t('approx. {m} minutes', { m: p.minutes }) }}</span></span>
+                <span class="card-part-text"><span v-html="rt(p.label)"></span><span v-if="p.minutes" class="card-part-time"> · {{ t('approx. {m} minutes', { m: p.minutes }) }}</span></span>
               </button>
             </li>
             <li v-if="contents.back" class="card-contents-end">
               <button class="tutorial-btn" id="tutorial-contents-back" @click="backFromContents"
-                      :title="t('Go back to the card you left to see the contents')">↩ {{ t('Back to: {c}', { c: rt(contents.back.title) }) }}</button>
+                      :title="t('Go back to the card you left to see the contents')">↩ {{ t('Back to: {c}', { c: plain(rt(contents.back.title)) }) }}</button>
             </li>
             <li v-if="contents.end" class="card-contents-end">
-              <button class="tutorial-btn tutorial-btn-primary" id="tutorial-contents-end" @click="startPart('end')">{{ rt(contents.endLabel ?? contents.end.title) }}</button>
+              <button class="tutorial-btn tutorial-btn-primary" id="tutorial-contents-end" @click="startPart('end')"><span v-html="rt(contents.endLabel ?? contents.end.title)"></span></button>
             </li>
           </ol>
           <!-- a choice of the card ("choices"): each button runs its actions; the card needs one.
                With replies (a one-click prediction), the choice is final and its reply is shown -->
           <div v-if="currentStep?.choices?.length" class="card-choices" id="tutorial-choices">
             <button v-for="(c, k) in currentStep.choices" :key="k" class="tutorial-btn card-choice" :id="`tutorial-choice-${k}`"
-                    :class="{ chosen: taskState.choice === k }" :title="rt(c.title) || ''"
+                    :class="{ chosen: taskState.choice === k }" :title="plain(rt(c.title)) || ''"
                     :disabled="choosing || (choiceFinal && taskState.choice !== undefined)" @click="choose(k)">
-              {{ taskState.choice === k ? '✓ ' : '' }}{{ rt(c.label) }}
+              {{ taskState.choice === k ? '✓ ' : '' }}<span v-html="rt(c.label)"></span>
             </button>
             <span v-if="chosenReply" class="step-choice-reply" id="tutorial-choice-reply" v-html="chosenReply"></span>
           </div>
           <div v-if="currentStep?.doneDescription && validationMet && choiceMade" class="step-description step-done-description"
-               v-html="rt(currentStep.doneDescription)"></div>
+               v-html="rtg(currentStep.doneDescription)"></div>
           <!-- in a card with choices, its demo comes after the choice (e.g. it shows the answer of a prediction) -->
           <button v-if="currentStep?.demo && currentStep.choices?.length && choiceMade" class="tutorial-btn card-demo" id="tutorial-demo"
                   :disabled="demo.running" @click="startDemo">🎬 {{ rt(currentStep.demo.label) }}</button>
@@ -146,13 +146,13 @@
             <div v-if="taskState.result && predictComment" class="task-comment" v-html="predictComment"></div>
             <!-- explanation of the result, whatever the prediction was -->
             <div v-if="taskState.result && currentStep.resultDescription" class="step-description step-result-description"
-                 v-html="rt(currentStep.resultDescription)"></div>
+                 v-html="rtg(currentStep.resultDescription)"></div>
           </div>
 
           <!-- Goal: a condition on the results, checked after every simulation -->
           <div v-if="currentStep?.type === 'goal'" class="task-box" id="tutorial-goal">
             <div class="task-row"><b>{{ t('Goal:') }}</b> <code>{{ currentStep.goal }}</code>
-              <span v-if="currentStep.program">&nbsp;{{ t('with program') }} <b>{{ currentStep.program }}</b></span></div>
+              <span v-if="currentStep.program">&nbsp;{{ t('with program') }} <b class="prog">{{ currentStep.program }}</b></span></div>
             <div v-if="(currentStep.allow ?? []).length" class="task-row task-allow">
               {{ t('Allowed now:') }} {{ currentStep.allow.join(', ') }}</div>
             <div v-if="taskState.last" class="task-status" :class="taskState.last.ok ? 'task-ok' : 'task-far'">
@@ -192,10 +192,10 @@
             </button>
             <button v-for="target in (contents ? [] : successorSteps)" :key="target.id" data-track="tutorial-next"
                     @click="nextStep(target.id)"
-                    :title="target.id === 'end' ? t('Finish tutorial') : t('Continue to {title}', { title: rt(target.title) })"
+                    :title="target.id === 'end' ? t('Finish tutorial') : t('Continue to {title}', { title: plain(rt(target.title)) })"
                     :disabled="!canProceed"
                     :class="['tutorial-btn', canProceed ? 'tutorial-btn-primary' : 'tutorial-btn-disabled']">
-              {{ rt(target.label) }}
+              <span v-html="rt(target.label)"></span>
             </button>
             <button v-if="successorSteps.length === 0 && !contents" data-track="tutorial-finish"
                     @click="completeTutorial"
@@ -226,7 +226,7 @@
         </div>
 
         <div class="question-body">
-          <div class="question-text" v-html="rt(currentStep?.questionText)"></div>
+          <div class="question-text" v-html="rtg(currentStep?.questionText)"></div>
           <button v-if="currentStep?.guide && taskState.guideDone" class="tutorial-btn card-demo" id="question-guide-again" data-track="guide-again" @click="guideAgain">{{ guideAgainLabel }}</button>
 
           <div v-if="currentStep?.image" class="question-image" @click="openLightbox(currentStep.image)">
@@ -249,7 +249,7 @@
             <span v-if="currentStep?.numericUnit" class="numeric-unit">{{ localized(currentStep.numericUnit) }}</span>
             <div v-if="questionAnswered"
                  :class="['answer-feedback', isQuestionCorrect ? 'feedback-correct' : 'feedback-wrong']"
-                 v-html="rt(isQuestionCorrect ? currentStep.numericCorrect : currentStep.numericWrong)">
+                 v-html="rtg(isQuestionCorrect ? currentStep.numericCorrect : currentStep.numericWrong)">
             </div>
           </div>
 
@@ -266,10 +266,10 @@
               </div>
               <div v-if="questionAnswered && !currentStep.predictOnly && (fieldCorrect(k) ? field.correct : field.wrong)"
                    :class="['answer-feedback', fieldCorrect(k) ? 'feedback-correct' : 'feedback-wrong']"
-                   v-html="rt(fieldCorrect(k) ? field.correct : field.wrong)"></div>
+                   v-html="rtg(fieldCorrect(k) ? field.correct : field.wrong)"></div>
             </div>
             <div v-if="questionAnswered && currentStep.predictOnly && currentStep.savedText"
-                 class="answer-feedback feedback-saved" v-html="rt(currentStep.savedText)"></div>
+                 class="answer-feedback feedback-saved" v-html="rtg(currentStep.savedText)"></div>
           </div>
 
           <div v-else class="answers-list">
@@ -294,7 +294,7 @@
               <div v-if="questionAnswered && selectedAnswers.includes(answer.originalIndex)
                          && answer.explanation"
                    :class="['answer-feedback', answer.isCorrect ? 'feedback-correct' : 'feedback-wrong']"
-                   v-html="rt(answer.explanation)">
+                   v-html="rtg(answer.explanation)">
               </div>
             </div>
           </div>
@@ -310,8 +310,8 @@
               <button v-if="helpUsed.hint" class="tutorial-btn help-btn" id="tutorial-help-solution" :class="{ used: helpUsed.solution }"
                       @click="useHelp('solution')" :title="t('Write the right answer, with its explanation')">✔ {{ t('See the solution') }}</button>
             </div>
-            <div v-if="helpUsed.hint && currentStep.help.hint" class="help-text" v-html="rt(currentStep.help.hint)"></div>
-            <div v-if="helpUsed.show && currentStep.help.show?.text" class="help-text" v-html="rt(currentStep.help.show.text)"></div>
+            <div v-if="helpUsed.hint && currentStep.help.hint" class="help-text" v-html="rtg(currentStep.help.hint)"></div>
+            <div v-if="helpUsed.show && currentStep.help.show?.text" class="help-text" v-html="rtg(currentStep.help.show.text)"></div>
           </div>
 
           <!-- Summary message section -->
@@ -356,7 +356,7 @@
             <button v-for="target in successorSteps" :key="target.id" data-track="tutorial-next"
                     @click="nextStep(target.id)"
                     class="tutorial-btn tutorial-btn-primary">
-              {{ rt(target.label) }}
+              <span v-html="rt(target.label)"></span>
             </button>
           </template>
           <button v-else data-track="tutorial-finish"
@@ -470,19 +470,20 @@
 <script setup>
 import { record as logRecord, setLogCard, lessonLog } from '@/lessonLog'
 
-import { ref, toRef, toRaw, computed, inject, reactive, watch, nextTick, onMounted, onUnmounted } from 'vue'
+import { ref, toRef, toRaw, computed, inject, reactive, watch, nextTick, onMounted, onUnmounted, onUpdated } from 'vue'
 import { useDraggable, useResizeObserver}                                           from '@vueuse/core'
 import {
   initResource, removeFromLocalStorage, uploadJSON,
   migrateTutorialFlow
 } from '@/common'
 import { textScale } from '@/textScale'
-import { MAX_CARD_WIDTH, canvasObstacles, cardOptions, chooseFit, coveredArea, moveFrom, setCardSize, fewerLines } from '@/cardFit'
+import { MAX_CARD_WIDTH, canvasObstacles, cardOptions, chooseFit, coveredArea, moveFrom, setCardSize, fewerLines, balanceShortLines, undoSmaller } from '@/cardFit'
 import CardGuide                                                                from './CardGuide.vue'
 import GlossaryPopover                                                          from './GlossaryPopover.vue'
 import SelfConclusions                                                          from './SelfConclusions.vue'
 import { renderTutorialText, tutorialNumber }                                    from '@/tutorialValues'
-import { t, localized, fmtNum }                                                  from '@/i18n'
+import { t, localized, fmtNum, locale }                                          from '@/i18n'
+import { linkTerms, firstTermsOnly }                                             from '@/glossaryLinks'
 import { createActionRunner, actionList, takeSnapshot, savedSnapshot, clearSnapshot } from '@/tutorialActions'
 import { processorDraftFrom, processorSignature }                               from '@/editDrafts'
 import { evaluateCondition, LESSON_PARTS }                                      from '@/lessons'
@@ -714,6 +715,12 @@ const answerValues = (text) => typeof text !== 'string' ? text : text.replace(/\
   return kind === 'answerCheck' ? answerCheck(id, Number(k), v) : String(v)
 })
 const rt = (text) => renderTutorialText(answerValues(localized(text)), simState)
+// a text without its HTML (tooltips and other plain texts: names of programs and processors are marked with spans)
+// a text of a card, with the terms of the glossary of the lesson underlined (glossaryLinks.js)
+const rtg = (text) => linkTerms(rt(text), currentTutorial.value?.glossary, locale.value)
+// (in a card, each term of the glossary is underlined once: its first occurrence)
+onUpdated(() => firstTermsOnly(contentRef.value))
+const plain = (html) => String(html ?? '').replace(/<[^>]*>/g, '')
 
 // Numeric questions (answerMode "number"): numericValue (a number or a live value such as
 // "{{minTime}}"), tolerance (absolute, 0.01 by default), numericCorrect / numericWrong texts
@@ -1033,7 +1040,7 @@ const positionCurrentTooltip = async () => {
   step.wWidth  = w
   step.wHeight = h
   cardFit.value = { zoom: 1, width: null }
-  contentRef.value.style.setProperty('--card-zoom', 1)
+  contentRef.value.style.setProperty('--card-zoom', undoSmaller(textScale.value))   // (A− does not make a card smaller)
   contentRef.value.style.width  = w ? `${w}px` : ''
   contentRef.value.style.height = h ? `${h}px` : ''
   // the card is measured out of sight: it appears only at its final place
@@ -1063,14 +1070,16 @@ const positionCurrentTooltip = async () => {
     if (step.position === 'under-timeline' && !placed && !layout.w && !h) best = underTimeline(el)
     else if (!isBig.value && !layout.w && !h) {
       // (the width of the file, with the size of the text of the page: A-/A+)
-      const scale = textScale.value, free = (ref?.refRect.width ?? MAX_CARD_WIDTH * scale) - 2 * VIEWPORT_MARGIN
+      const scale = Math.max(1, textScale.value), free = (ref?.refRect.width ?? MAX_CARD_WIDTH * scale) - 2 * VIEWPORT_MARGIN
       const maxWidth = Math.min(window.innerWidth - 2 * VIEWPORT_MARGIN, Math.max(w ?? 0, free))
       const options = cardOptions(el, { width: w && w * scale, maxWidth, scale, cases: stepCases(step, el), place })
       best = chooseFit(options,
                        window.innerHeight * (centred ? 0.85 : 0.65), window.innerHeight - HEADER_HEIGHT - VIEWPORT_MARGIN)
       setCardSize(el, best.width, best.zoom)
-      // (a little wider if that saves a line to a paragraph: src/cardFit.js)
-      const wider = fewerLines(el, best.width, maxWidth)
+      // (a little wider if that saves a line to a paragraph: src/cardFit.js; a centred card, over a dark
+      //  simulator, may then pass the width of comfortable reading, up to the window)
+      const wider = fewerLines(el, best.width, centred ? window.innerWidth - 2 * VIEWPORT_MARGIN : maxWidth)
+      balanceShortLines(el)
       if (wider !== best.width) {
         const r = el.getBoundingClientRect()
         best = { ...best, ...place(wider, r.height), width: wider }
@@ -1206,7 +1215,7 @@ const isBig = computed(() => currentStep.value?.style === 'big')
 // Style of the card: width and height only when the card fixes them. A key given as undefined
 // would be cleared by Vue at every redraw (e.g. while the card is moved), undoing a manual resize
 const tooltipStyle = computed(() => {
-  const style = { left: x.value + 'px', top: y.value + 'px', '--card-zoom': cardFit.value.zoom }
+  const style = { left: x.value + 'px', top: y.value + 'px', '--card-zoom': cardFit.value.zoom * undoSmaller(textScale.value) }
   const width = cardFit.value.width ?? currentStep.value?.wWidth
   if (width) style.width = `${width}px`
   if (currentStep.value?.wHeight) style.height = `${currentStep.value.wHeight}px`
@@ -1477,7 +1486,7 @@ const questionStyle = computed(() => {
   // "wWidth": "rightPanel": as wide as the right panel (e.g. a long question that would need a scroll bar)
   const rightWidth = () => Math.max(440, (document.querySelector('#right-panel')?.getBoundingClientRect().width ?? 800) - 32)
   const width = l.w ?? fit?.width ?? (step?.wWidth === 'rightPanel' ? rightWidth() : sideQuestion.value ? step?.wWidth ?? 440 : 800)
-  const style = { width: `${width}px`, '--card-zoom': fit?.zoom ?? 1 }
+  const style = { width: `${width}px`, '--card-zoom': (fit?.zoom ?? 1) * undoSmaller(textScale.value) }
   if (l.h) style.height = `${l.h}px`
   // "wTop": a question at the right starts that many pixels lower (e.g. to leave Run Simulation free)
   if (sideQuestion.value && step?.wTop) style.marginTop = `${step.wTop}px`
@@ -2000,7 +2009,7 @@ async function fitQuestion() {
     const r = el.getBoundingClientRect()
     return { covered: coveredArea(obstacles, r.left, r.top, r.width, r.height) }
   }
-  const scale = textScale.value, widen = free || !sideQuestion.value
+  const scale = Math.max(1, textScale.value), widen = free || !sideQuestion.value   // (A−: as the normal size)
   const width = (sideQuestion.value ? step.wWidth ?? 440 : 800) * (widen ? scale : 1)
   const options = cardOptions(el, { width, maxWidth: Math.max(width, panel.width - 2 * VIEWPORT_MARGIN), widen, scale, cases: questionCases(step, el), place })
   const { zoom, width: w, left, top } = chooseFit(options, window.innerHeight * 0.65, window.innerHeight - (sideQuestion.value && !free ? 112 : HEADER_HEIGHT + VIEWPORT_MARGIN))
@@ -3096,7 +3105,7 @@ onUnmounted(() => {
     transition: filter 0.3s, opacity 0.3s;
   }
   /* a demo of a card: the large cursor (it glides), its caption, a shield and Stop */
-  .card-demo { display: block; width: fit-content; margin: 0.5em auto 1em; border: 1.5px solid #6a1b9a; background: #f6effa; color: #6a1b9a; font-weight: 600; }
+  .card-demo { display: block; width: fit-content; margin: 0.4em auto 0.7em; border: 1.5px solid #6a1b9a; background: #f6effa; color: #6a1b9a; font-weight: 600; }
   .demo-mark { outline: 3px solid #f57c00 !important; outline-offset: 3px; border-radius: 4px; background-color: #fff3c4 !important;
                animation: demo-mark 1s ease-in-out infinite; position: relative; z-index: 5; }
   @keyframes demo-mark { 0%, 100% { box-shadow: 0 0 0 0 rgba(245, 124, 0, 0.55); } 50% { box-shadow: 0 0 0 10px rgba(245, 124, 0, 0); } }
@@ -3212,7 +3221,7 @@ onUnmounted(() => {
   .card-ask { font-size: 1.15em; }
   .question-text p { margin: 0 0 6px; }
   .question-text p:last-child { margin-bottom: 0; }
-  .step-done-description    { margin-top: 0.6em; padding-top: 0.6em; border-top: 1px solid #e5e7eb; }
+  .step-done-description    { margin-top: 0.4em; padding-top: 0.4em; border-top: 1px solid #e5e7eb; }
   .card-contents { list-style: none; margin: 0.4em 0 0.6em; padding: 0; display: flex; flex-direction: column; gap: 6px; }
   .card-part { display: flex; align-items: baseline; gap: 10px; width: 100%; text-align: left; border: 1.5px solid #c9d6ea; background: #f7f9fc; color: #607d8b; }
   .card-contents .now .card-part { border-color: #1a4fb3; background: #eef4ff; color: #1a4fb3; font-weight: 600; animation: explore-pulse 1.6s ease-in-out infinite; }
@@ -3224,7 +3233,7 @@ onUnmounted(() => {
   .card-part-time { font-weight: 400; color: #78909c; }
   .card-contents-end { align-self: flex-end; }
   /* the buttons of a card are centred, and the ones of another action (see again / answer) are apart */
-  .card-choices { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 1.3em 0 1.4em; }
+  .card-choices { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 12px; margin: 0.8em 0 0.9em; }
   .help-box { margin: 10px 0 4px; padding: 8px 10px; border: 1px dashed #c9a227; border-radius: 8px; background: #fffbea; }
   .help-buttons { display: flex; flex-wrap: wrap; gap: 6px; }
   .help-btn { border: 1px solid #c9a227; background: #fff; color: #7a5b00; padding: 3px 10px; }
@@ -3234,7 +3243,7 @@ onUnmounted(() => {
   .card-choice.chosen { background: #1a4fb3; color: #fff; border-color: #1a4fb3; }
   .card-choice:disabled:not(.chosen) { opacity: 0.55; cursor: default; }
   .card-choice.chosen:disabled { opacity: 1; cursor: default; }
-  .step-choice-reply { flex: 0 0 100%; text-align: center; font-size: 1.45rem; line-height: 1.3; font-weight: 700; color: #1a4fb3; }
+  .step-choice-reply { flex: 0 0 100%; text-align: center; font-size: 1.3rem; line-height: 1.25; font-weight: 700; color: #1a4fb3; }
   /* a point that starts with its own letter: (A), (B) */
   .step-description .card-point { padding-left: 1.9em; text-indent: -1.9em; }
   /* a discreet note */

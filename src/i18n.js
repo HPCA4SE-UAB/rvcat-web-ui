@@ -64,3 +64,16 @@ export function fmtNum(value, decimals = null) {
   const en = n.toLocaleString('en-US', decimals === null ? { maximumFractionDigits: 3 } : { minimumFractionDigits: decimals, maximumFractionDigits: decimals })
   return locale.value === 'en' ? en : en.replace(/[.,]/g, c => (c === '.' ? ',' : '.'))
 }
+
+// Names of programs and processors in the texts of the page, each with its own font (App.vue: .prog, .cpu),
+// as in the lessons. tNames: a translated text whose {program} and {processor} are such names (for v-html;
+// the other values are escaped)
+const escapeHtml = (s) => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])
+export const programHtml = (name) => (name ? `<span class="prog">${escapeHtml(name)}</span>` : '')
+export const processorHtml = (name) => (name ? `<span class="cpu">${escapeHtml(name)}</span>` : '')
+export function tNames(key, params = {}) {
+  const shown = {}
+  for (const [k, v] of Object.entries(params))
+    shown[k] = k === 'program' ? programHtml(v) : k === 'processor' ? processorHtml(v) : escapeHtml(v)
+  return t(key, shown)
+}

@@ -42,7 +42,7 @@ before the question that lets the student find it.
 
 | Information | Where | Why there |
 |---|---|---|
-| What the loop computes (C code) | `loop`, first stop | Without it, "4 cycles" is the time of nothing |
+| What the loop computes (C code) | `loop`, first stop, with the name of the program (Base) in the list of programs | Without it, "4 cycles" is the time of nothing; the student sees where the program is chosen |
 | Problem size N | `loop`, first stop | The time grows with N; the cycles per operation do not |
 | 4 cycles per operation | `loop`, after the simulation, hidden 3 s | It is the result on the screen, and the question of the lesson; the student thinks about it first |
 | "A real processor also takes 4" | `loop`, after the measure | One sentence: the simulator can be trusted. Before the measure it told the result |
@@ -77,10 +77,14 @@ Objective: the student can reject, with their own measures, "fewer instructions,
   of 7 machine instructions".
 - **Awareness**: the simulation gives 4,008, and the same 4 cycles per operation.
 
-### 1.2 The processor executes instructions, not C (`q-control`; optional: `isa-what`, `asm-x86`, `asm-arm`, `asm-riscv`)
+### 1.2 The processor executes instructions, not C (`isa-what`, `isa-more`, `q-control`; optional: `asm-x86`, `asm-arm`, `asm-riscv`)
 - **Before**: the loop, its time and its 7 instructions (1.1).
-- **To learn**: an iteration is 7 instructions, and 3 of them only control the loop.
-- **How**: points at each line of C and finds its instructions; chooses which ones would still be there
+- **To learn**: the kinds of machine instructions and the ISA (`isa-what`, glossary term *ISA*); what the
+  compiler can do, with flags or by rewriting the code (`isa-more`, glossary term *compiler*); an
+  iteration is 7 instructions, and 3 of them only control the loop. Both cards are mandatory since
+  2026-12-20, the ISA before the compiler; the optional cards of assembly code go out of `isa-what`
+  and come back to `isa-more`.
+- **How**: `q-control` points at each line of C and finds its instructions; chooses which ones would still be there
   if the loop added nothing.
 - **Awareness**: the 3 chosen are the ones that V2 saves in the next step.
 

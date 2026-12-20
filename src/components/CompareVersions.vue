@@ -84,7 +84,7 @@
     <div v-if="verdict" id="compare-versions-result" role="status">
       <span :class="['compare-verdict', verdict.kind]">{{ verdict.text }}</span>
       <table v-if="rows.length" class="compare-table">
-        <thead><tr><th></th><th>{{ process.name }}</th><th>{{ other }}</th><th></th></tr></thead>
+        <thead><tr><th></th><th class="prog">{{ process.name }}</th><th class="prog">{{ other }}</th><th></th></tr></thead>
         <tbody>
           <tr v-for="r in rows" :key="r.name" :class="r.result">
             <td>{{ r.shown }}</td><td>{{ r.values?.a ?? '' }}</td><td>{{ r.values?.b ?? '' }}</td><td class="compare-note">{{ r.note }}</td>

@@ -259,10 +259,19 @@ A good sequence: model (program, rule) -> question that applies it to a small ca
 - Three languages: every text is `{ "en": ..., "es": ..., "ca": ... }`. Write English first, then
   translate with the terms of `docs/i18n/glossary.md` (ROB, dispatch, fill buffer... are kept in
   English; *latencia*, *puerto de ejecución*, *fallo*... are translated). Spanish and Catalan use
-  the decimal comma in prose (2,01) and the dot in fields of numbers.
+  the decimal comma and the thousands dot (2,01; 7.002), as the panels show them in those languages.
 - HTML in descriptions: `<p>` (also with the classes of rule 9), `<b>`, `<sup>`; short sentences, present tense,
   second person ("Look at…", "Find…"). Say "the program V1", "the Processor panel", and the exact
   names of buttons (**Run Simulation**).
+- Names of programs and processors always go marked, each with its own quiet font (App.vue):
+  `<span class="prog">Base</span>`, `<span class="cpu">L0A-CPU</span>`, also in titles and options
+  (plain texts such as tooltips drop the tags). lessonCheck warns of a name not marked (not in
+  `sourceNote`, a tooltip of the program list).
+- Tables in cards and stops go centred in the card (`margin: 6px auto`; App.vue centres them by default).
+- No paragraph of a card ends in a line of a few letters, in any language and size: the card is widened
+  (`fewerLines` in src/cardFit.js; a centred card may pass the comfortable width), and when it cannot be
+  wider (it would cover the simulator) a paragraph of 2-3 lines is balanced (`balanceShortLines`).
+  Check the three languages: a Spanish text is often longer.
 - Each idea: ask (question or prediction) → simulate → explain with the numbers (rules of §3). Every question
   has `help` (a hint that does not give the answer, and a *show* that points to where to look).
   The `correct` text explains why; the `wrong` text gives a clue, not the answer.

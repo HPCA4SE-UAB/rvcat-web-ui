@@ -1,6 +1,6 @@
 <script setup>
   import { hasLabels, pathText } from '@/controlFlow'
-  import { t, locale } from '@/i18n'
+  import { t, tNames, locale } from '@/i18n'
   import { ref, toRaw, onMounted, nextTick, onUnmounted, onBeforeUnmount,
            watch, inject, reactive, computed}                         from 'vue'
   import HelpComponent                    from '@/components/helpComponent.vue'
@@ -4356,7 +4356,7 @@
         <span ref="helpIcon1" class="info-icon" @click="openHelp1" :title="t('Show help')">
           <img src="/img/info.png" class="info-img">
         </span>
-        <span class="header-title">{{ t('Timeline: program {program} executed on {processor}', { program: simState.simulatedProcess.name, processor: simState.processorName }) }}</span>
+        <span class="header-title" v-html="tNames('Timeline: program {program} executed on {processor}', { program: simState.simulatedProcess.name, processor: simState.processorName })"></span>
       </div>
       <!-- The view: detailed (letters, the first instructions) or compact (colours, many iterations) -->
       <span v-if="!lessonFill" class="timeline-zoom" id="timeline-zoom">

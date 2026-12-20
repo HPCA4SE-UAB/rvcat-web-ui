@@ -10,7 +10,7 @@
   // Two modes: "global" (after a new program or cache: the totals, the map and the cache empty, the
   // controls dimmed) and "trace" (any control: step by step; Σ goes back to the totals).
   import { hasLabels, pathText } from '@/controlFlow'
-  import { t } from '@/i18n'
+  import { t, tNames } from '@/i18n'
   import { ref, reactive, computed, watch, inject, onMounted, onUnmounted, nextTick, toRaw } from 'vue'
   import HelpComponent from '@/components/helpComponent.vue'
   import { useRVCAT_Api } from '@/rvcatAPI'
@@ -452,7 +452,7 @@
     <!-- 1: title, options and the model (one line each) -->
     <div class="ct-head">
       <span class="info-icon" @click="showHelp = true" :title="t('Show Help')"><img src="/img/info.png" class="info-img"></span>
-      <span class="ct-title">{{ t('Cache trace: program {program} executed on {processor}', { program: proc.name, processor: simState.processorName }) }}</span>
+      <span class="ct-title" v-html="tNames('Cache trace: program {program} executed on {processor}', { program: proc.name, processor: simState.processorName })"></span>
       <span class="ct-model" :title="t('Sequential execution, without time: only the LOADs and STOREs, in program order. The cache is fully associative with LRU replacement.')">
         <template v-if="hasCache">{{ Number(proc.nBlocks) === 1 ? t('Cache: 1 line of {b} B, LRU · sequential, no time: LOADs, STOREs and PREFETCHes', { b: proc.blkSize })
                                        : t('Cache: {n} lines × blocks of {b} B, fully associative, LRU · sequential, no time: LOADs, STOREs and PREFETCHes', { n: proc.nBlocks, b: proc.blkSize }) }}</template>

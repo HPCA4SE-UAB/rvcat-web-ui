@@ -332,7 +332,7 @@
   function cardTitle(id) {
     const tut = read(lessonKey(lesson.value?.id ?? ''))?.tutorial
     const step = (typeof tut === 'object' ? tut?.steps : read(`tutorial.${lesson.value?.tutorial}`)?.steps)?.find(st => st.id === id)
-    return step?.title ? localized(step.title) : id
+    return step?.title ? plainText(localized(step.title)) : id
   }
   function openLog() {
     logSum.value = logSummary()

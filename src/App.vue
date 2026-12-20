@@ -13,6 +13,16 @@ provide('worker', useWorker())
 </template>
 
 <style>
+  /* Names in the texts of lessons: a program (<span class="prog">Base</span>) and a processor (<span class="cpu">L0A-CPU</span>),
+     each with its own font and a quiet colour: different from the text, without catching the eye */
+  .prog { font-family: ui-monospace, Consolas, 'Courier New', monospace; font-size: 0.95em; color: #2f5d50; }
+  .cpu  { font-family: Georgia, 'Times New Roman', serif; font-variant-numeric: lining-nums; color: #5b4a6e; }
+  button .prog, button .cpu { color: inherit; }   /* (on a coloured button: its colour) */
+  /* a table in a card of a lesson (or in a stop of its animation) goes centred */
+  .tutorial-tooltip table, .guide-box table { margin-left: auto; margin-right: auto; }
+  /* no last line of a few letters in a paragraph of a card, when the card cannot be wider (src/cardFit.js) */
+  .tutorial-tooltip p, .guide-box p { text-wrap: pretty; }
+
   /* The page never scrolls: the application fills the window and each panel scrolls inside */
   html {
     height:   100%;
@@ -79,6 +89,12 @@ provide('worker', useWorker())
   #process-panel > .side-card + .side-card { margin-top: 8px; }
   #process-panel > .side-card > .header { background: #d3dff2; border-bottom: 1px solid #8fa3c2; padding: 3px 5px; }
   #process-panel > .side-card > .header .header-title { color: #0b2e5c; }
+  /* the Program panel takes at most the height left in the column: the C code stays in view, and the table of
+     instructions scrolls inside (a guide brings its marked rows near the code); with a tall Processor panel
+     above, it keeps some rows (min-height), and the whole column scrolls */
+  #process-panel > #program-card { flex: 0 1 auto; min-height: 300px; display: flex; flex-direction: column; }
+  #process-panel > #program-card > * { flex-shrink: 0; }
+  #process-panel > #program-card > .program-container { flex: 1 1 auto; min-height: 120px; }
 
   .section-title-and-info {
     display:     flex;

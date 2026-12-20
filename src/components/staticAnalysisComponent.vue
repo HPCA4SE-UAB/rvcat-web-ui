@@ -1,5 +1,5 @@
 <script setup>
-  import { t, fmtNum } from '@/i18n'
+  import { t, tNames, fmtNum } from '@/i18n'
   import { ref, toRaw, onMounted, onUnmounted, onBeforeUnmount,
            nextTick, inject, watch, reactive, computed }      from 'vue'
   import HelpComponent             from '@/components/helpComponent.vue'
@@ -329,7 +329,7 @@
         <span ref="helpIcon1" class="info-icon" @click="openHelp1" :title="t('Show Help')" >
           <img src="/img/info.png" class="info-img">
         </span>
-        <span class="header-title">{{ t('Static analysis: program {program} on {processor}', { program: simState.simulatedProcess.name, processor: simState.processorName }) }}</span>
+        <span class="header-title" v-html="tNames('Static analysis: program {program} on {processor}', { program: simState.simulatedProcess.name, processor: simState.processorName })"></span>
       </div>
     </div>
 

@@ -389,7 +389,7 @@
           }
         },
         "registers": {
-          "a": 3.0
+          "a": 3
         },
         "results": [
           "Y"
@@ -852,9 +852,9 @@
           "ca": "On érem"
         },
         "description": {
-          "en": "<p>The four programs of lesson 0A add the same two vectors. With resources to spare, the <b>chain of dependences</b> of <i>sum</i> set their time:</p><table style=\"border-collapse:collapse;margin:6px 0\"><tr><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"></th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Operations per iteration</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Chain of sum</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Cycles per operation</th></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b>Base</b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">1</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2 + 2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b>V1</b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">1</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b>V2</b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2 + 2 + 2 + 2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b>V3</b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\"><b>1</b></td></tr></table><p>V3, on the left, unrolls the loop like V2 and has the parentheses of V1: <code>sum + ((V[i] + W[i]) + (V[i+1] + W[i+1]))</code>.</p><p>Now the processor changes: the same latencies, but <b>fewer resources</b>, like a real one.</p>",
-          "es": "<p>Los cuatro programas de la lección 0A suman los mismos dos vectores. Con recursos de sobra, su tiempo lo marcaba la <b>cadena de dependencias</b> de <i>sum</i>:</p><table style=\"border-collapse:collapse;margin:6px 0\"><tr><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"></th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Operaciones por iteración</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Cadena de sum</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Ciclos por operación</th></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b>Base</b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">1</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2 + 2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b>V1</b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">1</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b>V2</b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2 + 2 + 2 + 2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b>V3</b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\"><b>1</b></td></tr></table><p>V3, a la izquierda, desenrolla el bucle como V2 y tiene los paréntesis de V1: <code>sum + ((V[i] + W[i]) + (V[i+1] + W[i+1]))</code>.</p><p>Ahora cambia el procesador: las mismas latencias, pero <b>menos recursos</b>, como uno real.</p>",
-          "ca": "<p>Els quatre programes de la lliçó 0A sumen els mateixos dos vectors. Amb recursos de sobres, el seu temps el marcava la <b>cadena de dependències</b> de <i>sum</i>:</p><table style=\"border-collapse:collapse;margin:6px 0\"><tr><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"></th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Operacions per iteració</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Cadena de sum</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Cicles per operació</th></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b>Base</b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">1</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2 + 2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b>V1</b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">1</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b>V2</b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2 + 2 + 2 + 2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b>V3</b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\"><b>1</b></td></tr></table><p>V3, a l'esquerra, desenrotlla el bucle com V2 i té els parèntesis de V1: <code>sum + ((V[i] + W[i]) + (V[i+1] + W[i+1]))</code>.</p><p>Ara canvia el processador: les mateixes latències, però <b>menys recursos</b>, com un de real.</p>"
+          "en": "<p>The four programs of lesson 0A add the same two vectors. With resources to spare, the <b>chain of dependences</b> of <i>sum</i> set their time:</p><table style=\"border-collapse:collapse;margin:6px auto\"><tr><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"></th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Operations per iteration</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Chain of sum</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Cycles per operation</th></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">Base</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">1</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2 + 2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">V1</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">1</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">V2</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2 + 2 + 2 + 2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">V3</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\"><b>1</b></td></tr></table><p><span class=\"prog\">V3</span>, on the left, unrolls the loop like <span class=\"prog\">V2</span> and has the parentheses of <span class=\"prog\">V1</span>: <code>sum + ((V[i] + W[i]) + (V[i+1] + W[i+1]))</code>.</p><p>Now the processor changes: the same latencies, but <b>fewer resources</b>, like a real one.</p>",
+          "es": "<p>Los cuatro programas de la lección 0A suman los mismos dos vectores. Con recursos de sobra, su tiempo lo marcaba la <b>cadena de dependencias</b> de <i>sum</i>:</p><table style=\"border-collapse:collapse;margin:6px auto\"><tr><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"></th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Operaciones por iteración</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Cadena de sum</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Ciclos por operación</th></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">Base</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">1</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2 + 2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">V1</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">1</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">V2</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2 + 2 + 2 + 2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">V3</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\"><b>1</b></td></tr></table><p><span class=\"prog\">V3</span>, a la izquierda, desenrolla el bucle como <span class=\"prog\">V2</span> y tiene los paréntesis de <span class=\"prog\">V1</span>: <code>sum + ((V[i] + W[i]) + (V[i+1] + W[i+1]))</code>.</p><p>Ahora cambia el procesador: las mismas latencias, pero <b>menos recursos</b>, como uno real.</p>",
+          "ca": "<p>Els quatre programes de la lliçó 0A sumen els mateixos dos vectors. Amb recursos de sobres, el seu temps el marcava la <b>cadena de dependències</b> de <i>sum</i>:</p><table style=\"border-collapse:collapse;margin:6px auto\"><tr><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"></th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Operacions per iteració</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Cadena de sum</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Cicles per operació</th></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">Base</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">1</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2 + 2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">V1</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">1</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">V2</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2 + 2 + 2 + 2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">V3</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\"><b>1</b></td></tr></table><p><span class=\"prog\">V3</span>, a l'esquerra, desenrotlla el bucle com <span class=\"prog\">V2</span> i té els parèntesis de <span class=\"prog\">V1</span>: <code>sum + ((V[i] + W[i]) + (V[i+1] + W[i+1]))</code>.</p><p>Ara canvia el processador: les mateixes latències, però <b>menys recursos</b>, com un de real.</p>"
         },
         "anchor": "#right-panel",
         "position": "inside-top-left",
@@ -913,9 +913,9 @@
           },
           {
             "label": {
-              "en": "Only V3, the fastest",
-              "es": "Solo V3, el más rápido",
-              "ca": "Només V3, el més ràpid"
+              "en": "Only <span class=\"prog\">V3</span>, the fastest",
+              "es": "Solo <span class=\"prog\">V3</span>, el más rápido",
+              "ca": "Només <span class=\"prog\">V3</span>, el més ràpid"
             },
             "actions": [
               "runSimulation"
@@ -943,9 +943,9 @@
           }
         ],
         "doneDescription": {
-          "en": "<p><b>V3 takes {{cyclesPerAlgOp}} cycles per operation, twice as long as before</b> (1). The others do not change: 4, 2 and 4 (you can check it: choose each program on the left and simulate it).</p><p>The chain of V3 is the same, and the rule of 0A gives 1. The rule is not wrong: something is missing.</p>",
-          "es": "<p><b>V3 tarda {{cyclesPerAlgOp}} ciclos por operación, el doble que antes</b> (1). Los demás no cambian: 4, 2 y 4 (puedes comprobarlo: elige cada programa a la izquierda y simúlalo).</p><p>La cadena de V3 es la misma, y la regla de 0A da 1. La regla no está mal: le falta algo.</p>",
-          "ca": "<p><b>V3 triga {{cyclesPerAlgOp}} cicles per operació, el doble que abans</b> (1). Els altres no canvien: 4, 2 i 4 (pots comprovar-ho: tria cada programa a l'esquerra i simula'l).</p><p>La cadena de V3 és la mateixa, i la regla de 0A dona 1. La regla no està malament: li falta alguna cosa.</p>"
+          "en": "<p><b><span class=\"prog\">V3</span> takes {{cyclesPerAlgOp}} cycles per operation, twice as long as before</b> (1). The others do not change: 4, 2 and 4 (you can check it: choose each program on the left and simulate it).</p><p>The chain of <span class=\"prog\">V3</span> is the same, and the rule of 0A gives 1. The rule is not wrong: something is missing.</p>",
+          "es": "<p><b><span class=\"prog\">V3</span> tarda {{cyclesPerAlgOp}} ciclos por operación, el doble que antes</b> (1). Los demás no cambian: 4, 2 y 4 (puedes comprobarlo: elige cada programa a la izquierda y simúlalo).</p><p>La cadena de <span class=\"prog\">V3</span> es la misma, y la regla de 0A da 1. La regla no está mal: le falta algo.</p>",
+          "ca": "<p><b><span class=\"prog\">V3</span> triga {{cyclesPerAlgOp}} cicles per operació, el doble que abans</b> (1). Els altres no canvien: 4, 2 i 4 (pots comprovar-ho: tria cada programa a l'esquerra i simula'l).</p><p>La cadena de <span class=\"prog\">V3</span> és la mateixa, i la regla de 0A dona 1. La regla no està malament: li falta alguna cosa.</p>"
         },
         "next": [
           "q-star"
@@ -1504,9 +1504,9 @@
           "ca": "Quanta feina els dona una iteració?"
         },
         "questionText": {
-          "en": "<p>An iteration of V3: 4 loads, 4 float additions, 11 instructions in all.</p><p><b>How many cycles does each resource need, on average?</b></p>",
-          "es": "<p>Una iteración de V3: 4 cargas, 4 sumas de floats, 11 instrucciones en total.</p><p><b>¿Cuántos ciclos necesita cada recurso, de media?</b></p>",
-          "ca": "<p>Una iteració de V3: 4 càrregues, 4 sumes de floats, 11 instruccions en total.</p><p><b>Quants cicles necessita cada recurs, de mitjana?</b></p>"
+          "en": "<p>An iteration of <span class=\"prog\">V3</span>: 4 loads, 4 float additions, 11 instructions in all.</p><p><b>How many cycles does each resource need, on average?</b></p>",
+          "es": "<p>Una iteración de <span class=\"prog\">V3</span>: 4 cargas, 4 sumas de floats, 11 instrucciones en total.</p><p><b>¿Cuántos ciclos necesita cada recurso, de media?</b></p>",
+          "ca": "<p>Una iteració de <span class=\"prog\">V3</span>: 4 càrregues, 4 sumes de floats, 11 instruccions en total.</p><p><b>Quants cicles necessita cada recurs, de mitjana?</b></p>"
         },
         "answerMode": "numbers",
         "answers": [],
@@ -1622,9 +1622,9 @@
           "ca": "Quatre números, un temps"
         },
         "questionText": {
-          "en": "<p>An iteration of V3 needs: chain, 2 cycles; loads, 4; additions, 4; dispatch, 2.75.</p><p><b>How long does it take, at least?</b></p>",
-          "es": "<p>Una iteración de V3 necesita: cadena, 2 ciclos; cargas, 4; sumas, 4; dispatch, 2,75.</p><p><b>¿Cuánto tarda, como mínimo?</b></p>",
-          "ca": "<p>Una iteració de V3 necessita: cadena, 2 cicles; càrregues, 4; sumes, 4; dispatch, 2,75.</p><p><b>Quant triga, com a mínim?</b></p>"
+          "en": "<p>An iteration of <span class=\"prog\">V3</span> needs: chain, 2 cycles; loads, 4; additions, 4; dispatch, 2.75.</p><p><b>How long does it take, at least?</b></p>",
+          "es": "<p>Una iteración de <span class=\"prog\">V3</span> necesita: cadena, 2 ciclos; cargas, 4; sumas, 4; dispatch, 2,75.</p><p><b>¿Cuánto tarda, como mínimo?</b></p>",
+          "ca": "<p>Una iteració de <span class=\"prog\">V3</span> necessita: cadena, 2 cicles; càrregues, 4; sumes, 4; dispatch, 2,75.</p><p><b>Quant triga, com a mínim?</b></p>"
         },
         "answerMode": "single",
         "answers": [
@@ -1713,14 +1713,14 @@
         "id": "q-base",
         "type": "question",
         "title": {
-          "en": "Why does Base not notice?",
-          "es": "¿Por qué Base no lo nota?",
-          "ca": "Per què Base no ho nota?"
+          "en": "Why does <span class=\"prog\">Base</span> not notice?",
+          "es": "¿Por qué <span class=\"prog\">Base</span> no lo nota?",
+          "ca": "Per què <span class=\"prog\">Base</span> no ho nota?"
         },
         "questionText": {
-          "en": "<p>The program <b>Base</b> took 4 cycles with resources to spare, and it still takes 4. Compute the limits of one of its iterations:</p>",
-          "es": "<p>El programa <b>Base</b> tardaba 4 ciclos con recursos de sobra, y sigue tardando 4. Calcula los límites de una de sus iteraciones:</p>",
-          "ca": "<p>El programa <b>Base</b> trigava 4 cicles amb recursos de sobres, i continua trigant 4. Calcula els límits d'una de les seves iteracions:</p>"
+          "en": "<p>The program <b><span class=\"prog\">Base</span></b> took 4 cycles with resources to spare, and it still takes 4. Compute the limits of one of its iterations:</p>",
+          "es": "<p>El programa <b><span class=\"prog\">Base</span></b> tardaba 4 ciclos con recursos de sobra, y sigue tardando 4. Calcula los límites de una de sus iteraciones:</p>",
+          "ca": "<p>El programa <b><span class=\"prog\">Base</span></b> trigava 4 cicles amb recursos de sobres, i continua trigant 4. Calcula els límits d'una de les seves iteracions:</p>"
         },
         "answerMode": "numbers",
         "answers": [],
@@ -1763,9 +1763,9 @@
               "ca": "cicles/iter"
             },
             "correct": {
-              "en": "Yes: 2 loads in P1, or 2 additions in P3; dispatch needs less: 7 ÷ 4 = 1.75. The chain decides, 4 against 2: <b>the ports are free half of the time</b>, and that is why Base does not notice that there are few.",
-              "es": "Sí: 2 cargas en P1, o 2 sumas en P3; el dispatch necesita menos: 7 ÷ 4 = 1,75. Decide la cadena, 4 frente a 2: <b>los puertos están libres la mitad del tiempo</b>, y por eso Base no nota que hay pocos.",
-              "ca": "Sí: 2 càrregues a P1, o 2 sumes a P3; el dispatch necessita menys: 7 ÷ 4 = 1,75. Decideix la cadena, 4 davant de 2: <b>els ports estan lliures la meitat del temps</b>, i per això Base no nota que n'hi ha pocs."
+              "en": "Yes: 2 loads in P1, or 2 additions in P3; dispatch needs less: 7 ÷ 4 = 1.75. The chain decides, 4 against 2: <b>the ports are free half of the time</b>, and that is why <span class=\"prog\">Base</span> does not notice that there are few.",
+              "es": "Sí: 2 cargas en P1, o 2 sumas en P3; el dispatch necesita menos: 7 ÷ 4 = 1,75. Decide la cadena, 4 frente a 2: <b>los puertos están libres la mitad del tiempo</b>, y por eso <span class=\"prog\">Base</span> no nota que hay pocos.",
+              "ca": "Sí: 2 càrregues a P1, o 2 sumes a P3; el dispatch necessita menys: 7 ÷ 4 = 1,75. Decideix la cadena, 4 davant de 2: <b>els ports estan lliures la meitat del temps</b>, i per això <span class=\"prog\">Base</span> no nota que n'hi ha pocs."
             },
             "wrong": {
               "en": "Compute the three: loads ÷ 1, float additions ÷ 1, and all the instructions ÷ 4. Keep the largest.",
@@ -1782,9 +1782,9 @@
           },
           "show": {
             "text": {
-              "en": "<p>Base has 2 loads, 2 float additions and 3 instructions of control: 7 in all. Both additions read and write sum.</p>",
-              "es": "<p>Base tiene 2 cargas, 2 sumas de floats y 3 instrucciones de control: 7 en total. Las dos sumas leen y escriben sum.</p>",
-              "ca": "<p>Base té 2 càrregues, 2 sumes de floats i 3 instruccions de control: 7 en total. Totes dues sumes llegeixen i escriuen sum.</p>"
+              "en": "<p><span class=\"prog\">Base</span> has 2 loads, 2 float additions and 3 instructions of control: 7 in all. Both additions read and write sum.</p>",
+              "es": "<p><span class=\"prog\">Base</span> tiene 2 cargas, 2 sumas de floats y 3 instrucciones de control: 7 en total. Las dos sumas leen y escriben sum.</p>",
+              "ca": "<p><span class=\"prog\">Base</span> té 2 càrregues, 2 sumes de floats i 3 instruccions de control: 7 en total. Totes dues sumes llegeixen i escriuen sum.</p>"
             },
             "selector": ".instructions-table"
           }
@@ -1807,14 +1807,14 @@
         "id": "q-v2",
         "type": "question",
         "title": {
-          "en": "V2, on your own",
-          "es": "V2, por tu cuenta",
-          "ca": "V2, pel teu compte"
+          "en": "<span class=\"prog\">V2</span>, on your own",
+          "es": "<span class=\"prog\">V2</span>, por tu cuenta",
+          "ca": "<span class=\"prog\">V2</span>, pel teu compte"
         },
         "questionText": {
-          "en": "<p>Now <b>V2</b>: 11 instructions in each iteration, of 2 operations. Compute its limits, and with them its time:</p>",
-          "es": "<p>Ahora <b>V2</b>: 11 instrucciones en cada iteración, de 2 operaciones. Calcula sus límites y, con ellos, su tiempo:</p>",
-          "ca": "<p>Ara <b>V2</b>: 11 instruccions a cada iteració, de 2 operacions. Calcula els seus límits i, amb ells, el seu temps:</p>"
+          "en": "<p>Now <b><span class=\"prog\">V2</span></b>: 11 instructions in each iteration, of 2 operations. Compute its limits, and with them its time:</p>",
+          "es": "<p>Ahora <b><span class=\"prog\">V2</span></b>: 11 instrucciones en cada iteración, de 2 operaciones. Calcula sus límites y, con ellos, su tiempo:</p>",
+          "ca": "<p>Ara <b><span class=\"prog\">V2</span></b>: 11 instruccions a cada iteració, de 2 operacions. Calcula els seus límits i, amb ells, el seu temps:</p>"
         },
         "answerMode": "numbers",
         "answers": [],
@@ -1894,9 +1894,9 @@
         ],
         "help": {
           "hint": {
-            "en": "The same steps as with Base: the chain, the busiest resource, the largest of both, and divide by the operations.",
-            "es": "Los mismos pasos que con Base: la cadena, el recurso más ocupado, el mayor de los dos, y dividir por las operaciones.",
-            "ca": "Els mateixos passos que amb Base: la cadena, el recurs més ocupat, el més gran dels dos, i dividir per les operacions."
+            "en": "The same steps as with <span class=\"prog\">Base</span>: the chain, the busiest resource, the largest of both, and divide by the operations.",
+            "es": "Los mismos pasos que con <span class=\"prog\">Base</span>: la cadena, el recurso más ocupado, el mayor de los dos, y dividir por las operaciones.",
+            "ca": "Els mateixos passos que amb <span class=\"prog\">Base</span>: la cadena, el recurs més ocupat, el més gran dels dos, i dividir per les operacions."
           },
           "show": {
             "text": {
@@ -1937,9 +1937,9 @@
           "ca": "El mètode que has fet servir"
         },
         "description": {
-          "en": "<p>You have already done it, in pieces. In order, with V3 as the example:</p><ol><li><b>The chains</b>: find the dependences between iterations, and add the latencies of each chain. <i>V3: 2 cycles.</i></li><li><b>The resources</b>: count the instructions that use each one, and divide by how many it can start per cycle. <i>V3: 4, 4 and 2.75.</i></li><li><b>The largest</b> of all is the minimum time of an iteration. <i>V3: 4, for 2 operations.</i></li><li><b>Whose is it?</b> Only improving that one makes the loop faster. <i>V3: the ports P1 and P3, not the chain.</i></li><li><b>Simulate</b> to check. <i>V3: 2.01 cycles per operation.</i></li></ol>",
-          "es": "<p>Ya lo has hecho, por partes. En orden, con V3 como ejemplo:</p><ol><li><b>Las cadenas</b>: busca las dependencias entre iteraciones, y suma las latencias de cada cadena. <i>V3: 2 ciclos.</i></li><li><b>Los recursos</b>: cuenta las instrucciones que usan cada uno, y divide por cuántas puede empezar por ciclo. <i>V3: 4, 4 y 2,75.</i></li><li><b>El mayor</b> de todos es el tiempo mínimo de una iteración. <i>V3: 4, para 2 operaciones.</i></li><li><b>¿De quién es?</b> Solo mejorar a ese hace más rápido el bucle. <i>V3: los puertos P1 y P3, no la cadena.</i></li><li><b>Simula</b> para comprobarlo. <i>V3: 2,01 ciclos por operación.</i></li></ol>",
-          "ca": "<p>Ja ho has fet, per parts. En ordre, amb V3 com a exemple:</p><ol><li><b>Les cadenes</b>: busca les dependències entre iteracions, i suma les latències de cada cadena. <i>V3: 2 cicles.</i></li><li><b>Els recursos</b>: compta les instruccions que fan servir cadascun, i divideix per quantes en pot començar per cicle. <i>V3: 4, 4 i 2,75.</i></li><li><b>El més gran</b> de tots és el temps mínim d'una iteració. <i>V3: 4, per a 2 operacions.</i></li><li><b>De qui és?</b> Només millorar aquest fa més ràpid el bucle. <i>V3: els ports P1 i P3, no la cadena.</i></li><li><b>Simula</b> per comprovar-ho. <i>V3: 2,01 cicles per operació.</i></li></ol>"
+          "en": "<p>You have already done it, in pieces. In order, with <span class=\"prog\">V3</span> as the example:</p><ol><li><b>The chains</b>: find the dependences between iterations, and add the latencies of each chain. <i><span class=\"prog\">V3</span>: 2 cycles.</i></li><li><b>The resources</b>: count the instructions that use each one, and divide by how many it can start per cycle. <i><span class=\"prog\">V3</span>: 4, 4 and 2.75.</i></li><li><b>The largest</b> of all is the minimum time of an iteration. <i><span class=\"prog\">V3</span>: 4, for 2 operations.</i></li><li><b>Whose is it?</b> Only improving that one makes the loop faster. <i><span class=\"prog\">V3</span>: the ports P1 and P3, not the chain.</i></li><li><b>Simulate</b> to check. <i><span class=\"prog\">V3</span>: 2.01 cycles per operation.</i></li></ol>",
+          "es": "<p>Ya lo has hecho, por partes. En orden, con <span class=\"prog\">V3</span> como ejemplo:</p><ol><li><b>Las cadenas</b>: busca las dependencias entre iteraciones, y suma las latencias de cada cadena. <i><span class=\"prog\">V3</span>: 2 ciclos.</i></li><li><b>Los recursos</b>: cuenta las instrucciones que usan cada uno, y divide por cuántas puede empezar por ciclo. <i><span class=\"prog\">V3</span>: 4, 4 y 2,75.</i></li><li><b>El mayor</b> de todos es el tiempo mínimo de una iteración. <i><span class=\"prog\">V3</span>: 4, para 2 operaciones.</i></li><li><b>¿De quién es?</b> Solo mejorar a ese hace más rápido el bucle. <i><span class=\"prog\">V3</span>: los puertos P1 y P3, no la cadena.</i></li><li><b>Simula</b> para comprobarlo. <i><span class=\"prog\">V3</span>: 2,01 ciclos por operación.</i></li></ol>",
+          "ca": "<p>Ja ho has fet, per parts. En ordre, amb <span class=\"prog\">V3</span> com a exemple:</p><ol><li><b>Les cadenes</b>: busca les dependències entre iteracions, i suma les latències de cada cadena. <i><span class=\"prog\">V3</span>: 2 cicles.</i></li><li><b>Els recursos</b>: compta les instruccions que fan servir cadascun, i divideix per quantes en pot començar per cicle. <i><span class=\"prog\">V3</span>: 4, 4 i 2,75.</i></li><li><b>El més gran</b> de tots és el temps mínim d'una iteració. <i><span class=\"prog\">V3</span>: 4, per a 2 operacions.</i></li><li><b>De qui és?</b> Només millorar aquest fa més ràpid el bucle. <i><span class=\"prog\">V3</span>: els ports P1 i P3, no la cadena.</i></li><li><b>Simula</b> per comprovar-ho. <i><span class=\"prog\">V3</span>: 2,01 cicles per operació.</i></li></ol>"
         },
         "style": "takeaway",
         "position": "center",
@@ -2004,9 +2004,9 @@
                 "#latency-bounds"
               ],
               "text": {
-                "en": "<p>This panel does steps 1 to 4, without simulating. Here, step 1, for V3.</p><p><b><span style=\"color:#c62828\">Latency bound</span></b>: each row is a chain between iterations. That of sum: <b>2 cycles</b>.</p>",
-                "es": "<p>Este panel hace los pasos 1 a 4, sin simular. Aquí, el paso 1, para V3.</p><p><b><span style=\"color:#c62828\">Cota de latencia</span></b>: cada fila es una cadena entre iteraciones. La de sum: <b>2 ciclos</b>.</p>",
-                "ca": "<p>Aquest panell fa els passos 1 a 4, sense simular. Aquí, el pas 1, per a V3.</p><p><b><span style=\"color:#c62828\">Cota de latència</span></b>: cada fila és una cadena entre iteracions. La de sum: <b>2 cicles</b>.</p>"
+                "en": "<p>This panel does steps 1 to 4, without simulating. Here, step 1, for <span class=\"prog\">V3</span>.</p><p><b><span style=\"color:#c62828\">Latency bound</span></b>: each row is a chain between iterations. That of sum: <b>2 cycles</b>.</p>",
+                "es": "<p>Este panel hace los pasos 1 a 4, sin simular. Aquí, el paso 1, para <span class=\"prog\">V3</span>.</p><p><b><span style=\"color:#c62828\">Cota de latencia</span></b>: cada fila es una cadena entre iteraciones. La de sum: <b>2 ciclos</b>.</p>",
+                "ca": "<p>Aquest panell fa els passos 1 a 4, sense simular. Aquí, el pas 1, per a <span class=\"prog\">V3</span>.</p><p><b><span style=\"color:#c62828\">Cota de latència</span></b>: cada fila és una cadena entre iteracions. La de sum: <b>2 cicles</b>.</p>"
               }
             },
             {
@@ -2080,9 +2080,9 @@
           "ca": "Prediu: val la pena una suma més ràpida?"
         },
         "questionText": {
-          "en": "<table style=\"border-collapse:collapse;margin:6px 0\"><tr><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"></th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Operations</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Chain</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Busiest resource</th></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b>Base</b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">1</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b>V1</b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">1</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b>V2</b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">8</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b>V3</b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td></tr></table><p>The table: cycles per iteration, with an addition of 2 cycles.</p><p><b>With an addition of 1 cycle, how many cycles per operation?</b></p>",
-          "es": "<table style=\"border-collapse:collapse;margin:6px 0\"><tr><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"></th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Operaciones</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Cadena</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Recurso más ocupado</th></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b>Base</b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">1</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b>V1</b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">1</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b>V2</b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">8</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b>V3</b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td></tr></table><p>La tabla: ciclos por iteración, con una suma de 2 ciclos.</p><p><b>Con una suma de 1 ciclo, ¿cuántos ciclos por operación?</b></p>",
-          "ca": "<table style=\"border-collapse:collapse;margin:6px 0\"><tr><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"></th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Operacions</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Cadena</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Recurs més ocupat</th></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b>Base</b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">1</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b>V1</b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">1</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b>V2</b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">8</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b>V3</b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td></tr></table><p>La taula: cicles per iteració, amb una suma de 2 cicles.</p><p><b>Amb una suma d'1 cicle, quants cicles per operació?</b></p>"
+          "en": "<table style=\"border-collapse:collapse;margin:6px auto\"><tr><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"></th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Operations</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Chain</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Busiest resource</th></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">Base</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">1</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">V1</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">1</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">V2</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">8</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">V3</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td></tr></table><p>The table: cycles per iteration, with an addition of 2 cycles.</p><p><b>With an addition of 1 cycle, how many cycles per operation?</b></p>",
+          "es": "<table style=\"border-collapse:collapse;margin:6px auto\"><tr><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"></th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Operaciones</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Cadena</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Recurso más ocupado</th></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">Base</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">1</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">V1</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">1</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">V2</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">8</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">V3</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td></tr></table><p>La tabla: ciclos por iteración, con una suma de 2 ciclos.</p><p><b>Con una suma de 1 ciclo, ¿cuántos ciclos por operación?</b></p>",
+          "ca": "<table style=\"border-collapse:collapse;margin:6px auto\"><tr><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"></th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Operacions</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Cadena</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Recurs més ocupat</th></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">Base</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">1</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">V1</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">1</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">V2</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">8</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">V3</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td></tr></table><p>La taula: cicles per iteració, amb una suma de 2 cicles.</p><p><b>Amb una suma d'1 cicle, quants cicles per operació?</b></p>"
         },
         "answerMode": "numbers",
         "answers": [],
@@ -2159,9 +2159,9 @@
           "ca": "Qui limita ara?"
         },
         "description": {
-          "en": "<p>Your predictions: {{answerCheck.q-fast.0}}, {{answerCheck.q-fast.1}}, {{answerCheck.q-fast.2}}, {{answerCheck.q-fast.3}}.</p><table style=\"border-collapse:collapse;margin:6px 0\"><tr><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\">Addition of 1 cycle</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Chain</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Busiest resource</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Cycles/operation</th></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b>Base</b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4 → <b>2</b></td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b>V1</b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">1</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2 → <b>2</b></td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b>V2</b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4 → <b>2</b></td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b>V3</b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">1</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2 → <b>2</b></td></tr></table><ul><li><b>Base and V2</b> improve: the chain limited them. Now the ports limit them too: an even faster addition would not help.</li><li><b>V1 and V3</b> gain nothing: the ports already limited them.</li></ul><p><b>An improvement helps only if it is in what limits, and only until something else takes over.</b> You can now say it before making the change.</p>",
-          "es": "<p>Tus predicciones: {{answerCheck.q-fast.0}}, {{answerCheck.q-fast.1}}, {{answerCheck.q-fast.2}}, {{answerCheck.q-fast.3}}.</p><table style=\"border-collapse:collapse;margin:6px 0\"><tr><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\">Suma de 1 ciclo</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Cadena</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Recurso más ocupado</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Ciclos/operación</th></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b>Base</b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4 → <b>2</b></td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b>V1</b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">1</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2 → <b>2</b></td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b>V2</b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4 → <b>2</b></td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b>V3</b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">1</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2 → <b>2</b></td></tr></table><ul><li><b>Base y V2</b> mejoran: los limitaba la cadena. Ahora también los limitan los puertos: una suma aún más rápida ya no ayudaría.</li><li><b>V1 y V3</b> no ganan nada: ya los limitaban los puertos.</li></ul><p><b>Una mejora solo ayuda si está en lo que limita, y solo hasta que otra cosa pasa a mandar.</b> Ya puedes decirlo antes de hacer el cambio.</p>",
-          "ca": "<p>Les teves prediccions: {{answerCheck.q-fast.0}}, {{answerCheck.q-fast.1}}, {{answerCheck.q-fast.2}}, {{answerCheck.q-fast.3}}.</p><table style=\"border-collapse:collapse;margin:6px 0\"><tr><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\">Suma d'1 cicle</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Cadena</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Recurs més ocupat</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Cicles/operació</th></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b>Base</b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4 → <b>2</b></td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b>V1</b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">1</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2 → <b>2</b></td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b>V2</b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4 → <b>2</b></td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b>V3</b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">1</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2 → <b>2</b></td></tr></table><ul><li><b>Base i V2</b> milloren: els limitava la cadena. Ara també els limiten els ports: una suma encara més ràpida ja no ajudaria.</li><li><b>V1 i V3</b> no guanyen res: ja els limitaven els ports.</li></ul><p><b>Una millora només ajuda si és en allò que limita, i només fins que una altra cosa passa a manar.</b> Ja pots dir-ho abans de fer el canvi.</p>"
+          "en": "<p>Your predictions: {{answerCheck.q-fast.0}}, {{answerCheck.q-fast.1}}, {{answerCheck.q-fast.2}}, {{answerCheck.q-fast.3}}.</p><table style=\"border-collapse:collapse;margin:6px auto\"><tr><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\">Addition of 1 cycle</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Chain</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Busiest resource</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Cycles/operation</th></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">Base</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4 → <b>2</b></td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">V1</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">1</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2 → <b>2</b></td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">V2</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4 → <b>2</b></td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">V3</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">1</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2 → <b>2</b></td></tr></table><ul><li><b><span class=\"prog\">Base</span> and <span class=\"prog\">V2</span></b> improve: the chain limited them. Now the ports limit them too: an even faster addition would not help.</li><li><b><span class=\"prog\">V1</span> and <span class=\"prog\">V3</span></b> gain nothing: the ports already limited them.</li></ul><p><b>An improvement helps only if it is in what limits, and only until something else takes over.</b> You can now say it before making the change.</p>",
+          "es": "<p>Tus predicciones: {{answerCheck.q-fast.0}}, {{answerCheck.q-fast.1}}, {{answerCheck.q-fast.2}}, {{answerCheck.q-fast.3}}.</p><table style=\"border-collapse:collapse;margin:6px auto\"><tr><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\">Suma de 1 ciclo</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Cadena</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Recurso más ocupado</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Ciclos/operación</th></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">Base</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4 → <b>2</b></td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">V1</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">1</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2 → <b>2</b></td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">V2</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4 → <b>2</b></td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">V3</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">1</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2 → <b>2</b></td></tr></table><ul><li><b><span class=\"prog\">Base</span> y <span class=\"prog\">V2</span></b> mejoran: los limitaba la cadena. Ahora también los limitan los puertos: una suma aún más rápida ya no ayudaría.</li><li><b><span class=\"prog\">V1</span> y <span class=\"prog\">V3</span></b> no ganan nada: ya los limitaban los puertos.</li></ul><p><b>Una mejora solo ayuda si está en lo que limita, y solo hasta que otra cosa pasa a mandar.</b> Ya puedes decirlo antes de hacer el cambio.</p>",
+          "ca": "<p>Les teves prediccions: {{answerCheck.q-fast.0}}, {{answerCheck.q-fast.1}}, {{answerCheck.q-fast.2}}, {{answerCheck.q-fast.3}}.</p><table style=\"border-collapse:collapse;margin:6px auto\"><tr><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\">Suma d'1 cicle</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Cadena</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Recurs més ocupat</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Cicles/operació</th></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">Base</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4 → <b>2</b></td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">V1</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">1</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2 → <b>2</b></td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">V2</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4 → <b>2</b></td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">V3</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">1</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2 → <b>2</b></td></tr></table><ul><li><b><span class=\"prog\">Base</span> i <span class=\"prog\">V2</span></b> milloren: els limitava la cadena. Ara també els limiten els ports: una suma encara més ràpida ja no ajudaria.</li><li><b><span class=\"prog\">V1</span> i <span class=\"prog\">V3</span></b> no guanyen res: ja els limitaven els ports.</li></ul><p><b>Una millora només ajuda si és en allò que limita, i només fins que una altra cosa passa a manar.</b> Ja pots dir-ho abans de fer el canvi.</p>"
         },
         "anchor": "#right-panel",
         "position": "inside-top-left",
@@ -2187,9 +2187,9 @@
                 "runSimulation"
               ],
               "text": {
-                "en": "<p>We simulate Base.</p>",
-                "es": "<p>Simulamos Base.</p>",
-                "ca": "<p>Simulem Base.</p>"
+                "en": "<p>We simulate <span class=\"prog\">Base</span>.</p>",
+                "es": "<p>Simulamos <span class=\"prog\">Base</span>.</p>",
+                "ca": "<p>Simulem <span class=\"prog\">Base</span>.</p>"
               }
             },
             {
@@ -2197,9 +2197,9 @@
                 "#cycles-per-alg-op-item"
               ],
               "text": {
-                "en": "<p>The float addition now takes 1 cycle.</p><p><b>Base: {{cyclesPerAlgOp}}</b> cycles per operation; before, 4. You said {{answer.q-fast.0}}.</p>",
-                "es": "<p>La suma de floats tarda ahora 1 ciclo.</p><p><b>Base: {{cyclesPerAlgOp}}</b> ciclos por operación; antes, 4. Dijiste {{answer.q-fast.0}}.</p>",
-                "ca": "<p>La suma de floats triga ara 1 cicle.</p><p><b>Base: {{cyclesPerAlgOp}}</b> cicles per operació; abans, 4. Vas dir {{answer.q-fast.0}}.</p>"
+                "en": "<p>The float addition now takes 1 cycle.</p><p><b><span class=\"prog\">Base</span>: {{cyclesPerAlgOp}}</b> cycles per operation; before, 4. You said {{answer.q-fast.0}}.</p>",
+                "es": "<p>La suma de floats tarda ahora 1 ciclo.</p><p><b><span class=\"prog\">Base</span>: {{cyclesPerAlgOp}}</b> ciclos por operación; antes, 4. Dijiste {{answer.q-fast.0}}.</p>",
+                "ca": "<p>La suma de floats triga ara 1 cicle.</p><p><b><span class=\"prog\">Base</span>: {{cyclesPerAlgOp}}</b> cicles per operació; abans, 4. Vas dir {{answer.q-fast.0}}.</p>"
               }
             },
             {
@@ -2210,9 +2210,9 @@
                 "runSimulation"
               ],
               "text": {
-                "en": "<p>And now V3.</p>",
-                "es": "<p>Y ahora V3.</p>",
-                "ca": "<p>I ara V3.</p>"
+                "en": "<p>And now <span class=\"prog\">V3</span>.</p>",
+                "es": "<p>Y ahora <span class=\"prog\">V3</span>.</p>",
+                "ca": "<p>I ara <span class=\"prog\">V3</span>.</p>"
               },
               "actions": [
                 "selectProgram:V3",
@@ -2224,9 +2224,9 @@
                 "#cycles-per-alg-op-item"
               ],
               "text": {
-                "en": "<p><b>V3: {{cyclesPerAlgOp}}</b>, the same as before. You said {{answer.q-fast.3}}.</p><p>Why does one improve and the other not?</p>",
-                "es": "<p><b>V3: {{cyclesPerAlgOp}}</b>, lo mismo que antes. Dijiste {{answer.q-fast.3}}.</p><p>¿Por qué uno mejora y el otro no?</p>",
-                "ca": "<p><b>V3: {{cyclesPerAlgOp}}</b>, el mateix que abans. Vas dir {{answer.q-fast.3}}.</p><p>Per què un millora i l'altre no?</p>"
+                "en": "<p><b><span class=\"prog\">V3</span>: {{cyclesPerAlgOp}}</b>, the same as before. You said {{answer.q-fast.3}}.</p><p>Why does one improve and the other not?</p>",
+                "es": "<p><b><span class=\"prog\">V3</span>: {{cyclesPerAlgOp}}</b>, lo mismo que antes. Dijiste {{answer.q-fast.3}}.</p><p>¿Por qué uno mejora y el otro no?</p>",
+                "ca": "<p><b><span class=\"prog\">V3</span>: {{cyclesPerAlgOp}}</b>, el mateix que abans. Vas dir {{answer.q-fast.3}}.</p><p>Per què un millora i l'altre no?</p>"
               }
             }
           ],
@@ -2250,14 +2250,14 @@
         "id": "buy",
         "type": "step",
         "title": {
-          "en": "Predict: a better processor for V3",
-          "es": "Predice: un procesador mejor para V3",
-          "ca": "Prediu: un processador millor per a V3"
+          "en": "Predict: a better processor for <span class=\"prog\">V3</span>",
+          "es": "Predice: un procesador mejor para <span class=\"prog\">V3</span>",
+          "ca": "Prediu: un processador millor per a <span class=\"prog\">V3</span>"
         },
         "description": {
-          "en": "<p>V3, per iteration: chain, 2 cycles; loads, 4; additions, 4; dispatch, 2.75.</p><p><b>What is the least you have to buy to make it faster?</b></p>",
-          "es": "<p>V3, por iteración: cadena, 2 ciclos; cargas, 4; sumas, 4; dispatch, 2,75.</p><p><b>¿Qué es lo mínimo que hay que comprar para acelerarlo?</b></p>",
-          "ca": "<p>V3, per iteració: cadena, 2 cicles; càrregues, 4; sumes, 4; dispatch, 2,75.</p><p><b>Què és el mínim que cal comprar per accelerar-lo?</b></p>"
+          "en": "<p><span class=\"prog\">V3</span>, per iteration: chain, 2 cycles; loads, 4; additions, 4; dispatch, 2.75.</p><p><b>What is the least you have to buy to make it faster?</b></p>",
+          "es": "<p><span class=\"prog\">V3</span>, por iteración: cadena, 2 ciclos; cargas, 4; sumas, 4; dispatch, 2,75.</p><p><b>¿Qué es lo mínimo que hay que comprar para acelerarlo?</b></p>",
+          "ca": "<p><span class=\"prog\">V3</span>, per iteració: cadena, 2 cicles; càrregues, 4; sumes, 4; dispatch, 2,75.</p><p><b>Què és el mínim que cal comprar per accelerar-lo?</b></p>"
         },
         "anchor": "#right-panel",
         "position": "inside-top-left",
@@ -2327,9 +2327,9 @@
           }
         ],
         "doneDescription": {
-          "en": "<p>With your purchase V3 takes <b>{{cyclesPerAlgOp}}</b> cycles per operation. The three options:</p><ul><li>another port for loads: the additions still need 4: <b>2.01</b>;</li><li>another port for floats: the loads still need 4: <b>2.01</b>;</li><li>both: <b>1.39</b>.</li></ul><p>When two resources limit equally, improving only one is wasted money.</p>",
-          "es": "<p>Con tu compra V3 tarda <b>{{cyclesPerAlgOp}}</b> ciclos por operación. Las tres opciones:</p><ul><li>otro puerto para cargas: las sumas siguen necesitando 4: <b>2,01</b>;</li><li>otro puerto para floats: las cargas siguen necesitando 4: <b>2,01</b>;</li><li>los dos: <b>1,39</b>.</li></ul><p>Cuando dos recursos limitan por igual, mejorar solo uno es tirar el dinero.</p>",
-          "ca": "<p>Amb la teva compra V3 triga <b>{{cyclesPerAlgOp}}</b> cicles per operació. Les tres opcions:</p><ul><li>un altre port per a càrregues: les sumes continuen necessitant 4: <b>2,01</b>;</li><li>un altre port per a floats: les càrregues continuen necessitant 4: <b>2,01</b>;</li><li>tots dos: <b>1,39</b>.</li></ul><p>Quan dos recursos limiten per igual, millorar-ne només un és llençar els diners.</p>"
+          "en": "<p>With your purchase <span class=\"prog\">V3</span> takes <b>{{cyclesPerAlgOp}}</b> cycles per operation. The three options:</p><ul><li>another port for loads: the additions still need 4: <b>2.01</b>;</li><li>another port for floats: the loads still need 4: <b>2.01</b>;</li><li>both: <b>1.39</b>.</li></ul><p>When two resources limit equally, improving only one is wasted money.</p>",
+          "es": "<p>Con tu compra <span class=\"prog\">V3</span> tarda <b>{{cyclesPerAlgOp}}</b> ciclos por operación. Las tres opciones:</p><ul><li>otro puerto para cargas: las sumas siguen necesitando 4: <b>2,01</b>;</li><li>otro puerto para floats: las cargas siguen necesitando 4: <b>2,01</b>;</li><li>los dos: <b>1,39</b>.</li></ul><p>Cuando dos recursos limitan por igual, mejorar solo uno es tirar el dinero.</p>",
+          "ca": "<p>Amb la teva compra <span class=\"prog\">V3</span> triga <b>{{cyclesPerAlgOp}}</b> cicles per operació. Les tres opcions:</p><ul><li>un altre port per a càrregues: les sumes continuen necessitant 4: <b>2,01</b>;</li><li>un altre port per a floats: les càrregues continuen necessitant 4: <b>2,01</b>;</li><li>tots dos: <b>1,39</b>.</li></ul><p>Quan dos recursos limiten per igual, millorar-ne només un és llençar els diners.</p>"
         },
         "next": [
           "q-next"
@@ -2344,9 +2344,9 @@
           "ca": "Per què 1,39 i no 1?"
         },
         "questionText": {
-          "en": "<p>With 2 ports for loads and 2 for floats, an iteration of V3 takes 2.78 cycles.</p><p><b>Who limits now?</b></p>",
-          "es": "<p>Con 2 puertos para cargas y 2 para floats, una iteración de V3 tarda 2,78 ciclos.</p><p><b>¿Quién limita ahora?</b></p>",
-          "ca": "<p>Amb 2 ports per a càrregues i 2 per a floats, una iteració de V3 triga 2,78 cicles.</p><p><b>Qui limita ara?</b></p>"
+          "en": "<p>With 2 ports for loads and 2 for floats, an iteration of <span class=\"prog\">V3</span> takes 2.78 cycles.</p><p><b>Who limits now?</b></p>",
+          "es": "<p>Con 2 puertos para cargas y 2 para floats, una iteración de <span class=\"prog\">V3</span> tarda 2,78 ciclos.</p><p><b>¿Quién limita ahora?</b></p>",
+          "ca": "<p>Amb 2 ports per a càrregues i 2 per a floats, una iteració de <span class=\"prog\">V3</span> triga 2,78 cicles.</p><p><b>Qui limita ara?</b></p>"
         },
         "answerMode": "single",
         "answers": [
@@ -2358,9 +2358,9 @@
             },
             "isCorrect": true,
             "explanation": {
-              "en": "Yes: 11 ÷ 4 = 2.75 cycles per iteration. It was already there, behind the ports. With dispatch and retire of 6 instructions, V3 takes <b>1.01</b>: the time of 0A, with far fewer resources than there.",
-              "es": "Sí: 11 ÷ 4 = 2,75 ciclos por iteración. Ya estaba ahí, detrás de los puertos. Con dispatch y retire de 6 instrucciones, V3 tarda <b>1,01</b>: el tiempo de 0A, con muchos menos recursos que allí.",
-              "ca": "Sí: 11 ÷ 4 = 2,75 cicles per iteració. Ja hi era, darrere dels ports. Amb dispatch i retire de 6 instruccions, V3 triga <b>1,01</b>: el temps de 0A, amb molts menys recursos que allà."
+              "en": "Yes: 11 ÷ 4 = 2.75 cycles per iteration. It was already there, behind the ports. With dispatch and retire of 6 instructions, <span class=\"prog\">V3</span> takes <b>1.01</b>: the time of 0A, with far fewer resources than there.",
+              "es": "Sí: 11 ÷ 4 = 2,75 ciclos por iteración. Ya estaba ahí, detrás de los puertos. Con dispatch y retire de 6 instrucciones, <span class=\"prog\">V3</span> tarda <b>1,01</b>: el tiempo de 0A, con muchos menos recursos que allí.",
+              "ca": "Sí: 11 ÷ 4 = 2,75 cicles per iteració. Ja hi era, darrere dels ports. Amb dispatch i retire de 6 instruccions, <span class=\"prog\">V3</span> triga <b>1,01</b>: el temps de 0A, amb molts menys recursos que allà."
             }
           },
           {
@@ -2440,9 +2440,9 @@
           "ca": "Un bucle que no has vist"
         },
         "questionText": {
-          "en": "<p>Analyse <b>SCALE</b>, <code>Y[i] = a * X[i]</code>, on the first processor, with the method.</p><p><b>How many cycles per operation will it take?</b></p>",
-          "es": "<p>Analiza con el método <b>SCALE</b>, <code>Y[i] = a * X[i]</code>, en el procesador del principio.</p><p><b>¿Cuántos ciclos por operación tardará?</b></p>",
-          "ca": "<p>Analitza amb el mètode <b>SCALE</b>, <code>Y[i] = a * X[i]</code>, al processador del principi.</p><p><b>Quants cicles per operació trigarà?</b></p>"
+          "en": "<p>Analyse <b><span class=\"prog\">SCALE</span></b>, <code>Y[i] = a * X[i]</code>, on the first processor, with the method.</p><p><b>How many cycles per operation will it take?</b></p>",
+          "es": "<p>Analiza con el método <b><span class=\"prog\">SCALE</span></b>, <code>Y[i] = a * X[i]</code>, en el procesador del principio.</p><p><b>¿Cuántos ciclos por operación tardará?</b></p>",
+          "ca": "<p>Analitza amb el mètode <b><span class=\"prog\">SCALE</span></b>, <code>Y[i] = a * X[i]</code>, al processador del principi.</p><p><b>Quants cicles per operació trigarà?</b></p>"
         },
         "answerMode": "numbers",
         "answers": [],
@@ -2483,9 +2483,9 @@
         "id": "scale-sim",
         "type": "step",
         "title": {
-          "en": "SCALE, simulated",
-          "es": "SCALE, simulado",
-          "ca": "SCALE, simulat"
+          "en": "<span class=\"prog\">SCALE</span>, simulated",
+          "es": "<span class=\"prog\">SCALE</span>, simulado",
+          "ca": "<span class=\"prog\">SCALE</span>, simulat"
         },
         "description": {
           "en": "<p>Your prediction: {{answerCheck.scale-predict.0}}. The simulator: <b>{{cyclesPerAlgOp}}</b> cycles per operation.</p><ul><li>Chain: only that of i, 1 cycle.</li><li>Port P1: the load <b>and the store</b>, 2 cycles. <b>It decides.</b></li><li>Port P3: the multiplication, 1 cycle.</li><li>Dispatch: 6 ÷ 4 = 1.5 cycles.</li></ul><p>If you said 1, you probably counted the chain, or forgot that the store also uses P1.</p>",
@@ -2511,14 +2511,14 @@
         "id": "scale-buy",
         "type": "question",
         "title": {
-          "en": "One purchase for SCALE",
-          "es": "Una compra para SCALE",
-          "ca": "Una compra per a SCALE"
+          "en": "One purchase for <span class=\"prog\">SCALE</span>",
+          "es": "Una compra para <span class=\"prog\">SCALE</span>",
+          "ca": "Una compra per a <span class=\"prog\">SCALE</span>"
         },
         "questionText": {
-          "en": "<p>You can buy <b>only one thing</b> to make SCALE faster. Which one?</p>",
-          "es": "<p>Puedes comprar <b>una sola cosa</b> para que SCALE sea más rápido. ¿Cuál?</p>",
-          "ca": "<p>Pots comprar <b>una sola cosa</b> perquè SCALE sigui més ràpid. Quina?</p>"
+          "en": "<p>You can buy <b>only one thing</b> to make <span class=\"prog\">SCALE</span> faster. Which one?</p>",
+          "es": "<p>Puedes comprar <b>una sola cosa</b> para que <span class=\"prog\">SCALE</span> sea más rápido. ¿Cuál?</p>",
+          "ca": "<p>Pots comprar <b>una sola cosa</b> perquè <span class=\"prog\">SCALE</span> sigui més ràpid. Quina?</p>"
         },
         "answerMode": "single",
         "answers": [
@@ -2612,9 +2612,9 @@
           "ca": "Prediu: quant hi guanyaràs?"
         },
         "questionText": {
-          "en": "<p>The processor, on the left, has now <b>two ports</b> for loads and stores. <b>How many cycles per operation will SCALE take?</b></p>",
-          "es": "<p>El procesador, a la izquierda, tiene ahora <b>dos puertos</b> para cargas y almacenamientos. <b>¿Cuántos ciclos por operación tardará SCALE?</b></p>",
-          "ca": "<p>El processador, a l'esquerra, té ara <b>dos ports</b> per a càrregues i emmagatzematges. <b>Quants cicles per operació trigarà SCALE?</b></p>"
+          "en": "<p>The processor, on the left, has now <b>two ports</b> for loads and stores. <b>How many cycles per operation will <span class=\"prog\">SCALE</span> take?</b></p>",
+          "es": "<p>El procesador, a la izquierda, tiene ahora <b>dos puertos</b> para cargas y almacenamientos. <b>¿Cuántos ciclos por operación tardará <span class=\"prog\">SCALE</span>?</b></p>",
+          "ca": "<p>El processador, a l'esquerra, té ara <b>dos ports</b> per a càrregues i emmagatzematges. <b>Quants cicles per operació trigarà <span class=\"prog\">SCALE</span>?</b></p>"
         },
         "answerMode": "numbers",
         "answers": [],
@@ -2695,9 +2695,9 @@
           "ca": "El que ja saps fer"
         },
         "description": {
-          "en": "<ul><li><b>Say what an instruction waits for</b>: its data (·) or a port (*).</li><li><b>Compute by hand the minimum time of a loop</b>: the largest among its chains and its resources.</li><li><b>Choose what is worth improving, and predict how much you gain.</b></li></ul><p>Before the method you said that the programs to take longer would be: \"<b>{{choice.predict-real}}</b>\". With it, for SCALE, a loop new for you, you said {{answerCheck.scale-predict.0}} and {{answerCheck.scale-new.0}}; the simulator, 2.01 and 1.51.</p><p>The method gives a <b>minimum</b>. If a loop takes longer, something else is happening: data that are not in the cache, mispredicted branches, a full ROB. That is the subject of the next lessons.</p>",
-          "es": "<ul><li><b>Decir a qué espera una instrucción</b>: a sus datos (·) o a un puerto (*).</li><li><b>Calcular a mano el tiempo mínimo de un bucle</b>: el mayor entre sus cadenas y sus recursos.</li><li><b>Elegir qué vale la pena mejorar, y predecir cuánto se gana.</b></li></ul><p>Antes del método dijiste que los programas que tardarían más serían: «<b>{{choice.predict-real}}</b>». Con él, para SCALE, un bucle nuevo para ti, dijiste {{answerCheck.scale-predict.0}} y {{answerCheck.scale-new.0}}; el simulador, 2,01 y 1,51.</p><p>El método da un <b>mínimo</b>. Si un bucle tarda más, está pasando otra cosa: datos que no están en la cache, saltos mal predichos, un ROB lleno. Es el tema de las lecciones siguientes.</p>",
-          "ca": "<ul><li><b>Dir què espera una instrucció</b>: les seves dades (·) o un port (*).</li><li><b>Calcular a mà el temps mínim d'un bucle</b>: el més gran entre les seves cadenes i els seus recursos.</li><li><b>Triar què val la pena millorar, i predir quant s'hi guanya.</b></li></ul><p>Abans del mètode vas dir que els programes que trigarien més serien: «<b>{{choice.predict-real}}</b>». Amb ell, per a SCALE, un bucle nou per a tu, vas dir {{answerCheck.scale-predict.0}} i {{answerCheck.scale-new.0}}; el simulador, 2,01 i 1,51.</p><p>El mètode dona un <b>mínim</b>. Si un bucle triga més, està passant una altra cosa: dades que no són a la cache, salts mal predits, un ROB ple. És el tema de les lliçons següents.</p>"
+          "en": "<ul><li><b>Say what an instruction waits for</b>: its data (·) or a port (*).</li><li><b>Compute by hand the minimum time of a loop</b>: the largest among its chains and its resources.</li><li><b>Choose what is worth improving, and predict how much you gain.</b></li></ul><p>Before the method you said that the programs to take longer would be: \"<b>{{choice.predict-real}}</b>\". With it, for <span class=\"prog\">SCALE</span>, a loop new for you, you said {{answerCheck.scale-predict.0}} and {{answerCheck.scale-new.0}}; the simulator, 2.01 and 1.51.</p><p>The method gives a <b>minimum</b>. If a loop takes longer, something else is happening: data that are not in the cache, mispredicted branches, a full ROB. That is the subject of the next lessons.</p>",
+          "es": "<ul><li><b>Decir a qué espera una instrucción</b>: a sus datos (·) o a un puerto (*).</li><li><b>Calcular a mano el tiempo mínimo de un bucle</b>: el mayor entre sus cadenas y sus recursos.</li><li><b>Elegir qué vale la pena mejorar, y predecir cuánto se gana.</b></li></ul><p>Antes del método dijiste que los programas que tardarían más serían: «<b>{{choice.predict-real}}</b>». Con él, para <span class=\"prog\">SCALE</span>, un bucle nuevo para ti, dijiste {{answerCheck.scale-predict.0}} y {{answerCheck.scale-new.0}}; el simulador, 2,01 y 1,51.</p><p>El método da un <b>mínimo</b>. Si un bucle tarda más, está pasando otra cosa: datos que no están en la cache, saltos mal predichos, un ROB lleno. Es el tema de las lecciones siguientes.</p>",
+          "ca": "<ul><li><b>Dir què espera una instrucció</b>: les seves dades (·) o un port (*).</li><li><b>Calcular a mà el temps mínim d'un bucle</b>: el més gran entre les seves cadenes i els seus recursos.</li><li><b>Triar què val la pena millorar, i predir quant s'hi guanya.</b></li></ul><p>Abans del mètode vas dir que els programes que trigarien més serien: «<b>{{choice.predict-real}}</b>». Amb ell, per a <span class=\"prog\">SCALE</span>, un bucle nou per a tu, vas dir {{answerCheck.scale-predict.0}} i {{answerCheck.scale-new.0}}; el simulador, 2,01 i 1,51.</p><p>El mètode dona un <b>mínim</b>. Si un bucle triga més, està passant una altra cosa: dades que no són a la cache, salts mal predits, un ROB ple. És el tema de les lliçons següents.</p>"
         },
         "style": "takeaway",
         "position": "center",

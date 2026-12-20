@@ -1,8 +1,14 @@
+import { textScale } from '@/textScale'
 // Size and place of the cards of a tutorial: the largest print that fits in the free space, wide enough
 // for the short sentences to take one line, and near the card before. All that the card may show later counts too
 // ("cases": the right answer, each wrong one, the help). Rectangles { left, top, right, bottom } in px.
 
 export const CARD_ZOOMS = [1.4, 1.25, 1.125, 1]     // very large print (only in a card with little text), large, medium, normal
+// The text of the page smaller than normal (A−) does not make the cards smaller: they keep, at least, the print of
+// the normal size (a larger size, A+, makes them larger: a minimum for who needs it). The factor that undoes A−,
+// applied to the zoom of a card where it is drawn (the zooms of the options, CARD_ZOOMS, stay the same), and
+// the fit measures the card as with the normal size (scale at least 1):
+export const undoSmaller = (scale = 1) => (scale < 1 ? 1 / scale : 1)
 export const MAX_CARD_WIDTH = 900              // a longer line is hard to read (with the normal print, and the text at 100 %)
 
 // The distance from a card to the one before: 0 if one of its sides (in each axis) does not move
@@ -105,7 +111,7 @@ export function rowsWrap(el) {
 
 export function setCardSize(el, width, zoom) {
   el.style.width = width ? `${width}px` : ''
-  el.style.setProperty('--card-zoom', zoom)
+  el.style.setProperty('--card-zoom', zoom * undoSmaller(textScale.value))
 }
 
 // A case of the card: what it will show later, written in it only while "measure" runs. A case is a list of
@@ -203,4 +209,29 @@ export function fewerLines(el, width, maxWidth, set = (w) => { el.style.width = 
   }
   set(width)
   return width
+}
+
+// The part of the width that the last line of a paragraph fills (0 to 1), and its number of lines
+export function lastLine(p) {
+  const range = document.createRange()
+  range.selectNodeContents(p)
+  const rows = []
+  for (const r of [...range.getClientRects()].filter(r => r.width > 0 && r.height > 0).sort((a, b) => a.top - b.top)) {
+    const row = rows.find(w => Math.abs(w.top - r.top) < 0.6 * r.height)
+    if (row) { row.left = Math.min(row.left, r.left); row.right = Math.max(row.right, r.right) }
+    else rows.push({ top: r.top, left: r.left, right: r.right })
+  }
+  const width = p.getBoundingClientRect().width
+  return { lines: rows.length, fill: rows.length && width ? (rows.at(-1).right - rows.at(-1).left) / width : 1 }
+}
+// A short paragraph (2 or 3 lines) whose last line has a few words, when the card cannot be wider (it
+// would cover the simulator): its lines are balanced (they all get about the same length)
+export const SHORT_LAST_LINE = 0.3
+export function balanceShortLines(el) {
+  const paragraphs = [...el.querySelectorAll('.step-description > p, .step-description > div')]
+  for (const p of paragraphs) p.style.textWrap = ''
+  for (const p of paragraphs) {
+    const { lines, fill } = lastLine(p)
+    if (lines >= 2 && lines <= 3 && fill < SHORT_LAST_LINE) p.style.textWrap = 'balance'
+  }
 }

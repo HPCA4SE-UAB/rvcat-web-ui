@@ -63,7 +63,9 @@ export function checkLessonFile(lesson, known = {}) {
 
   // the texts: in the three languages (a lesson that uses them), and the live values {{name}}
   const trilingual = JSON.stringify(lesson).includes('"es":')
-  const texts = (value, where) => {
+  const names = [...programs, ...processors].filter(Boolean)
+  const nameRe = new RegExp(`(?<![\\w./-])(?:${names.map(n => n.replace(/[.*+?^${}()|[\]\\-]/g, '\\$&')).join('|')})(?![\\w-])`, 'g')
+  const texts = (value, where, shown = false) => {
     if (typeof value === 'string') {
       for (const [, name] of value.matchAll(/\{\{\s*([\w.+-]+)\s*(?:\|\s*\d+\s*)?\}\}/g)) {
         const head = name.split('.')[0]
@@ -78,9 +80,13 @@ export function checkLessonFile(lesson, known = {}) {
         const entry = tutorial.glossary?.[key]
         if (!entry?.term || !entry?.def) errors.push(`${where}: the term "${key}" is not in "glossary" of the tutorial (with "term" and "def")`)
       }
+      // the names of programs and processors go marked, with their own fonts (App.vue): <span class="prog">Base</span>, <span class="cpu">B1</span>
+      const bare = shown && names.length && !/\.sourceNote$/.test(where)
+        ? [...new Set(value.replace(/<span class="(?:prog|cpu)">[^<]*<\/span>/g, ' ').replace(/<[^>]*>/g, ' ').match(nameRe) ?? [])] : []
+      if (bare.length) warnings.push(`${where}: names not marked: ${bare.join(', ')} (<span class="prog">program</span>, <span class="cpu">processor</span>)`)
     } else if (isText(value)) {
       if (trilingual) for (const l of LANGS) if (!(l in value)) warnings.push(`${where}: no text in "${l}"`)
-      for (const l of LANGS) if (l in value) texts(value[l], where)
+      for (const l of LANGS) if (l in value) texts(value[l], where, true)
     } else if (Array.isArray(value)) value.forEach(v => texts(v, where))
     else if (value && typeof value === 'object') for (const [k, v] of Object.entries(value)) texts(v, `${where}.${k}`)
   }

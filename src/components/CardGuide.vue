@@ -31,10 +31,13 @@
   // contents and the buttons of the slots. The same box and the same dark layer for all the lesson.
   // The panels under the dark layer get no events: the elements to click are covered by buttons. In the
   // record of the student, the click on the target itself has its name (data-track): the replay repeats it.
-  import { ref, computed, inject, onMounted, onUnmounted, nextTick, watch } from 'vue'
+  import { ref, computed, inject, onMounted, onUnmounted, onUpdated, nextTick, watch } from 'vue'
   import { t } from '@/i18n'
   import { unionRect, clipRect, placeBox } from '@/cardGuide'
   import { canvasRects } from '@/guideTargets'
+  import { firstTermsOnly } from '@/glossaryLinks'
+  import { textScale } from '@/textScale'
+  import { undoSmaller } from '@/cardFit'
 
   const props = defineProps({
     stops: { type: Array, required: true },
@@ -62,6 +65,7 @@
   const picked = ref(null)       // { index, right }
   const started = ref(!!props.title)   // the first hole closes in from the whole window (style "guide": it is dark before)
   const boxEl = ref(null), rootEl = ref(null)
+  onUpdated(() => firstTermsOnly(boxEl.value))   // (each term of the glossary underlined once in a box)
   const boxPlace = ref({ left: 0, top: 0, side: 'right' })
 
   const visible = (selector) => {
@@ -330,8 +334,8 @@
     if (stop.value.walk) upTo(last ? steps.value.length - 1 : 0)
     else if (stepping.value) beforeWalk()
     for (const s of targets.value) {          // the whole target in view: its end, and then its start
-      const els = visible(s)
-      for (const el of [els.at(-1), els[0]]) el?.scrollIntoView({ block: 'nearest' })
+      const els = visible(s)                  // (at once: a smooth scroll would stop at the second one)
+      for (const el of [els.at(-1), els[0]]) el?.scrollIntoView({ block: 'nearest', behavior: 'instant' })
     }
     measure()
     await nextTick()
@@ -462,7 +466,7 @@
       <span class="guide-ripple"></span>
       <svg viewBox="0 0 32 32" width="46" height="46"><path d="M5 2 L5 26 L11 20 L15 29 L19 27 L15 18 L23 18 Z" fill="#fff" stroke="#1a1a1a" stroke-width="2" stroke-linejoin="round"/></svg>
     </div>
-    <div class="guide-box" id="guide-box" ref="boxEl" :class="{ wide: stop.wide, thinking: waitState }" tabindex="-1" :style="{ left: `${boxPlace.left}px`, top: `${boxPlace.top}px` }">
+    <div class="guide-box" id="guide-box" ref="boxEl" :class="{ wide: stop.wide, thinking: waitState }" tabindex="-1" :style="{ left: `${boxPlace.left}px`, top: `${boxPlace.top}px`, '--guide-print': undoSmaller(textScale) }">
       <div v-if="title" class="guide-title" v-html="title"></div>
       <div v-if="intro && k === 0 && !onCard" class="guide-intro" v-html="intro"></div>
       <div class="guide-text" id="guide-text" v-html="rt(stop.text)"></div>
@@ -537,6 +541,8 @@
   .guide-reply.wrong { background: #fdecea; color: #8e1b1b; }
   .guide-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; min-height: 2.2em; }
   .guide-count { flex: 1 1 auto; color: #666; font-size: 0.9rem; }
+  /* (with the text of the page smaller than normal, A−, the box keeps the normal print: cardFit.undoSmaller) */
+  .guide-box > * { zoom: var(--guide-print, 1); }
   /* the choices and the buttons of a card (they come in the slots) */
   .guide-box :deep(.guide-choices) { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 16px 0 8px; }
   .guide-box :deep(.guide-choice) {
