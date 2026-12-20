@@ -73,6 +73,11 @@ export function checkLessonFile(lesson, known = {}) {
         if (head === 'choice' && !ids.get(name.split('.')[1])?.choices?.length)
           errors.push(`${where}: {{${name}}} names a card without choices`)
       }
+      // (the terms of the glossary: GlossaryPopover.vue)
+      for (const [, key] of value.matchAll(/data-term="([^"]*)"/g)) {
+        const entry = tutorial.glossary?.[key]
+        if (!entry?.term || !entry?.def) errors.push(`${where}: the term "${key}" is not in "glossary" of the tutorial (with "term" and "def")`)
+      }
     } else if (isText(value)) {
       if (trilingual) for (const l of LANGS) if (!(l in value)) warnings.push(`${where}: no text in "${l}"`)
       for (const l of LANGS) if (l in value) texts(value[l], where)

@@ -62,6 +62,9 @@ export function guideErrors(guide, name = 'guide') {
     if (s.walk && (s.pick || s.click || s.press)) errors.push(w + '"walk" goes on step by step: without "pick", "click" or "press"')
     if (s.walk && !(Array.isArray(s.walk) && s.walk.length && s.walk.every(p => Array.isArray(p) && p.length === 3 && p.every(Number.isInteger) && p[2] >= p[1])))
       errors.push(w + '"walk" needs a list of [row, first cycle, last cycle] of the timeline, e.g. [[2, 7, 13]]')
+    if (s.wait && (s.pick || s.click || s.press || s.walk)) errors.push(w + '"wait" is a question to think about: without "pick", "click", "press" or "walk"')
+    if (s.wait?.press && !(Array.isArray(s.wait.press) && s.wait.press.length)) errors.push(w + '"wait.press" needs a list of actions, e.g. ["runSimulation"]')
+    if (s.hide && !(Array.isArray(s.hide) && s.hide.every(h => typeof h === 'string'))) errors.push(w + '"hide" needs a list of selectors')
     if (s.place && !['bottom-right', 'bottom-left-of'].includes(s.place)) errors.push(w + '"place" can only be "bottom-right" or "bottom-left-of"')
     if (s.pin && typeof s.targets?.[0] !== 'object') errors.push(w + '"pin" needs a cell of a canvas as its first target, e.g. { "timeline": { "cell": [2, 6] } }')
     if (!s.pick) return

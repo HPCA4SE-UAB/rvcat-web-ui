@@ -43,7 +43,8 @@ before the question that lets the student find it.
 | Information | Where | Why there |
 |---|---|---|
 | What the loop computes (C code) | `loop`, first stop | Without it, "4 cycles" is the time of nothing |
-| 4 cycles per operation | `loop`, after the simulation | It is the result on the screen, and the question of the lesson |
+| Problem size N | `loop`, first stop | The time grows with N; the cycles per operation do not |
+| 4 cycles per operation | `loop`, after the simulation, hidden 3 s | It is the result on the screen, and the question of the lesson; the student thinks about it first |
 | "A real processor also takes 4" | `loop`, after the measure | One sentence: the simulator can be trusted. Before the measure it told the result |
 | T0 + T1·N, Θ(N), seconds | optional `compiler-more` | Nothing in the lesson uses them, and the student knows O(N) |
 | 7 instructions; which line gives which | `compiler` | The next question and the paradox (1.4) count them. The total, 7,002, is not used: removed |
@@ -61,8 +62,12 @@ Objective: the student can reject, with their own measures, "fewer instructions,
 ### 1.1 The time of a loop is a number (`loop`; optional: `compiler-more`)
 - **Before**: reads C; thinks of time in seconds, or as O(N).
 - **To learn**: the constant of O(N) can be measured: cycles per algorithmic operation.
-- **How**: an animation shows the loop, simulates it with 500 elements and points at the result (2,008
-  cycles); the student predicts with one click the cycles for 1,000.
+- **How**: an animation in 4 stops. It shows the loop and the **problem size**, N = 500, and simulates it.
+  The third stop points at the result (2,008 cycles) and at the N algorithmic operations, and asks how
+  many cycles an operation takes, with that value hidden; it appears after 3 s. The fourth asks the
+  cycles for N = 1,000; after 3 s the cursor presses Run Simulation. No answer is given in either one;
+  a key or a click shortens the 3 s. The card has no options: it closes with "4.0 cycles per operation
+  describe the loop's performance, whatever the problem size N".
 - **Awareness**: the simulation gives 4,008, and the same 4 cycles per operation.
 
 ### 1.2 The processor executes instructions, not C (`compiler`, `q-control`; optional: `isa-more`, `isa-what`, `asm-x86`, `asm-arm`, `asm-riscv`)

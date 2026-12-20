@@ -18,6 +18,12 @@
   //    appears when the cursor gets to cycle 12. When something new appears (a text of the box, or a value of the
   //    panel Program state of the Timeline), the walk stops a moment (HOLD) with it highlighted: the key goes on after
   //    it (a key held down must be pressed again).
+  // "wait": { "ms": 3000, "press": [actions] }: a question to think about, without an answer to give: the text with
+  //    data-wait and the button appear after ms (or at once, with any key or click); then the cursor presses the
+  //    first target ("press", optional), and the elements of "hide" appear.
+  // "ask": true: the text ends with a question to think about: the button is Next, not Understood.
+  // "hide": [selectors]: elements of the panels that are not seen while the stop is shown (with "wait": until it ends),
+  //    e.g. a result that the student must think about first.
   // "actions" of a stop run when it is shown. While they play the accesses of the Cache panel
   // (cacheTrace:play), the button is Skip: the student can go on at any moment.
   // A card with "style": "guide" is shown here too, after its stops: its own stop (phase "card"), with the
@@ -213,7 +219,29 @@
   async function pause(ms) {
     for (const end = performance.now() + ms; performance.now() < end && !hurry && !closed;) await new Promise(r => setTimeout(r, 40))
   }
-  async function pressTarget(actions) {
+  // "wait" and "hide" ('waiting': the time to think; 'pressing': the cursor goes to press the target)
+  const waitState = ref(null)
+  let waitTimer = null, hidden = []
+  function hideAll(selectors) {
+    unhide()
+    hidden = (selectors ?? []).flatMap(s => [...document.querySelectorAll(s)])
+    for (const e of hidden) e.style.visibility = 'hidden'
+  }
+  function unhide() { for (const e of hidden) e.style.visibility = ''; hidden = [] }
+  async function endWait() {
+    if (waitState.value !== 'waiting') { if (waitState.value === 'pressing') hurry = true; return }
+    clearTimeout(waitTimer)
+    const now = visit
+    const press = stop.value.wait?.press
+    if (press?.length) { waitState.value = 'pressing'; await pressTarget(press, false) }
+    if (closed || now !== visit) return
+    waitState.value = null
+    unhide()
+    await nextTick()
+    measure()
+    focusNext()
+  }
+  async function pressTarget(actions, advance = true) {
     const now = visit, current = () => !closed && now === visit
     hurry = false
     const at = () => centre(visible(targets.value[0])[0])
@@ -231,7 +259,7 @@
     if (!current()) return
     busy = true
     try { await props.run(actions) } finally { busy = false; cursor.value = null; menu.value = null }
-    if (!current()) return
+    if (!current() || !advance) return
     if (k.value + 1 < list.value.length) show(k.value + 1)
     else emit('done')
   }
@@ -287,6 +315,11 @@
     placed = false
     clearTimeout(seqTimer)
     seqAt.value = -1
+    clearTimeout(waitTimer)
+    // (coming back: the wait has been done, and nothing is hidden)
+    waitState.value = stops[n].wait && !last ? 'waiting' : null
+    if (stops[n].hide && !(stops[n].wait && last)) hideAll(stops[n].hide)
+    else unhide()
     list.value = stops
     k.value = n
     picked.value = null
@@ -310,10 +343,12 @@
       if (last) seqTo(seqGroups.value.length - 1)
       else seqTimer = setTimeout(() => seqTo(0), SEQ_MS)
     }
+    if (waitState.value === 'waiting') { boxEl.value?.focus({ preventScroll: true }); waitTimer = setTimeout(endWait, stop.value.wait.ms ?? 3000) }
   }
   watch(() => props.phase, () => show(props.from))
   function next() {
     if (waiting.value) return
+    if (waitState.value) return endWait()
     if (stop.value.press) { hurry = true; return }
     if (busy) return
     if (holding.value) return
@@ -354,6 +389,8 @@
     if (/^F\d+$/.test(e.key)) return
     // (the bar of the lesson, the header and their dialogs, e.g. a comment for the teacher, keep their keys)
     if (document.activeElement?.closest('#lesson-bar, header, .lesson-overlay') || document.querySelector('.lesson-overlay')) return
+    // (the time to think: any key ends it)
+    if (waitState.value && !['Shift', 'Tab'].includes(e.key)) { e.preventDefault(); e.stopPropagation(); if (!e.repeat) endWait(); return }
     const inside = rootEl.value.contains(document.activeElement)
     // (a walk: Enter or Space go on, and Shift+Enter or ← go back, wherever the focus is. A key held down goes
     // at a pace that can be followed, and it stops at the end of the stop, whose text must be read)
@@ -386,13 +423,13 @@
     opening = setTimeout(() => { started.value = true }, 80)
     await show(props.from)
   })
-  onUnmounted(() => { clearTimeout(holdTimer); clearTimeout(seqTimer); closed = true; pointAt(null); window.removeEventListener('keydown', keys, true); window.removeEventListener('keyup', keysUp, true); clearInterval(timer); clearTimeout(opening) })
+  onUnmounted(() => { clearTimeout(holdTimer); clearTimeout(seqTimer); clearTimeout(waitTimer); unhide(); closed = true; pointAt(null); window.removeEventListener('keydown', keys, true); window.removeEventListener('keyup', keysUp, true); clearInterval(timer); clearTimeout(opening) })
   watch([k, list], ([n]) => { if (!onCard.value) emit('event', { stop: n }) }, { immediate: true })
 </script>
 
 <template>
   <div class="tutorial-guide" id="tutorial-guide" ref="rootEl" role="dialog" aria-modal="true" aria-labelledby="guide-text"
-       :style="{ top: `${size.top}px` }">
+       :style="{ top: `${size.top}px` }" @pointerdown="waitState && endWait()">
     <svg class="guide-dark" :width="size.w" :height="size.h">
       <defs>
         <mask id="guide-mask" maskUnits="userSpaceOnUse" x="0" y="0" :width="size.w" :height="size.h">
@@ -423,7 +460,7 @@
       <span class="guide-ripple"></span>
       <svg viewBox="0 0 32 32" width="46" height="46"><path d="M5 2 L5 26 L11 20 L15 29 L19 27 L15 18 L23 18 Z" fill="#fff" stroke="#1a1a1a" stroke-width="2" stroke-linejoin="round"/></svg>
     </div>
-    <div class="guide-box" id="guide-box" ref="boxEl" :class="{ wide: stop.wide }" tabindex="-1" :style="{ left: `${boxPlace.left}px`, top: `${boxPlace.top}px` }">
+    <div class="guide-box" id="guide-box" ref="boxEl" :class="{ wide: stop.wide, thinking: waitState }" tabindex="-1" :style="{ left: `${boxPlace.left}px`, top: `${boxPlace.top}px` }">
       <div v-if="title" class="guide-title" v-html="title"></div>
       <div v-if="intro && k === 0 && !onCard" class="guide-intro" v-html="intro"></div>
       <div class="guide-text" id="guide-text" v-html="rt(stop.text)"></div>
@@ -438,7 +475,7 @@
         <button v-if="back || (stepping && !onCard && (k > 0 || at > 0))" class="guide-back" :id="onCard ? 'tutorial-previous' : 'guide-previous'" :data-track="onCard ? 'tutorial-previous' : 'guide-previous'" @click="previous">{{ t('Previous') }}</button>
         <span class="guide-count">{{ total > 1 && (!onCard || phase === 'card') ? `${onCard ? total : k + 1} / ${total}` : '' }}</span>
         <slot v-if="onCard" name="buttons"></slot>
-        <button v-else-if="!waiting" class="guide-next" id="guide-next" data-track="guide-next" :disabled="holding && stepping" @click="next">{{ playing || stop.press || sequencing ? t('Skip') + ' ⏭' : stepping ? t('Next') + ' ⏎' : stop.next ? t('Continue') + ' ▶' : t('Understood') }}</button>
+        <button v-else-if="!waiting" v-show="!waitState" class="guide-next" id="guide-next" data-track="guide-next" :disabled="holding && stepping" @click="next">{{ playing || stop.press || sequencing ? t('Skip') + ' ⏭' : stepping ? t('Next') + ' ⏎' : stop.ask ? t('Next') + ' ▶' : stop.next ? t('Continue') + ' ▶' : t('Understood') }}</button>
       </div>
     </div>
   </div>
@@ -452,6 +489,7 @@
   .guide-mark { fill: none; stroke: #ff9800; stroke-width: 2.5; stroke-dasharray: 6 3; }
   .guide-link { fill: none; stroke: #ff9800; stroke-width: 4; }
   .guide-arrow { stroke-width: 3; }
+  .guide-box.thinking :deep([data-wait]) { visibility: hidden; }
   .guide-cursor { position: fixed; z-index: 2; pointer-events: none; transition: left 0.85s ease, top 0.85s ease; }
   .guide-cursor svg { display: block; position: relative; transform-origin: 5px 2px; transition: transform 0.12s; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.5)); margin: -2px 0 0 -7px; }
   .guide-cursor.down svg { transform: scale(0.8); }

@@ -436,6 +436,20 @@
       "ca": "Dependències i execució fora d'ordre"
     },
     "flowVersion": 2,
+    "glossary": {
+      "cpe": {
+        "term": {
+          "en": "Computer performance engineering",
+          "es": "Ingeniería del rendimiento de los computadores (Computer Performance Engineering)",
+          "ca": "Enginyeria del rendiment dels computadors (Computer Performance Engineering)"
+        },
+        "def": {
+          "en": "the engineering discipline focused on designing, measuring, modelling and optimizing the performance of computer systems, from microarchitectures and code to distributed clusters, under real constraints (latency, throughput, energy and cost).",
+          "es": "la disciplina de ingeniería enfocada en diseñar, medir, modelar y optimizar el rendimiento de sistemas informáticos, desde microarquitecturas y código hasta clústeres distribuidos, bajo restricciones reales (latencia, throughput, energía y coste).",
+          "ca": "la disciplina d'enginyeria centrada a dissenyar, mesurar, modelar i optimitzar el rendiment de sistemes informàtics, des de microarquitectures i codi fins a clústers distribuïts, sota restriccions reals (latència, throughput, energia i cost)."
+        }
+      }
+    },
     "steps": [
       {
         "id": "welcome",
@@ -512,23 +526,23 @@
           "ca": "Lliçó 0A: qui espera qui?"
         },
         "description": {
-          "en": "<p><b>RVCAT explains why a loop takes the time it takes.</b> Here, three programs do exactly the same work, the sum of two vectors, and one of them takes half the time. Why?</p><p>Do the <b>five parts</b> in order: at the end of each one you come back here. The <b>In depth</b> cards are optional.</p>",
-          "es": "<p><b>RVCAT explica por qué un bucle tarda el tiempo que tarda.</b> Aquí, tres programas hacen exactamente el mismo trabajo, la suma de dos vectores, y uno de ellos tarda la mitad. ¿Por qué?</p><p>Haz las <b>cinco partes</b> en orden: al final de cada una vuelves aquí. Las tarjetas <b>En profundidad</b> son opcionales.</p>",
-          "ca": "<p><b>RVCAT explica per què un bucle triga el temps que triga.</b> Aquí, tres programes fan exactament la mateixa feina, la suma de dos vectors, i un d'ells triga la meitat. Per què?</p><p>Fes les <b>cinc parts</b> en ordre: al final de cadascuna tornes aquí. Les targetes <b>En profunditat</b> són opcionals.</p>"
+          "en": "<p><b>RVCAT explains why a loop takes the time it takes.</b> Here, three programs do exactly the same work, the sum of two vectors, and one of them takes half the time. Why?</p><p>Learn the basics of <u data-term=\"cpe\">computer performance engineering</u>, and how to use RVCAT, by doing the next <b>five parts</b> in order.</p>",
+          "es": "<p><b>RVCAT explica por qué un bucle tarda el tiempo que tarda.</b> Aquí, tres programas hacen exactamente el mismo trabajo, la suma de dos vectores, y uno de ellos tarda la mitad. ¿Por qué?</p><p>Aprende los fundamentos de la <u data-term=\"cpe\">ingeniería del rendimiento de los computadores</u>, y a usar RVCAT, haciendo las <b>cinco partes</b> siguientes en orden.</p>",
+          "ca": "<p><b>RVCAT explica per què un bucle triga el temps que triga.</b> Aquí, tres programes fan exactament la mateixa feina, la suma de dos vectors, i un d'ells triga la meitat. Per què?</p><p>Aprèn els fonaments de l'<u data-term=\"cpe\">enginyeria del rendiment dels computadors</u>, i a fer servir RVCAT, fent les <b>cinc parts</b> següents en ordre.</p>"
         }
       },
       {
         "id": "loop",
         "type": "step",
         "title": {
-          "en": "Measuring a loop",
-          "es": "Medir un bucle",
-          "ca": "Mesurar un bucle"
+          "en": "Measuring the performance of a loop",
+          "es": "Medir el rendimiento de un bucle",
+          "ca": "Mesurar el rendiment d'un bucle"
         },
         "description": {
-          "en": "<p>With <b>N = 500</b>, the loop took <b>2,008 cycles</b>.</p><p><b>How many will it take with N = 1,000?</b></p>",
-          "es": "<p>Con <b>N = 500</b>, el bucle ha tardado <b>2.008 ciclos</b>.</p><p><b>¿Cuántos tardará con N = 1.000?</b></p>",
-          "ca": "<p>Amb <b>N = 500</b>, el bucle ha trigat <b>2.008 cicles</b>.</p><p><b>Quants en trigarà amb N = 1.000?</b></p>"
+          "en": "<p><b>4.0 cycles per operation</b> describe the loop's performance, whatever the problem size N.</p><p>A real processor (Intel Core i5-12400) also takes 4.</p><p><b>Why 4?</b> That is the question of this lesson.</p>",
+          "es": "<p><b>4,0 ciclos por operación</b> describen el rendimiento del bucle, sea cual sea el tamaño del problema N.</p><p>Un procesador real (Intel Core i5-12400) también tarda 4.</p><p><b>¿Por qué 4?</b> Esa es la pregunta de esta lección.</p>",
+          "ca": "<p><b>4,0 cicles per operació</b> descriuen el rendiment del bucle, sigui quina sigui la mida del problema N.</p><p>Un processador real (Intel Core i5-12400) també triga 4.</p><p><b>Per què 4?</b> Aquesta és la pregunta d'aquesta lliçó.</p>"
         },
         "anchor": "#right-panel",
         "position": "inside-top-left",
@@ -554,14 +568,14 @@
               "targets": [
                 "#program-source-code"
               ],
-              "text": {
-                "en": "<p>This loop adds all the elements of two vectors, <b>V</b> and <b>W</b>.</p><p>How long does it take? Let us measure it with <b>N = 500 elements</b>.</p>",
-                "es": "<p>Este bucle suma todos los elementos de dos vectores, <b>V</b> y <b>W</b>.</p><p>¿Cuánto tarda? Vamos a medirlo con <b>N = 500 elementos</b>.</p>",
-                "ca": "<p>Aquest bucle suma tots els elements de dos vectors, <b>V</b> i <b>W</b>.</p><p>Quant triga? Mesurem-ho amb <b>N = 500 elements</b>.</p>"
-              },
               "mark": [
                 "#program-source .ps-line:nth-child(4), #program-source .ps-line:nth-child(5), #program-source .ps-line:nth-child(6)"
-              ]
+              ],
+              "text": {
+                "en": "<p>This loop adds all the elements of two vectors, <b>V</b> and <b>W</b>.</p><p>Let us measure its time with a <b>problem size</b> of N = 500 elements.</p>",
+                "es": "<p>Este bucle suma todos los elementos de dos vectores, <b>V</b> y <b>W</b>.</p><p>Vamos a medir su tiempo con un <b>tamaño del problema</b> de N = 500 elementos.</p>",
+                "ca": "<p>Aquest bucle suma tots els elements de dos vectors, <b>V</b> i <b>W</b>.</p><p>Mesurarem el seu temps amb una <b>mida del problema</b> de N = 500 elements.</p>"
+              }
             },
             {
               "targets": [
@@ -571,82 +585,53 @@
                 "runSimulation"
               ],
               "text": {
-                "en": "<p>We simulate the loop.</p>",
-                "es": "<p>Simulamos el bucle.</p>",
-                "ca": "<p>Simulem el bucle.</p>"
+                "en": "<p>We simulate the execution of the loop.</p>",
+                "es": "<p>Simulamos la ejecución del bucle.</p>",
+                "ca": "<p>Simulem l'execució del bucle.</p>"
               }
             },
             {
               "targets": [
-                "#cycles-per-alg-op-item",
+                "#cycles-item",
                 "#operations-item",
-                "#cycles-item"
+                "#cycles-per-alg-op-item"
+              ],
+              "hide": [
+                "#cycles-per-alg-op-output"
               ],
               "text": {
-                "en": "<p><b>{{cycles}} clock cycles</b> for N = 500: <b>4 cycles for each element</b>.</p><p>The work that the loop repeats N times, here adding V[i] and W[i], is an <b><span style=\"color:#c62828\">algorithmic operation</span></b>. We will compare programs by their <b>cycles per operation</b>.</p>",
-                "es": "<p><b>{{cycles}} ciclos de reloj</b> para N = 500: <b>4 ciclos para cada elemento</b>.</p><p>El trabajo que el bucle repite N veces, aquí sumar V[i] y W[i], es una <b><span style=\"color:#c62828\">operación algorítmica</span></b>. Compararemos los programas por sus <b>ciclos por operación</b>.</p>",
-                "ca": "<p><b>{{cycles}} cicles de rellotge</b> per a N = 500: <b>4 cicles per a cada element</b>.</p><p>La feina que el bucle repeteix N vegades, aquí sumar V[i] i W[i], és una <b><span style=\"color:#c62828\">operació algorítmica</span></b>. Compararem els programes pels seus <b>cicles per operació</b>.</p>"
+                "en": "<p><b>{{cycles}} clock cycles</b> for N = 500.</p><p>The loop performs N <b><span style=\"color:#c62828\">algorithmic operations</span></b>, here adding V[i] and W[i] to sum.</p><p>Why count algorithmic operations?</p><p>How many clock cycles does an algorithmic operation take, on average?</p><p data-wait><b>{{cyclesPerAlgOp|1}} clock cycles.</b></p>",
+                "es": "<p><b>{{cycles}} ciclos de reloj</b> para N = 500.</p><p>El bucle hace N <b><span style=\"color:#c62828\">operaciones algorítmicas</span></b>: aquí, sumar V[i] y W[i] a sum.</p><p>¿Por qué contar operaciones algorítmicas?</p><p>¿Cuántos ciclos de reloj tarda una operación algorítmica, de media?</p><p data-wait><b>{{cyclesPerAlgOp|1}} ciclos de reloj.</b></p>",
+                "ca": "<p><b>{{cycles}} cicles de rellotge</b> per a N = 500.</p><p>El bucle fa N <b><span style=\"color:#c62828\">operacions algorísmiques</span></b>: aquí, sumar V[i] i W[i] a sum.</p><p>Per què comptar operacions algorísmiques?</p><p>Quants cicles de rellotge triga una operació algorísmica, de mitjana?</p><p data-wait><b>{{cyclesPerAlgOp|1}} cicles de rellotge.</b></p>"
+              },
+              "ask": true,
+              "wait": {
+                "ms": 3000
+              }
+            },
+            {
+              "actions": [
+                "setN:1000"
+              ],
+              "targets": [
+                "#run-simulation-button",
+                "#program-iterations",
+                "#cycles-item",
+                "#cycles-per-alg-op-item"
+              ],
+              "wait": {
+                "ms": 3000,
+                "press": [
+                  "runSimulation"
+                ]
+              },
+              "text": {
+                "en": "<p>How many clock cycles will the loop take to perform N = 1,000 operations?</p><div data-wait><p><b>{{cycles}} cycles</b>. Twice the work, twice the time, and the same {{cyclesPerAlgOp|1}} cycles per operation.</p><p>The <b><span style=\"color:#1565c0;font-family:monospace;font-size:1.05em\">Cycles/Alg Oper</span></b> metric is independent of the problem size.</p></div>",
+                "es": "<p>¿Cuántos ciclos de reloj tardará el bucle en hacer N = 1.000 operaciones?</p><div data-wait><p><b>{{cycles}} ciclos</b>. El doble de trabajo, el doble de tiempo, y los mismos {{cyclesPerAlgOp|1}} ciclos por operación.</p><p>La métrica <b><span style=\"color:#1565c0;font-family:monospace;font-size:1.05em\">Cycles/Alg Oper</span></b> no depende del tamaño del problema.</p></div>",
+                "ca": "<p>Quants cicles de rellotge trigarà el bucle a fer N = 1.000 operacions?</p><div data-wait><p><b>{{cycles}} cicles</b>. El doble de feina, el doble de temps, i els mateixos {{cyclesPerAlgOp|1}} cicles per operació.</p><p>La mètrica <b><span style=\"color:#1565c0;font-family:monospace;font-size:1.05em\">Cycles/Alg Oper</span></b> no depèn de la mida del problema.</p></div>"
               }
             }
-          ],
-          "end": [
-            "runSimulation"
           ]
-        },
-        "choices": [
-          {
-            "label": {
-              "en": "About 2,000 cycles",
-              "es": "Unos 2.000 ciclos",
-              "ca": "Uns 2.000 cicles"
-            },
-            "actions": [
-              "setN:1000",
-              "runSimulation"
-            ],
-            "reply": {
-              "en": "✗ Surprise!",
-              "es": "✗ ¡Sorpresa!",
-              "ca": "✗ Sorpresa!"
-            }
-          },
-          {
-            "label": {
-              "en": "About 4,000 cycles",
-              "es": "Unos 4.000 ciclos",
-              "ca": "Uns 4.000 cicles"
-            },
-            "actions": [
-              "setN:1000",
-              "runSimulation"
-            ],
-            "reply": {
-              "en": "✓ Right!",
-              "es": "✓ ¡Bien visto!",
-              "ca": "✓ Ben vist!"
-            }
-          },
-          {
-            "label": {
-              "en": "About 8,000 cycles",
-              "es": "Unos 8.000 ciclos",
-              "ca": "Uns 8.000 cicles"
-            },
-            "actions": [
-              "setN:1000",
-              "runSimulation"
-            ],
-            "reply": {
-              "en": "✗ Surprise!",
-              "es": "✗ ¡Sorpresa!",
-              "ca": "✗ Sorpresa!"
-            }
-          }
-        ],
-        "doneDescription": {
-          "en": "<p><b>{{cycles}} cycles</b>: twice the work, twice the time, and the same <b>{{cyclesPerAlgOp|1}} cycles per operation</b>. That number describes the loop, whatever N is.</p><p>A real processor (Intel Core i5-12400) also takes 4. <b>Why 4?</b> That is the question of this lesson.</p>",
-          "es": "<p><b>{{cycles}} ciclos</b>: el doble de trabajo, el doble de tiempo, y los mismos <b>{{cyclesPerAlgOp|1}} ciclos por operación</b>. Ese número describe el bucle, sea cual sea N.</p><p>Un procesador real (Intel Core i5-12400) también tarda 4. <b>¿Por qué 4?</b> Esa es la pregunta de esta lección.</p>",
-          "ca": "<p><b>{{cycles}} cicles</b>: el doble de feina, el doble de temps, i els mateixos <b>{{cyclesPerAlgOp|1}} cicles per operació</b>. Aquest número descriu el bucle, sigui quina sigui N.</p><p>Un processador real (Intel Core i5-12400) també en triga 4. <b>Per què 4?</b> Aquesta és la pregunta d'aquesta lliçó.</p>"
         },
         "next": [
           "compiler",
@@ -678,9 +663,9 @@
         "position": "inside-top-left",
         "wWidth": 840,
         "description": {
-          "en": "<p><b><span style=\"color:#c62828\">Time</span></b>: the time of the loop is <b>T<sub>0</sub> + T<sub>1</sub>·N</b>.</p><p><b><span style=\"color:#c62828\">Cycles</span></b>: the processor works at the rate of a clock: a cycle usually lasts from 0.2 to 1 ns (5 to 1 GHz).<br>We measure the time in cycles: <b>seconds = cycles / frequency</b>.</p><p><b><span style=\"color:#c62828\">Complexity</span></b>: linear algorithmic complexity, <b>Θ(N)</b>.</p><p>The constant T<sub>1</sub>, here 4 cycles, depends on the processor; the complexity does not.</p><p>Measured on an Intel Core i5-12400 at 4.38 GHz (N = 5,000):<br>20,020 cycles (4.57 microseconds), or 4 cycles per iteration.</p>",
-          "es": "<p><b><span style=\"color:#c62828\">Tiempo</span></b>: el tiempo del bucle es <b>T<sub>0</sub> + T<sub>1</sub>·N</b>.</p><p><b><span style=\"color:#c62828\">Ciclos</span></b>: el procesador trabaja al ritmo de un reloj: un ciclo suele durar de 0,2 a 1 ns (de 5 a 1 GHz).<br>Medimos el tiempo en ciclos: <b>segundos = ciclos / frecuencia</b>.</p><p><b><span style=\"color:#c62828\">Complejidad</span></b>: complejidad algorítmica lineal, <b>Θ(N)</b>.</p><p>La constante T<sub>1</sub>, aquí 4 ciclos, depende del procesador; la complejidad, no.</p><p>Medido en un Intel Core i5-12400 a 4,38 GHz (N = 5.000):<br>20.020 ciclos (4,57 microsegundos), o 4 ciclos por iteración.</p>",
-          "ca": "<p><b><span style=\"color:#c62828\">Temps</span></b>: el temps del bucle és <b>T<sub>0</sub> + T<sub>1</sub>·N</b>.</p><p><b><span style=\"color:#c62828\">Cicles</span></b>: el processador treballa al ritme d'un rellotge: un cicle sol durar de 0,2 a 1 ns (de 5 a 1 GHz).<br>Mesurem el temps en cicles: <b>segons = cicles / freqüència</b>.</p><p><b><span style=\"color:#c62828\">Complexitat</span></b>: complexitat algorísmica lineal, <b>Θ(N)</b>.</p><p>La constant T<sub>1</sub>, aquí 4 cicles, depèn del processador; la complexitat, no.</p><p>Mesurat en un Intel Core i5-12400 a 4,38 GHz (N = 5.000):<br>20.020 cicles (4,57 microsegons), o 4 cicles per iteració.</p>"
+          "en": "<p><b><span style=\"color:#c62828\">Time</span></b>: the time of the loop is <b>T<sub>0</sub> + T<sub>1</sub>·N</b>.</p><p><b><span style=\"color:#c62828\">Cycles</span></b>: the processor works at the rate of a clock: a cycle usually lasts from 0.2 to 1 ns (5 to 1 GHz).<br>We measure the time in (clock) cycles: <b>seconds = cycles / frequency</b>.</p><p><b><span style=\"color:#c62828\">Complexity</span></b>: linear algorithmic complexity, <b>Θ(N)</b>.</p><p>The constant T<sub>1</sub>, here 4 cycles, depends on the processor; the complexity does not.</p><p>Measured on an Intel Core i5-12400 at 4.38 GHz (N = 5,000):<br>20,020 cycles (4.57 microseconds), or 4 cycles per iteration.</p>",
+          "es": "<p><b><span style=\"color:#c62828\">Tiempo</span></b>: el tiempo del bucle es <b>T<sub>0</sub> + T<sub>1</sub>·N</b>.</p><p><b><span style=\"color:#c62828\">Ciclos</span></b>: el procesador trabaja al ritmo de un reloj: un ciclo suele durar de 0,2 a 1 ns (de 5 a 1 GHz).<br>Medimos el tiempo en ciclos (de reloj): <b>segundos = ciclos / frecuencia</b>.</p><p><b><span style=\"color:#c62828\">Complejidad</span></b>: complejidad algorítmica lineal, <b>Θ(N)</b>.</p><p>La constante T<sub>1</sub>, aquí 4 ciclos, depende del procesador; la complejidad, no.</p><p>Medido en un Intel Core i5-12400 a 4,38 GHz (N = 5.000):<br>20.020 ciclos (4,57 microsegundos), o 4 ciclos por iteración.</p>",
+          "ca": "<p><b><span style=\"color:#c62828\">Temps</span></b>: el temps del bucle és <b>T<sub>0</sub> + T<sub>1</sub>·N</b>.</p><p><b><span style=\"color:#c62828\">Cicles</span></b>: el processador treballa al ritme d'un rellotge: un cicle sol durar de 0,2 a 1 ns (de 5 a 1 GHz).<br>Mesurem el temps en cicles (de rellotge): <b>segons = cicles / freqüència</b>.</p><p><b><span style=\"color:#c62828\">Complexitat</span></b>: complexitat algorísmica lineal, <b>Θ(N)</b>.</p><p>La constant T<sub>1</sub>, aquí 4 cicles, depèn del processador; la complexitat, no.</p><p>Mesurat en un Intel Core i5-12400 a 4,38 GHz (N = 5.000):<br>20.020 cicles (4,57 microsegons), o 4 cicles per iteració.</p>"
         },
         "next": [
           "compiler"

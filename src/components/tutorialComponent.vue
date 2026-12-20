@@ -12,6 +12,8 @@
         <button class="demo-stop" id="tutorial-demo-stop" @click="stopDemo">⏹ {{ t('Stop the animation') }}</button>
       </template>
     </Teleport>
+    <!-- The terms of the glossary of the lesson: a click shows their definition -->
+    <GlossaryPopover v-if="currentTutorial?.glossary" :glossary="currentTutorial.glossary" />
     <!-- The guide of the card ("guide"): what to look at in the simulator, stop by stop -->
     <Teleport to="body">
       <!-- (style "guide": also the card itself, and the simulator stays dark while the cards change it) -->
@@ -477,6 +479,7 @@ import {
 import { textScale } from '@/textScale'
 import { MAX_CARD_WIDTH, canvasObstacles, cardOptions, chooseFit, coveredArea, moveFrom, setCardSize } from '@/cardFit'
 import CardGuide                                                                from './CardGuide.vue'
+import GlossaryPopover                                                          from './GlossaryPopover.vue'
 import SelfConclusions                                                          from './SelfConclusions.vue'
 import { renderTutorialText, tutorialNumber }                                    from '@/tutorialValues'
 import { t, localized }                                                          from '@/i18n'
