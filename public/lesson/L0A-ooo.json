@@ -3787,7 +3787,7 @@
           }
         },
         "position": "right",
-        "wWidth": 460,
+        "wWidth": 440,
         "actions": [
           "revertProcessor",
           "sidePanel:hide",
@@ -3804,7 +3804,8 @@
         ],
         "solvedActions": [
           "timeline:spans=2-9/0,3-11/1,10-11/+"
-        ]
+        ],
+        "wTop": 1
       },
       {
         "id": "q-back",
