@@ -2838,8 +2838,8 @@ const endTutorial = async (fullReset = false) => {
 
 const completeTutorial = async () => {
   if (currentStep.value.validation && !await validateCurrentStep()) return
-  // the tutorial of a lesson: finishing it is finishing the lesson, which asks for confirmation
-  // (exiting stops the tutorial; staying keeps its last card)
+  // the tutorial of a lesson: finishing it is finishing the lesson (LessonPanel asks for confirmation
+  // only with a record not downloaded; exiting stops the tutorial, staying keeps its last card)
   if (simState.lesson && simState.lesson.tutorial === currentTutorial.value?.id) {
     simState.lessonExitAsk = Date.now()
     return

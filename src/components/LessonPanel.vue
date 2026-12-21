@@ -307,8 +307,13 @@
 
 // ---- Exit: confirmation, then everything returns to its state before the lesson ----
   const askExit = ref(false)
-  // the last card of the lesson's tutorial was finished: exit the lesson (after the confirmation)
-  watch(() => simState.lessonExitAsk, (nonce) => { if (nonce && simState.lesson) askExit.value = true })
+  // the last card of the lesson's tutorial was finished: exit the lesson, with no question (it asks only
+  // if there is a record of the use of the lesson not downloaded: the student decides there)
+  watch(() => simState.lessonExitAsk, (nonce) => {
+    if (!nonce || !simState.lesson) return
+    if (lessonLog.active && !logDownloaded.value) askExit.value = true
+    else exitLesson()
+  })
   const showAnalysis = ref(false)        // (author mode) the analysis of the records of the students
   const showLog = ref(false)
   // Comments of the student for the teacher (only with the record of the lesson): about the use of the

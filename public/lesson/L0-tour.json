@@ -605,15 +605,17 @@
                     "stops": [
                         {
                             "targets": [
-                                "#program-source-code"
+                                "#program-source-code",
+                                "#programs-list",
+                                "#program-iterations"
                             ],
                             "mark": [
                                 "#program-source .ps-line:nth-child(4), #program-source .ps-line:nth-child(5), #program-source .ps-line:nth-child(6)"
                             ],
                             "text": {
-                                "en": "<p>The program, in <b>C</b>: it adds all the elements of <b>V</b> and <b>W</b>.</p><p>Look at its <b>loop</b>: we will measure how long it takes.</p>",
-                                "es": "<p>El programa, en <b>C</b>: suma todos los elementos de <b>V</b> y <b>W</b>.</p><p>Fíjate en el <b>bucle</b>: mediremos cuánto tarda.</p>",
-                                "ca": "<p>El programa, en <b>C</b>: suma tots els elements de <b>V</b> i <b>W</b>.</p><p>Fixa't en el <b>bucle</b>: mesurarem quant triga.</p>"
+                                "en": "<p>The program <span class=\"prog\">Base</span>, in <b>C</b>: it adds the N = 1,000 elements of <b>V</b> and <b>W</b>.</p><p>Look at its <b>loop</b>: we will measure how long it takes.</p>",
+                                "es": "<p>El programa <span class=\"prog\">Base</span>, en <b>C</b>: suma los N = 1.000 elementos de <b>V</b> y <b>W</b>.</p><p>Fíjate en el <b>bucle</b>: mediremos cuánto tarda.</p>",
+                                "ca": "<p>El programa <span class=\"prog\">Base</span>, en <b>C</b>: suma els N = 1.000 elements de <b>V</b> i <b>W</b>.</p><p>Fixa't en el <b>bucle</b>: mesurarem quant triga.</p>"
                             }
                         },
                         {
@@ -691,7 +693,8 @@
                         },
                         {
                             "targets": [
-                                "#run-simulation-button"
+                                "#run-simulation-button",
+                                "#program-iterations"
                             ],
                             "click": true,
                             "text": {
@@ -728,14 +731,14 @@
                 "type": "step",
                 "style": "guide",
                 "title": {
-                    "en": "2. The version V1",
-                    "es": "2. La versión V1",
-                    "ca": "2. La versió V1"
+                    "en": "2. Version <span class=\"prog\">V1</span>",
+                    "es": "2. La versión <span class=\"prog\">V1</span>",
+                    "ca": "2. La versió <span class=\"prog\">V1</span>"
                 },
                 "description": {
-                    "en": "<p><b>V1</b> does the same sums in another order: first V[i] + W[i], and then it adds the result to sum.</p><p>The V1 loop also has <b>7 instructions</b>.</p><p><b>How long will it take, compared with Base?</b></p>",
-                    "es": "<p><b>V1</b> hace las mismas sumas en otro orden: primero V[i] + W[i], y después añade el resultado a sum.</p><p>El bucle de V1 también tiene <b>7 instrucciones</b>.</p><p><b>¿Cuánto tardará, comparado con Base?</b></p>",
-                    "ca": "<p><b>V1</b> fa les mateixes sumes en un altre ordre: primer V[i] + W[i], i després afegeix el resultat a sum.</p><p>El bucle de V1 també té <b>7 instruccions</b>.</p><p><b>Quant trigarà, comparat amb Base?</b></p>"
+                    "en": "<p><b><span class=\"prog\">V1</span></b> does the same sums in another order: first V[i] + W[i], and then it adds the result to sum.</p><p>The <span class=\"prog\">V1</span> loop also has <b>7 instructions</b>.</p><p><b>How long will it take, compared with <span class=\"prog\">Base</span>?</b></p>",
+                    "es": "<p><b><span class=\"prog\">V1</span></b> hace las mismas sumas en otro orden: primero V[i] + W[i], y después añade el resultado a sum.</p><p>El bucle de <span class=\"prog\">V1</span> también tiene <b>7 instrucciones</b>.</p><p><b>¿Cuánto tardará, comparado con <span class=\"prog\">Base</span>?</b></p>",
+                    "ca": "<p><b><span class=\"prog\">V1</span></b> fa les mateixes sumes en un altre ordre: primer V[i] + W[i], i després afegeix el resultat a sum.</p><p>El bucle de <span class=\"prog\">V1</span> també té <b>7 instruccions</b>.</p><p><b>Quant trigarà, comparat amb <span class=\"prog\">Base</span>?</b></p>"
                 },
                 "actions": [
                     "selectProcessor:L0-CPU",
@@ -792,9 +795,9 @@
                     }
                 ],
                 "doneDescription": {
-                    "en": "<p><b>Half the time of Base.</b> Why? 🤔</p>",
-                    "es": "<p><b>La mitad que Base.</b> ¿Por qué? 🤔</p>",
-                    "ca": "<p><b>La meitat que Base.</b> Per què? 🤔</p>"
+                    "en": "<p><b>Half the time of <span class=\"prog\">Base</span>.</b> Why? 🤔</p>",
+                    "es": "<p><b>La mitad que <span class=\"prog\">Base</span>.</b> ¿Por qué? 🤔</p>",
+                    "ca": "<p><b>La meitat que <span class=\"prog\">Base</span>.</b> Per què? 🤔</p>"
                 },
                 "next": [
                     "v2"
@@ -816,16 +819,17 @@
                             ],
                             "next": true,
                             "text": {
-                                "en": "<p><b>V1: {{cyclesPerAlgOp|0}} cycles per iteration</b>, half of Base.</p><p>The same instructions, in another order… Why? 🤔</p>",
-                                "es": "<p><b>V1: {{cyclesPerAlgOp|0}} ciclos por iteración</b>, la mitad que Base.</p><p>Las mismas instrucciones, en otro orden… ¿Por qué? 🤔</p>",
-                                "ca": "<p><b>V1: {{cyclesPerAlgOp|0}} cicles per iteració</b>, la meitat que Base.</p><p>Les mateixes instruccions, en un altre ordre… Per què? 🤔</p>"
+                                "en": "<p><b><span class=\"prog\">V1</span>: {{cyclesPerAlgOp|0}} cycles per iteration</b>, half of <span class=\"prog\">Base</span>.</p><p>The same instructions, in another order… Why? 🤔</p>",
+                                "es": "<p><b><span class=\"prog\">V1</span>: {{cyclesPerAlgOp|0}} ciclos por iteración</b>, la mitad que <span class=\"prog\">Base</span>.</p><p>Las mismas instrucciones, en otro orden… ¿Por qué? 🤔</p>",
+                                "ca": "<p><b><span class=\"prog\">V1</span>: {{cyclesPerAlgOp|0}} cicles per iteració</b>, la meitat que <span class=\"prog\">Base</span>.</p><p>Les mateixes instruccions, en un altre ordre… Per què? 🤔</p>"
                             }
                         }
                     ]
                 },
                 "targets": [
                     "#program-source .ps-line:nth-child(5)",
-                    "tr[data-instr=\"2\"], tr[data-instr=\"3\"], tr[data-instr=\"4\"], tr[data-instr=\"5\"]"
+                    "tr[data-instr=\"2\"], tr[data-instr=\"3\"], tr[data-instr=\"4\"], tr[data-instr=\"5\"]",
+                    "#programs-list"
                 ],
                 "link": true
             },
@@ -834,14 +838,14 @@
                 "type": "step",
                 "style": "guide",
                 "title": {
-                    "en": "3. The version V2",
-                    "es": "3. La versión V2",
-                    "ca": "3. La versió V2"
+                    "en": "3. Version <span class=\"prog\">V2</span>",
+                    "es": "3. La versión <span class=\"prog\">V2</span>",
+                    "ca": "3. La versió <span class=\"prog\">V2</span>"
                 },
                 "description": {
-                    "en": "<p>But the 3 instructions that control the loop are not repeated.</p><p>For 2 elements: <b>11 instructions</b> instead of 14, 20% fewer.</p><p><b>And the time, compared with Base?</b></p>",
-                    "es": "<p>Pero las 3 instrucciones que controlan el bucle no se repiten.</p><p>Para 2 elementos: <b>11 instrucciones</b> en vez de 14, un 20% menos.</p><p><b>¿Y el tiempo, comparado con Base?</b></p>",
-                    "ca": "<p>Però les 3 instruccions que controlen el bucle no es repeteixen.</p><p>Per a 2 elements: <b>11 instruccions</b> en comptes de 14, un 20% menys.</p><p><b>I el temps, comparat amb Base?</b></p>"
+                    "en": "<p>But the 3 instructions that control the loop are not repeated.</p><p>For 2 elements: <b>11 instructions</b> instead of 14, 20% fewer.</p><p><b>And the time, compared with <span class=\"prog\">Base</span>?</b></p>",
+                    "es": "<p>Pero las 3 instrucciones que controlan el bucle no se repiten.</p><p>Para 2 elementos: <b>11 instrucciones</b> en vez de 14, un 20% menos.</p><p><b>¿Y el tiempo, comparado con <span class=\"prog\">Base</span>?</b></p>",
+                    "ca": "<p>Però les 3 instruccions que controlen el bucle no es repeteixen.</p><p>Per a 2 elements: <b>11 instruccions</b> en comptes de 14, un 20% menys.</p><p><b>I el temps, comparat amb <span class=\"prog\">Base</span>?</b></p>"
                 },
                 "actions": [
                     "selectProcessor:L0-CPU",
@@ -898,9 +902,9 @@
                     }
                 ],
                 "doneDescription": {
-                    "en": "<p><b>The same as Base.</b> Fewer instructions… and no faster.</p>",
-                    "es": "<p><b>Igual que Base.</b> Menos instrucciones… y no va más rápido.</p>",
-                    "ca": "<p><b>Igual que Base.</b> Menys instruccions… i no va més ràpid.</p>"
+                    "en": "<p><b>The same as <span class=\"prog\">Base</span>.</b> Fewer instructions… and no faster.</p>",
+                    "es": "<p><b>Igual que <span class=\"prog\">Base</span>.</b> Menos instrucciones… y no va más rápido.</p>",
+                    "ca": "<p><b>Igual que <span class=\"prog\">Base</span>.</b> Menys instruccions… i no va més ràpid.</p>"
                 },
                 "next": [
                     "inside"
@@ -917,13 +921,14 @@
                         {
                             "targets": [
                                 "#program-source .ps-line:nth-child(4), #program-source .ps-line:nth-child(5), #program-source .ps-line:nth-child(6)",
-                                "tr[data-instr=\"2\"], tr[data-instr=\"3\"], tr[data-instr=\"4\"], tr[data-instr=\"5\"], tr[data-instr=\"6\"], tr[data-instr=\"7\"], tr[data-instr=\"8\"], tr[data-instr=\"9\"]"
+                                "tr[data-instr=\"2\"], tr[data-instr=\"3\"], tr[data-instr=\"4\"], tr[data-instr=\"5\"], tr[data-instr=\"6\"], tr[data-instr=\"7\"], tr[data-instr=\"8\"], tr[data-instr=\"9\"]",
+                                "#programs-list"
                             ],
                             "link": true,
                             "text": {
-                                "en": "<p><b>V2</b> deals with <b>2 elements</b> of V and W in each iteration: twice the loads and the sums.</p>",
-                                "es": "<p><b>V2</b> trata <b>2 elementos</b> de V y W en cada iteración: el doble de lecturas y de sumas.</p>",
-                                "ca": "<p><b>V2</b> tracta <b>2 elements</b> de V i W a cada iteració: el doble de lectures i de sumes.</p>"
+                                "en": "<p><b><span class=\"prog\">V2</span></b> deals with <b>2 elements</b> of V and W in each iteration: twice the loads and the sums.</p>",
+                                "es": "<p><b><span class=\"prog\">V2</span></b> trata <b>2 elementos</b> de V y W en cada iteración: el doble de lecturas y de sumas.</p>",
+                                "ca": "<p><b><span class=\"prog\">V2</span></b> tracta <b>2 elements</b> de V i W a cada iteració: el doble de lectures i de sumes.</p>"
                             }
                         }
                     ]
@@ -938,9 +943,9 @@
                             ],
                             "next": true,
                             "text": {
-                                "en": "<p>Half the iterations (500), but each one takes twice as long: 8 cycles.</p><p><b>V2: {{cycles}} cycles, the same as Base.</b> Fewer instructions… and no faster.</p>",
-                                "es": "<p>La mitad de iteraciones (500), pero cada una tarda el doble: 8 ciclos.</p><p><b>V2: {{cycles}} ciclos, igual que Base.</b> Menos instrucciones… y no va más rápido.</p>",
-                                "ca": "<p>La meitat d'iteracions (500), però cada una triga el doble: 8 cicles.</p><p><b>V2: {{cycles}} cicles, igual que Base.</b> Menys instruccions… i no va més ràpid.</p>"
+                                "en": "<p>Half the iterations (500), but each one takes twice as long: 8 cycles.</p><p><b><span class=\"prog\">V2</span>: {{cycles}} cycles, the same as <span class=\"prog\">Base</span>.</b> Fewer instructions… and no faster.</p>",
+                                "es": "<p>La mitad de iteraciones (500), pero cada una tarda el doble: 8 ciclos.</p><p><b><span class=\"prog\">V2</span>: {{cycles}} ciclos, igual que <span class=\"prog\">Base</span>.</b> Menos instrucciones… y no va más rápido.</p>",
+                                "ca": "<p>La meitat d'iteracions (500), però cada una triga el doble: 8 cicles.</p><p><b><span class=\"prog\">V2</span>: {{cycles}} cicles, igual que <span class=\"prog\">Base</span>.</b> Menys instruccions… i no va més ràpid.</p>"
                             }
                         }
                     ]
@@ -954,9 +959,9 @@
                 "type": "step",
                 "style": "guide",
                 "title": {
-                    "en": "Inside the processor: Base",
-                    "es": "Dentro del procesador: Base",
-                    "ca": "Dins del processador: Base"
+                    "en": "Inside the processor: <span class=\"prog\">Base</span>",
+                    "es": "Dentro del procesador: <span class=\"prog\">Base</span>",
+                    "ca": "Dins del processador: <span class=\"prog\">Base</span>"
                 },
                 "description": {
                     "en": "<p>Each row is an instruction, each column a cycle: many instructions at a time.</p><p>The <b style=\"color:#c62828\">red E</b> make a staircase: each addition waits for the previous one. That chain sets the pace.</p>",
@@ -1083,12 +1088,14 @@
                             ],
                             "targets": [
                                 "#ct-map .ct-array-name, #ct-map .ct-row",
-                                "#ct-sofar, #ct-cache .ct-cache-table"
+                                "#ct-sofar, #ct-cache .ct-cache-table",
+                                ".ct-head .ct-title",
+                                ".ct-head .ct-model"
                             ],
                             "text": {
-                                "en": "<p>Another program: a matrix A (8×8) by a vector X. A is stored in memory <b>by rows</b>. At the right, the <b>cache</b>: only 4 blocks of 8 elements.</p><p>A <b style=\"color:#c62828\">miss</b> brings a whole block: the next 7 elements of A <b style=\"color:#2e7d32\">hit</b>.</p>",
-                                "es": "<p>Otro programa: una matriz A (8×8) por un vector X. A está guardada en memoria <b>por filas</b>. A la derecha, la <b>cache</b>: solo 4 bloques de 8 elementos.</p><p>Un <b style=\"color:#c62828\">fallo</b> trae un bloque entero: los 7 elementos siguientes de A <b style=\"color:#2e7d32\">aciertan</b>.</p>",
-                                "ca": "<p>Un altre programa: una matriu A (8×8) per un vector X. A està desada a la memòria <b>per files</b>. A la dreta, la <b>cache</b>: només 4 blocs de 8 elements.</p><p>Una <b style=\"color:#c62828\">fallada</b> porta un bloc sencer: els 7 elements següents d'A <b style=\"color:#2e7d32\">encerten</b>.</p>"
+                                "en": "<p>Another program, <span class=\"prog\">MV-rows</span>: a matrix A (8×8) by a vector X. A is stored in memory <b>by rows</b>. At the right, the <b>cache</b>: only 4 blocks of 8 elements.</p><p>A <b style=\"color:#c62828\">miss</b> brings a whole block: the next 7 elements of A <b style=\"color:#2e7d32\">hit</b>.</p>",
+                                "es": "<p>Otro programa, <span class=\"prog\">MV-rows</span>: una matriz A (8×8) por un vector X. A está guardada en memoria <b>por filas</b>. A la derecha, la <b>cache</b>: solo 4 bloques de 8 elementos.</p><p>Un <b style=\"color:#c62828\">fallo</b> trae un bloque entero: los 7 elementos siguientes de A <b style=\"color:#2e7d32\">aciertan</b>.</p>",
+                                "ca": "<p>Un altre programa, <span class=\"prog\">MV-rows</span>: una matriu A (8×8) per un vector X. A està desada a la memòria <b>per files</b>. A la dreta, la <b>cache</b>: només 4 blocs de 8 elements.</p><p>Una <b style=\"color:#c62828\">fallada</b> porta un bloc sencer: els 7 elements següents d'A <b style=\"color:#2e7d32\">encerten</b>.</p>"
                             },
                             "wide": true
                         },
@@ -1127,9 +1134,9 @@
                     "ca": "5. La mateixa matriu, per columnes"
                 },
                 "description": {
-                    "en": "<p>Same instructions, same computation: only the order of the data in memory changes.</p><p><b>The time?</b></p>",
-                    "es": "<p>Mismas instrucciones, mismo cálculo: solo cambia el orden de los datos en memoria.</p><p><b>¿El tiempo?</b></p>",
-                    "ca": "<p>Mateixes instruccions, mateix càlcul: només canvia l'ordre de les dades a la memòria.</p><p><b>El temps?</b></p>"
+                    "en": "<p>Another program, <span class=\"prog\">MV-cols</span>. Same instructions, same computation: only the order of the data in memory changes.</p><p><b>The time?</b></p>",
+                    "es": "<p>Otro programa, <span class=\"prog\">MV-cols</span>. Mismas instrucciones, mismo cálculo: solo cambia el orden de los datos en memoria.</p><p><b>¿El tiempo?</b></p>",
+                    "ca": "<p>Un altre programa, <span class=\"prog\">MV-cols</span>. Mateixes instruccions, mateix càlcul: només canvia l'ordre de les dades a la memòria.</p><p><b>El temps?</b></p>"
                 },
                 "actions": [
                     "selectProcessor:GC-small",
@@ -1219,7 +1226,8 @@
                             ],
                             "targets": [
                                 "#ct-map .ct-array-name, #ct-map .ct-row",
-                                "#ct-sofar, #ct-cache .ct-cache-table"
+                                "#ct-sofar, #ct-cache .ct-cache-table",
+                                ".ct-head .ct-title"
                             ],
                             "text": {
                                 "en": "<p><b>{{cycles}} cycles: 40% more.</b> By columns, each access to A jumps to <b>another block</b>.</p><p>Only 4 blocks fit: when the loop comes back to a block, it is gone, and it <b style=\"color:#c62828\">misses</b> again.</p>",
@@ -1249,7 +1257,8 @@
                 },
                 "targets": [
                     "#ct-map .ct-array-name, #ct-map .ct-row",
-                    "#ct-sofar, #ct-cache .ct-cache-table"
+                    "#ct-sofar, #ct-cache .ct-cache-table",
+                    ".ct-head .ct-title"
                 ],
                 "wide": true
             },
@@ -1458,9 +1467,9 @@
                     "ca": "El que has vist… i on ho entendràs"
                 },
                 "description": {
-                    "en": "<p><span class=\"prog\">V1</span> twice as fast, <span class=\"prog\">V2</span> not: you will understand it in <b>Lesson 1</b>, <i>Explaining Performance: a simple case</i>.</p><p>Rows or columns, and many other questions: in lessons that will come later.</p><p>Start Lesson 1 in the menu <b>📘 Lessons</b>.</p>",
-                    "es": "<p><span class=\"prog\">V1</span> el doble de rápido, <span class=\"prog\">V2</span> no: lo entenderás en la <b>Lección 1</b>, <i>Explicar el rendimiento: un caso sencillo</i>.</p><p>Filas o columnas, y muchas otras preguntas: en lecciones que llegarán más adelante.</p><p>Empieza la Lección 1 en el menú <b>📘 Lecciones</b>.</p>",
-                    "ca": "<p><span class=\"prog\">V1</span> el doble de ràpid, <span class=\"prog\">V2</span> no: ho entendràs a la <b>Lliçó 1</b>, <i>Explicar el rendiment: un cas senzill</i>.</p><p>Files o columnes, i moltes altres preguntes: en lliçons que arribaran més endavant.</p><p>Comença la Lliçó 1 al menú <b>📘 Lliçons</b>.</p>"
+                    "en": "<p><span class=\"prog\">V1</span> twice as fast, <span class=\"prog\">V2</span> not: you will understand it in <b>Lesson 1</b>, <i>Explaining Performance: a simple case</i>.</p><p>Rows or columns, and many other questions: in lessons that will come later.</p><p>Click <b>Finish</b>, and start Lesson 1 in the menu <b>📘 Lessons</b>.</p>",
+                    "es": "<p><span class=\"prog\">V1</span> el doble de rápido, <span class=\"prog\">V2</span> no: lo entenderás en la <b>Lección 1</b>, <i>Explicar el rendimiento: un caso sencillo</i>.</p><p>Filas o columnas, y muchas otras preguntas: en lecciones que llegarán más adelante.</p><p>Pulsa <b>Terminar</b> y empieza la Lección 1 en el menú <b>📘 Lecciones</b>.</p>",
+                    "ca": "<p><span class=\"prog\">V1</span> el doble de ràpid, <span class=\"prog\">V2</span> no: ho entendràs a la <b>Lliçó 1</b>, <i>Explicar el rendiment: un cas senzill</i>.</p><p>Files o columnes, i moltes altres preguntes: en lliçons que arribaran més endavant.</p><p>Fes clic a <b>Acaba</b> i comença la Lliçó 1 al menú <b>📘 Lliçons</b>.</p>"
                 },
                 "actions": [
                     "selectProcessor:L0-CPU",
