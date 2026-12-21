@@ -4,7 +4,7 @@ The method and the meaning of the four questions: `.claude/skills/rvcat-lessons/
 Describes version 22 of `public/lesson/L0-intro.json`. The gaps are proposals, not done yet.
 
 **Prerequisites**: to read a short loop in C; what a memory, a register and a clock cycle are. Nothing
-about out-of-order execution. L0-tour (6 minutes) is optional: whoever did it has seen that V1 takes
+about out-of-order execution. L0-tour (3 minutes) is optional: whoever did it has seen that V1 takes
 half the time of Base, without knowing why.
 
 **Question of the whole lesson**: why does this loop take 4 cycles per iteration, and not more or less?

@@ -1,9 +1,9 @@
 {
     "lesson": "L0-tour",
     "title": {
-        "en": "A first look: RVCAT in 6 minutes",
-        "es": "Un primer vistazo: RVCAT en 6 minutos",
-        "ca": "Un primer cop d'ull: RVCAT en 6 minuts"
+        "en": "A first look: RVCAT in 3 minutes",
+        "es": "Un primer vistazo: RVCAT en 3 minutos",
+        "ca": "Un primer cop d'ull: RVCAT en 3 minuts"
     },
     "description": {
         "en": "<p>Five quick experiments: you predict with one click, the simulator answers. The questions that the lessons answer.</p>",
@@ -515,9 +515,9 @@
     "tutorial": {
         "id": "L0-tour",
         "name": {
-            "en": "RVCAT in 6 minutes",
-            "es": "RVCAT en 6 minutos",
-            "ca": "RVCAT en 6 minuts"
+            "en": "RVCAT in 3 minutes",
+            "es": "RVCAT en 3 minutos",
+            "ca": "RVCAT en 3 minuts"
         },
         "description": {
             "en": "A first look",
@@ -531,9 +531,9 @@
                 "type": "step",
                 "style": "guide",
                 "title": {
-                    "en": "RVCAT in 6 minutes",
-                    "es": "RVCAT en 6 minutos",
-                    "ca": "RVCAT en 6 minuts"
+                    "en": "RVCAT in 3 minutes",
+                    "es": "RVCAT en 3 minutos",
+                    "ca": "RVCAT en 3 minuts"
                 },
                 "description": {
                     "en": "<p>The same computation can take <b>twice the time</b>… or half.</p><p>5 experiments: you predict with one click, the simulator answers.</p>",
