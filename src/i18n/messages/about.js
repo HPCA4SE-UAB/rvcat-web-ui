@@ -1,9 +1,9 @@
 // About window (identifiers): { en, es, ca } HTML texts
 export default {
   'about.intro': {
-    en: '<strong>RVCAT</strong> (Code Analysis Tool) is an <strong>educational simulation tool</strong> that demonstrates how processor architecture impacts the <em>execution performance</em> of program loops.',
-    es: '<strong>RVCAT</strong> (Code Analysis Tool) es una <strong>herramienta educativa de simulación</strong> que muestra cómo la arquitectura del procesador afecta al <em>rendimiento</em> de los bucles de un programa.',
-    ca: '<strong>RVCAT</strong> (Code Analysis Tool) és una <strong>eina educativa de simulació</strong> que mostra com l\'arquitectura del processador afecta el <em>rendiment</em> dels bucles d\'un programa.',
+    en: '<strong>RVCAT</strong> (<strong>R</strong>ead, <strong>V</strong>isualize, <strong>C</strong>ompare, <strong>A</strong>nalyze, <strong>T</strong>une) is an <strong>educational simulation tool</strong> that demonstrates how processor architecture impacts the <em>execution performance</em> of program loops.',
+    es: '<strong>RVCAT</strong> (<strong>R</strong>ead, <strong>V</strong>isualize, <strong>C</strong>ompare, <strong>A</strong>nalyze, <strong>T</strong>une: leer, visualizar, comparar, analizar, mejorar) es una <strong>herramienta educativa de simulación</strong> que muestra cómo la arquitectura del procesador afecta al <em>rendimiento</em> de los bucles de un programa.',
+    ca: '<strong>RVCAT</strong> (<strong>R</strong>ead, <strong>V</strong>isualize, <strong>C</strong>ompare, <strong>A</strong>nalyze, <strong>T</strong>une: llegir, visualitzar, comparar, analitzar, millorar) és una <strong>eina educativa de simulació</strong> que mostra com l\'arquitectura del processador afecta el <em>rendiment</em> dels bucles d\'un programa.',
   },
   'about.authors': {
     en: 'RVCAT has been developed on the <em>Computer Architecture and Operating Systems</em> (CAOS) Department of the <em>Universitat Autònoma de Barcelona</em> (UAB) by Saul Adserias, Quim Aguado, Bern Vich, Aleix Jorda and Juan C. Moure.',

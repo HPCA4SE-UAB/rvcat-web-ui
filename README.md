@@ -1,6 +1,7 @@
 # RVCAT-WEB
 
-Web interface of RVCAT, an educational tool to analyze the performance of small
+Web interface of RVCAT (**R**ead, **V**isualize, **C**ompare, **A**nalyze,
+**T**une), an educational tool to analyze the performance of small
 loops on a configurable out-of-order processor (dispatch/retire width, ROB,
 execution ports, latencies and a data cache). It shows the dependence graph and
 performance bounds, simulation results and a cycle-by-cycle execution timeline
