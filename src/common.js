@@ -3,7 +3,7 @@ import { hasLabels, defaultOperations, flowErrors } from './controlFlow.js'
 import { t } from '@/i18n'
 import { sourceFieldErrors } from '@/programSource'
 
-export const RVCAT_VERSION = '1.19';
+export const RVCAT_VERSION = '1.20';
 
 export const instructionTypes = ['INT', 'VINT', 'MEM', 'VMEM', 'FLOAT', 'VFLOAT','BRANCH'];
 export const MAX_LOGICAL_ELEMENT_COUNT = 5000;
