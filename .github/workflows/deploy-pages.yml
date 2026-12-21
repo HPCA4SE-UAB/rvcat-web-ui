@@ -40,8 +40,9 @@ jobs:
         run: npx eslint .
       - name: Unit tests
         run: npx vitest run
+      # the students' site has only their lessons, and no records (src/distribution.js)
       - name: Build
-        run: npm run build
+        run: npm run ${{ github.repository_owner == 'HPCA4SE-UAB' && 'build:students' || 'build' }}
       - name: Upload artifact
         if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3

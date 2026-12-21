@@ -6,9 +6,9 @@
         "ca": "Un primer cop d'ull: RVCAT en 6 minuts"
     },
     "description": {
-        "en": "<p>Seven quick experiments: you predict with one click, the simulator answers. The questions that the lessons answer.</p>",
-        "es": "<p>Siete experimentos rápidos: tú predices con un clic, el simulador responde. Las preguntas que responden las lecciones.</p>",
-        "ca": "<p>Set experiments ràpids: tu predius amb un clic, el simulador respon. Les preguntes que responen les lliçons.</p>"
+        "en": "<p>Five quick experiments: you predict with one click, the simulator answers. The questions that the lessons answer.</p>",
+        "es": "<p>Cinco experimentos rápidos: tú predices con un clic, el simulador responde. Las preguntas que responden las lecciones.</p>",
+        "ca": "<p>Cinc experiments ràpids: tu predius amb un clic, el simulador respon. Les preguntes que responen les lliçons.</p>"
     },
     "version": 6,
     "intro": true,
@@ -536,9 +536,9 @@
                     "ca": "RVCAT en 6 minuts"
                 },
                 "description": {
-                    "en": "<p>The same computation can take <b>twice the time</b>… or half.</p><p>7 experiments: you predict with one click, the simulator answers.</p>",
-                    "es": "<p>El mismo cálculo puede tardar <b>el doble</b>… o la mitad.</p><p>7 experimentos: tú predices con un clic, el simulador responde.</p>",
-                    "ca": "<p>El mateix càlcul pot trigar <b>el doble</b>… o la meitat.</p><p>7 experiments: tu predius amb un clic, el simulador respon.</p>"
+                    "en": "<p>The same computation can take <b>twice the time</b>… or half.</p><p>5 experiments: you predict with one click, the simulator answers.</p>",
+                    "es": "<p>El mismo cálculo puede tardar <b>el doble</b>… o la mitad.</p><p>5 experimentos: tú predices con un clic, el simulador responde.</p>",
+                    "ca": "<p>El mateix càlcul pot trigar <b>el doble</b>… o la meitat.</p><p>5 experiments: tu predius amb un clic, el simulador respon.</p>"
                 },
                 "actions": [
                     "selectProcessor:L0-CPU",
@@ -1200,7 +1200,7 @@
                     "ca": "<p><b>Un 40% més.</b> Cada accés salta a un altre bloc, i a la cache només n'hi caben 4.</p>"
                 },
                 "next": [
-                    "search"
+                    "map"
                 ],
                 "nextLabels": [
                     {
@@ -1458,9 +1458,9 @@
                     "ca": "El que has vist… i on ho entendràs"
                 },
                 "description": {
-                    "en": "<ul><li>V1 twice as fast, V2 not: <b>Lesson 0</b></li><li>Rows or columns: <b>Lesson 1</b></li><li>4 times faster with SIMD: <b>Lesson 2</b></li><li>PREFETCH: <b>Lesson 3</b></li></ul><p>Start with Lesson 0, in the menu <b>📘 Lessons</b>.</p>",
-                    "es": "<ul><li>V1 el doble de rápido, V2 no: <b>Lección 0</b></li><li>Filas o columnas: <b>Lección 1</b></li><li>4 veces más rápido con SIMD: <b>Lección 2</b></li><li>PREFETCH: <b>Lección 3</b></li></ul><p>Empieza por la Lección 0, en el menú <b>📘 Lecciones</b>.</p>",
-                    "ca": "<ul><li>V1 el doble de ràpid, V2 no: <b>Lliçó 0</b></li><li>Files o columnes: <b>Lliçó 1</b></li><li>4 vegades més ràpid amb SIMD: <b>Lliçó 2</b></li><li>PREFETCH: <b>Lliçó 3</b></li></ul><p>Comença per la Lliçó 0, al menú <b>📘 Lliçons</b>.</p>"
+                    "en": "<p><span class=\"prog\">V1</span> twice as fast, <span class=\"prog\">V2</span> not: you will understand it in <b>Lesson 1</b>, <i>Explaining Performance: a simple case</i>.</p><p>Rows or columns, and many other questions: in lessons that will come later.</p><p>Start Lesson 1 in the menu <b>📘 Lessons</b>.</p>",
+                    "es": "<p><span class=\"prog\">V1</span> el doble de rápido, <span class=\"prog\">V2</span> no: lo entenderás en la <b>Lección 1</b>, <i>Explicar el rendimiento: un caso sencillo</i>.</p><p>Filas o columnas, y muchas otras preguntas: en lecciones que llegarán más adelante.</p><p>Empieza la Lección 1 en el menú <b>📘 Lecciones</b>.</p>",
+                    "ca": "<p><span class=\"prog\">V1</span> el doble de ràpid, <span class=\"prog\">V2</span> no: ho entendràs a la <b>Lliçó 1</b>, <i>Explicar el rendiment: un cas senzill</i>.</p><p>Files o columnes, i moltes altres preguntes: en lliçons que arribaran més endavant.</p><p>Comença la Lliçó 1 al menú <b>📘 Lliçons</b>.</p>"
                 },
                 "actions": [
                     "selectProcessor:L0-CPU",

@@ -1,9 +1,9 @@
 {
   "lesson": "L0A-ooo",
   "title": {
-    "en": "Lesson 0A: who waits for whom?",
-    "es": "Lección 0A: ¿quién espera a quién?",
-    "ca": "Lliçó 0A: qui espera qui?"
+    "en": "Lesson 1. Explaining Performance: a simple case",
+    "es": "Lección 1. Explicar el rendimiento: un caso sencillo",
+    "ca": "Lliçó 1. Explicar el rendiment: un cas senzill"
   },
   "description": {
     "en": "<p>Why do three loops that do the same work take different times? Out-of-order execution and the <b>dependences between instructions</b>, on a processor with resources to spare.</p><p>Five short parts, about 40 minutes in all; optional cards go deeper. At the end you will predict the time of a new loop without simulating it.</p>",
@@ -426,9 +426,9 @@
   "tutorial": {
     "id": "L0A-ooo-tutorial",
     "name": {
-      "en": "Lesson 0A: who waits for whom?",
-      "es": "Lección 0A: ¿quién espera a quién?",
-      "ca": "Lliçó 0A: qui espera qui?"
+      "en": "Lesson 1. Explaining Performance: a simple case",
+      "es": "Lección 1. Explicar el rendimiento: un caso sencillo",
+      "ca": "Lliçó 1. Explicar el rendiment: un cas senzill"
     },
     "description": {
       "en": "Dependences and out-of-order execution",
@@ -968,9 +968,9 @@
           }
         },
         "title": {
-          "en": "Lesson 0A: who waits for whom?",
-          "es": "Lección 0A: ¿quién espera a quién?",
-          "ca": "Lliçó 0A: qui espera qui?"
+          "en": "Lesson 1. Explaining Performance: a simple case",
+          "es": "Lección 1. Explicar el rendimiento: un caso sencillo",
+          "ca": "Lliçó 1. Explicar el rendiment: un cas senzill"
         },
         "description": {
           "en": "<p><b>RVCAT explains why a loop takes the time it takes.</b> Here, three programs do exactly the same work, the sum of two vectors, and one of them takes half the time. Why?</p><p>Learn the basics of <u data-term=\"cpe\">computer performance engineering</u>, and how to use RVCAT, by doing the next <b>five parts</b> in order.</p>",
@@ -5309,9 +5309,9 @@
           "ca": "El que ja saps fer"
         },
         "description": {
-          "en": "<ul><li><b>Say when an instruction starts, and who it waits for.</b> You computed it for <span class=\"prog\">V1</span> before seeing its timeline: cycles {{answer.by-hand.0}}, {{answer.by-hand.1}} and {{answer.by-hand.2}}.</li><li><b>Find the chain that sets the time of a loop</b>, and tell what is worth improving: a faster addition halves the time of <span class=\"prog\">Base</span>; loads 5 times slower do not change it.</li><li><b>Predict the time of a loop from its dependences.</b> For <span class=\"prog\">V3</span>, new for you, you said {{answerCheck.v3-predict.0}}; the simulator, 1.01.</li></ul><p>All with resources to spare. <b>Lesson 0B</b>: what happens when there is not room for all of them?</p>",
-          "es": "<ul><li><b>Decir cuándo empieza una instrucción, y a quién espera.</b> Lo calculaste para <span class=\"prog\">V1</span> antes de ver su timeline: ciclos {{answer.by-hand.0}}, {{answer.by-hand.1}} y {{answer.by-hand.2}}.</li><li><b>Encontrar la cadena que marca el tiempo de un bucle</b>, y decir qué vale la pena mejorar: una suma más rápida reduce a la mitad el tiempo de <span class=\"prog\">Base</span>; unas cargas 5 veces más lentas no lo cambian.</li><li><b>Predecir el tiempo de un bucle por sus dependencias.</b> Para <span class=\"prog\">V3</span>, nuevo para ti, dijiste {{answerCheck.v3-predict.0}}; el simulador, 1,01.</li></ul><p>Todo, con recursos de sobra. <b>Lección 0B</b>: ¿qué pasa cuando no hay sitio para todas?</p>",
-          "ca": "<ul><li><b>Dir quan comença una instrucció, i qui espera.</b> Ho vas calcular per a <span class=\"prog\">V1</span> abans de veure el seu timeline: cicles {{answer.by-hand.0}}, {{answer.by-hand.1}} i {{answer.by-hand.2}}.</li><li><b>Trobar la cadena que marca el temps d'un bucle</b>, i dir què val la pena millorar: una suma més ràpida redueix a la meitat el temps de <span class=\"prog\">Base</span>; unes càrregues 5 vegades més lentes no el canvien.</li><li><b>Predir el temps d'un bucle per les seves dependències.</b> Per a <span class=\"prog\">V3</span>, nou per a tu, vas dir {{answerCheck.v3-predict.0}}; el simulador, 1,01.</li></ul><p>Tot, amb recursos de sobres. <b>Lliçó 0B</b>: què passa quan no hi ha lloc per a totes?</p>"
+          "en": "<ul><li><b>Say when an instruction starts, and who it waits for.</b> You computed it for <span class=\"prog\">V1</span> before seeing its timeline: cycles {{answer.by-hand.0}}, {{answer.by-hand.1}} and {{answer.by-hand.2}}.</li><li><b>Find the chain that sets the time of a loop</b>, and tell what is worth improving: a faster addition halves the time of <span class=\"prog\">Base</span>; loads 5 times slower do not change it.</li><li><b>Predict the time of a loop from its dependences.</b> For <span class=\"prog\">V3</span>, new for you, you said {{answerCheck.v3-predict.0}}; the simulator, 1.01.</li></ul><p>All with resources to spare. <b>In a coming lesson</b>: what happens when there is not room for all of them?</p>",
+          "es": "<ul><li><b>Decir cuándo empieza una instrucción, y a quién espera.</b> Lo calculaste para <span class=\"prog\">V1</span> antes de ver su timeline: ciclos {{answer.by-hand.0}}, {{answer.by-hand.1}} y {{answer.by-hand.2}}.</li><li><b>Encontrar la cadena que marca el tiempo de un bucle</b>, y decir qué vale la pena mejorar: una suma más rápida reduce a la mitad el tiempo de <span class=\"prog\">Base</span>; unas cargas 5 veces más lentas no lo cambian.</li><li><b>Predecir el tiempo de un bucle por sus dependencias.</b> Para <span class=\"prog\">V3</span>, nuevo para ti, dijiste {{answerCheck.v3-predict.0}}; el simulador, 1,01.</li></ul><p>Todo, con recursos de sobra. <b>En una próxima lección</b>: ¿qué pasa cuando no hay sitio para todas?</p>",
+          "ca": "<ul><li><b>Dir quan comença una instrucció, i qui espera.</b> Ho vas calcular per a <span class=\"prog\">V1</span> abans de veure el seu timeline: cicles {{answer.by-hand.0}}, {{answer.by-hand.1}} i {{answer.by-hand.2}}.</li><li><b>Trobar la cadena que marca el temps d'un bucle</b>, i dir què val la pena millorar: una suma més ràpida redueix a la meitat el temps de <span class=\"prog\">Base</span>; unes càrregues 5 vegades més lentes no el canvien.</li><li><b>Predir el temps d'un bucle per les seves dependències.</b> Per a <span class=\"prog\">V3</span>, nou per a tu, vas dir {{answerCheck.v3-predict.0}}; el simulador, 1,01.</li></ul><p>Tot, amb recursos de sobres. <b>En una propera lliçó</b>: què passa quan no hi ha lloc per a totes?</p>"
         },
         "style": "takeaway",
         "position": "center",

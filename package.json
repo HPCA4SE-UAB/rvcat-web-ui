@@ -11,7 +11,8 @@
     "lint": "eslint . --fix",
     "check-version": "node scripts/check-version.mjs",
     "update-wheel": "node scripts/update-wheel.mjs",
-    "release": "node scripts/release.mjs"
+    "release": "node scripts/release.mjs",
+    "build:students": "vite build --mode students && node scripts/students.mjs"
   },
   "dependencies": {
     "@vueuse/core": "^14.2.1",

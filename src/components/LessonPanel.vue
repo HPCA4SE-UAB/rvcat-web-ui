@@ -14,6 +14,7 @@
   import { authorMode }                                 from '@/authorMode'
   import { lessonLog, startLog, stopLog, downloadLog, logSummary, currentLog, record as logRecord } from '@/lessonLog'
   import { textScale }                                  from '@/textScale'
+  import { STUDENTS }                                   from '@/distribution'
   import LessonLogAnalysis                              from '@/components/LessonLogAnalysis.vue'
   import LessonReplayBar                                from '@/components/LessonReplayBar.vue'
   import { replay }                                     from '@/lessonReplay'
@@ -103,7 +104,7 @@
   const logResearch = ref(false)
   watch(logImprove, (on) => { if (!on) logResearch.value = false })
   function beginLog(lessonData, consent) {
-    if (!consent?.improve) return
+    if (!consent?.improve || STUDENTS) return      // no records in the students' distribution
     startLog({ id: lessonData.id ?? lessonData.lesson, version: lessonData.version }, consent,
              { rvcat: RVCAT_VERSION, language: locale.value, textScale: textScale.value })
   }
@@ -116,7 +117,7 @@
     const lesson = read(lessonKey(id))
     if (!lesson) return
     await startLesson(id, lesson.completion ? studentId.value.trim() : '', label,
-                      logImprove.value ? { improve: true, research: !!logResearch.value } : null)
+                      logImprove.value && !STUDENTS ? { improve: true, research: !!logResearch.value } : null)
   }
   // start a lesson: for a student (with a record if consent is given), or for the replay of a record
   async function startLesson(id, student, label, consent, replayOf = null) {
@@ -261,7 +262,7 @@
   }, { immediate: true, deep: true })
 
 // ---- Lessons of the distribution (public/lesson, listed in index.json "lesson") ----
-// They are always in the menu; the introductory one ("intro": true) is offered the first time
+// They are always in the menu; the introductory one ("intro": true) starts by itself the first time
 // the simulator is used, and after every new version (the local storage is cleared then)
   const INTRO_KEY = 'introLessonOffered'      // the version in which it was offered: offered again in a new one
   const introOffer = ref(null)          // { id, title, description }
@@ -294,14 +295,15 @@
     }
     write(INDEX_KEY, lessons.value)
   }
-  // offered when the simulator is ready (program and processor loaded)
-  const showIntro = computed(() => !!introOffer.value && simState.state >= 3 && !simState.lesson)
-  function answerIntro(start) {
+  // it starts when the simulator is ready (program and processor loaded), with no dialog: it has no
+  // identifier of the student and no record
+  watch(() => !!introOffer.value && simState.state >= 3 && !simState.lesson, (ready) => {
+    if (!ready) return
     localStorage.setItem(INTRO_KEY, RVCAT_VERSION)
     const offer = introOffer.value
     introOffer.value = null
-    if (start && offer) askStart(offer.id)
-  }
+    startLesson(offer.id, '', '', null)
+  }, { immediate: true })
 
 // ---- Exit: confirmation, then everything returns to its state before the lesson ----
   const askExit = ref(false)
@@ -500,7 +502,7 @@
 
   <Teleport to="body">
     <div v-if="startingId" class="lesson-overlay" @click.self="startingId = null">
-      <div class="lesson-dialog">
+      <div class="lesson-dialog" id="lesson-start-dialog" :style="{ '--lesson-print': textScale < 1 ? 1 / textScale : 1 }">
         <h4>{{ localized(startingLesson?.title) }}</h4>
         <div v-if="startingLesson?.description" class="lesson-description" v-html="localized(startingLesson.description)"></div>
         <template v-if="startingLesson?.completion">
@@ -509,7 +511,7 @@
           <div v-if="idError" class="lesson-error">{{ idError }}</div>
           <p class="lesson-note">{{ t('Write the identifier assigned by your teacher: when you complete the lesson you will get a code for it.') }}</p>
         </template>
-        <div class="lesson-consent" id="lesson-consent">
+        <div v-if="!STUDENTS" class="lesson-consent" id="lesson-consent">
           <label class="lesson-check"><input type="checkbox" id="lesson-log-improve" v-model="logImprove">
             {{ t('Record my use of the lesson, to help to improve it (voluntary).') }}</label>
           <label class="lesson-check" :class="{ off: !logImprove }"><input type="checkbox" id="lesson-log-research" v-model="logResearch" :disabled="!logImprove">
@@ -525,18 +527,6 @@
         <div class="lesson-actions">
           <button class="blue-button" id="lesson-start-confirm" :disabled="!!idError" @click="confirmStart">{{ t('Start') }}</button>
           <button class="blue-button" @click="startingId = null">{{ t('Cancel') }}</button>
-        </div>
-      </div>
-    </div>
-
-    <div v-if="showIntro" class="lesson-overlay" id="intro-lesson-offer">
-      <div class="lesson-dialog">
-        <h4>📘 {{ localized(introOffer.title) }}</h4>
-        <div class="lesson-description" v-html="localized(introOffer.description)"></div>
-        <p class="lesson-note">{{ t('You can skip it now and start it later from the Lessons menu.') }}</p>
-        <div class="lesson-actions">
-          <button class="blue-button" id="intro-lesson-start" @click="answerIntro(true)">{{ t('Start') }}</button>
-          <button class="blue-button" id="intro-lesson-skip" @click="answerIntro(false)">{{ t('Skip') }}</button>
         </div>
       </div>
     </div>
@@ -664,10 +654,15 @@
   .lesson-note { color: #666; font-size: 0.85em; }
   .lesson-description { margin: 0.8em 0; }
   .lesson-description :deep(p) { margin: 0 0 0.5em; }
-  /* the offer of the introductory lesson, the first window that a student sees: larger */
-  #intro-lesson-offer .lesson-dialog { font-size: 1.0625rem; width: min(560px, 92vw); }
-  #intro-lesson-offer .lesson-dialog h4 { font-size: 1.2em; }
-  #intro-lesson-offer .blue-button { font-size: 1.0625rem; padding: 6px 16px; }
+  /* the start of a lesson, as large as the cards of the lessons: larger with A+, never smaller with A− */
+  #lesson-start-dialog { font-size: calc(1.25rem * var(--lesson-print, 1)); width: min(calc(47.5rem * var(--lesson-print, 1)), 94vw);
+                         max-height: 92vh; overflow: auto; padding: 26px 32px; line-height: 1.4; }
+  #lesson-start-dialog h4 { font-size: 1.3em; }
+  #lesson-start-dialog input { font-size: 1em; }
+  #lesson-start-dialog .lesson-note { font-size: 0.9em; }
+  #lesson-start-dialog .lesson-check input { width: 1.1em !important; height: 1.1em; margin-top: 0.25em; }
+  #lesson-start-dialog .lesson-actions { justify-content: center; gap: 24px; margin-top: 20px; }
+  #lesson-start-dialog .blue-button { font-size: 1em; padding: 8px 22px; }
   .lesson-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 14px; }
   .lesson-comment-kinds { display: flex; gap: 16px; margin: 6px 0; }
   #lesson-comment-text { width: 100%; box-sizing: border-box; font: inherit; }

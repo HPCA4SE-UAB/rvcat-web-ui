@@ -15,8 +15,13 @@
     "MATRIX-sum",
     "SORT-insertion",
     "SEARCH-linear",
-    "IF-else", "IF-simd",
-    "SUM-unrolled", "SUM-scalar", "SUM-simd", "f2", "f2-AVX"
+    "IF-else",
+    "IF-simd",
+    "SUM-unrolled",
+    "SUM-scalar",
+    "SUM-simd",
+    "f2",
+    "f2-AVX"
   ],
   "tutorial": [],
   "lesson": [
@@ -28,6 +33,10 @@
     "L2-cache",
     "L3-prefetch",
     "L4-branches"
+  ],
+  "studentLessons": [
+    "L0-tour",
+    "L0A-ooo"
   ],
   "defaults": {
     "processor": "B4",
