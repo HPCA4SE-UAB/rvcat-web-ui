@@ -8,6 +8,7 @@ export default {
   "approx. {m} minutes": { es: "aprox. {m} minutos", ca: "aprox. {m} minuts" },
   "See the explanation again": { es: "Ver otra vez la explicación", ca: "Torna a veure l'explicació" },
   "Understood": { es: "Entendido", ca: "Entesos" },
+  "Back to the previous term": { es: "Volver al término anterior", ca: "Tornar al terme anterior" },
   "Next": { es: "Siguiente", ca: "Següent" },
   "Answer": { es: "Respuesta", ca: "Resposta" },
   "Skip": { es: "Saltar", ca: "Salta" },

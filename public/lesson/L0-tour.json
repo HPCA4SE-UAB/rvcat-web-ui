@@ -613,9 +613,9 @@
                                 "#program-source .ps-line:nth-child(4), #program-source .ps-line:nth-child(5), #program-source .ps-line:nth-child(6)"
                             ],
                             "text": {
-                                "en": "<p>The program <span class=\"prog\">Base</span>, in <b>C</b>: it adds the N = 1,000 elements of <b>V</b> and <b>W</b>.</p><p>Look at its <b>loop</b>: we will measure how long it takes.</p>",
-                                "es": "<p>El programa <span class=\"prog\">Base</span>, en <b>C</b>: suma los N = 1.000 elementos de <b>V</b> y <b>W</b>.</p><p>Fíjate en el <b>bucle</b>: mediremos cuánto tarda.</p>",
-                                "ca": "<p>El programa <span class=\"prog\">Base</span>, en <b>C</b>: suma els N = 1.000 elements de <b>V</b> i <b>W</b>.</p><p>Fixa't en el <b>bucle</b>: mesurarem quant triga.</p>"
+                                "en": "<p>The program <span class=\"prog\">Base</span>, in <b>C</b>: it adds the N = 1,000 elements of arrays <b>V</b> and <b>W</b>.</p><p>Look at its <b>loop</b>: we will measure how long it takes.</p>",
+                                "es": "<p>El programa <span class=\"prog\">Base</span>, en <b>C</b>: suma los N = 1.000 elementos de los vectores <b>V</b> y <b>W</b>.</p><p>Fíjate en el <b>bucle</b>: mediremos cuánto tarda.</p>",
+                                "ca": "<p>El programa <span class=\"prog\">Base</span>, en <b>C</b>: suma els N = 1.000 elements dels vectors <b>V</b> i <b>W</b>.</p><p>Fixa't en el <b>bucle</b>: mesurarem quant triga.</p>"
                             }
                         },
                         {
@@ -638,9 +638,9 @@
                                 "tr[data-instr=\"2\"]"
                             ],
                             "text": {
-                                "en": "<p><b>Each row is one machine instruction</b>, written in a readable way. The first one of the loop:</p><div class=\"asm\"><code>tmp = V[i]</code> ⟷ <code>movss xmm1, [rdi+rax*4]</code></div>",
-                                "es": "<p><b>Cada fila es una instrucción máquina</b>, escrita de forma legible. La primera del bucle:</p><div class=\"asm\"><code>tmp = V[i]</code> ⟷ <code>movss xmm1, [rdi+rax*4]</code></div>",
-                                "ca": "<p><b>Cada fila és una instrucció màquina</b>, escrita de manera llegible. La primera del bucle:</p><div class=\"asm\"><code>tmp = V[i]</code> ⟷ <code>movss xmm1, [rdi+rax*4]</code></div>"
+                                "en": "<p><b>Each row is one machine instruction</b>, written in a readable way. The first one of the loop is:</p><div class=\"asm\"><code>tmp = V[i]</code> ⟷ <code>movss xmm1, [rdi+rax*4]</code></div>",
+                                "es": "<p><b>Cada fila es una instrucción máquina</b>, escrita de forma legible. La primera del bucle es:</p><div class=\"asm\"><code>tmp = V[i]</code> ⟷ <code>movss xmm1, [rdi+rax*4]</code></div>",
+                                "ca": "<p><b>Cada fila és una instrucció màquina</b>, escrita de manera llegible. La primera del bucle és:</p><div class=\"asm\"><code>tmp = V[i]</code> ⟷ <code>movss xmm1, [rdi+rax*4]</code></div>"
                             },
                             "pick": {
                                 "question": {
@@ -843,9 +843,9 @@
                     "ca": "3. La versió <span class=\"prog\">V2</span>"
                 },
                 "description": {
-                    "en": "<p>But the 3 instructions that control the loop are not repeated.</p><p>For 2 elements: <b>11 instructions</b> instead of 14, 20% fewer.</p><p><b>And the time, compared with <span class=\"prog\">Base</span>?</b></p>",
-                    "es": "<p>Pero las 3 instrucciones que controlan el bucle no se repiten.</p><p>Para 2 elementos: <b>11 instrucciones</b> en vez de 14, un 20% menos.</p><p><b>¿Y el tiempo, comparado con <span class=\"prog\">Base</span>?</b></p>",
-                    "ca": "<p>Però les 3 instruccions que controlen el bucle no es repeteixen.</p><p>Per a 2 elements: <b>11 instruccions</b> en comptes de 14, un 20% menys.</p><p><b>I el temps, comparat amb <span class=\"prog\">Base</span>?</b></p>"
+                    "en": "<p>But the 3 instructions that control the loop are not repeated.</p><p>For 2 elements of V and of W: <b>11 instructions</b> instead of 14, 20% fewer.</p><p><b>And the time, compared with <span class=\"prog\">Base</span>?</b></p>",
+                    "es": "<p>Pero las 3 instrucciones que controlan el bucle no se repiten.</p><p>Para 2 elementos de V y de W: <b>11 instrucciones</b> en vez de 14, un 20% menos.</p><p><b>¿Y el tiempo, comparado con <span class=\"prog\">Base</span>?</b></p>",
+                    "ca": "<p>Però les 3 instruccions que controlen el bucle no es repeteixen.</p><p>Per a 2 elements de V i de W: <b>11 instruccions</b> en comptes de 14, un 20% menys.</p><p><b>I el temps, comparat amb <span class=\"prog\">Base</span>?</b></p>"
                 },
                 "actions": [
                     "selectProcessor:L0-CPU",
@@ -939,13 +939,14 @@
                             "targets": [
                                 "#cycles-per-alg-op-item",
                                 "#operations-item",
-                                "#cycles-item"
+                                "#cycles-item",
+                                "#instructions-item"
                             ],
                             "next": true,
                             "text": {
-                                "en": "<p>Half the iterations (500), but each one takes twice as long: 8 cycles.</p><p><b><span class=\"prog\">V2</span>: {{cycles}} cycles, the same as <span class=\"prog\">Base</span>.</b> Fewer instructions… and no faster.</p>",
-                                "es": "<p>La mitad de iteraciones (500), pero cada una tarda el doble: 8 ciclos.</p><p><b><span class=\"prog\">V2</span>: {{cycles}} ciclos, igual que <span class=\"prog\">Base</span>.</b> Menos instrucciones… y no va más rápido.</p>",
-                                "ca": "<p>La meitat d'iteracions (500), però cada una triga el doble: 8 cicles.</p><p><b><span class=\"prog\">V2</span>: {{cycles}} cicles, igual que <span class=\"prog\">Base</span>.</b> Menys instruccions… i no va més ràpid.</p>"
+                                "en": "<p>Half the iterations (500) to do the same operations (1,000), but each iteration takes twice as long, and the final time is the same.</p><p><b><span class=\"prog\">V2</span>: {{cycles}} cycles in total ({{cyclesPerAlgOp|2}} per operation)</b>, the same as <span class=\"prog\">Base</span>.</p><p>Fewer instructions (<b>{{instructions}}</b> vs 7,002)… and no faster.</p>",
+                                "es": "<p>La mitad de iteraciones (500) para hacer las mismas operaciones (1.000), pero cada iteración tarda el doble, y el tiempo final es el mismo.</p><p><b><span class=\"prog\">V2</span>: {{cycles}} ciclos en total ({{cyclesPerAlgOp|2}} por operación)</b>, igual que <span class=\"prog\">Base</span>.</p><p>Menos instrucciones (<b>{{instructions}}</b> frente a 7.002)… y no va más rápido.</p>",
+                                "ca": "<p>La meitat d'iteracions (500) per fer les mateixes operacions (1.000), però cada iteració triga el doble, i el temps final és el mateix.</p><p><b><span class=\"prog\">V2</span>: {{cycles}} cicles en total ({{cyclesPerAlgOp|2}} per operació)</b>, igual que <span class=\"prog\">Base</span>.</p><p>Menys instruccions (<b>{{instructions}}</b> davant de 7.002)… i no va més ràpid.</p>"
                             }
                         }
                     ]
@@ -1005,9 +1006,9 @@
                                 }
                             ],
                             "text": {
-                                "en": "<p>The inside of the processor, cycle by cycle.</p><p>Each <b>row</b> is an <b>instruction</b>: it comes in (<b>D</b>), waits, is executed (<b>E</b>) and leaves (<b>R</b>).</p>",
-                                "es": "<p>El interior del procesador, ciclo a ciclo.</p><p>Cada <b>fila</b> es una <b>instrucción</b>: entra (<b>D</b>), espera, se ejecuta (<b>E</b>) y sale (<b>R</b>).</p>",
-                                "ca": "<p>L'interior del processador, cicle a cicle.</p><p>Cada <b>fila</b> és una <b>instrucció</b>: entra (<b>D</b>), espera, s'executa (<b>E</b>) i surt (<b>R</b>).</p>"
+                                "en": "<p>The inside of the processor, cycle by cycle.</p><p>Each <b>row</b> is an <b>instruction</b>: it comes in (<b>D</b>), waits (<b>·</b>), is executed (<b>E</b>) and leaves (<b>R</b>).</p>",
+                                "es": "<p>El interior del procesador, ciclo a ciclo.</p><p>Cada <b>fila</b> es una <b>instrucción</b>: entra (<b>D</b>), espera (<b>·</b>), se ejecuta (<b>E</b>) y sale (<b>R</b>).</p>",
+                                "ca": "<p>L'interior del processador, cicle a cicle.</p><p>Cada <b>fila</b> és una <b>instrucció</b>: entra (<b>D</b>), espera (<b>·</b>), s'executa (<b>E</b>) i surt (<b>R</b>).</p>"
                             }
                         },
                         {
@@ -1034,9 +1035,9 @@
                             ],
                             "next": true,
                             "text": {
-                                "en": "<p>The <b style=\"color:#c62828\">red E</b> make a <b>staircase</b>: each sum waits for the previous one.</p><p>This chain sets the pace, whatever the number of instructions.</p>",
-                                "es": "<p>Las <b style=\"color:#c62828\">E rojas</b> forman una <b>escalera</b>: cada suma espera a la anterior.</p><p>Esa cadena marca el ritmo, tenga las instrucciones que tenga.</p>",
-                                "ca": "<p>Les <b style=\"color:#c62828\">E vermelles</b> formen una <b>escala</b>: cada suma espera l'anterior.</p><p>Aquesta cadena marca el ritme, tingui les instruccions que tingui.</p>"
+                                "en": "<p>The <b style=\"color:#c62828\">red E</b> make a <b>staircase of dependences</b>: each sum waits for the previous one.</p><p>This chain sets the pace, whatever the number of instructions.</p>",
+                                "es": "<p>Las <b style=\"color:#c62828\">E rojas</b> forman una <b>escalera de dependencias</b>: cada suma espera a la anterior.</p><p>Esa cadena marca el ritmo, tenga las instrucciones que tenga.</p>",
+                                "ca": "<p>Les <b style=\"color:#c62828\">E vermelles</b> formen una <b>escala de dependències</b>: cada suma espera l'anterior.</p><p>Aquesta cadena marca el ritme, tingui les instruccions que tingui.</p>"
                             }
                         }
                     ]
@@ -1111,9 +1112,9 @@
                             ],
                             "next": true,
                             "text": {
-                                "en": "<p>The whole program: almost all the accesses <b>hit</b>, and few miss.</p><p>It takes <b>{{cycles}} cycles</b>.</p>",
-                                "es": "<p>El programa entero: casi todos los accesos <b>aciertan</b>, y pocos fallan.</p><p>Tarda <b>{{cycles}} ciclos</b>.</p>",
-                                "ca": "<p>El programa sencer: gairebé tots els accessos <b>encerten</b>, i pocs fallen.</p><p>Triga <b>{{cycles}} cicles</b>.</p>"
+                                "en": "<p>The whole program: almost all the accesses (136) <b>hit</b>, and few miss (7.4%).</p><p>It is not on screen now, but the program takes <b>{{cycles}} cycles</b>.</p>",
+                                "es": "<p>El programa entero: casi todos los accesos (136) <b>aciertan</b>, y pocos fallan (7,4%).</p><p>No se ve ahora, pero el programa tarda <b>{{cycles}} ciclos</b>.</p>",
+                                "ca": "<p>El programa sencer: gairebé tots els accessos (136) <b>encerten</b>, i pocs fallen (7,4%).</p><p>Ara no es veu, però el programa triga <b>{{cycles}} cicles</b>.</p>"
                             }
                         }
                     ]
@@ -1134,9 +1135,9 @@
                     "ca": "5. La mateixa matriu, per columnes"
                 },
                 "description": {
-                    "en": "<p>Another program, <span class=\"prog\">MV-cols</span>. Same instructions, same computation: only the order of the data in memory changes.</p><p><b>The time?</b></p>",
-                    "es": "<p>Otro programa, <span class=\"prog\">MV-cols</span>. Mismas instrucciones, mismo cálculo: solo cambia el orden de los datos en memoria.</p><p><b>¿El tiempo?</b></p>",
-                    "ca": "<p>Un altre programa, <span class=\"prog\">MV-cols</span>. Mateixes instruccions, mateix càlcul: només canvia l'ordre de les dades a la memòria.</p><p><b>El temps?</b></p>"
+                    "en": "<p>Another program, <span class=\"prog\">MV-cols</span>. Same instructions, same computation: only the order of the data in memory changes.</p><p><b>The number of misses and the execution time?</b></p>",
+                    "es": "<p>Otro programa, <span class=\"prog\">MV-cols</span>. Mismas instrucciones, mismo cálculo: solo cambia el orden de los datos en memoria.</p><p><b>¿El número de fallos y el tiempo de ejecución?</b></p>",
+                    "ca": "<p>Un altre programa, <span class=\"prog\">MV-cols</span>. Mateixes instruccions, mateix càlcul: només canvia l'ordre de les dades a la memòria.</p><p><b>El nombre de fallades i el temps d'execució?</b></p>"
                 },
                 "actions": [
                     "selectProcessor:GC-small",
@@ -1230,9 +1231,9 @@
                                 ".ct-head .ct-title"
                             ],
                             "text": {
-                                "en": "<p><b>{{cycles}} cycles: 40% more.</b> By columns, each access to A jumps to <b>another block</b>.</p><p>Only 4 blocks fit: when the loop comes back to a block, it is gone, and it <b style=\"color:#c62828\">misses</b> again.</p>",
-                                "es": "<p><b>{{cycles}} ciclos: un 40% más.</b> Por columnas, cada acceso a A salta a <b>otro bloque</b>.</p><p>Solo caben 4: cuando el bucle vuelve a un bloque, ya no está, y <b style=\"color:#c62828\">falla</b> otra vez.</p>",
-                                "ca": "<p><b>{{cycles}} cicles: un 40% més.</b> Per columnes, cada accés a A salta a <b>un altre bloc</b>.</p><p>Només n'hi caben 4: quan el bucle torna a un bloc, ja no hi és, i <b style=\"color:#c62828\">falla</b> una altra vegada.</p>"
+                                "en": "<p><b>{{cycles}} cycles: 40% more.</b> By columns, each access to A jumps to <b>another block</b>.</p><p>Only 4 blocks fit in the cache: when the loop accesses the same block again, it is gone, and the access <b style=\"color:#c62828\">misses</b> again.</p>",
+                                "es": "<p><b>{{cycles}} ciclos: un 40% más.</b> Por columnas, cada acceso a A salta a <b>otro bloque</b>.</p><p>Solo caben 4 bloques en la cache: cuando el bucle vuelve a acceder al mismo bloque, ya no está, y el acceso <b style=\"color:#c62828\">falla</b> otra vez.</p>",
+                                "ca": "<p><b>{{cycles}} cicles: un 40% més.</b> Per columnes, cada accés a A salta a <b>un altre bloc</b>.</p><p>Només caben 4 blocs a la cache: quan el bucle torna a accedir al mateix bloc, ja no hi és, i l'accés <b style=\"color:#c62828\">falla</b> una altra vegada.</p>"
                             },
                             "wide": true
                         },
@@ -1248,9 +1249,9 @@
                             ],
                             "next": true,
                             "text": {
-                                "en": "<p>The whole program: the same accesses, but <b>many more misses</b>.</p><p>Same computation: only the order of the data changes.</p>",
-                                "es": "<p>El programa entero: los mismos accesos, pero <b>muchos más fallos</b>.</p><p>El mismo cálculo: solo cambia el orden de los datos.</p>",
-                                "ca": "<p>El programa sencer: els mateixos accessos, però <b>moltes més fallades</b>.</p><p>El mateix càlcul: només canvia l'ordre de les dades.</p>"
+                                "en": "<p>The whole program: the same accesses (136), but <b>many more misses</b> (53.7%).</p><p>Same computation: only the order of the data changes.</p>",
+                                "es": "<p>El programa entero: los mismos accesos (136), pero <b>muchos más fallos</b> (53,7%).</p><p>El mismo cálculo: solo cambia el orden de los datos.</p>",
+                                "ca": "<p>El programa sencer: els mateixos accessos (136), però <b>moltes més fallades</b> (53,7%).</p><p>El mateix càlcul: només canvia l'ordre de les dades.</p>"
                             }
                         }
                     ]
