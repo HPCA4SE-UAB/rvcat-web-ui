@@ -6,9 +6,9 @@
     "ca": "Lliçó 1. Explicar el rendiment: un cas senzill"
   },
   "description": {
-    "en": "<p>Why do three loops that do the same work take different times? Out-of-order execution and the <b>dependences between instructions</b>, on a processor with resources to spare.</p><p>Five short parts, about 70 minutes in all; optional cards go deeper. At the end you will predict the time of a new loop without simulating it.</p>",
-    "es": "<p>¿Por qué tres bucles que hacen el mismo trabajo tardan tiempos distintos? La ejecución fuera de orden y las <b>dependencias entre instrucciones</b>, en un procesador con recursos de sobra.</p><p>Cinco partes cortas, unos 70 minutos en total; hay tarjetas opcionales que profundizan más. Al final predecirás el tiempo de un bucle nuevo sin simularlo.</p>",
-    "ca": "<p>Per què tres bucles que fan la mateixa feina triguen temps diferents? L'execució fora d'ordre i les <b>dependències entre instruccions</b>, en un processador amb recursos de sobres.</p><p>Cinc parts curtes, uns 70 minuts en total; hi ha targetes opcionals que aprofundeixen més. Al final prediràs el temps d'un bucle nou sense simular-lo.</p>"
+    "en": "<p>Why do three loops that do the same work take different times? Out-of-order execution and the <b>dependences between instructions</b>, on a processor with resources to spare.</p><p>Five short parts, about 75 minutes in all; optional cards go deeper. At the end you will predict the time of a new loop without simulating it.</p>",
+    "es": "<p>¿Por qué tres bucles que hacen el mismo trabajo tardan tiempos distintos? La ejecución fuera de orden y las <b>dependencias entre instrucciones</b>, en un procesador con recursos de sobra.</p><p>Cinco partes cortas, unos 75 minutos en total; hay tarjetas opcionales que profundizan más. Al final predecirás el tiempo de un bucle nuevo sin simularlo.</p>",
+    "ca": "<p>Per què tres bucles que fan la mateixa feina triguen temps diferents? L'execució fora d'ordre i les <b>dependències entre instruccions</b>, en un processador amb recursos de sobres.</p><p>Cinc parts curtes, uns 75 minuts en total; hi ha targetes opcionals que aprofundeixen més. Al final prediràs el temps d'un bucle nou sense simular-lo.</p>"
   },
   "version": 1,
   "programs": [
@@ -494,7 +494,7 @@
                 "es": "Tu turno: un bucle que no has visto",
                 "ca": "El teu torn: un bucle que no has vist"
               },
-              "minutes": "5",
+              "minutes": "7–9",
               "first": "v3-predict",
               "last": "q-limit"
             }
@@ -1920,9 +1920,9 @@
           "ca": "Moltes instruccions alhora"
         },
         "description": {
-          "en": "<p>The program <b><span class=\"prog\">Base</span></b> on our processor, with resources to spare: up to {{dispatch}} instructions enter each cycle (<b class=\"stage\">D</b>), <b>in program order</b>, and there is room to execute them all (<b class=\"stage\">E</b>); lesson 0B will remove this assumption. One colour for each iteration.</p>",
-          "es": "<p>El programa <b><span class=\"prog\">Base</span></b> en nuestro procesador, con recursos de sobra: cada ciclo entran hasta {{dispatch}} instrucciones (<b class=\"stage\">D</b>), <b>en el orden del programa</b>, y hay sitio para ejecutarlas todas (<b class=\"stage\">E</b>); la lección 0B quitará esta suposición. Un color por iteración.</p>",
-          "ca": "<p>El programa <b><span class=\"prog\">Base</span></b> al nostre processador, amb recursos de sobres: cada cicle entren fins a {{dispatch}} instruccions (<b class=\"stage\">D</b>), <b>en l'ordre del programa</b>, i hi ha lloc per executar-les totes (<b class=\"stage\">E</b>); la lliçó 0B traurà aquesta suposició. Un color per iteració.</p>"
+          "en": "<p>The program <b><span class=\"prog\">Base</span></b> on our processor, with resources to spare: up to {{dispatch}} instructions enter each cycle (<b class=\"stage\">D</b>), <b>in program order</b>, and there is room to execute them all (<b class=\"stage\">E</b>); a coming lesson will remove this assumption. One colour for each iteration.</p>",
+          "es": "<p>El programa <b><span class=\"prog\">Base</span></b> en nuestro procesador, con recursos de sobra: cada ciclo entran hasta {{dispatch}} instrucciones (<b class=\"stage\">D</b>), <b>en el orden del programa</b>, y hay sitio para ejecutarlas todas (<b class=\"stage\">E</b>); una próxima lección quitará esta suposición. Un color por iteración.</p>",
+          "ca": "<p>El programa <b><span class=\"prog\">Base</span></b> al nostre processador, amb recursos de sobres: cada cicle entren fins a {{dispatch}} instruccions (<b class=\"stage\">D</b>), <b>en l'ordre del programa</b>, i hi ha lloc per executar-les totes (<b class=\"stage\">E</b>); una propera lliçó traurà aquesta suposició. Un color per iteració.</p>"
         },
         "anchor": "#right-panel",
         "position": "inside-right",
@@ -4897,9 +4897,9 @@
             },
             "isCorrect": true,
             "explanation": {
-              "en": "Yes: 200 loads every 2 cycles. No processor has so much room: our \"resources to spare\" was an assumption, and here it breaks. What happens then? It is the question of <b>lesson 0B</b>.",
-              "es": "Sí: 200 cargas cada 2 ciclos. Ningún procesador tiene tanto sitio: los «recursos de sobra» eran una suposición, y aquí se rompe. ¿Qué pasa entonces? Es la pregunta de la <b>lección 0B</b>.",
-              "ca": "Sí: 200 càrregues cada 2 cicles. Cap processador no té tant de lloc: els «recursos de sobres» eren una suposició, i aquí es trenca. Què passa llavors? És la pregunta de la <b>lliçó 0B</b>."
+              "en": "Yes: 200 loads every 2 cycles. No processor has so much room: our \"resources to spare\" was an assumption, and here it breaks. What happens then? It is the question of <b>a coming lesson</b>.",
+              "es": "Sí: 200 cargas cada 2 ciclos. Ningún procesador tiene tanto sitio: los «recursos de sobra» eran una suposición, y aquí se rompe. ¿Qué pasa entonces? Es la pregunta de <b>una próxima lección</b>.",
+              "ca": "Sí: 200 càrregues cada 2 cicles. Cap processador no té tant de lloc: els «recursos de sobres» eren una suposició, i aquí es trenca. Què passa llavors? És la pregunta d'<b>una propera lliçó</b>."
             }
           },
           {
@@ -4995,7 +4995,31 @@
           "selectProgram:Base",
           "switchTo:simulationComponent"
         ],
-        "next": []
+        "next": [],
+        "selfCheck": {
+          "prompt": {
+            "en": "<p>Before you read the conclusions of the lesson, <b>write your own</b>: the <b>3 most important ideas</b> that you think you have learned in the whole lesson, one sentence for each one.</p>",
+            "es": "<p>Antes de leer las conclusiones de la lección, <b>escribe las tuyas</b>: las <b>3 ideas más importantes</b> que crees haber aprendido en toda la lección, una frase para cada una.</p>",
+            "ca": "<p>Abans de llegir les conclusions de la lliçó, <b>escriu les teves</b>: les <b>3 idees més importants</b> que creus haver après en tota la lliçó, una frase per a cadascuna.</p>"
+          },
+          "ideas": [
+            {
+              "en": "<b>Counting instructions does not explain the time</b>: the processor executes each instruction as soon as it has its data, out of order, and so it overlaps many instructions and many iterations. In <span class=\"prog\">Base</span>, an iteration lasts 8 cycles, but each new one adds only 4.",
+              "es": "<b>Contar instrucciones no explica el tiempo</b>: el procesador ejecuta cada instrucción en cuanto tiene sus datos, fuera de orden, y así solapa muchas instrucciones e iteraciones. En <span class=\"prog\">Base</span>, una iteración dura 8 ciclos, pero cada nueva solo añade 4.",
+              "ca": "<b>Comptar instruccions no explica el temps</b>: el processador executa cada instrucció tan bon punt té les seves dades, fora d'ordre, i així solapa moltes instruccions i moltes iteracions. A <span class=\"prog\">Base</span>, una iteració dura 8 cicles, però cada nova només n'afegeix 4."
+            },
+            {
+              "en": "<b>The time is set by the critical path: the longest chain of dependences that goes from one iteration to the next.</b> Cycles per operation = latency of the chain ÷ operations per iteration. What is off the chain costs nothing, even if it is slow.",
+              "es": "<b>El tiempo lo marca el camino crítico: la cadena de dependencias más larga que pasa de una iteración a la siguiente.</b> Ciclos por operación = latencia de la cadena ÷ operaciones por iteración. Lo que está fuera no cuesta nada, aunque sea lento.",
+              "ca": "<b>El temps el marca el camí crític: la cadena de dependències més llarga que passa d'una iteració a la següent.</b> Cicles per operació = latència de la cadena ÷ operacions per iteració. El que és fora no costa res, encara que sigui lent."
+            },
+            {
+              "en": "<b>To speed up a loop, its chain must be shortened, not its instructions removed</b>: <span class=\"prog\">V1</span> shortens it and takes half the time; <span class=\"prog\">V2</span> removes other instructions and takes the same; <span class=\"prog\">V3</span> joins the two ideas and takes a quarter. And the rule holds only with resources to spare: with many operations per iteration, the resources limit.",
+              "es": "<b>Para acelerar un bucle hay que acortar su cadena, no quitarle instrucciones</b>: <span class=\"prog\">V1</span> la acorta y tarda la mitad; <span class=\"prog\">V2</span> quita otras instrucciones y tarda lo mismo; <span class=\"prog\">V3</span> junta las dos ideas y tarda la cuarta parte. Y la regla solo vale con recursos de sobra: con muchas operaciones por iteración, limitan los recursos.",
+              "ca": "<b>Per accelerar un bucle cal escurçar-ne la cadena, no treure-li instruccions</b>: <span class=\"prog\">V1</span> l'escurça i triga la meitat; <span class=\"prog\">V2</span> treu altres instruccions i triga el mateix; <span class=\"prog\">V3</span> ajunta les dues idees i triga la quarta part. I la regla només val amb recursos de sobres: amb moltes operacions per iteració, limiten els recursos."
+            }
+          ]
+        }
       }
     ]
   }
