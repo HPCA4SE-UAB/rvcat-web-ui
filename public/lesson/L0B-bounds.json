@@ -2166,9 +2166,9 @@
                 "#latency-bounds"
               ],
               "text": {
-                "en": "<p>This panel does steps 1 to 4, without simulating. Here, step 1, for <span class=\"prog\">V3</span>.</p><p><b><span style=\"color:#c62828\">Latency bound</span></b>: each row is a chain between iterations. That of sum: <b>2 cycles</b>.</p>",
-                "es": "<p>Este panel hace los pasos 1 a 4, sin simular. Aquí, el paso 1, para <span class=\"prog\">V3</span>.</p><p><b><span style=\"color:#c62828\">Cota de latencia</span></b>: cada fila es una cadena entre iteraciones. La de sum: <b>2 ciclos</b>.</p>",
-                "ca": "<p>Aquest panell fa els passos 1 a 4, sense simular. Aquí, el pas 1, per a <span class=\"prog\">V3</span>.</p><p><b><span style=\"color:#c62828\">Cota de latència</span></b>: cada fila és una cadena entre iteracions. La de sum: <b>2 cicles</b>.</p>"
+                "en": "<p>This panel does steps 1 to 4, without simulating. Step 1 you know from Lesson 1: a row for each chain between iterations. Its name: <b><span style=\"color:#c62828\">latency bound</span></b>, the minimum that the dependences set. That of sum in <span class=\"prog\">V3</span>: <b>2 cycles</b>.</p>",
+                "es": "<p>Este panel hace los pasos 1 a 4, sin simular. El paso 1 ya lo conoces de la Lección 1: una fila por cadena entre iteraciones. Su nombre: <b><span style=\"color:#c62828\">cota de latencia</span></b>, el mínimo que fijan las dependencias. La de sum en <span class=\"prog\">V3</span>: <b>2 ciclos</b>.</p>",
+                "ca": "<p>Aquest panell fa els passos 1 a 4, sense simular. El pas 1 ja el coneixes de la Lliçó 1: una fila per cadena entre iteracions. El seu nom: <b><span style=\"color:#c62828\">cota de latència</span></b>, el mínim que fixen les dependències. La de sum a <span class=\"prog\">V3</span>: <b>2 cicles</b>.</p>"
               }
             },
             {
@@ -2208,12 +2208,14 @@
         "wWidth": 640,
         "graphWindow": "top-right",
         "description": {
-          "en": "&bull; The <b>dependence graph</b> shows one box per iteration and the arrows of the data dependences.<br>&bull; <b>Cyclic</b> dependences, in red, cross iterations: they set the latency bound.<br>&bull; Click a row of <i>Latency bounds</i> to highlight its chain (▶ Show me does it for sum).",
-          "es": "&bull; El <b>grafo de dependencias</b> muestra una caja por iteración y las flechas de las dependencias de datos.<br>&bull; Las dependencias <b>cíclicas</b>, en rojo, cruzan iteraciones: fijan la cota de latencia.<br>&bull; Haz clic en una fila de <i>Cotas de latencia</i> para resaltar su cadena (▶ Muéstramelo lo hace para sum).",
-          "ca": "&bull; El <b>graf de dependències</b> mostra una caixa per iteració i les fletxes de les dependències de dades.<br>&bull; Les dependències <b>cícliques</b>, en vermell, creuen iteracions: fixen la cota de latència.<br>&bull; Fes clic en una fila de <i>Cotes de latència</i> per ressaltar-ne la cadena (▶ Mostra-m'ho ho fa per a sum)."
+          "en": "<p>Two options of the graph that Lesson 1 did not use:</p><p><b>Latencies</b>: each instruction shows its latency. Adding those of the chain in red gives its bound: in <span class=\"prog\">V3</span>, 2 cycles.</p><p><b>Non-cyclic nodes</b>: it adds the instructions that are in no chain between iterations, such as the loads. Each iteration starts them anew: they do not count in the latency bound, but they do in the throughput bound.</p><p>▶ Show me opens the graph of <span class=\"prog\">V3</span> with both options.</p>",
+          "es": "<p>Dos opciones del grafo que la Lección 1 no usaba:</p><p><b>Latencias</b>: cada instrucción muestra su latencia. Sumando las de la cadena en rojo sale su cota: en <span class=\"prog\">V3</span>, 2 ciclos.</p><p><b>Nodos no cíclicos</b>: añade las instrucciones que no están en ninguna cadena entre iteraciones, como las cargas. Cada iteración las empieza de nuevo: no cuentan en la cota de latencia, pero sí en la de throughput.</p><p>▶ Muéstramelo abre el grafo de <span class=\"prog\">V3</span> con las dos opciones.</p>",
+          "ca": "<p>Dues opcions del graf que la Lliçó 1 no feia servir:</p><p><b>Latències</b>: cada instrucció mostra la seva latència. Sumant les de la cadena en vermell surt la seva cota: a <span class=\"prog\">V3</span>, 2 cicles.</p><p><b>Nodes no cíclics</b>: afegeix les instruccions que no són en cap cadena entre iteracions, com les càrregues. Cada iteració les comença de nou: no compten a la cota de latència, però sí a la de throughput.</p><p>▶ Mostra-m'ho obre el graf de <span class=\"prog\">V3</span> amb les dues opcions.</p>"
         },
         "showMe": [
-          "openGraph"
+          "graphOption:latencies=on",
+          "graphOption:nonCyclic=on",
+          "clickChain:sum"
         ],
         "next": [
           "q-fast"

@@ -691,6 +691,7 @@
   .lesson-hide-timelineCritical #timeline-critical-only,
   .lesson-hide-simulation #simulation-button,
   .lesson-hide-analysis #analysis-button,
+  .lesson-hide-analysisThroughput .throughput-part,
   .lesson-hide-cacheTrace #cache-trace-button,
   .lesson-hide-processor .processor-part,
   .lesson-hide-programColumns .type-col,

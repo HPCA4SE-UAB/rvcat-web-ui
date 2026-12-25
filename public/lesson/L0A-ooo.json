@@ -6,9 +6,9 @@
     "ca": "Lliçó 1. Explicar el rendiment: un cas senzill"
   },
   "description": {
-    "en": "<p>Why do three loops that do the same work take different times? Out-of-order execution and the <b>dependences between instructions</b>, on a processor with resources to spare.</p><p>Five short parts, about 75 minutes in all; optional cards go deeper. At the end you will predict the time of a new loop without simulating it.</p>",
-    "es": "<p>¿Por qué tres bucles que hacen el mismo trabajo tardan tiempos distintos? La ejecución fuera de orden y las <b>dependencias entre instrucciones</b>, en un procesador con recursos de sobra.</p><p>Cinco partes cortas, unos 75 minutos en total; hay tarjetas opcionales que profundizan más. Al final predecirás el tiempo de un bucle nuevo sin simularlo.</p>",
-    "ca": "<p>Per què tres bucles que fan la mateixa feina triguen temps diferents? L'execució fora d'ordre i les <b>dependències entre instruccions</b>, en un processador amb recursos de sobres.</p><p>Cinc parts curtes, uns 75 minuts en total; hi ha targetes opcionals que aprofundeixen més. Al final prediràs el temps d'un bucle nou sense simular-lo.</p>"
+    "en": "<p>Why do three loops that do the same work take different times? Out-of-order execution and the <b>dependences between instructions</b>, on a processor with resources to spare.</p><p>Five short parts, about 77 minutes in all; optional cards go deeper. At the end you will predict the time of a new loop without simulating it.</p>",
+    "es": "<p>¿Por qué tres bucles que hacen el mismo trabajo tardan tiempos distintos? La ejecución fuera de orden y las <b>dependencias entre instrucciones</b>, en un procesador con recursos de sobra.</p><p>Cinco partes cortas, unos 77 minutos en total; hay tarjetas opcionales que profundizan más. Al final predecirás el tiempo de un bucle nuevo sin simularlo.</p>",
+    "ca": "<p>Per què tres bucles que fan la mateixa feina triguen temps diferents? L'execució fora d'ordre i les <b>dependències entre instruccions</b>, en un processador amb recursos de sobres.</p><p>Cinc parts curtes, uns 77 minuts en total; hi ha targetes opcionals que aprofundeixen més. Al final prediràs el temps d'un bucle nou sense simular-lo.</p>"
   },
   "version": 1,
   "programs": [
@@ -407,7 +407,8 @@
     "programCritical",
     "timelineCache",
     "programRep",
-    "cacheTrace"
+    "cacheTrace",
+    "analysisThroughput"
   ],
   "locks": {
     "programEditor": true,
@@ -484,7 +485,7 @@
                 "es": "¿Quién marca el tiempo del bucle?",
                 "ca": "Qui marca el temps del bucle?"
               },
-              "minutes": "15–18",
+              "minutes": "16–20",
               "first": "q-pace",
               "last": "recap-4"
             },
@@ -4724,6 +4725,101 @@
           "timeline:pin=off"
         ],
         "next": [
+          "chains-panel"
+        ]
+      },
+      {
+        "id": "chains-panel",
+        "type": "step",
+        "title": {
+          "en": "The chains, without simulating",
+          "es": "Las cadenas, sin simular",
+          "ca": "Les cadenes, sense simular"
+        },
+        "description": {
+          "en": "<p>Each row is a chain between iterations: that of sum, <b>4&nbsp;cycles</b>, and that of i, <b>1&nbsp;cycle</b>. The mark <b>max</b> shows the longest one: the one that sets the time.</p><p>A click on a row shows its chain; a second click, the whole graph again.</p>",
+          "es": "<p>Cada fila es una cadena entre iteraciones: la de sum, <b>4&nbsp;ciclos</b>, y la de i, <b>1&nbsp;ciclo</b>. La marca <b>max</b> señala la más larga: la que marca el tiempo.</p><p>Un clic en una fila muestra su cadena; un segundo clic, otra vez todo el grafo.</p>",
+          "ca": "<p>Cada fila és una cadena entre iteracions: la de sum, <b>4&nbsp;cicles</b>, i la d'i, <b>1&nbsp;cicle</b>. La marca <b>max</b> assenyala la més llarga: la que marca el temps.</p><p>Un clic en una fila mostra la seva cadena; un segon clic, un altre cop tot el graf.</p>"
+        },
+        "anchor": "#right-panel",
+        "position": "inside-top",
+        "wWidth": 760,
+        "actions": [
+          "revertProcessor",
+          "sidePanel:show",
+          "selectProgram:Base",
+          "programView:perf",
+          "reveal:analysis",
+          "closeGraph",
+          "switchTo:staticAnalysisComponent",
+          "waitFor:#latency-bounds [data-chain]"
+        ],
+        "guide": {
+          "stops": [
+            {
+              "targets": [
+                "#latency-bounds"
+              ],
+              "actions": [
+                "closeGraph"
+              ],
+              "text": {
+                "en": "<p>This panel finds, <b>without simulating</b>, the chains that go from one iteration to the next. One row for each chain: that of sum and that of i.</p>",
+                "es": "<p>Este panel busca, <b>sin simular</b>, las cadenas que pasan de una iteración a la siguiente. Una fila por cadena: la de sum y la de i.</p>",
+                "ca": "<p>Aquest panell busca, <b>sense simular</b>, les cadenes que passen d'una iteració a la següent. Una fila per cadena: la de sum i la d'i.</p>"
+              }
+            },
+            {
+              "targets": [
+                "#latency-bounds [data-chain=\"sum\"]",
+                "tr[data-instr=\"3\"]",
+                "tr[data-instr=\"5\"]"
+              ],
+              "text": {
+                "en": "<p>The chain of sum: instructions <b>3 → 5</b>, the two additions. 2 + 2 = <b>4 cycles</b> per iteration, the time of <span class=\"prog\">Base</span>.</p>",
+                "es": "<p>La cadena de sum: instrucciones <b>3 → 5</b>, las dos sumas. 2 + 2 = <b>4 ciclos</b> por iteración, el tiempo de <span class=\"prog\">Base</span>.</p>",
+                "ca": "<p>La cadena de sum: instruccions <b>3 → 5</b>, les dues sumes. 2 + 2 = <b>4 cicles</b> per iteració, el temps de <span class=\"prog\">Base</span>.</p>"
+              }
+            },
+            {
+              "targets": [
+                "#latency-bounds [data-chain=\"sum\"]"
+              ],
+              "press": [
+                "clickChain:sum"
+              ],
+              "text": {
+                "en": "<p>A click on the row draws its chain.</p>",
+                "es": "<p>Un clic en la fila dibuja su cadena.</p>",
+                "ca": "<p>Un clic a la fila dibuixa la seva cadena.</p>"
+              }
+            },
+            {
+              "targets": [
+                ".graph-window",
+                "tr[data-instr=\"3\"]",
+                "tr[data-instr=\"5\"]"
+              ],
+              "text": {
+                "en": "<p>The <b>dependence graph</b>: a box for each iteration, and the chain in red, from one iteration to the next. In the program panel, each instruction of the chain marks the sum that it reads (red) and the one that it writes (blue).</p>",
+                "es": "<p>El <b>grafo de dependencias</b>: una caja por iteración, y la cadena en rojo, de una iteración a la siguiente. En el panel del programa, cada instrucción de la cadena marca el sum que lee (rojo) y el que escribe (azul).</p>",
+                "ca": "<p>El <b>graf de dependències</b>: una caixa per iteració, i la cadena en vermell, d'una iteració a la següent. Al panell del programa, cada instrucció de la cadena marca el sum que llegeix (vermell) i el que escriu (blau).</p>"
+              }
+            },
+            {
+              "targets": [
+                "#latency-bounds [data-chain=\"i\"]"
+              ],
+              "click": true,
+              "text": {
+                "en": "<p>Now you: click the row of <b>i</b> and look at its chain in the graph.</p>",
+                "es": "<p>Ahora tú: haz clic en la fila de <b>i</b> y mira su cadena en el grafo.</p>",
+                "ca": "<p>Ara tu: fes clic a la fila d'<b>i</b> i mira la seva cadena al graf.</p>"
+              }
+            }
+          ]
+        },
+        "next": [
           "rule"
         ]
       },
@@ -4855,15 +4951,16 @@
           "ca": "<span class=\"prog\">V3</span>, simulat"
         },
         "description": {
-          "en": "<p>Your prediction: {{answerCheck.v3-predict.0}} cycles per operation. The simulator: <b>{{cyclesPerAlgOp}}</b>.</p><p>Each iteration has four additions, but only the last one, sum = sum + a, needs the previous sum: <b>2 cycles of chain ÷ 2 operations = 1</b>.</p><ul><li>If you said 4, you counted the four additions, as in <span class=\"prog\">V2</span>: three of them do not need sum.</li><li>If you said 2, you forgot that each iteration does 2 operations.</li></ul><p><span class=\"prog\">V2</span> alone gained nothing. <span class=\"prog\">V1</span> gained half. Both ideas together: <b>a quarter of the time of <span class=\"prog\">Base</span></b>.</p>",
-          "es": "<p>Tu predicción: {{answerCheck.v3-predict.0}} ciclos por operación. El simulador: <b>{{cyclesPerAlgOp}}</b>.</p><p>Cada iteración tiene cuatro sumas, pero solo la última, sum = sum + a, necesita el sum anterior: <b>2 ciclos de cadena ÷ 2 operaciones = 1</b>.</p><ul><li>Si dijiste 4, contaste las cuatro sumas, como en <span class=\"prog\">V2</span>: tres de ellas no necesitan sum.</li><li>Si dijiste 2, olvidaste que cada iteración hace 2 operaciones.</li></ul><p><span class=\"prog\">V2</span> solo no ganaba nada. <span class=\"prog\">V1</span> ganaba la mitad. Las dos ideas juntas: <b>la cuarta parte del tiempo de <span class=\"prog\">Base</span></b>.</p>",
-          "ca": "<p>La teva predicció: {{answerCheck.v3-predict.0}} cicles per operació. El simulador: <b>{{cyclesPerAlgOp}}</b>.</p><p>Cada iteració té quatre sumes, però només l'última, sum = sum + a, necessita el sum anterior: <b>2 cicles de cadena ÷ 2 operacions = 1</b>.</p><ul><li>Si vas dir 4, vas comptar les quatre sumes, com a <span class=\"prog\">V2</span>: tres d'elles no necessiten sum.</li><li>Si vas dir 2, vas oblidar que cada iteració fa 2 operacions.</li></ul><p><span class=\"prog\">V2</span> sol no guanyava res. <span class=\"prog\">V1</span> guanyava la meitat. Les dues idees juntes: <b>la quarta part del temps de <span class=\"prog\">Base</span></b>.</p>"
+          "en": "<p>Your prediction: {{answerCheck.v3-predict.0}} cycles per operation. The simulator: <b>{{cyclesPerAlgOp}}</b>.</p><p>Each iteration has four additions, but only the last one, sum = sum + a, needs the previous sum: <b>2 cycles of chain ÷ 2 operations = 1</b>.</p><ul><li>If you said 4, you counted the four additions, as in <span class=\"prog\">V2</span>: three of them do not need sum.</li><li>If you said 2, you forgot that each iteration does 2 operations.</li></ul><p><span class=\"prog\">V2</span> alone gained nothing. <span class=\"prog\">V1</span> gained half. Both ideas together: <b>a quarter of the time of <span class=\"prog\">Base</span></b>.</p><p>Check it in the <b>Static Analysis</b> panel: the chain of sum, 2 cycles.</p>",
+          "es": "<p>Tu predicción: {{answerCheck.v3-predict.0}} ciclos por operación. El simulador: <b>{{cyclesPerAlgOp}}</b>.</p><p>Cada iteración tiene cuatro sumas, pero solo la última, sum = sum + a, necesita el sum anterior: <b>2 ciclos de cadena ÷ 2 operaciones = 1</b>.</p><ul><li>Si dijiste 4, contaste las cuatro sumas, como en <span class=\"prog\">V2</span>: tres de ellas no necesitan sum.</li><li>Si dijiste 2, olvidaste que cada iteración hace 2 operaciones.</li></ul><p><span class=\"prog\">V2</span> solo no ganaba nada. <span class=\"prog\">V1</span> ganaba la mitad. Las dos ideas juntas: <b>la cuarta parte del tiempo de <span class=\"prog\">Base</span></b>.</p><p>Compruébalo en el panel de <b>Análisis estático</b>: la cadena de sum, 2 ciclos.</p>",
+          "ca": "<p>La teva predicció: {{answerCheck.v3-predict.0}} cicles per operació. El simulador: <b>{{cyclesPerAlgOp}}</b>.</p><p>Cada iteració té quatre sumes, però només l'última, sum = sum + a, necessita el sum anterior: <b>2 cicles de cadena ÷ 2 operacions = 1</b>.</p><ul><li>Si vas dir 4, vas comptar les quatre sumes, com a <span class=\"prog\">V2</span>: tres d'elles no necessiten sum.</li><li>Si vas dir 2, vas oblidar que cada iteració fa 2 operacions.</li></ul><p><span class=\"prog\">V2</span> sol no guanyava res. <span class=\"prog\">V1</span> guanyava la meitat. Les dues idees juntes: <b>la quarta part del temps de <span class=\"prog\">Base</span></b>.</p><p>Comprova-ho al panell d'<b>Anàlisi estàtica</b>: la cadena de sum, 2 cicles.</p>"
         },
         "anchor": "#right-panel",
         "position": "inside-top-left",
         "wWidth": 620,
         "actions": [
           "revertProcessor",
+          "reveal:analysis",
           "reveal:timeline",
           "sidePanel:show",
           "selectProgram:V3",

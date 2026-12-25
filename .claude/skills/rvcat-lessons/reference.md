@@ -106,6 +106,7 @@ parentheses (`{{resource.P1+P3}}` for names with `+`).
 | `programCritical` | % of the critical path and colours of the Program panel |
 | `programRep` | the Rep field |
 | `analysis` | Static Analysis panel |
+| `analysisThroughput` | all of the Static Analysis panel but the latency bounds: summary line, throughput bounds, branches (to show only the chains) |
 | `simulation` | Simulation panel (its button) |
 | `simulationPanel` | contents of the Simulation panel (Run Simulation, results, stored results) |
 | `usage` | diagram of resource usage of the Simulation panel |

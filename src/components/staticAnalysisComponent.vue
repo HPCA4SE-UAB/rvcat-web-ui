@@ -349,7 +349,7 @@
       · {{ t('{n} instructions executed', { n: fmtNum(loops[performanceData.Loop].instructions) }) }}
     </div>
     <!-- Summary: one line -->
-    <div class="bounds-summary">
+    <div class="bounds-summary throughput-part">
       <span class="summary-item" id="latency-limit"
             :title="t('Latency bound: minimum cycles per loop iteration due to the longest cyclic chain of data dependencies')">
         {{ t('Latency') }} <strong>{{ performanceData.LatencyTime.toFixed(2) }}</strong>
@@ -374,7 +374,7 @@
       </span>
     </div>
 
-    <div v-if="performanceData.LatencyRange || performanceData.Branches" class="branch-analysis" id="branch-analysis">
+    <div v-if="performanceData.LatencyRange || performanceData.Branches" class="branch-analysis throughput-part" id="branch-analysis">
       <div v-if="ofLoop && performanceData.LatencyRange" id="paths-range"
            :title="t('Each instruction and each chain of dependences counts with the fraction of the iterations that execute that instruction or chain. The range gives the bounds of the iterations of each path')">
         {{ t('The iterations follow different paths: latency bound from {a} to {b}, throughput bound from {c} to {d}',
@@ -457,14 +457,14 @@
     </div>
 
     <!-- Throughput bounds -->
-    <div class="section-title-and-info bounds-title">
+    <div class="section-title-and-info bounds-title throughput-part">
       <span ref="helpIcon2" class="info-icon" @click="openHelp2" :title="t('Show Help')">
         <img src="/img/info.png" class="info-img">
       </span>
       <span class="header-title">{{ t('Throughput bounds') }}</span>
     </div>
 
-    <div class="bounds-container" id="throughput-bounds">
+    <div class="bounds-container throughput-part" id="throughput-bounds">
       <table class="bounds-table">
         <thead>
           <tr>

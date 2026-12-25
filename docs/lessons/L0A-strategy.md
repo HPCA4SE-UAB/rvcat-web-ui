@@ -246,12 +246,17 @@ it the paradox of part 1.
 - **Awareness**: their first answers appear again ("in part 1 you said: more") next to a table in which
   the new column, times 2 cycles, gives exactly the three times.
 
-### 4.5 The rule (`q-other-chain`, `rule`)
+### 4.5 The rule (`q-other-chain`, `chains-panel`, `rule`)
 - **Before**: the chain of `sum` (4.4).
 - **To learn**: time = latency of the chain between iterations / operations per iteration. If there are
   several chains, the longest one decides.
 - **How**: looks for the other chain of Base (`i = i + 1`, 1 cycle) and says why it does not matter.
-- **Awareness**: applies the rule to a chain that nobody had mentioned.
+  Then `chains-panel` shows the same two chains in the Static Analysis panel, without simulating: only
+  its latency bounds (the lesson hides `analysisThroughput`), a row for each chain with its cycles and
+  the mark max; the guide presses the row of sum (dependence graph, marks in the Program panel) and the
+  student clicks the row of i. The words "latency bound" and the throughput are left for Lesson 2.
+- **Awareness**: applies the rule to a chain that nobody had mentioned. `v3-check` invites to check the
+  chain of V3 in the panel.
 
 ## Part 5. Your turn: a loop that you have not seen (5 min)
 
