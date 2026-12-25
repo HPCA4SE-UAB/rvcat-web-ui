@@ -6,9 +6,9 @@
     "ca": "Lliçó 1. Explicar el rendiment: un cas senzill"
   },
   "description": {
-    "en": "<p>Why do three loops that do the same work take different times? Out-of-order execution and the <b>dependences between instructions</b>, on a processor with resources to spare.</p><p>Five short parts, about 40 minutes in all; optional cards go deeper. At the end you will predict the time of a new loop without simulating it.</p>",
-    "es": "<p>¿Por qué tres bucles que hacen el mismo trabajo tardan tiempos distintos? La ejecución fuera de orden y las <b>dependencias entre instrucciones</b>, en un procesador con recursos de sobra.</p><p>Cinco partes cortas, unos 40 minutos en total; hay tarjetas opcionales que profundizan más. Al final predecirás el tiempo de un bucle nuevo sin simularlo.</p>",
-    "ca": "<p>Per què tres bucles que fan la mateixa feina triguen temps diferents? L'execució fora d'ordre i les <b>dependències entre instruccions</b>, en un processador amb recursos de sobres.</p><p>Cinc parts curtes, uns 40 minuts en total; hi ha targetes opcionals que aprofundeixen més. Al final prediràs el temps d'un bucle nou sense simular-lo.</p>"
+    "en": "<p>Why do three loops that do the same work take different times? Out-of-order execution and the <b>dependences between instructions</b>, on a processor with resources to spare.</p><p>Five short parts, about 60 minutes in all; optional cards go deeper. At the end you will predict the time of a new loop without simulating it.</p>",
+    "es": "<p>¿Por qué tres bucles que hacen el mismo trabajo tardan tiempos distintos? La ejecución fuera de orden y las <b>dependencias entre instrucciones</b>, en un procesador con recursos de sobra.</p><p>Cinco partes cortas, unos 60 minutos en total; hay tarjetas opcionales que profundizan más. Al final predecirás el tiempo de un bucle nuevo sin simularlo.</p>",
+    "ca": "<p>Per què tres bucles que fan la mateixa feina triguen temps diferents? L'execució fora d'ordre i les <b>dependències entre instruccions</b>, en un processador amb recursos de sobres.</p><p>Cinc parts curtes, uns 60 minuts en total; hi ha targetes opcionals que aprofundeixen més. Al final prediràs el temps d'un bucle nou sense simular-lo.</p>"
   },
   "version": 1,
   "programs": [
@@ -454,7 +454,7 @@
                 "es": "¿Menos instrucciones tardan menos?",
                 "ca": "Menys instruccions triguen menys?"
               },
-              "minutes": "8–10",
+              "minutes": "10–12",
               "first": "loop",
               "last": "recap-1"
             },
