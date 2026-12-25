@@ -6,9 +6,9 @@
     "ca": "Lliçó 1. Explicar el rendiment: un cas senzill"
   },
   "description": {
-    "en": "<p>Why do three loops that do the same work take different times? Out-of-order execution and the <b>dependences between instructions</b>, on a processor with resources to spare.</p><p>Five short parts, about 65 minutes in all; optional cards go deeper. At the end you will predict the time of a new loop without simulating it.</p>",
-    "es": "<p>¿Por qué tres bucles que hacen el mismo trabajo tardan tiempos distintos? La ejecución fuera de orden y las <b>dependencias entre instrucciones</b>, en un procesador con recursos de sobra.</p><p>Cinco partes cortas, unos 65 minutos en total; hay tarjetas opcionales que profundizan más. Al final predecirás el tiempo de un bucle nuevo sin simularlo.</p>",
-    "ca": "<p>Per què tres bucles que fan la mateixa feina triguen temps diferents? L'execució fora d'ordre i les <b>dependències entre instruccions</b>, en un processador amb recursos de sobres.</p><p>Cinc parts curtes, uns 65 minuts en total; hi ha targetes opcionals que aprofundeixen més. Al final prediràs el temps d'un bucle nou sense simular-lo.</p>"
+    "en": "<p>Why do three loops that do the same work take different times? Out-of-order execution and the <b>dependences between instructions</b>, on a processor with resources to spare.</p><p>Five short parts, about 70 minutes in all; optional cards go deeper. At the end you will predict the time of a new loop without simulating it.</p>",
+    "es": "<p>¿Por qué tres bucles que hacen el mismo trabajo tardan tiempos distintos? La ejecución fuera de orden y las <b>dependencias entre instrucciones</b>, en un procesador con recursos de sobra.</p><p>Cinco partes cortas, unos 70 minutos en total; hay tarjetas opcionales que profundizan más. Al final predecirás el tiempo de un bucle nuevo sin simularlo.</p>",
+    "ca": "<p>Per què tres bucles que fan la mateixa feina triguen temps diferents? L'execució fora d'ordre i les <b>dependències entre instruccions</b>, en un processador amb recursos de sobres.</p><p>Cinc parts curtes, uns 70 minuts en total; hi ha targetes opcionals que aprofundeixen més. Al final prediràs el temps d'un bucle nou sense simular-lo.</p>"
   },
   "version": 1,
   "programs": [
@@ -484,9 +484,9 @@
                 "es": "¿Quién marca el tiempo del bucle?",
                 "ca": "Qui marca el temps del bucle?"
               },
-              "minutes": "13–16",
+              "minutes": "15–18",
               "first": "q-pace",
-              "last": "rule"
+              "last": "recap-4"
             },
             {
               "label": {
@@ -4743,6 +4743,50 @@
         "style": "takeaway",
         "position": "center",
         "wWidth": 640,
+        "next": [
+          "recap-4"
+        ]
+      },
+      {
+        "id": "recap-4",
+        "type": "step",
+        "style": "takeaway",
+        "position": "center",
+        "wWidth": 720,
+        "title": {
+          "en": "What you have learned",
+          "es": "Lo que has aprendido",
+          "ca": "El que has après"
+        },
+        "selfCheck": {
+          "prompt": {
+            "en": "<p>Before you read the conclusions of this part, <b>write your own</b>: the <b>3 most important ideas</b> that you think you have learned, one sentence for each one.</p>",
+            "es": "<p>Antes de leer las conclusiones de esta parte, <b>escribe las tuyas</b>: las <b>3 ideas más importantes</b> que crees haber aprendido, una frase para cada una.</p>",
+            "ca": "<p>Abans de llegir les conclusions d'aquesta part, <b>escriu les teves</b>: les <b>3 idees més importants</b> que creus haver après, una frase per a cadascuna.</p>"
+          },
+          "ideas": [
+            {
+              "en": "<b>The time of the loop is set by the pace at which the iterations follow one another</b>, not by how long each one lasts, because they overlap. In <span class=\"prog\">Base</span> an iteration lasts 8 cycles, but each new one adds only 4; in <span class=\"prog\">V1</span>, 2.",
+              "es": "<b>El tiempo del bucle lo marca el ritmo con que se siguen las iteraciones</b>, no lo que dura cada una, porque se solapan. En <span class=\"prog\">Base</span> una iteración dura 8 ciclos, pero cada nueva solo añade 4; en <span class=\"prog\">V1</span>, 2.",
+              "ca": "<b>El temps del bucle el marca el ritme amb què se segueixen les iteracions</b>, no el que dura cadascuna, perquè se solapen. A <span class=\"prog\">Base</span> una iteració dura 8 cicles, però cada nova només n'afegeix 4; a <span class=\"prog\">V1</span>, 2."
+            },
+            {
+              "en": "<b>That pace is set by the critical path: the longest chain of dependences that goes from one iteration to the next.</b> It is found by going backwards from the end, to whoever gave the last data. With several chains, the longest decides (the one of sum, not the one of i). What is off it costs nothing, even if it is slow: with loads of 20 cycles, the loop still takes 4.",
+              "es": "<b>Ese ritmo lo marca el camino crítico: la cadena de dependencias más larga que pasa de una iteración a la siguiente.</b> Se encuentra yendo hacia atrás desde el final, a quien dio el último dato. Si hay varias cadenas, decide la más larga (la de sum, no la de i). Lo que está fuera no cuesta nada, aunque sea lento: con cargas de 20 ciclos, el bucle sigue en 4.",
+              "ca": "<b>Aquest ritme el marca el camí crític: la cadena de dependències més llarga que passa d'una iteració a la següent.</b> Es troba anant cap enrere des del final, a qui va donar l'última dada. Si hi ha diverses cadenes, decideix la més llarga (la de sum, no la d'i). El que és fora no costa res, encara que sigui lent: amb càrregues de 20 cicles, el bucle continua en 4."
+            },
+            {
+              "en": "<b>To speed up a loop, the chain must be shortened</b>: cycles per operation = latency of the chain ÷ operations per iteration. This explains the paradox: <span class=\"prog\">V1</span> takes one addition out of the chain and takes half the time; <span class=\"prog\">V2</span> saves instructions, but all of them off the chain, and takes the same time.",
+              "es": "<b>Para acelerar un bucle hay que acortar la cadena</b>: ciclos por operación = latencia de la cadena ÷ operaciones por iteración. Esto explica la paradoja: <span class=\"prog\">V1</span> saca una suma de la cadena y tarda la mitad; <span class=\"prog\">V2</span> ahorra instrucciones, pero todas de fuera de la cadena, y tarda lo mismo.",
+              "ca": "<b>Per accelerar un bucle cal escurçar la cadena</b>: cicles per operació = latència de la cadena ÷ operacions per iteració. Això explica la paradoxa: <span class=\"prog\">V1</span> treu una suma de la cadena i triga la meitat; <span class=\"prog\">V2</span> estalvia instruccions, però totes de fora de la cadena, i triga el mateix."
+            }
+          ]
+        },
+        "description": {
+          "en": "<p class=\"card-key\">Now you can explain the time of a loop without simulating it: find the longest chain that crosses the iterations, and add up its latencies.</p><p class=\"card-point\"><b>Pace, not duration</b>: the iterations overlap; what counts is how much each new one adds.</p><p class=\"card-point\"><b>The critical path</b>: backwards from the end, to whoever gave the last data; with several chains, the longest decides, and what is off it costs nothing.</p><p class=\"card-point\"><b>Shorten the chain</b>: cycles per operation = latency of the chain ÷ operations per iteration; <span class=\"prog\">V1</span> takes one addition out of it, <span class=\"prog\">V2</span> saves instructions off it.</p>",
+          "es": "<p class=\"card-key\">Ahora sabes explicar el tiempo de un bucle sin simularlo: busca la cadena más larga que cruza las iteraciones y suma sus latencias.</p><p class=\"card-point\"><b>Ritmo, no duración</b>: las iteraciones se solapan; lo que cuenta es cuánto añade cada nueva.</p><p class=\"card-point\"><b>El camino crítico</b>: hacia atrás desde el final, a quien dio el último dato; si hay varias cadenas, decide la más larga, y lo que está fuera no cuesta nada.</p><p class=\"card-point\"><b>Acortar la cadena</b>: ciclos por operación = latencia de la cadena ÷ operaciones por iteración; <span class=\"prog\">V1</span> saca una suma de ella, <span class=\"prog\">V2</span> ahorra instrucciones de fuera.</p>",
+          "ca": "<p class=\"card-key\">Ara saps explicar el temps d'un bucle sense simular-lo: busca la cadena més llarga que creua les iteracions i suma'n les latències.</p><p class=\"card-point\"><b>Ritme, no durada</b>: les iteracions se solapen; el que compta és quant n'afegeix cada nova.</p><p class=\"card-point\"><b>El camí crític</b>: cap enrere des del final, a qui va donar l'última dada; si hi ha diverses cadenes, decideix la més llarga, i el que és fora no costa res.</p><p class=\"card-point\"><b>Escurçar la cadena</b>: cicles per operació = latència de la cadena ÷ operacions per iteració; <span class=\"prog\">V1</span> en treu una suma, <span class=\"prog\">V2</span> estalvia instruccions de fora.</p>"
+        },
         "next": [
           "welcome"
         ],
