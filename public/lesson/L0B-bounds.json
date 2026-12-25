@@ -6,9 +6,9 @@
     "ca": "Lliçó 2. I si no hi ha lloc per a totes?"
   },
   "description": {
-    "en": "<p>What limits a loop on a processor with few resources, and what is worth improving? The <b>execution ports</b>, the widths of the processor, and a method of <b>static analysis</b> that predicts the time without simulating.</p><p>Five short parts, about 60 minutes in all. Do Lesson 1 first.</p>",
-    "es": "<p>¿Qué limita un bucle en un procesador con pocos recursos, y qué vale la pena mejorar? Los <b>puertos de ejecución</b>, los anchos del procesador, y un método de <b>análisis estático</b> que predice el tiempo sin simular.</p><p>Cinco partes cortas, unos 60 minutos en total. Haz antes la Lección 1.</p>",
-    "ca": "<p>Què limita un bucle en un processador amb pocs recursos, i què val la pena millorar? Els <b>ports d'execució</b>, les amplades del processador, i un mètode d'<b>anàlisi estàtica</b> que prediu el temps sense simular.</p><p>Cinc parts curtes, uns 60 minuts en total. Fes abans la Lliçó 1.</p>"
+    "en": "<p>What limits a loop on a processor with few resources, and what is worth improving? The <b>execution ports</b>, the widths of the processor, and a method of <b>static analysis</b> that predicts the time without simulating.</p><p>Five short parts, about 65 minutes in all. Do Lesson 1 first.</p>",
+    "es": "<p>¿Qué limita un bucle en un procesador con pocos recursos, y qué vale la pena mejorar? Los <b>puertos de ejecución</b>, los anchos del procesador, y un método de <b>análisis estático</b> que predice el tiempo sin simular.</p><p>Cinco partes cortas, unos 65 minutos en total. Haz antes la Lección 1.</p>",
+    "ca": "<p>Què limita un bucle en un processador amb pocs recursos, i què val la pena millorar? Els <b>ports d'execució</b>, les amplades del processador, i un mètode d'<b>anàlisi estàtica</b> que prediu el temps sense simular.</p><p>Cinc parts curtes, uns 65 minuts en total. Fes abans la Lliçó 1.</p>"
   },
   "version": 1,
   "programs": [
@@ -820,7 +820,7 @@
                 "es": "Tu turno: ¿qué procesador comprarías?",
                 "ca": "El teu torn: quin processador compraries?"
               },
-              "minutes": "10",
+              "minutes": "12–15",
               "first": "buy",
               "last": "scale-check"
             }
@@ -2923,7 +2923,31 @@
           "selectProgram:Base",
           "switchTo:simulationComponent"
         ],
-        "next": []
+        "next": [],
+        "selfCheck": {
+          "prompt": {
+            "en": "<p>Before you read the conclusions of the lesson, <b>write your own</b>: the <b>3 most important ideas</b> that you think you have learned in the whole lesson, one sentence for each one.</p>",
+            "es": "<p>Antes de leer las conclusiones de la lección, <b>escribe las tuyas</b>: las <b>3 ideas más importantes</b> que crees haber aprendido en toda la lección, una frase para cada una.</p>",
+            "ca": "<p>Abans de llegir les conclusions de la lliçó, <b>escriu les teves</b>: les <b>3 idees més importants</b> que creus haver après en tota la lliçó, una frase per a cadascuna.</p>"
+          },
+          "ideas": [
+            {
+              "en": "<b>With few resources, the critical path is only a minimum</b>: an instruction can also wait for a busy port (*), not only for its data (·). That is why <span class=\"prog\">V3</span> goes from 1 to 2 cycles per operation with the same chain.",
+              "es": "<b>Con pocos recursos, el camino crítico es solo un mínimo</b>: una instrucción también puede esperar a un puerto ocupado (*), no solo a sus datos (·). Por eso <span class=\"prog\">V3</span> pasa de 1 a 2 ciclos por operación con la misma cadena.",
+              "ca": "<b>Amb pocs recursos, el camí crític és només un mínim</b>: una instrucció també pot esperar un port ocupat (*), no només les seves dades (·). Per això <span class=\"prog\">V3</span> passa d'1 a 2 cicles per operació amb la mateixa cadena."
+            },
+            {
+              "en": "<b>The minimum time of a loop is the largest of its bounds, and it is computed without simulating</b>: one for each chain (the sum of its latencies) and one for each resource (its instructions ÷ its capacity). Latency does not count here: the ports are pipelined.",
+              "es": "<b>El tiempo mínimo de un bucle es el mayor de sus límites, y se calcula sin simular</b>: uno por cada cadena (la suma de sus latencias) y uno por cada recurso (sus instrucciones ÷ su capacidad). En los recursos la latencia no cuenta, porque los puertos están segmentados.",
+              "ca": "<b>El temps mínim d'un bucle és el més gran dels seus límits, i es calcula sense simular</b>: un per cada cadena (la suma de les seves latències) i un per cada recurs (les seves instruccions ÷ la seva capacitat). En els recursos la latència no compta, perquè els ports són segmentats."
+            },
+            {
+              "en": "<b>It is only worth improving what limits, and only until another limit takes over</b>: <span class=\"prog\">V3</span> needs both ports at once, and then the dispatch rules; <span class=\"prog\">SCALE</span>, with another memory port, goes from 2 to 1.5, not to 1.",
+              "es": "<b>Solo vale la pena mejorar lo que limita, y solo hasta que otro límite pasa a mandar</b>: <span class=\"prog\">V3</span> necesita los dos puertos a la vez, y después manda el dispatch; <span class=\"prog\">SCALE</span>, con otro puerto de memoria, pasa de 2 a 1,5, no a 1.",
+              "ca": "<b>Només val la pena millorar el que limita, i només fins que un altre límit passa a manar</b>: <span class=\"prog\">V3</span> necessita els dos ports alhora, i després mana el dispatch; <span class=\"prog\">SCALE</span>, amb un altre port de memòria, passa de 2 a 1,5, no a 1."
+            }
+          ]
+        }
       }
     ]
   }
