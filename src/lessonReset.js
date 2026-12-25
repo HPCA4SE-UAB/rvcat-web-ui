@@ -28,6 +28,7 @@ export const STORED_KEYS = [
 // What is stored and a lesson does not reset, and why
 export const KEPT_KEYS = {
   language: 'reader', textScale: 'reader', authorMode: 'reader',
+  selfCheckSkipDecided: 'reader (refused the warnings to write the own conclusions: how many, in which lesson and version)',
   simulationSpeed: 'measure of this computer (estimated time of a simulation)',
   rvcatOptions: 'version', introLessonOffered: 'version', tutorialDistributionSeen: 'version',
   lessonIndex: 'lessons', lessonSession: 'lessons', tutorialSnapshot: 'tutorials', tutorialOptions: 'tutorials',

@@ -1,7 +1,11 @@
 <script setup>
   // The conclusions of the student, before the ones of the lesson (src/selfCheck.js): write them (or
   // not), compare them idea by idea, and then the card shows the conclusions of the lesson.
-  import { ref, computed, nextTick } from 'vue'
+  // Not writing them: the first time, a warning (why trying to remember helps, with studies) and two
+  // buttons. If the student still does not write them, it is not shown again in that lesson and version;
+  // in another lesson, or in a new version of RVCAT, a shorter one; after a second "no", never again.
+  import { ref, computed, nextTick, inject } from 'vue'
+  import { RVCAT_VERSION } from '@/common'
   import { t } from '@/i18n'
   import { sentences, allMarked, countLevel, markComplete, marksForRecord } from '@/selfCheck'
 
@@ -28,9 +32,36 @@
     nextTick(() => rootEl.value?.querySelector('.self-level')?.focus({ preventScroll: true }))
   }
   function skip() {
+    if (shownLevel) {                  // the decision after a warning: { n: warnings refused, lesson, version }
+      try { localStorage.setItem(SKIP_DECIDED, JSON.stringify({ n: shownLevel, lesson: lessonId(), version: RVCAT_VERSION })) } catch { /* not stored */ }
+    }
+    warning.value = 0
     change({ skipped: true })
     emit('event', { step: 'skip' })
   }
+  const SKIP_DECIDED = 'selfCheckSkipDecided'
+  const simState = inject('simulationState', null)
+  const lessonId = () => simState?.lesson?.id ?? null
+  const warning = ref(0)               // 0: none; 1: the first warning; 2: the shorter one
+  let shownLevel = 0                   // (in this card, once: "I will try" and then not writing goes on)
+  function decision() {
+    try { const v = JSON.parse(localStorage.getItem(SKIP_DECIDED)); return v && typeof v === 'object' ? v : null } catch { return null }
+  }
+  function askSkip() {
+    const d = decision()
+    let level = 1
+    if (shownLevel || (d && (d.n >= 2 || (d.lesson === lessonId() && d.version === RVCAT_VERSION)))) level = 0
+    else if (d) level = 2
+    if (!level) { skip(); return }
+    warning.value = level
+    shownLevel = level
+  }
+  function tryAgain() {
+    warning.value = 0
+    nextTick(() => rootEl.value?.querySelector('#self-check-text')?.focus({ preventScroll: true }))
+  }
+  const STUDIES = ['10.1111/j.1467-9280.2006.01693.x', '10.1126/science.1199327', '10.1177/1529100612453266']
+  const studies = STUDIES.map((d, i) => `<a href="https://doi.org/${d}" target="_blank" rel="noopener">${i + 1}</a>`).join(', ')
 
   // the idea that waits for its sentence
   const waiting = computed(() => marks.value.findIndex(m => m && !markComplete(m)))
@@ -63,8 +94,18 @@
                 :placeholder="t('Your conclusions, in your own words')" @keydown.stop></textarea>
       <p class="self-note">{{ recording ? t('When you go on, the text is closed, and it is kept in the record of the lesson, for your teacher.')
                                         : t('When you go on, the text is closed. It stays in this browser: nobody else sees it.') }}</p>
-      <div class="self-actions">
-        <button class="tutorial-btn" id="self-check-skip" data-track="self-check-skip" @click="skip">{{ t('I prefer not to write them') }}</button>
+      <div v-if="warning" class="self-warning" id="self-check-warning" role="alertdialog">
+        <div class="self-warning-title">{{ t('Sure? Those two minutes pay off the most.') }}</div>
+        <p v-if="warning === 2" v-html="t('Trying to remember and sum up, even if it comes out half right, is what fixes best what you have learned ({refs}).', { refs: studies })"></p>
+        <p v-else v-html="t('Trying to remember and sum up in your own words, even if it comes out half right, is one of the things that help learning the most: it fixes what you know and shows you what you do not know yet. Rereading the right answer gives the feeling of knowing it, but it is forgotten sooner. Many studies on how the brain learns say so ({refs}).', { refs: studies })"></p>
+        <p v-if="warning === 1">{{ recording ? t('It does not have to be right: it is for you.') : t('It does not have to be right: nobody else will read it.') }}</p>
+        <div class="self-actions">
+          <button class="tutorial-btn tutorial-btn-primary" id="self-check-try" data-track="self-check-try" @click="tryAgain">{{ t('OK, I will try') }}</button>
+          <button class="tutorial-btn" id="self-check-skip-sure" data-track="self-check-skip-sure" @click="skip">{{ t('See the conclusions') }}</button>
+        </div>
+      </div>
+      <div v-else class="self-actions">
+        <button class="tutorial-btn" id="self-check-skip" data-track="self-check-skip" @click="askSkip">{{ t('I prefer not to write them') }}</button>
         <button class="tutorial-btn tutorial-btn-primary" id="self-check-close" data-track="self-check-close" :disabled="!canClose" @click="closeText">{{ t('Compare them with the ones of the lesson') }}</button>
       </div>
     </template>
@@ -107,6 +148,10 @@
   .self-note { margin: 4px 0 8px; color: #666; font-size: 0.88rem; }
   .self-actions { display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap; margin: 8px 0; }
   .self-title { font-weight: 700; margin: 8px 0 4px; }
+  .self-warning { margin: 8px 0; padding: 8px 12px; background: #fff8e1; border: 2px solid #ff9800; border-radius: 8px; }
+  .self-warning-title { font-weight: 700; color: #8a4f00; margin-bottom: 4px; }
+  .self-warning p { margin: 4px 0; }
+  .self-warning a { color: #1565c0; }
   .self-text { padding: 8px 10px; background: white; border: 2px solid #ddd; border-radius: 6px; max-height: 26vh; overflow-y: auto; }
   .self-text.asking { border-color: #ff9800; }
   .self-phrase { display: inline; font: inherit; text-align: left; background: none; border: none; border-radius: 4px; padding: 1px 3px; color: #222; cursor: default; }

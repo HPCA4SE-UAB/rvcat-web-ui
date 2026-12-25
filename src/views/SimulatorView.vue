@@ -55,8 +55,9 @@ const { importRVCAT }               = useRVCAT_Api();
         console.error('Error when parsing localStorage:', error)
       }
     }
-    // the language, the author mode and the size of the text are kept
-    const kept = Object.fromEntries(['language', 'authorMode', 'textScale']
+    // the language, the author mode, the size of the text and the decision of not writing the own
+    // conclusions (SelfConclusions.vue) are kept
+    const kept = Object.fromEntries(['language', 'authorMode', 'textScale', 'selfCheckSkipDecided']
       .map(k => [k, localStorage.getItem(k)]).filter(([, v]) => v !== null))
     localStorage.clear()
     for (const [k, v] of Object.entries(kept)) localStorage.setItem(k, v)

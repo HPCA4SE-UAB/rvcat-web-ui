@@ -6,9 +6,9 @@
     "ca": "Lliçó 1. Explicar el rendiment: un cas senzill"
   },
   "description": {
-    "en": "<p>Why do three loops that do the same work take different times? Out-of-order execution and the <b>dependences between instructions</b>, on a processor with resources to spare.</p><p>Five short parts, about 60 minutes in all; optional cards go deeper. At the end you will predict the time of a new loop without simulating it.</p>",
-    "es": "<p>¿Por qué tres bucles que hacen el mismo trabajo tardan tiempos distintos? La ejecución fuera de orden y las <b>dependencias entre instrucciones</b>, en un procesador con recursos de sobra.</p><p>Cinco partes cortas, unos 60 minutos en total; hay tarjetas opcionales que profundizan más. Al final predecirás el tiempo de un bucle nuevo sin simularlo.</p>",
-    "ca": "<p>Per què tres bucles que fan la mateixa feina triguen temps diferents? L'execució fora d'ordre i les <b>dependències entre instruccions</b>, en un processador amb recursos de sobres.</p><p>Cinc parts curtes, uns 60 minuts en total; hi ha targetes opcionals que aprofundeixen més. Al final prediràs el temps d'un bucle nou sense simular-lo.</p>"
+    "en": "<p>Why do three loops that do the same work take different times? Out-of-order execution and the <b>dependences between instructions</b>, on a processor with resources to spare.</p><p>Five short parts, about 65 minutes in all; optional cards go deeper. At the end you will predict the time of a new loop without simulating it.</p>",
+    "es": "<p>¿Por qué tres bucles que hacen el mismo trabajo tardan tiempos distintos? La ejecución fuera de orden y las <b>dependencias entre instrucciones</b>, en un procesador con recursos de sobra.</p><p>Cinco partes cortas, unos 65 minutos en total; hay tarjetas opcionales que profundizan más. Al final predecirás el tiempo de un bucle nuevo sin simularlo.</p>",
+    "ca": "<p>Per què tres bucles que fan la mateixa feina triguen temps diferents? L'execució fora d'ordre i les <b>dependències entre instruccions</b>, en un processador amb recursos de sobres.</p><p>Cinc parts curtes, uns 65 minuts en total; hi ha targetes opcionals que aprofundeixen més. Al final prediràs el temps d'un bucle nou sense simular-lo.</p>"
   },
   "version": 1,
   "programs": [
@@ -464,9 +464,9 @@
                 "es": "De una en una: ¿cuánto cuesta una iteración?",
                 "ca": "D'una en una: quant costa una iteració?"
               },
-              "minutes": "5–8",
+              "minutes": "7–10",
               "first": "latency",
-              "last": "q-seq-v1"
+              "last": "recap-2"
             },
             {
               "label": {
@@ -1856,6 +1856,50 @@
           "timeline:reveal=off",
           "timeline:brace=7-35"
         ],
+        "next": [
+          "recap-2"
+        ]
+      },
+      {
+        "id": "recap-2",
+        "type": "step",
+        "style": "takeaway",
+        "position": "center",
+        "wWidth": 720,
+        "title": {
+          "en": "What you have learned",
+          "es": "Lo que has aprendido",
+          "ca": "El que has après"
+        },
+        "selfCheck": {
+          "prompt": {
+            "en": "<p>Before you read the conclusions of this part, <b>write your own</b>: the <b>3 most important ideas</b> that you think you have learned, one sentence for each one.</p>",
+            "es": "<p>Antes de leer las conclusiones de esta parte, <b>escribe las tuyas</b>: las <b>3 ideas más importantes</b> que crees haber aprendido, una frase para cada una.</p>",
+            "ca": "<p>Abans de llegir les conclusions d'aquesta part, <b>escriu les teves</b>: les <b>3 idees més importants</b> que creus haver après, una frase per a cadascuna.</p>"
+          },
+          "ideas": [
+            {
+              "en": "Each instruction goes through <b>stages</b> (<b class=\"stage\">D</b> <b class=\"stage\">E</b> <b class=\"stage\">W</b> <b class=\"stage\">R</b>), and only the execution (<b class=\"stage\">E</b>) depends on the instruction: it lasts its <b>latency</b> (a load 4 cycles, a float addition 2, the rest 1); the other stages, 1 cycle each.",
+              "es": "Cada instrucción pasa por <b>etapas</b> (<b class=\"stage\">D</b> <b class=\"stage\">E</b> <b class=\"stage\">W</b> <b class=\"stage\">R</b>), y solo la ejecución (<b class=\"stage\">E</b>) depende de la instrucción: dura su <b>latencia</b> (una carga 4 ciclos, una suma de reales 2, el resto 1); las demás etapas, 1 ciclo cada una.",
+              "ca": "Cada instrucció passa per <b>etapes</b> (<b class=\"stage\">D</b> <b class=\"stage\">E</b> <b class=\"stage\">W</b> <b class=\"stage\">R</b>), i només l'execució (<b class=\"stage\">E</b>) depèn de la instrucció: dura la seva <b>latència</b> (una càrrega 4 cicles, una suma de reals 2, la resta 1); les altres etapes, 1 cicle cadascuna."
+            },
+            {
+              "en": "<b>One instruction at a time</b>, the time is a sum: <b class=\"stage\">D</b> + <b class=\"stage\">E</b> + <b class=\"stage\">W</b> of each instruction, <b>29 cycles</b> per iteration of <span class=\"prog\">Base</span>. The retire (<b class=\"stage\">R</b>) adds no time: it overlaps with the dispatch of the next one.",
+              "es": "<b>De una instrucción en una</b>, el tiempo es una suma: <b class=\"stage\">D</b> + <b class=\"stage\">E</b> + <b class=\"stage\">W</b> de cada instrucción, <b>29 ciclos</b> por iteración de <span class=\"prog\">Base</span>. El retiro (<b class=\"stage\">R</b>) no añade tiempo: se solapa con el dispatch de la siguiente.",
+              "ca": "<b>D'una instrucció en una</b>, el temps és una suma: <b class=\"stage\">D</b> + <b class=\"stage\">E</b> + <b class=\"stage\">W</b> de cada instrucció, <b>29 cicles</b> per iteració de <span class=\"prog\">Base</span>. La retirada (<b class=\"stage\">R</b>) no afegeix temps: se solapa amb el dispatch de la següent."
+            },
+            {
+              "en": "<b>A model is checked against the measurements</b>, and this one fails: it gives 29 cycles for <span class=\"prog\">Base</span> and for <span class=\"prog\">V1</span>, and 4 and 2 are measured. The processor executes <b>several instructions at the same time</b>, and differently in <span class=\"prog\">Base</span> and in <span class=\"prog\">V1</span>.",
+              "es": "<b>Un modelo se valida comparándolo con lo que se mide</b>, y este falla: da 29 ciclos para <span class=\"prog\">Base</span> y para <span class=\"prog\">V1</span>, y se miden 4 y 2. El procesador ejecuta <b>varias instrucciones a la vez</b>, y de forma distinta en <span class=\"prog\">Base</span> y en <span class=\"prog\">V1</span>.",
+              "ca": "<b>Un model es valida comparant-lo amb el que es mesura</b>, i aquest falla: dona 29 cicles per a <span class=\"prog\">Base</span> i per a <span class=\"prog\">V1</span>, i se'n mesuren 4 i 2. El processador executa <b>diverses instruccions alhora</b>, i de manera diferent a <span class=\"prog\">Base</span> i a <span class=\"prog\">V1</span>."
+            }
+          ]
+        },
+        "description": {
+          "en": "<p class=\"card-key\">Now you know what an instruction costs, and how long a loop would take one instruction at a time; and you know that the processor does not work like that.</p><p class=\"card-point\"><b>Stages and latency</b>: <b class=\"stage\">D</b> <b class=\"stage\">E</b> <b class=\"stage\">W</b> <b class=\"stage\">R</b>; only <b class=\"stage\">E</b> depends on the instruction, and it lasts its latency.</p><p class=\"card-point\"><b>One at a time</b>: the sum of <b class=\"stage\">D</b> + <b class=\"stage\">E</b> + <b class=\"stage\">W</b> of each instruction, 29 cycles per iteration; <b class=\"stage\">R</b> overlaps with the next <b class=\"stage\">D</b>.</p><p class=\"card-point\"><b>Checked against the measurements</b>: 29 cycles for <span class=\"prog\">Base</span> and for <span class=\"prog\">V1</span>, and 4 and 2 are measured; the processor executes several instructions at the same time. How, the next part shows.</p>",
+          "es": "<p class=\"card-key\">Ahora sabes qué cuesta una instrucción y cuánto tardaría un bucle si se ejecutara de una en una; y sabes que el procesador no lo hace así.</p><p class=\"card-point\"><b>Etapas y latencia</b>: <b class=\"stage\">D</b> <b class=\"stage\">E</b> <b class=\"stage\">W</b> <b class=\"stage\">R</b>; solo <b class=\"stage\">E</b> depende de la instrucción, y dura su latencia.</p><p class=\"card-point\"><b>De una en una</b>: la suma de <b class=\"stage\">D</b> + <b class=\"stage\">E</b> + <b class=\"stage\">W</b> de cada instrucción, 29 ciclos por iteración; <b class=\"stage\">R</b> se solapa con el <b class=\"stage\">D</b> siguiente.</p><p class=\"card-point\"><b>Comparado con lo medido</b>: 29 ciclos para <span class=\"prog\">Base</span> y para <span class=\"prog\">V1</span>, y se miden 4 y 2; el procesador ejecuta varias instrucciones a la vez. Cómo, lo muestra la parte siguiente.</p>",
+          "ca": "<p class=\"card-key\">Ara saps què costa una instrucció i quant trigaria un bucle si s'executés d'una en una; i saps que el processador no ho fa així.</p><p class=\"card-point\"><b>Etapes i latència</b>: <b class=\"stage\">D</b> <b class=\"stage\">E</b> <b class=\"stage\">W</b> <b class=\"stage\">R</b>; només <b class=\"stage\">E</b> depèn de la instrucció, i dura la seva latència.</p><p class=\"card-point\"><b>D'una en una</b>: la suma de <b class=\"stage\">D</b> + <b class=\"stage\">E</b> + <b class=\"stage\">W</b> de cada instrucció, 29 cicles per iteració; <b class=\"stage\">R</b> se solapa amb el <b class=\"stage\">D</b> següent.</p><p class=\"card-point\"><b>Comparat amb el que es mesura</b>: 29 cicles per a <span class=\"prog\">Base</span> i per a <span class=\"prog\">V1</span>, i se'n mesuren 4 i 2; el processador executa diverses instruccions alhora. Com, ho mostra la part següent.</p>"
+        },
         "next": [
           "welcome"
         ],
