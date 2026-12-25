@@ -28,3 +28,6 @@ coverage
 *.sw?
 
 *.tsbuildinfo
+
+# browser profiles of test runs
+/profile[0-9]*/
