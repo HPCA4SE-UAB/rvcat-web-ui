@@ -1036,6 +1036,124 @@
         "es": "<p>Patrón que combina un conjunto de elementos en un solo valor con una operación asociativa (suma, máximo…). La suma de todos los elementos de un vector es una reducción: su acumulador crea una cadena entre iteraciones.</p>",
         "ca": "<p>Patró que combina un conjunt d'elements en un sol valor amb una operació associativa (suma, màxim…). La suma de tots els elements d'un vector és una reducció: el seu acumulador crea una cadena entre iteracions.</p>"
       }
+    },
+    "constprop": {
+      "term": {
+        "en": "Constant propagation",
+        "es": "Propagación de constantes (constant propagation)",
+        "ca": "Propagació de constants (constant propagation)"
+      },
+      "forms": {
+        "en": [
+          "constant propagation",
+          "constant folding"
+        ],
+        "es": [
+          "propagación de constantes",
+          "constant propagation"
+        ],
+        "ca": [
+          "propagació de constants",
+          "constant propagation"
+        ]
+      },
+      "def": {
+        "en": "<p>An optimization of the compiler: when the value of a variable is known at compile time, the compiler puts that value in its place, and it computes already the operations that only use constants (<i>constant folding</i>). For example, with <code>n = 8; x = n * 4;</code>, the compiled program does directly <code>x = 32</code>.</p><p><b>Why it matters</b>: it removes instructions, and above all it opens the door to other optimizations. If the number of iterations of a loop is a known constant, the compiler can unroll the whole loop (loop unrolling) or remove code that is never executed. After inlining, the constant arguments of a call are propagated inside the body of the function.</p>",
+        "es": "<p>Una optimización del compilador: cuando el valor de una variable se conoce al compilar, el compilador pone ese valor en su lugar, y calcula ya las operaciones que solo usan constantes (<i>constant folding</i>). Por ejemplo, con <code>n = 8; x = n * 4;</code>, el programa compilado hace directamente <code>x = 32</code>.</p><p><b>Por qué importa</b>: quita instrucciones, y sobre todo abre la puerta a otras optimizaciones. Si el número de iteraciones de un bucle es una constante conocida, el compilador puede desenrollar el bucle entero o quitar código que nunca se ejecuta. Tras el inlining, los argumentos constantes de una llamada se propagan dentro del cuerpo de la función.</p>",
+        "ca": "<p>Una optimització del compilador: quan el valor d'una variable es coneix en compilar, el compilador posa aquest valor al seu lloc, i calcula ja les operacions que només fan servir constants (<i>constant folding</i>). Per exemple, amb <code>n = 8; x = n * 4;</code>, el programa compilat fa directament <code>x = 32</code>.</p><p><b>Per què importa</b>: treu instruccions, i sobretot obre la porta a altres optimitzacions. Si el nombre d'iteracions d'un bucle és una constant coneguda, el compilador pot desenrotllar el bucle sencer o treure codi que no s'executa mai. Després de l'inlining, els arguments constants d'una crida es propaguen dins del cos de la funció.</p>"
+      }
+    },
+    "alias": {
+      "term": {
+        "en": "Pointer aliasing and alias analysis",
+        "es": "Aliasing de punteros y análisis de alias (pointer aliasing, alias analysis)",
+        "ca": "Aliasing de punters i anàlisi d'àlies (pointer aliasing, alias analysis)"
+      },
+      "forms": {
+        "en": [
+          "pointer aliasing",
+          "alias analysis",
+          "aliasing",
+          "aliases",
+          "alias"
+        ],
+        "es": [
+          "aliasing de punteros",
+          "análisis de alias",
+          "pointer aliasing",
+          "alias analysis",
+          "aliasing",
+          "alias"
+        ],
+        "ca": [
+          "aliasing de punters",
+          "anàlisi d'àlies",
+          "pointer aliasing",
+          "alias analysis",
+          "aliasing",
+          "àlies"
+        ]
+      },
+      "def": {
+        "en": "<p>Two pointers are <b>aliases</b> if they can point to the same position in memory. <b>Alias analysis</b> is the part of the compiler that tries to prove that two memory accesses do not overlap.</p><p><b>If it cannot prove it</b>, the compiler has to be cautious: it cannot keep in a register a value that could be changed by a write through the other pointer, nor change the order of loads and stores, nor vectorize. For example, in <code>for (i…) s[0] += v[i];</code>, s[0] could be inside v, so the compiler reads and writes s[0] in memory in every iteration.</p><p><b>Solutions</b>: accumulate in a local variable, declare the pointers with <code>restrict</code> (C99) to promise that they do not overlap, or let the compiler check the addresses at run time and choose between two versions of the loop.</p><p><b>In the processor</b>: the hardware also checks, during the execution, that a load does not go ahead of an earlier store to the same address; if it does, it gets the value from that store or executes again. RVCAT does not simulate these memory dependences: it computes the values in program order, so the results are always right, but in the timing a load never waits for an earlier store.</p>",
+        "es": "<p>Dos punteros son <b>alias</b> si pueden apuntar a la misma posición de memoria. El <b>análisis de alias</b> es la parte del compilador que intenta demostrar que dos accesos a memoria no se solapan.</p><p><b>Si no lo puede demostrar</b>, el compilador tiene que ser prudente: no puede guardar en un registro un valor que se podría modificar al escribir a través del otro puntero, ni cambiar el orden de lecturas y escrituras, ni vectorizar. Por ejemplo, en <code>for (i…) s[0] += v[i];</code>, s[0] podría estar dentro de v, así que el compilador lee y escribe s[0] en memoria en cada iteración.</p><p><b>Soluciones</b>: acumular en una variable local, declarar los punteros con <code>restrict</code> (C99) para prometer que no se solapan, o dejar que el compilador compruebe las direcciones en ejecución y elija entre dos versiones del bucle.</p><p><b>En el procesador</b>: el hardware también comprueba, durante la ejecución, que una lectura no se adelante a una escritura anterior a la misma dirección; si pasa, toma el dato de esa escritura o se vuelve a ejecutar. RVCAT no simula estas dependencias de memoria: calcula los valores en el orden del programa, así que los resultados siempre son correctos, pero en el tiempo una lectura nunca espera a una escritura anterior.</p>",
+        "ca": "<p>Dos punters són <b>àlies</b> si poden apuntar a la mateixa posició de memòria. L'<b>anàlisi d'àlies</b> és la part del compilador que intenta demostrar que dos accessos a memòria no se solapen.</p><p><b>Si no ho pot demostrar</b>, el compilador ha de ser prudent: no pot guardar en un registre un valor que es podria modificar en escriure a través de l'altre punter, ni canviar l'ordre de lectures i escriptures, ni vectoritzar. Per exemple, a <code>for (i…) s[0] += v[i];</code>, s[0] podria ser dins de v, així que el compilador llegeix i escriu s[0] a memòria a cada iteració.</p><p><b>Solucions</b>: acumular en una variable local, declarar els punters amb <code>restrict</code> (C99) per prometre que no se solapen, o deixar que el compilador comprovi les adreces en execució i triï entre dues versions del bucle.</p><p><b>Al processador</b>: el maquinari també comprova, durant l'execució, que una lectura no s'avanci a una escriptura anterior a la mateixa adreça; si passa, pren la dada d'aquesta escriptura o es torna a executar. RVCAT no simula aquestes dependències de memòria: calcula els valors en l'ordre del programa, així que els resultats sempre són correctes, però en el temps una lectura no espera mai una escriptura anterior.</p>"
+      }
+    },
+    "regalloc": {
+      "term": {
+        "en": "Register allocation",
+        "es": "Asignación de registros (register allocation)",
+        "ca": "Assignació de registres (register allocation)"
+      },
+      "forms": {
+        "en": [
+          "register allocation",
+          "register pressure",
+          "spills",
+          "spill"
+        ],
+        "es": [
+          "asignación de registros",
+          "presión de registros",
+          "register allocation",
+          "spill"
+        ],
+        "ca": [
+          "assignació de registres",
+          "pressió de registres",
+          "register allocation",
+          "spill"
+        ]
+      },
+      "def": {
+        "en": "<p>The phase of the compiler that decides which variables are kept in the registers of the ISA, which are few (in x86-64, 16 integer and 16 vector registers), and which ones in memory.</p><p><b>Register pressure</b>: if there are more live variables than registers, some of them are stored in memory and loaded again later (<i>spill</i>), and this adds loads, stores and latency. Unrolling a loop or using several accumulators increases this pressure.</p><p><b>Reusing a register</b> creates false dependences between independent instructions. The processor removes them with register renaming, which translates the few registers of the ISA into many physical registers.</p>",
+        "es": "<p>La fase del compilador que decide qué variables se guardan en los registros de la ISA, que son pocos (en x86-64, 16 enteros y 16 vectoriales), y cuáles en memoria.</p><p><b>Presión de registros</b>: si hay más variables vivas que registros, algunas se guardan en memoria y se recargan después (<i>spill</i>), y eso añade lecturas, escrituras y latencia. Desenrollar un bucle o usar varios acumuladores aumenta esa presión.</p><p><b>Reutilizar un registro</b> crea dependencias falsas entre instrucciones independientes. El procesador las elimina con el renombrado de registros, que traduce los pocos registros de la ISA a muchos registros físicos.</p>",
+        "ca": "<p>La fase del compilador que decideix quines variables es guarden als registres de la ISA, que són pocs (a x86-64, 16 enters i 16 vectorials), i quines a memòria.</p><p><b>Pressió de registres</b>: si hi ha més variables vives que registres, algunes es guarden a memòria i es tornen a carregar després (<i>spill</i>), i això afegeix lectures, escriptures i latència. Desenrotllar un bucle o fer servir diversos acumuladors augmenta aquesta pressió.</p><p><b>Reutilitzar un registre</b> crea dependències falses entre instruccions independents. El processador les elimina amb el reanomenament de registres, que tradueix els pocs registres de la ISA a molts registres físics.</p>"
+      }
+    },
+    "throughput": {
+      "term": {
+        "en": "Throughput",
+        "es": "Throughput (productividad)",
+        "ca": "Throughput (productivitat)"
+      },
+      "forms": {
+        "en": [
+          "throughput"
+        ],
+        "es": [
+          "throughput"
+        ],
+        "ca": [
+          "throughput"
+        ]
+      },
+      "def": {
+        "en": "<p>The amount of work completed per unit of time: instructions per cycle (IPC), operations per cycle of a port, or bytes per second of the memory. It is the complement of the latency, the time that <i>one</i> operation takes.</p><p><b>Example</b>: a pipelined unit with a latency of 4 cycles can start a new operation every cycle, so its throughput is 1 operation per cycle.</p><p><b>In a loop</b>, the throughput is limited by the busiest resource (dispatch, retire or a port), and this gives the throughput bound.</p>",
+        "es": "<p>La cantidad de trabajo que se completa por unidad de tiempo: instrucciones por ciclo (IPC), operaciones por ciclo de un puerto, o bytes por segundo de la memoria. Es lo complementario de la latencia, el tiempo que tarda <i>una</i> operación.</p><p><b>Ejemplo</b>: una unidad segmentada con latencia de 4 ciclos puede empezar una operación nueva cada ciclo, así que su throughput es de 1 operación por ciclo.</p><p><b>En un bucle</b>, el throughput lo limita el recurso más ocupado (dispatch, retire o un puerto), y de ahí sale la cota de throughput.</p>",
+        "ca": "<p>La quantitat de feina que es completa per unitat de temps: instruccions per cicle (IPC), operacions per cicle d'un port, o bytes per segon de la memòria. És el complement de la latència, el temps que triga <i>una</i> operació.</p><p><b>Exemple</b>: una unitat segmentada amb latència de 4 cicles pot començar una operació nova cada cicle, així que el seu throughput és d'1 operació per cicle.</p><p><b>En un bucle</b>, el throughput el limita el recurs més ocupat (dispatch, retire o un port), i d'aquí surt la cota de throughput.</p>"
+      }
     }
   }
 }
