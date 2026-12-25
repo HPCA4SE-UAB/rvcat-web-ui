@@ -15,7 +15,7 @@ what limits it, and which change would make it faster.
 **What is left out**: the size of the ROB (one sentence: "here it is large enough"), caches and branch
 mispredictions.
 
-**Processor**: `L0B-CPU`, the same as `L0-CPU`. Dispatch and retire 4, ROB 100; P0 INT+BRANCH, P1 MEM, P2 INT,
+**Processor**: `L2-CPU`, the same as `L0-CPU`. Dispatch and retire 4, ROB 100; P0 INT+BRANCH, P1 MEM, P2 INT,
 P3 FLOAT+INT. The same latencies as in L0A.
 
 | Cycles per iteration | Chain | Loads + stores / P1 | FLOAT / P3 | Instructions / 4 | Minimum | Per operation | Simulated |
@@ -163,5 +163,5 @@ what the next one will be.
 - **Simulator**: the Static Analysis panel is hidden until 4.2, and again in 5.2 (hidden part `analysis`).
   `timeline:portRows=on` unfolds the rows of the ports in `q-star` and `q-who`, and these two cards are at
   the bottom right, under the details of the timeline, that the student needs.
-- **Purchases**: the student chooses, and the card loads a processor prepared in advance (`L0B-MEM`,
-  `L0B-FLOAT`, `L0B-both`): editing ports by hand would take time and teach nothing here.
+- **Purchases**: the student chooses, and the card loads a processor prepared in advance (`L2-MEM`,
+  `L2-FLOAT`, `L2-both`): editing ports by hand would take time and teach nothing here.

@@ -17,7 +17,7 @@ dependences, without simulating.
 removes this assumption". Ports, `*`, dispatch width, throughput and the Static Analysis panel do not
 appear. Branch prediction: one sentence ("the processor goes on without waiting for the branch").
 
-**Processor**: `L0A-CPU`, embedded. Dispatch and retire 8, ROB 200, 11 ports: 1 INT+BRANCH, 2 INT,
+**Processor**: `L1-CPU`, embedded. Dispatch and retire 8, ROB 200, 11 ports: 1 INT+BRANCH, 2 INT,
 4 MEM, 4 FLOAT. Latencies: FLOAT 2, LOAD 4, the rest 1. No row of any program has `*`.
 
 | N = 1,000 | Instructions in the loop | Operations per iteration | Cycles/operation | Additions in the chain, per operation |

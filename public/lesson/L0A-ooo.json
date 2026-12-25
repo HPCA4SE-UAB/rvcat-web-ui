@@ -307,7 +307,7 @@
   ],
   "processors": [
     {
-      "name": "L0A-CPU",
+      "name": "L1-CPU",
       "dispatch": 8,
       "retire": 8,
       "ROBsize": 200,
@@ -384,7 +384,7 @@
   ],
   "start": {
     "program": "Base",
-    "processor": "L0A-CPU",
+    "processor": "L1-CPU",
     "N": 1000
   },
   "hidden": [

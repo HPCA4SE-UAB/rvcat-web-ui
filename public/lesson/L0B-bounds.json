@@ -1,14 +1,14 @@
 {
   "lesson": "L0B-bounds",
   "title": {
-    "en": "Lesson 0B: what if there is no room for all of them?",
-    "es": "Lección 0B: ¿y si no hay sitio para todas?",
-    "ca": "Lliçó 0B: i si no hi ha lloc per a totes?"
+    "en": "Lesson 2. What if there is no room for all of them?",
+    "es": "Lección 2. ¿Y si no hay sitio para todas?",
+    "ca": "Lliçó 2. I si no hi ha lloc per a totes?"
   },
   "description": {
-    "en": "<p>What limits a loop on a processor with few resources, and what is worth improving? The <b>execution ports</b>, the widths of the processor, and a method of <b>static analysis</b> that predicts the time without simulating.</p><p>Five short parts, about 40 minutes in all. Do lesson 0A first.</p>",
-    "es": "<p>¿Qué limita un bucle en un procesador con pocos recursos, y qué vale la pena mejorar? Los <b>puertos de ejecución</b>, los anchos del procesador, y un método de <b>análisis estático</b> que predice el tiempo sin simular.</p><p>Cinco partes cortas, unos 40 minutos en total. Haz antes la lección 0A.</p>",
-    "ca": "<p>Què limita un bucle en un processador amb pocs recursos, i què val la pena millorar? Els <b>ports d'execució</b>, les amplades del processador, i un mètode d'<b>anàlisi estàtica</b> que prediu el temps sense simular.</p><p>Cinc parts curtes, uns 40 minuts en total. Fes abans la lliçó 0A.</p>"
+    "en": "<p>What limits a loop on a processor with few resources, and what is worth improving? The <b>execution ports</b>, the widths of the processor, and a method of <b>static analysis</b> that predicts the time without simulating.</p><p>Five short parts, about 45 minutes in all. Do Lesson 1 first.</p>",
+    "es": "<p>¿Qué limita un bucle en un procesador con pocos recursos, y qué vale la pena mejorar? Los <b>puertos de ejecución</b>, los anchos del procesador, y un método de <b>análisis estático</b> que predice el tiempo sin simular.</p><p>Cinco partes cortas, unos 45 minutos en total. Haz antes la Lección 1.</p>",
+    "ca": "<p>Què limita un bucle en un processador amb pocs recursos, i què val la pena millorar? Els <b>ports d'execució</b>, les amplades del processador, i un mètode d'<b>anàlisi estàtica</b> que prediu el temps sense simular.</p><p>Cinc parts curtes, uns 45 minuts en total. Fes abans la Lliçó 1.</p>"
   },
   "version": 1,
   "programs": [
@@ -501,7 +501,7 @@
   ],
   "processors": [
     {
-      "name": "L0B-CPU",
+      "name": "L2-CPU",
       "dispatch": 4,
       "retire": 4,
       "ROBsize": 100,
@@ -549,59 +549,7 @@
       }
     },
     {
-      "name": "L0B-MEM",
-      "dispatch": 4,
-      "retire": 4,
-      "ROBsize": 100,
-      "bPenalty": 5,
-      "nBlocks": 0,
-      "blkSize": 64,
-      "mPenalty": 10,
-      "mIssueTime": 1,
-      "nFillBuffers": 2,
-      "nWriteBuffers": 2,
-      "rThru": 1,
-      "nStoreBuffers": 16,
-      "prefetchDistance": 0,
-      "latencies": {
-        "INT": 1,
-        "BRANCH": 1,
-        "FLOAT": 2,
-        "MEM": 4,
-        "MEM.LOAD": 4,
-        "MEM.STORE": 1,
-        "VINT": 1,
-        "VFLOAT": 2,
-        "VMEM": 4,
-        "VMEM.LOAD": 4,
-        "VMEM.STORE": 1
-      },
-      "ports": {
-        "0": [
-          "INT",
-          "BRANCH"
-        ],
-        "1": [
-          "MEM",
-          "VMEM"
-        ],
-        "2": [
-          "INT",
-          "VINT"
-        ],
-        "3": [
-          "FLOAT",
-          "INT",
-          "VFLOAT"
-        ],
-        "4": [
-          "MEM",
-          "VMEM"
-        ]
-      }
-    },
-    {
-      "name": "L0B-FLOAT",
+      "name": "L2-MEM",
       "dispatch": 4,
       "retire": 4,
       "ROBsize": 100,
@@ -647,13 +595,65 @@
           "VFLOAT"
         ],
         "4": [
+          "MEM",
+          "VMEM"
+        ]
+      }
+    },
+    {
+      "name": "L2-FLOAT",
+      "dispatch": 4,
+      "retire": 4,
+      "ROBsize": 100,
+      "bPenalty": 5,
+      "nBlocks": 0,
+      "blkSize": 64,
+      "mPenalty": 10,
+      "mIssueTime": 1,
+      "nFillBuffers": 2,
+      "nWriteBuffers": 2,
+      "rThru": 1,
+      "nStoreBuffers": 16,
+      "prefetchDistance": 0,
+      "latencies": {
+        "INT": 1,
+        "BRANCH": 1,
+        "FLOAT": 2,
+        "MEM": 4,
+        "MEM.LOAD": 4,
+        "MEM.STORE": 1,
+        "VINT": 1,
+        "VFLOAT": 2,
+        "VMEM": 4,
+        "VMEM.LOAD": 4,
+        "VMEM.STORE": 1
+      },
+      "ports": {
+        "0": [
+          "INT",
+          "BRANCH"
+        ],
+        "1": [
+          "MEM",
+          "VMEM"
+        ],
+        "2": [
+          "INT",
+          "VINT"
+        ],
+        "3": [
+          "FLOAT",
+          "INT",
+          "VFLOAT"
+        ],
+        "4": [
           "FLOAT",
           "VFLOAT"
         ]
       }
     },
     {
-      "name": "L0B-both",
+      "name": "L2-both",
       "dispatch": 4,
       "retire": 4,
       "ROBsize": 100,
@@ -711,7 +711,7 @@
   ],
   "start": {
     "program": "V3",
-    "processor": "L0B-CPU",
+    "processor": "L2-CPU",
     "N": 1000
   },
   "hidden": [
@@ -752,9 +752,9 @@
   "tutorial": {
     "id": "L0B-bounds-tutorial",
     "name": {
-      "en": "Lesson 0B: what if there is no room for all of them?",
-      "es": "Lección 0B: ¿y si no hay sitio para todas?",
-      "ca": "Lliçó 0B: i si no hi ha lloc per a totes?"
+      "en": "Lesson 2. What if there is no room for all of them?",
+      "es": "Lección 2. ¿Y si no hay sitio para todas?",
+      "ca": "Lliçó 2. I si no hi ha lloc per a totes?"
     },
     "description": {
       "en": "Capacity limits and static analysis",
@@ -780,9 +780,9 @@
                 "es": "Una predicción que falla",
                 "ca": "Una predicció que falla"
               },
-              "minutes": "5–8",
+              "minutes": "8–10",
               "first": "recap",
-              "last": "q-who"
+              "last": "recap-1"
             },
             {
               "label": {
@@ -833,14 +833,14 @@
           }
         },
         "title": {
-          "en": "Lesson 0B: what if there is no room for all of them?",
-          "es": "Lección 0B: ¿y si no hay sitio para todas?",
-          "ca": "Lliçó 0B: i si no hi ha lloc per a totes?"
+          "en": "Lesson 2. What if there is no room for all of them?",
+          "es": "Lección 2. ¿Y si no hay sitio para todas?",
+          "ca": "Lliçó 2. I si no hi ha lloc per a totes?"
         },
         "description": {
-          "en": "<p>In lesson 0A you predicted the time of a loop from its dependences, on a processor with <b>resources to spare</b>. Real processors have few. This lesson gives a method to say, <b>without simulating</b>, how long a loop takes, what limits it and what is worth improving.</p><p>Do the <b>five parts</b> in order: at the end of each one you come back here.</p>",
-          "es": "<p>En la lección 0A predijiste el tiempo de un bucle por sus dependencias, en un procesador con <b>recursos de sobra</b>. Los procesadores reales tienen pocos. Esta lección da un método para decir, <b>sin simular</b>, cuánto tarda un bucle, qué lo limita y qué vale la pena mejorar.</p><p>Haz las <b>cinco partes</b> en orden: al final de cada una vuelves aquí.</p>",
-          "ca": "<p>A la lliçó 0A vas predir el temps d'un bucle per les seves dependències, en un processador amb <b>recursos de sobres</b>. Els processadors reals en tenen pocs. Aquesta lliçó dona un mètode per dir, <b>sense simular</b>, quant triga un bucle, què el limita i què val la pena millorar.</p><p>Fes les <b>cinc parts</b> en ordre: al final de cadascuna tornes aquí.</p>"
+          "en": "<p>In Lesson 1 you predicted the time of a loop from its dependences, on a processor with <b>resources to spare</b>. Real processors have few. This lesson gives a method to say, <b>without simulating</b>, how long a loop takes, what limits it and what is worth improving.</p><p>Do the <b>five parts</b> in order: at the end of each one you come back here.</p>",
+          "es": "<p>En la Lección 1 predijiste el tiempo de un bucle por sus dependencias, en un procesador con <b>recursos de sobra</b>. Los procesadores reales tienen pocos. Esta lección da un método para decir, <b>sin simular</b>, cuánto tarda un bucle, qué lo limita y qué vale la pena mejorar.</p><p>Haz las <b>cinco partes</b> en orden: al final de cada una vuelves aquí.</p>",
+          "ca": "<p>A la Lliçó 1 vas predir el temps d'un bucle per les seves dependències, en un processador amb <b>recursos de sobres</b>. Els processadors reals en tenen pocs. Aquesta lliçó dona un mètode per dir, <b>sense simular</b>, quant triga un bucle, què el limita i què val la pena millorar.</p><p>Fes les <b>cinc parts</b> en ordre: al final de cadascuna tornes aquí.</p>"
         }
       },
       {
@@ -852,16 +852,16 @@
           "ca": "On érem"
         },
         "description": {
-          "en": "<p>The four programs of lesson 0A add the same two vectors. With resources to spare, the <b>chain of dependences</b> of <i>sum</i> set their time:</p><table style=\"border-collapse:collapse;margin:6px auto\"><tr><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"></th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Operations per iteration</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Chain of sum</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Cycles per operation</th></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">Base</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">1</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2 + 2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">V1</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">1</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">V2</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2 + 2 + 2 + 2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">V3</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\"><b>1</b></td></tr></table><p><span class=\"prog\">V3</span>, on the left, unrolls the loop like <span class=\"prog\">V2</span> and has the parentheses of <span class=\"prog\">V1</span>: <code>sum + ((V[i] + W[i]) + (V[i+1] + W[i+1]))</code>.</p><p>Now the processor changes: the same latencies, but <b>fewer resources</b>, like a real one.</p>",
-          "es": "<p>Los cuatro programas de la lección 0A suman los mismos dos vectores. Con recursos de sobra, su tiempo lo marcaba la <b>cadena de dependencias</b> de <i>sum</i>:</p><table style=\"border-collapse:collapse;margin:6px auto\"><tr><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"></th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Operaciones por iteración</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Cadena de sum</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Ciclos por operación</th></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">Base</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">1</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2 + 2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">V1</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">1</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">V2</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2 + 2 + 2 + 2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">V3</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\"><b>1</b></td></tr></table><p><span class=\"prog\">V3</span>, a la izquierda, desenrolla el bucle como <span class=\"prog\">V2</span> y tiene los paréntesis de <span class=\"prog\">V1</span>: <code>sum + ((V[i] + W[i]) + (V[i+1] + W[i+1]))</code>.</p><p>Ahora cambia el procesador: las mismas latencias, pero <b>menos recursos</b>, como uno real.</p>",
-          "ca": "<p>Els quatre programes de la lliçó 0A sumen els mateixos dos vectors. Amb recursos de sobres, el seu temps el marcava la <b>cadena de dependències</b> de <i>sum</i>:</p><table style=\"border-collapse:collapse;margin:6px auto\"><tr><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"></th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Operacions per iteració</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Cadena de sum</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Cicles per operació</th></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">Base</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">1</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2 + 2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">V1</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">1</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">V2</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2 + 2 + 2 + 2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">V3</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\"><b>1</b></td></tr></table><p><span class=\"prog\">V3</span>, a l'esquerra, desenrotlla el bucle com <span class=\"prog\">V2</span> i té els parèntesis de <span class=\"prog\">V1</span>: <code>sum + ((V[i] + W[i]) + (V[i+1] + W[i+1]))</code>.</p><p>Ara canvia el processador: les mateixes latències, però <b>menys recursos</b>, com un de real.</p>"
+          "en": "<p>The four programs of Lesson 1 add the same two vectors. With resources to spare, the <b>chain of dependences</b> of <i>sum</i> set their time:</p><table style=\"border-collapse:collapse;margin:6px auto\"><tr><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"></th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Operations per iteration</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Chain of sum</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Cycles per operation</th></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">Base</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">1</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2 + 2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">V1</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">1</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">V2</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2 + 2 + 2 + 2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">V3</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\"><b>1</b></td></tr></table><p><span class=\"prog\">V3</span>, on the left, unrolls the loop like <span class=\"prog\">V2</span> and has the parentheses of <span class=\"prog\">V1</span>: <code>sum + ((V[i] + W[i]) + (V[i+1] + W[i+1]))</code>.</p><p>Now the processor changes: the same latencies, but <b>fewer resources</b>, like a real one.</p>",
+          "es": "<p>Los cuatro programas de la Lección 1 suman los mismos dos vectores. Con recursos de sobra, su tiempo lo marcaba la <b>cadena de dependencias</b> de <i>sum</i>:</p><table style=\"border-collapse:collapse;margin:6px auto\"><tr><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"></th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Operaciones por iteración</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Cadena de sum</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Ciclos por operación</th></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">Base</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">1</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2 + 2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">V1</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">1</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">V2</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2 + 2 + 2 + 2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">V3</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\"><b>1</b></td></tr></table><p><span class=\"prog\">V3</span>, a la izquierda, desenrolla el bucle como <span class=\"prog\">V2</span> y tiene los paréntesis de <span class=\"prog\">V1</span>: <code>sum + ((V[i] + W[i]) + (V[i+1] + W[i+1]))</code>.</p><p>Ahora cambia el procesador: las mismas latencias, pero <b>menos recursos</b>, como uno real.</p>",
+          "ca": "<p>Els quatre programes de la Lliçó 1 sumen els mateixos dos vectors. Amb recursos de sobres, el seu temps el marcava la <b>cadena de dependències</b> de <i>sum</i>:</p><table style=\"border-collapse:collapse;margin:6px auto\"><tr><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"></th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Operacions per iteració</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Cadena de sum</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Cicles per operació</th></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">Base</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">1</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2 + 2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">V1</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">1</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">V2</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2 + 2 + 2 + 2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">V3</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\"><b>1</b></td></tr></table><p><span class=\"prog\">V3</span>, a l'esquerra, desenrotlla el bucle com <span class=\"prog\">V2</span> i té els parèntesis de <span class=\"prog\">V1</span>: <code>sum + ((V[i] + W[i]) + (V[i+1] + W[i+1]))</code>.</p><p>Ara canvia el processador: les mateixes latències, però <b>menys recursos</b>, com un de real.</p>"
         },
         "anchor": "#right-panel",
         "position": "inside-top-left",
         "wWidth": 620,
         "actions": [
           "revertProcessor",
-          "selectProcessor:L0B-CPU",
+          "selectProcessor:L2-CPU",
           "sidePanel:show",
           "selectProgram:V3",
           "programView:perf",
@@ -889,7 +889,7 @@
         "wWidth": 620,
         "actions": [
           "revertProcessor",
-          "selectProcessor:L0B-CPU",
+          "selectProcessor:L2-CPU",
           "sidePanel:show",
           "selectProgram:V3",
           "programView:perf",
@@ -943,9 +943,9 @@
           }
         ],
         "doneDescription": {
-          "en": "<p><b><span class=\"prog\">V3</span> takes {{cyclesPerAlgOp}} cycles per operation, twice as long as before</b> (1). The others do not change: 4, 2 and 4 (you can check it: choose each program on the left and simulate it).</p><p>The chain of <span class=\"prog\">V3</span> is the same, and the rule of 0A gives 1. The rule is not wrong: something is missing.</p>",
-          "es": "<p><b><span class=\"prog\">V3</span> tarda {{cyclesPerAlgOp}} ciclos por operación, el doble que antes</b> (1). Los demás no cambian: 4, 2 y 4 (puedes comprobarlo: elige cada programa a la izquierda y simúlalo).</p><p>La cadena de <span class=\"prog\">V3</span> es la misma, y la regla de 0A da 1. La regla no está mal: le falta algo.</p>",
-          "ca": "<p><b><span class=\"prog\">V3</span> triga {{cyclesPerAlgOp}} cicles per operació, el doble que abans</b> (1). Els altres no canvien: 4, 2 i 4 (pots comprovar-ho: tria cada programa a l'esquerra i simula'l).</p><p>La cadena de <span class=\"prog\">V3</span> és la mateixa, i la regla de 0A dona 1. La regla no està malament: li falta alguna cosa.</p>"
+          "en": "<p><b><span class=\"prog\">V3</span> takes {{cyclesPerAlgOp}} cycles per operation, twice as long as before</b> (1). The others do not change: 4, 2 and 4 (you can check it: choose each program on the left and simulate it).</p><p>The chain of <span class=\"prog\">V3</span> is the same, and the rule of Lesson 1 gives 1. The rule is not wrong: something is missing.</p>",
+          "es": "<p><b><span class=\"prog\">V3</span> tarda {{cyclesPerAlgOp}} ciclos por operación, el doble que antes</b> (1). Los demás no cambian: 4, 2 y 4 (puedes comprobarlo: elige cada programa a la izquierda y simúlalo).</p><p>La cadena de <span class=\"prog\">V3</span> es la misma, y la regla de la Lección 1 da 1. La regla no está mal: le falta algo.</p>",
+          "ca": "<p><b><span class=\"prog\">V3</span> triga {{cyclesPerAlgOp}} cicles per operació, el doble que abans</b> (1). Els altres no canvien: 4, 2 i 4 (pots comprovar-ho: tria cada programa a l'esquerra i simula'l).</p><p>La cadena de <span class=\"prog\">V3</span> és la mateixa, i la regla de la Lliçó 1 dona 1. La regla no està malament: li falta alguna cosa.</p>"
         },
         "next": [
           "q-star"
@@ -1038,7 +1038,7 @@
         "wWidth": 460,
         "actions": [
           "revertProcessor",
-          "selectProcessor:L0B-CPU",
+          "selectProcessor:L2-CPU",
           "sidePanel:hide",
           "selectProgram:V3",
           "reveal:timeline,timelineResources",
@@ -1157,7 +1157,63 @@
         "wWidth": 460,
         "actions": [
           "revertProcessor",
-          "selectProcessor:L0B-CPU",
+          "selectProcessor:L2-CPU",
+          "sidePanel:hide",
+          "selectProgram:V3",
+          "reveal:timeline,timelineResources",
+          "switchTo:timelineComponent",
+          "timeline:critical=off",
+          "timeline:ports=on",
+          "timeline:portRows=on",
+          "timeline:cycles=30"
+        ],
+        "next": [
+          "recap-1"
+        ]
+      },
+      {
+        "id": "recap-1",
+        "type": "step",
+        "style": "takeaway",
+        "position": "center",
+        "wWidth": 720,
+        "title": {
+          "en": "What you have learned",
+          "es": "Lo que has aprendido",
+          "ca": "El que has après"
+        },
+        "selfCheck": {
+          "prompt": {
+            "en": "<p>Before you read the conclusions of this part, <b>write your own</b>: the <b>3 most important ideas</b> that you think you have learned, one sentence for each one.</p>",
+            "es": "<p>Antes de leer las conclusiones de esta parte, <b>escribe las tuyas</b>: las <b>3 ideas más importantes</b> que crees haber aprendido, una frase para cada una.</p>",
+            "ca": "<p>Abans de llegir les conclusions d'aquesta part, <b>escriu les teves</b>: les <b>3 idees més importants</b> que creus haver après, una frase per a cadascuna.</p>"
+          },
+          "ideas": [
+            {
+              "en": "<b>The critical path gives a minimum, and only with resources to spare.</b> With few resources a loop can take longer: <span class=\"prog\">V3</span>, with the same chain, goes from 1 to 2 cycles per operation. The rule is not wrong: something is missing.",
+              "es": "<b>El camino crítico da un mínimo, y solo con recursos de sobra.</b> Con pocos recursos, un bucle puede tardar más: <span class=\"prog\">V3</span>, con la misma cadena, pasa de 1 a 2 ciclos por operación. La regla no está mal: le falta algo.",
+              "ca": "<b>El camí crític dona un mínim, i només amb recursos de sobres.</b> Amb pocs recursos, un bucle pot trigar més que la seva cadena: <span class=\"prog\">V3</span>, amb la mateixa cadena, passa d'1 a 2 cicles per operació. La regla no està malament: li falta alguna cosa."
+            },
+            {
+              "en": "<b>An instruction waits for one of two causes: its data (·) or a busy resource (*).</b> With its data ready, it waits if the only port for it is starting another one. The timeline shows both causes, and a click on a wait names its cause.",
+              "es": "<b>Una instrucción espera por una de dos causas: sus datos (·) o un recurso ocupado (*).</b> Con sus datos listos, espera si el único puerto que puede ejecutarla está empezando otra. El timeline muestra las dos causas, y un clic en la espera dice a quién espera.",
+              "ca": "<b>Una instrucció espera per una de dues causes: les seves dades (·) o un recurs ocupat (*).</b> Amb les dades a punt, espera si l'únic port que la pot executar n'està començant una altra. El timeline mostra les dues causes, i un clic a l'espera diu a qui espera."
+            },
+            {
+              "en": "<b>Instructions compete for the ports, and the oldest ready one starts first.</b> So one instruction can wait for both causes, like [1,6]: first for its loads (·), then it gives the port up to [0,8], which is older (*). The more instructions of a type an iteration has, the more they compete for few ports.",
+              "es": "<b>Las instrucciones compiten por los puertos, y empieza la más antigua que está lista.</b> Así, una instrucción puede esperar por las dos causas, como [1,6]: primero a sus cargas (·), y después cede el puerto a [0,8], más antigua (*). Cuantas más instrucciones de un tipo, más compiten por pocos puertos.",
+              "ca": "<b>Les instruccions competeixen pels ports, i comença la més antiga que està a punt.</b> Així, una instrucció pot esperar per les dues causes, com [1,6]: primer les seves càrregues (·), i després cedeix el port a [0,8], més antiga (*). Com més instruccions d'un tipus té una iteració, més competeixen per pocs ports."
+            }
+          ]
+        },
+        "description": {
+          "en": "<p class=\"card-key\">Now you know why the rule of Lesson 1 can fail, and what an instruction waits for: the next parts measure what each resource can do, and how much work each iteration gives it.</p><p class=\"card-point\"><b>A minimum</b>: the critical path is a minimum, which is reached only with resources to spare.</p><p class=\"card-point\"><b>Two waits</b>: a dot (·) is a wait for the data; an asterisk (*), for a busy port.</p><p class=\"card-point\"><b>Competition</b>: the oldest ready instruction starts first, and the others wait for their turn.</p>",
+          "es": "<p class=\"card-key\">Ahora sabes por qué puede fallar la regla de la Lección 1, y a qué espera una instrucción: las partes siguientes miden qué puede hacer cada recurso, y cuánto trabajo le da cada iteración.</p><p class=\"card-point\"><b>Un mínimo</b>: el camino crítico es un mínimo, que solo se alcanza con recursos de sobra.</p><p class=\"card-point\"><b>Dos esperas</b>: un punto (·) es una espera por los datos; un asterisco (*), por un puerto ocupado.</p><p class=\"card-point\"><b>Competencia</b>: empieza primero la instrucción más antigua que está lista, y las demás esperan su turno.</p>",
+          "ca": "<p class=\"card-key\">Ara saps per què pot fallar la regla de la Lliçó 1, i a què espera una instrucció: les parts següents mesuren què pot fer cada recurs, i quanta feina li dona cada iteració.</p><p class=\"card-point\"><b>Un mínim</b>: el camí crític és un mínim, que només s'assoleix amb recursos de sobres.</p><p class=\"card-point\"><b>Dues esperes</b>: un punt (·) és una espera per les dades; un asterisc (*), per un port ocupat.</p><p class=\"card-point\"><b>Competència</b>: comença primer la instrucció més antiga que està a punt, i les altres esperen el seu torn.</p>"
+        },
+        "actions": [
+          "revertProcessor",
+          "selectProcessor:L2-CPU",
           "sidePanel:hide",
           "selectProgram:V3",
           "reveal:timeline,timelineResources",
@@ -1174,7 +1230,7 @@
           {
             "en": "Back to the contents",
             "es": "Volver al contenido",
-            "ca": "Torna al contingut"
+            "ca": "Tornar al contingut"
           }
         ]
       },
@@ -1268,7 +1324,7 @@
         ],
         "actions": [
           "revertProcessor",
-          "selectProcessor:L0B-CPU",
+          "selectProcessor:L2-CPU",
           "sidePanel:hide",
           "selectProgram:V3",
           "reveal:timeline,timelineResources",
@@ -1329,7 +1385,7 @@
         "wWidth": 440,
         "actions": [
           "revertProcessor",
-          "selectProcessor:L0B-CPU",
+          "selectProcessor:L2-CPU",
           "sidePanel:hide",
           "selectProgram:V3",
           "reveal:timeline,timelineResources",
@@ -1451,7 +1507,7 @@
         "wWidth": 480,
         "actions": [
           "revertProcessor",
-          "selectProcessor:L0B-CPU",
+          "selectProcessor:L2-CPU",
           "reveal:processor,programPorts",
           "sidePanel:show",
           "processorPanel:unfold",
@@ -1603,7 +1659,7 @@
         "wWidth": 500,
         "actions": [
           "revertProcessor",
-          "selectProcessor:L0B-CPU",
+          "selectProcessor:L2-CPU",
           "sidePanel:show",
           "programView:perf",
           "switchTo:simulationComponent",
@@ -1636,9 +1692,9 @@
             },
             "isCorrect": true,
             "explanation": {
-              "en": "Yes: 4 cycles for 2 operations are <b>2 cycles per operation</b>: what the simulator measured, and the rule of 0A could not explain.",
-              "es": "Sí: 4 ciclos para 2 operaciones son <b>2 ciclos por operación</b>: lo que midió el simulador, y la regla de 0A no podía explicar.",
-              "ca": "Sí: 4 cicles per a 2 operacions són <b>2 cicles per operació</b>: el que va mesurar el simulador, i la regla de 0A no podia explicar."
+              "en": "Yes: 4 cycles for 2 operations are <b>2 cycles per operation</b>: what the simulator measured, and the rule of Lesson 1 could not explain.",
+              "es": "Sí: 4 ciclos para 2 operaciones son <b>2 ciclos por operación</b>: lo que midió el simulador, y la regla de la Lección 1 no podía explicar.",
+              "ca": "Sí: 4 cicles per a 2 operacions són <b>2 cicles per operació</b>: el que va mesurar el simulador, i la regla de la Lliçó 1 no podia explicar."
             }
           },
           {
@@ -1699,7 +1755,7 @@
         "wWidth": 480,
         "actions": [
           "revertProcessor",
-          "selectProcessor:L0B-CPU",
+          "selectProcessor:L2-CPU",
           "sidePanel:show",
           "programView:perf",
           "switchTo:simulationComponent",
@@ -1793,7 +1849,7 @@
         "wWidth": 480,
         "actions": [
           "revertProcessor",
-          "selectProcessor:L0B-CPU",
+          "selectProcessor:L2-CPU",
           "sidePanel:show",
           "programView:perf",
           "switchTo:simulationComponent",
@@ -1911,7 +1967,7 @@
         "wWidth": 480,
         "actions": [
           "revertProcessor",
-          "selectProcessor:L0B-CPU",
+          "selectProcessor:L2-CPU",
           "sidePanel:show",
           "programView:perf",
           "switchTo:simulationComponent",
@@ -1946,7 +2002,7 @@
         "wWidth": 700,
         "actions": [
           "revertProcessor",
-          "selectProcessor:L0B-CPU",
+          "selectProcessor:L2-CPU",
           "sidePanel:show",
           "programView:perf",
           "switchTo:simulationComponent",
@@ -1974,7 +2030,7 @@
         },
         "actions": [
           "revertProcessor",
-          "selectProcessor:L0B-CPU",
+          "selectProcessor:L2-CPU",
           "sidePanel:hide",
           "selectProgram:V3",
           "reveal:analysis",
@@ -2065,7 +2121,7 @@
         ],
         "actions": [
           "revertProcessor",
-          "selectProcessor:L0B-CPU",
+          "selectProcessor:L2-CPU",
           "sidePanel:hide",
           "selectProgram:V3",
           "switchTo:staticAnalysisComponent"
@@ -2138,7 +2194,7 @@
         "wWidth": 520,
         "actions": [
           "revertProcessor",
-          "selectProcessor:L0B-CPU",
+          "selectProcessor:L2-CPU",
           "closeGraph",
           "hide:analysis",
           "sidePanel:show",
@@ -2169,7 +2225,7 @@
         "actions": [
           "autorun:off",
           "revertProcessor",
-          "selectProcessor:L0B-CPU",
+          "selectProcessor:L2-CPU",
           "setLatency:FLOAT.ADD=1",
           "sidePanel:show",
           "selectProgram:Base",
@@ -2264,7 +2320,7 @@
         "wWidth": 620,
         "actions": [
           "revertProcessor",
-          "selectProcessor:L0B-CPU",
+          "selectProcessor:L2-CPU",
           "autorun:off",
           "hide:analysis",
           "reveal:processor,programPorts",
@@ -2282,7 +2338,7 @@
             },
             "actions": [
               "revertProcessor",
-              "selectProcessor:L0B-MEM",
+              "selectProcessor:L2-MEM",
               "runSimulation"
             ],
             "reply": {
@@ -2299,7 +2355,7 @@
             },
             "actions": [
               "revertProcessor",
-              "selectProcessor:L0B-FLOAT",
+              "selectProcessor:L2-FLOAT",
               "runSimulation"
             ],
             "reply": {
@@ -2316,7 +2372,7 @@
             },
             "actions": [
               "revertProcessor",
-              "selectProcessor:L0B-both",
+              "selectProcessor:L2-both",
               "runSimulation"
             ],
             "reply": {
@@ -2358,9 +2414,9 @@
             },
             "isCorrect": true,
             "explanation": {
-              "en": "Yes: 11 ÷ 4 = 2.75 cycles per iteration. It was already there, behind the ports. With dispatch and retire of 6 instructions, <span class=\"prog\">V3</span> takes <b>1.01</b>: the time of 0A, with far fewer resources than there.",
-              "es": "Sí: 11 ÷ 4 = 2,75 ciclos por iteración. Ya estaba ahí, detrás de los puertos. Con dispatch y retire de 6 instrucciones, <span class=\"prog\">V3</span> tarda <b>1,01</b>: el tiempo de 0A, con muchos menos recursos que allí.",
-              "ca": "Sí: 11 ÷ 4 = 2,75 cicles per iteració. Ja hi era, darrere dels ports. Amb dispatch i retire de 6 instruccions, <span class=\"prog\">V3</span> triga <b>1,01</b>: el temps de 0A, amb molts menys recursos que allà."
+              "en": "Yes: 11 ÷ 4 = 2.75 cycles per iteration. It was already there, behind the ports. With dispatch and retire of 6 instructions, <span class=\"prog\">V3</span> takes <b>1.01</b>: the time of Lesson 1, with far fewer resources than there.",
+              "es": "Sí: 11 ÷ 4 = 2,75 ciclos por iteración. Ya estaba ahí, detrás de los puertos. Con dispatch y retire de 6 instrucciones, <span class=\"prog\">V3</span> tarda <b>1,01</b>: el tiempo de la Lección 1, con muchos menos recursos que allí.",
+              "ca": "Sí: 11 ÷ 4 = 2,75 cicles per iteració. Ja hi era, darrere dels ports. Amb dispatch i retire de 6 instruccions, <span class=\"prog\">V3</span> triga <b>1,01</b>: el temps de la Lliçó 1, amb molts menys recursos que allà."
             }
           },
           {
@@ -2421,7 +2477,7 @@
         "wWidth": 440,
         "actions": [
           "revertProcessor",
-          "selectProcessor:L0B-both",
+          "selectProcessor:L2-both",
           "sidePanel:show",
           "selectProgram:V3",
           "programView:perf",
@@ -2468,7 +2524,7 @@
         "wWidth": 500,
         "actions": [
           "revertProcessor",
-          "selectProcessor:L0B-CPU",
+          "selectProcessor:L2-CPU",
           "hide:analysis,timeline",
           "sidePanel:show",
           "selectProgram:SCALE",
@@ -2497,7 +2553,7 @@
         "wWidth": 620,
         "actions": [
           "revertProcessor",
-          "selectProcessor:L0B-CPU",
+          "selectProcessor:L2-CPU",
           "sidePanel:show",
           "selectProgram:SCALE",
           "switchTo:simulationComponent",
@@ -2593,7 +2649,7 @@
         "wWidth": 440,
         "actions": [
           "revertProcessor",
-          "selectProcessor:L0B-CPU",
+          "selectProcessor:L2-CPU",
           "sidePanel:show",
           "selectProgram:SCALE",
           "programView:perf",
@@ -2640,7 +2696,7 @@
         "wWidth": 440,
         "actions": [
           "revertProcessor",
-          "selectProcessor:L0B-MEM",
+          "selectProcessor:L2-MEM",
           "sidePanel:show",
           "selectProgram:SCALE",
           "programView:perf",
@@ -2668,7 +2724,7 @@
         "wWidth": 620,
         "actions": [
           "revertProcessor",
-          "selectProcessor:L0B-MEM",
+          "selectProcessor:L2-MEM",
           "reveal:analysis,timeline",
           "sidePanel:show",
           "selectProgram:SCALE",
@@ -2704,7 +2760,7 @@
         "wWidth": 680,
         "actions": [
           "revertProcessor",
-          "selectProcessor:L0B-CPU",
+          "selectProcessor:L2-CPU",
           "reveal:analysis,timeline",
           "selectProgram:Base",
           "switchTo:simulationComponent"

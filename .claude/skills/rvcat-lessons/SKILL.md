@@ -264,7 +264,7 @@ A good sequence: model (program, rule) -> question that applies it to a small ca
   second person ("Look at…", "Find…"). Say "the program V1", "the Processor panel", and the exact
   names of buttons (**Run Simulation**).
 - Names of programs and processors always go marked, each with its own quiet font (App.vue):
-  `<span class="prog">Base</span>`, `<span class="cpu">L0A-CPU</span>`, also in titles and options
+  `<span class="prog">Base</span>`, `<span class="cpu">L1-CPU</span>`, also in titles and options
   (plain texts such as tooltips drop the tags). lessonCheck warns of a name not marked (not in
   `sourceNote`, a tooltip of the program list).
 - Tables in cards and stops go centred in the card (`margin: 6px auto`; App.vue centres them by default).

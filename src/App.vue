@@ -13,7 +13,7 @@ provide('worker', useWorker())
 </template>
 
 <style>
-  /* Names in the texts of lessons: a program (<span class="prog">Base</span>) and a processor (<span class="cpu">L0A-CPU</span>),
+  /* Names in the texts of lessons: a program (<span class="prog">Base</span>) and a processor (<span class="cpu">L1-CPU</span>),
      each with its own font and a quiet colour: different from the text, without catching the eye */
   .prog { font-family: ui-monospace, Consolas, 'Courier New', monospace; font-size: 0.95em; color: #2f5d50; }
   .cpu  { font-family: Georgia, 'Times New Roman', serif; font-variant-numeric: lining-nums; color: #5b4a6e; }
