@@ -2560,9 +2560,9 @@
           "ca": "Per què 1,39 i no 1?"
         },
         "questionText": {
-          "en": "<p>With 2 ports for loads and 2 for floats, an iteration of <span class=\"prog\">V3</span> takes 2.78 cycles.</p><p><b>Who limits now?</b></p>",
-          "es": "<p>Con 2 puertos para cargas y 2 para floats, una iteración de <span class=\"prog\">V3</span> tarda 2,78 ciclos.</p><p><b>¿Quién limita ahora?</b></p>",
-          "ca": "<p>Amb 2 ports per a càrregues i 2 per a floats, una iteració de <span class=\"prog\">V3</span> triga 2,78 cicles.</p><p><b>Qui limita ara?</b></p>"
+          "en": "<p>With 2 ports for loads and 2 for floats, <span class=\"prog\">V3</span> takes 1.39 cycles per operation: 2.78 per iteration. The chain would give 1.</p><p><b>Who limits now?</b></p>",
+          "es": "<p>Con 2 puertos para cargas y 2 para floats, <span class=\"prog\">V3</span> tarda 1,39 ciclos por operación: 2,78 por iteración. La cadena daría 1.</p><p><b>¿Quién limita ahora?</b></p>",
+          "ca": "<p>Amb 2 ports per a càrregues i 2 per a floats, <span class=\"prog\">V3</span> triga 1,39 cicles per operació: 2,78 per iteració. La cadena donaria 1.</p><p><b>Qui limita ara?</b></p>"
         },
         "answerMode": "single",
         "answers": [
@@ -2656,9 +2656,9 @@
           "ca": "Un bucle que no has vist"
         },
         "questionText": {
-          "en": "<p>Analyse <b><span class=\"prog\">SCALE</span></b>, <code>Y[i] = a * X[i]</code>, on the first processor, with the method.</p><p><b>How many cycles per operation will it take?</b></p>",
-          "es": "<p>Analiza con el método <b><span class=\"prog\">SCALE</span></b>, <code>Y[i] = a * X[i]</code>, en el procesador del principio.</p><p><b>¿Cuántos ciclos por operación tardará?</b></p>",
-          "ca": "<p>Analitza amb el mètode <b><span class=\"prog\">SCALE</span></b>, <code>Y[i] = a * X[i]</code>, al processador del principi.</p><p><b>Quants cicles per operació trigarà?</b></p>"
+          "en": "<p>Analyse <b><span class=\"prog\">SCALE</span></b>, <code>Y[i] = a * X[i]</code>, on <span class=\"cpu\">L2-CPU</span>, the first processor, with the method.</p><p><b>How many cycles per operation will it take?</b></p>",
+          "es": "<p>Analiza con el método <b><span class=\"prog\">SCALE</span></b>, <code>Y[i] = a * X[i]</code>, en <span class=\"cpu\">L2-CPU</span>, el del principio.</p><p><b>¿Cuántos ciclos por operación tardará?</b></p>",
+          "ca": "<p>Analitza amb el mètode <b><span class=\"prog\">SCALE</span></b>, <code>Y[i] = a * X[i]</code>, a <span class=\"cpu\">L2-CPU</span>, el del principi.</p><p><b>Quants cicles per operació trigarà?</b></p>"
         },
         "answerMode": "numbers",
         "answers": [],
@@ -2704,9 +2704,9 @@
           "ca": "<span class=\"prog\">SCALE</span>, simulat"
         },
         "description": {
-          "en": "<p>Your prediction: {{answerCheck.scale-predict.0}}. The simulator: <b>{{cyclesPerAlgOp}}</b> cycles per operation.</p><ul><li>Chain: only that of i, 1 cycle.</li><li>Port P1: the load <b>and the store</b>, 2 cycles. <b>It decides.</b></li><li>Port P3: the multiplication, 1 cycle.</li><li>Dispatch: 6 ÷ 4 = 1.5 cycles.</li></ul><p>If you said 1, you probably counted the chain, or forgot that the store also uses P1.</p>",
-          "es": "<p>Tu predicción: {{answerCheck.scale-predict.0}}. El simulador: <b>{{cyclesPerAlgOp}}</b> ciclos por operación.</p><ul><li>Cadena: solo la de i, 1 ciclo.</li><li>Puerto P1: la carga <b>y el almacenamiento</b>, 2 ciclos. <b>Es el que decide.</b></li><li>Puerto P3: la multiplicación, 1 ciclo.</li><li>Dispatch: 6 ÷ 4 = 1,5 ciclos.</li></ul><p>Si dijiste 1, probablemente contaste la cadena, u olvidaste que el almacenamiento también usa P1.</p>",
-          "ca": "<p>La teva predicció: {{answerCheck.scale-predict.0}}. El simulador: <b>{{cyclesPerAlgOp}}</b> cicles per operació.</p><ul><li>Cadena: només la de i, 1 cicle.</li><li>Port P1: la càrrega <b>i l'emmagatzematge</b>, 2 cicles. <b>És el que decideix.</b></li><li>Port P3: la multiplicació, 1 cicle.</li><li>Dispatch: 6 ÷ 4 = 1,5 cicles.</li></ul><p>Si vas dir 1, probablement vas comptar la cadena, o vas oblidar que l'emmagatzematge també fa servir P1.</p>"
+          "en": "<p>Your prediction: {{answerCheck.scale-predict.0}}. The simulator: <b>{{cyclesPerAlgOp}}</b> cycles per operation.</p><ul><li>Chain: only that of i, 1 cycle.</li><li>Port P1: the load <b>and the store</b>, 2 cycles. <b>It decides.</b></li><li>Port P3: the multiplication, 1 cycle.</li><li>Dispatch: 6 ÷ 4 = 1.5 cycles.</li></ul><p>If you said 1, you counted only the chain. If you said 1.5, you forgot that the store also uses P1: then dispatch rules.</p>",
+          "es": "<p>Tu predicción: {{answerCheck.scale-predict.0}}. El simulador: <b>{{cyclesPerAlgOp}}</b> ciclos por operación.</p><ul><li>Cadena: solo la de i, 1 ciclo.</li><li>Puerto P1: la carga <b>y el almacenamiento</b>, 2 ciclos. <b>Es el que decide.</b></li><li>Puerto P3: la multiplicación, 1 ciclo.</li><li>Dispatch: 6 ÷ 4 = 1,5 ciclos.</li></ul><p>Si dijiste 1, contaste solo la cadena. Si dijiste 1,5, olvidaste que el almacenamiento también usa P1: entonces manda el dispatch.</p>",
+          "ca": "<p>La teva predicció: {{answerCheck.scale-predict.0}}. El simulador: <b>{{cyclesPerAlgOp}}</b> cicles per operació.</p><ul><li>Cadena: només la de i, 1 cicle.</li><li>Port P1: la càrrega <b>i l'emmagatzematge</b>, 2 cicles. <b>És el que decideix.</b></li><li>Port P3: la multiplicació, 1 cicle.</li><li>Dispatch: 6 ÷ 4 = 1,5 cicles.</li></ul><p>Si vas dir 1, només vas comptar la cadena. Si vas dir 1,5, vas oblidar que l'emmagatzematge també fa servir P1: aleshores mana el dispatch.</p>"
         },
         "anchor": "#right-panel",
         "position": "inside-top-left",
@@ -2875,9 +2875,9 @@
           "ca": "El nou coll d'ampolla"
         },
         "description": {
-          "en": "<p>Your prediction: {{answerCheck.scale-new.0}}. The simulator: <b>{{cyclesPerAlgOp}}</b> cycles per operation.</p><p>The loads and stores need now 2 ÷ 2 = 1 cycle, like the chain of i. But <b>dispatch</b> still needs 6 ÷ 4 = <b>1.5</b>, and takes over. Anybody who expected half of the time, 1, forgot the one that was behind.</p><p>You have analysed a loop and a processor that you had not seen: its time, what limits it, what to buy and what you gain.</p>",
-          "es": "<p>Tu predicción: {{answerCheck.scale-new.0}}. El simulador: <b>{{cyclesPerAlgOp}}</b> ciclos por operación.</p><p>Las cargas y los almacenamientos necesitan ahora 2 ÷ 2 = 1 ciclo, como la cadena de i. Pero el <b>dispatch</b> sigue necesitando 6 ÷ 4 = <b>1,5</b>, y pasa a mandar. Quien esperaba la mitad del tiempo, 1, olvidó al que venía detrás.</p><p>Has analizado un bucle y un procesador que no habías visto: cuánto tarda, qué lo limita, qué comprar y cuánto se gana.</p>",
-          "ca": "<p>La teva predicció: {{answerCheck.scale-new.0}}. El simulador: <b>{{cyclesPerAlgOp}}</b> cicles per operació.</p><p>Les càrregues i els emmagatzematges necessiten ara 2 ÷ 2 = 1 cicle, com la cadena de i. Però el <b>dispatch</b> continua necessitant 6 ÷ 4 = <b>1,5</b>, i passa a manar. Qui esperava la meitat del temps, 1, va oblidar el que venia darrere.</p><p>Has analitzat un bucle i un processador que no havies vist: quant triga, què el limita, què comprar i quant s'hi guanya.</p>"
+          "en": "<p>Your prediction: {{answerCheck.scale-new.0}}. The simulator: <b>{{cyclesPerAlgOp}}</b> cycles per operation.</p><p>The loads and stores need now 2 ÷ 2 = 1 cycle, like the chain of i. But <b>dispatch</b> still needs 6 ÷ 4 = <b>1.5</b>, and takes over. Anybody who expected half of the time, 1, forgot the one that was behind.</p><p>Check it in the <b>Static Analysis</b> panel: now the mark max is on Dispatch.</p><p>You have analysed a loop and a processor that you had not seen: its time, what limits it, what to buy and what you gain.</p>",
+          "es": "<p>Tu predicción: {{answerCheck.scale-new.0}}. El simulador: <b>{{cyclesPerAlgOp}}</b> ciclos por operación.</p><p>Las cargas y los almacenamientos necesitan ahora 2 ÷ 2 = 1 ciclo, como la cadena de i. Pero el <b>dispatch</b> sigue necesitando 6 ÷ 4 = <b>1,5</b>, y pasa a mandar. Quien esperaba la mitad del tiempo, 1, olvidó al que venía detrás.</p><p>Compruébalo en el panel de <b>Análisis estático</b>: ahora la marca max está en Dispatch.</p><p>Has analizado un bucle y un procesador que no habías visto: cuánto tarda, qué lo limita, qué comprar y cuánto se gana.</p>",
+          "ca": "<p>La teva predicció: {{answerCheck.scale-new.0}}. El simulador: <b>{{cyclesPerAlgOp}}</b> cicles per operació.</p><p>Les càrregues i els emmagatzematges necessiten ara 2 ÷ 2 = 1 cicle, com la cadena de i. Però el <b>dispatch</b> continua necessitant 6 ÷ 4 = <b>1,5</b>, i passa a manar. Qui esperava la meitat del temps, 1, va oblidar el que venia darrere.</p><p>Comprova-ho al panell d'<b>Anàlisi estàtica</b>: ara la marca max és a Dispatch.</p><p>Has analitzat un bucle i un processador que no havies vist: quant triga, què el limita, què comprar i quant s'hi guanya.</p>"
         },
         "anchor": "#right-panel",
         "position": "inside-top-left",
