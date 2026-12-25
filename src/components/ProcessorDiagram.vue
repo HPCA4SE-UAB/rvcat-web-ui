@@ -34,6 +34,21 @@
   const pct = (v) => (v === null || v === undefined || !Number.isFinite(v)) ? null : v
   const usageText = (v) => (pct(v) === null ? '' : `${v.toFixed(v < 10 ? 1 : 0)}%`)
   const barStyle = (v) => ({ width: `${Math.min(100, Math.max(0, v))}%`, '--usage': usageColor(v) })
+  // the end of the tooltip of a box, when its usage is shown: what the percentage means
+  function usageNote(kind, port) {
+    const u = props.usage
+    const v = kind === 'port' ? u?.ports?.[port] : u?.[kind]
+    if (pct(v) === null) return ''
+    const p = usageText(v)
+    const text = {
+      dispatch: () => t('Usage {p}: the part of the dispatch slots of the last simulation (width × cycles) that were used, IPC ÷ dispatch width. The bar fills the box up to that part.', { p }),
+      retire:   () => t('Usage {p}: the part of the retire slots of the last simulation (width × cycles) that were used, IPC ÷ retire width. The bar fills the box up to that part.', { p }),
+      port:     () => t('Usage {p}: the part of the cycles of the last simulation in which this port started an instruction. The bar fills the box up to that part.', { p }),
+      memory:   () => t('Usage {p}: the part of the cycles of the last simulation in which the main memory was busy with a request (a miss or a write). The bar fills the box up to that part.', { p }),
+      branch:   () => t('{p} of the conditional branches were mispredicted in the last simulation.', { p }),
+    }[kind]
+    return text ? `\n\n${text()}` : ''
+  }
 
   // ---- the parameters with a field: dispatch, retire, ROB, branch penalty ----
   const FIELDS = {
@@ -185,12 +200,12 @@
   <div class="pd no-pin" id="processor-diagram" ref="rootRef">
     <!-- front-end: dispatch and the branch penalty -->
     <div class="pd-box pd-stage" id="pd-dispatch" :class="{ hl: stage === 'dispatch', open: balloon.kind === 'dispatch' }"
-         :title="FIELDS.dispatch.explain(p.dispatch)" @click="open('dispatch', $event)">
+         :title="FIELDS.dispatch.explain(p.dispatch) + usageNote('dispatch')" @click="open('dispatch', $event)">
       <span class="pd-name">Dispatch</span>
       <span class="pd-value">{{ p.dispatch }}<small>/{{ t('cycle') }}</small></span>
       <span v-if="pct(usage?.dispatch) !== null" class="pd-pct" :style="{ color: usageColor(usage.dispatch) }">{{ usageText(usage.dispatch) }}</span>
       <span class="pd-box pd-badge" id="pd-bpenalty" :class="{ open: balloon.kind === 'bpenalty' }"
-            :title="FIELDS.bpenalty.explain(p.bPenalty ?? 5)" @click.stop="open('bpenalty', $event)">
+            :title="FIELDS.bpenalty.explain(p.bPenalty ?? 5) + usageNote('branch')" @click.stop="open('bpenalty', $event)">
         ⤳ {{ t('branch') }} {{ p.bPenalty ?? 5 }} c
         <b v-if="pct(usage?.branch) !== null" :style="{ color: usageColor(usage.branch) }">{{ usageText(usage.branch) }}</b>
       </span>
@@ -211,7 +226,7 @@
     <div class="pd-ports" :style="{ gridTemplateColumns: `repeat(${portIds.length}, minmax(0, 1fr)) ${canEditPorts ? 'auto ' : ''}minmax(74px, 1.4fr)` }">
       <div v-for="id in portIds" :key="id" class="pd-box pd-port" :id="`pd-port-${id}`"
            :class="{ hl: highlighted.has(id), open: balloon.kind === 'port' && balloon.port === id }"
-           :title="t('Port P{p}: executes {n} operation type(s), one instruction per cycle.', { p: id, n: (p.ports[id] ?? []).length })"
+           :title="t('Port P{p}: executes {n} operation type(s), one instruction per cycle.', { p: id, n: (p.ports[id] ?? []).length }) + usageNote('port', id)"
            @click="open('port', $event, id)">
         <span class="pd-port-head">P{{ id }}
           <span v-if="pct(usage?.ports?.[id]) !== null" class="pd-pct" :style="{ color: usageColor(usage.ports[id]) }">{{ usageText(usage.ports[id]) }}</span>
@@ -225,7 +240,7 @@
               :title="portIds.length >= MAX_PORTS ? t('At most {n} execution ports', { n: MAX_PORTS }) : t('Add a new execution port (then click its header to insert operation types)')"
               @click="addPort">＋</button>
       <div class="pd-box pd-memory" id="pd-memory" :class="{ open: balloon.kind === 'memory', off: !hasCache, hl: stage === 'memory' }"
-           :title="memoryExplain" @click="open('memory', $event)">
+           :title="memoryExplain + usageNote('memory')" @click="open('memory', $event)">
         <span class="pd-name">{{ t('Memory') }}</span>
         <span v-for="line in memoryLines" :key="line" class="pd-mem-line">{{ line }}</span>
         <span v-if="pct(usage?.memory) !== null" class="pd-pct" :style="{ color: usageColor(usage.memory) }">MM {{ usageText(usage.memory) }}</span>
@@ -247,7 +262,7 @@
 
     <!-- retire -->
     <div class="pd-box pd-stage" id="pd-retire" :class="{ hl: stage === 'retire', open: balloon.kind === 'retire' }"
-         :title="FIELDS.retire.explain(p.retire)" @click="open('retire', $event)">
+         :title="FIELDS.retire.explain(p.retire) + usageNote('retire')" @click="open('retire', $event)">
       <span class="pd-name">Retire</span>
       <span class="pd-value">{{ p.retire }}<small>/{{ t('cycle') }}</small></span>
       <span v-if="pct(usage?.retire) !== null" class="pd-pct" :style="{ color: usageColor(usage.retire) }">{{ usageText(usage.retire) }}</span>

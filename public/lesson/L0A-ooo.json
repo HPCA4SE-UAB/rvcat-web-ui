@@ -4180,12 +4180,12 @@
                 "table.instructions-table"
               ],
               "text": {
-                "en": "<p>The table of the program now gives the part of the critical path of each instruction (<b>% crit.</b>): the loads, the slowest ones, have practically 0&nbsp;%; the two additions, 50&nbsp;% each.</p>",
-                "es": "<p>La tabla del programa da ahora la parte del camino crítico de cada instrucción (<b>% crít.</b>): las cargas, las más lentas, tienen prácticamente un 0&nbsp;%; las dos sumas, un 50&nbsp;% cada una.</p>",
-                "ca": "<p>La taula del programa dona ara la part del camí crític de cada instrucció (<b>% crít.</b>): les càrregues, les més lentes, tenen pràcticament un 0&nbsp;%; les dues sumes, un 50&nbsp;% cadascuna.</p>"
+                "en": "<p>The table of the program now shows, with a bar in each instruction, its part of the critical path (the percentage, in its tooltip): the loads, the slowest ones, have practically 0&nbsp;%; the two additions, 50&nbsp;% each.</p>",
+                "es": "<p>La tabla del programa muestra ahora, con una barra en cada instrucción, su parte del camino crítico (el porcentaje, en su tooltip): las cargas, las más lentas, tienen prácticamente un 0&nbsp;%; las dos sumas, un 50&nbsp;% cada una.</p>",
+                "ca": "<p>La taula del programa mostra ara, amb una barra a cada instrucció, la seva part del camí crític (el percentatge, al seu tooltip): les càrregues, les més lentes, tenen pràcticament un 0&nbsp;%; les dues sumes, un 50&nbsp;% cadascuna.</p>"
               },
               "mark": [
-                "#critical-header, td.critical-cell"
+                "td.crit-cell"
               ]
             },
             {

@@ -6,7 +6,7 @@
   import { instrLines }                                    from '@/programSource'
   import { uploadJSON, initResource, saveToLocalStorage, removeFromLocalStorage,
            updateProcess, MAX_LOGICAL_ELEMENT_COUNT, MAX_REP_INSTRUCTIONS, maxRepetitions,
-           normalizeProgramDefaults, isExecutable }                                     from '@/common'
+           normalizeProgramDefaults, isExecutable, usageColor }                                     from '@/common'
   import { replaceProgram }                                       from '@/resourceFields'
   import { checkDeclarations }                                      from '@/instructionText'
   import { conditionalDepth }                                     from '@/branches'
@@ -14,7 +14,6 @@
   import FlowOverlay                                              from '@/components/FlowOverlay.vue'
   import { instructionSummary }                                   from '@/instructionSummary'
   import { programDraftFrom }                                         from '@/editDrafts'
-  import { getCriticalityStyle } from '@/criticalityColors'
   import { uiLocked }             from '@/authorMode'
   import { chainMarks }           from '@/chainMarks'
   const simState = inject('simulationState');
@@ -651,10 +650,17 @@
   function openHelp()  { nextTick(() => { showHelp.value = true }) }
   function closeHelp() { showHelp.value  = false }
 
-  function rowStyle(index, percentage = getCriticalPercentage(index)) {
-    if (percentage == null || !Number.isFinite(percentage))
-      return {}
-    return getCriticalityStyle(percentage)
+  // The part of the critical path of an instruction: a translucent bar inside the cell of its text (as the
+  // usage of the resources in the panel of the processor), and its value at the start of the tooltip
+  const critOk = (p) => p != null && Number.isFinite(p)
+  const critBarStyle = (p) => ({ width: `${Math.min(100, Math.max(0, p))}%`, '--usage': usageColor(p) })
+  function critTitle(p, summary) {
+    if (!critOk(p)) return summary
+    const value = `${fmtNum(p, p < 10 && p > 0 ? 1 : 0)}%`
+    const head = props.activeView === 'timelineComponent'
+      ? t('{p} of the visible cycles of the critical path: the part attributed to this instruction (the bar).', { p: value })
+      : t('{p} of the critical path: the part of the execution time attributed to this instruction, waiting for its data or for a resource (the bar).', { p: value })
+    return `${head}\n\n${summary}`
   }
 
   // The compact timeline shows only some instructions: a check box for each one (in the first column)
@@ -794,16 +800,9 @@
         <table class="instructions-table" ref="instrTable" :class="{ 'with-labels': flow }">
           <thead>
             <tr>
-              <th v-if="getCriticalPercentage(0) != null" class="num-col" id="critical-header"
-                  :title="activeView === 'timelineComponent'
-                    ? t('Percentage of visible critical-path cycles attributed to each instruction')
-                    : t('Percentage of the time of the critical path attributed to each instruction (last simulation)')">
-                {{ t('% crit.') }}
-                <button v-if="compactTimeline && simState.timelineShown" class="tl-auto" id="timeline-shown-auto"
+              <th class="num-col" :title="t('Instruction Number')">#<button v-if="compactTimeline && simState.timelineShown" class="tl-auto" id="timeline-shown-auto"
                         @click="simState.timelineShown = null"
-                        :title="t('Compact timeline: show again the instructions with at least 5% of the critical path')">auto</button>
-              </th>
-              <th v-else class="num-col" :title="t('Instruction Number')">  #    </th>
+                        :title="t('Compact timeline: show again the instructions with at least 5% of the critical path')">auto</button></th>
               <th :colspan="flow ? 3 : 1" style="width: 600px;"> {{ t('Program') }}
                 <button v-if="outerBlocks.length || foldedParts.size" class="tl-auto" id="program-fold-inner" @click="toggleInner"
                         :title="onlyInner ? t('Unfold all the blocks and loops')
@@ -820,7 +819,6 @@
             <tr
               v-for="{ inst, index, fold } in tableRows"
               :key="index"
-              :style="rowStyle(index, rowPercentage({ index, fold }))"
               @mouseenter="hoverRow(inst); rowPointed = index" @mouseleave="leaveRow(); rowPointed = -1"
               :class="{ highlighted: rowHas({ index, fold }, i => i === tl.idx), 'c-linked': rowHas({ index, fold }, i => cLinked(simState.simulatedProcess.instruction_list[i])),
                         ...cacheAccessClass(fold && rowHas({ index, fold }, i => i === simState.cacheTraceInstr?.index) ? simState.cacheTraceInstr.index : index),
@@ -830,14 +828,7 @@
                         'port-conflict': tl.dep?.kind === 'port' && rowHas({ index, fold }, i => tl.dep?.producers?.includes(i)) }"
               :data-instr="index" :data-flow="flow ? index : null"
             >
-              <td v-if="rowPercentage({ index, fold }) != null" class="critical-cell"
-                  :title="activeView === 'timelineComponent'
-                    ? t('Percentage of visible critical-path cycles attributed to this instruction')
-                    : t('Percentage of time aggregated to in critical path')">
-                <input v-if="compactTimeline" type="checkbox" class="tl-show" :checked="shownInTimeline(index)" @click.stop
-                       @change="toggleShown(index, $event)" :title="t('Show this instruction in the compact timeline')">{{ rowPercentage({ index, fold }).toFixed(0) }}%
-              </td>
-              <td v-else :title="t('Instruction Number')">
+              <td class="num-cell" :title="t('Instruction Number')">
                 <input v-if="compactTimeline" type="checkbox" class="tl-show" :checked="shownInTimeline(index)" @click.stop
                        @change="toggleShown(index, $event)" :title="t('Show this instruction in the compact timeline')">{{ fold ? `${index}–${fold.last}` : index }}
               </td>
@@ -845,19 +836,24 @@
                 <td class="flow-cell" :style="{ minWidth: `${stripWidth}px`, width: `${stripWidth}px` }"></td>
                 <td class="label-cell">{{ inst.label }}</td>
               </template>
-              <td v-if="fold" class="text-cell flow-fold-text" @click="toggleFold(fold)" :title="foldTitle(fold)"
+              <td v-if="fold" class="text-cell flow-fold-text" @click="toggleFold(fold)" :title="critTitle(rowPercentage({ index, fold }), foldTitle(fold))"
+                  :class="{ 'crit-cell': critOk(rowPercentage({ index, fold })) }"
                   :style="{ paddingLeft: `${0.4 + 0.9 * (fold.block ? flow.rows[index].depth : 0)}em` }">
+                <span v-if="critOk(rowPercentage({ index, fold }))" class="crit-bar" :style="critBarStyle(rowPercentage({ index, fold }))"></span>
                 … {{ t('{n} instructions', { n: fold.last - index + 1 }) }}
               </td>
               <td v-else-if="flow" class="text-cell" :style="{ paddingLeft: `${0.4 + 0.9 * flow.rows[index].depth}em` }"
-                  :title="instructionSummary(simState.simulatedProcess.instruction_list, index, summaryOptions)">
+                  :class="{ 'crit-cell': critOk(getCriticalPercentage(index)) }"
+                  :title="critTitle(getCriticalPercentage(index), instructionSummary(simState.simulatedProcess.instruction_list, index, summaryOptions))">
+                <span v-if="critOk(getCriticalPercentage(index))" class="crit-bar" :style="critBarStyle(getCriticalPercentage(index))"></span>
                 <span v-for="(part, k) in textParts(inst.text, index)" :key="k"
                       :class="part.cls ?? { 'dep-var': part.mark }">{{ part.text }}</span>
               </td>
-              <td v-else :title="instructionSummary(simState.simulatedProcess.instruction_list, index, summaryOptions) +
-                          (blockDepth[index] ? ' ' + t('Conditional: skipped when the branch above is taken.') : '')"
-                  :class="{ 'conditional-instr': blockDepth[index] > 0 }"
+              <td v-else :title="critTitle(getCriticalPercentage(index), instructionSummary(simState.simulatedProcess.instruction_list, index, summaryOptions) +
+                          (blockDepth[index] ? ' ' + t('Conditional: skipped when the branch above is taken.') : ''))"
+                  :class="{ 'conditional-instr': blockDepth[index] > 0, 'crit-cell': critOk(getCriticalPercentage(index)) }"
                   :style="blockDepth[index] ? { paddingLeft: `${1.4 * blockDepth[index]}em` } : null">
+                <span v-if="critOk(getCriticalPercentage(index))" class="crit-bar" :style="critBarStyle(getCriticalPercentage(index))"></span>
                 <span v-for="(part, k) in textParts(inst.text, index)" :key="k"
                       :class="part.cls ?? { 'dep-var': part.mark }">{{ part.text }}</span>
               </td>
@@ -887,18 +883,15 @@
                 </td>
               </tr>
               <tr v-for="(inst, j) in epilogue" :key="'e' + j" class="epilogue-row"
-                  :style="rowStyle(bodyCount + j)"
                   @mouseenter="hoverRow(inst)" @mouseleave="leaveRow"
                   :class="{ highlighted: bodyCount + j === tl.idx, 'c-linked': cLinked(inst), ...cacheAccessClass(bodyCount + j) }"
                   :data-instr="bodyCount + j">
-                <td v-if="getCriticalPercentage(bodyCount + j) != null" class="critical-cell">
-                  <input v-if="compactTimeline" type="checkbox" class="tl-show" :checked="shownInTimeline(bodyCount + j)" @click.stop
-                         @change="toggleShown(bodyCount + j, $event)" :title="t('Show this instruction in the compact timeline')">{{ getCriticalPercentage(bodyCount + j).toFixed(0) }}%
-                </td>
-                <td v-else :title="t('Instruction Number')"><input v-if="compactTimeline" type="checkbox" class="tl-show"
+                <td class="num-cell" :title="t('Instruction Number')"><input v-if="compactTimeline" type="checkbox" class="tl-show"
                     :checked="shownInTimeline(bodyCount + j)" @click.stop @change="toggleShown(bodyCount + j, $event)"
                     :title="t('Show this instruction in the compact timeline')">{{ bodyCount + j }}</td>
-                <td :title="instructionSummary(epilogue, j, { ...summaryOptions, after: true })">{{ inst.text }}</td>
+                <td :title="critTitle(getCriticalPercentage(bodyCount + j), instructionSummary(epilogue, j, { ...summaryOptions, after: true }))"
+                    :class="{ 'crit-cell': critOk(getCriticalPercentage(bodyCount + j)) }"><span v-if="critOk(getCriticalPercentage(bodyCount + j))" class="crit-bar"
+                    :style="critBarStyle(getCriticalPercentage(bodyCount + j))"></span>{{ inst.text }}</td>
                 <td class="type-col oper-col" v-if="shownView === 0">{{ operationName(inst) }}</td>
                 <td class="type-col" v-if="shownView === 1">{{ inst.latency }}</td>
                 <td class="type-col ports-col" v-if="shownView === 1">{{ portsMaskToString(inst.ports) }}</td>
@@ -923,7 +916,16 @@
   /* a program with labels: the strip of the arrows, the labels and the texts (aligned at the left) */
   .table-container { position: relative; }
   .instructions-table td.oper-col { text-align: left; white-space: nowrap; padding: 1px 8px; }
-  .instructions-table th.num-col { width: 1%; min-width: 3em; white-space: nowrap; }
+  .instructions-table th.num-col { width: 1%; white-space: nowrap; padding: 3px 2px; }
+  .instructions-table td.num-cell { width: 1%; white-space: nowrap; padding: 1px 3px; font-size: 0.85rem; color: #555; }
+  /* the part of the critical path: the cell filled from the left up to the percentage, as the usage of the
+     resources in the panel of the processor (it multiplies what is below: the text is still readable) */
+  .instructions-table td.crit-cell { position: relative; }
+  .crit-bar {
+    position: absolute; left: 0; bottom: 0; top: 0; box-sizing: border-box; pointer-events: none; mix-blend-mode: multiply;
+    border-bottom: 3px solid var(--usage); border-right: 1px solid color-mix(in srgb, var(--usage) 55%, white);
+    background: linear-gradient(to top, color-mix(in srgb, var(--usage) 36%, white), color-mix(in srgb, var(--usage) 11%, white));
+  }
   .instructions-table.with-labels td.flow-cell, .instructions-table.with-labels td.label-cell { border-left: none; border-right: none; }
   .instructions-table.with-labels td.text-cell { text-align: left; border-left: none; white-space: nowrap; padding-right: 8px; width: 45%; }
   .instructions-table.with-labels td.label-cell { text-align: left; font-weight: 700; color: #1a4fb3; padding: 0 6px; white-space: nowrap; }

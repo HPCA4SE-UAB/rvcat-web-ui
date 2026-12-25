@@ -318,7 +318,7 @@
       "id": "critical",
       "type": "step",
       "title": "The critical path",
-      "selector": ".critical-cell, #program-source",
+      "selector": ".crit-cell, #program-source",
       "position": "right",
       "description": "<b>After the simulation, the first column shows each instruction's share of the critical path.</b><br>The two additions take {{critical.1}}% and {{critical.3}}% of it.<br>From iteration {{patternFrom}} to {{patternTo}} the critical path repeats the same pattern:<br><b>{{patternCycles}} critical cycles per iteration</b>, the two additions of {{latency.FLOAT.ADD}} cycles.",
       "next": [
