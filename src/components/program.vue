@@ -660,7 +660,7 @@
     const head = props.activeView === 'timelineComponent'
       ? t('{p} of the visible cycles of the critical path: the part attributed to this instruction (the bar).', { p: value })
       : t('{p} of the critical path: the part of the execution time attributed to this instruction, waiting for its data or for a resource (the bar).', { p: value })
-    return `${head}\n\n${summary}`
+    return `${head}\n${summary}`
   }
 
   // The compact timeline shows only some instructions: a check box for each one (in the first column)

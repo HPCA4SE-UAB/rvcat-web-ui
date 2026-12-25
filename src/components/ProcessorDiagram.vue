@@ -41,13 +41,13 @@
     if (pct(v) === null) return ''
     const p = usageText(v)
     const text = {
-      dispatch: () => t('Usage {p}: the part of the dispatch slots of the last simulation (width × cycles) that were used, IPC ÷ dispatch width. The bar fills the box up to that part.', { p }),
-      retire:   () => t('Usage {p}: the part of the retire slots of the last simulation (width × cycles) that were used, IPC ÷ retire width. The bar fills the box up to that part.', { p }),
-      port:     () => t('Usage {p}: the part of the cycles of the last simulation in which this port started an instruction. The bar fills the box up to that part.', { p }),
-      memory:   () => t('Usage {p}: the part of the cycles of the last simulation in which the main memory was busy with a request (a miss or a write). The bar fills the box up to that part.', { p }),
+      dispatch: () => t('Usage {p}: the part of the dispatch slots of the last simulation (width × cycles) that were used, IPC ÷ dispatch width.', { p }),
+      retire:   () => t('Usage {p}: the part of the retire slots of the last simulation (width × cycles) that were used, IPC ÷ retire width.', { p }),
+      port:     () => t('Usage {p}: the part of the cycles of the last simulation in which this port started an instruction.', { p }),
+      memory:   () => t('Usage {p}: the part of the cycles of the last simulation in which the main memory was busy with a request (a miss or a write).', { p }),
       branch:   () => t('{p} of the conditional branches were mispredicted in the last simulation.', { p }),
     }[kind]
-    return text ? `\n\n${text()}` : ''
+    return text ? `\n${text()}` : ''
   }
 
   // ---- the parameters with a field: dispatch, retire, ROB, branch penalty ----
