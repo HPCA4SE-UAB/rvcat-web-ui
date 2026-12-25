@@ -12,6 +12,7 @@ import aboutComponent          from '@/components/aboutComponent.vue';
 import staticAnalysisComponent from '@/components/staticAnalysisComponent.vue';
 import cacheTraceComponent     from '@/components/cacheTraceComponent.vue';
 import LessonPanel             from '@/components/LessonPanel.vue';
+import GlossaryPopover         from '@/components/GlossaryPopover.vue';
 import { uiLocked, authorMode } from '@/authorMode';
 import { changeTextScale, canGrow, canShrink } from '@/textScale';
 import simulationComponent     from '@/components/simulationComponent.vue';
@@ -277,6 +278,8 @@ onUnmounted(() => {
 
 <template>
   <div class="app-root">
+    <!-- The terms of the glossary (public/glossary.json), in the cards and in the help: a click shows their definition -->
+    <GlossaryPopover />
     <header>
       <div id="top">
         <div class="header-title">

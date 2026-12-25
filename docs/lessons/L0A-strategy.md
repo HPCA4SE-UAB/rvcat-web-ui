@@ -72,7 +72,7 @@ Objective: the student can reject, with their own measures, "fewer instructions,
   iteration, and the 2 before the loop (7,002, not 7,000). The eighth shows the IPC (1.747) and asks
   what it says about the processor; Answer: several instructions execute in parallel. The terms clock
   cycles, algorithmic operation, complexity, machine instruction and IPC are underlined: a click gives their
-  definition (glossary of the lesson). The card has no options: it closes with "4.0 cycles per operation
+  definition (glossary, public/glossary.json). The card has no options: it closes with "4.0 cycles per operation
   describe the loop's performance, whatever the problem size N", and "each operation is one iteration
   of 7 machine instructions".
 - **Awareness**: the simulation gives 4,008, and the same 4 cycles per operation.

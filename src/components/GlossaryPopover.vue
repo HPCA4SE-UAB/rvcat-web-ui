@@ -1,29 +1,51 @@
 <script setup>
-  // The terms of the glossary of a lesson ("glossary" of the tutorial: { key: { term: T, def: T } }). In a text,
-  // <u data-term="key">words</u> is underlined; a click on it shows the definition next to it, and a click
-  // anywhere else (or Esc) closes it. It works in the cards, the guide and the help.
-  import { ref, onMounted, onUnmounted, nextTick } from 'vue'
-  import { localized } from '@/i18n'
+  // The terms of the glossary (src/glossary.js: public/glossary.json, and the terms of the tutorial in progress).
+  // In a text, <u data-term="key">words</u> is underlined; a click on it shows the definition next to it, and a
+  // click anywhere else (or Esc) closes it. It works in the cards, the guide and the help windows. The other
+  // terms inside a definition are underlined too: a click on one shows its definition in the same box (there
+  // is no way back).
+  import { ref, computed, onMounted, onUnmounted, nextTick } from 'vue'
+  import { localized, locale } from '@/i18n'
+  import { glossary } from '@/glossary'
+  import { linkTerms } from '@/glossaryLinks'
 
-  const props = defineProps({ glossary: { type: Object, default: () => ({}) } })
-  const shown = ref(null)        // { term, def, left, top }
+  const shown = ref(null)        // { key, left, top }
   const box = ref(null)
+  const entry = computed(() => (shown.value ? glossary.value[shown.value.key] : null))
+  // the definition, with the other terms underlined (not the term itself)
+  const def = computed(() => {
+    if (!entry.value) return ''
+    const others = { ...glossary.value }
+    delete others[shown.value.key]
+    return linkTerms(localized(entry.value.def), others, locale.value)
+  })
 
-  async function open(el) {
-    const entry = props.glossary?.[el.dataset.term]
-    if (!entry) return
-    const r = el.getBoundingClientRect()
-    shown.value = { term: localized(entry.term), def: localized(entry.def), left: r.left, top: r.bottom + 6, above: r.top }
+  // the box below the word (above it if there is no room), inside the window
+  async function place(r) {
     await nextTick()
     const b = box.value?.getBoundingClientRect()
-    if (!b) return
+    if (!b || !shown.value) return
     const left = Math.max(8, Math.min(r.left, window.innerWidth - b.width - 8))
     const top = r.bottom + 6 + b.height > window.innerHeight - 8 ? Math.max(8, r.top - 6 - b.height) : r.bottom + 6
     shown.value = { ...shown.value, left, top }
   }
+  async function open(el) {
+    const key = el.dataset.term
+    if (!glossary.value[key]) return
+    if (box.value?.contains(el)) {             // a term of a definition: the same box, from where it is
+      const r = box.value.getBoundingClientRect()
+      shown.value = { ...shown.value, key }
+      await place({ left: r.left, top: r.top, bottom: r.top - 6 })
+      box.value?.scrollTo?.(0, 0)
+      return
+    }
+    const r = el.getBoundingClientRect()
+    shown.value = { key, left: r.left, top: r.bottom + 6 }
+    await place(r)
+  }
   function click(e) {
     const el = e.target.closest?.('[data-term]')
-    if (el && props.glossary?.[el.dataset.term]) {
+    if (el && glossary.value[el.dataset.term]) {
       e.preventDefault()
       e.stopPropagation()
       open(el)
@@ -37,9 +59,9 @@
 
 <template>
   <Teleport to="body">
-    <div v-if="shown" ref="box" class="glossary-popover" role="tooltip" :style="{ left: `${shown.left}px`, top: `${shown.top}px` }">
-      <div class="glossary-term">{{ shown.term }}</div>
-      <div class="glossary-def" v-html="shown.def"></div>
+    <div v-if="shown && entry" ref="box" class="glossary-popover" id="glossary-popover" role="tooltip" :style="{ left: `${shown.left}px`, top: `${shown.top}px` }">
+      <div class="glossary-term">{{ localized(entry.term) }}</div>
+      <div class="glossary-def" v-html="def"></div>
     </div>
   </Teleport>
 </template>

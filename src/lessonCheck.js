@@ -24,7 +24,8 @@ const nameOf = (r) => (typeof r === 'string' ? r : r?.name ?? '')
 const isText = (v) => v && typeof v === 'object' && !Array.isArray(v) && Object.keys(v).length > 0 &&
                       Object.keys(v).every(k => LANGS.includes(k))
 
-// known: { programs: [names in RVCAT], processors: [...] } (to check the names that the lesson uses)
+// known: { programs: [names in RVCAT], processors: [...], glossary: { key: entry } (the common glossary,
+// public/glossary.json) } (to check the names and the terms that the lesson uses)
 export function checkLessonFile(lesson, known = {}) {
   const errors = [...validateLesson(lesson)]
   const warnings = []
@@ -77,8 +78,9 @@ export function checkLessonFile(lesson, known = {}) {
       }
       // (the terms of the glossary: GlossaryPopover.vue)
       for (const [, key] of value.matchAll(/data-term="([^"]*)"/g)) {
-        const entry = tutorial.glossary?.[key]
-        if (!entry?.term || !entry?.def) errors.push(`${where}: the term "${key}" is not in "glossary" of the tutorial (with "term" and "def")`)
+        const entry = tutorial.glossary?.[key] ?? known.glossary?.[key]
+        if ((known.glossary || tutorial.glossary?.[key]) && (!entry?.term || !entry?.def))
+          errors.push(`${where}: the term "${key}" is not in the glossary (public/glossary.json, or "glossary" of the tutorial, with "term" and "def")`)
       }
       // the names of programs and processors go marked, with their own fonts (App.vue): <span class="prog">Base</span>, <span class="cpu">B1</span>
       const bare = shown && names.length && !/\.sourceNote$/.test(where)

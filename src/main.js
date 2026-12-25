@@ -1,5 +1,6 @@
 import { createApp, reactive } from 'vue'
 import App                     from './App.vue'
+import { loadGlossary }        from './glossary'
 
 const app = createApp(App)
 
@@ -82,4 +83,5 @@ const SimulationState = reactive({
 
 app.provide('simulationState', SimulationState)
 
+loadGlossary()
 app.mount('#app')

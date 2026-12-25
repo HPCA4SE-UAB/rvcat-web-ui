@@ -34,7 +34,9 @@
 </script>
 
 <script setup>
-  import { t } from '@/i18n'
+  import { t, locale } from '@/i18n'
+  import { glossary } from '@/glossary'
+  import { linkTerms } from '@/glossaryLinks'
   import { ref, computed, onMounted, onUnmounted, nextTick } from 'vue';
 
   const props = defineProps({
@@ -53,6 +55,8 @@
   });
 
   const emit       = defineEmits(['close']);
+  // the terms of the glossary underlined (the first time each one appears): a click shows the definition
+  const linkedText = computed(() => linkTerms(props.text, glossary.value, locale.value));
   const visible    = ref(true);
   const dialogRef  = ref(null);
   const contentRef = ref(null);
@@ -154,7 +158,7 @@
         </button>
         <button class="close-button" @click="close" :title="t('Close (or click outside)')">x</button>
       </div>
-      <div ref="contentRef" class="dialog-content" v-html="text"></div>
+      <div ref="contentRef" class="dialog-content" v-html="linkedText"></div>
     </div>
   </div>
 </template>

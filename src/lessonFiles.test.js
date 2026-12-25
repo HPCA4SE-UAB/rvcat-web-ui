@@ -10,7 +10,8 @@ import { checkLessonFile } from './lessonCheck'
 
 const PUBLIC = resolve(dirname(fileURLToPath(import.meta.url)), '..', 'public')
 const names = (dir) => readdirSync(join(PUBLIC, dir)).filter(f => f.endsWith('.json')).map(f => f.slice(0, -5))
-const known = { programs: names('program'), processors: names('processor') }
+const known = { programs: names('program'), processors: names('processor'),
+                glossary: JSON.parse(readFileSync(join(PUBLIC, 'glossary.json'), 'utf8')).terms }
 const files = process.env.LESSON ? [resolve(process.env.LESSON)] : names('lesson').map(n => join(PUBLIC, 'lesson', `${n}.json`))
 
 describe('lesson files', () => {

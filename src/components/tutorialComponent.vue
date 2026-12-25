@@ -12,8 +12,6 @@
         <button class="demo-stop" id="tutorial-demo-stop" @click="stopDemo">⏹ {{ t('Stop the animation') }}</button>
       </template>
     </Teleport>
-    <!-- The terms of the glossary of the lesson: a click shows their definition -->
-    <GlossaryPopover v-if="currentTutorial?.glossary" :glossary="currentTutorial.glossary" />
     <!-- The guide of the card ("guide"): what to look at in the simulator, stop by stop -->
     <Teleport to="body">
       <!-- (style "guide": also the card itself, and the simulator stays dark while the cards change it) -->
@@ -479,7 +477,7 @@ import {
 import { textScale } from '@/textScale'
 import { MAX_CARD_WIDTH, canvasObstacles, cardOptions, chooseFit, coveredArea, moveFrom, setCardSize, fewerLines, balanceShortLines, undoSmaller } from '@/cardFit'
 import CardGuide                                                                from './CardGuide.vue'
-import GlossaryPopover                                                          from './GlossaryPopover.vue'
+import { glossary, lessonGlossary }                                             from '@/glossary'
 import SelfConclusions                                                          from './SelfConclusions.vue'
 import { renderTutorialText, tutorialNumber }                                    from '@/tutorialValues'
 import { t, localized, fmtNum, locale }                                          from '@/i18n'
@@ -717,8 +715,10 @@ const answerValues = (text) => typeof text !== 'string' ? text : text.replace(/\
 })
 const rt = (text) => renderTutorialText(answerValues(localized(text)), simState)
 // a text without its HTML (tooltips and other plain texts: names of programs and processors are marked with spans)
-// a text of a card, with the terms of the glossary of the lesson underlined (glossaryLinks.js)
-const rtg = (text) => linkTerms(rt(text), currentTutorial.value?.glossary, locale.value)
+// a text of a card, with the terms of the glossary underlined (glossaryLinks.js; the common glossary,
+// public/glossary.json, and the terms of the tutorial, if it has any)
+const rtg = (text) => linkTerms(rt(text), glossary.value, locale.value)
+watch(() => currentTutorial.value?.glossary, (g) => { lessonGlossary.value = g ?? null }, { immediate: true })
 // (in a card, each term of the glossary is underlined once: its first occurrence)
 onUpdated(() => firstTermsOnly(contentRef.value))
 // the number of the card, in the order of the lesson (cardNumbers.js: 3a for an optional card after the 3)
