@@ -655,7 +655,7 @@
   const critOk = (p) => p != null && Number.isFinite(p)
   const critBarStyle = (p) => ({ width: `${Math.min(100, Math.max(0, p))}%`, '--usage': usageColor(p) })
   function critTitle(p, summary) {
-    if (!critOk(p)) return summary
+    if (!critOk(p) || p < 1) return summary      // (below 1%, the bar is enough)
     const value = `${fmtNum(p, p < 10 && p > 0 ? 1 : 0)}%`
     const head = props.activeView === 'timelineComponent'
       ? t('{p} of the visible cycles of the critical path: the part attributed to this instruction (the bar).', { p: value })
