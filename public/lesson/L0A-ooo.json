@@ -456,7 +456,7 @@
               },
               "minutes": "8–10",
               "first": "loop",
-              "last": "paradox"
+              "last": "recap-1"
             },
             {
               "label": {
@@ -1317,13 +1317,6 @@
           }
         },
         "type": "question",
-        "nextLabels": [
-          {
-            "en": "Back to the contents",
-            "es": "Volver al contenido",
-            "ca": "Tornar al contingut"
-          }
-        ],
         "title": {
           "en": "A paradox?",
           "es": "¿Una paradoja?",
@@ -1393,10 +1386,64 @@
           "sourceCode:close"
         ],
         "next": [
-          "welcome"
+          "recap-1"
         ],
         "position": "right",
         "wWidth": 620
+      },
+      {
+        "id": "recap-1",
+        "type": "step",
+        "style": "takeaway",
+        "position": "center",
+        "wWidth": 720,
+        "title": {
+          "en": "What you have learned",
+          "es": "Lo que has aprendido",
+          "ca": "El que has après"
+        },
+        "selfCheck": {
+          "prompt": {
+            "en": "<p>Before you read the conclusions of this part, <b>write your own</b>: the <b>3 most important ideas</b> that you think you have learned, one sentence for each one.</p>",
+            "es": "<p>Antes de leer las conclusiones de esta parte, <b>escribe las tuyas</b>: las <b>3 ideas más importantes</b> que crees haber aprendido, una frase para cada una.</p>",
+            "ca": "<p>Abans de llegir les conclusions d'aquesta part, <b>escriu les teves</b>: les <b>3 idees més importants</b> que creus haver après, una frase per a cadascuna.</p>"
+          },
+          "ideas": [
+            {
+              "en": "The performance of a loop is measured with a number that does not depend on N: the <b>cycles per algorithmic operation</b>, the constant of Θ(N). It splits into <b>instructions per operation</b> × <b>cycles per instruction</b> (1/IPC).",
+              "es": "El rendimiento de un bucle se mide con un número que no depende de N: los <b>ciclos por operación algorítmica</b>, la constante de Θ(N). Se descompone en <b>instrucciones por operación</b> × <b>ciclos por instrucción</b> (1/IPC).",
+              "ca": "El rendiment d'un bucle es mesura amb un nombre que no depèn de N: els <b>cicles per operació algorísmica</b>, la constant de Θ(N). Es descompon en <b>instruccions per operació</b> × <b>cicles per instrucció</b> (1/IPC)."
+            },
+            {
+              "en": "The processor does not execute C, but the <b>machine instructions</b> that the compiler generates. The same computation can be translated in many ways (another order, unrolled), and the programmer influences that translation with the options of the compiler or by rewriting the code.",
+              "es": "El procesador no ejecuta C, sino las <b>instrucciones máquina</b> que genera el compilador. El mismo cálculo admite muchas traducciones (en otro orden, desenrollado), y el programador influye en esa traducción con las opciones del compilador o reescribiendo el código.",
+              "ca": "El processador no executa C, sinó les <b>instruccions màquina</b> que genera el compilador. El mateix càlcul admet moltes traduccions (en un altre ordre, desenrotllat), i el programador influeix en aquesta traducció amb les opcions del compilador o reescrivint el codi."
+            },
+            {
+              "en": "<b>Counting instructions does not predict the time</b>: <span class=\"prog\">V1</span>, the same instructions and half the time; <span class=\"prog\">V2</span>, fewer instructions and the same time. With an IPC above 1, the processor executes several instructions at the same time, and something else sets the time.",
+              "es": "<b>Contar instrucciones no predice el tiempo</b>: <span class=\"prog\">V1</span>, las mismas instrucciones y la mitad de tiempo; <span class=\"prog\">V2</span>, menos instrucciones y el mismo tiempo. Con un IPC mayor que 1, el procesador ejecuta varias instrucciones a la vez, y el tiempo lo fija otra cosa.",
+              "ca": "<b>Comptar instruccions no prediu el temps</b>: <span class=\"prog\">V1</span>, les mateixes instruccions i la meitat de temps; <span class=\"prog\">V2</span>, menys instruccions i el mateix temps. Amb un IPC més gran que 1, el processador executa diverses instruccions alhora, i el temps el fixa una altra cosa."
+            }
+          ]
+        },
+        "description": {
+          "en": "<p class=\"card-key\">Now you can measure a loop and split its time, and you know that counting its instructions is not enough: the next parts explain what sets the time.</p><p class=\"card-point\"><b>Cycles per operation</b>: the constant of Θ(N), the same for any N; it is instructions per operation × cycles per instruction (1/IPC).</p><p class=\"card-point\"><b>Machine instructions</b>: the compiler translates the C code, and the same computation admits many translations; the programmer chooses with the options of the compiler or by rewriting the code.</p><p class=\"card-point\"><b>Instructions are not time</b>: <span class=\"prog\">V1</span> is twice as fast as <span class=\"prog\">Base</span> with the same instructions, and <span class=\"prog\">V2</span> is not faster with fewer.</p>",
+          "es": "<p class=\"card-key\">Ahora sabes medir un bucle y descomponer su tiempo, y sabes que contar sus instrucciones no basta: las partes siguientes explican qué fija el tiempo.</p><p class=\"card-point\"><b>Ciclos por operación</b>: la constante de Θ(N), la misma para cualquier N; son instrucciones por operación × ciclos por instrucción (1/IPC).</p><p class=\"card-point\"><b>Instrucciones máquina</b>: el compilador traduce el código C, y el mismo cálculo admite muchas traducciones; el programador elige con las opciones del compilador o reescribiendo el código.</p><p class=\"card-point\"><b>Instrucciones no es tiempo</b>: <span class=\"prog\">V1</span> es el doble de rápido que <span class=\"prog\">Base</span> con las mismas instrucciones, y <span class=\"prog\">V2</span> no es más rápido con menos.</p>",
+          "ca": "<p class=\"card-key\">Ara saps mesurar un bucle i descompondre'n el temps, i saps que comptar-ne les instruccions no n'hi ha prou: les parts següents expliquen què fixa el temps.</p><p class=\"card-point\"><b>Cicles per operació</b>: la constant de Θ(N), la mateixa per a qualsevol N; són instruccions per operació × cicles per instrucció (1/IPC).</p><p class=\"card-point\"><b>Instruccions màquina</b>: el compilador tradueix el codi C, i el mateix càlcul admet moltes traduccions; el programador tria amb les opcions del compilador o reescrivint el codi.</p><p class=\"card-point\"><b>Instruccions no és temps</b>: <span class=\"prog\">V1</span> és el doble de ràpid que <span class=\"prog\">Base</span> amb les mateixes instruccions, i <span class=\"prog\">V2</span> no és més ràpid amb menys.</p>"
+        },
+        "actions": [
+          "sourceCode:close"
+        ],
+        "next": [
+          "welcome"
+        ],
+        "nextLabels": [
+          {
+            "en": "Back to the contents",
+            "es": "Volver al contenido",
+            "ca": "Tornar al contingut"
+          }
+        ]
       },
       {
         "id": "latency",
