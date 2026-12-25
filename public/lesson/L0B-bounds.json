@@ -6,9 +6,9 @@
     "ca": "Lliçó 2. I si no hi ha lloc per a totes?"
   },
   "description": {
-    "en": "<p>What limits a loop on a processor with few resources, and what is worth improving? The <b>execution ports</b>, the widths of the processor, and a method of <b>static analysis</b> that predicts the time without simulating.</p><p>Five short parts, about 50 minutes in all. Do Lesson 1 first.</p>",
-    "es": "<p>¿Qué limita un bucle en un procesador con pocos recursos, y qué vale la pena mejorar? Los <b>puertos de ejecución</b>, los anchos del procesador, y un método de <b>análisis estático</b> que predice el tiempo sin simular.</p><p>Cinco partes cortas, unos 50 minutos en total. Haz antes la Lección 1.</p>",
-    "ca": "<p>Què limita un bucle en un processador amb pocs recursos, i què val la pena millorar? Els <b>ports d'execució</b>, les amplades del processador, i un mètode d'<b>anàlisi estàtica</b> que prediu el temps sense simular.</p><p>Cinc parts curtes, uns 50 minuts en total. Fes abans la Lliçó 1.</p>"
+    "en": "<p>What limits a loop on a processor with few resources, and what is worth improving? The <b>execution ports</b>, the widths of the processor, and a method of <b>static analysis</b> that predicts the time without simulating.</p><p>Five short parts, about 55 minutes in all. Do Lesson 1 first.</p>",
+    "es": "<p>¿Qué limita un bucle en un procesador con pocos recursos, y qué vale la pena mejorar? Los <b>puertos de ejecución</b>, los anchos del procesador, y un método de <b>análisis estático</b> que predice el tiempo sin simular.</p><p>Cinco partes cortas, unos 55 minutos en total. Haz antes la Lección 1.</p>",
+    "ca": "<p>Què limita un bucle en un processador amb pocs recursos, i què val la pena millorar? Els <b>ports d'execució</b>, les amplades del processador, i un mètode d'<b>anàlisi estàtica</b> que prediu el temps sense simular.</p><p>Cinc parts curtes, uns 55 minuts en total. Fes abans la Lliçó 1.</p>"
   },
   "version": 1,
   "programs": [
@@ -800,9 +800,9 @@
                 "es": "Contar en vez de simular",
                 "ca": "Comptar en lloc de simular"
               },
-              "minutes": "8–10",
+              "minutes": "10–12",
               "first": "q-count",
-              "last": "q-v2"
+              "last": "recap-3"
             },
             {
               "label": {
@@ -1614,9 +1614,9 @@
           "ca": "Quanta feina els dona una iteració?"
         },
         "questionText": {
-          "en": "<p>An iteration of <span class=\"prog\">V3</span>: 4 loads, 4 float additions, 11 instructions in all.</p><p><b>How many cycles does each resource need, on average?</b></p>",
-          "es": "<p>Una iteración de <span class=\"prog\">V3</span>: 4 cargas, 4 sumas de floats, 11 instrucciones en total.</p><p><b>¿Cuántos ciclos necesita cada recurso, de media?</b></p>",
-          "ca": "<p>Una iteració de <span class=\"prog\">V3</span>: 4 càrregues, 4 sumes de floats, 11 instruccions en total.</p><p><b>Quants cicles necessita cada recurs, de mitjana?</b></p>"
+          "en": "<p>One iteration of <span class=\"prog\">V3</span>: count in the program panel, only in the loop, the loads, the float additions and all the instructions.</p><p><b>How many cycles does each resource need, on average?</b></p>",
+          "es": "<p>Una iteración de <span class=\"prog\">V3</span>: cuenta en el panel del programa, solo en el bucle, las cargas, las sumas de floats y todas las instrucciones.</p><p><b>¿Cuántos ciclos necesita cada recurso, de media?</b></p>",
+          "ca": "<p>Una iteració de <span class=\"prog\">V3</span>: compta al panell del programa, només al bucle, les càrregues, les sumes de floats i totes les instruccions.</p><p><b>Quants cicles necessita cada recurs, de mitjana?</b></p>"
         },
         "answerMode": "numbers",
         "answers": [],
@@ -1873,9 +1873,9 @@
               "ca": "cicles/iter"
             },
             "correct": {
-              "en": "Yes: 2 loads in P1, or 2 additions in P3; dispatch needs less: 7 ÷ 4 = 1.75. The chain decides, 4 against 2: <b>the ports are free half of the time</b>, and that is why <span class=\"prog\">Base</span> does not notice that there are few.",
-              "es": "Sí: 2 cargas en P1, o 2 sumas en P3; el dispatch necesita menos: 7 ÷ 4 = 1,75. Decide la cadena, 4 frente a 2: <b>los puertos están libres la mitad del tiempo</b>, y por eso <span class=\"prog\">Base</span> no nota que hay pocos.",
-              "ca": "Sí: 2 càrregues a P1, o 2 sumes a P3; el dispatch necessita menys: 7 ÷ 4 = 1,75. Decideix la cadena, 4 davant de 2: <b>els ports estan lliures la meitat del temps</b>, i per això <span class=\"prog\">Base</span> no nota que n'hi ha pocs."
+              "en": "Yes: 2 loads in P1, or 2 additions in P3; dispatch needs less: 7 ÷ 4 = 1.75. The chain decides, 4 against 2: <b>the ports are free half of the time</b>, and that is why <span class=\"prog\">Base</span> does not notice that there are few. <span class=\"prog\">V1</span>, with 2 and 2, is just at the limit, and does not change either.",
+              "es": "Sí: 2 cargas en P1, o 2 sumas en P3; el dispatch necesita menos: 7 ÷ 4 = 1,75. Decide la cadena, 4 frente a 2: <b>los puertos están libres la mitad del tiempo</b>, y por eso <span class=\"prog\">Base</span> no nota que hay pocos. <span class=\"prog\">V1</span>, con 2 y 2, está justo en el límite, y tampoco cambia.",
+              "ca": "Sí: 2 càrregues a P1, o 2 sumes a P3; el dispatch necessita menys: 7 ÷ 4 = 1,75. Decideix la cadena, 4 davant de 2: <b>els ports estan lliures la meitat del temps</b>, i per això <span class=\"prog\">Base</span> no nota que n'hi ha pocs. <span class=\"prog\">V1</span>, amb 2 i 2, és just al límit, i tampoc no canvia."
             },
             "wrong": {
               "en": "Compute the three: loads ÷ 1, float additions ÷ 1, and all the instructions ÷ 4. Keep the largest.",
@@ -2028,13 +2028,65 @@
           "selectProgram:V2"
         ],
         "next": [
+          "recap-3"
+        ]
+      },
+      {
+        "id": "recap-3",
+        "type": "step",
+        "style": "takeaway",
+        "position": "center",
+        "wWidth": 720,
+        "title": {
+          "en": "What you have learned",
+          "es": "Lo que has aprendido",
+          "ca": "El que has après"
+        },
+        "selfCheck": {
+          "prompt": {
+            "en": "<p>Before you read the conclusions of this part, <b>write your own</b>: the <b>3 most important ideas</b> that you think you have learned, one sentence for each one.</p>",
+            "es": "<p>Antes de leer las conclusiones de esta parte, <b>escribe las tuyas</b>: las <b>3 ideas más importantes</b> que crees haber aprendido, una frase para cada una.</p>",
+            "ca": "<p>Abans de llegir les conclusions d'aquesta part, <b>escriu les teves</b>: les <b>3 idees més importants</b> que creus haver après, una frase per a cadascuna.</p>"
+          },
+          "ideas": [
+            {
+              "en": "<b>Each resource sets a minimum per iteration: the instructions that use it ÷ how many it can start per cycle.</b> In <span class=\"prog\">V3</span>: loads 4 ÷ 1 = 4, additions 4 ÷ 1 = 4, dispatch 11 ÷ 4 = 2.75. The latency does not count.",
+              "es": "<b>Cada recurso impone un mínimo por iteración: las instrucciones que lo usan ÷ cuántas puede empezar por ciclo.</b> En <span class=\"prog\">V3</span>: cargas 4 ÷ 1 = 4, sumas 4 ÷ 1 = 4, dispatch 11 ÷ 4 = 2,75. La latencia no cuenta.",
+              "ca": "<b>Cada recurs imposa un mínim per iteració: les instruccions que el fan servir ÷ quantes en pot començar per cicle.</b> A <span class=\"prog\">V3</span>: càrregues 4 ÷ 1 = 4, sumes 4 ÷ 1 = 4, dispatch 11 ÷ 4 = 2,75. La latència no compta."
+            },
+            {
+              "en": "<b>The minimum time of an iteration is the largest of all the limits (the chain and each resource), not their sum or their mean</b>, because all of them work at the same time. In <span class=\"prog\">V3</span>, 4 cycles per iteration: 2 per operation.",
+              "es": "<b>El tiempo mínimo de una iteración es el mayor de todos los límites (la cadena y cada recurso), no su suma ni su media</b>, porque todos trabajan a la vez. En <span class=\"prog\">V3</span>, 4 ciclos por iteración: 2 por operación.",
+              "ca": "<b>El temps mínim d'una iteració és el més gran de tots els límits (la cadena i cada recurs), no la seva suma ni la seva mitjana</b>, perquè tots treballen alhora. A <span class=\"prog\">V3</span>, 4 cicles per iteració: 2 per operació."
+            },
+            {
+              "en": "<b>The largest limit says who rules, and so the same processor slows down some programs and not others.</b> <span class=\"prog\">Base</span> (chain 4, resources 2) and <span class=\"prog\">V2</span> (8 and 4) are limited by the chain; <span class=\"prog\">V3</span> (2 and 4), by the resources. With these counts, the time is found without simulating.",
+              "es": "<b>El límite mayor dice quién manda, y por eso el mismo procesador frena unos programas y otros no.</b> A <span class=\"prog\">Base</span> (cadena 4, recursos 2) y a <span class=\"prog\">V2</span> (8 y 4) los limita la cadena; a <span class=\"prog\">V3</span> (2 y 4), los recursos. Con estas cuentas, el tiempo se obtiene sin simular.",
+              "ca": "<b>El límit més gran diu qui mana, i per això el mateix processador frena uns programes i uns altres no.</b> <span class=\"prog\">Base</span> (cadena 4, recursos 2) i <span class=\"prog\">V2</span> (8 i 4) els limita la cadena; <span class=\"prog\">V3</span> (2 i 4), els recursos. Amb aquests comptes, el temps s'obté sense simular."
+            }
+          ]
+        },
+        "description": {
+          "en": "<p class=\"card-key\">Now you can compute by hand the minimum time of a loop on a processor: the next part turns these steps into a method, and checks it with the simulator.</p><p class=\"card-point\"><b>Each resource</b>: its instructions per iteration ÷ how many it can start per cycle.</p><p class=\"card-point\"><b>The largest limit</b>: the chain and the resources work at the same time; the slowest one decides.</p><p class=\"card-point\"><b>Who rules</b>: the chain in <span class=\"prog\">Base</span> and <span class=\"prog\">V2</span>, the ports in <span class=\"prog\">V3</span>.</p>",
+          "es": "<p class=\"card-key\">Ahora sabes calcular a mano el tiempo mínimo de un bucle en un procesador: la parte siguiente convierte estos pasos en un método, y lo comprueba con el simulador.</p><p class=\"card-point\"><b>Cada recurso</b>: sus instrucciones por iteración ÷ cuántas puede empezar por ciclo.</p><p class=\"card-point\"><b>El límite mayor</b>: la cadena y los recursos trabajan a la vez; decide el más lento.</p><p class=\"card-point\"><b>Quién manda</b>: la cadena en <span class=\"prog\">Base</span> y <span class=\"prog\">V2</span>, los puertos en <span class=\"prog\">V3</span>.</p>",
+          "ca": "<p class=\"card-key\">Ara saps calcular a mà el temps mínim d'un bucle en un processador: la part següent converteix aquests passos en un mètode, i el comprova amb el simulador.</p><p class=\"card-point\"><b>Cada recurs</b>: les seves instruccions per iteració ÷ quantes en pot començar per cicle.</p><p class=\"card-point\"><b>El límit més gran</b>: la cadena i els recursos treballen alhora; decideix el més lent.</p><p class=\"card-point\"><b>Qui mana</b>: la cadena a <span class=\"prog\">Base</span> i <span class=\"prog\">V2</span>, els ports a <span class=\"prog\">V3</span>.</p>"
+        },
+        "actions": [
+          "revertProcessor",
+          "selectProcessor:L2-CPU",
+          "sidePanel:show",
+          "programView:perf",
+          "switchTo:simulationComponent",
+          "selectProgram:V2"
+        ],
+        "next": [
           "welcome"
         ],
         "nextLabels": [
           {
             "en": "Back to the contents",
             "es": "Volver al contenido",
-            "ca": "Torna al contingut"
+            "ca": "Tornar al contingut"
           }
         ]
       },
