@@ -6,9 +6,9 @@
     "ca": "Lliçó 2. I si no hi ha lloc per a totes?"
   },
   "description": {
-    "en": "<p>What limits a loop on a processor with few resources, and what is worth improving? The <b>execution ports</b>, the widths of the processor, and a method of <b>static analysis</b> that predicts the time without simulating.</p><p>Five short parts, about 55 minutes in all. Do Lesson 1 first.</p>",
-    "es": "<p>¿Qué limita un bucle en un procesador con pocos recursos, y qué vale la pena mejorar? Los <b>puertos de ejecución</b>, los anchos del procesador, y un método de <b>análisis estático</b> que predice el tiempo sin simular.</p><p>Cinco partes cortas, unos 55 minutos en total. Haz antes la Lección 1.</p>",
-    "ca": "<p>Què limita un bucle en un processador amb pocs recursos, i què val la pena millorar? Els <b>ports d'execució</b>, les amplades del processador, i un mètode d'<b>anàlisi estàtica</b> que prediu el temps sense simular.</p><p>Cinc parts curtes, uns 55 minuts en total. Fes abans la Lliçó 1.</p>"
+    "en": "<p>What limits a loop on a processor with few resources, and what is worth improving? The <b>execution ports</b>, the widths of the processor, and a method of <b>static analysis</b> that predicts the time without simulating.</p><p>Five short parts, about 60 minutes in all. Do Lesson 1 first.</p>",
+    "es": "<p>¿Qué limita un bucle en un procesador con pocos recursos, y qué vale la pena mejorar? Los <b>puertos de ejecución</b>, los anchos del procesador, y un método de <b>análisis estático</b> que predice el tiempo sin simular.</p><p>Cinco partes cortas, unos 60 minutos en total. Haz antes la Lección 1.</p>",
+    "ca": "<p>Què limita un bucle en un processador amb pocs recursos, i què val la pena millorar? Els <b>ports d'execució</b>, les amplades del processador, i un mètode d'<b>anàlisi estàtica</b> que prediu el temps sense simular.</p><p>Cinc parts curtes, uns 60 minuts en total. Fes abans la Lliçó 1.</p>"
   },
   "version": 1,
   "programs": [
@@ -810,9 +810,9 @@
                 "es": "Un método para analizar un bucle",
                 "ca": "Un mètode per analitzar un bucle"
               },
-              "minutes": "8–10",
+              "minutes": "10–12",
               "first": "method",
-              "last": "fast-check"
+              "last": "recap-4"
             },
             {
               "label": {
@@ -2099,9 +2099,9 @@
           "ca": "El mètode que has fet servir"
         },
         "description": {
-          "en": "<p>You have already done it, in pieces. In order, with <span class=\"prog\">V3</span> as the example:</p><ol><li><b>The chains</b>: find the dependences between iterations, and add the latencies of each chain. <i><span class=\"prog\">V3</span>: 2 cycles.</i></li><li><b>The resources</b>: count the instructions that use each one, and divide by how many it can start per cycle. <i><span class=\"prog\">V3</span>: 4, 4 and 2.75.</i></li><li><b>The largest</b> of all is the minimum time of an iteration. <i><span class=\"prog\">V3</span>: 4, for 2 operations.</i></li><li><b>Whose is it?</b> Only improving that one makes the loop faster. <i><span class=\"prog\">V3</span>: the ports P1 and P3, not the chain.</i></li><li><b>Simulate</b> to check. <i><span class=\"prog\">V3</span>: 2.01 cycles per operation.</i></li></ol>",
-          "es": "<p>Ya lo has hecho, por partes. En orden, con <span class=\"prog\">V3</span> como ejemplo:</p><ol><li><b>Las cadenas</b>: busca las dependencias entre iteraciones, y suma las latencias de cada cadena. <i><span class=\"prog\">V3</span>: 2 ciclos.</i></li><li><b>Los recursos</b>: cuenta las instrucciones que usan cada uno, y divide por cuántas puede empezar por ciclo. <i><span class=\"prog\">V3</span>: 4, 4 y 2,75.</i></li><li><b>El mayor</b> de todos es el tiempo mínimo de una iteración. <i><span class=\"prog\">V3</span>: 4, para 2 operaciones.</i></li><li><b>¿De quién es?</b> Solo mejorar a ese hace más rápido el bucle. <i><span class=\"prog\">V3</span>: los puertos P1 y P3, no la cadena.</i></li><li><b>Simula</b> para comprobarlo. <i><span class=\"prog\">V3</span>: 2,01 ciclos por operación.</i></li></ol>",
-          "ca": "<p>Ja ho has fet, per parts. En ordre, amb <span class=\"prog\">V3</span> com a exemple:</p><ol><li><b>Les cadenes</b>: busca les dependències entre iteracions, i suma les latències de cada cadena. <i><span class=\"prog\">V3</span>: 2 cicles.</i></li><li><b>Els recursos</b>: compta les instruccions que fan servir cadascun, i divideix per quantes en pot començar per cicle. <i><span class=\"prog\">V3</span>: 4, 4 i 2,75.</i></li><li><b>El més gran</b> de tots és el temps mínim d'una iteració. <i><span class=\"prog\">V3</span>: 4, per a 2 operacions.</i></li><li><b>De qui és?</b> Només millorar aquest fa més ràpid el bucle. <i><span class=\"prog\">V3</span>: els ports P1 i P3, no la cadena.</i></li><li><b>Simula</b> per comprovar-ho. <i><span class=\"prog\">V3</span>: 2,01 cicles per operació.</i></li></ol>"
+          "en": "<p>You have already done it, in pieces. In order, with <span class=\"prog\">V3</span> as the example:</p><ol><li><b>The chains</b>: find the dependences between iterations, and add the latencies of each chain. <i><span class=\"prog\">V3</span>: 2 cycles.</i></li><li><b>The resources</b>: count the instructions that use each one, and divide by how many it can start per cycle. <i><span class=\"prog\">V3</span>: 4, 4 and 2.75.</i></li><li><b>The largest</b> of all is the minimum time of an iteration. <i><span class=\"prog\">V3</span>: 4, for 2 operations.</i></li><li><b>Whose is it?</b> Only improving that one makes the loop faster. <i><span class=\"prog\">V3</span>: the ports P1 and P3, not the chain.</i></li><li><b>Simulate</b> to check. <i><span class=\"prog\">V3</span>: 2.01 cycles per operation.</i> The method gives a minimum: if the simulator gives more, something else is happening.</li></ol>",
+          "es": "<p>Ya lo has hecho, por partes. En orden, con <span class=\"prog\">V3</span> como ejemplo:</p><ol><li><b>Las cadenas</b>: busca las dependencias entre iteraciones, y suma las latencias de cada cadena. <i><span class=\"prog\">V3</span>: 2 ciclos.</i></li><li><b>Los recursos</b>: cuenta las instrucciones que usan cada uno, y divide por cuántas puede empezar por ciclo. <i><span class=\"prog\">V3</span>: 4, 4 y 2,75.</i></li><li><b>El mayor</b> de todos es el tiempo mínimo de una iteración. <i><span class=\"prog\">V3</span>: 4, para 2 operaciones.</i></li><li><b>¿De quién es?</b> Solo mejorar a ese hace más rápido el bucle. <i><span class=\"prog\">V3</span>: los puertos P1 y P3, no la cadena.</i></li><li><b>Simula</b> para comprobarlo. <i><span class=\"prog\">V3</span>: 2,01 ciclos por operación.</i> El método da un mínimo: si el simulador da más, está pasando otra cosa.</li></ol>",
+          "ca": "<p>Ja ho has fet, per parts. En ordre, amb <span class=\"prog\">V3</span> com a exemple:</p><ol><li><b>Les cadenes</b>: busca les dependències entre iteracions, i suma les latències de cada cadena. <i><span class=\"prog\">V3</span>: 2 cicles.</i></li><li><b>Els recursos</b>: compta les instruccions que fan servir cadascun, i divideix per quantes en pot començar per cicle. <i><span class=\"prog\">V3</span>: 4, 4 i 2,75.</i></li><li><b>El més gran</b> de tots és el temps mínim d'una iteració. <i><span class=\"prog\">V3</span>: 4, per a 2 operacions.</i></li><li><b>De qui és?</b> Només millorar aquest fa més ràpid el bucle. <i><span class=\"prog\">V3</span>: els ports P1 i P3, no la cadena.</i></li><li><b>Simula</b> per comprovar-ho. <i><span class=\"prog\">V3</span>: 2,01 cicles per operació.</i> El mètode dona un mínim: si el simulador dona més, està passant una altra cosa.</li></ol>"
         },
         "style": "takeaway",
         "position": "center",
@@ -2176,9 +2176,9 @@
                 "#throughput-bounds"
               ],
               "text": {
-                "en": "<p>Step 2. <b><span style=\"color:#c62828\">Throughput bound</span></b>: each row is a resource. They are your numbers: <b>4</b> for P1 and for P3, <b>2.75</b> for dispatch and retire.</p>",
-                "es": "<p>Paso 2. <b><span style=\"color:#c62828\">Cota de throughput</span></b>: cada fila es un recurso. Son tus números: <b>4</b> para P1 y para P3, <b>2,75</b> para dispatch y retire.</p>",
-                "ca": "<p>Pas 2. <b><span style=\"color:#c62828\">Cota de throughput</span></b>: cada fila és un recurs. Són els teus números: <b>4</b> per a P1 i per a P3, <b>2,75</b> per a dispatch i retire.</p>"
+                "en": "<p>Step 2. <b><span style=\"color:#c62828\">Throughput bound</span></b>: each row is a resource. They are your numbers: <b>4</b> for P1 and for P3, <b>2.75</b> for dispatch (and retire, which has the same width).</p>",
+                "es": "<p>Paso 2. <b><span style=\"color:#c62828\">Cota de throughput</span></b>: cada fila es un recurso. Son tus números: <b>4</b> para P1 y para P3, <b>2,75</b> para dispatch (y retire, que tiene el mismo ancho).</p>",
+                "ca": "<p>Pas 2. <b><span style=\"color:#c62828\">Cota de throughput</span></b>: cada fila és un recurs. Són els teus números: <b>4</b> per a P1 i per a P3, <b>2,75</b> per a dispatch (i retire, que té la mateixa amplada).</p>"
               }
             },
             {
@@ -2398,13 +2398,65 @@
           ]
         },
         "next": [
+          "recap-4"
+        ]
+      },
+      {
+        "id": "recap-4",
+        "type": "step",
+        "style": "takeaway",
+        "position": "center",
+        "wWidth": 720,
+        "title": {
+          "en": "What you have learned",
+          "es": "Lo que has aprendido",
+          "ca": "El que has après"
+        },
+        "selfCheck": {
+          "prompt": {
+            "en": "<p>Before you read the conclusions of this part, <b>write your own</b>: the <b>3 most important ideas</b> that you think you have learned, one sentence for each one.</p>",
+            "es": "<p>Antes de leer las conclusiones de esta parte, <b>escribe las tuyas</b>: las <b>3 ideas más importantes</b> que crees haber aprendido, una frase para cada una.</p>",
+            "ca": "<p>Abans de llegir les conclusions d'aquesta part, <b>escriu les teves</b>: les <b>3 idees més importants</b> que creus haver après, una frase per a cadascuna.</p>"
+          },
+          "ideas": [
+            {
+              "en": "<b>A method gives the minimum time without simulating</b>: add the latencies of each chain between iterations, divide the instructions of each resource by its capacity, take the largest, and see whose it is. Simulating checks it: if the simulator gives more, something else is happening.",
+              "es": "<b>Un método da el tiempo mínimo sin simular</b>: suma las latencias de cada cadena entre iteraciones, divide las instrucciones de cada recurso por su capacidad, quédate con el mayor y mira de quién es. Simular lo comprueba: si el simulador da más, está pasando otra cosa.",
+              "ca": "<b>Un mètode dona el temps mínim sense simular</b>: suma les latències de cada cadena entre iteracions, divideix les instruccions de cada recurs per la seva capacitat, queda't amb el més gran i mira de qui és. Simular ho comprova: si el simulador dona més, està passant una altra cosa."
+            },
+            {
+              "en": "<b>The static analysis panel does these sums.</b> The latency bound has a row for each chain; the throughput bound, a row for each resource; and the panel says which one rules. It serves to check your analysis, and for long loops.",
+              "es": "<b>El panel de análisis estático hace estas cuentas.</b> La cota de latencia tiene una fila por cadena; la cota de throughput, una fila por recurso; y el panel dice cuál manda. Sirve para comprobar tu análisis, y para bucles largos.",
+              "ca": "<b>El panell d'anàlisi estàtica fa aquests comptes.</b> La cota de latència té una fila per cadena; la cota de throughput, una fila per recurs; i el panell diu qui mana. Serveix per comprovar l'anàlisi i per a bucles llargs."
+            },
+            {
+              "en": "<b>An improvement helps only if it acts on what limits, and only until another limit takes over.</b> With an addition of 1 cycle, <span class=\"prog\">Base</span> and <span class=\"prog\">V2</span> go from 4 to 2, and <span class=\"prog\">V1</span> and <span class=\"prog\">V3</span> stay the same. Now the ports limit all four.",
+              "es": "<b>Una mejora solo ayuda si actúa sobre lo que limita, y solo hasta que otro límite pasa a mandar.</b> Con una suma de 1 ciclo, <span class=\"prog\">Base</span> y <span class=\"prog\">V2</span> pasan de 4 a 2, y <span class=\"prog\">V1</span> y <span class=\"prog\">V3</span> se quedan igual. Ahora a los cuatro los limitan los puertos.",
+              "ca": "<b>Una millora només ajuda si actua sobre el que limita, i només fins que un altre límit passa a manar.</b> Amb una suma d'1 cicle, <span class=\"prog\">Base</span> i <span class=\"prog\">V2</span> passen de 4 a 2, i <span class=\"prog\">V1</span> i <span class=\"prog\">V3</span> es queden igual. Ara als quatre els limiten els ports."
+            }
+          ]
+        },
+        "description": {
+          "en": "<p class=\"card-key\">Now you have a method to analyze a loop, and you know what is worth improving: in the next part you apply it to a loop and a processor that you have not seen.</p><p class=\"card-point\"><b>The method</b>: chains, resources, the largest, whose it is; then simulate to check.</p><p class=\"card-point\"><b>The panel</b>: latency bound and throughput bound, the same numbers as yours.</p><p class=\"card-point\"><b>Improve what limits</b>, and only until another limit takes over.</p>",
+          "es": "<p class=\"card-key\">Ahora tienes un método para analizar un bucle, y sabes qué vale la pena mejorar: en la parte siguiente lo aplicas a un bucle y a un procesador que no has visto.</p><p class=\"card-point\"><b>El método</b>: cadenas, recursos, el mayor, de quién es; después, simular para comprobarlo.</p><p class=\"card-point\"><b>El panel</b>: cota de latencia y cota de throughput, los mismos números que los tuyos.</p><p class=\"card-point\"><b>Mejora lo que limita</b>, y solo hasta que otro límite pasa a mandar.</p>",
+          "ca": "<p class=\"card-key\">Ara tens un mètode per analitzar un bucle, i saps què val la pena millorar: a la part següent l'apliques a un bucle i a un processador que no has vist.</p><p class=\"card-point\"><b>El mètode</b>: cadenes, recursos, el més gran, de qui és; després, simular per comprovar-ho.</p><p class=\"card-point\"><b>El panell</b>: cota de latència i cota de throughput, els mateixos números que els teus.</p><p class=\"card-point\"><b>Millora el que limita</b>, i només fins que un altre límit passa a manar.</p>"
+        },
+        "actions": [
+          "revertProcessor",
+          "selectProcessor:L2-CPU",
+          "sidePanel:show",
+          "selectProgram:V3",
+          "programView:perf",
+          "switchTo:simulationComponent"
+        ],
+        "next": [
           "welcome"
         ],
         "nextLabels": [
           {
             "en": "Back to the contents",
             "es": "Volver al contenido",
-            "ca": "Torna al contingut"
+            "ca": "Tornar al contingut"
           }
         ]
       },
