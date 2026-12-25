@@ -6,9 +6,9 @@
     "ca": "Lliçó 2. I si no hi ha lloc per a totes?"
   },
   "description": {
-    "en": "<p>What limits a loop on a processor with few resources, and what is worth improving? The <b>execution ports</b>, the widths of the processor, and a method of <b>static analysis</b> that predicts the time without simulating.</p><p>Five short parts, about 45 minutes in all. Do Lesson 1 first.</p>",
-    "es": "<p>¿Qué limita un bucle en un procesador con pocos recursos, y qué vale la pena mejorar? Los <b>puertos de ejecución</b>, los anchos del procesador, y un método de <b>análisis estático</b> que predice el tiempo sin simular.</p><p>Cinco partes cortas, unos 45 minutos en total. Haz antes la Lección 1.</p>",
-    "ca": "<p>Què limita un bucle en un processador amb pocs recursos, i què val la pena millorar? Els <b>ports d'execució</b>, les amplades del processador, i un mètode d'<b>anàlisi estàtica</b> que prediu el temps sense simular.</p><p>Cinc parts curtes, uns 45 minuts en total. Fes abans la Lliçó 1.</p>"
+    "en": "<p>What limits a loop on a processor with few resources, and what is worth improving? The <b>execution ports</b>, the widths of the processor, and a method of <b>static analysis</b> that predicts the time without simulating.</p><p>Five short parts, about 50 minutes in all. Do Lesson 1 first.</p>",
+    "es": "<p>¿Qué limita un bucle en un procesador con pocos recursos, y qué vale la pena mejorar? Los <b>puertos de ejecución</b>, los anchos del procesador, y un método de <b>análisis estático</b> que predice el tiempo sin simular.</p><p>Cinco partes cortas, unos 50 minutos en total. Haz antes la Lección 1.</p>",
+    "ca": "<p>Què limita un bucle en un processador amb pocs recursos, i què val la pena millorar? Els <b>ports d'execució</b>, les amplades del processador, i un mètode d'<b>anàlisi estàtica</b> que prediu el temps sense simular.</p><p>Cinc parts curtes, uns 50 minuts en total. Fes abans la Lliçó 1.</p>"
   },
   "version": 1,
   "programs": [
@@ -790,9 +790,9 @@
                 "es": "¿Qué puede hacer cada recurso?",
                 "ca": "Què pot fer cada recurs?"
               },
-              "minutes": "5–8",
+              "minutes": "8–10",
               "first": "q-port",
-              "last": "q-capacity"
+              "last": "recap-2"
             },
             {
               "label": {
@@ -1268,9 +1268,9 @@
         "answers": [
           {
             "text": {
-              "en": "The port is pipelined: it starts one instruction per cycle, and each one goes on through the next stages of the execution unit while the following one starts",
-              "es": "El puerto está segmentado: empieza una instrucción por ciclo, y cada una avanza por las etapas siguientes de la unidad de ejecución mientras empieza la siguiente",
-              "ca": "El port és segmentat: comença una instrucció per cicle, i cadascuna avança per les etapes següents de la unitat d'execució mentre comença la següent"
+              "en": "The port is pipelined: it starts one instruction per cycle, and each one goes on through the stages of the unit",
+              "es": "El puerto está segmentado: empieza una instrucción por ciclo, y cada una avanza por las etapas de la unidad",
+              "ca": "El port és segmentat: comença una instrucció per cicle, i cadascuna avança per les etapes de la unitat"
             },
             "isCorrect": true,
             "explanation": {
@@ -1477,9 +1477,9 @@
               "ca": "per cicle"
             },
             "correct": {
-              "en": "Yes: the width of dispatch and of retire. These three numbers are all you need to know about this processor.",
-              "es": "Sí: el ancho de dispatch y de retire. Estos tres números son todo lo que necesitas saber de este procesador.",
-              "ca": "Sí: l'amplada de dispatch i de retire. Aquests tres números són tot el que necessites saber d'aquest processador."
+              "en": "Yes: the width of dispatch and of retire. These three numbers are all you need for these programs.",
+              "es": "Sí: el ancho de dispatch y de retire. Estos tres números son todo lo que necesitas para estos programas.",
+              "ca": "Sí: l'amplada de dispatch i de retire. Aquests tres números són tot el que necessites per a aquests programes."
             },
             "wrong": {
               "en": "Look at the width of dispatch: no more instructions can enter in a cycle.",
@@ -1516,14 +1516,7 @@
           "switchTo:simulationComponent"
         ],
         "next": [
-          "welcome"
-        ],
-        "nextLabels": [
-          {
-            "en": "Back to the contents",
-            "es": "Volver al contenido",
-            "ca": "Torna al contingut"
-          }
+          "recap-2"
         ],
         "guide": {
           "stops": [
@@ -1550,6 +1543,67 @@
             }
           ]
         }
+      },
+      {
+        "id": "recap-2",
+        "type": "step",
+        "style": "takeaway",
+        "position": "center",
+        "wWidth": 720,
+        "title": {
+          "en": "What you have learned",
+          "es": "Lo que has aprendido",
+          "ca": "El que has après"
+        },
+        "selfCheck": {
+          "prompt": {
+            "en": "<p>Before you read the conclusions of this part, <b>write your own</b>: the <b>3 most important ideas</b> that you think you have learned, one sentence for each one.</p>",
+            "es": "<p>Antes de leer las conclusiones de esta parte, <b>escribe las tuyas</b>: las <b>3 ideas más importantes</b> que crees haber aprendido, una frase para cada una.</p>",
+            "ca": "<p>Abans de llegir les conclusions d'aquesta part, <b>escriu les teves</b>: les <b>3 idees més importants</b> que creus haver après, una frase per a cadascuna.</p>"
+          },
+          "ideas": [
+            {
+              "en": "<b>A pipelined port starts one instruction per cycle, although each one takes several.</b> The latency says how long one instruction takes; the throughput, how many can start per cycle. So four loads are executing at the same time in P1, each one in a different stage.",
+              "es": "<b>Un puerto segmentado empieza una instrucción por ciclo, aunque cada una tarde varios.</b> La latencia dice cuánto tarda una instrucción; el throughput, cuántas pueden empezar por ciclo. Por eso en P1 se ejecutan cuatro cargas a la vez, cada una en una etapa distinta.",
+              "ca": "<b>Un port segmentat comença una instrucció per cicle, encara que cadascuna en trigui uns quants.</b> La latència diu quant triga una instrucció; el throughput, quantes en poden començar per cicle. Per això a P1 s'executen quatre càrregues alhora, cadascuna en una etapa diferent."
+            },
+            {
+              "en": "<b>With many independent instructions, the throughput decides, not the latency.</b> 100 loads in one port take about 100 cycles (they end in cycle 103), not 400. The latency is noticed only once, at the end.",
+              "es": "<b>Con muchas instrucciones independientes, decide el throughput, no la latencia.</b> 100 cargas en un puerto tardan unos 100 ciclos (acaban en el 103), no 400. La latencia solo se nota una vez, al final.",
+              "ca": "<b>Amb moltes instruccions independents, decideix el throughput, no la latència.</b> 100 càrregues en un port triguen uns 100 cicles (acaben al 103), no 400. La latència només es nota una vegada, al final."
+            },
+            {
+              "en": "<b>The limits of a processor are read in its configuration.</b> For each type of instruction, how many ports execute it: here, 1 for MEM and 1 for FLOAT. For all the instructions together, the width of dispatch and of retire: 4. Each number is the maximum that can start or enter per cycle.",
+              "es": "<b>Los límites de un procesador se leen en su configuración.</b> Para cada tipo de instrucción, cuántos puertos lo ejecutan: aquí, 1 para MEM y 1 para FLOAT. Para todas las instrucciones juntas, el ancho de dispatch y de retire: 4. Cada número es el máximo que puede empezar o entrar por ciclo.",
+              "ca": "<b>Els límits d'un processador es llegeixen a la seva configuració.</b> Per a cada tipus d'instrucció, quants ports l'executen: aquí, 1 per a MEM i 1 per a FLOAT. Per a totes les instruccions juntes, l'amplada de dispatch i de retire: 4. Cada número és el màxim que pot començar o entrar per cicle."
+            }
+          ]
+        },
+        "description": {
+          "en": "<p class=\"card-key\">Now you know how much each resource of a processor can do: the next part counts how much work each iteration gives it, and gets the time without simulating.</p><p class=\"card-point\"><b>Pipelined</b>: one instruction per cycle in each port, whatever its latency.</p><p class=\"card-point\"><b>Throughput, not latency</b>: many independent instructions take about one cycle each.</p><p class=\"card-point\"><b>Three limits</b>: 1 load or store and 1 float operation per cycle, and 4 instructions in all.</p>",
+          "es": "<p class=\"card-key\">Ahora sabes cuánto puede hacer cada recurso de un procesador: la parte siguiente cuenta cuánto trabajo le da cada iteración, y obtiene el tiempo sin simular.</p><p class=\"card-point\"><b>Segmentado</b>: una instrucción por ciclo en cada puerto, sea cual sea su latencia.</p><p class=\"card-point\"><b>Throughput, no latencia</b>: muchas instrucciones independientes tardan alrededor de un ciclo cada una.</p><p class=\"card-point\"><b>Tres límites</b>: 1 carga o almacenamiento y 1 operación de floats por ciclo, y 4 instrucciones en total.</p>",
+          "ca": "<p class=\"card-key\">Ara saps quant pot fer cada recurs d'un processador: la part següent compta quanta feina li dona cada iteració, i n'obté el temps sense simular.</p><p class=\"card-point\"><b>Segmentat</b>: una instrucció per cicle a cada port, sigui quina sigui la seva latència.</p><p class=\"card-point\"><b>Throughput, no latència</b>: moltes instruccions independents triguen al voltant d'un cicle cadascuna.</p><p class=\"card-point\"><b>Tres límits</b>: 1 càrrega o emmagatzematge i 1 operació de floats per cicle, i 4 instruccions en total.</p>"
+        },
+        "actions": [
+          "revertProcessor",
+          "selectProcessor:L2-CPU",
+          "reveal:processor,programPorts",
+          "sidePanel:show",
+          "processorPanel:unfold",
+          "selectProgram:V3",
+          "programView:perf",
+          "switchTo:simulationComponent"
+        ],
+        "next": [
+          "welcome"
+        ],
+        "nextLabels": [
+          {
+            "en": "Back to the contents",
+            "es": "Volver al contenido",
+            "ca": "Tornar al contingut"
+          }
+        ]
       },
       {
         "id": "q-count",
