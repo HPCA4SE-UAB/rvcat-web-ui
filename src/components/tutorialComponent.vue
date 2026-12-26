@@ -1965,8 +1965,8 @@ function endGuide() {
 // (what an animation of the timeline hides or draws is only for its card)
 watch(currentStep, () => {
   // eslint-disable-next-line no-unused-vars
-  const { reveal, brace, cursor, spans, marks, ...rest } = simState.timelineLesson ?? {}
-  if (reveal || brace || spans || marks) simState.timelineLesson = rest
+  const { reveal, brace, cursor, spans, marks, bottomRow, ...rest } = simState.timelineLesson ?? {}
+  if (reveal || brace || spans || marks || bottomRow !== undefined) simState.timelineLesson = rest
   // (the rows of some iterations: a card that does not ask for them shows all the rows)
   if (simState.timelineLesson?.iterations && !(currentStep.value?.actions ?? []).some(a => String(a).startsWith('timeline:iterations='))) {
     // eslint-disable-next-line no-unused-vars

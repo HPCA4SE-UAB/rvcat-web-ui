@@ -275,7 +275,7 @@
   const steps = computed(() => cellsOf(stop.value))
   const stepping = computed(() => list.value.some(s => s.walk))
   let steppedAt = -Infinity
-  const HOLD = 1200
+  const HOLD = 1200               // (ms that the button waits after something new; a stop can give its own "hold")
   const holding = ref(false)
   let holdTimer = null, fresh = false        // (fresh: after a hold, a key held down must be pressed again)
   async function upTo(n, forward = false) {
@@ -300,7 +300,7 @@
     holding.value = true
     fresh = true
     clearTimeout(holdTimer)
-    holdTimer = setTimeout(() => { holding.value = false; for (const e of news) e.classList.remove('guide-flash') }, HOLD)
+    holdTimer = setTimeout(() => { holding.value = false; for (const e of news) e.classList.remove('guide-flash') }, stop.value.hold ?? HOLD)
   }
   // (a stop before the walk: nothing of it is there yet)
   function beforeWalk() {

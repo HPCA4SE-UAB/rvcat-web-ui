@@ -1496,17 +1496,6 @@
             "en": "One instruction at a time: each one takes D (1 cycle) + its latency + W (1 cycle). The latencies are in the column <b>Latency</b> of the Program panel (<b>perf</b>).",
             "es": "Una instrucción cada vez: cada una tarda D (1 ciclo) + su latencia + W (1 ciclo). Las latencias están en la columna <b>Latencia</b> del panel del programa (<b>perf</b>).",
             "ca": "Una instrucció cada vegada: cadascuna triga D (1 cicle) + la seva latència + W (1 cicle). Les latències són a la columna <b>Latència</b> del panell del programa (<b>perf</b>)."
-          },
-          "show": {
-            "text": {
-              "en": "<p>Add the 7 instructions: 2 loads × (1 + 4 + 1), 2 float additions × (1 + 2 + 1), and 3 integer or branch instructions × (1 + 1 + 1).</p>",
-              "es": "<p>Suma las 7 instrucciones: 2 loads × (1 + 4 + 1), 2 sumas de floats × (1 + 2 + 1), y 3 instrucciones de enteros o de salto × (1 + 1 + 1).</p>",
-              "ca": "<p>Suma les 7 instruccions: 2 loads × (1 + 4 + 1), 2 sumes de floats × (1 + 2 + 1), i 3 instruccions d'enters o de salt × (1 + 1 + 1).</p>"
-            },
-            "actions": [
-              "programView:perf"
-            ],
-            "selector": ".instructions-table"
           }
         },
         "type": "question",
@@ -1516,29 +1505,12 @@
           "ca": "Una instrucció cada vegada"
         },
         "questionText": {
-          "en": "<p><b>One instruction at a time</b>: <b class=\"stage\">D</b> (1 cycle), <b class=\"stage\">E</b> (its latency), <b class=\"stage\">W</b> (1 cycle), and then the next one.</p><p><b>How many cycles does an iteration take?</b></p><p class=\"card-note\">Retire (<b class=\"stage\">R</b>) does not count: it overlaps the dispatch (<b class=\"stage\">D</b>) of the next instruction.</p>",
-          "es": "<p><b>Una sola instrucción cada vez</b>: <b class=\"stage\">D</b> (1 ciclo), <b class=\"stage\">E</b> (su latencia), <b class=\"stage\">W</b> (1 ciclo), y después la siguiente.</p><p><b>¿Cuántos ciclos tarda una iteración?</b></p><p class=\"card-note\">La etapa Retire (<b class=\"stage\">R</b>) no cuenta: se solapa con el dispatch (<b class=\"stage\">D</b>) de la instrucción siguiente.</p>",
-          "ca": "<p><b>Una sola instrucció cada vegada</b>: <b class=\"stage\">D</b> (1 cicle), <b class=\"stage\">E</b> (la seva latència), <b class=\"stage\">W</b> (1 cicle), i després la següent.</p><p><b>Quants cicles triga una iteració?</b></p><p class=\"card-note\">L'etapa Retire (<b class=\"stage\">R</b>) no compta: se solapa amb el dispatch (<b class=\"stage\">D</b>) de la instrucció següent.</p>"
+          "en": "<p><b>One instruction at a time</b>: <b class=\"stage\">D</b> (1 cycle), <b class=\"stage\">E</b> (its latency), <b class=\"stage\">W</b> (1 cycle), and then the next one.</p><p><b>Predict: how many cycles does an iteration take?</b></p><p class=\"card-note\">Retire (<b class=\"stage\">R</b>) does not count: it overlaps the dispatch (<b class=\"stage\">D</b>) of the next instruction.</p>",
+          "es": "<p><b>Una sola instrucción cada vez</b>: <b class=\"stage\">D</b> (1 ciclo), <b class=\"stage\">E</b> (su latencia), <b class=\"stage\">W</b> (1 ciclo), y después la siguiente.</p><p><b>Predice: ¿cuántos ciclos tarda una iteración?</b></p><p class=\"card-note\">La etapa Retire (<b class=\"stage\">R</b>) no cuenta: se solapa con el dispatch (<b class=\"stage\">D</b>) de la instrucción siguiente.</p>",
+          "ca": "<p><b>Una sola instrucció cada vegada</b>: <b class=\"stage\">D</b> (1 cicle), <b class=\"stage\">E</b> (la seva latència), <b class=\"stage\">W</b> (1 cicle), i després la següent.</p><p><b>Prediu: quants cicles triga una iteració?</b></p><p class=\"card-note\">L'etapa Retire (<b class=\"stage\">R</b>) no compta: se solapa amb el dispatch (<b class=\"stage\">D</b>) de la instrucció següent.</p>"
         },
-        "answerMode": "number",
+        "answerMode": "numbers",
         "answers": [],
-        "numericValue": 29,
-        "tolerance": 0.01,
-        "numericUnit": {
-          "en": "cycles",
-          "es": "ciclos",
-          "ca": "cicles"
-        },
-        "numericCorrect": {
-          "en": "Right: 2 LOAD × (1+4+1) + 2 FLOAT.ADD × (1+2+1) + 3 (INT+BRANCH) × (1+1+1) = 12 + 8 + 9 = 29 cycles. Seven times more than the 4 measured!",
-          "es": "Correcto: 2 LOAD × (1+4+1) + 2 FLOAT.ADD × (1+2+1) + 3 (INT+BRANCH) × (1+1+1) = 12 + 8 + 9 = 29 ciclos. ¡Siete veces más que los 4 medidos!",
-          "ca": "Correcte: 2 LOAD × (1+4+1) + 2 FLOAT.ADD × (1+2+1) + 3 (INT+BRANCH) × (1+1+1) = 12 + 8 + 9 = 29 cicles. Set vegades més que els 4 mesurats!"
-        },
-        "numericWrong": {
-          "en": "Each instruction takes 1 + latency + 1 cycles, and they do not overlap: add the 7 instructions.",
-          "es": "Cada instrucción tarda 1 + latencia + 1 ciclos, y no se solapan: suma las 7 instrucciones.",
-          "ca": "Cada instrucció triga 1 + latència + 1 cicles, i no se solapen: suma les 7 instruccions."
-        },
         "next": [
           "seq-sim"
         ],
@@ -1549,7 +1521,25 @@
           "setN:1000",
           "selectProgram:Base",
           "programView:perf"
-        ]
+        ],
+        "predictOnly": true,
+        "numericFields": [
+          {
+            "label": "Base",
+            "value": 29,
+            "tolerance": 0.01,
+            "unit": {
+              "en": "cycles per iteration",
+              "es": "ciclos por iteración",
+              "ca": "cicles per iteració"
+            }
+          }
+        ],
+        "savedText": {
+          "en": "<p>Prediction saved. Next, the timeline will check it.</p>",
+          "es": "<p>Predicción guardada. A continuación, el timeline la comprobará.</p>",
+          "ca": "<p>Predicció desada. Tot seguit, el timeline la comprovarà.</p>"
+        }
       },
       {
         "id": "seq-sim",
@@ -1563,9 +1553,9 @@
         "position": "under-timeline",
         "wWidth": 400,
         "description": {
-          "en": "<p class=\"card-key\">One iteration takes 6 + 4 + 6 + 4 + 3 + 3 + 3 = <b>29 cycles</b>, as calculated.</p>",
-          "es": "<p class=\"card-key\">Una iteración tarda 6 + 4 + 6 + 4 + 3 + 3 + 3 = <b>29 ciclos</b>, como en el cálculo.</p>",
-          "ca": "<p class=\"card-key\">Una iteració triga 6 + 4 + 6 + 4 + 3 + 3 + 3 = <b>29 cicles</b>, com en el càlcul.</p>"
+          "en": "<p>Your prediction: {{answerCheck.sequential.0}}. The timeline: <b>29 cycles</b>.</p><p class=\"card-key\">6 + 4 + 6 + 4 + 3 + 3 + 3 = <b>29 cycles</b>: each instruction takes 1 + its latency + 1, and they do not overlap. Seven times more than the 4 measured!</p>",
+          "es": "<p>Tu predicción: {{answerCheck.sequential.0}}. El timeline: <b>29 ciclos</b>.</p><p class=\"card-key\">6 + 4 + 6 + 4 + 3 + 3 + 3 = <b>29 ciclos</b>: cada instrucción tarda 1 + su latencia + 1, y no se solapan. ¡Siete veces más que los 4 medidos!</p>",
+          "ca": "<p>La teva predicció: {{answerCheck.sequential.0}}. El timeline: <b>29 cicles</b>.</p><p class=\"card-key\">6 + 4 + 6 + 4 + 3 + 3 + 3 = <b>29 cicles</b>: cada instrucció triga 1 + la seva latència + 1, i no se solapen. Set vegades més que els 4 mesurats!</p>"
         },
         "allow": [
           "N"
@@ -1642,7 +1632,8 @@
                   7,
                   13
                 ]
-              ]
+              ],
+              "hold": 600
             },
             {
               "targets": [
@@ -1667,7 +1658,8 @@
                   13,
                   17
                 ]
-              ]
+              ],
+              "hold": 600
             },
             {
               "targets": [
@@ -1712,7 +1704,8 @@
                   33,
                   35
                 ]
-              ]
+              ],
+              "hold": 600
             }
           ],
           "end": [
@@ -3833,9 +3826,9 @@
           "ca": "Des del final, cap enrere"
         },
         "questionText": {
-          "en": "<p style=\"font-size:0.9em;color:#555\">Iteration 2 is lower down: if you do not see it, scroll the timeline with the mouse wheel.</p><p>Start at the addition <b>[2,5]</b> and go back, each time to the one that gave its <b>last</b> data.</p><p><b>Which path do you get?</b></p>",
-          "es": "<p style=\"font-size:0.9em;color:#555\">La iteración 2 está más abajo: si no la ves, desplaza el timeline con la rueda del ratón.</p><p>Parte de la suma <b>[2,5]</b> y ve hacia atrás, siempre a quien le dio su <b>último</b> dato.</p><p><b>¿Qué camino sale?</b></p>",
-          "ca": "<p style=\"font-size:0.9em;color:#555\">La iteració 2 és més avall: si no la veus, desplaça el timeline amb la roda del ratolí.</p><p>Parteix de la suma <b>[2,5]</b> i ves cap enrere, sempre a qui li va donar l'<b>última</b> dada.</p><p><b>Quin camí surt?</b></p>"
+          "en": "<p>Start at the addition <b>[2,5]</b> and go back, each time to the one that gave its <b>last</b> data.</p><p><b>Which path do you get?</b></p>",
+          "es": "<p>Parte de la suma <b>[2,5]</b> y ve hacia atrás, siempre a quien le dio su <b>último</b> dato.</p><p><b>¿Qué camino sale?</b></p>",
+          "ca": "<p>Parteix de la suma <b>[2,5]</b> i ves cap enrere, sempre a qui li va donar l'<b>última</b> dada.</p><p><b>Quin camí surt?</b></p>"
         },
         "answerMode": "single",
         "answers": [
@@ -3908,7 +3901,7 @@
           }
         },
         "position": "right",
-        "wWidth": 460,
+        "wWidth": 380,
         "actions": [
           "revertProcessor",
           "sidePanel:hide",
@@ -3919,14 +3912,16 @@
           "timeline:details=off",
           "timeline:pin=off",
           "timeline:iterations=3",
-          "timeline:scaleIterations=2"
+          "timeline:scaleIterations=2",
+          "timeline:bottomRow=19"
         ],
         "next": [
           "walk-sum"
         ],
         "solvedActions": [
           "timeline:marks=19:16-17,17:14-15,12:12-13,10:10-11"
-        ]
+        ],
+        "wTop": 1
       },
       {
         "id": "walk-sum",
@@ -4741,9 +4736,8 @@
           "es": "<p>Cada fila es una cadena entre iteraciones: la de sum, <b>4&nbsp;ciclos</b>, y la de i, <b>1&nbsp;ciclo</b>. La marca <b>max</b> señala la más larga: la que marca el tiempo.</p><p>Un clic en una fila muestra su cadena; un segundo clic, otra vez todo el grafo.</p>",
           "ca": "<p>Cada fila és una cadena entre iteracions: la de sum, <b>4&nbsp;cicles</b>, i la d'i, <b>1&nbsp;cicle</b>. La marca <b>max</b> assenyala la més llarga: la que marca el temps.</p><p>Un clic en una fila mostra la seva cadena; un segon clic, un altre cop tot el graf.</p>"
         },
-        "anchor": "#right-panel",
-        "position": "inside-top",
-        "wWidth": 760,
+        "position": "bottom-left",
+        "wWidth": 600,
         "actions": [
           "revertProcessor",
           "sidePanel:show",
@@ -4994,9 +4988,9 @@
             },
             "isCorrect": true,
             "explanation": {
-              "en": "Yes: 200 loads every 2 cycles. No processor has so much room: our \"resources to spare\" was an assumption, and here it breaks. What happens then? It is the question of <b>a coming lesson</b>.",
-              "es": "Sí: 200 cargas cada 2 ciclos. Ningún procesador tiene tanto sitio: los «recursos de sobra» eran una suposición, y aquí se rompe. ¿Qué pasa entonces? Es la pregunta de <b>una próxima lección</b>.",
-              "ca": "Sí: 200 càrregues cada 2 cicles. Cap processador no té tant de lloc: els «recursos de sobres» eren una suposició, i aquí es trenca. Què passa llavors? És la pregunta d'<b>una propera lliçó</b>."
+              "en": "Yes: 200 loads every 2 cycles. No processor has so much execution capacity: our \"resources to spare\" was an assumption, and here it breaks. What happens then? It is the question of <b>a coming lesson</b>.",
+              "es": "Sí: 200 cargas cada 2 ciclos. Ningún procesador tiene tanta capacidad de ejecución: los «recursos de sobra» eran una suposición, y aquí se rompe. ¿Qué pasa entonces? Es la pregunta de <b>una próxima lección</b>.",
+              "ca": "Sí: 200 càrregues cada 2 cicles. Cap processador no té tanta capacitat d'execució: els «recursos de sobres» eren una suposició, i aquí es trenca. Què passa llavors? És la pregunta d'<b>una propera lliçó</b>."
             }
           },
           {

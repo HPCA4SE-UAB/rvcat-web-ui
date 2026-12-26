@@ -236,6 +236,7 @@
   let filled = 'false'          // drawn with timeline:fill, and timeline:bare
   function applyShownParts() {
     const lesson = simState.lesson ? (simState.timelineLesson ?? {}) : {}
+    if (lesson.bottomRow === undefined) bottomApplied = null
     const hidden = simState.lesson?.hidden ?? []
     timelineOptions.showText  = true
     timelineOptions.critical  = !hidden.includes('timelineCritical') && lesson.critical !== false
@@ -678,6 +679,7 @@
   let shownRows = []                 // (-1: a band of the ROB, critical path only: see gapBands)
   let moreRowsBelow = false          // "timeline:iterations=N": rows not shown under them (a row ⋮)
   let slotOfRow = []
+  let bottomApplied = null           // (the row of timeline:bottomRow already shown at the bottom)
   let criticalLinksOfRow = null       // critical path only: the link into each row (see criticalLinks)
   let gapBands = new Map()            // critical path only: slot -> instructions between two rows (ROB)
   const criticalOnlyView = () => isCompact() && !!simState.timelineCriticalOnly
@@ -809,6 +811,12 @@
     view.worldTopH = padY + (resourceRowCount + 1) * cellH
     view.topH  = computeTopLayout()
     view.leftW = padX + labelW
+    // a lesson can scroll the rows so that one of them is the last one seen (timeline:bottomRow=ROW), once
+    const bottomRow = simState.lesson ? Number(simState.timelineLesson?.bottomRow) : NaN
+    if (bottomRow >= 0 && bottomApplied !== bottomRow && slotOfRow[bottomRow] >= 0) {
+      scrollRow.value = slotOfRow[bottomRow] - visibleRowCount() + 1
+      bottomApplied = bottomRow
+    }
     scrollRow.value = Math.min(Math.max(0, scrollRow.value), maxScrollRow())
     view.scrollY = scrollRow.value * cellH
     // the cycles follow the rows: the first visible row is dispatched near the left border
@@ -1631,7 +1639,7 @@
     fontYOffset = isCompact() ? Math.max(0, Math.round((cellH - fontSize) / 2) - 1) : Math.round(3 * k)
     hoverInfo.value = null
     focusedCell = null
-    if (oldCycles === 0) scrollRow.value = 0
+    if (oldCycles === 0) { scrollRow.value = 0; bottomApplied = null }
 
     // The whole timeline is drawn on hidden canvases (the "world"); the visible canvases show a
     // window of it (see present)
