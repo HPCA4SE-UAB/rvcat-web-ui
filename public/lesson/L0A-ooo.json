@@ -2293,9 +2293,9 @@
             },
             "isCorrect": true,
             "explanation": {
-              "en": "Yes: the chain of sum goes across iterations.",
-              "es": "Sí: la cadena de sum atraviesa las iteraciones.",
-              "ca": "Sí: la cadena de sum travessa les iteracions."
+              "en": "Yes: the chain of dependences of sum goes across iterations.",
+              "es": "Sí: la cadena de dependencias de sum atraviesa las iteraciones.",
+              "ca": "Sí: la cadena de dependències de sum travessa les iteracions."
             }
           },
           {
@@ -3840,9 +3840,9 @@
             },
             "isCorrect": true,
             "explanation": {
-              "en": "Yes: an unbroken chain of additions to <i>sum</i>, two in each iteration, that crosses from one iteration to the next. Their <b class=\"stage\">E</b> cells are in red in the timeline.",
-              "es": "Sí: una cadena ininterrumpida de sumas a <i>sum</i>, dos en cada iteración, que pasa de una iteración a la siguiente. Sus celdas <b class=\"stage\">E</b> están en rojo en el timeline.",
-              "ca": "Sí: una cadena ininterrompuda de sumes a <i>sum</i>, dues a cada iteració, que passa d'una iteració a la següent. Les seves cel·les <b class=\"stage\">E</b> són en vermell al timeline."
+              "en": "Yes: an unbroken chain of dependences, of additions to <i>sum</i>, two in each iteration, that crosses from one iteration to the next. Their <b class=\"stage\">E</b> cells are in red in the timeline.",
+              "es": "Sí: una cadena de dependencias ininterrumpida, de sumas a <i>sum</i>, dos en cada iteración, que pasa de una iteración a la siguiente. Sus celdas <b class=\"stage\">E</b> están en rojo en el timeline.",
+              "ca": "Sí: una cadena de dependències ininterrompuda, de sumes a <i>sum</i>, dues a cada iteració, que passa d'una iteració a la següent. Les seves cel·les <b class=\"stage\">E</b> són en vermell al timeline."
             }
           },
           {
@@ -4028,9 +4028,9 @@
             },
             "isCorrect": true,
             "explanation": {
-              "en": "Yes: [2,4] needs the i of [1,6], which needs that of [0,6]: another chain, of i, that also crosses the iterations, but with 1 cycle per iteration, against the 4 of the chain of sum.",
-              "es": "Sí: [2,4] necesita el i de [1,6], que necesita el de [0,6]: otra cadena, la de i, que también cruza las iteraciones, pero con 1 ciclo por iteración, frente a los 4 de la cadena de sum.",
-              "ca": "Sí: [2,4] necessita la i de [1,6], que necessita la de [0,6]: una altra cadena, la de i, que també travessa les iteracions, però amb 1 cicle per iteració, davant dels 4 de la cadena de sum."
+              "en": "Yes: [2,4] needs the i of [1,6], which needs that of [0,6]: another chain of dependences, of i, that also crosses the iterations, but with 1 cycle per iteration, against the 4 of the chain of sum.",
+              "es": "Sí: [2,4] necesita el i de [1,6], que necesita el de [0,6]: otra cadena de dependencias, la de i, que también cruza las iteraciones, pero con 1 ciclo por iteración, frente a los 4 de la cadena de sum.",
+              "ca": "Sí: [2,4] necessita la i de [1,6], que necessita la de [0,6]: una altra cadena de dependències, la de i, que també travessa les iteracions, però amb 1 cicle per iteració, davant dels 4 de la cadena de sum."
             }
           },
           {
@@ -4206,9 +4206,9 @@
           }
         ],
         "doneDescription": {
-          "en": "<p><b>{{cyclesPerAlgOp}} cycles</b>: loads 5 times slower, and the loop does not notice. Only the first iteration waits for them; the rest are loaded in advance, while the chain of additions goes on.</p>",
-          "es": "<p><b>{{cyclesPerAlgOp}} ciclos</b>: cargas 5 veces más lentas, y el bucle ni lo nota. Solo la primera iteración las espera; las demás se cargan por adelantado, mientras avanza la cadena de sumas.</p>",
-          "ca": "<p><b>{{cyclesPerAlgOp}} cicles</b>: càrregues 5 vegades més lentes, i el bucle ni se n'adona. Només la primera iteració les espera; les altres es carreguen per endavant, mentre avança la cadena de sumes.</p>"
+          "en": "<p><b>{{cyclesPerAlgOp}} cycles</b>: loads 5 times slower, and the loop does not notice. Only the first iteration waits for them; the rest are loaded in advance, while the chain of dependences of sum goes on.</p>",
+          "es": "<p><b>{{cyclesPerAlgOp}} ciclos</b>: cargas 5 veces más lentas, y el bucle ni lo nota. Solo la primera iteración las espera; las demás se cargan por adelantado, mientras avanza la cadena de dependencias de sum.</p>",
+          "ca": "<p><b>{{cyclesPerAlgOp}} cicles</b>: càrregues 5 vegades més lentes, i el bucle ni se n'adona. Només la primera iteració les espera; les altres es carreguen per endavant, mentre avança la cadena de dependències de sum.</p>"
         },
         "next": [
           "fast-add"
@@ -4393,9 +4393,9 @@
                 []
               ],
               "text": {
-                "en": "<p>From then on, the critical path follows the chain of additions.</p><p data-seq=\"6\"><b>2 + 2 cycles per iteration</b>: the same 4 cycles as with loads of 4 cycles.</p>",
-                "es": "<p>A partir de ahí, el camino crítico sigue la cadena de sumas.</p><p data-seq=\"6\"><b>2 + 2 ciclos por iteración</b>: los mismos 4 ciclos que con cargas de 4 ciclos.</p>",
-                "ca": "<p>A partir d'aquí, el camí crític segueix la cadena de sumes.</p><p data-seq=\"6\"><b>2 + 2 cicles per iteració</b>: els mateixos 4 cicles que amb càrregues de 4 cicles.</p>"
+                "en": "<p>From then on, the critical path follows the chain of dependences of sum.</p><p data-seq=\"6\"><b>2 + 2 cycles per iteration</b>: the same 4 cycles as with loads of 4 cycles.</p>",
+                "es": "<p>A partir de ahí, el camino crítico sigue la cadena de dependencias de sum.</p><p data-seq=\"6\"><b>2 + 2 ciclos por iteración</b>: los mismos 4 ciclos que con cargas de 4 ciclos.</p>",
+                "ca": "<p>A partir d'aquí, el camí crític segueix la cadena de dependències de sum.</p><p data-seq=\"6\"><b>2 + 2 cicles per iteració</b>: els mateixos 4 cicles que amb càrregues de 4 cicles.</p>"
               }
             }
           ],
@@ -4483,9 +4483,9 @@
           }
         ],
         "doneDescription": {
-          "en": "<p><b>{{cyclesPerAlgOp}} cycles, half</b>: the chain has 2 additions in each iteration, and both are now 1 cycle faster.</p><p>Saving 1 cycle in the chain is worth more than 16 outside it. <b>First find the chain; then decide what to improve.</b></p>",
-          "es": "<p><b>{{cyclesPerAlgOp}} ciclos, la mitad</b>: la cadena tiene 2 sumas en cada iteración, y las dos son ahora 1 ciclo más rápidas.</p><p>Ahorrar 1 ciclo en la cadena vale más que 16 fuera de ella. <b>Primero encuentra la cadena; después decide qué mejorar.</b></p>",
-          "ca": "<p><b>{{cyclesPerAlgOp}} cicles, la meitat</b>: la cadena té 2 sumes a cada iteració, i totes dues són ara 1 cicle més ràpides.</p><p>Estalviar 1 cicle a la cadena val més que 16 fora d'ella. <b>Primer troba la cadena; després decideix què cal millorar.</b></p>"
+          "en": "<p><b>{{cyclesPerAlgOp}} cycles, half</b>: the longest chain of dependences has 2 additions in each iteration, and both are now 1 cycle faster.</p><p>Saving 1 cycle in the chain is worth more than 16 outside it. <b>First find the longest chain of dependences; then decide what to improve.</b></p>",
+          "es": "<p><b>{{cyclesPerAlgOp}} ciclos, la mitad</b>: la cadena de dependencias más larga tiene 2 sumas en cada iteración, y las dos son ahora 1 ciclo más rápidas.</p><p>Ahorrar 1 ciclo en la cadena vale más que 16 fuera de ella. <b>Primero encuentra la cadena de dependencias más larga; después decide qué mejorar.</b></p>",
+          "ca": "<p><b>{{cyclesPerAlgOp}} cicles, la meitat</b>: la cadena de dependències més llarga té 2 sumes a cada iteració, i totes dues són ara 1 cicle més ràpides.</p><p>Estalviar 1 cicle a la cadena val més que 16 fora d'ella. <b>Primer troba la cadena de dependències més llarga; després decideix què cal millorar.</b></p>"
         },
         "next": [
           "q-chain"
@@ -4500,9 +4500,9 @@
           "ca": "De tornada a la paradoxa"
         },
         "questionText": {
-          "en": "<table style=\"border-collapse:collapse;margin:6px auto\"><tr><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"></th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\">C code</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Instructions</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Cycles</th></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">Base</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><code>sum = sum + V[i] + W[i]</code></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">7</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">V1</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><code>sum = sum + (V[i] + W[i])</code></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">7</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">V2</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><code>sum = sum + V[i] + W[i] + V[i+1] + W[i+1]</code></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">5.5</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td></tr></table><p><b>How many additions does the chain of <i>sum</i> have, per operation?</b></p><p>(An iteration of <span class=\"prog\">V2</span> does 2 operations.)</p>",
-          "es": "<table style=\"border-collapse:collapse;margin:6px auto\"><tr><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"></th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\">Código C</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Instrucciones</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Ciclos</th></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">Base</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><code>sum = sum + V[i] + W[i]</code></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">7</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">V1</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><code>sum = sum + (V[i] + W[i])</code></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">7</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">V2</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><code>sum = sum + V[i] + W[i] + V[i+1] + W[i+1]</code></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">5,5</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td></tr></table><p><b>¿Cuántas sumas tiene la cadena de <i>sum</i>, por operación?</b></p><p>(Una iteración de <span class=\"prog\">V2</span> hace 2 operaciones.)</p>",
-          "ca": "<table style=\"border-collapse:collapse;margin:6px auto\"><tr><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"></th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\">Codi C</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Instruccions</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Cicles</th></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">Base</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><code>sum = sum + V[i] + W[i]</code></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">7</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">V1</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><code>sum = sum + (V[i] + W[i])</code></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">7</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">V2</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><code>sum = sum + V[i] + W[i] + V[i+1] + W[i+1]</code></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">5,5</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td></tr></table><p><b>Quantes sumes té la cadena de <i>sum</i>, per operació?</b></p><p>(Una iteració de <span class=\"prog\">V2</span> fa 2 operacions.)</p>"
+          "en": "<table style=\"border-collapse:collapse;margin:6px auto\"><tr><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"></th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\">C code</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Instructions</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Cycles</th></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">Base</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><code>sum = sum + V[i] + W[i]</code></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">7</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">V1</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><code>sum = sum + (V[i] + W[i])</code></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">7</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">V2</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><code>sum = sum + V[i] + W[i] + V[i+1] + W[i+1]</code></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">5.5</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td></tr></table><p><b>How many additions does the chain of dependences of <i>sum</i> have, per operation?</b></p><p>(An iteration of <span class=\"prog\">V2</span> does 2 operations.)</p>",
+          "es": "<table style=\"border-collapse:collapse;margin:6px auto\"><tr><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"></th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\">Código C</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Instrucciones</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Ciclos</th></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">Base</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><code>sum = sum + V[i] + W[i]</code></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">7</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">V1</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><code>sum = sum + (V[i] + W[i])</code></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">7</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">V2</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><code>sum = sum + V[i] + W[i] + V[i+1] + W[i+1]</code></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">5,5</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td></tr></table><p><b>¿Cuántas sumas tiene la cadena de dependencias de <i>sum</i>, por operación?</b></p><p>(Una iteración de <span class=\"prog\">V2</span> hace 2 operaciones.)</p>",
+          "ca": "<table style=\"border-collapse:collapse;margin:6px auto\"><tr><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"></th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\">Codi C</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Instruccions</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Cicles</th></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">Base</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><code>sum = sum + V[i] + W[i]</code></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">7</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">V1</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><code>sum = sum + (V[i] + W[i])</code></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">7</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">V2</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><code>sum = sum + V[i] + W[i] + V[i+1] + W[i+1]</code></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">5,5</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td></tr></table><p><b>Quantes sumes té la cadena de dependències de <i>sum</i>, per operació?</b></p><p>(Una iteració de <span class=\"prog\">V2</span> fa 2 operacions.)</p>"
         },
         "answerMode": "numbers",
         "answers": [],
@@ -4537,9 +4537,9 @@
               "ca": "sumes"
             },
             "correct": {
-              "en": "Yes: V[i] + W[i] does not need sum: it is computed in advance, outside the chain.",
-              "es": "Sí: V[i] + W[i] no necesita sum: se calcula por adelantado, fuera de la cadena.",
-              "ca": "Sí: V[i] + W[i] no necessita sum: es calcula per endavant, fora de la cadena."
+              "en": "Yes: V[i] + W[i] does not need sum: it is computed in advance, outside the chain of dependences of sum.",
+              "es": "Sí: V[i] + W[i] no necesita sum: se calcula por adelantado, fuera de la cadena de dependencias de sum.",
+              "ca": "Sí: V[i] + W[i] no necessita sum: es calcula per endavant, fora de la cadena de dependències de sum."
             },
             "wrong": {
               "en": "It has two additions, but does V[i] + W[i] need the previous sum?",
@@ -4557,9 +4557,9 @@
               "ca": "sumes"
             },
             "correct": {
-              "en": "Yes: 4 additions in the chain in each iteration, and 2 operations: 4 ÷ 2 = 2, as in <span class=\"prog\">Base</span>.",
-              "es": "Sí: 4 sumas en la cadena en cada iteración, y 2 operaciones: 4 ÷ 2 = 2, como en <span class=\"prog\">Base</span>.",
-              "ca": "Sí: 4 sumes a la cadena a cada iteració, i 2 operacions: 4 ÷ 2 = 2, com a <span class=\"prog\">Base</span>."
+              "en": "Yes: 4 additions in the chain of dependences of sum in each iteration, and 2 operations: 4 ÷ 2 = 2, as in <span class=\"prog\">Base</span>.",
+              "es": "Sí: 4 sumas en la cadena de dependencias de sum en cada iteración, y 2 operaciones: 4 ÷ 2 = 2, como en <span class=\"prog\">Base</span>.",
+              "ca": "Sí: 4 sumes a la cadena de dependències de sum a cada iteració, i 2 operacions: 4 ÷ 2 = 2, com a <span class=\"prog\">Base</span>."
             },
             "wrong": {
               "en": "Count the additions of an iteration that need the previous sum, and divide by its 2 operations.",
@@ -4570,15 +4570,15 @@
         ],
         "help": {
           "hint": {
-            "en": "An addition is in the chain if it needs the sum of the previous addition. The parentheses say what is added first.",
-            "es": "Una suma está en la cadena si necesita el sum de la suma anterior. Los paréntesis dicen qué se suma primero.",
-            "ca": "Una suma és a la cadena si necessita el sum de la suma anterior. Els parèntesis diuen què se suma primer."
+            "en": "An addition is in the chain of dependences of sum if it needs the sum of the previous addition. The parentheses say what is added first.",
+            "es": "Una suma está en la cadena de dependencias de sum si necesita el sum de la suma anterior. Los paréntesis dicen qué se suma primero.",
+            "ca": "Una suma és a la cadena de dependències de sum si necessita el sum de la suma anterior. Els parèntesis diuen què se suma primer."
           },
           "show": {
             "text": {
-              "en": "<p>In the Program panel, the additions of the chain are the instructions that read <i>sum</i> and write <i>sum</i>. Select each program and count them.</p>",
-              "es": "<p>En el panel Programa, las sumas de la cadena son las instrucciones que leen <i>sum</i> y escriben <i>sum</i>. Selecciona cada programa y cuéntalas.</p>",
-              "ca": "<p>Al panell Programa, les sumes de la cadena són les instruccions que llegeixen <i>sum</i> i escriuen <i>sum</i>. Selecciona cada programa i compta-les.</p>"
+              "en": "<p>In the Program panel, the additions of the chain of dependences are the instructions that read <i>sum</i> and write <i>sum</i>. Select each program and count them.</p>",
+              "es": "<p>En el panel Programa, las sumas de la cadena de dependencias son las instrucciones que leen <i>sum</i> y escriben <i>sum</i>. Selecciona cada programa y cuéntalas.</p>",
+              "ca": "<p>Al panell Programa, les sumes de la cadena de dependències són les instruccions que llegeixen <i>sum</i> i escriuen <i>sum</i>. Selecciona cada programa i compta-les.</p>"
             },
             "selector": ".program-container"
           }
@@ -4606,9 +4606,9 @@
           "ca": "La paradoxa, resolta"
         },
         "description": {
-          "en": "<table style=\"border-collapse:collapse;margin:6px auto\"><tr><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"></th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\">C code</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Instructions</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Cycles</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Additions in the chain</th></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">Base</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><code>sum = sum + V[i] + W[i]</code></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">7</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\"><b>2</b></td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">V1</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><code>sum = sum + (V[i] + W[i])</code></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">7</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\"><b>1</b></td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">V2</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><code>sum = sum + V[i] + W[i] + V[i+1] + W[i+1]</code></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">5.5</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\"><b>2</b></td></tr></table><p><b>The new column, times the 2 cycles of an addition, gives exactly the time</b>: 2 × 2, 1 × 2, 2 × 2. The instructions do not.</p><p>In part 1 you predicted that, compared with <span class=\"prog\">Base</span>, <span class=\"prog\">V1</span> would take \"<b>{{choice.predict-v1}}</b>\" and <span class=\"prog\">V2</span> \"<b>{{choice.predict-v2}}</b>\". Now you know why <span class=\"prog\">V1</span> takes less and <span class=\"prog\">V2</span> the same:</p><ul><li><span class=\"prog\">V1</span> takes an addition <b>out</b> of the chain;</li><li><span class=\"prog\">V2</span> saves instructions, but all of them from outside the chain.</li></ul>",
-          "es": "<table style=\"border-collapse:collapse;margin:6px auto\"><tr><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"></th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\">Código C</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Instrucciones</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Ciclos</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Sumas en la cadena</th></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">Base</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><code>sum = sum + V[i] + W[i]</code></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">7</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\"><b>2</b></td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">V1</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><code>sum = sum + (V[i] + W[i])</code></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">7</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\"><b>1</b></td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">V2</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><code>sum = sum + V[i] + W[i] + V[i+1] + W[i+1]</code></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">5,5</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\"><b>2</b></td></tr></table><p><b>La columna nueva, por los 2 ciclos de una suma, da exactamente el tiempo</b>: 2 × 2, 1 × 2, 2 × 2. Las instrucciones, no.</p><p>En la parte 1 predijiste que, comparado con <span class=\"prog\">Base</span>, <span class=\"prog\">V1</span> tardaría «<b>{{choice.predict-v1}}</b>» y <span class=\"prog\">V2</span> «<b>{{choice.predict-v2}}</b>». Ahora sabes por qué <span class=\"prog\">V1</span> tarda menos y <span class=\"prog\">V2</span> lo mismo:</p><ul><li><span class=\"prog\">V1</span> <b>saca</b> una suma de la cadena;</li><li><span class=\"prog\">V2</span> ahorra instrucciones, pero todas de fuera de la cadena.</li></ul>",
-          "ca": "<table style=\"border-collapse:collapse;margin:6px auto\"><tr><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"></th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\">Codi C</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Instruccions</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Cicles</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Sumes a la cadena</th></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">Base</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><code>sum = sum + V[i] + W[i]</code></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">7</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\"><b>2</b></td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">V1</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><code>sum = sum + (V[i] + W[i])</code></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">7</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\"><b>1</b></td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">V2</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><code>sum = sum + V[i] + W[i] + V[i+1] + W[i+1]</code></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">5,5</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\"><b>2</b></td></tr></table><p><b>La columna nova, pels 2 cicles d'una suma, dona exactament el temps</b>: 2 × 2, 1 × 2, 2 × 2. Les instruccions, no.</p><p>A la part 1 vas predir que, comparat amb <span class=\"prog\">Base</span>, <span class=\"prog\">V1</span> trigaria «<b>{{choice.predict-v1}}</b>» i <span class=\"prog\">V2</span> «<b>{{choice.predict-v2}}</b>». Ara saps per què <span class=\"prog\">V1</span> triga menys i <span class=\"prog\">V2</span> el mateix:</p><ul><li><span class=\"prog\">V1</span> <b>treu</b> una suma de la cadena;</li><li><span class=\"prog\">V2</span> estalvia instruccions, però totes de fora de la cadena.</li></ul>"
+          "en": "<table style=\"border-collapse:collapse;margin:6px auto\"><tr><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"></th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\">C code</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Instructions</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Cycles</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Additions in the chain of dependences (sum)</th></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">Base</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><code>sum = sum + V[i] + W[i]</code></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">7</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\"><b>2</b></td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">V1</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><code>sum = sum + (V[i] + W[i])</code></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">7</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\"><b>1</b></td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">V2</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><code>sum = sum + V[i] + W[i] + V[i+1] + W[i+1]</code></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">5.5</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\"><b>2</b></td></tr></table><p><b>The new column, times the 2 cycles of an addition, gives exactly the time</b>: 2&nbsp;×&nbsp;2, 1&nbsp;×&nbsp;2, 2&nbsp;×&nbsp;2. The instructions do not.</p><p>In part 1 you predicted that, compared with <span class=\"prog\">Base</span>, <span class=\"prog\">V1</span> would take \"<b>{{choice.predict-v1}}</b>\" and <span class=\"prog\">V2</span> \"<b>{{choice.predict-v2}}</b>\". Now you know why <span class=\"prog\">V1</span> takes less and <span class=\"prog\">V2</span> the same:</p><ul><li><span class=\"prog\">V1</span> takes an addition <b>out</b> of the chain of dependences of sum;</li><li><span class=\"prog\">V2</span> saves instructions, but all of them from outside the chain.</li></ul>",
+          "es": "<table style=\"border-collapse:collapse;margin:6px auto\"><tr><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"></th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\">Código C</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Instrucciones</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Ciclos</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Sumas en la cadena de dependencias (sum)</th></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">Base</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><code>sum = sum + V[i] + W[i]</code></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">7</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\"><b>2</b></td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">V1</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><code>sum = sum + (V[i] + W[i])</code></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">7</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\"><b>1</b></td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">V2</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><code>sum = sum + V[i] + W[i] + V[i+1] + W[i+1]</code></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">5,5</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\"><b>2</b></td></tr></table><p><b>La columna nueva, por los 2 ciclos de una suma, da exactamente el tiempo</b>: 2&nbsp;×&nbsp;2, 1&nbsp;×&nbsp;2, 2&nbsp;×&nbsp;2. Las instrucciones, no.</p><p>En la parte 1 predijiste que, comparado con <span class=\"prog\">Base</span>, <span class=\"prog\">V1</span> tardaría «<b>{{choice.predict-v1}}</b>» y <span class=\"prog\">V2</span> «<b>{{choice.predict-v2}}</b>». Ahora sabes por qué <span class=\"prog\">V1</span> tarda menos y <span class=\"prog\">V2</span> lo mismo:</p><ul><li><span class=\"prog\">V1</span> <b>saca</b> una suma de la cadena de dependencias de sum;</li><li><span class=\"prog\">V2</span> ahorra instrucciones, pero todas de fuera de la cadena.</li></ul>",
+          "ca": "<table style=\"border-collapse:collapse;margin:6px auto\"><tr><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"></th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\">Codi C</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Instruccions</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Cicles</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Sumes a la cadena de dependències (sum)</th></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">Base</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><code>sum = sum + V[i] + W[i]</code></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">7</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\"><b>2</b></td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">V1</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><code>sum = sum + (V[i] + W[i])</code></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">7</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\"><b>1</b></td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">V2</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><code>sum = sum + V[i] + W[i] + V[i+1] + W[i+1]</code></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">5,5</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\"><b>2</b></td></tr></table><p><b>La columna nova, pels 2 cicles d'una suma, dona exactament el temps</b>: 2&nbsp;×&nbsp;2, 1&nbsp;×&nbsp;2, 2&nbsp;×&nbsp;2. Les instruccions, no.</p><p>A la part 1 vas predir que, comparat amb <span class=\"prog\">Base</span>, <span class=\"prog\">V1</span> trigaria «<b>{{choice.predict-v1}}</b>» i <span class=\"prog\">V2</span> «<b>{{choice.predict-v2}}</b>». Ara saps per què <span class=\"prog\">V1</span> triga menys i <span class=\"prog\">V2</span> el mateix:</p><ul><li><span class=\"prog\">V1</span> <b>treu</b> una suma de la cadena de dependències de sum;</li><li><span class=\"prog\">V2</span> estalvia instruccions, però totes de fora de la cadena.</li></ul>"
         },
         "anchor": "#right-panel",
         "position": "inside-top-left",
@@ -4627,14 +4627,14 @@
         "id": "q-other-chain",
         "type": "question",
         "title": {
-          "en": "Another chain",
-          "es": "Otra cadena",
-          "ca": "Una altra cadena"
+          "en": "Another chain of dependences",
+          "es": "Otra cadena de dependencias",
+          "ca": "Una altra cadena de dependències"
         },
         "questionText": {
-          "en": "<p><span class=\"prog\">Base</span> has another chain: <b>i = i + 1</b>, 1 cycle per iteration.</p><p><b>Why does it not appear in the time of the loop?</b></p>",
-          "es": "<p><span class=\"prog\">Base</span> tiene otra cadena: <b>i = i + 1</b>, 1 ciclo por iteración.</p><p><b>¿Por qué no aparece en el tiempo del bucle?</b></p>",
-          "ca": "<p><span class=\"prog\">Base</span> té una altra cadena: <b>i = i + 1</b>, 1 cicle per iteració.</p><p><b>Per què no apareix en el temps del bucle?</b></p>"
+          "en": "<p><span class=\"prog\">Base</span> has another chain of dependences: <b>i = i + 1</b>, 1 cycle per iteration.</p><p><b>Why does it not appear in the time of the loop?</b></p>",
+          "es": "<p><span class=\"prog\">Base</span> tiene otra cadena de dependencias: <b>i = i + 1</b>, 1 ciclo por iteración.</p><p><b>¿Por qué no aparece en el tiempo del bucle?</b></p>",
+          "ca": "<p><span class=\"prog\">Base</span> té una altra cadena de dependències: <b>i = i + 1</b>, 1 cicle per iteració.</p><p><b>Per què no apareix en el temps del bucle?</b></p>"
         },
         "answerMode": "single",
         "answers": [
@@ -4646,9 +4646,9 @@
             },
             "isCorrect": true,
             "explanation": {
-              "en": "Yes: if there are several chains, the longest one decides.",
-              "es": "Sí: si hay varias cadenas, decide la más larga.",
-              "ca": "Sí: si hi ha diverses cadenes, decideix la més llarga."
+              "en": "Yes: if there are several chains of dependences, the longest one decides.",
+              "es": "Sí: si hay varias cadenas de dependencias, decide la más larga.",
+              "ca": "Sí: si hi ha diverses cadenes de dependències, decideix la més llarga."
             }
           },
           {
@@ -4659,9 +4659,9 @@
             },
             "isCorrect": false,
             "explanation": {
-              "en": "The chain of sum has two additions of 2 cycles: it is enough for the 4.",
-              "es": "La cadena de sum tiene dos sumas de 2 ciclos: ya da los 4.",
-              "ca": "La cadena de sum té dues sumes de 2 cicles: ja dona els 4."
+              "en": "The chain of dependences of sum has two additions of 2 cycles: it is enough for the 4.",
+              "es": "La cadena de dependencias de sum tiene dos sumas de 2 ciclos: ya da los 4.",
+              "ca": "La cadena de dependències de sum té dues sumes de 2 cicles: ja dona els 4."
             }
           },
           {
@@ -4693,9 +4693,9 @@
         ],
         "help": {
           "hint": {
-            "en": "Do the additions to sum wait for i = i + 1? Do the two chains go on one after the other, or at the same time?",
-            "es": "¿Esperan las sumas a sum a i = i + 1? ¿Avanzan las dos cadenas una detrás de otra, o a la vez?",
-            "ca": "Esperen les sumes a sum a i = i + 1? Avancen les dues cadenes una darrere l'altra, o alhora?"
+            "en": "Do the additions to sum wait for i = i + 1? Do the two chains of dependences go on one after the other, or at the same time?",
+            "es": "¿Esperan las sumas a sum a i = i + 1? ¿Avanzan las dos cadenas de dependencias una detrás de otra, o a la vez?",
+            "ca": "Esperen les sumes a sum a i = i + 1? Avancen les dues cadenes de dependències una darrere l'altra, o alhora?"
           },
           "show": {
             "text": {
@@ -4727,14 +4727,14 @@
         "id": "chains-panel",
         "type": "step",
         "title": {
-          "en": "The chains, without simulating",
-          "es": "Las cadenas, sin simular",
-          "ca": "Les cadenes, sense simular"
+          "en": "The chains of dependences, without simulating",
+          "es": "Las cadenas de dependencias, sin simular",
+          "ca": "Les cadenes de dependències, sense simular"
         },
         "description": {
-          "en": "<p>Each row is a chain between iterations: that of sum, <b>4&nbsp;cycles</b>, and that of i, <b>1&nbsp;cycle</b>. The mark <b>max</b> shows the longest one: the one that sets the time.</p><p>A click on a row shows its chain; a second click, the whole graph again.</p>",
-          "es": "<p>Cada fila es una cadena entre iteraciones: la de sum, <b>4&nbsp;ciclos</b>, y la de i, <b>1&nbsp;ciclo</b>. La marca <b>max</b> señala la más larga: la que marca el tiempo.</p><p>Un clic en una fila muestra su cadena; un segundo clic, otra vez todo el grafo.</p>",
-          "ca": "<p>Cada fila és una cadena entre iteracions: la de sum, <b>4&nbsp;cicles</b>, i la d'i, <b>1&nbsp;cicle</b>. La marca <b>max</b> assenyala la més llarga: la que marca el temps.</p><p>Un clic en una fila mostra la seva cadena; un segon clic, un altre cop tot el graf.</p>"
+          "en": "<p>Each row is a chain of dependences between iterations: that of sum, <b>4&nbsp;cycles</b>, and that of i, <b>1&nbsp;cycle</b>. The mark <b>max</b> shows the longest one: the one that sets the time.</p><p>A click on a row shows its chain; a second click, the whole graph again.</p>",
+          "es": "<p>Cada fila es una cadena de dependencias entre iteraciones: la de sum, <b>4&nbsp;ciclos</b>, y la de i, <b>1&nbsp;ciclo</b>. La marca <b>max</b> señala la más larga: la que marca el tiempo.</p><p>Un clic en una fila muestra su cadena; un segundo clic, otra vez todo el grafo.</p>",
+          "ca": "<p>Cada fila és una cadena de dependències entre iteracions: la de sum, <b>4&nbsp;cicles</b>, i la d'i, <b>1&nbsp;cicle</b>. La marca <b>max</b> assenyala la més llarga: la que marca el temps.</p><p>Un clic en una fila mostra la seva cadena; un segon clic, un altre cop tot el graf.</p>"
         },
         "position": "top-left",
         "wWidth": 520,
@@ -4759,9 +4759,9 @@
                 "closeGraph"
               ],
               "text": {
-                "en": "<p>This panel finds, <b>without simulating</b>, the chains that go from one iteration to the next. One row for each chain: that of sum and that of i.</p>",
-                "es": "<p>Este panel busca, <b>sin simular</b>, las cadenas que pasan de una iteración a la siguiente. Una fila por cadena: la de sum y la de i.</p>",
-                "ca": "<p>Aquest panell busca, <b>sense simular</b>, les cadenes que passen d'una iteració a la següent. Una fila per cadena: la de sum i la d'i.</p>"
+                "en": "<p>This panel finds, <b>without simulating</b>, the chains of dependences that go from one iteration to the next. One row for each chain: that of sum and&nbsp;that&nbsp;of&nbsp;i.</p>",
+                "es": "<p>Este panel busca, <b>sin simular</b>, las cadenas de dependencias que pasan de una iteración a la siguiente. Una fila por cadena: la de sum y&nbsp;la&nbsp;de&nbsp;i.</p>",
+                "ca": "<p>Aquest panell busca, <b>sense simular</b>, les cadenes de dependències que passen d'una iteració a la següent. Una fila per cadena: la de sum i&nbsp;la&nbsp;d'i.</p>"
               }
             },
             {
@@ -4771,9 +4771,9 @@
                 "tr[data-instr=\"5\"]"
               ],
               "text": {
-                "en": "<p>The chain of sum: instructions <b>3 → 5</b>, the two additions. 2 + 2 = <b>4 cycles</b> per iteration, the time of <span class=\"prog\">Base</span>.</p>",
-                "es": "<p>La cadena de sum: instrucciones <b>3 → 5</b>, las dos sumas. 2 + 2 = <b>4 ciclos</b> por iteración, el tiempo de <span class=\"prog\">Base</span>.</p>",
-                "ca": "<p>La cadena de sum: instruccions <b>3 → 5</b>, les dues sumes. 2 + 2 = <b>4 cicles</b> per iteració, el temps de <span class=\"prog\">Base</span>.</p>"
+                "en": "<p>The chain of dependences of sum: instructions <b>3 → 5</b>, the two additions. 2 + 2 = <b>4 cycles</b> per iteration, the time of <span class=\"prog\">Base</span>.</p>",
+                "es": "<p>La cadena de dependencias de sum: instrucciones <b>3 → 5</b>, las dos sumas. 2 + 2 = <b>4 ciclos</b> por iteración, el tiempo de <span class=\"prog\">Base</span>.</p>",
+                "ca": "<p>La cadena de dependències de sum: instruccions <b>3 → 5</b>, les dues sumes. 2 + 2 = <b>4 cicles</b> per iteració, el temps de <span class=\"prog\">Base</span>.</p>"
               }
             },
             {
@@ -4784,9 +4784,9 @@
                 "clickChain:sum"
               ],
               "text": {
-                "en": "<p>A click on the row draws its chain.</p>",
-                "es": "<p>Un clic en la fila dibuja su cadena.</p>",
-                "ca": "<p>Un clic a la fila dibuixa la seva cadena.</p>"
+                "en": "<p>A click on the row draws its chain of dependences.</p>",
+                "es": "<p>Un clic en la fila dibuja su cadena de dependencias.</p>",
+                "ca": "<p>Un clic a la fila dibuixa la seva cadena de dependències.</p>"
               }
             },
             {
@@ -4796,9 +4796,9 @@
                 "tr[data-instr=\"5\"]"
               ],
               "text": {
-                "en": "<p>The <b>dependence graph</b>: a box for each iteration, and the chain in red, from one iteration to the next. In the program panel, each instruction of the chain marks the sum that it reads (red) and the one that it writes (blue).</p>",
-                "es": "<p>El <b>grafo de dependencias</b>: una caja por iteración, y la cadena en rojo, de una iteración a la siguiente. En el panel del programa, cada instrucción de la cadena marca el sum que lee (rojo) y el que escribe (azul).</p>",
-                "ca": "<p>El <b>graf de dependències</b>: una caixa per iteració, i la cadena en vermell, d'una iteració a la següent. Al panell del programa, cada instrucció de la cadena marca el sum que llegeix (vermell) i el que escriu (blau).</p>"
+                "en": "<p>The <b>dependence graph</b>: a box for each iteration, and the chain of dependences in red, from one iteration to the next. In the program panel, each instruction of the chain marks the sum that it reads (red) and the one that it writes (blue).</p>",
+                "es": "<p>El <b>grafo de dependencias</b>: una caja por iteración, y la cadena de dependencias en rojo, de una iteración a la siguiente. En el panel del programa, cada instrucción de la cadena marca el sum que lee (rojo) y el que escribe (azul).</p>",
+                "ca": "<p>El <b>graf de dependències</b>: una caixa per iteració, i la cadena de dependències en vermell, d'una iteració a la següent. Al panell del programa, cada instrucció de la cadena marca el sum que llegeix (vermell) i el que escriu (blau).</p>"
               }
             },
             {
@@ -4807,9 +4807,9 @@
               ],
               "click": true,
               "text": {
-                "en": "<p>Now you: click the row of <b>i</b> and look at its chain in the graph.</p>",
-                "es": "<p>Ahora tú: haz clic en la fila de <b>i</b> y mira su cadena en el grafo.</p>",
-                "ca": "<p>Ara tu: fes clic a la fila d'<b>i</b> i mira la seva cadena al graf.</p>"
+                "en": "<p>Now you: click the row of <b>i</b> and look at its chain of dependences in the graph.</p>",
+                "es": "<p>Ahora tú: haz clic en la fila de <b>i</b> y mira su cadena de dependencias en el grafo.</p>",
+                "ca": "<p>Ara tu: fes clic a la fila d'<b>i</b> i mira la seva cadena de dependències al graf.</p>"
               }
             }
           ]
@@ -4827,9 +4827,9 @@
           "ca": "La regla"
         },
         "description": {
-          "en": "<p style=\"font-size:1.1em\"><b>Cycles per operation = latency of the longest chain between iterations ÷ operations per iteration</b></p><ul><li><span class=\"prog\">Base</span>: (2 + 2) ÷ 1 = 4</li><li><span class=\"prog\">V1</span>: 2 ÷ 1 = 2</li><li><span class=\"prog\">V2</span>: (2 + 2 + 2 + 2) ÷ 2 = 4</li></ul><p>You can now explain the time of these three loops without simulating them. The next part checks it with one that you have not seen.</p>",
-          "es": "<p style=\"font-size:1.1em\"><b>Ciclos por operación = latencia de la cadena más larga entre iteraciones ÷ operaciones por iteración</b></p><ul><li><span class=\"prog\">Base</span>: (2 + 2) ÷ 1 = 4</li><li><span class=\"prog\">V1</span>: 2 ÷ 1 = 2</li><li><span class=\"prog\">V2</span>: (2 + 2 + 2 + 2) ÷ 2 = 4</li></ul><p>Ya sabes explicar el tiempo de estos tres bucles sin simularlos. La parte siguiente lo comprueba con uno que no has visto.</p>",
-          "ca": "<p style=\"font-size:1.1em\"><b>Cicles per operació = latència de la cadena més llarga entre iteracions ÷ operacions per iteració</b></p><ul><li><span class=\"prog\">Base</span>: (2 + 2) ÷ 1 = 4</li><li><span class=\"prog\">V1</span>: 2 ÷ 1 = 2</li><li><span class=\"prog\">V2</span>: (2 + 2 + 2 + 2) ÷ 2 = 4</li></ul><p>Ja saps explicar el temps d'aquests tres bucles sense simular-los. La part següent ho comprova amb un que no has vist.</p>"
+          "en": "<p style=\"font-size:1.1em\"><b>Cycles per operation = latency of the longest chain of dependences between iterations ÷ operations per iteration</b></p><ul><li><span class=\"prog\">Base</span>: (2 + 2) ÷ 1 = 4</li><li><span class=\"prog\">V1</span>: 2 ÷ 1 = 2</li><li><span class=\"prog\">V2</span>: (2 + 2 + 2 + 2) ÷ 2 = 4</li></ul><p>You can now explain the time of these three loops without simulating them. The next part checks it with one that you have not seen.</p>",
+          "es": "<p style=\"font-size:1.1em\"><b>Ciclos por operación = latencia de la cadena de dependencias más larga entre iteraciones ÷ operaciones por iteración</b></p><ul><li><span class=\"prog\">Base</span>: (2 + 2) ÷ 1 = 4</li><li><span class=\"prog\">V1</span>: 2 ÷ 1 = 2</li><li><span class=\"prog\">V2</span>: (2 + 2 + 2 + 2) ÷ 2 = 4</li></ul><p>Ya sabes explicar el tiempo de estos tres bucles sin simularlos. La parte siguiente lo comprueba con uno que no has visto.</p>",
+          "ca": "<p style=\"font-size:1.1em\"><b>Cicles per operació = latència de la cadena de dependències més llarga entre iteracions ÷ operacions per iteració</b></p><ul><li><span class=\"prog\">Base</span>: (2 + 2) ÷ 1 = 4</li><li><span class=\"prog\">V1</span>: 2 ÷ 1 = 2</li><li><span class=\"prog\">V2</span>: (2 + 2 + 2 + 2) ÷ 2 = 4</li></ul><p>Ja saps explicar el temps d'aquests tres bucles sense simular-los. La part següent ho comprova amb un que no has vist.</p>"
         },
         "style": "takeaway",
         "position": "center",
@@ -4874,9 +4874,9 @@
           ]
         },
         "description": {
-          "en": "<p class=\"card-key\">Now you can explain the time of a loop without simulating it: find the longest chain that crosses the iterations, and add up its latencies.</p><p class=\"card-point\"><b>Pace, not duration</b>: the iterations overlap; what counts is how much each new one adds.</p><p class=\"card-point\"><b>The critical path</b>: backwards from the end, to whoever gave the last data; with several chains, the longest decides, and what is off it costs nothing.</p><p class=\"card-point\"><b>Shorten the chain</b>: cycles per operation = latency of the chain ÷ operations per iteration; <span class=\"prog\">V1</span> takes one addition out of it, <span class=\"prog\">V2</span> saves instructions off it.</p>",
-          "es": "<p class=\"card-key\">Ahora sabes explicar el tiempo de un bucle sin simularlo: busca la cadena más larga que cruza las iteraciones y suma sus latencias.</p><p class=\"card-point\"><b>Ritmo, no duración</b>: las iteraciones se solapan; lo que cuenta es cuánto añade cada nueva.</p><p class=\"card-point\"><b>El camino crítico</b>: hacia atrás desde el final, a quien dio el último dato; si hay varias cadenas, decide la más larga, y lo que está fuera no cuesta nada.</p><p class=\"card-point\"><b>Acortar la cadena</b>: ciclos por operación = latencia de la cadena ÷ operaciones por iteración; <span class=\"prog\">V1</span> saca una suma de ella, <span class=\"prog\">V2</span> ahorra instrucciones de fuera.</p>",
-          "ca": "<p class=\"card-key\">Ara saps explicar el temps d'un bucle sense simular-lo: busca la cadena més llarga que creua les iteracions i suma'n les latències.</p><p class=\"card-point\"><b>Ritme, no durada</b>: les iteracions se solapen; el que compta és quant n'afegeix cada nova.</p><p class=\"card-point\"><b>El camí crític</b>: cap enrere des del final, a qui va donar l'última dada; si hi ha diverses cadenes, decideix la més llarga, i el que és fora no costa res.</p><p class=\"card-point\"><b>Escurçar la cadena</b>: cicles per operació = latència de la cadena ÷ operacions per iteració; <span class=\"prog\">V1</span> en treu una suma, <span class=\"prog\">V2</span> estalvia instruccions de fora.</p>"
+          "en": "<p class=\"card-key\">Now you can explain the time of a loop without simulating it: find the longest chain of dependences that crosses the iterations, and add up its latencies.</p><p class=\"card-point\"><b>Pace, not duration</b>: the iterations overlap; what counts is how much each new one adds.</p><p class=\"card-point\"><b>The critical path</b>: backwards from the end, to whoever gave the last data; with several chains, the longest decides, and what is off it costs nothing.</p><p class=\"card-point\"><b>Shorten the chain</b>: cycles per operation = latency of the chain ÷ operations per iteration; <span class=\"prog\">V1</span> takes one addition out of it, <span class=\"prog\">V2</span> saves instructions off it.</p>",
+          "es": "<p class=\"card-key\">Ahora sabes explicar el tiempo de un bucle sin simularlo: busca la cadena de dependencias más larga que cruza las iteraciones y suma sus latencias.</p><p class=\"card-point\"><b>Ritmo, no duración</b>: las iteraciones se solapan; lo que cuenta es cuánto añade cada nueva.</p><p class=\"card-point\"><b>El camino crítico</b>: hacia atrás desde el final, a quien dio el último dato; si hay varias cadenas, decide la más larga, y lo que está fuera no cuesta nada.</p><p class=\"card-point\"><b>Acortar la cadena</b>: ciclos por operación = latencia de la cadena ÷ operaciones por iteración; <span class=\"prog\">V1</span> saca una suma de ella, <span class=\"prog\">V2</span> ahorra instrucciones de fuera.</p>",
+          "ca": "<p class=\"card-key\">Ara saps explicar el temps d'un bucle sense simular-lo: busca la cadena de dependències més llarga que creua les iteracions i suma'n les latències.</p><p class=\"card-point\"><b>Ritme, no durada</b>: les iteracions se solapen; el que compta és quant n'afegeix cada nova.</p><p class=\"card-point\"><b>El camí crític</b>: cap enrere des del final, a qui va donar l'última dada; si hi ha diverses cadenes, decideix la més llarga, i el que és fora no costa res.</p><p class=\"card-point\"><b>Escurçar la cadena</b>: cicles per operació = latència de la cadena ÷ operacions per iteració; <span class=\"prog\">V1</span> en treu una suma, <span class=\"prog\">V2</span> estalvia instruccions de fora.</p>"
         },
         "next": [
           "welcome"
@@ -4946,9 +4946,9 @@
           "ca": "<span class=\"prog\">V3</span>, simulat"
         },
         "description": {
-          "en": "<p>Your prediction: {{answerCheck.v3-predict.0}} cycles per operation. The simulator: <b>{{cyclesPerAlgOp}}</b>.</p><p>Each iteration has four additions, but only the last one, sum = sum + a, needs the previous sum: <b>2 cycles of chain ÷ 2 operations = 1</b>.</p><ul><li>If you said 4, you counted the four additions, as in <span class=\"prog\">V2</span>: three of them do not need sum.</li><li>If you said 2, you forgot that each iteration does 2 operations.</li></ul><p><span class=\"prog\">V2</span> alone gained nothing. <span class=\"prog\">V1</span> gained half. Both ideas together: <b>a quarter of the time of <span class=\"prog\">Base</span></b>.</p><p>Check it in the <b>Static Analysis</b> panel: the chain of sum, 2 cycles.</p>",
-          "es": "<p>Tu predicción: {{answerCheck.v3-predict.0}} ciclos por operación. El simulador: <b>{{cyclesPerAlgOp}}</b>.</p><p>Cada iteración tiene cuatro sumas, pero solo la última, sum = sum + a, necesita el sum anterior: <b>2 ciclos de cadena ÷ 2 operaciones = 1</b>.</p><ul><li>Si dijiste 4, contaste las cuatro sumas, como en <span class=\"prog\">V2</span>: tres de ellas no necesitan sum.</li><li>Si dijiste 2, olvidaste que cada iteración hace 2 operaciones.</li></ul><p><span class=\"prog\">V2</span> solo no ganaba nada. <span class=\"prog\">V1</span> ganaba la mitad. Las dos ideas juntas: <b>la cuarta parte del tiempo de <span class=\"prog\">Base</span></b>.</p><p>Compruébalo en el panel de <b>Análisis estático</b>: la cadena de sum, 2 ciclos.</p>",
-          "ca": "<p>La teva predicció: {{answerCheck.v3-predict.0}} cicles per operació. El simulador: <b>{{cyclesPerAlgOp}}</b>.</p><p>Cada iteració té quatre sumes, però només l'última, sum = sum + a, necessita el sum anterior: <b>2 cicles de cadena ÷ 2 operacions = 1</b>.</p><ul><li>Si vas dir 4, vas comptar les quatre sumes, com a <span class=\"prog\">V2</span>: tres d'elles no necessiten sum.</li><li>Si vas dir 2, vas oblidar que cada iteració fa 2 operacions.</li></ul><p><span class=\"prog\">V2</span> sol no guanyava res. <span class=\"prog\">V1</span> guanyava la meitat. Les dues idees juntes: <b>la quarta part del temps de <span class=\"prog\">Base</span></b>.</p><p>Comprova-ho al panell d'<b>Anàlisi estàtica</b>: la cadena de sum, 2 cicles.</p>"
+          "en": "<p>Your prediction: {{answerCheck.v3-predict.0}} cycles per operation. The simulator: <b>{{cyclesPerAlgOp}}</b>.</p><p>Each iteration has four additions, but only the last one, sum = sum + a, needs the previous sum: <b>2 cycles of the chain of dependences ÷ 2 operations = 1</b>.</p><ul><li>If you said 4, you counted the four additions, as in <span class=\"prog\">V2</span>: three of them do not need sum.</li><li>If you said 2, you forgot that each iteration does 2 operations.</li></ul><p><span class=\"prog\">V2</span> alone gained nothing. <span class=\"prog\">V1</span> gained half. Both ideas together: <b>a quarter of the time of <span class=\"prog\">Base</span></b>.</p><p>Check it in the <b>Static Analysis</b> panel: the chain of sum, 2 cycles.</p>",
+          "es": "<p>Tu predicción: {{answerCheck.v3-predict.0}} ciclos por operación. El simulador: <b>{{cyclesPerAlgOp}}</b>.</p><p>Cada iteración tiene cuatro sumas, pero solo la última, sum = sum + a, necesita el sum anterior: <b>2 ciclos de la cadena de dependencias ÷ 2 operaciones = 1</b>.</p><ul><li>Si dijiste 4, contaste las cuatro sumas, como en <span class=\"prog\">V2</span>: tres de ellas no necesitan sum.</li><li>Si dijiste 2, olvidaste que cada iteración hace 2 operaciones.</li></ul><p><span class=\"prog\">V2</span> solo no ganaba nada. <span class=\"prog\">V1</span> ganaba la mitad. Las dos ideas juntas: <b>la cuarta parte del tiempo de <span class=\"prog\">Base</span></b>.</p><p>Compruébalo en el panel de <b>Análisis estático</b>: la cadena de sum, 2 ciclos.</p>",
+          "ca": "<p>La teva predicció: {{answerCheck.v3-predict.0}} cicles per operació. El simulador: <b>{{cyclesPerAlgOp}}</b>.</p><p>Cada iteració té quatre sumes, però només l'última, sum = sum + a, necessita el sum anterior: <b>2 cicles de la cadena de dependències ÷ 2 operacions = 1</b>.</p><ul><li>Si vas dir 4, vas comptar les quatre sumes, com a <span class=\"prog\">V2</span>: tres d'elles no necessiten sum.</li><li>Si vas dir 2, vas oblidar que cada iteració fa 2 operacions.</li></ul><p><span class=\"prog\">V2</span> sol no guanyava res. <span class=\"prog\">V1</span> guanyava la meitat. Les dues idees juntes: <b>la quarta part del temps de <span class=\"prog\">Base</span></b>.</p><p>Comprova-ho al panell d'<b>Anàlisi estàtica</b>: la cadena de sum, 2 cicles.</p>"
         },
         "anchor": "#right-panel",
         "position": "inside-top-left",
@@ -4975,9 +4975,9 @@
           "ca": "I si continuem?"
         },
         "questionText": {
-          "en": "<p>With 100 operations per iteration, and 1 addition in the chain, the rule gives <b>0.02 cycles per operation</b>.</p><p><b>What would the processor need?</b></p>",
-          "es": "<p>Con 100 operaciones por iteración, y 1 suma en la cadena, la regla da <b>0,02 ciclos por operación</b>.</p><p><b>¿Qué necesitaría el procesador?</b></p>",
-          "ca": "<p>Amb 100 operacions per iteració, i 1 suma a la cadena, la regla dona <b>0,02 cicles per operació</b>.</p><p><b>Què necessitaria el processador?</b></p>"
+          "en": "<p>With 100 operations per iteration, and 1 addition in the longest chain of dependences, the rule gives <b>0.02 cycles per operation</b>.</p><p><b>What would the processor need?</b></p>",
+          "es": "<p>Con 100 operaciones por iteración, y 1 suma en la cadena de dependencias más larga, la regla da <b>0,02 ciclos por operación</b>.</p><p><b>¿Qué necesitaría el procesador?</b></p>",
+          "ca": "<p>Amb 100 operacions per iteració, i 1 suma a la cadena de dependències més llarga, la regla dona <b>0,02 cicles per operació</b>.</p><p><b>Què necessitaria el processador?</b></p>"
         },
         "answerMode": "single",
         "answers": [
@@ -5002,9 +5002,9 @@
             },
             "isCorrect": false,
             "explanation": {
-              "en": "The 0.02 is already with the addition of 2 cycles: the chain is not the problem.",
-              "es": "El 0,02 ya es con la suma de 2 ciclos: la cadena no es el problema.",
-              "ca": "El 0,02 ja és amb la suma de 2 cicles: la cadena no és el problema."
+              "en": "The 0.02 is already with the addition of 2 cycles: the chain of dependences is not the problem.",
+              "es": "El 0,02 ya es con la suma de 2 ciclos: la cadena de dependencias no es el problema.",
+              "ca": "El 0,02 ja és amb la suma de 2 cicles: la cadena de dependències no és el problema."
             }
           },
           {
@@ -5075,9 +5075,9 @@
           "ca": "El que ja saps fer"
         },
         "description": {
-          "en": "<ul><li><b>Say when an instruction starts, and who it waits for.</b> You computed it for <span class=\"prog\">V1</span> before seeing its timeline: cycles {{answer.by-hand.0}}, {{answer.by-hand.1}} and {{answer.by-hand.2}}.</li><li><b>Find the chain that sets the time of a loop</b>, and tell what is worth improving: a faster addition halves the time of <span class=\"prog\">Base</span>; loads 5 times slower do not change it.</li><li><b>Predict the time of a loop from its dependences.</b> For <span class=\"prog\">V3</span>, new for you, you said {{answerCheck.v3-predict.0}}; the simulator, 1.01.</li></ul><p>All with resources to spare. <b>In a coming lesson</b>: what happens when there is not room for all of them?</p>",
-          "es": "<ul><li><b>Decir cuándo empieza una instrucción, y a quién espera.</b> Lo calculaste para <span class=\"prog\">V1</span> antes de ver su timeline: ciclos {{answer.by-hand.0}}, {{answer.by-hand.1}} y {{answer.by-hand.2}}.</li><li><b>Encontrar la cadena que marca el tiempo de un bucle</b>, y decir qué vale la pena mejorar: una suma más rápida reduce a la mitad el tiempo de <span class=\"prog\">Base</span>; unas cargas 5 veces más lentas no lo cambian.</li><li><b>Predecir el tiempo de un bucle por sus dependencias.</b> Para <span class=\"prog\">V3</span>, nuevo para ti, dijiste {{answerCheck.v3-predict.0}}; el simulador, 1,01.</li></ul><p>Todo, con recursos de sobra. <b>En una próxima lección</b>: ¿qué pasa cuando no hay sitio para todas?</p>",
-          "ca": "<ul><li><b>Dir quan comença una instrucció, i qui espera.</b> Ho vas calcular per a <span class=\"prog\">V1</span> abans de veure el seu timeline: cicles {{answer.by-hand.0}}, {{answer.by-hand.1}} i {{answer.by-hand.2}}.</li><li><b>Trobar la cadena que marca el temps d'un bucle</b>, i dir què val la pena millorar: una suma més ràpida redueix a la meitat el temps de <span class=\"prog\">Base</span>; unes càrregues 5 vegades més lentes no el canvien.</li><li><b>Predir el temps d'un bucle per les seves dependències.</b> Per a <span class=\"prog\">V3</span>, nou per a tu, vas dir {{answerCheck.v3-predict.0}}; el simulador, 1,01.</li></ul><p>Tot, amb recursos de sobres. <b>En una propera lliçó</b>: què passa quan no hi ha lloc per a totes?</p>"
+          "en": "<ul><li><b>Say when an instruction starts, and who it waits for.</b> You computed it for <span class=\"prog\">V1</span> before seeing its timeline: cycles {{answer.by-hand.0}}, {{answer.by-hand.1}} and {{answer.by-hand.2}}.</li><li><b>Find the chain of dependences that sets the time of a loop</b>, and tell what is worth improving: a faster addition halves the time of <span class=\"prog\">Base</span>; loads 5 times slower do not change it.</li><li><b>Predict the time of a loop from its dependences.</b> For <span class=\"prog\">V3</span>, new for you, you said {{answerCheck.v3-predict.0}}; the simulator, 1.01.</li></ul><p>All with resources to spare. <b>In a coming lesson</b>: what happens when there is not room for all of them?</p>",
+          "es": "<ul><li><b>Decir cuándo empieza una instrucción, y a quién espera.</b> Lo calculaste para <span class=\"prog\">V1</span> antes de ver su timeline: ciclos {{answer.by-hand.0}}, {{answer.by-hand.1}} y {{answer.by-hand.2}}.</li><li><b>Encontrar la cadena de dependencias que marca el tiempo de un bucle</b>, y decir qué vale la pena mejorar: una suma más rápida reduce a la mitad el tiempo de <span class=\"prog\">Base</span>; unas cargas 5 veces más lentas no lo cambian.</li><li><b>Predecir el tiempo de un bucle por sus dependencias.</b> Para <span class=\"prog\">V3</span>, nuevo para ti, dijiste {{answerCheck.v3-predict.0}}; el simulador, 1,01.</li></ul><p>Todo, con recursos de sobra. <b>En una próxima lección</b>: ¿qué pasa cuando no hay sitio para todas?</p>",
+          "ca": "<ul><li><b>Dir quan comença una instrucció, i qui espera.</b> Ho vas calcular per a <span class=\"prog\">V1</span> abans de veure el seu timeline: cicles {{answer.by-hand.0}}, {{answer.by-hand.1}} i {{answer.by-hand.2}}.</li><li><b>Trobar la cadena de dependències que marca el temps d'un bucle</b>, i dir què val la pena millorar: una suma més ràpida redueix a la meitat el temps de <span class=\"prog\">Base</span>; unes càrregues 5 vegades més lentes no el canvien.</li><li><b>Predir el temps d'un bucle per les seves dependències.</b> Per a <span class=\"prog\">V3</span>, nou per a tu, vas dir {{answerCheck.v3-predict.0}}; el simulador, 1,01.</li></ul><p>Tot, amb recursos de sobres. <b>En una propera lliçó</b>: què passa quan no hi ha lloc per a totes?</p>"
         },
         "style": "takeaway",
         "position": "center",

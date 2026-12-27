@@ -251,6 +251,7 @@
     timelineOptions.showPorts = !hidden.includes('timelineResources') && lesson.ports !== false
     timelineOptions.showCache = !hidden.includes('timelineResources') && !hidden.includes('timelineCache') && lesson.cache !== false
     if (lesson.portRows) timelineOptions.expandPorts = true   // a lesson unfolds the rows of the ports
+    else if (lesson.portRows === false) timelineOptions.expandPorts = false   // (or folds them: portRows=off)
     if (lesson.cacheRows) {                 // a lesson unfolds the memory and the lines of the cache
       timelineOptions.expandMemory = true
       timelineOptions.expandCache  = true

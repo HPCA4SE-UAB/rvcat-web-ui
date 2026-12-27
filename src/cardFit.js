@@ -225,8 +225,9 @@ export function lastLine(p) {
   return { lines: rows.length, fill: rows.length && width ? (rows.at(-1).right - rows.at(-1).left) / width : 1 }
 }
 // A short paragraph (2 or 3 lines) whose last line has a few words, when the card cannot be wider (it
-// would cover the simulator): its lines are balanced (they all get about the same length)
-export const SHORT_LAST_LINE = 0.3
+// would cover the simulator): its lines are balanced (they all get about the same length). Only a
+// last line of 2 or 3 words (under a fifth of the width): with more, the natural cut reads better
+export const SHORT_LAST_LINE = 0.2
 export function balanceShortLines(el) {
   const paragraphs = [...el.querySelectorAll('.step-description > p, .step-description > div')]
   for (const p of paragraphs) p.style.textWrap = ''

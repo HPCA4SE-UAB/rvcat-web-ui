@@ -6,9 +6,9 @@
     "ca": "Lliçó 2. I si no hi ha lloc per a totes?"
   },
   "description": {
-    "en": "<p>What limits a loop on a processor with few resources, and what is worth improving? The <b>execution ports</b>, the widths of the processor, and a method of <b>static analysis</b> that predicts the time without simulating.</p><p>Five short parts, about 65 minutes in all. Do Lesson 1 first.</p>",
-    "es": "<p>¿Qué limita un bucle en un procesador con pocos recursos, y qué vale la pena mejorar? Los <b>puertos de ejecución</b>, los anchos del procesador, y un método de <b>análisis estático</b> que predice el tiempo sin simular.</p><p>Cinco partes cortas, unos 65 minutos en total. Haz antes la Lección 1.</p>",
-    "ca": "<p>Què limita un bucle en un processador amb pocs recursos, i què val la pena millorar? Els <b>ports d'execució</b>, les amplades del processador, i un mètode d'<b>anàlisi estàtica</b> que prediu el temps sense simular.</p><p>Cinc parts curtes, uns 65 minuts en total. Fes abans la Lliçó 1.</p>"
+    "en": "<p>What limits a loop on a processor with few resources, and what is worth improving? The <b>execution ports</b>, the widths of the processor, and a method of <b>static analysis</b> that predicts the time without simulating.</p><p>Five short parts, about 70 minutes in all. Do Lesson 1 first.</p>",
+    "es": "<p>¿Qué limita un bucle en un procesador con pocos recursos, y qué vale la pena mejorar? Los <b>puertos de ejecución</b>, los anchos del procesador, y un método de <b>análisis estático</b> que predice el tiempo sin simular.</p><p>Cinco partes cortas, unos 70 minutos en total. Haz antes la Lección 1.</p>",
+    "ca": "<p>Què limita un bucle en un processador amb pocs recursos, i què val la pena millorar? Els <b>ports d'execució</b>, les amplades del processador, i un mètode d'<b>anàlisi estàtica</b> que prediu el temps sense simular.</p><p>Cinc parts curtes, uns 70 minuts en total. Fes abans la Lliçó 1.</p>"
   },
   "version": 1,
   "programs": [
@@ -300,6 +300,234 @@
           "stride": 2,
           "lanes": 1,
           "cLine": 4
+        }
+      ],
+      "epilogue": []
+    },
+    {
+      "name": "PREFIX",
+      "description": "void PREFIX(float X[], float Y[],\n            float k, int N)\n{\n  float s = 0;\n  for (int i=0; i<N; i++) {\n    s = s + X[i];\n    Y[i] = k * s;\n  }\n}",
+      "sourceNote": {
+        "en": "executable: random values; each element of Y is the sum of the elements of X up to it, multiplied by k",
+        "es": "ejecutable: valores aleatorios; cada elemento de Y es la suma de los elementos de X hasta él, multiplicada por k",
+        "ca": "executable: valors aleatoris; cada element de Y és la suma dels elements de X fins a ell, multiplicada per k"
+      },
+      "compile": "gcc -O2 prefix.c -o PREFIX",
+      "N": 1000,
+      "vlen": null,
+      "rep": 1,
+      "repIndependent": true,
+      "repStrides": {},
+      "mapWidth": {},
+      "declarations": [
+        {
+          "name": "X",
+          "role": "array",
+          "type": "FLOAT",
+          "size": "single"
+        },
+        {
+          "name": "Y",
+          "role": "array",
+          "type": "FLOAT",
+          "size": "single"
+        },
+        {
+          "name": "i",
+          "role": "index",
+          "type": "INT",
+          "size": "word"
+        },
+        {
+          "name": "c",
+          "role": "condition",
+          "type": "INT",
+          "size": "word"
+        },
+        {
+          "name": "N",
+          "role": "read-only",
+          "type": "INT",
+          "size": "word"
+        },
+        {
+          "name": "x",
+          "role": "data",
+          "type": "FLOAT",
+          "size": "single"
+        },
+        {
+          "name": "s",
+          "role": "data",
+          "type": "FLOAT",
+          "size": "single"
+        },
+        {
+          "name": "y",
+          "role": "data",
+          "type": "FLOAT",
+          "size": "single"
+        },
+        {
+          "name": "k",
+          "role": "read-only",
+          "type": "FLOAT",
+          "size": "single"
+        }
+      ],
+      "data": {
+        "seed": 3,
+        "arrays": {
+          "X": {
+            "length": "N",
+            "init": {
+              "kind": "random",
+              "min": 0,
+              "max": 1
+            }
+          },
+          "Y": {
+            "length": "N",
+            "init": {
+              "kind": "constant",
+              "value": 0
+            }
+          }
+        },
+        "registers": {
+          "k": 2
+        },
+        "results": [
+          "Y"
+        ]
+      },
+      "instruction_list": [
+        {
+          "text": "s = 0.0",
+          "type": "FLOAT",
+          "oper": "ADD",
+          "size": "single",
+          "destin": "s",
+          "source1": "",
+          "source2": "",
+          "source3": "",
+          "constant": "0.0",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 4
+        },
+        {
+          "text": "i = 0",
+          "type": "INT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "i",
+          "source1": "",
+          "source2": "",
+          "source3": "",
+          "constant": "0",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 5
+        },
+        {
+          "label": "Loop",
+          "text": "x = X[i]",
+          "type": "MEM",
+          "oper": "LOAD",
+          "size": "word",
+          "destin": "x",
+          "source1": "i",
+          "source2": "X",
+          "source3": "",
+          "constant": "",
+          "stride": 0,
+          "lanes": 1,
+          "cLine": 6
+        },
+        {
+          "text": "s = s + x",
+          "type": "FLOAT",
+          "oper": "ADD",
+          "size": "single",
+          "destin": "s",
+          "source1": "s",
+          "source2": "x",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 6
+        },
+        {
+          "text": "y = k * s",
+          "type": "FLOAT",
+          "oper": "MUL",
+          "size": "single",
+          "destin": "y",
+          "source1": "k",
+          "source2": "s",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 7
+        },
+        {
+          "text": "Y[i] = y",
+          "type": "MEM",
+          "oper": "STORE",
+          "size": "word",
+          "destin": "",
+          "source1": "y",
+          "source2": "Y",
+          "source3": "i",
+          "constant": "",
+          "stride": 0,
+          "lanes": 1,
+          "cLine": 7
+        },
+        {
+          "text": "i = i + 1",
+          "type": "INT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "i",
+          "source1": "i",
+          "source2": "",
+          "source3": "",
+          "constant": "1",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 5
+        },
+        {
+          "text": "c = i != N",
+          "type": "INT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "c",
+          "source1": "i",
+          "source2": "N",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 5
+        },
+        {
+          "text": "if c go to Loop",
+          "type": "BRANCH",
+          "oper": "",
+          "size": "",
+          "destin": "",
+          "source1": "c",
+          "source2": "",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 5
         }
       ],
       "epilogue": []
@@ -806,11 +1034,11 @@
             },
             {
               "label": {
-                "en": "A method to analyse a loop",
-                "es": "Un método para analizar un bucle",
-                "ca": "Un mètode per analitzar un bucle"
+                "en": "A method that gives the minimum time",
+                "es": "Un método que da el tiempo mínimo",
+                "ca": "Un mètode que dona el temps mínim"
               },
-              "minutes": "10–12",
+              "minutes": "15–18",
               "first": "method",
               "last": "recap-4"
             },
@@ -1129,9 +1357,9 @@
           },
           {
             "text": {
-              "en": "It waited for [0,9] sum = sum + a, because the chain of sum goes first",
-              "es": "Esperaba a [0,9] sum = sum + a, porque la cadena de sum va primero",
-              "ca": "Esperava [0,9] sum = sum + a, perquè la cadena de sum va primer"
+              "en": "It waited for [0,9] sum = sum + a, because the chain of dependences of sum goes first",
+              "es": "Esperaba a [0,9] sum = sum + a, porque la cadena de dependencias de sum va primero",
+              "ca": "Esperava [0,9] sum = sum + a, perquè la cadena de dependències de sum va primer"
             },
             "isCorrect": false,
             "explanation": {
@@ -1167,9 +1395,10 @@
           "switchTo:timelineComponent",
           "timeline:critical=off",
           "timeline:ports=on",
-          "timeline:portRows=on",
-          "timeline:cycles=30",
-          "timeline:rows=17"
+          "timeline:portRows=off",
+          "timeline:cycles=22",
+          "timeline:rows=17",
+          "timeline:scale=1.3"
         ],
         "next": [
           "recap-1"
@@ -1208,7 +1437,10 @@
                 "en": "<p><b>Point</b> at the cell with an asterisk (*) of [1,6] in cycle 11: the instruction that uses the port in that cycle, [0,8], is marked, and so is the X cell of port P3.</p>",
                 "es": "<p><b>Señala</b> la celda con un asterisco (*) de [1,6] en el ciclo 11: se marca la instrucción que usa el puerto en ese ciclo, [0,8], y también la celda X del puerto P3.</p>",
                 "ca": "<p><b>Assenyala</b> la cel·la amb un asterisc (*) de [1,6] al cicle 11: es marca la instrucció que fa servir el port en aquest cicle, [0,8], i també la cel·la X del port P3.</p>"
-              }
+              },
+              "actions": [
+                "timeline:portRows=on"
+              ]
             },
             {
               "targets": [
@@ -1230,6 +1462,7 @@
               ],
               "pin": true,
               "actions": [
+                "timeline:portRows=off",
                 "timeline:details=on"
               ],
               "text": {
@@ -1237,7 +1470,8 @@
                 "es": "<p><b>Haz clic</b> en ella: el panel de detalles nombra la instrucción que ocupó el puerto, [0,8], y explica el conflicto: hay un <b>conflicto de puerto</b>, [0,8] es más antigua, y va primero.</p>",
                 "ca": "<p><b>Fes-hi clic</b>: el panell de detalls anomena la instrucció que va ocupar el port, [0,8], i explica el conflicte: hi ha un <b>conflicte de port</b>, [0,8] és més antiga, i va primer.</p>"
               },
-              "next": true
+              "next": true,
+              "place": "bottom-right"
             }
           ]
         }
@@ -1664,9 +1898,9 @@
           ]
         },
         "description": {
-          "en": "<p class=\"card-key\">Now you know how much each resource of a processor can do: the next part counts how much work each iteration gives it, and gets the time without simulating.</p><p class=\"card-point\"><b>Pipelined</b>: one instruction per cycle in each port, whatever its latency.</p><p class=\"card-point\"><b>Throughput, not latency</b>: many independent instructions take about one cycle each, and the latency is noticed only once.</p><p class=\"card-point\"><b>The limits</b>: per cycle, 1 load or store, 1 float operation, 3 integer operations, and 4 instructions in all.</p>",
-          "es": "<p class=\"card-key\">Ahora sabes cuánto puede hacer cada recurso de un procesador: la parte siguiente cuenta cuánto trabajo le da cada iteración, y obtiene el tiempo sin simular.</p><p class=\"card-point\"><b>Segmentado</b>: una instrucción por ciclo en cada puerto, sea cual sea su latencia.</p><p class=\"card-point\"><b>Throughput, no latencia</b>: muchas instrucciones independientes tardan alrededor de un ciclo cada una, y la latencia solo se nota una vez.</p><p class=\"card-point\"><b>Los límites</b>: por ciclo, 1 carga o almacenamiento, 1 operación de floats, 3 de enteros, y 4 instrucciones en total.</p>",
-          "ca": "<p class=\"card-key\">Ara saps quant pot fer cada recurs d'un processador: la part següent compta quanta feina li dona cada iteració, i n'obté el temps sense simular.</p><p class=\"card-point\"><b>Segmentat</b>: una instrucció per cicle a cada port, amb qualsevol latència.</p><p class=\"card-point\"><b>Throughput, no latència</b>: moltes instruccions independents triguen al voltant d'un cicle cadascuna, i la latència només es nota una vegada.</p><p class=\"card-point\"><b>Els límits</b>: per cicle, 1 càrrega o emmagatzematge, 1 operació de floats, 3 d'enters, i 4 instruccions en total.</p>"
+          "en": "<p class=\"card-key\">Now you know how much work each resource of a processor can do: the next part counts how much work each iteration gives the processor, and how to predict the execution time without having to simulate.</p><p class=\"card-point\"><b>Pipelined</b>: one instruction per cycle in each port, whatever its latency.</p><p class=\"card-point\"><b>Throughput, not latency</b>: many independent instructions take about one cycle each, and the latency is noticed only once.</p><p class=\"card-point\"><b>The limits</b>: in this processor, <span class=\"cpu\">L2-CPU</span>, and per cycle, 1 load or store, 1 float operation, 3 integer operations, and 4 instructions in all.</p>",
+          "es": "<p class=\"card-key\">Ahora sabes cuánto trabajo puede hacer cada recurso de un procesador: la parte siguiente cuenta cuánto trabajo da cada iteración al procesador, y cómo predecir el tiempo de ejecución sin tener que simular.</p><p class=\"card-point\"><b>Segmentado</b>: una instrucción por ciclo en cada puerto, sea cual sea su latencia.</p><p class=\"card-point\"><b>Throughput, no latencia</b>: muchas instrucciones independientes tardan alrededor de un ciclo cada una, y la latencia solo se nota una vez.</p><p class=\"card-point\"><b>Los límites</b>: en este procesador, <span class=\"cpu\">L2-CPU</span>, y por ciclo, 1 carga o almacenamiento, 1 operación de floats, 3 de enteros, y 4 instrucciones en total.</p>",
+          "ca": "<p class=\"card-key\">Ara saps quanta feina pot fer cada recurs d'un processador: la part següent compta quanta feina dona cada iteració al processador, i com predir el temps d'execució sense haver de simular.</p><p class=\"card-point\"><b>Segmentat</b>: una instrucció per cicle a cada port, amb qualsevol latència.</p><p class=\"card-point\"><b>Throughput, no latència</b>: moltes instruccions independents triguen al voltant d'un cicle cadascuna, i la latència només es nota una vegada.</p><p class=\"card-point\"><b>Els límits</b>: en aquest processador, <span class=\"cpu\">L2-CPU</span>, i per cicle, 1 càrrega o emmagatzematge, 1 operació de floats, 3 d'enters, i 4 instruccions en total.</p>"
         },
         "actions": [
           "revertProcessor",
@@ -1821,9 +2055,9 @@
           "ca": "Quatre números, un temps"
         },
         "questionText": {
-          "en": "<p>An iteration of <span class=\"prog\">V3</span> needs: longest chain of dependences, 2 cycles; loads, 4; additions, 4; dispatch, 2.75.</p><p><b>How many cycles does each iteration take, at least, on average?</b></p>",
-          "es": "<p>Una iteración de <span class=\"prog\">V3</span> necesita: cadena de dependencias más larga, 2 ciclos; cargas, 4; sumas, 4; dispatch, 2,75.</p><p><b>¿Cuántos ciclos tarda cada iteración, como mínimo, de media?</b></p>",
-          "ca": "<p>Una iteració de <span class=\"prog\">V3</span> necessita: cadena de dependències més llarga, 2 cicles; càrregues, 4; sumes, 4; dispatch, 2,75.</p><p><b>Quants cicles triga cada iteració, com a mínim, de mitjana?</b></p>"
+          "en": "<p>An iteration of <span class=\"prog\">V3</span> needs: longest chain of dependences, 2 cycles; loads, 4 cycles; additions, 4 cycles; dispatch, 2.75 cycles.</p><p><b>How many cycles does each iteration take, at least, on average?</b></p>",
+          "es": "<p>Una iteración de <span class=\"prog\">V3</span> necesita: cadena de dependencias más larga, 2 ciclos; cargas, 4 ciclos; sumas, 4 ciclos; dispatch, 2,75 ciclos.</p><p><b>¿Cuántos ciclos tarda cada iteración, como mínimo, de media?</b></p>",
+          "ca": "<p>Una iteració de <span class=\"prog\">V3</span> necessita: cadena de dependències més llarga, 2 cicles; càrregues, 4 cicles; sumes, 4 cicles; dispatch, 2,75 cicles.</p><p><b>Quants cicles triga cada iteració, com a mínim, de mitjana?</b></p>"
         },
         "answerMode": "single",
         "answers": [
@@ -1835,9 +2069,9 @@
             },
             "isCorrect": true,
             "explanation": {
-              "en": "Yes: all of them work at the same time. 4 cycles for 2 operations are <b>2 cycles per operation</b>: what the simulator measured and the rule of Lesson 1 could not explain.",
-              "es": "Sí: todos trabajan a la vez. 4 ciclos para 2 operaciones son <b>2 ciclos por operación</b>: lo que midió el simulador y no podía explicar la regla de la Lección 1.",
-              "ca": "Sí: tots treballen alhora. 4 cicles per a 2 operacions són <b>2 cicles per operació</b>: el que va mesurar el simulador i no podia explicar la regla de la Lliçó 1."
+              "en": "Yes: they work at the same time, on different iterations: while P3 does the additions of an iteration, P1 already starts the loads of the next ones. The slowest one sets the pace: 4 cycles for 2 operations are <b>2 cycles per operation</b>, what the simulator measured and the rule of Lesson&nbsp;1 could not explain.",
+              "es": "Sí: trabajan a la vez, en iteraciones distintas: mientras P3 hace las sumas de una iteración, P1 ya empieza las cargas de las siguientes. Marca el ritmo el más lento: 4 ciclos para 2 operaciones son <b>2 ciclos por operación</b>, lo que midió el simulador y no podía explicar la regla de la Lección&nbsp;1.",
+              "ca": "Sí: treballen alhora, en iteracions diferents: mentre P3 fa les sumes d'una iteració, P1 ja comença les càrregues de les següents. Marca el ritme el més lent: 4 cicles per a 2 operacions són <b>2 cicles per operació</b>, el que va mesurar el simulador i no podia explicar la regla de la Lliçó&nbsp;1."
             }
           },
           {
@@ -1848,16 +2082,16 @@
             },
             "isCorrect": false,
             "explanation": {
-              "en": "While P1 starts a load, does P3 have to wait to start an addition?",
-              "es": "Mientras P1 empieza una carga, ¿tiene que esperar P3 para empezar una suma?",
-              "ca": "Mentre P1 comença una càrrega, s'ha d'esperar P3 per començar una suma?"
+              "en": "Are you sure that nothing can be done at the same time? Dispatching an addition and starting to execute a load?",
+              "es": "¿Seguro que nada se puede hacer a la vez? ¿Despachar una suma y empezar a ejecutar una carga?",
+              "ca": "Segur que no es pot fer res alhora? Despatxar una suma i començar a executar una càrrega?"
             }
           },
           {
             "text": {
-              "en": "2: the chain, as always in Lesson 1",
-              "es": "2: la cadena, como siempre en la Lección 1",
-              "ca": "2: la cadena, com sempre a la Lliçó 1"
+              "en": "2: the longest chain of dependences, as in Lesson 1",
+              "es": "2: la cadena de dependencias más larga, como en la Lección 1",
+              "ca": "2: la cadena de dependències més llarga, com a la Lliçó 1"
             },
             "isCorrect": false,
             "explanation": {
@@ -1917,18 +2151,18 @@
           "ca": "Per què <span class=\"prog\">Base</span> no ho nota?"
         },
         "questionText": {
-          "en": "<p>The program <b><span class=\"prog\">Base</span></b> took 4 cycles per iteration with resources to spare, and in <span class=\"cpu\">L2-CPU</span> it still takes 4.</p><p><b>How many cycles does an iteration need, at least, according to each limit?</b></p>",
-          "es": "<p>El programa <b><span class=\"prog\">Base</span></b> tardaba 4 ciclos por iteración con recursos de sobra, y en <span class=\"cpu\">L2-CPU</span> sigue tardando 4.</p><p><b>¿Cuántos ciclos necesita una iteración, como mínimo, según cada límite?</b></p>",
-          "ca": "<p>El programa <b><span class=\"prog\">Base</span></b> trigava 4 cicles per iteració amb recursos de sobres, i a <span class=\"cpu\">L2-CPU</span> continua trigant 4.</p><p><b>Quants cicles necessita una iteració, com a mínim, segons cada límit?</b></p>"
+          "en": "<p>The program <b><span class=\"prog\">Base</span></b> took 4 cycles per iteration with resources to spare, and in <span class=\"cpu\">L2-CPU</span> it still takes 4. Notice that <span class=\"prog\">Base</span> executes only 7 instructions per iteration.</p><p><b>How many cycles does an iteration need, at least, according to each limit?</b></p>",
+          "es": "<p>El programa <b><span class=\"prog\">Base</span></b> tardaba 4 ciclos por iteración con recursos de sobra, y en <span class=\"cpu\">L2-CPU</span> sigue tardando 4. Fíjate en que <span class=\"prog\">Base</span> ejecuta solamente 7 instrucciones por iteración.</p><p><b>¿Cuántos ciclos necesita una iteración, como mínimo, según cada límite?</b></p>",
+          "ca": "<p>El programa <b><span class=\"prog\">Base</span></b> trigava 4 cicles per iteració amb recursos de sobres, i a <span class=\"cpu\">L2-CPU</span> continua trigant 4. Fixa't que <span class=\"prog\">Base</span> executa només 7 instruccions per iteració.</p><p><b>Quants cicles necessita una iteració, com a mínim, segons cada límit?</b></p>"
         },
         "answerMode": "numbers",
         "answers": [],
         "numericFields": [
           {
             "label": {
-              "en": "Chain of sum",
-              "es": "Cadena de sum",
-              "ca": "Cadena de sum"
+              "en": "Chain of dependences (sum)",
+              "es": "Cadena de dependencias (sum)",
+              "ca": "Cadena de dependències (sum)"
             },
             "value": 4,
             "tolerance": 0.01,
@@ -1962,9 +2196,9 @@
               "ca": "cicles/iter"
             },
             "correct": {
-              "en": "Yes: 2 loads in P1, or 2 additions in P3; dispatch needs less: 7 ÷ 4 = 1.75. The chain decides, 4 against 2: <b>the ports are free half of the time</b>, and that is why <span class=\"prog\">Base</span> does not notice that there are few. <span class=\"prog\">V1</span>, with 2 and 2, is just at the limit, and does not change either.",
-              "es": "Sí: 2 cargas en P1, o 2 sumas en P3; el dispatch necesita menos: 7 ÷ 4 = 1,75. Decide la cadena, 4 frente a 2: <b>los puertos están libres la mitad del tiempo</b>, y por eso <span class=\"prog\">Base</span> no nota que hay pocos. <span class=\"prog\">V1</span>, con 2 y 2, está justo en el límite, y tampoco cambia.",
-              "ca": "Sí: 2 càrregues a P1, o 2 sumes a P3; el dispatch necessita menys: 7 ÷ 4 = 1,75. Decideix la cadena, 4 davant de 2: <b>els ports estan lliures la meitat del temps</b>, i per això <span class=\"prog\">Base</span> no nota que n'hi ha pocs. <span class=\"prog\">V1</span>, amb 2 i 2, és just al límit, i tampoc no canvia."
+              "en": "Yes: 2 loads in P1, or 2 additions in P3; dispatch needs less: 7 ÷ 4 = 1.75. The chain of dependences of sum decides, 4 against 2: <b>the ports are free half of the time</b>, and that is why <span class=\"prog\">Base</span> does not notice that there are few. <span class=\"prog\">V1</span>, with 2 and 2, is just at the limit, and does not change either.",
+              "es": "Sí: 2 cargas en P1, o 2 sumas en P3; el dispatch necesita menos: 7 ÷ 4 = 1,75. Decide la cadena de dependencias de sum, 4 frente a 2: <b>los puertos están libres la mitad del tiempo</b>, y por eso <span class=\"prog\">Base</span> no nota que hay pocos. <span class=\"prog\">V1</span>, con 2 y 2, está justo en el límite, y tampoco cambia.",
+              "ca": "Sí: 2 càrregues a P1, o 2 sumes a P3; el dispatch necessita menys: 7 ÷ 4 = 1,75. Decideix la cadena de dependències de sum, 4 davant de 2: <b>els ports estan lliures la meitat del temps</b>, i per això <span class=\"prog\">Base</span> no nota que n'hi ha pocs. <span class=\"prog\">V1</span>, amb 2 i 2, és just al límit, i tampoc no canvia."
             },
             "wrong": {
               "en": "Compute the three: loads ÷ 1, float additions ÷ 1, and all the instructions ÷ 4. Keep the largest.",
@@ -2025,9 +2259,9 @@
         "numericFields": [
           {
             "label": {
-              "en": "Chain of sum",
-              "es": "Cadena de sum",
-              "ca": "Cadena de sum"
+              "en": "Chain of dependences (sum)",
+              "es": "Cadena de dependencias (sum)",
+              "ca": "Cadena de dependències (sum)"
             },
             "value": 8,
             "tolerance": 0.01,
@@ -2090,9 +2324,9 @@
               "ca": "cicles/oper. alg."
             },
             "correct": {
-              "en": "Yes: the largest, 8, for 2 operations. It is what it takes: <b>you have computed the time of a loop on a processor without simulating it</b>.",
-              "es": "Sí: el mayor, 8, para 2 operaciones. Es lo que tarda: <b>has calculado el tiempo de un bucle en un procesador sin simularlo</b>.",
-              "ca": "Sí: el més gran, 8, per a 2 operacions. És el que triga: <b>has calculat el temps d'un bucle en un processador sense simular-lo</b>."
+              "en": "Yes: the largest, 8, for 2 operations: 4 cycles per operation, at least. The simulator gives just that: <b>you have computed the time of a loop on a processor without simulating it</b>.",
+              "es": "Sí: el mayor, 8, para 2 operaciones: 4 ciclos por operación, como mínimo. El simulador da justo eso: <b>has calculado el tiempo de un bucle en un procesador sin simularlo</b>.",
+              "ca": "Sí: el més gran, 8, per a 2 operacions: 4 cicles per operació, com a mínim. El simulador dona just això: <b>has calculat el temps d'un bucle en un processador sense simular-lo</b>."
             },
             "wrong": {
               "en": "The largest of the two limits is the time of an <b>iteration</b>, which does 2 operations.",
@@ -2103,9 +2337,9 @@
         ],
         "help": {
           "hint": {
-            "en": "The same steps as with <span class=\"prog\">Base</span>: the chain, the busiest resource, the largest of both, and divide by the operations.",
-            "es": "Los mismos pasos que con <span class=\"prog\">Base</span>: la cadena, el recurso más ocupado, el mayor de los dos, y dividir por las operaciones.",
-            "ca": "Els mateixos passos que amb <span class=\"prog\">Base</span>: la cadena, el recurs més ocupat, el més gran dels dos, i dividir per les operacions."
+            "en": "The same steps as with <span class=\"prog\">Base</span>: the longest chain of dependences, the busiest resource, the largest of both, and divide by the operations.",
+            "es": "Los mismos pasos que con <span class=\"prog\">Base</span>: la cadena de dependencias más larga, el recurso más ocupado, el mayor de los dos, y dividir por las operaciones.",
+            "ca": "Els mateixos passos que amb <span class=\"prog\">Base</span>: la cadena de dependències més llarga, el recurs més ocupat, el més gran dels dos, i dividir per les operacions."
           },
           "show": {
             "text": {
@@ -2154,21 +2388,21 @@
               "ca": "<b>Cada recurs imposa un mínim per iteració: les instruccions que l'han de fer servir ÷ quantes en pot començar per cicle.</b> A <span class=\"prog\">V3</span>: càrregues 4 ÷ 1 = 4, sumes 4 ÷ 1 = 4, dispatch 11 ÷ 4 = 2,75. La latència no compta."
             },
             {
-              "en": "<b>The minimum time of an iteration is the largest of all the limits (the chain and each resource), not their sum or their mean</b>, because all of them work at the same time. In <span class=\"prog\">V3</span>, 4 cycles per iteration: 2 per operation.",
-              "es": "<b>El tiempo mínimo de una iteración es el mayor de todos los límites (la cadena y cada recurso), no su suma ni su media</b>, porque todos trabajan a la vez. En <span class=\"prog\">V3</span>, 4 ciclos por iteración: 2 por operación.",
-              "ca": "<b>El temps mínim d'una iteració és el més gran de tots els límits (la cadena i cada recurs), no la seva suma ni la seva mitjana</b>, perquè tots treballen alhora. A <span class=\"prog\">V3</span>, 4 cicles per iteració: 2 per operació."
+              "en": "<b>The minimum time of an iteration is the largest of all the limits (the longest chain of dependences and each resource), not their sum or their mean</b>, because all of them can work at the same time. In <span class=\"prog\">V3</span>, 4 cycles per iteration: 2 per operation.",
+              "es": "<b>El tiempo mínimo de una iteración es el mayor de todos los límites (la cadena de dependencias más larga y cada recurso), no su suma ni su media</b>, porque todos pueden trabajar a la vez. En <span class=\"prog\">V3</span>, 4 ciclos por iteración: 2 por operación.",
+              "ca": "<b>El temps mínim d'una iteració és el més gran de tots els límits (la cadena de dependències més llarga i cada recurs), no la seva suma ni la seva mitjana</b>, perquè tots poden treballar alhora. A <span class=\"prog\">V3</span>, 4 cicles per iteració: 2 per operació."
             },
             {
-              "en": "<b>The largest limit says who rules, and so the same processor slows down some programs and not others.</b> <span class=\"prog\">Base</span> (chain 4, resources 2) and <span class=\"prog\">V2</span> (8 and 4) are limited by the chain; <span class=\"prog\">V3</span> (2 and 4), by the resources. With these counts, the time is found without simulating.",
-              "es": "<b>El límite mayor dice quién manda, y por eso el mismo procesador frena unos programas y otros no.</b> A <span class=\"prog\">Base</span> (cadena 4, recursos 2) y a <span class=\"prog\">V2</span> (8 y 4) los limita la cadena; a <span class=\"prog\">V3</span> (2 y 4), los recursos. Con estas cuentas, el tiempo se obtiene sin simular.",
-              "ca": "<b>El límit més gran diu qui mana, i per això el mateix processador frena uns programes i uns altres no.</b> <span class=\"prog\">Base</span> (cadena 4, recursos 2) i <span class=\"prog\">V2</span> (8 i 4) els limita la cadena; <span class=\"prog\">V3</span> (2 i 4), els recursos. Amb aquests comptes, el temps s'obté sense simular."
+              "en": "<b>The largest limit says who rules, and so the same processor slows down some programs and not others.</b> <span class=\"prog\">Base</span> (chain 4, resources 2) and <span class=\"prog\">V2</span> (8 and 4) are limited by the chain; <span class=\"prog\">V3</span> (2 and 4), by the resources. With these counts, the minimum time is found without simulating.",
+              "es": "<b>El límite mayor dice quién manda, y por eso el mismo procesador frena unos programas y otros no.</b> A <span class=\"prog\">Base</span> (cadena 4, recursos 2) y a <span class=\"prog\">V2</span> (8 y 4) los limita la cadena; a <span class=\"prog\">V3</span> (2 y 4), los recursos. Con estas cuentas, el tiempo mínimo se obtiene sin simular.",
+              "ca": "<b>El límit més gran diu qui mana, i per això el mateix processador frena uns programes i uns altres no.</b> <span class=\"prog\">Base</span> (cadena 4, recursos 2) i <span class=\"prog\">V2</span> (8 i 4) els limita la cadena; <span class=\"prog\">V3</span> (2 i 4), els recursos. Amb aquests comptes, el temps mínim s'obté sense simular."
             }
           ]
         },
         "description": {
-          "en": "<p class=\"card-key\">Now you can compute by hand the minimum time of a loop on a processor: the next part turns these steps into a method, and checks it with the simulator.</p><p class=\"card-point\"><b>Each resource</b>: its instructions per iteration ÷ how many it can start per cycle.</p><p class=\"card-point\"><b>The largest limit</b>: the chain and the resources work at the same time; the slowest one decides.</p><p class=\"card-point\"><b>Who rules</b>: the chain in <span class=\"prog\">Base</span> and <span class=\"prog\">V2</span>, the ports in <span class=\"prog\">V3</span>.</p>",
-          "es": "<p class=\"card-key\">Ahora sabes calcular a mano el tiempo mínimo de un bucle en un procesador: la parte siguiente convierte estos pasos en un método, y lo comprueba con el simulador.</p><p class=\"card-point\"><b>Cada recurso</b>: sus instrucciones por iteración ÷ cuántas puede empezar por ciclo.</p><p class=\"card-point\"><b>El límite mayor</b>: la cadena y los recursos trabajan a la vez; decide el más lento.</p><p class=\"card-point\"><b>Quién manda</b>: la cadena en <span class=\"prog\">Base</span> y <span class=\"prog\">V2</span>, los puertos en <span class=\"prog\">V3</span>.</p>",
-          "ca": "<p class=\"card-key\">Ara saps calcular a mà el temps mínim d'un bucle en un processador: la part següent converteix aquests passos en un mètode, i el comprova amb el simulador.</p><p class=\"card-point\"><b>Cada recurs</b>: les seves instruccions per iteració ÷ quantes en pot començar per cicle.</p><p class=\"card-point\"><b>El límit més gran</b>: la cadena i els recursos treballen alhora; decideix el més lent.</p><p class=\"card-point\"><b>Qui mana</b>: la cadena a <span class=\"prog\">Base</span> i <span class=\"prog\">V2</span>, els ports a <span class=\"prog\">V3</span>.</p>"
+          "en": "<p class=\"card-key\">Now you can compute by hand the minimum time of a loop on a processor: the next part turns these steps into a method, and checks it with the simulator.</p><p class=\"card-point\"><b>Each resource</b>: its instructions per iteration ÷ how many it can start per cycle.</p><p class=\"card-point\"><b>The largest limit</b>: the longest chain of dependences and the resources work at the same time; the slowest one decides.</p><p class=\"card-point\"><b>Who rules</b>: the chain in <span class=\"prog\">Base</span> and <span class=\"prog\">V2</span>, the ports in <span class=\"prog\">V3</span>.</p>",
+          "es": "<p class=\"card-key\">Ahora sabes calcular a mano el tiempo mínimo de un bucle en un procesador: la parte siguiente convierte estos pasos en un método, y lo comprueba con el simulador.</p><p class=\"card-point\"><b>Cada recurso</b>: sus instrucciones por iteración ÷ cuántas puede empezar por ciclo.</p><p class=\"card-point\"><b>El límite mayor</b>: la cadena de dependencias más larga y los recursos trabajan a la vez; decide el más lento.</p><p class=\"card-point\"><b>Quién manda</b>: la cadena en <span class=\"prog\">Base</span> y <span class=\"prog\">V2</span>, los puertos en <span class=\"prog\">V3</span>.</p>",
+          "ca": "<p class=\"card-key\">Ara saps calcular a mà el temps mínim d'un bucle en un processador: la part següent converteix aquests passos en un mètode, i el comprova amb el simulador.</p><p class=\"card-point\"><b>Cada recurs</b>: les seves instruccions per iteració ÷ quantes en pot començar per cicle.</p><p class=\"card-point\"><b>El límit més gran</b>: la cadena de dependències més llarga i els recursos treballen alhora; decideix el més lent.</p><p class=\"card-point\"><b>Qui mana</b>: la cadena a <span class=\"prog\">Base</span> i <span class=\"prog\">V2</span>, els ports a <span class=\"prog\">V3</span>.</p>"
         },
         "actions": [
           "revertProcessor",
@@ -2198,9 +2432,9 @@
           "ca": "El mètode que has fet servir"
         },
         "description": {
-          "en": "<p>You have already done it, in pieces. In order, with <span class=\"prog\">V3</span> as the example:</p><ol><li><b>The chains</b>: find the dependences between iterations, and add the latencies of each chain. <i><span class=\"prog\">V3</span>: 2 cycles.</i></li><li><b>The resources</b>: count the instructions that must use each one, and divide by how many it can start per cycle. <i><span class=\"prog\">V3</span>: 4, 4 and 2.75.</i></li><li><b>The largest</b> of all is the minimum time of an iteration. <i><span class=\"prog\">V3</span>: 4 cycles per iteration, which does 2 operations.</i></li><li><b>Whose is it?</b> Only improving that one makes the loop faster. <i><span class=\"prog\">V3</span>: the ports P1 and P3, not the chain.</i></li><li><b>Simulate</b> to check. <i><span class=\"prog\">V3</span>: 2.01 cycles per operation.</i> The method gives a minimum: if the simulator gives more, something else is happening.</li></ol>",
-          "es": "<p>Ya lo has hecho, por partes. En orden, con <span class=\"prog\">V3</span> como ejemplo:</p><ol><li><b>Las cadenas</b>: busca las dependencias entre iteraciones, y suma las latencias de cada cadena. <i><span class=\"prog\">V3</span>: 2 ciclos.</i></li><li><b>Los recursos</b>: cuenta las instrucciones que tienen que usar cada uno, y divide por cuántas puede empezar por ciclo. <i><span class=\"prog\">V3</span>: 4, 4 y 2,75.</i></li><li><b>El mayor</b> de todos es el tiempo mínimo de una iteración. <i><span class=\"prog\">V3</span>: 4 ciclos por iteración, que hace 2 operaciones.</i></li><li><b>¿De quién es?</b> Solo mejorar a ese hace más rápido el bucle. <i><span class=\"prog\">V3</span>: los puertos P1 y P3, no la cadena.</i></li><li><b>Simula</b> para comprobarlo. <i><span class=\"prog\">V3</span>: 2,01 ciclos por operación.</i> El método da un mínimo: si el simulador da más, está pasando otra cosa.</li></ol>",
-          "ca": "<p>Ja ho has fet, per parts. En ordre, amb <span class=\"prog\">V3</span> com a exemple:</p><ol><li><b>Les cadenes</b>: busca les dependències entre iteracions, i suma les latències de cada cadena. <i><span class=\"prog\">V3</span>: 2 cicles.</i></li><li><b>Els recursos</b>: compta les instruccions que han de fer servir cadascun, i divideix per quantes en pot començar per cicle. <i><span class=\"prog\">V3</span>: 4, 4 i 2,75.</i></li><li><b>El més gran</b> de tots és el temps mínim d'una iteració. <i><span class=\"prog\">V3</span>: 4 cicles per iteració, que fa 2 operacions.</i></li><li><b>De qui és?</b> Només millorar-lo accelera el bucle. <i><span class=\"prog\">V3</span>: els ports P1 i P3, no la cadena.</i></li><li><b>Simula</b> per comprovar-ho. <i><span class=\"prog\">V3</span>: 2,01 cicles per operació.</i> El mètode dona un mínim: si el simulador dona més, està passant una altra cosa.</li></ol>"
+          "en": "<p>You have already done it, in pieces. In order, with <span class=\"prog\">V3</span> as the example:</p><ol><li><b>The chains of dependences</b>: find those that go from an iteration to the next one, and add the latencies of each one; the longest one gives the limit. <i><span class=\"prog\">V3</span>: 2 cycles.</i></li><li><b>The resources</b>: count the instructions that must use each one, and divide by how many it can start per cycle. <i><span class=\"prog\">V3</span>: 4, 4 and 2.75.</i></li><li><b>The largest</b> of all is the minimum time of an iteration. <i><span class=\"prog\">V3</span>: 4 cycles per iteration, which does 2 operations.</i></li><li><b>Whose is it?</b> Only improving that one makes the loop faster. <i><span class=\"prog\">V3</span>: the ports P1 and P3, not the chain.</i></li><li><b>Simulate</b> to check. <i><span class=\"prog\">V3</span>: 2.01 cycles per operation.</i> The method gives a minimum. If the simulator gives more, something prevents reaching that minimum: for example, a port conflict that delays an instruction of the chain, and the chain gets longer.</li></ol>",
+          "es": "<p>Ya lo has hecho, por partes. En orden, con <span class=\"prog\">V3</span> como ejemplo:</p><ol><li><b>Las cadenas de dependencias</b>: busca las que pasan de una iteración a la siguiente, y suma las latencias de cada una; la más larga da el límite. <i><span class=\"prog\">V3</span>: 2 ciclos.</i></li><li><b>Los recursos</b>: cuenta las instrucciones que tienen que usar cada uno, y divide por cuántas puede empezar por ciclo. <i><span class=\"prog\">V3</span>: 4, 4 y 2,75.</i></li><li><b>El mayor</b> de todos es el tiempo mínimo de una iteración. <i><span class=\"prog\">V3</span>: 4 ciclos por iteración, que hace 2 operaciones.</i></li><li><b>¿De quién es?</b> Solo mejorar a ese hace más rápido el bucle. <i><span class=\"prog\">V3</span>: los puertos P1 y P3, no la cadena.</i></li><li><b>Simula</b> para comprobarlo. <i><span class=\"prog\">V3</span>: 2,01 ciclos por operación.</i> El método da un mínimo. Si el simulador da más, algo impide alcanzar ese mínimo: por ejemplo, un conflicto de puerto que retrasa una instrucción de la cadena, y la cadena se alarga.</li></ol>",
+          "ca": "<p>Ja ho has fet, per parts. En ordre, amb <span class=\"prog\">V3</span> com a exemple:</p><ol><li><b>Les cadenes de dependències</b>: busca les que passen d'una iteració a la següent, i suma les latències de cadascuna; la més llarga dona el límit. <i><span class=\"prog\">V3</span>: 2 cicles.</i></li><li><b>Els recursos</b>: compta les instruccions que han de fer servir cadascun, i divideix per quantes en pot començar per cicle. <i><span class=\"prog\">V3</span>: 4, 4 i 2,75.</i></li><li><b>El més gran</b> de tots és el temps mínim d'una iteració. <i><span class=\"prog\">V3</span>: 4 cicles per iteració, que fa 2 operacions.</i></li><li><b>De qui és?</b> Només millorar-lo accelera el bucle. <i><span class=\"prog\">V3</span>: els ports P1 i P3, no la cadena.</i></li><li><b>Simula</b> per comprovar-ho. <i><span class=\"prog\">V3</span>: 2,01 cicles per operació.</i> El mètode dona un mínim. Si el simulador dona més, alguna cosa impedeix arribar a aquest mínim: per exemple, un conflicte de port que retarda una instrucció de la cadena, i la cadena s'allarga.</li></ol>"
         },
         "style": "takeaway",
         "position": "center",
@@ -2243,7 +2477,7 @@
           "waitFor:#latency-bounds [data-chain]"
         ],
         "next": [
-          "q-fast",
+          "q-prefix",
           "bounds-more"
         ],
         "nextLabels": [
@@ -2265,9 +2499,9 @@
                 "#latency-bounds"
               ],
               "text": {
-                "en": "<p>This panel does steps 1 to 4, without simulating. Step 1 you know from Lesson 1: a row for each chain between iterations. Its name: <b><span style=\"color:#c62828\">latency bound</span></b>, the minimum that the dependences set. That of sum in <span class=\"prog\">V3</span>: <b>2 cycles</b>.</p>",
-                "es": "<p>Este panel hace los pasos 1 a 4, sin simular. El paso 1 ya lo conoces de la Lección 1: una fila por cadena entre iteraciones. Su nombre: <b><span style=\"color:#c62828\">cota de latencia</span></b>, el mínimo que fijan las dependencias. La de sum en <span class=\"prog\">V3</span>: <b>2 ciclos</b>.</p>",
-                "ca": "<p>Aquest panell fa els passos 1 a 4, sense simular. El pas 1 ja el coneixes de la Lliçó 1: una fila per cadena entre iteracions. El seu nom: <b><span style=\"color:#c62828\">cota de latència</span></b>, el mínim que fixen les dependències. La de sum a <span class=\"prog\">V3</span>: <b>2 cicles</b>.</p>"
+                "en": "<p>This panel does steps 1 to 4, without simulating. Step 1 you know from Lesson 1: a row for each chain of dependences between iterations. Its name: <b><span style=\"color:#c62828\">latency bound</span></b>, the minimum that the dependences set. That of sum in <span class=\"prog\">V3</span>: <b>2 cycles</b>.</p>",
+                "es": "<p>Este panel hace los pasos 1 a 4, sin simular. El paso 1 ya lo conoces de la Lección 1: una fila por cadena de dependencias entre iteraciones. Su nombre: <b><span style=\"color:#c62828\">cota de latencia</span></b>, el mínimo que fijan las dependencias. La de sum en <span class=\"prog\">V3</span>: <b>2 ciclos</b>.</p>",
+                "ca": "<p>Aquest panell fa els passos 1 a 4, sense simular. El pas 1 ja el coneixes de la Lliçó 1: una fila per cadena de dependències entre iteracions. El seu nom: <b><span style=\"color:#c62828\">cota de latència</span></b>, el mínim que fixen les dependències. La de sum a <span class=\"prog\">V3</span>: <b>2 cicles</b>.</p>"
               }
             },
             {
@@ -2307,9 +2541,9 @@
         "wWidth": 640,
         "graphWindow": "top-right",
         "description": {
-          "en": "<p>Two options of the graph that Lesson 1 did not use:</p><p><b>Latencies</b>: each instruction shows its latency. Adding those of the chain in red gives its bound: in <span class=\"prog\">V3</span>, 2 cycles.</p><p><b>Non-cyclic nodes</b>: it adds the instructions that are in no chain between iterations, such as the loads. Each iteration starts them anew: they do not count in the latency bound, but they do in the throughput bound.</p><p>▶ Show me opens the graph of <span class=\"prog\">V3</span> with both options.</p>",
-          "es": "<p>Dos opciones del grafo que la Lección 1 no usaba:</p><p><b>Latencias</b>: cada instrucción muestra su latencia. Sumando las de la cadena en rojo sale su cota: en <span class=\"prog\">V3</span>, 2 ciclos.</p><p><b>Nodos no cíclicos</b>: añade las instrucciones que no están en ninguna cadena entre iteraciones, como las cargas. Cada iteración las empieza de nuevo: no cuentan en la cota de latencia, pero sí en la de throughput.</p><p>▶ Muéstramelo abre el grafo de <span class=\"prog\">V3</span> con las dos opciones.</p>",
-          "ca": "<p>Dues opcions del graf que la Lliçó 1 no feia servir:</p><p><b>Latències</b>: cada instrucció mostra la seva latència. Sumant les de la cadena en vermell surt la seva cota: a <span class=\"prog\">V3</span>, 2 cicles.</p><p><b>Nodes no cíclics</b>: afegeix les instruccions que no són en cap cadena entre iteracions, com les càrregues. Cada iteració les comença de nou: no compten a la cota de latència, però sí a la de throughput.</p><p>▶ Mostra-m'ho obre el graf de <span class=\"prog\">V3</span> amb les dues opcions.</p>"
+          "en": "<p>Two options of the graph that Lesson 1 did not use:</p><p><b>Latencies</b>: each instruction shows its latency. Adding those of the chain of dependences in red gives its bound: in <span class=\"prog\">V3</span>, 2 cycles.</p><p><b>Non-cyclic nodes</b>: it adds the instructions that are in no chain between iterations, such as the loads. Each iteration starts them anew: they do not count in the latency bound, but they do in the throughput bound.</p><p>▶ Show me opens the graph of <span class=\"prog\">V3</span> with both options.</p>",
+          "es": "<p>Dos opciones del grafo que la Lección 1 no usaba:</p><p><b>Latencias</b>: cada instrucción muestra su latencia. Sumando las de la cadena de dependencias en rojo sale su cota: en <span class=\"prog\">V3</span>, 2 ciclos.</p><p><b>Nodos no cíclicos</b>: añade las instrucciones que no están en ninguna cadena entre iteraciones, como las cargas. Cada iteración las empieza de nuevo: no cuentan en la cota de latencia, pero sí en la de throughput.</p><p>▶ Muéstramelo abre el grafo de <span class=\"prog\">V3</span> con las dos opciones.</p>",
+          "ca": "<p>Dues opcions del graf que la Lliçó 1 no feia servir:</p><p><b>Latències</b>: cada instrucció mostra la seva latència. Sumant les de la cadena de dependències en vermell surt la seva cota: a <span class=\"prog\">V3</span>, 2 cicles.</p><p><b>Nodes no cíclics</b>: afegeix les instruccions que no són en cap cadena entre iteracions, com les càrregues. Cada iteració les comença de nou: no compten a la cota de latència, però sí a la de throughput.</p><p>▶ Mostra-m'ho obre el graf de <span class=\"prog\">V3</span> amb les dues opcions.</p>"
         },
         "showMe": [
           "graphOption:latencies=on",
@@ -2317,7 +2551,7 @@
           "clickChain:sum"
         ],
         "next": [
-          "q-fast"
+          "q-prefix"
         ],
         "nextLabels": [
           {
@@ -2335,6 +2569,384 @@
         ]
       },
       {
+        "id": "q-prefix",
+        "type": "question",
+        "title": {
+          "en": "<span class=\"prog\">PREFIX</span>: compute its minimum",
+          "es": "<span class=\"prog\">PREFIX</span>: calcula su mínimo",
+          "ca": "<span class=\"prog\">PREFIX</span>: calcula'n el mínim"
+        },
+        "questionText": {
+          "en": "<p>A new loop, <b><span class=\"prog\">PREFIX</span></b>: each element of Y is k times the sum of the elements of X up to it. 7 instructions in each iteration, which does 1 operation.</p><p><b>Compute its limits per iteration and, with them, its minimum time per operation.</b></p>",
+          "es": "<p>Un bucle nuevo, <b><span class=\"prog\">PREFIX</span></b>: cada elemento de Y es k por la suma de los elementos de X hasta él. 7 instrucciones en cada iteración, que hace 1 operación.</p><p><b>Calcula sus límites por iteración y, con ellos, su tiempo mínimo por operación.</b></p>",
+          "ca": "<p>Un bucle nou, <b><span class=\"prog\">PREFIX</span></b>: cada element de Y és k per la suma dels elements de X fins a ell. 7 instruccions a cada iteració, que fa 1 operació.</p><p><b>Calcula els seus límits per iteració i, amb ells, el seu temps mínim per operació.</b></p>"
+        },
+        "answerMode": "numbers",
+        "answers": [],
+        "numericFields": [
+          {
+            "label": {
+              "en": "Chain of dependences (s)",
+              "es": "Cadena de dependencias (s)",
+              "ca": "Cadena de dependències (s)"
+            },
+            "value": 2,
+            "tolerance": 0.01,
+            "unit": {
+              "en": "cycles/iter",
+              "es": "ciclos/iter",
+              "ca": "cicles/iter"
+            },
+            "correct": {
+              "en": "Yes: 1 addition of 2 cycles. The multiplication reads s, but does not write it: it is not in the chain.",
+              "es": "Sí: 1 suma de 2 ciclos. La multiplicación lee s, pero no la escribe: no está en la cadena.",
+              "ca": "Sí: 1 suma de 2 cicles. La multiplicació llegeix s, però no l'escriu: no és a la cadena."
+            },
+            "wrong": {
+              "en": "How many instructions read s and write s? Add their latencies.",
+              "es": "¿Cuántas instrucciones leen s y escriben s? Suma sus latencias.",
+              "ca": "Quantes instruccions llegeixen s i escriuen s? Suma les seves latències."
+            },
+            "wrongHigh": {
+              "en": "The multiplication reads s, but does not write it: is it in the chain of dependences of s?",
+              "es": "La multiplicación lee s, pero no la escribe: ¿está en la cadena de dependencias de s?",
+              "ca": "La multiplicació llegeix s, però no l'escriu: és a la cadena de dependències de s?"
+            }
+          },
+          {
+            "label": {
+              "en": "The busiest resource",
+              "es": "El recurso más ocupado",
+              "ca": "El recurs més ocupat"
+            },
+            "value": 2,
+            "tolerance": 0.01,
+            "unit": {
+              "en": "cycles/iter",
+              "es": "ciclos/iter",
+              "ca": "cicles/iter"
+            },
+            "correct": {
+              "en": "Yes: P1, with the load and the store, and P3, with the addition and the multiplication.",
+              "es": "Sí: P1, con la carga y el almacenamiento, y P3, con la suma y la multiplicación.",
+              "ca": "Sí: P1, amb la càrrega i l'emmagatzematge, i P3, amb la suma i la multiplicació."
+            },
+            "wrong": {
+              "en": "Loads and stores ÷ 1, float operations ÷ 1, all ÷ 4: the largest of the three.",
+              "es": "Cargas y almacenamientos ÷ 1, operaciones de floats ÷ 1, todas ÷ 4: el mayor de los tres.",
+              "ca": "Càrregues i emmagatzematges ÷ 1, operacions de floats ÷ 1, totes ÷ 4: el més gran dels tres."
+            },
+            "wrongHigh": {
+              "en": "Each resource on its own. And the INT instructions can go to P0 or P2: they do not need P3.",
+              "es": "Cada recurso por separado. Y las instrucciones INT pueden ir a P0 o P2: no necesitan P3.",
+              "ca": "Cada recurs per separat. I les instruccions INT poden anar a P0 o P2: no necessiten P3."
+            }
+          },
+          {
+            "label": {
+              "en": "Minimum time per operation",
+              "es": "Tiempo mínimo por operación",
+              "ca": "Temps mínim per operació"
+            },
+            "value": 2,
+            "tolerance": 0.01,
+            "unit": {
+              "en": "cycles/alg oper",
+              "es": "ciclos/oper. alg.",
+              "ca": "cicles/oper. alg."
+            },
+            "correct": {
+              "en": "Yes: the largest, 2, for 1 operation: <b>2 cycles per operation, at least</b>.",
+              "es": "Sí: el mayor, 2, para 1 operación: <b>2 ciclos por operación, como mínimo</b>.",
+              "ca": "Sí: el més gran, 2, per a 1 operació: <b>2 cicles per operació, com a mínim</b>."
+            },
+            "wrong": {
+              "en": "The largest of the two limits is the minimum time of an <b>iteration</b>, which does 1 operation.",
+              "es": "El mayor de los dos límites es el tiempo mínimo de una <b>iteración</b>, que hace 1 operación.",
+              "ca": "El més gran dels dos límits és el temps mínim d'una <b>iteració</b>, que fa 1 operació."
+            }
+          }
+        ],
+        "help": {
+          "hint": {
+            "en": "The same steps as with <span class=\"prog\">V2</span>: the longest chain of dependences, the busiest resource, the largest of both, and divide by the operations.",
+            "es": "Los mismos pasos que con <span class=\"prog\">V2</span>: la cadena de dependencias más larga, el recurso más ocupado, el mayor de los dos, y dividir por las operaciones.",
+            "ca": "Els mateixos passos que amb <span class=\"prog\">V2</span>: la cadena de dependències més llarga, el recurs més ocupat, el més gran dels dos, i dividir per les operacions."
+          },
+          "show": {
+            "text": {
+              "en": "<p>In the table: 2 rows MEM, a load and a store; 2 rows FLOAT, an addition and a multiplication; and 3 of control.</p>",
+              "es": "<p>En la tabla: 2 filas MEM, una carga y un almacenamiento; 2 filas FLOAT, una suma y una multiplicación; y 3 de control.</p>",
+              "ca": "<p>A la taula: 2 files MEM, una càrrega i un emmagatzematge; 2 files FLOAT, una suma i una multiplicació; i 3 de control.</p>"
+            },
+            "selector": ".instructions-table"
+          }
+        },
+        "position": "right",
+        "wWidth": 480,
+        "actions": [
+          "revertProcessor",
+          "selectProcessor:L2-CPU",
+          "sidePanel:show",
+          "programView:perf",
+          "switchTo:simulationComponent",
+          "selectProgram:PREFIX"
+        ],
+        "next": [
+          "q-prefix-why"
+        ]
+      },
+      {
+        "id": "q-prefix-why",
+        "type": "question",
+        "title": {
+          "en": "<span class=\"prog\">PREFIX</span>: why does it take longer?",
+          "es": "<span class=\"prog\">PREFIX</span>: ¿por qué tarda más?",
+          "ca": "<span class=\"prog\">PREFIX</span>: per què triga més?"
+        },
+        "guide": {
+          "again": {
+            "en": "See the animation again",
+            "es": "Ver otra vez la animación",
+            "ca": "Tornar a veure l'animació"
+          },
+          "stops": [
+            {
+              "targets": [
+                "#run-simulation-button"
+              ],
+              "press": [
+                "runSimulation"
+              ],
+              "text": {
+                "en": "<p>We simulate <span class=\"prog\">PREFIX</span> on <span class=\"cpu\">L2-CPU</span>.</p>",
+                "es": "<p>Simulamos <span class=\"prog\">PREFIX</span> en <span class=\"cpu\">L2-CPU</span>.</p>",
+                "ca": "<p>Simulem <span class=\"prog\">PREFIX</span> a <span class=\"cpu\">L2-CPU</span>.</p>"
+              },
+              "actions": [
+                "switchTo:simulationComponent"
+              ]
+            },
+            {
+              "targets": [
+                "#cycles-per-alg-op-item"
+              ],
+              "text": {
+                "en": "<p><b><span class=\"prog\">PREFIX</span>: {{cyclesPerAlgOp}}</b> cycles per operation, not 2. You said {{answer.q-prefix.2}}.</p><p>Something prevents reaching the minimum. Let us look at the timeline.</p>",
+                "es": "<p><b><span class=\"prog\">PREFIX</span>: {{cyclesPerAlgOp}}</b> ciclos por operación, no 2. Dijiste {{answer.q-prefix.2}}.</p><p>Algo impide alcanzar el mínimo. Veamos el timeline.</p>",
+                "ca": "<p><b><span class=\"prog\">PREFIX</span>: {{cyclesPerAlgOp}}</b> cicles per operació, no 2. Vas dir {{answer.q-prefix.2}}.</p><p>Alguna cosa impedeix arribar al mínim. Mirem el timeline.</p>"
+              },
+              "actions": []
+            },
+            {
+              "targets": [
+                {
+                  "timeline": {
+                    "row": 4
+                  }
+                },
+                {
+                  "timeline": {
+                    "row": 10
+                  }
+                }
+              ],
+              "actions": [
+                "reveal:timeline,timelineResources",
+                "switchTo:timelineComponent",
+                "timeline:critical=off",
+                "timeline:ports=on",
+                "timeline:portRows=off",
+                "timeline:cycles=16",
+                "timeline:rows=4,10",
+                "timeline:scale=1.3"
+              ],
+              "text": {
+                "en": "<p>Look at two rows: [0,4] y = k * s, which reads s, and [1,3] s = s + x, the next addition of the chain of dependences of s.</p>",
+                "es": "<p>Fíjate en dos filas: [0,4] y = k * s, que lee s, y [1,3] s = s + x, la suma siguiente de la cadena de dependencias de s.</p>",
+                "ca": "<p>Fixa't en dues files: [0,4] y = k * s, que llegeix s, i [1,3] s = s + x, la suma següent de la cadena de dependències de s.</p>"
+              }
+            }
+          ],
+          "end": [
+            "selectProgram:PREFIX",
+            "reveal:timeline,timelineResources",
+            "switchTo:timelineComponent",
+            "timeline:critical=off",
+            "timeline:ports=on",
+            "timeline:portRows=off",
+            "timeline:cycles=16",
+            "timeline:rows=4,10",
+            "timeline:scale=1.3"
+          ]
+        },
+        "questionText": {
+          "en": "<p>The addition <b>[1,3] s = s + x</b>, of the chain of dependences of s, has a cell with an asterisk (<b>*</b>) in cycle 8.</p><p><b>What happened?</b></p>",
+          "es": "<p>La suma <b>[1,3] s = s + x</b>, de la cadena de dependencias de s, tiene una celda con un asterisco (<b>*</b>) en el ciclo 8.</p><p><b>¿Qué ha pasado?</b></p>",
+          "ca": "<p>La suma <b>[1,3] s = s + x</b>, de la cadena de dependències de s, té una cel·la amb un asterisc (<b>*</b>) al cicle 8.</p><p><b>Què ha passat?</b></p>"
+        },
+        "answers": [
+          {
+            "text": {
+              "en": "It waited for port P3, taken by [0,4] y = k * s",
+              "es": "Esperó al puerto P3, que ocupó [0,4] y = k * s",
+              "ca": "Va esperar el port P3, que va ocupar [0,4] y = k * s"
+            },
+            "isCorrect": true,
+            "explanation": {
+              "en": "Yes: [0,3] finished in cycle 7, and in cycle 8 [0,4] and [1,3] already had their input s. Both need P3, and [0,4], which is older, goes first. The addition of the chain waits one cycle, and it happens in every iteration: the chain of dependences of s takes 3 cycles per iteration, not 2.",
+              "es": "Sí: [0,3] acabó en el ciclo 7, y en el ciclo 8 [0,4] y [1,3] ya tenían su entrada s. Las dos necesitan P3, y va primero [0,4], más antigua. La suma de la cadena espera un ciclo, y pasa en cada iteración: la cadena de dependencias de s tarda 3 ciclos por iteración, no 2.",
+              "ca": "Sí: [0,3] va acabar al cicle 7, i al cicle 8 [0,4] i [1,3] ja tenien la seva entrada s. Les dues necessiten P3, i va primer [0,4], més antiga. La suma de la cadena espera un cicle, i passa a cada iteració: la cadena de dependències de s triga 3 cicles per iteració, no 2."
+            }
+          },
+          {
+            "text": {
+              "en": "In cycle 8 it was still waiting for its load [1,2] x = X[i], which reads memory",
+              "es": "En el ciclo 8 todavía esperaba a su carga [1,2] x = X[i], que lee de memoria",
+              "ca": "Al cicle 8 encara esperava la seva càrrega [1,2] x = X[i], que llegeix de memòria"
+            },
+            "isCorrect": false,
+            "explanation": {
+              "en": "In which cycle is the last E cell of [1,2]?",
+              "es": "¿En qué ciclo está la última celda E de [1,2]?",
+              "ca": "En quin cicle hi ha l'última cel·la E de [1,2]?"
+            }
+          },
+          {
+            "text": {
+              "en": "It waited for [0,3] s = s + x, because on this processor a float addition takes 3 cycles",
+              "es": "Esperaba a [0,3] s = s + x, porque en este procesador una suma de floats tarda 3 ciclos",
+              "ca": "Esperava [0,3] s = s + x, perquè en aquest processador una suma de floats triga 3 cicles"
+            },
+            "isCorrect": false,
+            "explanation": {
+              "en": "Count the E cells of [0,3]: in which cycle does it finish?",
+              "es": "Cuenta las celdas E de [0,3]: ¿en qué ciclo acaba?",
+              "ca": "Compta les cel·les E de [0,3]: a quin cicle acaba?"
+            }
+          },
+          {
+            "text": {
+              "en": "Nothing to do with [0,4] y = k * s: it is not in the chain of dependences of s, so it cannot delay it",
+              "es": "Nada que ver con [0,4] y = k * s: no está en la cadena de dependencias de s, y no la puede retrasar",
+              "ca": "Res a veure amb [0,4] y = k * s: no és a la cadena de dependències de s, i no la pot retardar"
+            },
+            "isCorrect": false,
+            "explanation": {
+              "en": "Which port does [0,4] use in cycle 8?",
+              "es": "¿Qué puerto usa [0,4] en el ciclo 8?",
+              "ca": "Quin port fa servir [0,4] al cicle 8?"
+            }
+          }
+        ],
+        "doneGuide": {
+          "again": {
+            "en": "See the animation again",
+            "es": "Ver otra vez la animación",
+            "ca": "Tornar a veure l'animació"
+          },
+          "stops": [
+            {
+              "targets": [
+                {
+                  "timeline": {
+                    "cell": [
+                      10,
+                      8
+                    ]
+                  }
+                },
+                {
+                  "timeline": {
+                    "row": 4
+                  }
+                },
+                "#timeline-status",
+                "#timeline-details"
+              ],
+              "pin": true,
+              "actions": [
+                "timeline:details=on"
+              ],
+              "place": "bottom-right",
+              "next": true,
+              "text": {
+                "en": "<p>The panel of details confirms it: a <b>port conflict</b> with [0,4], which is older. An instruction that is not in the chain of dependences of s makes the chain longer.</p>",
+                "es": "<p>El panel de detalles lo confirma: un <b>conflicto de puerto</b> con [0,4], más antigua. Una instrucción que no está en la cadena de dependencias de s alarga la cadena.</p>",
+                "ca": "<p>El panell de detalls ho confirma: un <b>conflicte de port</b> amb [0,4], més antiga. Una instrucció que no és a la cadena de dependències de s allarga la cadena.</p>"
+              }
+            }
+          ]
+        },
+        "position": "right",
+        "wWidth": 460,
+        "actions": [
+          "autorun:off",
+          "revertProcessor",
+          "selectProcessor:L2-CPU",
+          "sidePanel:hide",
+          "programView:perf",
+          "switchTo:simulationComponent",
+          "selectProgram:PREFIX",
+          "clearStoredResults",
+          "reveal:timeline,timelineResources",
+          "switchTo:timelineComponent",
+          "timeline:critical=off",
+          "timeline:ports=on",
+          "timeline:portRows=off",
+          "timeline:cycles=16",
+          "timeline:rows=4,10",
+          "timeline:scale=1.3"
+        ],
+        "next": [
+          "prefix-min"
+        ],
+        "answerMode": "single",
+        "help": {
+          "hint": {
+            "en": "Which instruction gives s to [1,3], and when does it finish? Which instruction starts in port P3 in cycle 8?",
+            "es": "¿Qué instrucción le da s a [1,3], y cuándo acaba? ¿Qué instrucción empieza en el puerto P3 en el ciclo 8?",
+            "ca": "Quina instrucció li dona s a [1,3], i quan acaba? Quina instrucció comença al port P3 al cicle 8?"
+          },
+          "show": {
+            "text": {
+              "en": "<p>Click the cell with an asterisk (*) of the row [1,3]: the panel of details names the instruction that uses the port.</p>",
+              "es": "<p>Haz clic en la celda con un asterisco (*) de la fila [1,3]: el panel de detalles nombra la instrucción que usa el puerto.</p>",
+              "ca": "<p>Fes clic a la cel·la amb un asterisc (*) de la fila [1,3]: el panell de detalls anomena la instrucció que fa servir el port.</p>"
+            },
+            "selector": "#canvas-container"
+          }
+        }
+      },
+      {
+        "id": "prefix-min",
+        "type": "step",
+        "style": "takeaway",
+        "position": "center",
+        "wWidth": 700,
+        "title": {
+          "en": "The method gives a minimum",
+          "es": "El método da un mínimo",
+          "ca": "El mètode dona un mínim"
+        },
+        "description": {
+          "en": "<p>The bounds of <span class=\"prog\">PREFIX</span> give 2 cycles per iteration, and it takes 3. The bounds are not wrong: they give the <b>minimum time</b>, and they do not see in which order the instructions get ready.</p><p class=\"card-point\"><b>A port conflict can make the chain of dependences longer</b>: the multiplication reads the result of the addition, and gets ready in the same cycle as the next addition of the chain. The multiplication is older, and it takes P3.</p><p class=\"card-point\"><b>So a resource may not work 100 % of the time</b>: P3 works only 2 cycles out of 3, because its instructions wait for the chain of dependences of s.</p><p>When the simulator gives more than the minimum, the timeline tells why: look for the cells with an asterisk (*) in the longest chain of dependences.</p>",
+          "es": "<p>Las cotas de <span class=\"prog\">PREFIX</span> dan 2 ciclos por iteración, y tarda 3. Las cotas no se equivocan: dan el <b>tiempo mínimo</b>, y no ven en qué orden quedan listas las instrucciones.</p><p class=\"card-point\"><b>Un conflicto de puerto puede alargar la cadena de dependencias</b>: la multiplicación lee el resultado de la suma, y queda lista en el mismo ciclo que la suma siguiente de la cadena. La multiplicación es más antigua, y ocupa P3.</p><p class=\"card-point\"><b>Por eso un recurso puede no trabajar el 100 % del tiempo</b>: P3 solo trabaja 2 de cada 3 ciclos, porque sus instrucciones esperan a la cadena de dependencias de s.</p><p>Cuando el simulador da más que el mínimo, el timeline dice por qué: busca las celdas con un asterisco (*) en la cadena de dependencias más larga.</p>",
+          "ca": "<p>Les cotes de <span class=\"prog\">PREFIX</span> donen 2 cicles per iteració, i triga 3. Les cotes no s'equivoquen: donen el <b>temps mínim</b>, i no veuen en quin ordre queden llestes les instruccions.</p><p class=\"card-point\"><b>Un conflicte de port pot allargar la cadena de dependències</b>: la multiplicació llegeix el resultat de la suma, i queda llesta al mateix cicle que la suma següent de la cadena. La multiplicació és més antiga, i ocupa P3.</p><p class=\"card-point\"><b>Per això un recurs pot no treballar el 100 % del temps</b>: P3 només treballa 2 cicles de cada 3, perquè les seves instruccions esperen la cadena de dependències de s.</p><p>Quan el simulador dona més que el mínim, el timeline diu per què: busca les cel·les amb un asterisc (*) a la cadena de dependències més llarga.</p>"
+        },
+        "actions": [
+          "revertProcessor",
+          "selectProcessor:L2-CPU",
+          "sidePanel:show",
+          "programView:perf",
+          "switchTo:simulationComponent",
+          "selectProgram:PREFIX"
+        ],
+        "next": [
+          "q-fast"
+        ]
+      },
+      {
         "id": "q-fast",
         "type": "question",
         "title": {
@@ -2343,9 +2955,9 @@
           "ca": "Prediu: val la pena una suma més ràpida?"
         },
         "questionText": {
-          "en": "<table style=\"border-collapse:collapse;margin:6px auto\"><tr><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"></th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Operations</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Chain</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Busiest resource</th></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">Base</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">1</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">V1</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">1</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">V2</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">8</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">V3</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td></tr></table><p>Chain and resource: cycles per iteration, with an addition of 2 cycles.</p><p><b>With an addition of 1 cycle, how many cycles per operation?</b></p>",
-          "es": "<table style=\"border-collapse:collapse;margin:6px auto\"><tr><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"></th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Operaciones</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Cadena</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Recurso más ocupado</th></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">Base</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">1</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">V1</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">1</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">V2</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">8</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">V3</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td></tr></table><p>Cadena y recurso: ciclos por iteración, con una suma de 2 ciclos.</p><p><b>Con una suma de 1 ciclo, ¿cuántos ciclos por operación?</b></p>",
-          "ca": "<table style=\"border-collapse:collapse;margin:6px auto\"><tr><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"></th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Operacions</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Cadena</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Recurs més ocupat</th></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">Base</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">1</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">V1</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">1</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">V2</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">8</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">V3</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td></tr></table><p>Cadena i recurs: cicles per iteració, amb una suma de 2 cicles.</p><p><b>Amb una suma d'1 cicle, quants cicles per operació?</b></p>"
+          "en": "<table style=\"border-collapse:collapse;margin:6px auto\"><tr><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:left;text-wrap:balance\"></th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center;text-wrap:balance\">Operations</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center;text-wrap:balance\">Longest chain of dependences</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center;text-wrap:balance\">Busiest resource</th></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">Base</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">1</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">V1</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">1</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">V2</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">8</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">V3</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td></tr></table><p>Chain and resource: cycles per iteration, with an addition of 2 cycles.</p><p><b>With an addition of 1 cycle, how many cycles per operation?</b></p>",
+          "es": "<table style=\"border-collapse:collapse;margin:6px auto\"><tr><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:left;text-wrap:balance\"></th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center;text-wrap:balance\">Operaciones</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center;text-wrap:balance\">Cadena de dependencias más larga</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center;text-wrap:balance\">Recurso más ocupado</th></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">Base</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">1</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">V1</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">1</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">V2</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">8</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">V3</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td></tr></table><p>Cadena y recurso: ciclos por iteración, con una suma de 2 ciclos.</p><p><b>Con una suma de 1 ciclo, ¿cuántos ciclos por operación?</b></p>",
+          "ca": "<table style=\"border-collapse:collapse;margin:6px auto\"><tr><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:left;text-wrap:balance\"></th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center;text-wrap:balance\">Operacions</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center;text-wrap:balance\">Cadena de dependències més llarga</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center;text-wrap:balance\">Recurs més ocupat</th></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">Base</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">1</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">V1</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">1</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">V2</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">8</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">V3</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td></tr></table><p>Cadena i recurs: cicles per iteració, amb una suma de 2 cicles.</p><p><b>Amb una suma d'1 cicle, quants cicles per operació?</b></p>"
         },
         "answerMode": "numbers",
         "answers": [],
@@ -2422,9 +3034,9 @@
           "ca": "Qui limita ara?"
         },
         "description": {
-          "en": "<p>Your predictions: {{answerCheck.q-fast.0}}, {{answerCheck.q-fast.1}}, {{answerCheck.q-fast.2}}, {{answerCheck.q-fast.3}}.</p><table style=\"border-collapse:collapse;margin:6px auto\"><tr><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\">Addition of 1 cycle</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Chain</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Busiest resource</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Cycles/operation</th></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">Base</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4 → <b>2</b></td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">V1</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">1</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2 → <b>2</b></td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">V2</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4 → <b>2</b></td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">V3</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">1</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2 → <b>2</b></td></tr></table><p class=\"card-point\"><b><span class=\"prog\">Base</span> and <span class=\"prog\">V2</span></b> improve: the chain limited them. Now the ports limit them too: an even faster addition would not help.</p><p class=\"card-point\"><b><span class=\"prog\">V1</span> and <span class=\"prog\">V3</span></b> gain nothing: the ports already limited them.</p><p><b>An improvement helps only if it is in what limits, and only until something else takes over.</b> You can now say it before making the change.</p>",
-          "es": "<p>Tus predicciones: {{answerCheck.q-fast.0}}, {{answerCheck.q-fast.1}}, {{answerCheck.q-fast.2}}, {{answerCheck.q-fast.3}}.</p><table style=\"border-collapse:collapse;margin:6px auto\"><tr><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\">Suma de 1 ciclo</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Cadena</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Recurso más ocupado</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Ciclos/operación</th></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">Base</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4 → <b>2</b></td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">V1</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">1</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2 → <b>2</b></td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">V2</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4 → <b>2</b></td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">V3</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">1</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2 → <b>2</b></td></tr></table><p class=\"card-point\"><b><span class=\"prog\">Base</span> y <span class=\"prog\">V2</span></b> mejoran: los limitaba la cadena. Ahora también los limitan los puertos: una suma aún más rápida ya no ayudaría.</p><p class=\"card-point\"><b><span class=\"prog\">V1</span> y <span class=\"prog\">V3</span></b> no ganan nada: ya los limitaban los puertos.</p><p><b>Una mejora solo ayuda si está en lo que limita, y solo hasta que otra cosa pasa a mandar.</b> Ya puedes decirlo antes de hacer el cambio.</p>",
-          "ca": "<p>Les teves prediccions: {{answerCheck.q-fast.0}}, {{answerCheck.q-fast.1}}, {{answerCheck.q-fast.2}}, {{answerCheck.q-fast.3}}.</p><table style=\"border-collapse:collapse;margin:6px auto\"><tr><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\">Suma d'1 cicle</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Cadena</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Recurs més ocupat</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">Cicles/operació</th></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">Base</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4 → <b>2</b></td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">V1</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">1</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2 → <b>2</b></td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">V2</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4 → <b>2</b></td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">V3</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">1</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2 → <b>2</b></td></tr></table><p class=\"card-point\"><b><span class=\"prog\">Base</span> i <span class=\"prog\">V2</span></b> milloren: els limitava la cadena. Ara també els limiten els ports: una suma encara més ràpida ja no ajudaria.</p><p class=\"card-point\"><b><span class=\"prog\">V1</span> i <span class=\"prog\">V3</span></b> no guanyen res: ja els limitaven els ports.</p><p><b>Una millora només ajuda si és en allò que limita, i només fins que una altra cosa passa a manar.</b> Ja pots dir-ho abans de fer el canvi.</p>"
+          "en": "<p>Your predictions: {{answerCheck.q-fast.0}}, {{answerCheck.q-fast.1}}, {{answerCheck.q-fast.2}}, {{answerCheck.q-fast.3}}.</p><table style=\"border-collapse:collapse;margin:6px auto\"><tr><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:left;text-wrap:balance\">Addition of 1 cycle</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center;text-wrap:balance\">Longest chain of dependences</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center;text-wrap:balance\">Busiest resource</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center;text-wrap:balance\">Cycles/operation</th></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">Base</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4 → <b>2</b></td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">V1</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">1</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2 → <b>2</b></td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">V2</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4 → <b>2</b></td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">V3</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">1</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2 → <b>2</b></td></tr></table><p class=\"card-point\"><b><span class=\"prog\">Base</span> and <span class=\"prog\">V2</span></b> improve: the chain of dependences of sum limited them. Now the ports limit them too: an even faster addition would not help.</p><p class=\"card-point\"><b><span class=\"prog\">V1</span> and <span class=\"prog\">V3</span></b> gain nothing: the ports already limited them.</p><p><b>An improvement helps only if it is in what limits, and only until something else takes over.</b> You can now say it before making the change.</p>",
+          "es": "<p>Tus predicciones: {{answerCheck.q-fast.0}}, {{answerCheck.q-fast.1}}, {{answerCheck.q-fast.2}}, {{answerCheck.q-fast.3}}.</p><table style=\"border-collapse:collapse;margin:6px auto\"><tr><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:left;text-wrap:balance\">Suma de 1 ciclo</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center;text-wrap:balance\">Cadena de dependencias más larga</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center;text-wrap:balance\">Recurso más ocupado</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center;text-wrap:balance\">Ciclos/operación</th></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">Base</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4 → <b>2</b></td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">V1</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">1</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2 → <b>2</b></td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">V2</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4 → <b>2</b></td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">V3</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">1</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2 → <b>2</b></td></tr></table><p class=\"card-point\"><b><span class=\"prog\">Base</span> y <span class=\"prog\">V2</span></b> mejoran: los limitaba la cadena de dependencias de sum. Ahora también los limitan los puertos: una suma aún más rápida ya no ayudaría.</p><p class=\"card-point\"><b><span class=\"prog\">V1</span> y <span class=\"prog\">V3</span></b> no ganan nada: ya los limitaban los puertos.</p><p><b>Una mejora solo ayuda si está en lo que limita, y solo hasta que otra cosa pasa a mandar.</b> Ya puedes decirlo antes de hacer el cambio.</p>",
+          "ca": "<p>Les teves prediccions: {{answerCheck.q-fast.0}}, {{answerCheck.q-fast.1}}, {{answerCheck.q-fast.2}}, {{answerCheck.q-fast.3}}.</p><table style=\"border-collapse:collapse;margin:6px auto\"><tr><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:left;text-wrap:balance\">Suma d'1 cicle</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center;text-wrap:balance\">Cadena de dependències més llarga</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center;text-wrap:balance\">Recurs més ocupat</th><th style=\"padding:2px 10px;border:1px solid #bbb;text-align:center;text-wrap:balance\">Cicles/operació</th></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">Base</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4 → <b>2</b></td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">V1</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">1</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2 → <b>2</b></td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">V2</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4 → <b>2</b></td></tr><tr><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:left\"><b><span class=\"prog\">V3</span></b></td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">1</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">4</td><td style=\"padding:2px 10px;border:1px solid #bbb;text-align:center\">2 → <b>2</b></td></tr></table><p class=\"card-point\"><b><span class=\"prog\">Base</span> i <span class=\"prog\">V2</span></b> milloren: els limitava la cadena de dependències de sum. Ara també els limiten els ports: una suma encara més ràpida ja no ajudaria.</p><p class=\"card-point\"><b><span class=\"prog\">V1</span> i <span class=\"prog\">V3</span></b> no guanyen res: ja els limitaven els ports.</p><p><b>Una millora només ajuda si és en allò que limita, i només fins que una altra cosa passa a manar.</b> Ja pots dir-ho abans de fer el canvi.</p>"
         },
         "anchor": "#right-panel",
         "position": "inside-top-left",
@@ -2521,14 +3133,14 @@
           },
           "ideas": [
             {
-              "en": "<b>A method gives the minimum time without simulating</b>: add the latencies of each chain between iterations, divide the instructions of each resource by its capacity, take the largest, and see whose it is. Simulating checks it: if the simulator gives more, something else is happening.",
-              "es": "<b>Un método da el tiempo mínimo sin simular</b>: suma las latencias de cada cadena entre iteraciones, divide las instrucciones de cada recurso por su capacidad, quédate con el mayor y mira de quién es. Simular lo comprueba: si el simulador da más, está pasando otra cosa.",
-              "ca": "<b>Un mètode dona el temps mínim sense simular</b>: suma les latències de cada cadena entre iteracions, divideix les instruccions de cada recurs per la seva capacitat, queda't amb el més gran i mira de qui és. Simular ho comprova: si el simulador dona més, està passant una altra cosa."
+              "en": "<b>A method gives the minimum time without simulating</b>: add the latencies of each chain of dependences between iterations, divide the instructions of each resource by its capacity, take the largest, and see whose it is. The static analysis panel does these sums.",
+              "es": "<b>Un método da el tiempo mínimo sin simular</b>: suma las latencias de cada cadena de dependencias entre iteraciones, divide las instrucciones de cada recurso por su capacidad, quédate con el mayor y mira de quién es. El panel de análisis estático hace estas cuentas.",
+              "ca": "<b>Un mètode dona el temps mínim sense simular</b>: suma les latències de cada cadena de dependències entre iteracions, divideix les instruccions de cada recurs per la seva capacitat, queda't amb el més gran i mira de qui és. El panell d'anàlisi estàtica fa aquests comptes."
             },
             {
-              "en": "<b>The static analysis panel does these sums.</b> The latency bound has a row for each chain; the throughput bound, a row for each resource; and the panel says which one rules. It serves to check your analysis, and for long loops.",
-              "es": "<b>El panel de análisis estático hace estas cuentas.</b> La cota de latencia tiene una fila por cadena; la cota de throughput, una fila por recurso; y el panel dice cuál manda. Sirve para comprobar tu análisis, y para bucles largos.",
-              "ca": "<b>El panell d'anàlisi estàtica fa aquests comptes.</b> La cota de latència té una fila per cadena; la cota de throughput, una fila per recurs; i el panell diu qui mana. Serveix per comprovar l'anàlisi i per a bucles llargs."
+              "en": "<b>The minimum is not always reached.</b> A port conflict can make the longest chain of dependences longer: in <span class=\"prog\">PREFIX</span>, the multiplication takes P3 when the next addition of the chain is ready, and the loop takes 3 cycles per iteration instead of 2. Simulating checks it, and the timeline tells why.",
+              "es": "<b>El mínimo no siempre se alcanza.</b> Un conflicto de puerto puede alargar la cadena de dependencias más larga: en <span class=\"prog\">PREFIX</span>, la multiplicación ocupa P3 cuando la suma siguiente de la cadena ya está lista, y el bucle tarda 3 ciclos por iteración en vez de 2. Simular lo comprueba, y el timeline dice por qué.",
+              "ca": "<b>El mínim no sempre s'assoleix.</b> Un conflicte de port pot allargar la cadena de dependències més llarga: a <span class=\"prog\">PREFIX</span>, la multiplicació ocupa P3 quan la suma següent de la cadena ja és llesta, i el bucle triga 3 cicles per iteració en lloc de 2. Simular ho comprova, i el timeline diu per què."
             },
             {
               "en": "<b>An improvement helps only if it acts on what limits, and only until another limit takes over.</b> With an addition of 1 cycle, <span class=\"prog\">Base</span> and <span class=\"prog\">V2</span> go from 4 to 2, and <span class=\"prog\">V1</span> and <span class=\"prog\">V3</span> stay the same. Now the ports limit all four.",
@@ -2538,9 +3150,9 @@
           ]
         },
         "description": {
-          "en": "<p class=\"card-key\">Now you have a method to analyze a loop, and you know what is worth improving: in the next part you apply it to a loop and a processor that you have not seen.</p><p class=\"card-point\"><b>The method</b>: chains, resources, the largest, whose it is, and simulate.</p><p class=\"card-point\"><b>The panel</b>: latency bound and throughput bound, your same numbers.</p><p class=\"card-point\"><b>Improve what limits</b>, and only until another limit takes over.</p>",
-          "es": "<p class=\"card-key\">Ahora tienes un método para analizar un bucle, y sabes qué vale la pena mejorar: en la parte siguiente lo aplicas a un bucle y a un procesador que no has visto.</p><p class=\"card-point\"><b>El método</b>: cadenas, recursos, el mayor, de quién es, y simular.</p><p class=\"card-point\"><b>El panel</b>: cota de latencia y cota de throughput, tus mismos números.</p><p class=\"card-point\"><b>Mejora lo que limita</b>, y solo hasta que otro límite pasa a mandar.</p>",
-          "ca": "<p class=\"card-key\">Ara tens un mètode per analitzar un bucle, i saps què val la pena millorar: a la part següent l'apliques a un bucle i a un processador que no has vist.</p><p class=\"card-point\"><b>El mètode</b>: cadenes, recursos, el més gran, de qui és, i simular.</p><p class=\"card-point\"><b>El panell</b>: cota de latència i cota de throughput, els teus mateixos números.</p><p class=\"card-point\"><b>Millora el que limita</b>, i només fins que un altre límit passa a manar.</p>"
+          "en": "<p class=\"card-key\">Now you have a method that gives the minimum time of a loop, and you know what is worth improving: in the next part you apply it to a loop and a processor that you have not seen.</p><p class=\"card-point\"><b>The method</b>: chains of dependences, resources, the largest, whose it is, and simulate.</p><p class=\"card-point\"><b>The panel</b>: latency bound and throughput bound, your same numbers.</p><p class=\"card-point\"><b>A minimum</b>: a port conflict can make the chain of dependences longer, and then the loop takes longer.</p><p class=\"card-point\"><b>Improve what limits</b>, and only until another limit takes over.</p>",
+          "es": "<p class=\"card-key\">Ahora tienes un método que da el tiempo mínimo de un bucle, y sabes qué vale la pena mejorar: en la parte siguiente lo aplicas a un bucle y a un procesador que no has visto.</p><p class=\"card-point\"><b>El método</b>: cadenas de dependencias, recursos, el mayor, de quién es, y simular.</p><p class=\"card-point\"><b>El panel</b>: cota de latencia y cota de throughput, tus mismos números.</p><p class=\"card-point\"><b>Un mínimo</b>: un conflicto de puerto puede alargar la cadena de dependencias, y entonces el bucle tarda más.</p><p class=\"card-point\"><b>Mejora lo que limita</b>, y solo hasta que otro límite pasa a mandar.</p>",
+          "ca": "<p class=\"card-key\">Ara tens un mètode que dona el temps mínim d'un bucle, i saps què val la pena millorar: a la part següent l'apliques a un bucle i a un processador que no has vist.</p><p class=\"card-point\"><b>El mètode</b>: cadenes de dependències, recursos, el més gran, de qui és, i simular.</p><p class=\"card-point\"><b>El panell</b>: cota de latència i cota de throughput, els teus mateixos números.</p><p class=\"card-point\"><b>Un mínim</b>: un conflicte de port pot allargar la cadena de dependències, i aleshores el bucle triga més.</p><p class=\"card-point\"><b>Millora el que limita</b>, i només fins que un altre límit passa a manar.</p>"
         },
         "actions": [
           "revertProcessor",
@@ -2570,9 +3182,9 @@
           "ca": "Prediu: un processador millor per a <span class=\"prog\">V3</span>"
         },
         "description": {
-          "en": "<p><span class=\"prog\">V3</span> (cycles per iteration):</p><p style=\"padding-left:1.2em\">chain of dependences: 2 cycles;<br>memory loads: 4 cycles;<br>FLOAT additions: 4 cycles;<br>dispatch: 2.75 cycles.</p><p><b>What is the least you have to buy to make it faster?</b></p>",
-          "es": "<p><span class=\"prog\">V3</span> (ciclos por iteración):</p><p style=\"padding-left:1.2em\">cadena de dependencias: 2 ciclos;<br>cargas de memoria: 4 ciclos;<br>sumas FLOAT: 4 ciclos;<br>dispatch: 2,75 ciclos.</p><p><b>¿Qué es lo mínimo que hay que comprar para acelerarlo?</b></p>",
-          "ca": "<p><span class=\"prog\">V3</span> (cicles per iteració):</p><p style=\"padding-left:1.2em\">cadena de dependències: 2 cicles;<br>càrregues de memòria: 4 cicles;<br>sumes FLOAT: 4 cicles;<br>dispatch: 2,75 cicles.</p><p><b>Què és el mínim que cal comprar per accelerar-lo?</b></p>"
+          "en": "<p><span class=\"prog\">V3</span> (cycles per iteration):</p><p style=\"padding-left:1.2em\">longest chain of dependences: 2 cycles;<br>memory loads: 4 cycles;<br>FLOAT additions: 4 cycles;<br>dispatch: 2.75 cycles.</p><p><b>What is the least you have to buy to make it faster?</b></p>",
+          "es": "<p><span class=\"prog\">V3</span> (ciclos por iteración):</p><p style=\"padding-left:1.2em\">cadena de dependencias más larga: 2 ciclos;<br>cargas de memoria: 4 ciclos;<br>sumas FLOAT: 4 ciclos;<br>dispatch: 2,75 ciclos.</p><p><b>¿Qué es lo mínimo que hay que comprar para acelerarlo?</b></p>",
+          "ca": "<p><span class=\"prog\">V3</span> (cicles per iteració):</p><p style=\"padding-left:1.2em\">cadena de dependències més llarga: 2 cicles;<br>càrregues de memòria: 4 cicles;<br>sumes FLOAT: 4 cicles;<br>dispatch: 2,75 cicles.</p><p><b>Què és el mínim que cal comprar per accelerar-lo?</b></p>"
         },
         "anchor": "#right-panel",
         "position": "inside-top-left",
@@ -2680,9 +3292,9 @@
           },
           {
             "text": {
-              "en": "The chain of sum",
-              "es": "La cadena de sum",
-              "ca": "La cadena de sum"
+              "en": "The chain of dependences of sum",
+              "es": "La cadena de dependencias de sum",
+              "ca": "La cadena de dependències de sum"
             },
             "isCorrect": false,
             "explanation": {
@@ -2726,9 +3338,9 @@
           },
           "show": {
             "text": {
-              "en": "<p>Chain: 2. Loads: 4 ÷ 2. Additions: 4 ÷ 2. All: 11 ÷ 4.</p>",
-              "es": "<p>Cadena: 2. Cargas: 4 ÷ 2. Sumas: 4 ÷ 2. Todas: 11 ÷ 4.</p>",
-              "ca": "<p>Cadena: 2. Càrregues: 4 ÷ 2. Sumes: 4 ÷ 2. Totes: 11 ÷ 4.</p>"
+              "en": "<p>Longest chain of dependences: 2. Loads: 4 ÷ 2. Additions: 4 ÷ 2. All: 11 ÷ 4.</p>",
+              "es": "<p>Cadena de dependencias más larga: 2. Cargas: 4 ÷ 2. Sumas: 4 ÷ 2. Todas: 11 ÷ 4.</p>",
+              "ca": "<p>Cadena de dependències més llarga: 2. Càrregues: 4 ÷ 2. Sumes: 4 ÷ 2. Totes: 11 ÷ 4.</p>"
             }
           }
         },
@@ -2858,9 +3470,9 @@
             },
             "isCorrect": false,
             "explanation": {
-              "en": "Is the multiplication in a chain between iterations?",
-              "es": "¿Está la multiplicación en una cadena entre iteraciones?",
-              "ca": "És la multiplicació en una cadena entre iteracions?"
+              "en": "Is the multiplication in a chain of dependences between iterations?",
+              "es": "¿Está la multiplicación en una cadena de dependencias entre iteraciones?",
+              "ca": "És la multiplicació en una cadena de dependències entre iteracions?"
             }
           },
           {
@@ -2898,9 +3510,9 @@
           },
           "show": {
             "text": {
-              "en": "<p>Chain 1, P1 2, P3 1, dispatch 1.5.</p>",
-              "es": "<p>Cadena 1, P1 2, P3 1, dispatch 1,5.</p>",
-              "ca": "<p>Cadena 1, P1 2, P3 1, dispatch 1,5.</p>"
+              "en": "<p>Longest chain of dependences: 1; P1: 2; P3: 1; dispatch: 1.5.</p>",
+              "es": "<p>Cadena de dependencias más larga: 1; P1: 2; P3: 1; dispatch: 1,5.</p>",
+              "ca": "<p>Cadena de dependències més llarga: 1; P1: 2; P3: 1; dispatch: 1,5.</p>"
             }
           }
         },
@@ -2974,9 +3586,9 @@
           "ca": "El nou coll d'ampolla"
         },
         "description": {
-          "en": "<p>Your prediction: {{answerCheck.scale-new.0}}. The simulator: <b>{{cyclesPerAlgOp}}</b> cycles per operation.</p><p>The loads and stores need now 2 ÷ 2 = 1 cycle, like the chain of i. But <b>dispatch</b> still needs 6 ÷ 4 = <b>1.5</b>, and takes over. If you expected 1, half, you forgot the limit that came behind.</p><p>Check it in the <b>Static Analysis</b> panel: now the mark max is on Dispatch.</p><p>You have analysed a loop and a processor that you had not seen: its time, what limits it, what to buy and what you gain.</p>",
-          "es": "<p>Tu predicción: {{answerCheck.scale-new.0}}. El simulador: <b>{{cyclesPerAlgOp}}</b> ciclos por operación.</p><p>Las cargas y los almacenamientos necesitan ahora 2 ÷ 2 = 1 ciclo, como la cadena de i. Pero el <b>dispatch</b> sigue necesitando 6 ÷ 4 = <b>1,5</b>, y pasa a mandar. Si esperabas 1, la mitad, olvidaste el límite que venía detrás.</p><p>Compruébalo en el panel de <b>Análisis estático</b>: ahora la marca max está en Dispatch.</p><p>Has analizado un bucle y un procesador que no habías visto: cuánto tarda, qué lo limita, qué comprar y cuánto se gana.</p>",
-          "ca": "<p>La teva predicció: {{answerCheck.scale-new.0}}. El simulador: <b>{{cyclesPerAlgOp}}</b> cicles per operació.</p><p>Les càrregues i els emmagatzematges necessiten ara 2 ÷ 2 = 1 cicle, com la cadena de i. Però el <b>dispatch</b> continua necessitant 6 ÷ 4 = <b>1,5</b>, i passa a manar. Si esperaves 1, la meitat, vas oblidar el límit que venia darrere.</p><p>Comprova-ho al panell d'<b>Anàlisi estàtica</b>: ara la marca max és a Dispatch.</p><p>Has analitzat un bucle i un processador que no havies vist: quant triga, què el limita, què comprar i quant s'hi guanya.</p>"
+          "en": "<p>Your prediction: {{answerCheck.scale-new.0}}. The simulator: <b>{{cyclesPerAlgOp}}</b> cycles per operation.</p><p>The loads and stores need now 2 ÷ 2 = 1 cycle, like the chain of dependences of i. But <b>dispatch</b> still needs 6 ÷ 4 = <b>1.5</b>, and takes over. If you expected 1, half, you forgot the limit that came behind.</p><p>Check it in the <b>Static Analysis</b> panel: now the mark max is on Dispatch.</p><p>You have analysed a loop and a processor that you had not seen: its time, what limits it, what to buy and what you gain.</p>",
+          "es": "<p>Tu predicción: {{answerCheck.scale-new.0}}. El simulador: <b>{{cyclesPerAlgOp}}</b> ciclos por operación.</p><p>Las cargas y los almacenamientos necesitan ahora 2 ÷ 2 = 1 ciclo, como la cadena de dependencias de i. Pero el <b>dispatch</b> sigue necesitando 6 ÷ 4 = <b>1,5</b>, y pasa a mandar. Si esperabas 1, la mitad, olvidaste el límite que venía detrás.</p><p>Compruébalo en el panel de <b>Análisis estático</b>: ahora la marca max está en Dispatch.</p><p>Has analizado un bucle y un procesador que no habías visto: cuánto tarda, qué lo limita, qué comprar y cuánto se gana.</p>",
+          "ca": "<p>La teva predicció: {{answerCheck.scale-new.0}}. El simulador: <b>{{cyclesPerAlgOp}}</b> cicles per operació.</p><p>Les càrregues i els emmagatzematges necessiten ara 2 ÷ 2 = 1 cicle, com la cadena de dependències de i. Però el <b>dispatch</b> continua necessitant 6 ÷ 4 = <b>1,5</b>, i passa a manar. Si esperaves 1, la meitat, vas oblidar el límit que venia darrere.</p><p>Comprova-ho al panell d'<b>Anàlisi estàtica</b>: ara la marca max és a Dispatch.</p><p>Has analitzat un bucle i un processador que no havies vist: quant triga, què el limita, què comprar i quant s'hi guanya.</p>"
         },
         "anchor": "#right-panel",
         "position": "inside-top-left",
@@ -3010,9 +3622,9 @@
           "ca": "El que ja saps fer"
         },
         "description": {
-          "en": "<p class=\"card-point\"><b>Say what an instruction waits for</b>: its inputs (cells with a dot, ·) or a port (with an asterisk, *).</p><p class=\"card-point\"><b>Compute by hand the minimum time of a loop</b>: the largest of its limits.</p><p class=\"card-point\"><b>Choose what is worth improving, and predict how much you gain.</b></p><p>Before the method you said that the program to take longer would be: \"<b>{{choice.predict-real}}</b>\". With it, for <span class=\"prog\">SCALE</span>, you said {{answerCheck.scale-predict.0}} and {{answerCheck.scale-new.0}}; the simulator, 2.01 and 1.51.</p><p>The method gives a <b>minimum</b>. If a loop takes longer, something else is happening: data that are not in the cache, mispredicted branches, a full ROB. That is the subject of the next lessons.</p>",
-          "es": "<p class=\"card-point\"><b>Decir a qué espera una instrucción</b>: a sus entradas (celdas con un punto, ·) o a un puerto (con un asterisco, *).</p><p class=\"card-point\"><b>Calcular a mano el tiempo mínimo de un bucle</b>: el mayor de sus límites.</p><p class=\"card-point\"><b>Elegir qué vale la pena mejorar, y predecir cuánto se gana.</b></p><p>Antes del método dijiste que el programa que tardaría más sería: «<b>{{choice.predict-real}}</b>». Con él, para <span class=\"prog\">SCALE</span>, dijiste {{answerCheck.scale-predict.0}} y {{answerCheck.scale-new.0}}; el simulador, 2,01 y 1,51.</p><p>El método da un <b>mínimo</b>. Si un bucle tarda más, está pasando otra cosa: datos que no están en la cache, saltos mal predichos, un ROB lleno. Es el tema de las lecciones siguientes.</p>",
-          "ca": "<p class=\"card-point\"><b>Dir què espera una instrucció</b>: les seves entrades (cel·les amb un punt, ·) o un port (amb un asterisc, *).</p><p class=\"card-point\"><b>Calcular a mà el temps mínim d'un bucle</b>: el més gran dels seus límits.</p><p class=\"card-point\"><b>Triar què val la pena millorar, i predir quant s'hi guanya.</b></p><p>Abans del mètode vas dir que el programa que trigaria més seria: «<b>{{choice.predict-real}}</b>». Amb ell, per a <span class=\"prog\">SCALE</span>, vas dir {{answerCheck.scale-predict.0}} i {{answerCheck.scale-new.0}}; el simulador, 2,01 i 1,51.</p><p>El mètode dona un <b>mínim</b>. Si un bucle triga més, està passant una altra cosa: dades que no són a la cache, salts mal predits, un ROB ple. És el tema de les lliçons següents.</p>"
+          "en": "<p class=\"card-point\"><b>Say what an instruction waits for</b>: its inputs (cells with a dot, ·) or a port (with an asterisk, *).</p><p class=\"card-point\"><b>Compute by hand the minimum time of a loop</b>: the largest of its limits.</p><p class=\"card-point\"><b>Choose what is worth improving, and predict how much you gain.</b></p><p>Before the method you said that the program to take longer would be: \"<b>{{choice.predict-real}}</b>\". With it, for <span class=\"prog\">SCALE</span>, you said {{answerCheck.scale-predict.0}} and {{answerCheck.scale-new.0}}; the simulator, 2.01 and 1.51.</p><p>The method gives a <b>minimum</b>. If a loop takes longer, something prevents reaching it: port conflicts that make the chain of dependences longer, data that are not in the cache, mispredicted branches, a full ROB. That is the subject of the next lessons.</p>",
+          "es": "<p class=\"card-point\"><b>Decir a qué espera una instrucción</b>: a sus entradas (celdas con un punto, ·) o a un puerto (con un asterisco, *).</p><p class=\"card-point\"><b>Calcular a mano el tiempo mínimo de un bucle</b>: el mayor de sus límites.</p><p class=\"card-point\"><b>Elegir qué vale la pena mejorar, y predecir cuánto se gana.</b></p><p>Antes del método dijiste que el programa que tardaría más sería: «<b>{{choice.predict-real}}</b>». Con él, para <span class=\"prog\">SCALE</span>, dijiste {{answerCheck.scale-predict.0}} y {{answerCheck.scale-new.0}}; el simulador, 2,01 y 1,51.</p><p>El método da un <b>mínimo</b>. Si un bucle tarda más, algo impide alcanzarlo: conflictos de puerto que alargan la cadena de dependencias, datos que no están en la cache, saltos mal predichos, un ROB lleno. Es el tema de las lecciones siguientes.</p>",
+          "ca": "<p class=\"card-point\"><b>Dir què espera una instrucció</b>: les seves entrades (cel·les amb un punt, ·) o un port (amb un asterisc, *).</p><p class=\"card-point\"><b>Calcular a mà el temps mínim d'un bucle</b>: el més gran dels seus límits.</p><p class=\"card-point\"><b>Triar què val la pena millorar, i predir quant s'hi guanya.</b></p><p>Abans del mètode vas dir que el programa que trigaria més seria: «<b>{{choice.predict-real}}</b>». Amb ell, per a <span class=\"prog\">SCALE</span>, vas dir {{answerCheck.scale-predict.0}} i {{answerCheck.scale-new.0}}; el simulador, 2,01 i 1,51.</p><p>El mètode dona un <b>mínim</b>. Si un bucle triga més, alguna cosa impedeix arribar-hi: conflictes de port que allarguen la cadena de dependències, dades que no són a la cache, salts mal predits, un ROB ple. És el tema de les lliçons següents.</p>"
         },
         "style": "takeaway",
         "position": "center",

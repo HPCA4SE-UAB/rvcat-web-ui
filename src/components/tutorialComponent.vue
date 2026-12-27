@@ -2023,6 +2023,8 @@ function refitCard() {
 }
 window.addEventListener('resize', refitCard)
 onUnmounted(() => { clearTimeout(refitTimer); window.removeEventListener('resize', refitCard) })
+// another language: the same check of the short last lines as when the card was placed
+watch(locale, () => nextTick(() => { if (contentRef.value && cardFit.value.width) balanceShortLines(contentRef.value) }))
 watch(textScale, () => { if (isQuestionStep.value) refitCard(); else if (isActive.value && currentStep.value) nextTick(positionCurrentTooltip) })
 async function fitQuestion() {
   const step = currentStep.value
