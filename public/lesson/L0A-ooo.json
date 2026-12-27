@@ -2051,9 +2051,9 @@
           "ca": "S'executa el programa en el seu ordre?"
         },
         "questionText": {
-          "en": "<p>Which instruction of iteration 0 starts its <b class=\"stage\">E</b> <b>before an older one</b>?</p></p></p>",
-          "es": "<p>¿Qué instrucción de la iteración 0 empieza su <b class=\"stage\">E</b> <b>antes que otra más antigua</b>?</p></p></p>",
-          "ca": "<p>Quina instrucció de la iteració 0 comença la seva <b class=\"stage\">E</b> <b>abans que una altra de més antiga</b>?</p></p></p>"
+          "en": "<p>Which instruction of iteration 0 starts executing (its first <b class=\"stage\">E</b> cell) <b>before an older one</b>?</p>",
+          "es": "<p>¿Qué instrucción de la iteración 0 empieza a ejecutarse (su primera celda <b class=\"stage\">E</b>) <b>antes que otra más antigua</b>?</p>",
+          "ca": "<p>Quina instrucció de la iteració 0 comença a executar-se (la seva primera cel·la <b class=\"stage\">E</b>) <b>abans que una altra de més antiga</b>?</p>"
         },
         "answerMode": "single",
         "answers": [
@@ -2078,9 +2078,9 @@
             },
             "isCorrect": false,
             "explanation": {
-              "en": "Look at their first E: the addition starts when the load has finished.",
-              "es": "Mira su primera E: la suma empieza cuando la carga ha acabado.",
-              "ca": "Mira la seva primera E: la suma comença quan la càrrega ha acabat."
+              "en": "Look at their first E cell: the addition starts when the load has finished.",
+              "es": "Mira su primera celda E: la suma empieza cuando la carga ha acabado.",
+              "ca": "Mira la seva primera cel·la E: la suma comença quan la càrrega ha acabat."
             }
           },
           {
@@ -2091,9 +2091,9 @@
             },
             "isCorrect": false,
             "explanation": {
-              "en": "Compare the cycles of their E: the second addition comes after the first one.",
-              "es": "Compara los ciclos de sus E: la segunda suma va después de la primera.",
-              "ca": "Compara els cicles de les seves E: la segona suma va després de la primera."
+              "en": "Compare the cycles of their E cells: the second addition comes after the first one.",
+              "es": "Compara los ciclos de sus celdas E: la segunda suma va después de la primera.",
+              "ca": "Compara els cicles de les seves cel·les E: la segona suma va després de la primera."
             }
           },
           {
@@ -2104,17 +2104,17 @@
             },
             "isCorrect": false,
             "explanation": {
-              "en": "The <b class=\"stage\">D</b> are in order. Are the first <b class=\"stage\">E</b> of the rows too?",
-              "es": "Las <b class=\"stage\">D</b> están en orden. ¿Y las primeras <b class=\"stage\">E</b> de las filas?",
-              "ca": "Les <b class=\"stage\">D</b> estan en ordre. I les primeres <b class=\"stage\">E</b> de les files?"
+              "en": "The <b class=\"stage\">D</b> cells are in order. Is the first <b class=\"stage\">E</b> cell of each row in order too?",
+              "es": "Las celdas <b class=\"stage\">D</b> están en orden. ¿Y la primera celda <b class=\"stage\">E</b> de cada fila?",
+              "ca": "Les cel·les <b class=\"stage\">D</b> estan en ordre. I la primera cel·la <b class=\"stage\">E</b> de cada fila?"
             }
           }
         ],
         "help": {
           "hint": {
-            "en": "For each row, look for the column of its first E. Is it ever to the left of the one of the row above?",
-            "es": "Busca en cada fila la columna de su primera E. ¿Está alguna vez a la izquierda de la de la fila de arriba?",
-            "ca": "Busca a cada fila la columna de la seva primera E. És alguna vegada a l'esquerra de la de la fila de damunt?"
+            "en": "For each row, look for the column of its first E cell. Is it ever to the left of the one of the row above?",
+            "es": "Busca en cada fila la columna de su primera celda E. ¿Está alguna vez a la izquierda de la de la fila de arriba?",
+            "ca": "Busca a cada fila la columna de la seva primera cel·la E. És alguna vegada a l'esquerra de la de la fila de damunt?"
           },
           "show": {
             "text": {
@@ -2151,9 +2151,9 @@
           },
           "show": {
             "text": {
-              "en": "<p>Find a · in the row of an addition, <i>sum = sum + tmp</i>, before its E: what is it still missing to execute?</p>",
-              "es": "<p>Busca un · en la fila de una suma, <i>sum = sum + tmp</i>, antes de su E: ¿qué le falta todavía para ejecutarse?</p>",
-              "ca": "<p>Busca un · a la fila d'una suma, <i>sum = sum + tmp</i>, abans de la seva E: què li falta encara per executar-se?</p>"
+              "en": "<p>Find a cell with a dot (·) in the row of an addition, <i>sum = sum + tmp</i>, before its first E cell: what is it still missing to execute?</p>",
+              "es": "<p>Busca una celda con un punto (·) en la fila de una suma, <i>sum = sum + tmp</i>, antes de su primera celda E: ¿qué le falta todavía para ejecutarse?</p>",
+              "ca": "<p>Busca una cel·la amb un punt (·) a la fila d'una suma, <i>sum = sum + tmp</i>, abans de la seva primera cel·la E: què li falta encara per executar-se?</p>"
             },
             "selector": "#timeline-status"
           }
@@ -2167,9 +2167,9 @@
         "position": "right",
         "wWidth": 440,
         "questionText": {
-          "en": "The row [0,3] sum = sum + tmp has several dots <b>·</b> before its first E. What is the instruction doing in those cycles?",
-          "es": "La fila [0,3] sum = sum + tmp tiene varios puntos <b>·</b> antes de su primera E. ¿Qué hace la instrucción en esos ciclos?",
-          "ca": "La fila [0,3] sum = sum + tmp té diversos punts <b>·</b> abans de la seva primera E. Què fa la instrucció en aquests cicles?"
+          "en": "The row [0,3] sum = sum + tmp has several cells with a dot (<b>·</b>) before its first E cell. What is the instruction doing in those cycles?",
+          "es": "La fila [0,3] sum = sum + tmp tiene varias celdas con un punto (<b>·</b>) antes de su primera celda E. ¿Qué hace la instrucción en esos ciclos?",
+          "ca": "La fila [0,3] sum = sum + tmp té diverses cel·les amb un punt (<b>·</b>) abans de la seva primera cel·la E. Què fa la instrucció en aquests cicles?"
         },
         "answerMode": "single",
         "answers": [
@@ -2194,9 +2194,9 @@
             },
             "isCorrect": false,
             "explanation": {
-              "en": "No: the instruction has already been dispatched (see the <b class=\"stage\">D</b> before the dots).",
-              "es": "No: la instrucción ya se ha despachado (mira la <b class=\"stage\">D</b> antes de los puntos).",
-              "ca": "No: la instrucció ja s'ha despatxat (mira la <b class=\"stage\">D</b> abans dels punts)."
+              "en": "No: the instruction has already been dispatched (see the <b class=\"stage\">D</b> cell before the cells with a dot).",
+              "es": "No: la instrucción ya se ha despachado (mira la celda <b class=\"stage\">D</b> antes de las celdas con un punto).",
+              "ca": "No: la instrucció ja s'ha despatxat (mira la cel·la <b class=\"stage\">D</b> abans de les cel·les amb un punt)."
             }
           },
           {
@@ -2207,9 +2207,9 @@
             },
             "isCorrect": false,
             "explanation": {
-              "en": "No: execution is <b class=\"stage\">E</b>.",
-              "es": "No: la ejecución es <b class=\"stage\">E</b>.",
-              "ca": "No: l'execució és <b class=\"stage\">E</b>."
+              "en": "No: execution is drawn with <b class=\"stage\">E</b> cells.",
+              "es": "No: la ejecución se representa con celdas <b class=\"stage\">E</b>.",
+              "ca": "No: l'execució es representa amb cel·les <b class=\"stage\">E</b>."
             }
           },
           {
@@ -2220,9 +2220,9 @@
             },
             "isCorrect": false,
             "explanation": {
-              "en": "No: that is the dash -.",
-              "es": "No: eso es el guion -.",
-              "ca": "No: això és el guió -."
+              "en": "No: that wait would be drawn in the cell with a dash (-).",
+              "es": "No: esa espera se representaría en la celda con un guion (-).",
+              "ca": "No: aquesta espera es representaria a la cel·la amb un guió (-)."
             }
           }
         ],
@@ -2244,15 +2244,15 @@
         "id": "q-dep",
         "help": {
           "hint": {
-            "en": "Point at the first E of <i>sum = sum + tmp</i>: the blue arrows show where its data come from. Point at the W of a load: the green arrows show who uses its result.",
-            "es": "Apunta a la primera E de <i>sum = sum + tmp</i>: las flechas azules muestran de dónde vienen sus datos. Apunta a la W de un load: las flechas verdes muestran quién usa su resultado.",
-            "ca": "Apunta a la primera E de <i>sum = sum + tmp</i>: les fletxes blaves mostren d'on vénen les seves dades. Apunta a la W d'un load: les fletxes verdes mostren qui en fa servir el resultat."
+            "en": "Point at the first E cell of <i>sum = sum + tmp</i>: the blue arrows show where its inputs come from. Point at the W cell of a load: the green arrows show who uses its result.",
+            "es": "Apunta a la primera celda E de <i>sum = sum + tmp</i>: las flechas azules muestran de dónde vienen sus entradas. Apunta a la celda W de una carga: las flechas verdes muestran quién usa su resultado.",
+            "ca": "Apunta a la primera cel·la E de <i>sum = sum + tmp</i>: les fletxes blaves mostren d'on vénen les seves entrades. Apunta a la cel·la W d'una càrrega: les fletxes verdes mostren qui en fa servir el resultat."
           },
           "show": {
             "text": {
-              "en": "<p>Check each statement with the arrows: which instructions give their data to the addition? to the comparison <i>c = i != N</i>? In which cycle does an instruction start, compared with the last E of the instruction it needs?</p>",
-              "es": "<p>Comprueba cada afirmación con las flechas: ¿qué instrucciones dan sus datos a la suma? ¿y a la comparación <i>c = i != N</i>? ¿En qué ciclo empieza una instrucción, comparado con la última E de la instrucción que necesita?</p>",
-              "ca": "<p>Comprova cada afirmació amb les fletxes: quines instruccions donen les seves dades a la suma? i a la comparació <i>c = i != N</i>? En quin cicle comença una instrucció, comparat amb l'última E de la instrucció que necessita?</p>"
+              "en": "<p>Check each statement with the arrows: which instructions give their result to the addition? to the comparison <i>c = i != N</i>? In which cycle does an instruction start, compared with the last E cell of the instruction it needs?</p>",
+              "es": "<p>Comprueba cada afirmación con las flechas: ¿qué instrucciones dan su resultado a la suma? ¿y a la comparación <i>c = i != N</i>? ¿En qué ciclo empieza una instrucción, comparado con la última celda E de la instrucción que necesita?</p>",
+              "ca": "<p>Comprova cada afirmació amb les fletxes: quines instruccions donen el seu resultat a la suma? i a la comparació <i>c = i != N</i>? En quin cicle comença una instrucció, comparat amb l'última cel·la E de la instrucció que necessita?</p>"
             },
             "selector": "#canvas-container"
           }
@@ -2313,9 +2313,9 @@
           },
           {
             "text": {
-              "en": "An instruction starts executing in the cycle after the last <b class=\"stage\">E</b> of the <b>last</b> of the instructions it depends on",
-              "es": "Una instrucción empieza a ejecutarse en el ciclo siguiente a la última <b class=\"stage\">E</b> de la <b>última</b> de las instrucciones de las que depende",
-              "ca": "Una instrucció comença a executar-se en el cicle següent a l'última <b class=\"stage\">E</b> de l'<b>última</b> de les instruccions de les quals depèn"
+              "es": "Una instrucción empieza a ejecutarse en el ciclo siguiente a la última celda <b class=\"stage\">E</b> de la <b>última</b> instrucción de la que depende",
+              "en": "An instruction starts executing in the cycle after the last <b class=\"stage\">E</b> cell of the <b>last</b> instruction it depends on",
+              "ca": "Una instrucció comença a executar-se en el cicle següent a l'última cel·la <b class=\"stage\">E</b> de l'<b>última</b> instrucció de la qual depèn"
             },
             "isCorrect": true,
             "explanation": {
@@ -2332,9 +2332,9 @@
             },
             "isCorrect": false,
             "explanation": {
-              "en": "No: look at the timeline: it executes right after the last <b class=\"stage\">E</b> of the instruction it depends on.",
-              "es": "No: mira el timeline: se ejecuta justo después de la última <b class=\"stage\">E</b> de la instrucción de la que depende.",
-              "ca": "No: mira el timeline: s'executa just després de l'última <b class=\"stage\">E</b> de la instrucció de la qual depèn."
+              "en": "No: look at the timeline: it executes right after the last <b class=\"stage\">E</b> cell of the instruction it depends on.",
+              "es": "No: mira el timeline: se ejecuta justo después de la última celda <b class=\"stage\">E</b> de la instrucción de la que depende.",
+              "ca": "No: mira el timeline: s'executa just després de l'última cel·la <b class=\"stage\">E</b> de la instrucció de la qual depèn."
             }
           },
           {
@@ -2377,9 +2377,9 @@
         "position": "inside-right",
         "wWidth": 440,
         "description": {
-          "en": "<p class=\"card-key\">An instruction starts in the cycle after the last E of the last instruction it depends on: the <b><span style=\"color:#c62828\">bypass</span></b> gives it the result.</p><p>The <b class=\"stage\">W</b> writes the result for the instructions that come later.</p>",
-          "es": "<p class=\"card-key\">Una instrucción empieza en el ciclo siguiente a la última E de la última instrucción de la que depende: el <b><span style=\"color:#c62828\">bypass</span></b> le da el resultado.</p><p>La <b class=\"stage\">W</b> escribe el resultado para las instrucciones que llegan más tarde.</p>",
-          "ca": "<p class=\"card-key\">Una instrucció comença en el cicle següent a l'última E de l'última instrucció de la qual depèn: el <b><span style=\"color:#c62828\">bypass</span></b> li dona el resultat.</p><p>La <b class=\"stage\">W</b> escriu el resultat per a les instruccions que arriben més tard.</p>"
+          "en": "<p class=\"card-key\">An instruction starts in the cycle after the last E cell of the last instruction it depends on: the <b><span style=\"color:#c62828\">bypass</span></b> gives it the result.</p><p>The <b class=\"stage\">W</b> stage writes the result for the instructions that come later.</p>",
+          "es": "<p class=\"card-key\">Una instrucción empieza en el ciclo siguiente a la última celda E de la última instrucción de la que depende: el <b><span style=\"color:#c62828\">bypass</span></b> le da el resultado.</p><p>La etapa <b class=\"stage\">W</b> escribe el resultado para las instrucciones que llegan más tarde.</p>",
+          "ca": "<p class=\"card-key\">Una instrucció comença en el cicle següent a l'última cel·la E de l'última instrucció de la qual depèn: el <b><span style=\"color:#c62828\">bypass</span></b> li dona el resultat.</p><p>L'etapa <b class=\"stage\">W</b> escriu el resultat per a les instruccions que arriben més tard.</p>"
         },
         "actions": [
           "revertProcessor",
@@ -2408,9 +2408,9 @@
                 }
               ],
               "text": {
-                "en": "<p>Cycle 5: the last <b class=\"stage\">E</b> of [0,2] <i>tmp = V[i]</i>. At the end of this cycle, its result, tmp, is ready.</p>",
-                "es": "<p>Ciclo 5: la última <b class=\"stage\">E</b> de [0,2] <i>tmp = V[i]</i>. Al final de este ciclo, su resultado, tmp, está listo.</p>",
-                "ca": "<p>Cicle 5: l'última <b class=\"stage\">E</b> de [0,2] <i>tmp = V[i]</i>. Al final d'aquest cicle, el seu resultat, tmp, és a punt.</p>"
+                "en": "<p>Cycle 5: the last <b class=\"stage\">E</b> cell of [0,2] <i>tmp = V[i]</i>. At the end of this cycle, its result, tmp, is ready.</p>",
+                "es": "<p>Ciclo 5: la última celda <b class=\"stage\">E</b> de [0,2] <i>tmp = V[i]</i>. Al final de este ciclo, su resultado, tmp, está listo.</p>",
+                "ca": "<p>Cicle 5: l'última cel·la <b class=\"stage\">E</b> de [0,2] <i>tmp = V[i]</i>. Al final d'aquest cicle, el seu resultat, tmp, és a punt.</p>"
               }
             },
             {
@@ -2529,9 +2529,9 @@
             },
             "isCorrect": false,
             "explanation": {
-              "en": "Nothing is executed twice: each row has its E only once.",
-              "es": "Nada se ejecuta dos veces: cada fila tiene sus E una sola vez.",
-              "ca": "Res no s'executa dues vegades: cada fila té les seves E una sola vegada."
+              "en": "Nothing is executed twice: each row has its E cells only once.",
+              "es": "Nada se ejecuta dos veces: cada fila tiene sus celdas E una sola vez.",
+              "ca": "Res no s'executa dues vegades: cada fila té les seves cel·les E una sola vegada."
             }
           }
         ],
@@ -2543,9 +2543,9 @@
           },
           "show": {
             "text": {
-              "en": "<p>Point at the first E of [0,5]: the blue arrows come from [0,3] (sum) and from [0,4] (tmp), not from [1,2].</p>",
-              "es": "<p>Apunta a la primera E de [0,5]: las flechas azules vienen de [0,3] (sum) y de [0,4] (tmp), no de [1,2].</p>",
-              "ca": "<p>Apunta a la primera E de [0,5]: les fletxes blaves venen de [0,3] (sum) i de [0,4] (tmp), no de [1,2].</p>"
+              "en": "<p>Point at the first E cell of [0,5]: the blue arrows come from [0,3] (sum) and from [0,4] (tmp), not from [1,2].</p>",
+              "es": "<p>Apunta a la primera celda E de [0,5]: las flechas azules vienen de [0,3] (sum) y de [0,4] (tmp), no de [1,2].</p>",
+              "ca": "<p>Apunta a la primera cel·la E de [0,5]: les fletxes blaves venen de [0,3] (sum) i de [0,4] (tmp), no de [1,2].</p>"
             },
             "selector": "#canvas-container"
           }
@@ -2621,9 +2621,9 @@
           "ca": "Acabades, però encara hi són"
         },
         "questionText": {
-          "en": "<p>[0,6] i = i + 1 finishes early, and then waits (<b>-</b>) until its <b class=\"stage\">R</b>.</p><p><b>Does that wait delay any other instruction?</b></p>",
-          "es": "<p>[0,6] i = i + 1 acaba pronto, y después espera (<b>-</b>) hasta su <b class=\"stage\">R</b>.</p><p><b>¿Retrasa esa espera a alguna otra instrucción?</b></p>",
-          "ca": "<p>[0,6] i = i + 1 acaba aviat, i després espera (<b>-</b>) fins a la seva <b class=\"stage\">R</b>.</p><p><b>Endarrereix aquesta espera cap altra instrucció?</b></p>"
+          "en": "<p>[0,6] i = i + 1 finishes early, and then waits, with cells with a dash (<b>-</b>), until its <b class=\"stage\">R</b> cell.</p><p><b>Does that wait delay any other instruction?</b></p>",
+          "es": "<p>[0,6] i = i + 1 acaba pronto, y después espera, con celdas con un guion (<b>-</b>), hasta su celda <b class=\"stage\">R</b>.</p><p><b>¿Retrasa esa espera a alguna otra instrucción?</b></p>",
+          "ca": "<p>[0,6] i = i + 1 acaba aviat, i després espera, amb cel·les amb un guió (<b>-</b>), fins a la seva cel·la <b class=\"stage\">R</b>.</p><p><b>Endarrereix aquesta espera cap altra instrucció?</b></p>"
         },
         "answerMode": "single",
         "answers": [
@@ -2635,9 +2635,9 @@
             },
             "isCorrect": true,
             "explanation": {
-              "en": "Yes: their result has been available since their last E; they only wait to retire in program order. Out of order inside the execution engine (<b class=\"stage\">E</b>), in order outside the engine (<b class=\"stage\">D</b> and <b class=\"stage\">R</b>). From now on, the waits that matter are the dots.",
-              "es": "Sí: está disponible desde su última E; solo esperan para retirarse en el orden del programa. Fuera de orden dentro del motor de ejecución (<b class=\"stage\">E</b>), en orden fuera del motor (<b class=\"stage\">D</b> y <b class=\"stage\">R</b>). A partir de ahora, las esperas que importan son los puntos.",
-              "ca": "Sí: està disponible des de la seva última E; només esperen per retirar-se en l'ordre del programa. Fora d'ordre dins del motor d'execució (<b class=\"stage\">E</b>), en ordre fora del motor (<b class=\"stage\">D</b> i <b class=\"stage\">R</b>). A partir d'ara, les esperes que importen són els punts."
+              "en": "Yes: their result has been available since their last E cell; they only wait to retire in program order. Out of order inside the execution engine (<b class=\"stage\">E</b>), in order outside the engine (<b class=\"stage\">D</b> and <b class=\"stage\">R</b>). From now on, the waits that matter are the cells with a dot (·).",
+              "es": "Sí: está disponible desde su última celda E; solo esperan para retirarse en el orden del programa. Fuera de orden dentro del motor de ejecución (<b class=\"stage\">E</b>), en orden fuera del motor (<b class=\"stage\">D</b> y <b class=\"stage\">R</b>). A partir de ahora, las esperas que importan son las celdas con un punto (·).",
+              "ca": "Sí: està disponible des de la seva última cel·la E; només esperen per retirar-se en l'ordre del programa. Fora d'ordre dins del motor d'execució (<b class=\"stage\">E</b>), en ordre fora del motor (<b class=\"stage\">D</b> i <b class=\"stage\">R</b>). A partir d'ara, les esperes que importen són les cel·les amb un punt (·)."
             }
           },
           {
@@ -2655,15 +2655,15 @@
           },
           {
             "text": {
-              "en": "Yes: they are waiting for their data, like the dots",
-              "es": "Sí: están esperando sus datos, como los puntos",
-              "ca": "Sí: estan esperant les seves dades, com els punts"
+              "en": "Yes: they are waiting for their inputs, like the cells with a dot (·)",
+              "es": "Sí: están esperando sus entradas, como las celdas con un punto (·)",
+              "ca": "Sí: estan esperant les seves entrades, com les cel·les amb un punt (·)"
             },
             "isCorrect": false,
             "explanation": {
-              "en": "The dashes come after the E: the instruction already had its data.",
-              "es": "Los guiones van después de las E: la instrucción ya tenía sus datos.",
-              "ca": "Els guions van després de les E: la instrucció ja tenia les seves dades."
+              "en": "The cells with a dash (-) come after the E cells: the instruction already had its inputs.",
+              "es": "Las celdas con un guion (-) van después de las celdas E: la instrucción ya tenía sus entradas.",
+              "ca": "Les cel·les amb un guió (-) van després de les cel·les E: la instrucció ja tenia les seves entrades."
             }
           },
           {
@@ -2674,23 +2674,23 @@
             },
             "isCorrect": false,
             "explanation": {
-              "en": "All of them end with an R: they are useful instructions.",
-              "es": "Todas acaban con una R: son instrucciones útiles.",
-              "ca": "Totes acaben amb una R: són instruccions útils."
+              "en": "All of them end with an R cell: they are useful instructions.",
+              "es": "Todas acaban con una celda R: son instrucciones útiles.",
+              "ca": "Totes acaben amb una cel·la R: són instruccions útils."
             }
           }
         ],
         "help": {
           "hint": {
-            "en": "Click a dash and read its explanation. Then look at the instructions that use the new value of i: do they wait for the R?",
-            "es": "Haz clic en un guion y lee su explicación. Después mira las instrucciones que usan el nuevo valor de i: ¿esperan a la R?",
-            "ca": "Fes clic en un guió i llegeix-ne l'explicació. Després mira les instruccions que fan servir el nou valor de i: esperen la R?"
+            "en": "Click a cell with a dash (-) and read its explanation. Then look at the instructions that use the new value of i: do they wait for the R cell of [0,6]?",
+            "es": "Haz clic en una celda con un guion (-) y lee su explicación. Después mira las instrucciones que usan el nuevo valor de i: ¿esperan a la celda R de [0,6]?",
+            "ca": "Fes clic en una cel·la amb un guió (-) i llegeix-ne l'explicació. Després mira les instruccions que fan servir el nou valor de i: esperen la cel·la R de [0,6]?"
           },
           "show": {
             "text": {
-              "en": "<p>Look at the column of the R: from top to bottom, they never go back. An instruction that has finished waits for the older ones.</p>",
-              "es": "<p>Mira las columnas de las R: de arriba abajo, nunca retroceden. Una instrucción que ha acabado espera a las más antiguas.</p>",
-              "ca": "<p>Mira les columnes de les R: de dalt a baix, mai no retrocedeixen. Una instrucció que ha acabat espera les més antigues.</p>"
+              "en": "<p>Look at the columns of the R cells: from top to bottom, they never go back. An instruction that has finished waits for the older ones.</p>",
+              "es": "<p>Mira las columnas de las celdas R: de arriba abajo, nunca retroceden. Una instrucción que ha acabado espera a las más antiguas.</p>",
+              "ca": "<p>Mira les columnes de les cel·les R: de dalt a baix, mai no retrocedeixen. Una instrucció que ha acabat espera les més antigues.</p>"
             },
             "selector": "#canvas-container"
           }
@@ -2988,9 +2988,9 @@
           "ca": "Tu ets el processador"
         },
         "questionText": {
-          "en": "<p>The loads of iteration 0 finish in cycle 5; those of iteration 1, in cycle 6.</p><p><b>In which cycle is the last <b class=\"stage\">E</b> of each addition?</b></p><p>Draw on paper the rows of the loads and of the FLOAT additions, cycle by cycle: it helps.</p>",
-          "es": "<p>Las cargas de la iteración 0 acaban en el ciclo 5; las de la iteración 1, en el 6.</p><p><b>¿En qué ciclo está la última <b class=\"stage\">E</b> de cada suma?</b></p><p>Dibuja en papel las filas de las cargas y de las sumas FLOAT, ciclo a ciclo: ayuda.</p>",
-          "ca": "<p>Les càrregues de la iteració 0 acaben al cicle 5; les de la iteració 1, al 6.</p><p><b>En quin cicle hi ha l'última <b class=\"stage\">E</b> de cada suma?</b></p><p>Dibuixa en paper les files de les càrregues i de les sumes FLOAT, cicle a cicle: ajuda.</p>"
+          "en": "<p>The loads of iteration 0 finish in cycle 5; those of iteration 1, in cycle 6.</p><p><b>In which cycle is the last <b class=\"stage\">E</b> cell of each addition?</b></p><p>Draw on paper the rows of the loads and of the FLOAT additions, cycle by cycle: it helps.</p>",
+          "es": "<p>Las cargas de la iteración 0 acaban en el ciclo 5; las de la iteración 1, en el 6.</p><p><b>¿En qué ciclo está la última celda <b class=\"stage\">E</b> de cada suma?</b></p><p>Dibuja en papel las filas de las cargas y de las sumas FLOAT, ciclo a ciclo: ayuda.</p>",
+          "ca": "<p>Les càrregues de la iteració 0 acaben al cicle 5; les de la iteració 1, al 6.</p><p><b>En quin cicle hi ha l'última cel·la <b class=\"stage\">E</b> de cada suma?</b></p><p>Dibuixa en paper les files de les càrregues i de les sumes FLOAT, cicle a cicle: ajuda.</p>"
         },
         "answerMode": "numbers",
         "answers": [],
@@ -3014,9 +3014,9 @@
               "ca": "Sí: les seves dades estan llestes després del cicle 5: s'executa al 6 i al 7."
             },
             "wrong": {
-              "en": "It needs the two loads of iteration 0, and starts in the cycle after their last E. How long does an addition take?",
-              "es": "Necesita las dos cargas de la iteración 0, y empieza en el ciclo siguiente a su última E. ¿Cuánto tarda una suma?",
-              "ca": "Necessita les dues càrregues de la iteració 0, i comença al cicle següent a la seva última E. Quant triga una suma?"
+              "en": "It needs the two loads of iteration 0, and starts in the cycle after their last E cell. How long does an addition take?",
+              "es": "Necesita las dos cargas de la iteración 0, y empieza en el ciclo siguiente a su última celda E. ¿Cuánto tarda una suma?",
+              "ca": "Necessita les dues càrregues de la iteració 0, i comença al cicle següent a la seva última cel·la E. Quant triga una suma?"
             }
           },
           {
@@ -3070,9 +3070,9 @@
         ],
         "help": {
           "hint": {
-            "en": "An instruction starts in the cycle after the last E of the <b>last</b> of its data.",
-            "es": "Una instrucción empieza en el ciclo siguiente a la última E del <b>último</b> de sus datos.",
-            "ca": "Una instrucció comença al cicle següent a l'última E de l'<b>última</b> de les seves dades."
+            "en": "An instruction starts in the cycle after the last E cell of the instruction that gives it the <b>last</b> of its inputs.",
+            "es": "Una instrucción empieza en el ciclo siguiente a la última celda E de la instrucción que le da la <b>última</b> de sus entradas.",
+            "ca": "Una instrucció comença al cicle següent a l'última cel·la E de la instrucció que li dona l'<b>última</b> de les seves entrades."
           },
           "show": {
             "text": {
@@ -3161,9 +3161,9 @@
                 }
               ],
               "text": {
-                "en": "<p>[0,4] needs the two loads of iteration 0. Their last <b class=\"stage\">E</b> is in cycle 5: it executes in 6 and <b>7</b>.</p>",
-                "es": "<p>[0,4] necesita las dos cargas de la iteración 0. Su última <b class=\"stage\">E</b> está en el ciclo 5: se ejecuta en el 6 y el <b>7</b>.</p>",
-                "ca": "<p>[0,4] necessita les dues càrregues de la iteració 0. La seva última <b class=\"stage\">E</b> és al cicle 5: s'executa al 6 i al <b>7</b>.</p>"
+                "en": "<p>[0,4] needs the two loads of iteration 0. Their last <b class=\"stage\">E</b> cell is in cycle 5: it executes in 6 and <b>7</b>.</p>",
+                "es": "<p>[0,4] necesita las dos cargas de la iteración 0. Su última celda <b class=\"stage\">E</b> está en el ciclo 5: se ejecuta en el 6 y el <b>7</b>.</p>",
+                "ca": "<p>[0,4] necessita les dues càrregues de la iteració 0. La seva última cel·la <b class=\"stage\">E</b> és al cicle 5: s'executa al 6 i al <b>7</b>.</p>"
               },
               "arrows": [
                 [
@@ -3315,9 +3315,9 @@
           "ca": "Repàs: quan comença?"
         },
         "questionText": {
-          "en": "<p>An instruction needs the results of two instructions. The last <b class=\"stage\">E</b> of one is in cycle 5; that of the other, in cycle 7.</p><p><b>In which cycle is its first <b class=\"stage\">E</b>?</b></p>",
-          "es": "<p>Una instrucción necesita los resultados de dos instrucciones. La última <b class=\"stage\">E</b> de una está en el ciclo 5; la de la otra, en el ciclo 7.</p><p><b>¿En qué ciclo está su primera <b class=\"stage\">E</b>?</b></p>",
-          "ca": "<p>Una instrucció necessita els resultats de dues instruccions. L'última <b class=\"stage\">E</b> d'una és al cicle 5; la de l'altra, al cicle 7.</p><p><b>En quin cicle hi ha la seva primera <b class=\"stage\">E</b>?</b></p>"
+          "en": "<p>An instruction needs the results of two instructions. The last <b class=\"stage\">E</b> cell of one is in cycle 5; that of the other, in cycle 7.</p><p><b>In which cycle is its first <b class=\"stage\">E</b> cell?</b></p>",
+          "es": "<p>Una instrucción necesita los resultados de dos instrucciones. La última celda <b class=\"stage\">E</b> de una está en el ciclo 5; la de la otra, en el ciclo 7.</p><p><b>¿En qué ciclo está su primera celda <b class=\"stage\">E</b>?</b></p>",
+          "ca": "<p>Una instrucció necessita els resultats de dues instruccions. L'última cel·la <b class=\"stage\">E</b> d'una és al cicle 5; la de l'altra, al cicle 7.</p><p><b>En quin cicle hi ha la seva primera cel·la <b class=\"stage\">E</b>?</b></p>"
         },
         "answerMode": "number",
         "answers": [],
@@ -3561,9 +3561,9 @@
           },
           "ideas": [
             {
-              "en": "An instruction <b>waits for its data</b> (·): it starts after the last E of the last instruction it depends on.",
-              "es": "Una instrucción <b>espera a sus datos</b> (·): empieza después de la última E de la última instrucción de la que depende.",
-              "ca": "Una instrucció <b>espera les seves dades</b> (·): comença després de l'última E de l'última instrucció de la qual depèn."
+              "en": "An instruction <b>waits for its inputs</b> (cells with a dot, ·): it starts after the last E cell of the last instruction it depends on.",
+              "es": "Una instrucción <b>espera a sus entradas</b> (celdas con un punto, ·): empieza después de la última celda E de la última instrucción de la que depende.",
+              "ca": "Una instrucció <b>espera les seves entrades</b> (cel·les amb un punt, ·): comença després de l'última cel·la E de l'última instrucció de la qual depèn."
             },
             {
               "en": "The <b>bypass</b> gives it the result in the next cycle, without waiting for the W.",
@@ -3581,16 +3581,16 @@
               "ca": "<b>Execució fora d'ordre</b>: una instrucció pot executar-se abans que altres de més antigues, com permet el graf de les dependències."
             },
             {
-              "en": "<b>Dispatch and retire in program order</b>: the waits to retire (-) delay no other instruction.",
-              "es": "<b>Despacho y retirada en orden de programa</b>: las esperas para retirarse (-) no retrasan a ninguna otra instrucción.",
-              "ca": "<b>Despatx i retirada en ordre de programa</b>: les esperes per retirar-se (-) no retarden cap altra instrucció."
+              "en": "<b>Dispatch and retire in program order</b>: the waits to retire (cells with a dash, -) delay no other instruction.",
+              "es": "<b>Despacho y retirada en orden de programa</b>: las esperas para retirarse (celdas con un guion, -) no retrasan a ninguna otra instrucción.",
+              "ca": "<b>Despatx i retirada en ordre de programa</b>: les esperes per retirar-se (cel·les amb un guió, -) no retarden cap altra instrucció."
             }
           ]
         },
         "description": {
-          "en": "<p class=\"card-key\">Now you can say, for any row of a timeline, when it starts and who it waits for: you did it for <span class=\"prog\">V1</span> without seeing its timeline.</p><p class=\"card-point\"><b>Data dependence</b>: an instruction starts after the last E of the last instruction it depends on.</p><p class=\"card-point\"><b>Bypass</b>: the result goes from the execution to the instruction that waits for it, without waiting for the W.</p><p class=\"card-point\"><b>Register renaming</b>: each result has its own place; reusing a name is not a dependence.</p><p class=\"card-point\"><b>Out of order inside, in order outside</b>: E follows the graph of the dependences; D and R follow the program, and the dashes (-) delay nobody.</p>",
-          "es": "<p class=\"card-key\">Ahora puedes decir, para cualquier fila de un timeline, cuándo empieza y a quién espera: lo has hecho para <span class=\"prog\">V1</span> sin ver su timeline.</p><p class=\"card-point\"><b>Dependencia de datos</b>: una instrucción empieza después de la última E de la última instrucción de la que depende.</p><p class=\"card-point\"><b>Bypass</b>: el resultado va de la ejecución a la instrucción que lo espera, sin esperar a la W.</p><p class=\"card-point\"><b>Renombrado de registros</b>: cada resultado tiene su propio lugar; reutilizar un nombre no es una dependencia.</p><p class=\"card-point\"><b>Fuera de orden por dentro, en orden por fuera</b>: E sigue el grafo de las dependencias; D y R siguen el programa, y los guiones (-) no retrasan a nadie.</p>",
-          "ca": "<p class=\"card-key\">Ara pots dir, per a qualsevol fila d'un timeline, quan comença i qui espera: ho has fet per a <span class=\"prog\">V1</span> sense veure'n el timeline.</p><p class=\"card-point\"><b>Dependència de dades</b>: una instrucció comença després de l'última E de l'última instrucció de la qual depèn.</p><p class=\"card-point\"><b>Bypass</b>: el resultat va de l'execució a la instrucció que l'espera, sense esperar la W.</p><p class=\"card-point\"><b>Reanomenament de registres</b>: cada resultat té el seu propi lloc; reutilitzar un nom no és una dependència.</p><p class=\"card-point\"><b>Fora d'ordre per dins, en ordre per fora</b>: E segueix el graf de les dependències; D i R segueixen el programa, i els guions (-) no retarden ningú.</p>"
+          "en": "<p class=\"card-key\">Now you can say, for any row of a timeline, when it starts and who it waits for: you did it for <span class=\"prog\">V1</span> without seeing its timeline.</p><p class=\"card-point\"><b>Data dependence</b>: an instruction starts after the last E cell of the last instruction it depends on.</p><p class=\"card-point\"><b>Bypass</b>: the result goes from the execution to the instruction that waits for it, without waiting for the W.</p><p class=\"card-point\"><b>Register renaming</b>: each result has its own place; reusing a name is not a dependence.</p><p class=\"card-point\"><b>Out of order inside, in order outside</b>: E follows the graph of the dependences; D and R follow the program, and the waits with a dash (-) delay nobody.</p>",
+          "es": "<p class=\"card-key\">Ahora puedes decir, para cualquier fila de un timeline, cuándo empieza y a quién espera: lo has hecho para <span class=\"prog\">V1</span> sin ver su timeline.</p><p class=\"card-point\"><b>Dependencia de datos</b>: una instrucción empieza después de la última celda E de la última instrucción de la que depende.</p><p class=\"card-point\"><b>Bypass</b>: el resultado va de la ejecución a la instrucción que lo espera, sin esperar a la W.</p><p class=\"card-point\"><b>Renombrado de registros</b>: cada resultado tiene su propio lugar; reutilizar un nombre no es una dependencia.</p><p class=\"card-point\"><b>Fuera de orden por dentro, en orden por fuera</b>: E sigue el grafo de las dependencias; D y R siguen el programa, y las esperas con un guion (-) no retrasan a nadie.</p>",
+          "ca": "<p class=\"card-key\">Ara pots dir, per a qualsevol fila d'un timeline, quan comença i qui espera: ho has fet per a <span class=\"prog\">V1</span> sense veure'n el timeline.</p><p class=\"card-point\"><b>Dependència de dades</b>: una instrucció comença després de l'última cel·la E de l'última instrucció de la qual depèn.</p><p class=\"card-point\"><b>Bypass</b>: el resultat va de l'execució a la instrucció que l'espera, sense esperar la W.</p><p class=\"card-point\"><b>Reanomenament de registres</b>: cada resultat té el seu propi lloc; reutilitzar un nom no és una dependència.</p><p class=\"card-point\"><b>Fora d'ordre per dins, en ordre per fora</b>: E segueix el graf de les dependències; D i R segueixen el programa, i les esperes amb un guió (-) no retarden ningú.</p>"
         },
         "actions": [
           "sidePanel:hide",
@@ -3622,9 +3622,9 @@
           "ca": "Una iteració, i el bucle"
         },
         "questionText": {
-          "en": "<p><b>(a)</b> How long does iteration 0 take, from its first <b class=\"stage\">E</b> to the last <b class=\"stage\">E</b> of [0,5]?</p><p><b>(b)</b> How many cycles does iteration 1 add: how much later than iteration 0 does it end?</p>",
-          "es": "<p><b>(a)</b> ¿Cuánto dura la iteración 0, desde su primera <b class=\"stage\">E</b> hasta la última <b class=\"stage\">E</b> de [0,5]?</p><p><b>(b)</b> ¿Cuántos ciclos añade la iteración 1: cuánto más tarde que la iteración 0 acaba?</p>",
-          "ca": "<p><b>(a)</b> Quant dura la iteració 0, des de la seva primera <b class=\"stage\">E</b> fins a l'última <b class=\"stage\">E</b> de [0,5]?</p><p><b>(b)</b> Quants cicles afegeix la iteració 1: quant més tard que la iteració 0 acaba?</p>"
+          "en": "<p><b>(a)</b> How long does iteration 0 take, from its first <b class=\"stage\">E</b> cell to the last <b class=\"stage\">E</b> cell of [0,5]?</p><p><b>(b)</b> How many cycles does iteration 1 add: how much later than iteration 0 does it end?</p>",
+          "es": "<p><b>(a)</b> ¿Cuánto dura la iteración 0, desde su primera celda <b class=\"stage\">E</b> hasta la última celda <b class=\"stage\">E</b> de [0,5]?</p><p><b>(b)</b> ¿Cuántos ciclos añade la iteración 1: cuánto más tarde que la iteración 0 acaba?</p>",
+          "ca": "<p><b>(a)</b> Quant dura la iteració 0, des de la seva primera cel·la <b class=\"stage\">E</b> fins a l'última cel·la <b class=\"stage\">E</b> de [0,5]?</p><p><b>(b)</b> Quants cicles afegeix la iteració 1: quant més tard que la iteració 0 acaba?</p>"
         },
         "answerMode": "numbers",
         "answers": [],
@@ -3648,9 +3648,9 @@
               "ca": "Sí: del cicle 2 al cicle 9 (la línia blava): una càrrega (4) i dues sumes (2 + 2)."
             },
             "wrong": {
-              "en": "The loads start in cycle 2. In which cycle is the last E of [0,5]? Count both ends.",
-              "es": "Las cargas empiezan en el ciclo 2. ¿En qué ciclo está la última E de [0,5]? Cuenta los dos extremos.",
-              "ca": "Les càrregues comencen al cicle 2. En quin cicle hi ha l'última E de [0,5]? Compta tots dos extrems."
+              "en": "The loads start in cycle 2. In which cycle is the last E cell of [0,5]? Count both ends.",
+              "es": "Las cargas empiezan en el ciclo 2. ¿En qué ciclo está la última celda E de [0,5]? Cuenta los dos extremos.",
+              "ca": "Les càrregues comencen al cicle 2. En quin cicle hi ha l'última cel·la E de [0,5]? Compta tots dos extrems."
             }
           },
           {
@@ -3672,9 +3672,9 @@
               "ca": "Sí: la iteració 1 s'executa durant 11 cicles (la línia verda), però 7 d'ells són els mateixos que els de la iteració 0 (en taronja): només n'afegeix <b>4</b> (la línia vermella), els 4 cicles mesurats a la part 1. El temps del bucle és la <b>distància</b> entre iteracions, no la durada d'una."
             },
             "wrong": {
-              "en": "Iteration 1 ends with the last E of [1,5]. Compare it with that of [0,5].",
-              "es": "La iteración 1 acaba con la última E de [1,5]. Compárala con la de [0,5].",
-              "ca": "La iteració 1 acaba amb l'última E de [1,5]. Compara-la amb la de [0,5]."
+              "en": "Iteration 1 ends with the last E cell of [1,5]. Compare it with that of [0,5].",
+              "es": "La iteración 1 acaba con la última celda E de [1,5]. Compárala con la de [0,5].",
+              "ca": "La iteració 1 acaba amb l'última cel·la E de [1,5]. Compara-la amb la de [0,5]."
             }
           }
         ],
@@ -3686,9 +3686,9 @@
           },
           "show": {
             "text": {
-              "en": "<p>The last E of [0,5] and of [1,5] are in cycles 9 and 13.</p>",
-              "es": "<p>La última E de [0,5] y la de [1,5] están en los ciclos 9 y 13.</p>",
-              "ca": "<p>L'última E de [0,5] i la de [1,5] són als cicles 9 i 13.</p>"
+              "en": "<p>The last E cell of [0,5] and of [1,5] are in cycles 9 and 13.</p>",
+              "es": "<p>La última celda E de [0,5] y la de [1,5] están en los ciclos 9 y 13.</p>",
+              "ca": "<p>L'última cel·la E de [0,5] i la de [1,5] són als cicles 9 i 13.</p>"
             },
             "selector": "#canvas-container"
           }
@@ -3749,9 +3749,9 @@
             },
             "isCorrect": false,
             "explanation": {
-              "en": "Measure it: from the first E of its loads to the last E of [0,5].",
-              "es": "Mídela: de la primera E de sus cargas a la última E de [0,5].",
-              "ca": "Mesura-la: de la primera E de les seves càrregues a l'última E de [0,5]."
+              "en": "Measure it: from the first E cell of its loads to the last E cell of [0,5].",
+              "es": "Mídela: de la primera celda E de sus cargas a la última celda E de [0,5].",
+              "ca": "Mesura-la: de la primera cel·la E de les seves càrregues a l'última cel·la E de [0,5]."
             }
           },
           {
@@ -3789,9 +3789,9 @@
           },
           "show": {
             "text": {
-              "en": "<p>The last E of [0,5] and of [1,5] are in cycles 9 and 11.</p>",
-              "es": "<p>La última E de [0,5] y la de [1,5] están en los ciclos 9 y 11.</p>",
-              "ca": "<p>L'última E de [0,5] i la de [1,5] són als cicles 9 i 11.</p>"
+              "en": "<p>The last E cell of [0,5] and of [1,5] are in cycles 9 and 11.</p>",
+              "es": "<p>La última celda E de [0,5] y la de [1,5] están en los ciclos 9 y 11.</p>",
+              "ca": "<p>L'última cel·la E de [0,5] i la de [1,5] són als cicles 9 i 11.</p>"
             },
             "selector": "#canvas-container"
           }
@@ -3840,9 +3840,9 @@
             },
             "isCorrect": true,
             "explanation": {
-              "en": "Yes: an unbroken chain of additions to <i>sum</i>, two in each iteration, that crosses from one iteration to the next. Their <b class=\"stage\">E</b> are in red in the timeline.",
-              "es": "Sí: una cadena ininterrumpida de sumas a <i>sum</i>, dos en cada iteración, que pasa de una iteración a la siguiente. Sus <b class=\"stage\">E</b> están en rojo en el timeline.",
-              "ca": "Sí: una cadena ininterrompuda de sumes a <i>sum</i>, dues a cada iteració, que passa d'una iteració a la següent. Les seves <b class=\"stage\">E</b> són en vermell al timeline."
+              "en": "Yes: an unbroken chain of additions to <i>sum</i>, two in each iteration, that crosses from one iteration to the next. Their <b class=\"stage\">E</b> cells are in red in the timeline.",
+              "es": "Sí: una cadena ininterrumpida de sumas a <i>sum</i>, dos en cada iteración, que pasa de una iteración a la siguiente. Sus celdas <b class=\"stage\">E</b> están en rojo en el timeline.",
+              "ca": "Sí: una cadena ininterrompuda de sumes a <i>sum</i>, dues a cada iteració, que passa d'una iteració a la següent. Les seves cel·les <b class=\"stage\">E</b> són en vermell al timeline."
             }
           },
           {
@@ -3887,9 +3887,9 @@
         ],
         "help": {
           "hint": {
-            "en": "The blue arrows of the first E show the two data of an addition. Look for the one that finishes just in the cycle before.",
-            "es": "Las flechas azules de la primera E muestran los dos datos de una suma. Busca el que acaba justo en el ciclo anterior.",
-            "ca": "Les fletxes blaves de la primera E mostren les dues dades d'una suma. Busca la que acaba just al cicle anterior."
+            "en": "The blue arrows of the first E cell show the two inputs of an addition. Look for the one that finishes just in the cycle before.",
+            "es": "Las flechas azules de la primera celda E muestran las dos entradas de una suma. Busca la que acaba justo en el ciclo anterior.",
+            "ca": "Les fletxes blaves de la primera cel·la E mostren les dues entrades d'una suma. Busca la que acaba just al cicle anterior."
           },
           "show": {
             "text": {
@@ -3934,9 +3934,9 @@
           "ca": "Cap enrere, amb el teclat"
         },
         "questionText": {
-          "en": "<p>Click the last <b class=\"stage\">E</b> of <b>[2,5]</b>, the last <i>sum = sum + tmp</i>, to pin it. Then press <b>Shift+Enter</b> again and again: the cursor goes back cell by cell and, from the first <b class=\"stage\">E</b>, to the <b class=\"stage\">W</b> of the instruction that gave the last data, until the beginning.</p><p><b>How many additions <i>sum = sum + tmp</i> are on the way, [2,5] included? And how many other instructions?</b></p>",
-          "es": "<p>Haz clic en la última <b class=\"stage\">E</b> de <b>[2,5]</b>, la última <i>sum = sum + tmp</i>, para fijarla. Después pulsa <b>Mayús+Intro</b> una y otra vez: el cursor retrocede celda a celda y, desde la primera <b class=\"stage\">E</b>, va a la <b class=\"stage\">W</b> de la instrucción que dio el último dato, hasta el principio.</p><p><b>¿Cuántas sumas <i>sum = sum + tmp</i> hay en el camino, [2,5] incluida? ¿Y cuántas instrucciones de otro tipo?</b></p>",
-          "ca": "<p>Fes clic a l'última <b class=\"stage\">E</b> de <b>[2,5]</b>, l'última <i>sum = sum + tmp</i>, per fixar-la. Després prem <b>Maj+Retorn</b> un cop i un altre: el cursor retrocedeix cel·la a cel·la i, des de la primera <b class=\"stage\">E</b>, va a la <b class=\"stage\">W</b> de la instrucció que va donar l'última dada, fins al principi.</p><p><b>Quantes sumes <i>sum = sum + tmp</i> hi ha al camí, [2,5] inclosa? I quantes instruccions d'un altre tipus?</b></p>"
+          "en": "<p>Click the last <b class=\"stage\">E</b> cell of <b>[2,5]</b>, the last <i>sum = sum + tmp</i>, to pin it. Then press <b>Shift+Enter</b> again and again: the cursor goes back cell by cell and, from the first <b class=\"stage\">E</b> cell, to the <b class=\"stage\">W</b> cell of the instruction that gave the last input, until the beginning.</p><p><b>How many additions <i>sum = sum + tmp</i> are on the way, [2,5] included? And how many other instructions?</b></p>",
+          "es": "<p>Haz clic en la última celda <b class=\"stage\">E</b> de <b>[2,5]</b>, la última <i>sum = sum + tmp</i>, para fijarla. Después pulsa <b>Mayús+Intro</b> una y otra vez: el cursor retrocede celda a celda y, desde la primera celda <b class=\"stage\">E</b>, va a la celda <b class=\"stage\">W</b> de la instrucción que dio la última entrada, hasta el principio.</p><p><b>¿Cuántas sumas <i>sum = sum + tmp</i> hay en el camino, [2,5] incluida? ¿Y cuántas instrucciones de otro tipo?</b></p>",
+          "ca": "<p>Fes clic a l'última cel·la <b class=\"stage\">E</b> de <b>[2,5]</b>, l'última <i>sum = sum + tmp</i>, per fixar-la. Després prem <b>Maj+Retorn</b> un cop i un altre: el cursor retrocedeix cel·la a cel·la i, des de la primera cel·la <b class=\"stage\">E</b>, va a la cel·la <b class=\"stage\">W</b> de la instrucció que va donar l'última entrada, fins al principi.</p><p><b>Quantes sumes <i>sum = sum + tmp</i> hi ha al camí, [2,5] inclosa? I quantes instruccions d'un altre tipus?</b></p>"
         },
         "answerMode": "numbers",
         "answers": [],
@@ -4014,9 +4014,9 @@
           "ca": "Un altre camí enrere"
         },
         "questionText": {
-          "en": "<p>Now do the same from the last <b class=\"stage\">E</b> of <b>[2,4]</b> <i>tmp = W[i]</i>, the last load of the timeline.</p><p><b>Which instruction appears most times on this way?</b></p>",
-          "es": "<p>Ahora haz lo mismo desde la última <b class=\"stage\">E</b> de <b>[2,4]</b> <i>tmp = W[i]</i>, la última carga del timeline.</p><p><b>¿Qué instrucción aparece más veces en este camino?</b></p>",
-          "ca": "<p>Ara fes el mateix des de l'última <b class=\"stage\">E</b> de <b>[2,4]</b> <i>tmp = W[i]</i>, l'última càrrega del timeline.</p><p><b>Quina instrucció apareix més vegades en aquest camí?</b></p>"
+          "en": "<p>Now do the same from the last <b class=\"stage\">E</b> cell of <b>[2,4]</b> <i>tmp = W[i]</i>, the last load of the timeline.</p><p><b>Which instruction appears most times on this way?</b></p>",
+          "es": "<p>Ahora haz lo mismo desde la última celda <b class=\"stage\">E</b> de <b>[2,4]</b> <i>tmp = W[i]</i>, la última carga del timeline.</p><p><b>¿Qué instrucción aparece más veces en este camino?</b></p>",
+          "ca": "<p>Ara fes el mateix des de l'última cel·la <b class=\"stage\">E</b> de <b>[2,4]</b> <i>tmp = W[i]</i>, l'última càrrega del timeline.</p><p><b>Quina instrucció apareix més vegades en aquest camí?</b></p>"
         },
         "answerMode": "single",
         "answers": [

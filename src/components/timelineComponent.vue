@@ -83,6 +83,12 @@
     try { localStorage.setItem(DETAILS_KEY, String(v)) } catch { /* ignore */ }
     nextTick(() => window.dispatchEvent(new Event('resize')))      // the timeline changes its width
   })
+  // In a lesson the panel of details starts folded in each card (the timeline gets its width), and it
+  // opens only when the card asks for it (timeline:details=on), when the student opens it (»), or when
+  // a cell is pinned (its explanation is there); the choice of the user outside lessons is kept
+  const lessonDetails = ref(false)
+  const detailsShown = computed(() => simState.lesson ? lessonDetails.value : detailsOpen.value)
+  watch(lessonDetails, () => nextTick(() => window.dispatchEvent(new Event('resize'))))
 
   // Sizes of the cells (px): 14 × 20 at the base size of the text (16 px), scaled with the text of
   // the page (A−/A+). The first column shows the number of the instruction and, with Text, its text.
@@ -124,7 +130,9 @@
     const fill = fillScale(h)
     if (fill) return Math.max(0.5, fill)      // (the lesson sets the size: without − / Fit / +, and the zoom of the user waits)
     const fit = h > 0 ? Math.max(0.65, Math.min(k, (h * (1 - RES_FRACTION)) / ((MIN_INSTR_ROWS + 1) * baseCellH))) : k
-    return Math.min(1.8, Math.max(0.5, fit * ZOOM_STEP ** (lessonFill.value ? 0 : Number(timelineOptions.zoom) || 0)))
+    // ("timeline:scale=1.2" of a card: its cells, 20 % larger than in Fit)
+    const scale = simState.lesson ? Number(simState.timelineLesson?.scale) || 1 : 1
+    return Math.min(1.8, Math.max(0.5, fit * scale * ZOOM_STEP ** (lessonFill.value ? 0 : Number(timelineOptions.zoom) || 0)))
   }
   // "timeline:fill=on" of a lesson, with few cycles: the cells are as large as the width allows, and
   // the rows take at most 46 % of the height (its card goes under them, or over the empty part)
@@ -145,7 +153,7 @@
     return Math.max(0.65, Math.min(2, wide, (h * 0.46) / (rows * 20)))
   }
   // each card of a lesson starts with the timeline in Fit (− / + change it inside the card)
-  watch(() => simState.timelineCardNonce, () => { timelineOptions.zoom = 0 })
+  watch(() => simState.timelineCardNonce, () => { timelineOptions.zoom = 0; lessonDetails.value = false }, { flush: 'sync' })
   function zoomBy(step) {
     timelineOptions.zoom = step === 0 ? 0 : Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, (Number(timelineOptions.zoom) || 0) + step))
   }
@@ -3111,8 +3119,10 @@
     }
     const cells = (keep) => interactiveCells.filter(c => !c.cellType && keep(c)).map(onScreen).filter(Boolean)
     if (ports) {                           // the rows of the resources, with the numbers of the cycles
+      // (as wide as the cycles drawn, also beyond the last letter of the rows seen)
       const r = unionRect(cells(() => true))
-      return r ? [{ x: canvas.left, y: canvas.top, w: r.x + r.w - canvas.left, h: view.topH }] : []
+      const end = Math.min(view.w, screenX(view.leftW + totalCycles * cellW))
+      return r ? [{ x: canvas.left, y: canvas.top, w: Math.max(r.x + r.w - canvas.left, end), h: view.topH }] : []
     }
     if (cell) return cells(c => c.rowIdx === cell[0] && c.colIdx === cell[1]).slice(0, 1)     // one cell: [row, cycle]
     if (span) return [unionRect(cells(c => c.rowIdx === span[0] && c.colIdx >= span[1] && c.colIdx <= span[2]))].filter(Boolean)   // [row, from, to]
@@ -3597,7 +3607,7 @@
         (kind === 'store' ? ' ' + t('In RVCAT a STORE waits for its address and its data before it executes. A real processor handles them separately (STA and STD): it computes the address as soon as its operands are ready, and the data can arrive later.') : '')
       case '*': return d?.reason === 'issue-bandwidth'
         ? t('Its operands are ready, but the issue width is full in this cycle.')
-        : t('Its operands are ready, but every port that can execute it is busy in this cycle: the older instructions have priority (in orange, the ones that use those ports).')
+        : t('Its operands are ready, but every port that can execute it is busy in this cycle with other instructions (in orange, the ones that use those ports); the port scheduling decides which one starts.')
       case '!': case '2': case ':': case '@': return memoryWaitExplain(cell, kind)
       default: return formatProcessingTooltip(cell)
     }
@@ -3748,7 +3758,7 @@
       keepSelectionInView = true
     }
   }
-  function pinCell(cell) {
+  function pinCell(cell, open = true) {
     logRecord('timeline-pin', { kind: cell.cellType ?? 'instruction', ...(cell.char ? { char: cell.char } : {}) })
     selectedCell.value = cell
     focusedCell = cell
@@ -3760,6 +3770,7 @@
     showRelatedRows(cell)
     showBlockWaitRows(cell)
     focusCell(cell)
+    if (simState.lesson && open) lessonDetails.value = true      // (in a lesson, the explanation of the pinned cell is shown)
     pinned.value = { cell, ...buildDetails(cell) }
     drawSelectedCell()
     scheduleFollow(true)
@@ -3787,16 +3798,18 @@
     if (!old) return
     const cell = interactiveCells.find(c => c.rowIdx === old.rowIdx && c.colIdx === old.colIdx &&
                                             c.cellType === old.cellType && (c.resourceIndex ?? null) === (old.resourceIndex ?? null))
-    if (cell) pinCell(cell)
+    if (cell) pinCell(cell, false)      // (the panel of details as it was)
     else releasePin()
   }
   // The panel of details is open until the user folds it (the pinned cell stays pinned); then it
   // stays folded, also in later sessions, until the user opens it again (»)
   function openDetails() {
-    detailsOpen.value = true
+    if (simState.lesson) lessonDetails.value = true
+    else detailsOpen.value = true
   }
   function foldDetails() {
-    detailsOpen.value = false
+    if (simState.lesson) lessonDetails.value = false
+    else detailsOpen.value = false
   }
   // A cell of the rows of the resources: the arrows move inside these rows (the border with the
   // rows of the instructions is not crossed). ← from the first cycle: its label (if it is not a
@@ -4516,7 +4529,7 @@
                 :title="t('The whole timeline: click or drag to move the window. Wheel: one row; Page Up / Page Down: one iteration')"
                 @mousedown.stop="onMinimapDown" @mousemove.stop="onMinimapMove"></canvas>
       </div>
-      <button v-if="!detailsOpen && !bare && simState.timelineView === 'detailed'" class="details-strip" id="timeline-details-open" @click="openDetails"
+      <button v-if="!detailsShown && !bare && simState.timelineView === 'detailed'" class="details-strip" id="timeline-details-open" @click="openDetails"
               :title="t('Open the panel of details')">» <span>{{ t('Details') }}</span></button>
       <!-- (the compact view has no panel of details: it keeps its state for the detailed view) -->
       <!-- Step by step: the state in the cycle of the cursor (also in a lesson that shows only the timeline) -->
@@ -4543,7 +4556,7 @@
         </div>
         <p v-if="!simState.lesson" class="details-hint state-keys">{{ t('Enter: one cycle. Page Down: one instruction. With Shift, or Page Up: back.') }}</p>
       </aside>
-      <aside v-else-if="detailsOpen && !bare && simState.timelineView === 'detailed'" class="timeline-details" id="timeline-details">
+      <aside v-else-if="detailsShown && !bare && simState.timelineView === 'detailed'" class="timeline-details" id="timeline-details">
         <div class="details-head">
           <b>{{ t('Details') }}</b>
           <button class="details-close" @click="foldDetails" :title="t('Fold the panel of details')">«</button>

@@ -739,6 +739,55 @@
         "ca": "<p>Les entrades a les unitats funcionals: a cada cicle, cada port pot començar una instrucció dels tipus que admet. El seu nombre i els seus tipus limiten quantes instruccions de cada classe s'executen per cicle.</p>"
       }
     },
+    "portconflict": {
+      "term": {
+        "en": "Port conflict",
+        "es": "Conflicto de puerto (port conflict)",
+        "ca": "Conflicte de port (port conflict)"
+      },
+      "forms": {
+        "en": [
+          "port conflicts",
+          "port conflict"
+        ],
+        "es": [
+          "conflictos de puerto",
+          "conflicto de puerto"
+        ],
+        "ca": [
+          "conflictes de port",
+          "conflicte de port"
+        ]
+      },
+      "def": {
+        "en": "<p>An instruction has its inputs ready, but it cannot start: every execution port that can execute it starts another instruction in that cycle. In the timeline, its cell is drawn with an asterisk (*). Which instruction starts first is decided by the port scheduling.</p>",
+        "es": "<p>Una instrucción tiene sus entradas listas, pero no puede empezar: todos los puertos de ejecución que la pueden ejecutar empiezan otra instrucción en ese ciclo. En el timeline, su celda se representa con un asterisco (*). Qué instrucción empieza primero lo decide la asignación de puertos.</p>",
+        "ca": "<p>Una instrucció té les entrades a punt, però no pot començar: tots els ports d'execució que la poden executar comencen una altra instrucció en aquest cicle. Al timeline, la seva cel·la es representa amb un asterisc (*). Quina instrucció comença primer ho decideix l'assignació de ports.</p>"
+      }
+    },
+    "portsched": {
+      "term": {
+        "en": "Port scheduling",
+        "es": "Asignación de puertos (port scheduling)",
+        "ca": "Assignació de ports (port scheduling)"
+      },
+      "forms": {
+        "en": [
+          "port scheduling"
+        ],
+        "es": [
+          "asignación de puertos"
+        ],
+        "ca": [
+          "assignació de ports"
+        ]
+      },
+      "def": {
+        "en": "<p>How the processor chooses, in each cycle, which ready instructions start and in which port. RVCAT has two strategies, an option of the simulation: <b>greedy</b>, in program order, each ready instruction takes the first free port that accepts it; <b>optimal</b> (the default), the assignment that starts the most instructions in that cycle and, among those that start as many, the one that prefers the oldest. Neither looks at the next cycles. When several instructions can only use the same port, the oldest one starts in both.</p>",
+        "es": "<p>Cómo elige el procesador, en cada ciclo, qué instrucciones listas empiezan y en qué puerto. RVCAT tiene dos estrategias, una opción de la simulación: <b>greedy</b>, en el orden del programa, cada instrucción lista toma el primer puerto libre que la admite; <b>optimal</b> (la de defecto), la asignación que empieza más instrucciones en ese ciclo y, entre las que empiezan las mismas, la que prefiere las más antiguas. Ninguna mira los ciclos siguientes. Si varias instrucciones solo pueden usar el mismo puerto, en las dos empieza la más antigua.</p>",
+        "ca": "<p>Com tria el processador, a cada cicle, quines instruccions a punt comencen i a quin port. RVCAT té dues estratègies, una opció de la simulació: <b>greedy</b>, en l'ordre del programa, cada instrucció a punt pren el primer port lliure que l'admet; <b>optimal</b> (la per defecte), l'assignació que comença més instruccions en aquest cicle i, entre les que en comencen les mateixes, la que prefereix les més antigues. Cap no mira els cicles següents. Si diverses instruccions només poden fer servir el mateix port, en totes dues comença la més antiga.</p>"
+      }
+    },
     "critical": {
       "term": {
         "en": "Critical path (of execution)",
