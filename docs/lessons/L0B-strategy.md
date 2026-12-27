@@ -28,10 +28,16 @@ P3 FLOAT+INT. The same latencies as in L0A.
 
 SCALE is the new loop: `Y[i] = a * X[i]`, 6 instructions (load, multiplication, store, 3 of control).
 
-## Part 1. A prediction that fails (5 min)
+## Part 1. A prediction that fails: what can each resource do? (12–15 min)
 
 Objective: the student can tell, in the timeline, an instruction that waits for data from one that waits
-for a free port.
+for a free port, and can say how many instructions of each type the processor can start per cycle.
+
+Order (2026-12-27, the old parts 1 and 2 merged): `recap`, `predict-real`, `q-star`, `q-port`,
+`q-capacity`, `q-who`, `recap-1`. `q-port` follows `q-star` (one load per cycle, and yet four in E);
+`q-capacity` generalizes P1 to every type; `q-who` closes the part, now that P3 is known to be the only
+port for floats. `q-pipe` opens part 2. `recap-1` has three ideas: the minimum; the two waits and the port
+conflict; the pipelined port, with the limits read in the configuration as a tail.
 
 ### 1.1 The same programs on a real processor (`recap`, `predict-real`)
 - **Before**: the times of L0A: 4, 2, 4 and 1. Wrong idea: the chain always decides.
@@ -51,11 +57,7 @@ for a free port.
 - **Terms** (as in Lesson 1): the longest chain of dependences gives only a minimum; the critical path of the
   execution (the timeline) also goes through waits for a port. The recaps (`recap-1`, `summary`) keep them apart.
 
-## Part 2. What each resource can do (5–8 min)
-
-Objective: the student can say how many instructions of each type the processor can start per cycle.
-
-### 2.1 One port, four loads at the same time (`q-port`, `q-pipe`)
+### 1.3 One port, four loads at the same time (`q-port`; `q-pipe` is now the first card of part 2)
 - **Before**: a load takes 4 cycles; there is only one port for loads (1.2). Wrong idea: then 4 loads
   take 16 cycles.
 - **To learn**: a pipelined port starts one instruction per cycle, although each one takes 4. Its
@@ -63,21 +65,22 @@ Objective: the student can say how many instructions of each type the processor 
 - **How**: finds in the timeline that the four loads are in execution at the same time in P1, and explains it.
 - **Awareness**: a case that is not on the screen: 100 loads, the first one in cycle 1, end in cycle 103, not 400.
 
-### 2.2 The width is also a resource (`q-capacity`)
-- **Before**: the capacity of a port (2.1).
+### 1.4 The width is also a resource (`q-capacity`)
+- **Before**: the capacity of a port (1.3).
 - **To learn**: the processor dispatches, and retires, at most 4 instructions per cycle.
 - **How**: two stops point at the ports and at dispatch and retire in the diagram of the processor, shown
   for the first time.
 - **Awareness**: closes the part by writing the capacities: loads and stores, 1; FLOAT, 1; any
   instruction, 4.
 
-## Part 3. Count instead of simulating (8–10 min)
+## Part 2. Count instead of simulating (12–14 min)
 
 Objective: given the program and the capacities, the student can compute by hand the minimum time that
-each resource imposes.
+each resource imposes. It opens with `q-pipe` (100 loads end in cycle 103, not 400): N independent
+instructions in one port take about N cycles, the base of counting. Parts 4 and 5 below are now 3 and 4.
 
 ### 3.1 Uses divided by capacity (`q-count`)
-- **Before**: the capacities (2.2).
+- **Before**: the capacities (1.4).
 - **To learn**: a resource that must serve 4 instructions and serves 1 per cycle needs 4 cycles per
   iteration, however well they are ordered.
 - **How**: counts the instructions of V3 of each type and divides: loads 4/1, FLOAT 4/1, all 11/4.

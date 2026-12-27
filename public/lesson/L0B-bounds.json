@@ -6,9 +6,9 @@
     "ca": "Lliçó 2. I si no hi ha lloc per a totes?"
   },
   "description": {
-    "en": "<p>What limits a loop on a processor with few resources, and what is worth improving? The <b>execution ports</b>, the widths of the processor, and a method of <b>static analysis</b> that predicts the time without simulating.</p><p>Five short parts, about 70 minutes in all. Do Lesson 1 first.</p>",
-    "es": "<p>¿Qué limita un bucle en un procesador con pocos recursos, y qué vale la pena mejorar? Los <b>puertos de ejecución</b>, los anchos del procesador, y un método de <b>análisis estático</b> que predice el tiempo sin simular.</p><p>Cinco partes cortas, unos 70 minutos en total. Haz antes la Lección 1.</p>",
-    "ca": "<p>Què limita un bucle en un processador amb pocs recursos, i què val la pena millorar? Els <b>ports d'execució</b>, les amplades del processador, i un mètode d'<b>anàlisi estàtica</b> que prediu el temps sense simular.</p><p>Cinc parts curtes, uns 70 minuts en total. Fes abans la Lliçó 1.</p>"
+    "en": "<p>What limits a loop on a processor with few resources, and what is worth improving? The <b>execution ports</b>, the widths of the processor, and a method of <b>static analysis</b> that predicts the time without simulating.</p><p>Four short parts, about 70 minutes in all. Do Lesson 1 first.</p>",
+    "es": "<p>¿Qué limita un bucle en un procesador con pocos recursos, y qué vale la pena mejorar? Los <b>puertos de ejecución</b>, los anchos del procesador, y un método de <b>análisis estático</b> que predice el tiempo sin simular.</p><p>Cuatro partes cortas, unos 70 minutos en total. Haz antes la Lección 1.</p>",
+    "ca": "<p>Què limita un bucle en un processador amb pocs recursos, i què val la pena millorar? Els <b>ports d'execució</b>, les amplades del processador, i un mètode d'<b>anàlisi estàtica</b> que prediu el temps sense simular.</p><p>Quatre parts curtes, uns 70 minuts en total. Fes abans la Lliçó 1.</p>"
   },
   "version": 1,
   "programs": [
@@ -1004,23 +1004,13 @@
           "parts": [
             {
               "label": {
-                "en": "A prediction that fails",
-                "es": "Una predicción que falla",
-                "ca": "Una predicció que falla"
+                "en": "A prediction that fails: what can each resource do?",
+                "es": "Una predicción que falla: ¿qué puede hacer cada recurso?",
+                "ca": "Una predicció que falla: què pot fer cada recurs?"
               },
-              "minutes": "8–10",
+              "minutes": "12–15",
               "first": "recap",
               "last": "recap-1"
-            },
-            {
-              "label": {
-                "en": "What can each resource do?",
-                "es": "¿Qué puede hacer cada recurso?",
-                "ca": "Què pot fer cada recurs?"
-              },
-              "minutes": "8–10",
-              "first": "q-port",
-              "last": "recap-2"
             },
             {
               "label": {
@@ -1028,8 +1018,8 @@
                 "es": "Contar en vez de simular",
                 "ca": "Comptar en lloc de simular"
               },
-              "minutes": "10–12",
-              "first": "q-count",
+              "minutes": "12–14",
+              "first": "q-pipe",
               "last": "recap-3"
             },
             {
@@ -1066,9 +1056,9 @@
           "ca": "Lliçó 2. I si no hi ha lloc per a totes?"
         },
         "description": {
-          "en": "<p>In Lesson 1 you predicted the time of a loop from its dependences, on a processor with <b>resources to spare</b>. Real processors have limited resources. This lesson gives a method to predict, <b>without simulating</b>, how long a loop takes, what limits it and what is worth improving.</p><p>Do the <b>five parts</b> in order: at the end of each one you come back here.</p>",
-          "es": "<p>En la Lección 1 predijiste el tiempo de un bucle por sus dependencias, en un procesador con <b>recursos de sobra</b>. Los procesadores reales tienen recursos limitados. Esta lección da un método para predecir, <b>sin simular</b>, cuánto tarda un bucle, qué lo limita y qué vale la pena mejorar.</p><p>Haz las <b>cinco partes</b> en orden: al final de cada una vuelves aquí.</p>",
-          "ca": "<p>A la Lliçó 1 vas predir el temps d'un bucle per les seves dependències, en un processador amb <b>recursos de sobres</b>. Els processadors reals tenen recursos limitats. Aquesta lliçó dona un mètode per predir, <b>sense simular</b>, quant triga un bucle, què el limita i què val la pena millorar.</p><p>Fes les <b>cinc parts</b> en ordre: al final de cadascuna tornes aquí.</p>"
+          "en": "<p>In Lesson 1 you predicted the time of a loop from its dependences, on a processor with <b>resources to spare</b>. Real processors have limited resources. This lesson gives a method to predict, <b>without simulating</b>, how long a loop takes, what limits it and what is worth improving.</p><p>Do the <b>four parts</b> in order: at the end of each one you come back here.</p>",
+          "es": "<p>En la Lección 1 predijiste el tiempo de un bucle por sus dependencias, en un procesador con <b>recursos de sobra</b>. Los procesadores reales tienen recursos limitados. Esta lección da un método para predecir, <b>sin simular</b>, cuánto tarda un bucle, qué lo limita y qué vale la pena mejorar.</p><p>Haz las <b>cuatro partes</b> en orden: al final de cada una vuelves aquí.</p>",
+          "ca": "<p>A la Lliçó 1 vas predir el temps d'un bucle per les seves dependències, en un processador amb <b>recursos de sobres</b>. Els processadors reals tenen recursos limitats. Aquesta lliçó dona un mètode per predir, <b>sense simular</b>, quant triga un bucle, què el limita i què val la pena millorar.</p><p>Fes les <b>quatre parts</b> en ordre: al final de cadascuna tornes aquí.</p>"
         }
       },
       {
@@ -1189,8 +1179,8 @@
         },
         "questionText": {
           "en": "<p>With resources to spare, the 4 loads started at the same time, in cycle 2. Now they start in cycles 2, 3, 4 and 5.</p><p><b>What are they waiting for (meaning of *)?</b></p>",
-          "es": "<p>Con recursos de sobra, las 4 cargas empezaban simultáneamente en el ciclo 2. Ahora, empiezan en los ciclos 2, 3, 4 y 5.</p><p><b>¿A qué esperan (significado de *)?</b></p>",
-          "ca": "<p>Amb recursos de sobres, les 4 càrregues començaven simultàniament al cicle 2. Ara comencen als cicles 2, 3, 4 i 5.</p><p><b>Què esperen (significat de *)?</b></p>"
+          "es": "<p>Con recursos de sobra, las 4 cargas (loads) empezaban simultáneamente en el ciclo 2. Ahora, empiezan en los ciclos 2, 3, 4 y 5.</p><p><b>¿A qué esperan (significado de *)?</b></p>",
+          "ca": "<p>Amb recursos de sobres, les 4 càrregues (loads) començaven simultàniament al cicle 2. Ara comencen als cicles 2, 3, 4 i 5.</p><p><b>Què esperen (significat de *)?</b></p>"
         },
         "answerMode": "single",
         "answers": [
@@ -1203,8 +1193,8 @@
             "isCorrect": true,
             "explanation": {
               "en": "Yes: their inputs are ready, but all of them go through port P1, the only one that executes loads, and it starts one per cycle. Two causes of a wait, each with its symbol in the cell: a dot (·), the inputs; an asterisk (*), a port.",
-              "es": "Sí: sus entradas están listas, pero todas pasan por el puerto P1, el único que ejecuta cargas, y empieza una por ciclo. Dos causas de una espera, cada una con su símbolo en la celda: un punto (·), las entradas; un asterisco (*), un puerto.",
-              "ca": "Sí: les seves entrades estan a punt, però totes passen pel port P1, l'únic que executa càrregues, i en comença una per cicle. Dues causes d'una espera, cadascuna amb el seu símbol a la cel·la: un punt (·), les entrades; un asterisc (*), un port."
+              "es": "Sí: sus entradas están listas, pero todas pasan por el puerto P1, el único que ejecuta cargas (loads), y empieza una por ciclo. Dos causas de una espera, cada una con su símbolo en la celda: un punto (·), las entradas; un asterisco (*), un puerto.",
+              "ca": "Sí: les seves entrades estan a punt, però totes passen pel port P1, l'únic que executa càrregues (loads), i en comença una per cicle. Dues causes d'una espera, cadascuna amb el seu símbol a la cel·la: un punt (·), les entrades; un asterisc (*), un port."
             }
           },
           {
@@ -1216,8 +1206,8 @@
             "isCorrect": false,
             "explanation": {
               "en": "If it did, each load would wait for the last E cell of the one before, and the cell would be drawn with a dot (·). Do the loads use each other's results?",
-              "es": "Si fuera así, cada carga esperaría a la última celda E de la anterior, y la celda se representaría con un punto (·). ¿Usan las cargas los resultados de las otras?",
-              "ca": "Si fos així, cada càrrega esperaria l'última cel·la E de l'anterior, i la cel·la es representaria amb un punt (·). Fan servir les càrregues els resultats de les altres?"
+              "es": "Si fuera así, cada carga (load) esperaría a la última celda E de la anterior, y la celda se representaría con un punto (·). ¿Usan las cargas los resultados de las otras?",
+              "ca": "Si fos així, cada càrrega (load) esperaria l'última cel·la E de l'anterior, i la cel·la es representaria amb un punt (·). Fan servir les càrregues els resultats de les altres?"
             }
           },
           {
@@ -1242,8 +1232,8 @@
             "isCorrect": false,
             "explanation": {
               "en": "That wait is drawn in the cell with a dash (-), after the execution. These loads have not started yet.",
-              "es": "Esa espera se representa en la celda con un guion (-), después de la ejecución. Estas cargas aún no han empezado.",
-              "ca": "Aquesta espera es representa a la cel·la amb un guió (-), després de l'execució. Aquestes càrregues encara no han començat."
+              "es": "Esa espera se representa en la celda con un guion (-), después de la ejecución. Estas cargas (loads) aún no han empezado.",
+              "ca": "Aquesta espera es representa a la cel·la amb un guió (-), després de l'execució. Aquestes càrregues (loads) encara no han començat."
             }
           }
         ],
@@ -1279,7 +1269,7 @@
           "timeline:scale=1.2"
         ],
         "next": [
-          "q-who"
+          "q-port"
         ],
         "guide": {
           "stops": [
@@ -1302,244 +1292,6 @@
         "wTop": 1
       },
       {
-        "id": "q-who",
-        "type": "question",
-        "title": {
-          "en": "Who took its place?",
-          "es": "¿Quién le quitó el sitio?",
-          "ca": "Qui li va prendre el lloc?"
-        },
-        "questionText": {
-          "en": "<p>The addition <b>[1,6] a = a + b</b> has many cells with a dot (·), and then one with an asterisk (<b>*</b>) in cycle 11.</p><p><b>What happened?</b></p>",
-          "es": "<p>La suma <b>[1,6] a = a + b</b> tiene muchas celdas con un punto (·), y después una con un asterisco (<b>*</b>) en el ciclo 11.</p><p><b>¿Qué ha pasado?</b></p>",
-          "ca": "<p>La suma <b>[1,6] a = a + b</b> té moltes cel·les amb un punt (·), i després una amb un asterisc (<b>*</b>) al cicle 11.</p><p><b>Què ha passat?</b></p>"
-        },
-        "answerMode": "single",
-        "answers": [
-          {
-            "text": {
-              "en": "It waited for its inputs; then for the port, taken by [0,8]",
-              "es": "Esperó a sus entradas; luego, al puerto, que ocupó [0,8]",
-              "ca": "Va esperar les seves entrades; després, el port, que va ocupar [0,8]"
-            },
-            "isCorrect": true,
-            "explanation": {
-              "en": "Yes: its last load, [1,3], finished in cycle 10. In cycle 11 port P3 started [0,8] a = a + d, which is older, and [1,6], which can only use P3, had to leave its turn. You can already tell the two causes of any wait.",
-              "es": "Sí: su última carga, [1,3], acabó en el ciclo 10. En el ciclo 11 el puerto P3 empezó [0,8] a = a + d, más antigua, y [1,6], que solo puede usar P3, tuvo que ceder el turno. Ya sabes distinguir las dos causas de cualquier espera.",
-              "ca": "Sí: la seva última càrrega, [1,3], va acabar al cicle 10. Al cicle 11 el port P3 va començar [0,8] a = a + d, més antiga, i [1,6], que només pot fer servir P3, va haver de cedir el torn. Ja saps distingir les dues causes de qualsevol espera."
-            }
-          },
-          {
-            "text": {
-              "en": "In cycle 11 it was still waiting for its load [1,3] b = W[i]",
-              "es": "En el ciclo 11 todavía esperaba a su carga [1,3] b = W[i]",
-              "ca": "Al cicle 11 encara esperava la seva càrrega [1,3] b = W[i]"
-            },
-            "isCorrect": false,
-            "explanation": {
-              "en": "In which cycle is the last E cell of [1,3]?",
-              "es": "¿En qué ciclo está la última celda E de [1,3]?",
-              "ca": "En quin cicle hi ha l'última cel·la E de [1,3]?"
-            }
-          },
-          {
-            "text": {
-              "en": "The dot symbols (·) represent waits for the inputs of the instruction; the * is because the load [1,5] took the port",
-              "es": "Los símbolos de punto (·) representan esperas a las entradas de la instrucción; el * es porque la carga [1,5] le ocupó el puerto",
-              "ca": "Els símbols de punt (·) representen esperes a les entrades de la instrucció; el * és perquè la càrrega [1,5] li va ocupar el port"
-            },
-            "isCorrect": false,
-            "explanation": {
-              "en": "The loads use P1. Which port executes the float additions?",
-              "es": "Las cargas usan P1. ¿Qué puerto ejecuta las sumas de floats?",
-              "ca": "Les càrregues fan servir P1. Quin port executa les sumes de floats?"
-            }
-          },
-          {
-            "text": {
-              "en": "It waited for [0,9] sum = sum + a, because the chain of dependences of sum goes first",
-              "es": "Esperaba a [0,9] sum = sum + a, porque la cadena de dependencias de sum va primero",
-              "ca": "Esperava [0,9] sum = sum + a, perquè la cadena de dependències de sum va primer"
-            },
-            "isCorrect": false,
-            "explanation": {
-              "en": "[1,6] adds two loaded values: does it need sum?",
-              "es": "[1,6] suma dos valores cargados: ¿necesita sum?",
-              "ca": "[1,6] suma dos valors carregats: necessita sum?"
-            }
-          }
-        ],
-        "help": {
-          "hint": {
-            "en": "The cells with a dot (·): which loads give it its inputs, and when does the last one finish? The cell with an asterisk (*): which instruction starts in port P3 in cycle 11?",
-            "es": "Las celdas con un punto (·): ¿qué cargas le dan sus entradas, y cuándo acaba la última? La celda con un asterisco (*): ¿qué instrucción empieza en el puerto P3 en el ciclo 11?",
-            "ca": "Les cel·les amb un punt (·): quines càrregues li donen les entrades, i quan acaba l'última? La cel·la amb un asterisc (*): quina instrucció comença al port P3 al cicle 11?"
-          },
-          "show": {
-            "text": {
-              "en": "<p>Click the cell with an asterisk (*) of the row [1,6]: the panel of details names the instruction that uses the port.</p>",
-              "es": "<p>Haz clic en la celda con un asterisco (*) de la fila [1,6]: el panel de detalles nombra la instrucción que usa el puerto.</p>",
-              "ca": "<p>Fes clic a la cel·la amb un asterisc (*) de la fila [1,6]: el panell de detalls anomena la instrucció que fa servir el port.</p>"
-            },
-            "selector": "#canvas-container"
-          }
-        },
-        "position": "right",
-        "wWidth": 460,
-        "actions": [
-          "revertProcessor",
-          "selectProcessor:L2-CPU",
-          "sidePanel:hide",
-          "selectProgram:V3",
-          "reveal:timeline,timelineResources",
-          "switchTo:timelineComponent",
-          "timeline:critical=off",
-          "timeline:ports=on",
-          "timeline:portRows=off",
-          "timeline:cycles=22",
-          "timeline:rows=17",
-          "timeline:scale=1.3"
-        ],
-        "next": [
-          "recap-1"
-        ],
-        "doneGuide": {
-          "again": {
-            "en": "See the animation again",
-            "es": "Ver otra vez la animación",
-            "ca": "Tornar a veure l'animació"
-          },
-          "stops": [
-            {
-              "targets": [
-                {
-                  "timeline": {
-                    "cell": [
-                      17,
-                      11
-                    ]
-                  }
-                },
-                {
-                  "timeline": {
-                    "row": 8
-                  }
-                },
-                {
-                  "timeline": {
-                    "ports": true
-                  }
-                },
-                "#timeline-status"
-              ],
-              "point": true,
-              "text": {
-                "en": "<p><b>Point</b> at the cell with an asterisk (*) of [1,6] in cycle 11: the instruction that uses the port in that cycle, [0,8], is marked, and so is the X cell of port P3.</p>",
-                "es": "<p><b>Señala</b> la celda con un asterisco (*) de [1,6] en el ciclo 11: se marca la instrucción que usa el puerto en ese ciclo, [0,8], y también la celda X del puerto P3.</p>",
-                "ca": "<p><b>Assenyala</b> la cel·la amb un asterisc (*) de [1,6] al cicle 11: es marca la instrucció que fa servir el port en aquest cicle, [0,8], i també la cel·la X del port P3.</p>"
-              },
-              "actions": [
-                "timeline:portRows=on"
-              ]
-            },
-            {
-              "targets": [
-                {
-                  "timeline": {
-                    "cell": [
-                      17,
-                      11
-                    ]
-                  }
-                },
-                {
-                  "timeline": {
-                    "row": 8
-                  }
-                },
-                "#timeline-status",
-                "#timeline-details"
-              ],
-              "pin": true,
-              "actions": [
-                "timeline:portRows=off",
-                "timeline:details=on"
-              ],
-              "text": {
-                "en": "<p><b>Click</b> it: the panel of details names the instruction that took the port, [0,8], and explains the conflict: there is a <b>port conflict</b>, [0,8] is older, so it goes first.</p>",
-                "es": "<p><b>Haz clic</b> en ella: el panel de detalles nombra la instrucción que ocupó el puerto, [0,8], y explica el conflicto: hay un <b>conflicto de puerto</b>, [0,8] es más antigua, y va primero.</p>",
-                "ca": "<p><b>Fes-hi clic</b>: el panell de detalls anomena la instrucció que va ocupar el port, [0,8], i explica el conflicte: hi ha un <b>conflicte de port</b>, [0,8] és més antiga, i va primer.</p>"
-              },
-              "next": true,
-              "place": "bottom-right"
-            }
-          ]
-        }
-      },
-      {
-        "id": "recap-1",
-        "type": "step",
-        "style": "takeaway",
-        "position": "center",
-        "wWidth": 720,
-        "title": {
-          "en": "What you have learned",
-          "es": "Lo que has aprendido",
-          "ca": "El que has après"
-        },
-        "selfCheck": {
-          "prompt": {
-            "es": "<p>Antes de leer las conclusiones de esta parte, <b>escribe las tuyas</b>, en 2 o 3 frases: <b>la cadena de dependencias de V3 es la misma, pero ahora tarda el doble. ¿Por qué falla la regla de la Lección&nbsp;1, y a qué esperan las instrucciones de V3?</b></p>",
-            "en": "<p>Before you read the conclusions of this part, <b>write your own</b>, in 2 or 3 sentences: <b>the chain of dependences of V3 is the same, but now it takes twice as long. Why does the rule of Lesson&nbsp;1 fail, and what do the instructions of V3 wait for?</b></p>",
-            "ca": "<p>Abans de llegir les conclusions d'aquesta part, <b>escriu les teves</b>, en 2 o 3 frases: <b>la cadena de dependències de V3 és la mateixa, però ara triga el doble. Per què falla la regla de la Lliçó&nbsp;1, i a què esperen les instruccions de V3?</b></p>"
-          },
-          "ideas": [
-            {
-              "en": "<b>The longest chain of dependences gives a minimum, reached only with resources to spare.</b> With few resources a loop can take longer: <span class=\"prog\">V3</span>, with the same chain, goes from 1 to 2 cycles per operation. The rule is not wrong: something is missing.",
-              "es": "<b>La cadena de dependencias más larga da un mínimo, que solo se alcanza con recursos de sobra.</b> Con pocos recursos, un bucle puede tardar más: <span class=\"prog\">V3</span>, con la misma cadena, pasa de 1 a 2 ciclos por operación. La regla no está mal: le falta algo.",
-              "ca": "<b>La cadena de dependències més llarga dona un mínim, que només s'assoleix amb recursos de sobres.</b> Amb pocs recursos, un bucle pot trigar més que la seva cadena: <span class=\"prog\">V3</span>, amb la mateixa cadena, passa d'1 a 2 cicles per operació. La regla no està malament: li falta alguna cosa."
-            },
-            {
-              "en": "<b>An instruction waits for one of two causes: its inputs (in the cell, a dot ·) or a busy resource (an asterisk *).</b> With its inputs ready, it waits if the only port for it is starting another one. The timeline shows both causes, and a click on a wait names its cause.",
-              "es": "<b>Una instrucción espera por una de dos causas: sus entradas (en la celda, un punto ·) o un recurso ocupado (un asterisco *).</b> Con sus entradas listas, espera si el único puerto que puede ejecutarla está empezando otra. El timeline muestra las dos causas, y un clic en la espera dice a quién espera.",
-              "ca": "<b>Una instrucció espera per una de dues causes: les seves entrades (a la cel·la, un punt ·) o un recurs ocupat (un asterisc *).</b> Amb les entrades a punt, espera si l'únic port que la pot executar n'està començant una altra. El timeline mostra les dues causes, i un clic a l'espera diu a qui espera."
-            },
-            {
-              "en": "<b>Ready instructions compete for the ports: if there is no port for all of them, there is a port conflict.</b> If several can only use the same port, the oldest one starts. So one instruction can wait for both causes, like [1,6]: first for its inputs (·), then it gives P3 up to [0,8], which is older (*). The more instructions of a type an iteration has, the more they compete for few ports.",
-              "es": "<b>Las instrucciones listas compiten por los puertos: si no hay puerto para todas, hay un conflicto de puerto.</b> Si varias solo pueden usar el mismo puerto, empieza la más antigua. Así, una instrucción puede esperar por las dos causas, como [1,6]: primero a sus entradas (·), y después cede P3 a [0,8], más antigua (*). Cuantas más instrucciones de un tipo, más compiten por pocos puertos.",
-              "ca": "<b>Les instruccions a punt competeixen pels ports: si no hi ha port per a totes, hi ha un conflicte de port.</b> Si diverses només poden fer servir el mateix port, comença la més antiga. Així, una instrucció pot esperar per les dues causes, com [1,6]: primer les seves entrades (·), i després cedeix P3 a [0,8], més antiga (*). Com més instruccions d'un tipus té una iteració, més competeixen per pocos ports."
-            }
-          ]
-        },
-        "description": {
-          "en": "<p class=\"card-key\">Now you know why the rule of Lesson 1 can fail, and what an instruction waits for: the next parts measure what each resource can do, and how much work each iteration gives it.</p><p class=\"card-point\"><b>A minimum</b>: the longest chain of dependences gives a minimum, reached only with resources to spare; if they are short, the critical path of the execution also goes through waits.</p><p class=\"card-point\"><b>Two waits</b>: a cell with a dot (·) is a wait for the inputs; with an asterisk (*), for a busy port.</p><p class=\"card-point\"><b>Port conflict</b>: if several ready instructions can only use the same port, the oldest one starts, and the others wait for their turn.</p>",
-          "es": "<p class=\"card-key\">Ahora sabes por qué puede fallar la regla de la Lección 1, y a qué espera una instrucción: las partes siguientes miden qué puede hacer cada recurso, y cuánto trabajo le da cada iteración.</p><p class=\"card-point\"><b>Un mínimo</b>: la cadena de dependencias más larga da un mínimo, que solo se alcanza con recursos de sobra; si faltan, el camino crítico de la ejecución también pasa por esperas.</p><p class=\"card-point\"><b>Dos esperas</b>: una celda con un punto (·) es una espera por las entradas; con un asterisco (*), por un puerto ocupado.</p><p class=\"card-point\"><b>Conflicto de puerto</b>: si varias instrucciones listas solo pueden usar el mismo puerto, empieza la más antigua, y las demás esperan su turno.</p>",
-          "ca": "<p class=\"card-key\">Ara saps per què pot fallar la regla de la Lliçó 1, i a què espera una instrucció: les parts següents mesuren què pot fer cada recurs, i quanta feina li dona cada iteració.</p><p class=\"card-point\"><b>Un mínim</b>: la cadena de dependències més llarga dona un mínim, que només s'assoleix amb recursos de sobres; si en falten, el camí crític de l'execució també passa per esperes.</p><p class=\"card-point\"><b>Dues esperes</b>: una cel·la amb un punt (·) és una espera per les entrades; amb un asterisc (*), per un port ocupat.</p><p class=\"card-point\"><b>Conflicte de port</b>: si diverses instruccions a punt només poden fer servir el mateix port, comença la més antiga, i les altres esperen el seu torn.</p>"
-        },
-        "actions": [
-          "revertProcessor",
-          "selectProcessor:L2-CPU",
-          "sidePanel:hide",
-          "selectProgram:V3",
-          "reveal:timeline,timelineResources",
-          "switchTo:timelineComponent",
-          "timeline:critical=off",
-          "timeline:ports=on",
-          "timeline:portRows=on",
-          "timeline:cycles=30"
-        ],
-        "next": [
-          "welcome"
-        ],
-        "nextLabels": [
-          {
-            "en": "Back to the contents",
-            "es": "Volver al contenido",
-            "ca": "Tornar al contingut"
-          }
-        ]
-      },
-      {
         "id": "q-port",
         "help": {
           "hint": {
@@ -1550,8 +1302,8 @@
           "show": {
             "text": {
               "en": "<p>Compare the first E cell of [0,2], [0,3], [0,4] and [0,5]: cycles 2, 3, 4 and 5. Each load goes through the stages of the unit one cycle behind the previous one.</p>",
-              "es": "<p>Compara la primera celda E de [0,2], [0,3], [0,4] y [0,5]: ciclos 2, 3, 4 y 5. Cada carga avanza por las etapas de la unidad un ciclo detrás de la anterior.</p>",
-              "ca": "<p>Compara la primera cel·la E de [0,2], [0,3], [0,4] i [0,5]: cicles 2, 3, 4 i 5. Cada càrrega avança per les etapes de la unitat un cicle darrere de l'anterior.</p>"
+              "es": "<p>Compara la primera celda E de [0,2], [0,3], [0,4] y [0,5]: ciclos 2, 3, 4 y 5. Cada carga (load) avanza por las etapas de la unidad un ciclo detrás de la anterior.</p>",
+              "ca": "<p>Compara la primera cel·la E de [0,2], [0,3], [0,4] i [0,5]: cicles 2, 3, 4 i 5. Cada càrrega (load) avança per les etapes de la unitat un cicle darrere de l'anterior.</p>"
             },
             "selector": "#canvas-container"
           }
@@ -1566,8 +1318,8 @@
         "wWidth": 440,
         "questionText": {
           "en": "<p>In cycle 5, four loads are executing (<b class=\"stage\">E</b> cells), all of them in port P1.</p><p><b>How can it be?</b></p>",
-          "es": "<p>En el ciclo 5 se están ejecutando (celdas <b class=\"stage\">E</b>) cuatro cargas, todas en el puerto P1.</p><p><b>¿Cómo puede ser?</b></p>",
-          "ca": "<p>Al cicle 5 s'estan executant (cel·les <b class=\"stage\">E</b>) quatre càrregues, totes al port P1.</p><p><b>Com pot ser?</b></p>"
+          "es": "<p>En el ciclo 5 se están ejecutando (celdas <b class=\"stage\">E</b>) cuatro cargas (loads), todas en el puerto P1.</p><p><b>¿Cómo puede ser?</b></p>",
+          "ca": "<p>Al cicle 5 s'estan executant (cel·les <b class=\"stage\">E</b>) quatre càrregues (loads), totes al port P1.</p><p><b>Com pot ser?</b></p>"
         },
         "answerMode": "single",
         "answers": [
@@ -1580,8 +1332,8 @@
             "isCorrect": true,
             "explanation": {
               "en": "Yes: the port is <b>pipelined</b>. The four loads are in different stages of the same unit, like cars in a car wash.",
-              "es": "Sí: el puerto está <b>segmentado</b>. Las cuatro cargas están en etapas distintas de la misma unidad, como coches en un túnel de lavado.",
-              "ca": "Sí: el port és <b>segmentat</b>. Les quatre càrregues són en etapes diferents de la mateixa unitat, com cotxes en un túnel de rentat."
+              "es": "Sí: el puerto está <b>segmentado</b>. Las cuatro cargas (loads) están en etapas distintas de la misma unidad, como coches en un túnel de lavado.",
+              "ca": "Sí: el port és <b>segmentat</b>. Les quatre càrregues (loads) són en etapes diferents de la mateixa unitat, com cotxes en un túnel de rentat."
             }
           },
           {
@@ -1593,8 +1345,8 @@
             "isCorrect": false,
             "explanation": {
               "en": "No: look at the first <b class=\"stage\">E</b> cell of each load: they start in different cycles.",
-              "es": "No: mira la primera celda <b class=\"stage\">E</b> de cada carga: empiezan en ciclos distintos.",
-              "ca": "No: mira la primera cel·la <b class=\"stage\">E</b> de cada càrrega: comencen en cicles diferents."
+              "es": "No: mira la primera celda <b class=\"stage\">E</b> de cada carga (load): empiezan en ciclos distintos.",
+              "ca": "No: mira la primera cel·la <b class=\"stage\">E</b> de cada càrrega (load): comencen en cicles diferents."
             }
           },
           {
@@ -1606,8 +1358,8 @@
             "isCorrect": false,
             "explanation": {
               "en": "No: each load uses the whole port, but only during one cycle in each stage.",
-              "es": "No: cada carga usa todo el puerto, pero solo durante un ciclo en cada etapa.",
-              "ca": "No: cada càrrega fa servir tot el port, però només durant un cicle en cada etapa."
+              "es": "No: cada carga (load) usa todo el puerto, pero solo durante un ciclo en cada etapa.",
+              "ca": "No: cada càrrega (load) fa servir tot el port, però només durant un cicle en cada etapa."
             }
           },
           {
@@ -1625,7 +1377,7 @@
           }
         ],
         "next": [
-          "q-pipe"
+          "q-capacity"
         ],
         "actions": [
           "revertProcessor",
@@ -1641,80 +1393,6 @@
           "timeline:cols=5",
           "timeline:scale=1.2"
         ],
-        "wTop": 1
-      },
-      {
-        "id": "q-pipe",
-        "type": "question",
-        "title": {
-          "en": "100 loads",
-          "es": "100 cargas",
-          "ca": "100 càrregues"
-        },
-        "questionText": {
-          "en": "<p><b>100 loads</b>, with their inputs ready, in port P1. The first one starts in cycle 1.</p><p><b>In which cycle does the last one finish?</b></p>",
-          "es": "<p><b>100 cargas</b>, con sus entradas listas, en el puerto P1. La primera empieza en el ciclo 1.</p><p><b>¿En qué ciclo acaba la última?</b></p>",
-          "ca": "<p><b>100 càrregues</b>, amb les entrades a punt, al port P1. La primera comença al cicle 1.</p><p><b>En quin cicle acaba l'última?</b></p>"
-        },
-        "answerMode": "number",
-        "answers": [],
-        "numericValue": 103,
-        "tolerance": 0.01,
-        "numericUnit": {
-          "en": "cycle",
-          "es": "ciclo",
-          "ca": "cicle"
-        },
-        "numericCorrect": {
-          "en": "Yes: the last one starts in cycle 100 and executes in 100, 101, 102 and 103. About 1 cycle for each load, not 4: <b>the capacity of a port (its throughput) is one instruction per cycle, whatever its latency</b>.",
-          "es": "Sí: la última empieza en el ciclo 100 y se ejecuta en el 100, 101, 102 y 103. Alrededor de 1 ciclo por carga, no 4: <b>la capacidad de un puerto (su throughput) es de una instrucción por ciclo, sea cual sea su latencia</b>.",
-          "ca": "Sí: l'última comença al cicle 100 i s'executa al 100, 101, 102 i 103. Al voltant d'1 cicle per càrrega, no 4: <b>la capacitat d'un port (el seu throughput) és d'una instrucció per cicle, sigui quina sigui la seva latència</b>."
-        },
-        "numericWrong": {
-          "en": "In which cycle does load number 100 <b>start</b>? And how many cycles does it execute, counting that one? (400 would be without overlapping them.)",
-          "es": "¿En qué ciclo <b>empieza</b> la carga número 100? ¿Y cuántos ciclos se ejecuta, contando ese? (400 sería sin solaparlas.)",
-          "ca": "En quin cicle <b>comença</b> la càrrega número 100? I quants cicles s'executa, comptant aquest? (400 seria sense solapar-les.)"
-        },
-        "help": {
-          "hint": {
-            "en": "Do it first with 4 loads, as in the timeline: the first starts in cycle 1; the fourth, in cycle 4.",
-            "es": "Hazlo primero con 4 cargas, como en el timeline: la primera empieza en el ciclo 1; la cuarta, en el 4.",
-            "ca": "Fes-ho primer amb 4 càrregues, com al timeline: la primera comença al cicle 1; la quarta, al 4."
-          },
-          "show": {
-            "text": {
-              "en": "<p>With 4 loads, the last one executes in cycles 4 to 7. With 100, in cycles 100 to …</p>",
-              "es": "<p>Con 4 cargas, la última se ejecuta en los ciclos 4 a 7. Con 100, en los ciclos 100 a …</p>",
-              "ca": "<p>Amb 4 càrregues, l'última s'executa als cicles 4 a 7. Amb 100, als cicles 100 a …</p>"
-            }
-          }
-        },
-        "position": "right",
-        "wWidth": 440,
-        "actions": [
-          "revertProcessor",
-          "selectProcessor:L2-CPU",
-          "sidePanel:hide",
-          "selectProgram:V3",
-          "reveal:timeline,timelineResources",
-          "switchTo:timelineComponent",
-          "timeline:critical=off",
-          "timeline:ports=on",
-          "timeline:portRows=on",
-          "timeline:cycles=30"
-        ],
-        "next": [
-          "q-capacity"
-        ],
-        "numericRange": [
-          100,
-          105
-        ],
-        "numericClose": {
-          "en": "Almost right: the last one starts in cycle 100 and executes in 100, 101, 102 and 103, so it finishes in 103. About 1 cycle for each load, not 4: <b>the capacity of a port (its throughput) is one instruction per cycle, whatever its latency</b>.",
-          "es": "Casi correcto: la última empieza en el ciclo 100 y se ejecuta en el 100, 101, 102 y 103, así que acaba en el 103. Alrededor de 1 ciclo por carga, no 4: <b>la capacidad de un puerto (su throughput) es de una instrucción por ciclo, sea cual sea su latencia</b>.",
-          "ca": "Gairebé correcte: l'última comença al cicle 100 i s'executa al 100, 101, 102 i 103, així que acaba al 103. Al voltant d'1 cicle per càrrega, no 4: <b>la capacitat d'un port (el seu throughput) és d'una instrucció per cicle, sigui quina sigui la seva latència</b>."
-        },
         "wTop": 1
       },
       {
@@ -1796,8 +1474,8 @@
             },
             "correct": {
               "en": "Yes: the width of dispatch and of retire. Per cycle, <span class=\"cpu\">L2-CPU</span> can start at most 1 load (P1), 1 FLOAT operation (P3) and 3 INT (P0, P2 and P3), and dispatch and retire 4 instructions in all. These are the limits you will use to predict the time of <span class=\"prog\">V3</span> and of the other programs.",
-              "es": "Sí: el ancho de dispatch y de retire. Por ciclo, <span class=\"cpu\">L2-CPU</span> puede empezar como máximo 1 carga (P1), 1 operación FLOAT (P3) y 3 INT (P0, P2 y P3), y despachar y retirar 4 instrucciones en total. Son los límites que usarás para predecir el tiempo de <span class=\"prog\">V3</span> y de los demás programas.",
-              "ca": "Sí: l'amplada de dispatch i de retire. Per cicle, <span class=\"cpu\">L2-CPU</span> pot començar com a màxim 1 càrrega (P1), 1 operació FLOAT (P3) i 3 INT (P0, P2 i P3), i despatxar i retirar 4 instruccions en total. Són els límits que faràs servir per predir el temps de <span class=\"prog\">V3</span> i dels altres programes."
+              "es": "Sí: el ancho de dispatch y de retire. Por ciclo, <span class=\"cpu\">L2-CPU</span> puede empezar como máximo 1 carga (load, P1), 1 operación FLOAT (P3) y 3 INT (P0, P2 y P3), y despachar y retirar 4 instrucciones en total. Son los límites que usarás para predecir el tiempo de <span class=\"prog\">V3</span> y de los demás programas.",
+              "ca": "Sí: l'amplada de dispatch i de retire. Per cicle, <span class=\"cpu\">L2-CPU</span> pot començar com a màxim 1 càrrega (load, P1), 1 operació FLOAT (P3) i 3 INT (P0, P2 i P3), i despatxar i retirar 4 instruccions en total. Són els límits que faràs servir per predir el temps de <span class=\"prog\">V3</span> i dels altres programes."
             },
             "wrong": {
               "en": "Look at the width of dispatch: no more instructions can enter in a cycle.",
@@ -1834,7 +1512,7 @@
           "switchTo:simulationComponent"
         ],
         "next": [
-          "recap-2"
+          "q-who"
         ],
         "guide": {
           "stops": [
@@ -1843,9 +1521,9 @@
                 ".pd-port"
               ],
               "text": {
-                "en": "<p>The ports of this processor, and the types of instruction that each one executes:</p><p style=\"padding-left:1.2em\">Port 0 (P0): INT and BRANCH (BR)<br>Port 1 (P1): MEM and VMEM<br>Port 2 (P2): INT and VINT<br>Port 3 (P3): INT, FLOAT (FP) and VFLOAT (VFP)</p>",
-                "es": "<p>Los puertos de este procesador, y los tipos de instrucción que ejecuta cada uno:</p><p style=\"padding-left:1.2em\">Puerto 0 (P0): INT y BRANCH (BR)<br>Puerto 1 (P1): MEM y VMEM<br>Puerto 2 (P2): INT y VINT<br>Puerto 3 (P3): INT, FLOAT (FP) y VFLOAT (VFP)</p>",
-                "ca": "<p>Els ports d'aquest processador, i els tipus d'instrucció que executa cadascun:</p><p style=\"padding-left:1.2em\">Port 0 (P0): INT i BRANCH (BR)<br>Port 1 (P1): MEM i VMEM<br>Port 2 (P2): INT i VINT<br>Port 3 (P3): INT, FLOAT (FP) i VFLOAT (VFP)</p>"
+                "en": "<p>The execution ports of this processor, and the types of instruction that each one executes:</p><p style=\"padding-left:1.2em\">Port 0 (P0): INT and BRANCH (BR)<br>Port 1 (P1): MEM and VMEM<br>Port 2 (P2): INT and VINT<br>Port 3 (P3): INT, FLOAT (FP) and VFLOAT (VFP)</p>",
+                "es": "<p>Los puertos de ejecución de este procesador, y los tipos de instrucción que ejecuta cada uno:</p><p style=\"padding-left:1.2em\">Puerto 0 (P0): INT y BRANCH (BR)<br>Puerto 1 (P1): MEM y VMEM<br>Puerto 2 (P2): INT y VINT<br>Puerto 3 (P3): INT, FLOAT (FP) y VFLOAT (VFP)</p>",
+                "ca": "<p>Els ports d'execució d'aquest processador, i els tipus d'instrucció que executa cadascun:</p><p style=\"padding-left:1.2em\">Port 0 (P0): INT i BRANCH (BR)<br>Port 1 (P1): MEM i VMEM<br>Port 2 (P2): INT i VINT<br>Port 3 (P3): INT, FLOAT (FP) i VFLOAT (VFP)</p>"
               }
             },
             {
@@ -1863,7 +1541,199 @@
         }
       },
       {
-        "id": "recap-2",
+        "id": "q-who",
+        "type": "question",
+        "title": {
+          "en": "Who took its place?",
+          "es": "¿Quién le quitó el sitio?",
+          "ca": "Qui li va prendre el lloc?"
+        },
+        "questionText": {
+          "en": "<p>The addition <b>[1,6] a = a + b</b> has many cells with a dot (·), and then one with an asterisk (<b>*</b>) in cycle 11.</p><p><b>What happened?</b></p>",
+          "es": "<p>La suma <b>[1,6] a = a + b</b> tiene muchas celdas con un punto (·), y después una con un asterisco (<b>*</b>) en el ciclo 11.</p><p><b>¿Qué ha pasado?</b></p>",
+          "ca": "<p>La suma <b>[1,6] a = a + b</b> té moltes cel·les amb un punt (·), i després una amb un asterisc (<b>*</b>) al cicle 11.</p><p><b>Què ha passat?</b></p>"
+        },
+        "answerMode": "single",
+        "answers": [
+          {
+            "text": {
+              "en": "It waited for its inputs; then for the port, taken by [0,8]",
+              "es": "Esperó a sus entradas; luego, al puerto, que ocupó [0,8]",
+              "ca": "Va esperar les seves entrades; després, el port, que va ocupar [0,8]"
+            },
+            "isCorrect": true,
+            "explanation": {
+              "en": "Yes: its last load, [1,3], finished in cycle 10. In cycle 11 port P3 started [0,8] a = a + d, which is older, and [1,6], which can only use P3, had to leave its turn. You can already tell the two causes of any wait.",
+              "es": "Sí: su última carga (load), [1,3], acabó en el ciclo 10. En el ciclo 11 el puerto P3 empezó [0,8] a = a + d, más antigua, y [1,6], que solo puede usar P3, tuvo que ceder el turno. Ya sabes distinguir las dos causas de cualquier espera.",
+              "ca": "Sí: la seva última càrrega (load), [1,3], va acabar al cicle 10. Al cicle 11 el port P3 va començar [0,8] a = a + d, més antiga, i [1,6], que només pot fer servir P3, va haver de cedir el torn. Ja saps distingir les dues causes de qualsevol espera."
+            }
+          },
+          {
+            "text": {
+              "en": "In cycle 11 it was still waiting for its load [1,3] b = W[i]",
+              "es": "En el ciclo 11 todavía esperaba a su carga (load) [1,3] b = W[i]",
+              "ca": "Al cicle 11 encara esperava la seva càrrega (load) [1,3] b = W[i]"
+            },
+            "isCorrect": false,
+            "explanation": {
+              "en": "In which cycle is the last E cell of [1,3]?",
+              "es": "¿En qué ciclo está la última celda E de [1,3]?",
+              "ca": "En quin cicle hi ha l'última cel·la E de [1,3]?"
+            }
+          },
+          {
+            "text": {
+              "en": "The dot symbols (·) represent waits for the inputs of the instruction; the * is because the load [1,5] took the port",
+              "es": "Los símbolos de punto (·) representan esperas a las entradas de la instrucción; el * es porque la carga [1,5] le ocupó el puerto",
+              "ca": "Els símbols de punt (·) representen esperes a les entrades de la instrucció; el * és perquè la càrrega [1,5] li va ocupar el port"
+            },
+            "isCorrect": false,
+            "explanation": {
+              "en": "The loads use P1. Which port executes the float additions?",
+              "es": "Las cargas (loads) usan P1. ¿Qué puerto ejecuta las sumas de floats?",
+              "ca": "Les càrregues (loads) fan servir P1. Quin port executa les sumes de floats?"
+            }
+          },
+          {
+            "text": {
+              "en": "It waited for [0,9] sum = sum + a, because the chain of dependences of sum goes first",
+              "es": "Esperaba a [0,9] sum = sum + a, porque la cadena de dependencias de sum va primero",
+              "ca": "Esperava [0,9] sum = sum + a, perquè la cadena de dependències de sum va primer"
+            },
+            "isCorrect": false,
+            "explanation": {
+              "en": "[1,6] adds two loaded values: does it need sum?",
+              "es": "[1,6] suma dos valores cargados: ¿necesita sum?",
+              "ca": "[1,6] suma dos valors carregats: necessita sum?"
+            }
+          }
+        ],
+        "help": {
+          "hint": {
+            "en": "The cells with a dot (·): which loads give it its inputs, and when does the last one finish? The cell with an asterisk (*): which instruction starts in port P3 in cycle 11?",
+            "es": "Las celdas con un punto (·): ¿qué cargas (loads) le dan sus entradas, y cuándo acaba la última? La celda con un asterisco (*): ¿qué instrucción empieza en el puerto P3 en el ciclo 11?",
+            "ca": "Les cel·les amb un punt (·): quines càrregues (loads) li donen les entrades, i quan acaba l'última? La cel·la amb un asterisc (*): quina instrucció comença al port P3 al cicle 11?"
+          },
+          "show": {
+            "text": {
+              "en": "<p>Click the cell with an asterisk (*) of the row [1,6]: the panel of details names the instruction that uses the port.</p>",
+              "es": "<p>Haz clic en la celda con un asterisco (*) de la fila [1,6]: el panel de detalles nombra la instrucción que usa el puerto.</p>",
+              "ca": "<p>Fes clic a la cel·la amb un asterisc (*) de la fila [1,6]: el panell de detalls anomena la instrucció que fa servir el port.</p>"
+            },
+            "selector": "#canvas-container"
+          }
+        },
+        "position": "right",
+        "wWidth": 400,
+        "actions": [
+          "revertProcessor",
+          "selectProcessor:L2-CPU",
+          "sidePanel:hide",
+          "selectProgram:V3",
+          "reveal:timeline,timelineResources",
+          "switchTo:timelineComponent",
+          "timeline:critical=off",
+          "timeline:ports=on",
+          "timeline:portRows=off",
+          "timeline:cycles=22",
+          "timeline:rows=17",
+          "timeline:scale=1.3"
+        ],
+        "next": [
+          "recap-1"
+        ],
+        "doneGuide": {
+          "again": {
+            "en": "See the animation again",
+            "es": "Ver otra vez la animación",
+            "ca": "Tornar a veure l'animació"
+          },
+          "stops": [
+            {
+              "targets": [
+                {
+                  "timeline": {
+                    "cell": [
+                      17,
+                      8
+                    ]
+                  }
+                },
+                {
+                  "timeline": {
+                    "rows": [
+                      13,
+                      14
+                    ]
+                  }
+                }
+              ],
+              "point": true,
+              "text": {
+                "es": "<p><b>Señala</b> una celda con un punto (·) de [1,6] a = a + b: se marcan las instrucciones que le dan sus entradas, las cargas (loads) [1,2] a = V[i] y [1,3] b = W[i]. La última, [1,3], acaba en el ciclo 10.</p>",
+                "en": "<p><b>Point at</b> a cell with a dot (·) of [1,6] a = a + b: the instructions that give it its inputs are marked, the loads [1,2] a = V[i] and [1,3] b = W[i]. The last one, [1,3], ends in cycle 10.</p>",
+                "ca": "<p><b>Assenyala</b> una cel·la amb un punt (·) de [1,6] a = a + b: es marquen les instruccions que li donen les entrades, les càrregues (loads) [1,2] a = V[i] i [1,3] b = W[i]. L'última, [1,3], acaba al cicle 10.</p>"
+              }
+            },
+            {
+              "targets": [
+                {
+                  "timeline": {
+                    "cell": [
+                      17,
+                      11
+                    ]
+                  }
+                },
+                {
+                  "timeline": {
+                    "row": 8
+                  }
+                }
+              ],
+              "point": true,
+              "text": {
+                "es": "<p><b>Señala</b> la celda con un asterisco (*) del ciclo 11: se marca la instrucción que usa el puerto P3 en ese ciclo, [0,8] a = a + d.</p>",
+                "en": "<p><b>Point at</b> the cell with an asterisk (*) in cycle 11: the instruction that uses port P3 in that cycle is marked, [0,8] a = a + d.</p>",
+                "ca": "<p><b>Assenyala</b> la cel·la amb un asterisc (*) del cicle 11: es marca la instrucció que fa servir el port P3 en aquest cicle, [0,8] a = a + d.</p>"
+              }
+            },
+            {
+              "targets": [
+                {
+                  "timeline": {
+                    "cell": [
+                      17,
+                      11
+                    ]
+                  }
+                },
+                {
+                  "timeline": {
+                    "row": 8
+                  }
+                },
+                "#timeline-status",
+                "#timeline-details"
+              ],
+              "pin": true,
+              "actions": [
+                "timeline:details=on"
+              ],
+              "place": "bottom-right",
+              "next": true,
+              "text": {
+                "es": "<p>Su última carga (load), [1,3], acabó en el ciclo 10. En el ciclo 11, el puerto P3 empezó [0,8] a = a + d, más antigua, y [1,6], que solo puede usar P3, tuvo que ceder el turno: el panel de detalles lo llama <b>conflicto de puerto</b>. Ya sabes distinguir las dos causas de cualquier espera.</p>",
+                "en": "<p>Its last load, [1,3], ended in cycle 10. In cycle 11, port P3 started [0,8] a = a + d, which is older, and [1,6], which can only use P3, had to give up its turn: the details panel calls it a <b>port conflict</b>. Now you can tell the two causes of any wait apart.</p>",
+                "ca": "<p>La seva última càrrega (load), [1,3], va acabar al cicle 10. Al cicle 11, el port P3 va començar [0,8] a = a + d, més antiga, i [1,6], que només pot fer servir P3, va haver de cedir el torn: el panell de detalls en diu <b>conflicte de port</b>. Ja saps distingir les dues causes de qualsevol espera.</p>"
+              }
+            }
+          ]
+        },
+        "wTop": 4
+      },
+      {
+        "id": "recap-1",
         "type": "step",
         "style": "takeaway",
         "position": "center",
@@ -1875,42 +1745,44 @@
         },
         "selfCheck": {
           "prompt": {
-            "es": "<p>Antes de leer las conclusiones de esta parte, <b>escribe las tuyas</b>, en 2 o 3 frases: <b>¿por qué una latencia de 4 ciclos no impide empezar una carga por ciclo, y qué limita cuántas instrucciones de cada tipo empiezan por ciclo?</b></p>",
-            "en": "<p>Before you read the conclusions of this part, <b>write your own</b>, in 2 or 3 sentences: <b>why does a latency of 4 cycles not prevent starting one load per cycle, and what limits how many instructions of each type start per cycle?</b></p>",
-            "ca": "<p>Abans de llegir les conclusions d'aquesta part, <b>escriu les teves</b>, en 2 o 3 frases: <b>per què una latència de 4 cicles no impedeix començar una càrrega per cicle, i què limita quantes instruccions de cada tipus comencen per cicle?</b></p>"
+            "es": "<p>Antes de leer las conclusiones de esta parte, <b>escribe las tuyas</b>, en 2 o 3 frases: <b>la cadena de dependencias de V3 es la misma, pero ahora tarda el doble. ¿Por qué falla la regla de la Lección&nbsp;1, a qué esperan las instrucciones de V3, y cuántas instrucciones puede empezar un puerto en cada ciclo?</b></p>",
+            "en": "<p>Before you read the conclusions of this part, <b>write your own</b>, in 2 or 3 sentences: <b>the chain of dependences of V3 is the same, but now it takes twice as long. Why does the rule of Lesson&nbsp;1 fail, what do the instructions of V3 wait for, and how many instructions can a port start in each cycle?</b></p>",
+            "ca": "<p>Abans de llegir les conclusions d'aquesta part, <b>escriu les teves</b>, en 2 o 3 frases: <b>la cadena de dependències de V3 és la mateixa, però ara triga el doble. Per què falla la regla de la Lliçó&nbsp;1, a què esperen les instruccions de V3, i quantes instruccions pot començar un port a cada cicle?</b></p>"
           },
           "ideas": [
             {
-              "en": "<b>A pipelined port starts one instruction per cycle, although each one takes several.</b> The latency says how long one instruction takes; the throughput, how many start per cycle. So P1 executes four loads at the same time, each one in a stage.",
-              "es": "<b>Un puerto segmentado empieza una instrucción por ciclo, aunque cada una tarde varios.</b> La latencia dice cuánto tarda una instrucción; el throughput, cuántas empiezan por ciclo. Así, P1 ejecuta cuatro cargas a la vez, cada una en una etapa.",
-              "ca": "<b>Un port segmentat comença una instrucció per cicle, encara que cadascuna en trigui uns quants.</b> La latència diu quant triga una instrucció; el throughput, quantes en comencen per cicle. Així, P1 executa quatre càrregues alhora, cadascuna en una etapa."
+              "en": "<b>The longest chain of dependences gives a minimum, reached only with resources to spare.</b> With few resources a loop can take longer: <span class=\"prog\">V3</span>, with the same chain, goes from 1 to 2 cycles per operation. The rule is not wrong: something is missing.",
+              "es": "<b>La cadena de dependencias más larga da un mínimo, que solo se alcanza con recursos de sobra.</b> Con pocos recursos, un bucle puede tardar más: <span class=\"prog\">V3</span>, con la misma cadena, pasa de 1 a 2 ciclos por operación. La regla no está mal: le falta algo.",
+              "ca": "<b>La cadena de dependències més llarga dona un mínim, que només s'assoleix amb recursos de sobres.</b> Amb pocs recursos, un bucle pot trigar més que la seva cadena: <span class=\"prog\">V3</span>, amb la mateixa cadena, passa d'1 a 2 cicles per operació. La regla no està malament: li falta alguna cosa."
             },
             {
-              "en": "<b>With many independent instructions, the throughput decides, not the latency.</b> 100 loads in one port take about 100 cycles (they end in cycle 103), not 400. The latency is noticed only once, at the end.",
-              "es": "<b>Con muchas instrucciones independientes, decide el throughput, no la latencia.</b> 100 cargas en un puerto tardan unos 100 ciclos (acaban en el 103), no 400. La latencia solo se nota una vez, al final.",
-              "ca": "<b>Amb moltes instruccions independents, decideix el throughput, no la latència.</b> 100 càrregues en un port triguen uns 100 cicles (acaben al 103), no 400. La latència només es nota una vegada, al final."
+              "es": "<b>Una instrucción espera por una de dos causas: sus entradas (en la celda, un punto ·) o un puerto ocupado (un asterisco *).</b> Las instrucciones listas compiten por los puertos: si varias solo pueden usar el mismo puerto, hay un conflicto de puerto, y empieza la más antigua. Así, [1,6] espera primero a sus entradas (·), y después cede P3 a [0,8], más antigua (*).",
+              "en": "<b>An instruction waits for one of two causes: its inputs (in the cell, a dot ·) or a busy port (an asterisk *).</b> Ready instructions compete for the ports: if several can only use the same port, there is a port conflict, and the oldest one starts. So [1,6] waits first for its inputs (·), and then gives P3 up to [0,8], which is older (*).",
+              "ca": "<b>Una instrucció espera per una de dues causes: les seves entrades (a la cel·la, un punt ·) o un port ocupat (un asterisc *).</b> Les instruccions a punt competeixen pels ports: si diverses només poden fer servir el mateix port, hi ha un conflicte de port, i comença la més antiga. Així, [1,6] espera primer les seves entrades (·), i després cedeix P3 a [0,8], més antiga (*)."
             },
             {
-              "en": "<b>The limits of a processor are read in its configuration.</b> For each type of instruction, how many ports execute it: here, 1 for MEM, 1 for FLOAT and 3 for INT. For all the instructions together, the width of dispatch and of retire: 4 per cycle.",
-              "es": "<b>Los límites de un procesador se leen en su configuración.</b> Para cada tipo de instrucción, cuántos puertos lo ejecutan: aquí, 1 para MEM, 1 para FLOAT y 3 para INT. Para todas las instrucciones juntas, el ancho de dispatch y de retire: 4 por ciclo.",
-              "ca": "<b>Els límits d'un processador es llegeixen a la seva configuració.</b> Per a cada tipus d'instrucció, quants ports l'executen: aquí, 1 per a MEM, 1 per a FLOAT i 3 per a INT. Per a totes les instruccions juntes, l'amplada de dispatch i de retire: 4 per cicle."
+              "es": "<b>Un puerto segmentado empieza una instrucción por ciclo, aunque cada una tarde varios.</b> La latencia dice cuánto tarda una instrucción; el throughput, cuántas empiezan por ciclo: P1 ejecuta cuatro cargas (loads) a la vez, cada una en una etapa. Los límites de cada procesador se leen en su configuración: en <span class=\"cpu\">L2-CPU</span>, por ciclo, 1 carga o almacenamiento, 1 operación de floats, 3 de enteros y 4 instrucciones en total.",
+              "en": "<b>A pipelined port starts one instruction per cycle, although each one takes several.</b> The latency says how long one instruction takes; the throughput, how many start per cycle: P1 executes four loads at the same time, each one in a stage. The limits of each processor are read in its configuration: in <span class=\"cpu\">L2-CPU</span>, per cycle, 1 load or store, 1 float operation, 3 integer operations and 4 instructions in all.",
+              "ca": "<b>Un port segmentat comença una instrucció per cicle, encara que cadascuna en trigui uns quants.</b> La latència diu quant triga una instrucció; el throughput, quantes en comencen per cicle: P1 executa quatre càrregues (loads) alhora, cadascuna en una etapa. Els límits de cada processador es llegeixen a la seva configuració: a <span class=\"cpu\">L2-CPU</span>, per cicle, 1 càrrega o emmagatzematge, 1 operació de floats, 3 d'enters i 4 instruccions en total."
             }
           ]
         },
         "description": {
-          "en": "<p class=\"card-key\">Now you know how much work each resource of a processor can do: the next part counts how much work each iteration gives the processor, and how to predict the execution time without having to simulate.</p><p class=\"card-point\"><b>Pipelined</b>: one instruction per cycle in each port, whatever its latency.</p><p class=\"card-point\"><b>Throughput, not latency</b>: many independent instructions take about one cycle each, and the latency is noticed only once.</p><p class=\"card-point\"><b>The limits</b>: in this processor, <span class=\"cpu\">L2-CPU</span>, and per cycle, 1 load or store, 1 float operation, 3 integer operations, and 4 instructions in all.</p>",
-          "es": "<p class=\"card-key\">Ahora sabes cuánto trabajo puede hacer cada recurso de un procesador: la parte siguiente cuenta cuánto trabajo da cada iteración al procesador, y cómo predecir el tiempo de ejecución sin tener que simular.</p><p class=\"card-point\"><b>Segmentado</b>: una instrucción por ciclo en cada puerto, sea cual sea su latencia.</p><p class=\"card-point\"><b>Throughput, no latencia</b>: muchas instrucciones independientes tardan alrededor de un ciclo cada una, y la latencia solo se nota una vez.</p><p class=\"card-point\"><b>Los límites</b>: en este procesador, <span class=\"cpu\">L2-CPU</span>, y por ciclo, 1 carga o almacenamiento, 1 operación de floats, 3 de enteros, y 4 instrucciones en total.</p>",
-          "ca": "<p class=\"card-key\">Ara saps quanta feina pot fer cada recurs d'un processador: la part següent compta quanta feina dona cada iteració al processador, i com predir el temps d'execució sense haver de simular.</p><p class=\"card-point\"><b>Segmentat</b>: una instrucció per cicle a cada port, amb qualsevol latència.</p><p class=\"card-point\"><b>Throughput, no latència</b>: moltes instruccions independents triguen al voltant d'un cicle cadascuna, i la latència només es nota una vegada.</p><p class=\"card-point\"><b>Els límits</b>: en aquest processador, <span class=\"cpu\">L2-CPU</span>, i per cicle, 1 càrrega o emmagatzematge, 1 operació de floats, 3 d'enters, i 4 instruccions en total.</p>"
+          "en": "<p class=\"card-key\">Now you know that instructions do not only wait for the data of the instructions they depend on: they can also wait for an execution port to be available. And you know how much work each resource can do. Next, we will count how much work each iteration generates, to predict the time without simulating.</p><p class=\"card-point\"><b>A minimum</b>: the longest chain of dependences sets a minimum, reached only with resources to spare; if they are short, the critical path of the execution also goes through waits for resources.</p><p class=\"card-point\"><b>Two types of wait</b>: a cell with a dot (·) is a wait for input data; with an asterisk (*), for a busy execution port.</p><p class=\"card-point\"><b>Port conflict</b>: if several ready instructions can only use the same port, the oldest one starts, and the others wait for their turn.</p><p class=\"card-point\"><b>Pipelined</b>: each port starts one instruction per cycle, whatever its latency; in <span class=\"cpu\">L2-CPU</span>, per cycle, 1 load or store, 1 float operation, 3 integer operations, and 4 instructions in all.</p>",
+          "es": "<p class=\"card-key\">Ya sabes que las instrucciones no solo esperan los datos de las instrucciones de las que dependen: también pueden esperar a que haya un puerto de ejecución disponible. Y sabes cuánto trabajo puede hacer cada recurso. A continuación, contaremos cuánto trabajo genera cada iteración, para predecir el tiempo sin simular.</p><p class=\"card-point\"><b>Un mínimo</b>: la cadena de dependencias más larga determina un mínimo, que solo se alcanza con recursos de sobra; si faltan, el camino crítico de la ejecución también pasa por esperas a recursos.</p><p class=\"card-point\"><b>Dos tipos de espera</b>: una celda con un punto (·) es una espera por datos de entrada; con un asterisco (*), por un puerto de ejecución ocupado.</p><p class=\"card-point\"><b>Conflicto de puerto</b>: si varias instrucciones listas solo pueden usar el mismo puerto, empieza la más antigua, y las demás esperan su turno.</p><p class=\"card-point\"><b>Segmentado</b>: cada puerto empieza una instrucción por ciclo, sea cual sea su latencia; en <span class=\"cpu\">L2-CPU</span>, por ciclo, 1 carga o almacenamiento, 1 operación de floats, 3 de enteros, y 4 instrucciones en total.</p>",
+          "ca": "<p class=\"card-key\">Ja saps que les instruccions no només esperen les dades de les instruccions de les quals depenen: també poden esperar que hi hagi un port d'execució disponible. I saps quanta feina pot fer cada recurs. A continuació, comptarem quanta feina genera cada iteració, per predir el temps sense simular.</p><p class=\"card-point\"><b>Un mínim</b>: la cadena de dependències més llarga determina un mínim, que només s'assoleix amb recursos de sobres; si en falten, el camí crític de l'execució també passa per esperes a recursos.</p><p class=\"card-point\"><b>Dos tipus d'espera</b>: una cel·la amb un punt (·) és una espera per dades d'entrada; amb un asterisc (*), per un port d'execució ocupat.</p><p class=\"card-point\"><b>Conflicte de port</b>: si diverses instruccions a punt només poden fer servir el mateix port, comença la més antiga, i les altres esperen el seu torn.</p><p class=\"card-point\"><b>Segmentat</b>: cada port comença una instrucció per cicle, amb qualsevol latència; a <span class=\"cpu\">L2-CPU</span>, per cicle, 1 càrrega o emmagatzematge, 1 operació de floats, 3 d'enters, i 4 instruccions en total.</p>"
         },
         "actions": [
           "revertProcessor",
           "selectProcessor:L2-CPU",
-          "reveal:processor,programPorts",
-          "sidePanel:show",
-          "processorPanel:unfold",
+          "sidePanel:hide",
           "selectProgram:V3",
-          "programView:perf",
-          "switchTo:simulationComponent"
+          "reveal:timeline,timelineResources",
+          "switchTo:timelineComponent",
+          "timeline:critical=off",
+          "timeline:ports=on",
+          "timeline:portRows=on",
+          "timeline:cycles=30"
         ],
         "next": [
           "welcome"
@@ -1924,6 +1796,80 @@
         ]
       },
       {
+        "id": "q-pipe",
+        "type": "question",
+        "title": {
+          "en": "100 loads",
+          "es": "100 cargas",
+          "ca": "100 càrregues"
+        },
+        "questionText": {
+          "en": "<p><b>100 loads</b>, with their inputs ready, in port P1. The first one starts in cycle 1.</p><p><b>In which cycle does the last one finish?</b></p>",
+          "es": "<p><b>100 cargas (loads)</b>, con sus entradas listas, en el puerto P1. La primera empieza en el ciclo 1.</p><p><b>¿En qué ciclo acaba la última?</b></p>",
+          "ca": "<p><b>100 càrregues (loads)</b>, amb les entrades a punt, al port P1. La primera comença al cicle 1.</p><p><b>En quin cicle acaba l'última?</b></p>"
+        },
+        "answerMode": "number",
+        "answers": [],
+        "numericValue": 103,
+        "tolerance": 0.01,
+        "numericUnit": {
+          "en": "cycle",
+          "es": "ciclo",
+          "ca": "cicle"
+        },
+        "numericCorrect": {
+          "en": "Yes: the last one starts in cycle 100 and executes in 100, 101, 102 and 103. About 1 cycle for each load, not 4: <b>the capacity of a port (its throughput) is one instruction per cycle, whatever its latency</b>.",
+          "es": "Sí: la última empieza en el ciclo 100 y se ejecuta en el 100, 101, 102 y 103. Alrededor de 1 ciclo por carga (load), no 4: <b>la capacidad de un puerto (su throughput) es de una instrucción por ciclo, sea cual sea su latencia</b>.",
+          "ca": "Sí: l'última comença al cicle 100 i s'executa al 100, 101, 102 i 103. Al voltant d'1 cicle per càrrega (load), no 4: <b>la capacitat d'un port (el seu throughput) és d'una instrucció per cicle, sigui quina sigui la seva latència</b>."
+        },
+        "numericWrong": {
+          "en": "In which cycle does load number 100 <b>start</b>? And how many cycles does it execute, counting that one? (400 would be without overlapping them.)",
+          "es": "¿En qué ciclo <b>empieza</b> la carga (load) número 100? ¿Y cuántos ciclos se ejecuta, contando ese? (400 sería sin solaparlas.)",
+          "ca": "En quin cicle <b>comença</b> la càrrega (load) número 100? I quants cicles s'executa, comptant aquest? (400 seria sense solapar-les.)"
+        },
+        "help": {
+          "hint": {
+            "en": "Do it first with 4 loads, as in the timeline: the first starts in cycle 1; the fourth, in cycle 4.",
+            "es": "Hazlo primero con 4 cargas (loads), como en el timeline: la primera empieza en el ciclo 1; la cuarta, en el 4.",
+            "ca": "Fes-ho primer amb 4 càrregues (loads), com al timeline: la primera comença al cicle 1; la quarta, al 4."
+          },
+          "show": {
+            "text": {
+              "en": "<p>With 4 loads, the last one executes in cycles 4 to 7. With 100, in cycles 100 to …</p>",
+              "es": "<p>Con 4 cargas (loads), la última se ejecuta en los ciclos 4 a 7. Con 100, en los ciclos 100 a …</p>",
+              "ca": "<p>Amb 4 càrregues (loads), l'última s'executa als cicles 4 a 7. Amb 100, als cicles 100 a …</p>"
+            }
+          }
+        },
+        "position": "right",
+        "wWidth": 440,
+        "actions": [
+          "revertProcessor",
+          "selectProcessor:L2-CPU",
+          "sidePanel:hide",
+          "selectProgram:V3",
+          "reveal:timeline,timelineResources",
+          "switchTo:timelineComponent",
+          "timeline:critical=off",
+          "timeline:ports=on",
+          "timeline:portRows=on",
+          "timeline:cycles=30"
+        ],
+        "next": [
+          "q-count"
+        ],
+        "numericRange": [
+          100,
+          105
+        ],
+        "numericClose": {
+          "en": "Almost right: the last one starts in cycle 100 and executes in 100, 101, 102 and 103, so it finishes in 103. About 1 cycle for each load, not 4: <b>the capacity of a port (its throughput) is one instruction per cycle, whatever its latency</b>.",
+          "es": "Casi correcto: la última empieza en el ciclo 100 y se ejecuta en el 100, 101, 102 y 103, así que acaba en el 103. Alrededor de 1 ciclo por carga (load), no 4: <b>la capacidad de un puerto (su throughput) es de una instrucción por ciclo, sea cual sea su latencia</b>.",
+          "ca": "Gairebé correcte: l'última comença al cicle 100 i s'executa al 100, 101, 102 i 103, així que acaba al 103. Al voltant d'1 cicle per càrrega (load), no 4: <b>la capacitat d'un port (el seu throughput) és d'una instrucció per cicle, sigui quina sigui la seva latència</b>."
+        },
+        "wTop": 1
+      },
+      {
         "id": "q-count",
         "type": "question",
         "title": {
@@ -1933,8 +1879,8 @@
         },
         "questionText": {
           "en": "<p>One iteration of <span class=\"prog\">V3</span>: count in the program panel, only in the loop, the loads, the float additions and all the instructions.</p><p><b>How many cycles does each resource need, at least, on average?</b></p>",
-          "es": "<p>Una iteración de <span class=\"prog\">V3</span>: cuenta en el panel del programa, solo en el bucle, las cargas, las sumas de floats y todas las instrucciones.</p><p><b>¿Cuántos ciclos necesita cada recurso, como mínimo, de media?</b></p>",
-          "ca": "<p>Una iteració de <span class=\"prog\">V3</span>: compta al panell del programa, només al bucle, les càrregues, les sumes de floats i totes les instruccions.</p><p><b>Quants cicles necessita cada recurs, com a mínim, de mitjana?</b></p>"
+          "es": "<p>Una iteración de <span class=\"prog\">V3</span>: cuenta en el panel del programa, solo en el bucle, las cargas (loads), las sumas de floats y todas las instrucciones.</p><p><b>¿Cuántos ciclos necesita cada recurso, como mínimo, de media?</b></p>",
+          "ca": "<p>Una iteració de <span class=\"prog\">V3</span>: compta al panell del programa, només al bucle, les càrregues (loads), les sumes de floats i totes les instruccions.</p><p><b>Quants cicles necessita cada recurs, com a mínim, de mitjana?</b></p>"
         },
         "answerMode": "numbers",
         "answers": [],
@@ -1959,8 +1905,8 @@
             },
             "wrong": {
               "en": "How many loads, and how many can start per cycle? The latency does not count here.",
-              "es": "¿Cuántas cargas, y cuántas pueden empezar por ciclo? La latencia no cuenta aquí.",
-              "ca": "Quantes càrregues, i quantes en poden començar per cicle? La latència no compta aquí."
+              "es": "¿Cuántas cargas (loads), y cuántas pueden empezar por ciclo? La latencia no cuenta aquí.",
+              "ca": "Quantes càrregues (loads), i quantes en poden començar per cicle? La latència no compta aquí."
             }
           },
           {
@@ -2026,8 +1972,8 @@
           "show": {
             "text": {
               "en": "<p>Loads: 4 ÷ 1. Additions: 4 ÷ 1. All: 11 ÷ 4.</p>",
-              "es": "<p>Cargas: 4 ÷ 1. Sumas: 4 ÷ 1. Todas: 11 ÷ 4.</p>",
-              "ca": "<p>Càrregues: 4 ÷ 1. Sumes: 4 ÷ 1. Totes: 11 ÷ 4.</p>"
+              "es": "<p>Cargas (loads): 4 ÷ 1. Sumas: 4 ÷ 1. Todas: 11 ÷ 4.</p>",
+              "ca": "<p>Càrregues (loads): 4 ÷ 1. Sumes: 4 ÷ 1. Totes: 11 ÷ 4.</p>"
             },
             "selector": ".instructions-table"
           }
@@ -2056,8 +2002,8 @@
         },
         "questionText": {
           "en": "<p>An iteration of <span class=\"prog\">V3</span> needs: longest chain of dependences, 2 cycles; loads, 4 cycles; additions, 4 cycles; dispatch, 2.75 cycles.</p><p><b>How many cycles does each iteration take, at least, on average?</b></p>",
-          "es": "<p>Una iteración de <span class=\"prog\">V3</span> necesita: cadena de dependencias más larga, 2 ciclos; cargas, 4 ciclos; sumas, 4 ciclos; dispatch, 2,75 ciclos.</p><p><b>¿Cuántos ciclos tarda cada iteración, como mínimo, de media?</b></p>",
-          "ca": "<p>Una iteració de <span class=\"prog\">V3</span> necessita: cadena de dependències més llarga, 2 cicles; càrregues, 4 cicles; sumes, 4 cicles; dispatch, 2,75 cicles.</p><p><b>Quants cicles triga cada iteració, com a mínim, de mitjana?</b></p>"
+          "es": "<p>Una iteración de <span class=\"prog\">V3</span> necesita: cadena de dependencias más larga, 2 ciclos; cargas (loads), 4 ciclos; sumas, 4 ciclos; dispatch, 2,75 ciclos.</p><p><b>¿Cuántos ciclos tarda cada iteración, como mínimo, de media?</b></p>",
+          "ca": "<p>Una iteració de <span class=\"prog\">V3</span> necessita: cadena de dependències més llarga, 2 cicles; càrregues (loads), 4 cicles; sumes, 4 cicles; dispatch, 2,75 cicles.</p><p><b>Quants cicles triga cada iteració, com a mínim, de mitjana?</b></p>"
         },
         "answerMode": "single",
         "answers": [
@@ -2070,8 +2016,8 @@
             "isCorrect": true,
             "explanation": {
               "en": "Yes: they work at the same time, on different iterations: while P3 does the additions of an iteration, P1 already starts the loads of the next ones. The slowest one sets the pace: 4 cycles for 2 operations are <b>2 cycles per operation</b>, what the simulator measured and the rule of Lesson&nbsp;1 could not explain.",
-              "es": "Sí: trabajan a la vez, en iteraciones distintas: mientras P3 hace las sumas de una iteración, P1 ya empieza las cargas de las siguientes. Marca el ritmo el más lento: 4 ciclos para 2 operaciones son <b>2 ciclos por operación</b>, lo que midió el simulador y no podía explicar la regla de la Lección&nbsp;1.",
-              "ca": "Sí: treballen alhora, en iteracions diferents: mentre P3 fa les sumes d'una iteració, P1 ja comença les càrregues de les següents. Marca el ritme el més lent: 4 cicles per a 2 operacions són <b>2 cicles per operació</b>, el que va mesurar el simulador i no podia explicar la regla de la Lliçó&nbsp;1."
+              "es": "Sí: trabajan a la vez, en iteraciones distintas: mientras P3 hace las sumas de una iteración, P1 ya empieza las cargas (loads) de las siguientes. Marca el ritmo el más lento: 4 ciclos para 2 operaciones son <b>2 ciclos por operación</b>, lo que midió el simulador y no podía explicar la regla de la Lección&nbsp;1.",
+              "ca": "Sí: treballen alhora, en iteracions diferents: mentre P3 fa les sumes d'una iteració, P1 ja comença les càrregues (loads) de les següents. Marca el ritme el més lent: 4 cicles per a 2 operacions són <b>2 cicles per operació</b>, el que va mesurar el simulador i no podia explicar la regla de la Lliçó&nbsp;1."
             }
           },
           {
@@ -2083,8 +2029,8 @@
             "isCorrect": false,
             "explanation": {
               "en": "Are you sure that nothing can be done at the same time? Dispatching an addition and starting to execute a load?",
-              "es": "¿Seguro que nada se puede hacer a la vez? ¿Despachar una suma y empezar a ejecutar una carga?",
-              "ca": "Segur que no es pot fer res alhora? Despatxar una suma i començar a executar una càrrega?"
+              "es": "¿Seguro que nada se puede hacer a la vez? ¿Despachar una suma y empezar a ejecutar una carga (load)?",
+              "ca": "Segur que no es pot fer res alhora? Despatxar una suma i començar a executar una càrrega (load)?"
             }
           },
           {
@@ -2096,8 +2042,8 @@
             "isCorrect": false,
             "explanation": {
               "en": "In 2 cycles, how many loads can P1 start? And how many does an iteration have?",
-              "es": "En 2 ciclos, ¿cuántas cargas puede empezar P1? ¿Y cuántas tiene una iteración?",
-              "ca": "En 2 cicles, quantes càrregues pot començar P1? I quantes en té una iteració?"
+              "es": "En 2 ciclos, ¿cuántas cargas (loads) puede empezar P1? ¿Y cuántas tiene una iteración?",
+              "ca": "En 2 cicles, quantes càrregues (loads) pot començar P1? I quantes en té una iteració?"
             }
           },
           {
@@ -2197,18 +2143,18 @@
             },
             "correct": {
               "en": "Yes: 2 loads in P1, or 2 additions in P3; dispatch needs less: 7 ÷ 4 = 1.75. The chain of dependences of sum decides, 4 against 2: <b>the ports are free half of the time</b>, and that is why <span class=\"prog\">Base</span> does not notice that there are few. <span class=\"prog\">V1</span>, with 2 and 2, is just at the limit, and does not change either.",
-              "es": "Sí: 2 cargas en P1, o 2 sumas en P3; el dispatch necesita menos: 7 ÷ 4 = 1,75. Decide la cadena de dependencias de sum, 4 frente a 2: <b>los puertos están libres la mitad del tiempo</b>, y por eso <span class=\"prog\">Base</span> no nota que hay pocos. <span class=\"prog\">V1</span>, con 2 y 2, está justo en el límite, y tampoco cambia.",
-              "ca": "Sí: 2 càrregues a P1, o 2 sumes a P3; el dispatch necessita menys: 7 ÷ 4 = 1,75. Decideix la cadena de dependències de sum, 4 davant de 2: <b>els ports estan lliures la meitat del temps</b>, i per això <span class=\"prog\">Base</span> no nota que n'hi ha pocs. <span class=\"prog\">V1</span>, amb 2 i 2, és just al límit, i tampoc no canvia."
+              "es": "Sí: 2 cargas (loads) en P1, o 2 sumas en P3; el dispatch necesita menos: 7 ÷ 4 = 1,75. Decide la cadena de dependencias de sum, 4 frente a 2: <b>los puertos están libres la mitad del tiempo</b>, y por eso <span class=\"prog\">Base</span> no nota que hay pocos. <span class=\"prog\">V1</span>, con 2 y 2, está justo en el límite, y tampoco cambia.",
+              "ca": "Sí: 2 càrregues (loads) a P1, o 2 sumes a P3; el dispatch necessita menys: 7 ÷ 4 = 1,75. Decideix la cadena de dependències de sum, 4 davant de 2: <b>els ports estan lliures la meitat del temps</b>, i per això <span class=\"prog\">Base</span> no nota que n'hi ha pocs. <span class=\"prog\">V1</span>, amb 2 i 2, és just al límit, i tampoc no canvia."
             },
             "wrong": {
               "en": "Compute the three: loads ÷ 1, float additions ÷ 1, and all the instructions ÷ 4. Keep the largest.",
-              "es": "Calcula los tres: cargas ÷ 1, sumas de floats ÷ 1, y todas las instrucciones ÷ 4. Quédate con el mayor.",
-              "ca": "Calcula els tres: càrregues ÷ 1, sumes de floats ÷ 1, i totes les instruccions ÷ 4. Queda't amb el més gran."
+              "es": "Calcula los tres: cargas (loads) ÷ 1, sumas de floats ÷ 1, y todas las instrucciones ÷ 4. Quédate con el mayor.",
+              "ca": "Calcula els tres: càrregues (loads) ÷ 1, sumes de floats ÷ 1, i totes les instruccions ÷ 4. Queda't amb el més gran."
             },
             "wrongHigh": {
               "en": "Each resource on its own: do not add loads and additions. And the INT instructions can go to P0 or P2: they do not need P3.",
-              "es": "Cada recurso por separado: no sumes cargas y sumas. Y las instrucciones INT pueden ir a P0 o P2: no necesitan P3.",
-              "ca": "Cada recurs per separat: no sumis càrregues i sumes. I les instruccions INT poden anar a P0 o P2: no necessiten P3."
+              "es": "Cada recurso por separado: no sumes cargas (loads) y sumas. Y las instrucciones INT pueden ir a P0 o P2: no necesitan P3.",
+              "ca": "Cada recurs per separat: no sumis càrregues (loads) i sumes. I les instruccions INT poden anar a P0 o P2: no necessiten P3."
             }
           }
         ],
@@ -2221,8 +2167,8 @@
           "show": {
             "text": {
               "en": "<p><span class=\"prog\">Base</span> has 2 loads, 2 float additions and 3 instructions of control: 7 in all. Both additions read and write sum.</p>",
-              "es": "<p><span class=\"prog\">Base</span> tiene 2 cargas, 2 sumas de floats y 3 instrucciones de control: 7 en total. Las dos sumas leen y escriben sum.</p>",
-              "ca": "<p><span class=\"prog\">Base</span> té 2 càrregues, 2 sumes de floats i 3 instruccions de control: 7 en total. Totes dues sumes llegeixen i escriuen sum.</p>"
+              "es": "<p><span class=\"prog\">Base</span> tiene 2 cargas (loads), 2 sumas de floats y 3 instrucciones de control: 7 en total. Las dos sumas leen y escriben sum.</p>",
+              "ca": "<p><span class=\"prog\">Base</span> té 2 càrregues (loads), 2 sumes de floats i 3 instruccions de control: 7 en total. Totes dues sumes llegeixen i escriuen sum.</p>"
             },
             "selector": ".instructions-table"
           }
@@ -2296,18 +2242,18 @@
             },
             "correct": {
               "en": "Yes: 4 loads in P1, or 4 additions in P3.",
-              "es": "Sí: 4 cargas en P1, o 4 sumas en P3.",
-              "ca": "Sí: 4 càrregues a P1, o 4 sumes a P3."
+              "es": "Sí: 4 cargas (loads) en P1, o 4 sumas en P3.",
+              "ca": "Sí: 4 càrregues (loads) a P1, o 4 sumes a P3."
             },
             "wrong": {
               "en": "Loads ÷ 1, float additions ÷ 1, all ÷ 4: the largest of the three.",
-              "es": "Cargas ÷ 1, sumas de floats ÷ 1, todas ÷ 4: el mayor de los tres.",
-              "ca": "Càrregues ÷ 1, sumes de floats ÷ 1, totes ÷ 4: el més gran dels tres."
+              "es": "Cargas (loads) ÷ 1, sumas de floats ÷ 1, todas ÷ 4: el mayor de los tres.",
+              "ca": "Càrregues (loads) ÷ 1, sumes de floats ÷ 1, totes ÷ 4: el més gran dels tres."
             },
             "wrongHigh": {
               "en": "Each resource on its own: do not add loads and additions. And the INT instructions can go to P0 or P2: they do not need P3.",
-              "es": "Cada recurso por separado: no sumes cargas y sumas. Y las instrucciones INT pueden ir a P0 o P2: no necesitan P3.",
-              "ca": "Cada recurs per separat: no sumis càrregues i sumes. I les instruccions INT poden anar a P0 o P2: no necessiten P3."
+              "es": "Cada recurso por separado: no sumes cargas (loads) y sumas. Y las instrucciones INT pueden ir a P0 o P2: no necesitan P3.",
+              "ca": "Cada recurs per separat: no sumis càrregues (loads) i sumes. I les instruccions INT poden anar a P0 o P2: no necessiten P3."
             }
           },
           {
@@ -2383,9 +2329,9 @@
           },
           "ideas": [
             {
-              "en": "<b>Each resource sets a minimum per iteration: the instructions that must use it ÷ how many it can start per cycle.</b> In <span class=\"prog\">V3</span>: loads 4 ÷ 1 = 4, additions 4 ÷ 1 = 4, dispatch 11 ÷ 4 = 2.75. The latency does not count.",
-              "es": "<b>Cada recurso impone un mínimo por iteración: las instrucciones que tienen que usarlo ÷ cuántas puede empezar por ciclo.</b> En <span class=\"prog\">V3</span>: cargas 4 ÷ 1 = 4, sumas 4 ÷ 1 = 4, dispatch 11 ÷ 4 = 2,75. La latencia no cuenta.",
-              "ca": "<b>Cada recurs imposa un mínim per iteració: les instruccions que l'han de fer servir ÷ quantes en pot començar per cicle.</b> A <span class=\"prog\">V3</span>: càrregues 4 ÷ 1 = 4, sumes 4 ÷ 1 = 4, dispatch 11 ÷ 4 = 2,75. La latència no compta."
+              "en": "<b>Each resource sets a minimum per iteration: the instructions that must use it ÷ how many it can start per cycle.</b> In <span class=\"prog\">V3</span>: loads 4 ÷ 1 = 4, additions 4 ÷ 1 = 4, dispatch 11 ÷ 4 = 2.75. The latency does not count: 100 loads in one port take about 100 cycles, not 400.",
+              "es": "<b>Cada recurso impone un mínimo por iteración: las instrucciones que tienen que usarlo ÷ cuántas puede empezar por ciclo.</b> En <span class=\"prog\">V3</span>: cargas (loads) 4 ÷ 1 = 4, sumas 4 ÷ 1 = 4, dispatch 11 ÷ 4 = 2,75. La latencia no cuenta: 100 cargas en un puerto tardan unos 100 ciclos, no 400.",
+              "ca": "<b>Cada recurs imposa un mínim per iteració: les instruccions que l'han de fer servir ÷ quantes en pot començar per cicle.</b> A <span class=\"prog\">V3</span>: càrregues (loads) 4 ÷ 1 = 4, sumes 4 ÷ 1 = 4, dispatch 11 ÷ 4 = 2,75. La latència no compta: 100 càrregues en un port triguen uns 100 cicles, no 400."
             },
             {
               "en": "<b>The minimum time of an iteration is the largest of all the limits (the longest chain of dependences and each resource), not their sum or their mean</b>, because all of them can work at the same time. In <span class=\"prog\">V3</span>, 4 cycles per iteration: 2 per operation.",
@@ -2400,9 +2346,9 @@
           ]
         },
         "description": {
-          "en": "<p class=\"card-key\">Now you can compute by hand the minimum time of a loop on a processor: the next part turns these steps into a method, and checks it with the simulator.</p><p class=\"card-point\"><b>Each resource</b>: its instructions per iteration ÷ how many it can start per cycle.</p><p class=\"card-point\"><b>The largest limit</b>: the longest chain of dependences and the resources work at the same time; the slowest one decides.</p><p class=\"card-point\"><b>Who rules</b>: the chain in <span class=\"prog\">Base</span> and <span class=\"prog\">V2</span>, the ports in <span class=\"prog\">V3</span>.</p>",
-          "es": "<p class=\"card-key\">Ahora sabes calcular a mano el tiempo mínimo de un bucle en un procesador: la parte siguiente convierte estos pasos en un método, y lo comprueba con el simulador.</p><p class=\"card-point\"><b>Cada recurso</b>: sus instrucciones por iteración ÷ cuántas puede empezar por ciclo.</p><p class=\"card-point\"><b>El límite mayor</b>: la cadena de dependencias más larga y los recursos trabajan a la vez; decide el más lento.</p><p class=\"card-point\"><b>Quién manda</b>: la cadena en <span class=\"prog\">Base</span> y <span class=\"prog\">V2</span>, los puertos en <span class=\"prog\">V3</span>.</p>",
-          "ca": "<p class=\"card-key\">Ara saps calcular a mà el temps mínim d'un bucle en un processador: la part següent converteix aquests passos en un mètode, i el comprova amb el simulador.</p><p class=\"card-point\"><b>Cada recurs</b>: les seves instruccions per iteració ÷ quantes en pot començar per cicle.</p><p class=\"card-point\"><b>El límit més gran</b>: la cadena de dependències més llarga i els recursos treballen alhora; decideix el més lent.</p><p class=\"card-point\"><b>Qui mana</b>: la cadena a <span class=\"prog\">Base</span> i <span class=\"prog\">V2</span>, els ports a <span class=\"prog\">V3</span>.</p>"
+          "en": "<p class=\"card-key\">Now you can compute by hand the minimum time of a loop on a processor: the next part turns these steps into a method, and checks it with the simulator.</p><p class=\"card-point\"><b>Each resource</b>: its instructions per iteration ÷ how many it can start per cycle.</p><p class=\"card-point\"><b>Throughput, not latency</b>: many independent instructions take about one cycle each, and the latency is noticed only once.</p><p class=\"card-point\"><b>The largest limit</b>: the longest chain of dependences and the resources work at the same time; the slowest one decides.</p><p class=\"card-point\"><b>Who rules</b>: the chain in <span class=\"prog\">Base</span> and <span class=\"prog\">V2</span>, the ports in <span class=\"prog\">V3</span>.</p>",
+          "es": "<p class=\"card-key\">Ahora sabes calcular a mano el tiempo mínimo de un bucle en un procesador: la parte siguiente convierte estos pasos en un método, y lo comprueba con el simulador.</p><p class=\"card-point\"><b>Cada recurso</b>: sus instrucciones por iteración ÷ cuántas puede empezar por ciclo.</p><p class=\"card-point\"><b>Throughput, no latencia</b>: muchas instrucciones independientes tardan alrededor de un ciclo cada una, y la latencia solo se nota una vez.</p><p class=\"card-point\"><b>El límite mayor</b>: la cadena de dependencias más larga y los recursos trabajan a la vez; decide el más lento.</p><p class=\"card-point\"><b>Quién manda</b>: la cadena en <span class=\"prog\">Base</span> y <span class=\"prog\">V2</span>, los puertos en <span class=\"prog\">V3</span>.</p>",
+          "ca": "<p class=\"card-key\">Ara saps calcular a mà el temps mínim d'un bucle en un processador: la part següent converteix aquests passos en un mètode, i el comprova amb el simulador.</p><p class=\"card-point\"><b>Cada recurs</b>: les seves instruccions per iteració ÷ quantes en pot començar per cicle.</p><p class=\"card-point\"><b>Throughput, no latència</b>: moltes instruccions independents triguen al voltant d'un cicle cadascuna, i la latència només es nota una vegada.</p><p class=\"card-point\"><b>El límit més gran</b>: la cadena de dependències més llarga i els recursos treballen alhora; decideix el més lent.</p><p class=\"card-point\"><b>Qui mana</b>: la cadena a <span class=\"prog\">Base</span> i <span class=\"prog\">V2</span>, els ports a <span class=\"prog\">V3</span>.</p>"
         },
         "actions": [
           "revertProcessor",
@@ -2542,8 +2488,8 @@
         "graphWindow": "top-right",
         "description": {
           "en": "<p>Two options of the graph that Lesson 1 did not use:</p><p><b>Latencies</b>: each instruction shows its latency. Adding those of the chain of dependences in red gives its bound: in <span class=\"prog\">V3</span>, 2 cycles.</p><p><b>Non-cyclic nodes</b>: it adds the instructions that are in no chain between iterations, such as the loads. Each iteration starts them anew: they do not count in the latency bound, but they do in the throughput bound.</p><p>▶ Show me opens the graph of <span class=\"prog\">V3</span> with both options.</p>",
-          "es": "<p>Dos opciones del grafo que la Lección 1 no usaba:</p><p><b>Latencias</b>: cada instrucción muestra su latencia. Sumando las de la cadena de dependencias en rojo sale su cota: en <span class=\"prog\">V3</span>, 2 ciclos.</p><p><b>Nodos no cíclicos</b>: añade las instrucciones que no están en ninguna cadena entre iteraciones, como las cargas. Cada iteración las empieza de nuevo: no cuentan en la cota de latencia, pero sí en la de throughput.</p><p>▶ Muéstramelo abre el grafo de <span class=\"prog\">V3</span> con las dos opciones.</p>",
-          "ca": "<p>Dues opcions del graf que la Lliçó 1 no feia servir:</p><p><b>Latències</b>: cada instrucció mostra la seva latència. Sumant les de la cadena de dependències en vermell surt la seva cota: a <span class=\"prog\">V3</span>, 2 cicles.</p><p><b>Nodes no cíclics</b>: afegeix les instruccions que no són en cap cadena entre iteracions, com les càrregues. Cada iteració les comença de nou: no compten a la cota de latència, però sí a la de throughput.</p><p>▶ Mostra-m'ho obre el graf de <span class=\"prog\">V3</span> amb les dues opcions.</p>"
+          "es": "<p>Dos opciones del grafo que la Lección 1 no usaba:</p><p><b>Latencias</b>: cada instrucción muestra su latencia. Sumando las de la cadena de dependencias en rojo sale su cota: en <span class=\"prog\">V3</span>, 2 ciclos.</p><p><b>Nodos no cíclicos</b>: añade las instrucciones que no están en ninguna cadena entre iteraciones, como las cargas (loads). Cada iteración las empieza de nuevo: no cuentan en la cota de latencia, pero sí en la de throughput.</p><p>▶ Muéstramelo abre el grafo de <span class=\"prog\">V3</span> con las dos opciones.</p>",
+          "ca": "<p>Dues opcions del graf que la Lliçó 1 no feia servir:</p><p><b>Latències</b>: cada instrucció mostra la seva latència. Sumant les de la cadena de dependències en vermell surt la seva cota: a <span class=\"prog\">V3</span>, 2 cicles.</p><p><b>Nodes no cíclics</b>: afegeix les instruccions que no són en cap cadena entre iteracions, com les càrregues (loads). Cada iteració les comença de nou: no compten a la cota de latència, però sí a la de throughput.</p><p>▶ Mostra-m'ho obre el graf de <span class=\"prog\">V3</span> amb les dues opcions.</p>"
         },
         "showMe": [
           "graphOption:latencies=on",
@@ -2628,13 +2574,13 @@
             },
             "correct": {
               "en": "Yes: P1, with the load and the store, and P3, with the addition and the multiplication.",
-              "es": "Sí: P1, con la carga y el almacenamiento, y P3, con la suma y la multiplicación.",
-              "ca": "Sí: P1, amb la càrrega i l'emmagatzematge, i P3, amb la suma i la multiplicació."
+              "es": "Sí: P1, con la carga (load) y el almacenamiento, y P3, con la suma y la multiplicación.",
+              "ca": "Sí: P1, amb la càrrega (load) i l'emmagatzematge, i P3, amb la suma i la multiplicació."
             },
             "wrong": {
               "en": "Loads and stores ÷ 1, float operations ÷ 1, all ÷ 4: the largest of the three.",
-              "es": "Cargas y almacenamientos ÷ 1, operaciones de floats ÷ 1, todas ÷ 4: el mayor de los tres.",
-              "ca": "Càrregues i emmagatzematges ÷ 1, operacions de floats ÷ 1, totes ÷ 4: el més gran dels tres."
+              "es": "Cargas (loads) y almacenamientos ÷ 1, operaciones de floats ÷ 1, todas ÷ 4: el mayor de los tres.",
+              "ca": "Càrregues (loads) i emmagatzematges ÷ 1, operacions de floats ÷ 1, totes ÷ 4: el més gran dels tres."
             },
             "wrongHigh": {
               "en": "Each resource on its own. And the INT instructions can go to P0 or P2: they do not need P3.",
@@ -2676,8 +2622,8 @@
           "show": {
             "text": {
               "en": "<p>In the table: 2 rows MEM, a load and a store; 2 rows FLOAT, an addition and a multiplication; and 3 of control.</p>",
-              "es": "<p>En la tabla: 2 filas MEM, una carga y un almacenamiento; 2 filas FLOAT, una suma y una multiplicación; y 3 de control.</p>",
-              "ca": "<p>A la taula: 2 files MEM, una càrrega i un emmagatzematge; 2 files FLOAT, una suma i una multiplicació; i 3 de control.</p>"
+              "es": "<p>En la tabla: 2 filas MEM, una carga (load) y un almacenamiento; 2 filas FLOAT, una suma y una multiplicación; y 3 de control.</p>",
+              "ca": "<p>A la taula: 2 files MEM, una càrrega (load) i un emmagatzematge; 2 files FLOAT, una suma i una multiplicació; i 3 de control.</p>"
             },
             "selector": ".instructions-table"
           }
@@ -2802,8 +2748,8 @@
           {
             "text": {
               "en": "In cycle 8 it was still waiting for its load [1,2] x = X[i], which reads memory",
-              "es": "En el ciclo 8 todavía esperaba a su carga [1,2] x = X[i], que lee de memoria",
-              "ca": "Al cicle 8 encara esperava la seva càrrega [1,2] x = X[i], que llegeix de memòria"
+              "es": "En el ciclo 8 todavía esperaba a su carga (load) [1,2] x = X[i], que lee de memoria",
+              "ca": "Al cicle 8 encara esperava la seva càrrega (load) [1,2] x = X[i], que llegeix de memòria"
             },
             "isCorrect": false,
             "explanation": {
@@ -3204,8 +3150,8 @@
           {
             "label": {
               "en": "Another port for loads",
-              "es": "Otro puerto para cargas",
-              "ca": "Un altre port per a càrregues"
+              "es": "Otro puerto para cargas (loads)",
+              "ca": "Un altre port per a càrregues (loads)"
             },
             "actions": [
               "revertProcessor",
@@ -3255,8 +3201,8 @@
         ],
         "doneDescription": {
           "en": "<p>With your purchase <span class=\"prog\">V3</span> takes <b>{{cyclesPerAlgOp}}</b> cycles per operation. The three options:</p><ul><li>another port for loads: the additions still need 4: <b>2.01</b>;</li><li>another port for floats: the loads still need 4: <b>2.01</b>;</li><li>both: <b>1.39</b>.</li></ul><p>When two resources limit equally, improving only one is wasted money.</p>",
-          "es": "<p>Con tu compra <span class=\"prog\">V3</span> tarda <b>{{cyclesPerAlgOp}}</b> ciclos por operación. Las tres opciones:</p><ul><li>otro puerto para cargas: las sumas siguen necesitando 4: <b>2,01</b>;</li><li>otro puerto para floats: las cargas siguen necesitando 4: <b>2,01</b>;</li><li>los dos: <b>1,39</b>.</li></ul><p>Cuando dos recursos limitan por igual, mejorar solo uno es tirar el dinero.</p>",
-          "ca": "<p>Amb la teva compra <span class=\"prog\">V3</span> triga <b>{{cyclesPerAlgOp}}</b> cicles per operació. Les tres opcions:</p><ul><li>un altre port per a càrregues: les sumes continuen necessitant 4: <b>2,01</b>;</li><li>un altre port per a floats: les càrregues continuen necessitant 4: <b>2,01</b>;</li><li>tots dos: <b>1,39</b>.</li></ul><p>Quan dos recursos limiten per igual, millorar-ne només un és llençar els diners.</p>"
+          "es": "<p>Con tu compra <span class=\"prog\">V3</span> tarda <b>{{cyclesPerAlgOp}}</b> ciclos por operación. Las tres opciones:</p><ul><li>otro puerto para cargas (loads): las sumas siguen necesitando 4: <b>2,01</b>;</li><li>otro puerto para floats: las cargas siguen necesitando 4: <b>2,01</b>;</li><li>los dos: <b>1,39</b>.</li></ul><p>Cuando dos recursos limitan por igual, mejorar solo uno es tirar el dinero.</p>",
+          "ca": "<p>Amb la teva compra <span class=\"prog\">V3</span> triga <b>{{cyclesPerAlgOp}}</b> cicles per operació. Les tres opcions:</p><ul><li>un altre port per a càrregues (loads): les sumes continuen necessitant 4: <b>2,01</b>;</li><li>un altre port per a floats: les càrregues continuen necessitant 4: <b>2,01</b>;</li><li>tots dos: <b>1,39</b>.</li></ul><p>Quan dos recursos limiten per igual, millorar-ne només un és llençar els diners.</p>"
         },
         "next": [
           "q-next"
@@ -3272,8 +3218,8 @@
         },
         "questionText": {
           "en": "<p>With 2 ports for loads and 2 for floats, <span class=\"prog\">V3</span> takes 1.39 cycles per operation: 2.78 per iteration. The longest chain of dependences would give 2 per iteration.</p><p><b>Who limits now?</b></p>",
-          "es": "<p>Con 2 puertos para cargas y 2 para floats, <span class=\"prog\">V3</span> tarda 1,39 ciclos por operación: 2,78 por iteración. La cadena de dependencias más larga daría 2 por iteración.</p><p><b>¿Quién limita ahora?</b></p>",
-          "ca": "<p>Amb 2 ports per a càrregues i 2 per a floats, <span class=\"prog\">V3</span> triga 1,39 cicles per operació: 2,78 per iteració. La cadena de dependències més llarga donaria 2 per iteració.</p><p><b>Qui limita ara?</b></p>"
+          "es": "<p>Con 2 puertos para cargas (loads) y 2 para floats, <span class=\"prog\">V3</span> tarda 1,39 ciclos por operación: 2,78 por iteración. La cadena de dependencias más larga daría 2 por iteración.</p><p><b>¿Quién limita ahora?</b></p>",
+          "ca": "<p>Amb 2 ports per a càrregues (loads) i 2 per a floats, <span class=\"prog\">V3</span> triga 1,39 cicles per operació: 2,78 per iteració. La cadena de dependències més llarga donaria 2 per iteració.</p><p><b>Qui limita ara?</b></p>"
         },
         "answerMode": "single",
         "answers": [
@@ -3312,8 +3258,8 @@
             "isCorrect": false,
             "explanation": {
               "en": "There are 4 loads, and now 2 can start per cycle: how many cycles is that?",
-              "es": "Hay 4 cargas, y ahora pueden empezar 2 por ciclo: ¿cuántos ciclos son?",
-              "ca": "Hi ha 4 càrregues, i ara en poden començar 2 per cicle: quants cicles són?"
+              "es": "Hay 4 cargas (loads), y ahora pueden empezar 2 por ciclo: ¿cuántos ciclos son?",
+              "ca": "Hi ha 4 càrregues (loads), i ara en poden començar 2 per cicle: quants cicles són?"
             }
           },
           {
@@ -3339,8 +3285,8 @@
           "show": {
             "text": {
               "en": "<p>Longest chain of dependences: 2. Loads: 4 ÷ 2. Additions: 4 ÷ 2. All: 11 ÷ 4.</p>",
-              "es": "<p>Cadena de dependencias más larga: 2. Cargas: 4 ÷ 2. Sumas: 4 ÷ 2. Todas: 11 ÷ 4.</p>",
-              "ca": "<p>Cadena de dependències més llarga: 2. Càrregues: 4 ÷ 2. Sumes: 4 ÷ 2. Totes: 11 ÷ 4.</p>"
+              "es": "<p>Cadena de dependencias más larga: 2. Cargas (loads): 4 ÷ 2. Sumas: 4 ÷ 2. Todas: 11 ÷ 4.</p>",
+              "ca": "<p>Cadena de dependències més llarga: 2. Càrregues (loads): 4 ÷ 2. Sumes: 4 ÷ 2. Totes: 11 ÷ 4.</p>"
             }
           }
         },
@@ -3416,8 +3362,8 @@
         },
         "description": {
           "en": "<p>Your prediction: {{answerCheck.scale-predict.0}}. The simulator: <b>{{cyclesPerAlgOp}}</b> cycles per operation.</p><p style=\"padding-left:1.2em\">longest chain of dependences: that of i, 1 cycle;<br>port P1: the load <b>and the store</b>, 2 cycles: <b>it decides</b>;<br>port P3: the multiplication, 1 cycle;<br>dispatch: 6 ÷ 4 = 1.5 cycles.</p><p>If you said 1, you counted only the chain. If you said 1.5, you forgot that the store also uses P1: then dispatch rules.</p>",
-          "es": "<p>Tu predicción: {{answerCheck.scale-predict.0}}. El simulador: <b>{{cyclesPerAlgOp}}</b> ciclos por operación.</p><p style=\"padding-left:1.2em\">cadena de dependencias más larga: la de i, 1 ciclo;<br>puerto P1: la carga <b>y el almacenamiento</b>, 2 ciclos: <b>es el que decide</b>;<br>puerto P3: la multiplicación, 1 ciclo;<br>dispatch: 6 ÷ 4 = 1,5 ciclos.</p><p>Si dijiste 1, contaste solo la cadena. Si dijiste 1,5, olvidaste que el almacenamiento también usa P1: entonces manda el dispatch.</p>",
-          "ca": "<p>La teva predicció: {{answerCheck.scale-predict.0}}. El simulador: <b>{{cyclesPerAlgOp}}</b> cicles per operació.</p><p style=\"padding-left:1.2em\">cadena de dependències més llarga: la de i, 1 cicle;<br>port P1: la càrrega <b>i l'emmagatzematge</b>, 2 cicles: <b>és el que decideix</b>;<br>port P3: la multiplicació, 1 cicle;<br>dispatch: 6 ÷ 4 = 1,5 cicles.</p><p>Si vas dir 1, només vas comptar la cadena. Si vas dir 1,5, vas oblidar que l'emmagatzematge també fa servir P1: aleshores mana el dispatch.</p>"
+          "es": "<p>Tu predicción: {{answerCheck.scale-predict.0}}. El simulador: <b>{{cyclesPerAlgOp}}</b> ciclos por operación.</p><p style=\"padding-left:1.2em\">cadena de dependencias más larga: la de i, 1 ciclo;<br>puerto P1: la carga (load) <b>y el almacenamiento</b>, 2 ciclos: <b>es el que decide</b>;<br>puerto P3: la multiplicación, 1 ciclo;<br>dispatch: 6 ÷ 4 = 1,5 ciclos.</p><p>Si dijiste 1, contaste solo la cadena. Si dijiste 1,5, olvidaste que el almacenamiento también usa P1: entonces manda el dispatch.</p>",
+          "ca": "<p>La teva predicció: {{answerCheck.scale-predict.0}}. El simulador: <b>{{cyclesPerAlgOp}}</b> cicles per operació.</p><p style=\"padding-left:1.2em\">cadena de dependències més llarga: la de i, 1 cicle;<br>port P1: la càrrega (load) <b>i l'emmagatzematge</b>, 2 cicles: <b>és el que decideix</b>;<br>port P3: la multiplicació, 1 cicle;<br>dispatch: 6 ÷ 4 = 1,5 cicles.</p><p>Si vas dir 1, només vas comptar la cadena. Si vas dir 1,5, vas oblidar que l'emmagatzematge també fa servir P1: aleshores mana el dispatch.</p>"
         },
         "anchor": "#right-panel",
         "position": "inside-top-left",
@@ -3540,8 +3486,8 @@
         },
         "questionText": {
           "en": "<p>The processor on the left, <span class=\"cpu\">L2-MEM</span>, has now <b>two ports</b> for loads and stores. <b>How many cycles per operation will <span class=\"prog\">SCALE</span> take?</b></p>",
-          "es": "<p>El procesador de la izquierda, <span class=\"cpu\">L2-MEM</span>, tiene ahora <b>dos puertos</b> para cargas y almacenamientos. <b>¿Cuántos ciclos por operación tardará <span class=\"prog\">SCALE</span>?</b></p>",
-          "ca": "<p>El processador de l'esquerra, <span class=\"cpu\">L2-MEM</span>, té ara <b>dos ports</b> per a càrregues i emmagatzematges. <b>Quants cicles per operació trigarà <span class=\"prog\">SCALE</span>?</b></p>"
+          "es": "<p>El procesador de la izquierda, <span class=\"cpu\">L2-MEM</span>, tiene ahora <b>dos puertos</b> para cargas (loads) y almacenamientos. <b>¿Cuántos ciclos por operación tardará <span class=\"prog\">SCALE</span>?</b></p>",
+          "ca": "<p>El processador de l'esquerra, <span class=\"cpu\">L2-MEM</span>, té ara <b>dos ports</b> per a càrregues (loads) i emmagatzematges. <b>Quants cicles per operació trigarà <span class=\"prog\">SCALE</span>?</b></p>"
         },
         "answerMode": "numbers",
         "answers": [],
@@ -3587,8 +3533,8 @@
         },
         "description": {
           "en": "<p>Your prediction: {{answerCheck.scale-new.0}}. The simulator: <b>{{cyclesPerAlgOp}}</b> cycles per operation.</p><p>The loads and stores need now 2 ÷ 2 = 1 cycle, like the chain of dependences of i. But <b>dispatch</b> still needs 6 ÷ 4 = <b>1.5</b>, and takes over. If you expected 1, half, you forgot the limit that came behind.</p><p>Check it in the <b>Static Analysis</b> panel: now the mark max is on Dispatch.</p><p>You have analysed a loop and a processor that you had not seen: its time, what limits it, what to buy and what you gain.</p>",
-          "es": "<p>Tu predicción: {{answerCheck.scale-new.0}}. El simulador: <b>{{cyclesPerAlgOp}}</b> ciclos por operación.</p><p>Las cargas y los almacenamientos necesitan ahora 2 ÷ 2 = 1 ciclo, como la cadena de dependencias de i. Pero el <b>dispatch</b> sigue necesitando 6 ÷ 4 = <b>1,5</b>, y pasa a mandar. Si esperabas 1, la mitad, olvidaste el límite que venía detrás.</p><p>Compruébalo en el panel de <b>Análisis estático</b>: ahora la marca max está en Dispatch.</p><p>Has analizado un bucle y un procesador que no habías visto: cuánto tarda, qué lo limita, qué comprar y cuánto se gana.</p>",
-          "ca": "<p>La teva predicció: {{answerCheck.scale-new.0}}. El simulador: <b>{{cyclesPerAlgOp}}</b> cicles per operació.</p><p>Les càrregues i els emmagatzematges necessiten ara 2 ÷ 2 = 1 cicle, com la cadena de dependències de i. Però el <b>dispatch</b> continua necessitant 6 ÷ 4 = <b>1,5</b>, i passa a manar. Si esperaves 1, la meitat, vas oblidar el límit que venia darrere.</p><p>Comprova-ho al panell d'<b>Anàlisi estàtica</b>: ara la marca max és a Dispatch.</p><p>Has analitzat un bucle i un processador que no havies vist: quant triga, què el limita, què comprar i quant s'hi guanya.</p>"
+          "es": "<p>Tu predicción: {{answerCheck.scale-new.0}}. El simulador: <b>{{cyclesPerAlgOp}}</b> ciclos por operación.</p><p>Las cargas (loads) y los almacenamientos necesitan ahora 2 ÷ 2 = 1 ciclo, como la cadena de dependencias de i. Pero el <b>dispatch</b> sigue necesitando 6 ÷ 4 = <b>1,5</b>, y pasa a mandar. Si esperabas 1, la mitad, olvidaste el límite que venía detrás.</p><p>Compruébalo en el panel de <b>Análisis estático</b>: ahora la marca max está en Dispatch.</p><p>Has analizado un bucle y un procesador que no habías visto: cuánto tarda, qué lo limita, qué comprar y cuánto se gana.</p>",
+          "ca": "<p>La teva predicció: {{answerCheck.scale-new.0}}. El simulador: <b>{{cyclesPerAlgOp}}</b> cicles per operació.</p><p>Les càrregues (loads) i els emmagatzematges necessiten ara 2 ÷ 2 = 1 cicle, com la cadena de dependències de i. Però el <b>dispatch</b> continua necessitant 6 ÷ 4 = <b>1,5</b>, i passa a manar. Si esperaves 1, la meitat, vas oblidar el límit que venia darrere.</p><p>Comprova-ho al panell d'<b>Anàlisi estàtica</b>: ara la marca max és a Dispatch.</p><p>Has analitzat un bucle i un processador que no havies vist: quant triga, què el limita, què comprar i quant s'hi guanya.</p>"
         },
         "anchor": "#right-panel",
         "position": "inside-top-left",
