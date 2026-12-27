@@ -1637,7 +1637,7 @@
           "timeline:portRows=off",
           "timeline:cycles=22",
           "timeline:rows=17",
-          "timeline:scale=1.3"
+          "timeline:scale=1.05"
         ],
         "next": [
           "recap-1"
@@ -1673,7 +1673,11 @@
                 "es": "<p><b>Señala</b> una celda con un punto (·) de [1,6] a = a + b: se marcan las instrucciones que le dan sus entradas, las cargas (loads) [1,2] a = V[i] y [1,3] b = W[i]. La última, [1,3], acaba en el ciclo 10.</p>",
                 "en": "<p><b>Point at</b> a cell with a dot (·) of [1,6] a = a + b: the instructions that give it its inputs are marked, the loads [1,2] a = V[i] and [1,3] b = W[i]. The last one, [1,3], ends in cycle 10.</p>",
                 "ca": "<p><b>Assenyala</b> una cel·la amb un punt (·) de [1,6] a = a + b: es marquen les instruccions que li donen les entrades, les càrregues (loads) [1,2] a = V[i] i [1,3] b = W[i]. L'última, [1,3], acaba al cicle 10.</p>"
-              }
+              },
+              "actions": [
+                "timeline:pin=off",
+                "timeline:details=off"
+              ]
             },
             {
               "targets": [
@@ -1866,8 +1870,7 @@
           "en": "Almost right: the last one starts in cycle 100 and executes in 100, 101, 102 and 103, so it finishes in 103. About 1 cycle for each load, not 4: <b>the capacity of a port (its throughput) is one instruction per cycle, whatever its latency</b>.",
           "es": "Casi correcto: la última empieza en el ciclo 100 y se ejecuta en el 100, 101, 102 y 103, así que acaba en el 103. Alrededor de 1 ciclo por carga (load), no 4: <b>la capacidad de un puerto (su throughput) es de una instrucción por ciclo, sea cual sea su latencia</b>.",
           "ca": "Gairebé correcte: l'última comença al cicle 100 i s'executa al 100, 101, 102 i 103, així que acaba al 103. Al voltant d'1 cicle per càrrega (load), no 4: <b>la capacitat d'un port (el seu throughput) és d'una instrucció per cicle, sigui quina sigui la seva latència</b>."
-        },
-        "wTop": 1
+        }
       },
       {
         "id": "q-count",
