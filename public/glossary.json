@@ -241,6 +241,32 @@
         "ca": "<p>El temps, mesurat en cicles de rellotge o en nanosegons, des que una operació comença (una instrucció, o una petició a la memòria) fins que el seu resultat està disponible i una altra instrucció el pot fer servir.</p><p><b>Latència d'una instrucció</b>: els cicles que triga una unitat funcional a produir el resultat. Per exemple, 1 cicle una suma entera, de 3 a 5 una suma real o un FMA, i bastants més una divisió o una arrel quadrada.</p><p><b>Latència de memòria</b>: el temps d'una lectura depèn d'on és la dada. Si és a la cache L1, són uns pocs cicles. Si falla, cal portar-la de L2, de L3 o de la DRAM, i poden ser centenars de cicles.</p><p><b>Latència i throughput</b>: la latència és el que triga <i>una</i> operació, i el throughput, quantes se'n completen per cicle. Una cadena d'operacions dependents avança al ritme de la latència; les operacions independents se solapen i avancen al ritme del throughput.</p><p>A RVCAT, cada tipus d'instrucció té la latència que indica el processador; una fallada de la cache hi suma la penalització de fallada.</p>"
       }
     },
+    "seqmodel": {
+      "term": {
+        "en": "Sequential execution model",
+        "es": "Modelo de ejecución secuencial",
+        "ca": "Model d'execució seqüencial"
+      },
+      "forms": {
+        "en": [
+          "sequential execution model",
+          "sequential model"
+        ],
+        "es": [
+          "modelo de ejecución secuencial",
+          "modelo secuencial"
+        ],
+        "ca": [
+          "model d'execució seqüencial",
+          "model seqüencial"
+        ]
+      },
+      "def": {
+        "en": "<p>The processor executes the instructions one at a time, in the order of the program: each one starts when the previous one ends. It is the model used to program and to debug a program step by step, but almost no processor works like that: to speed up the execution, they use different strategies based on parallelism, at the cost of making the time harder to predict.</p>",
+        "es": "<p>El procesador ejecuta las instrucciones de una en una, en el orden del programa: cada una empieza cuando acaba la anterior. Es el modelo que se usa para programar y para depurar paso a paso un programa, pero casi ningún procesador funciona así: para acelerar la ejecución, se usan diferentes estrategias basadas en el paralelismo, a costa de que sea más difícil predecir el tiempo.</p>",
+        "ca": "<p>El processador executa les instruccions d'una en una, en l'ordre del programa: cadascuna comença quan acaba l'anterior. És el model que es fa servir per programar i per depurar pas a pas un programa, però gairebé cap processador no funciona així: per accelerar l'execució, es fan servir diferents estratègies basades en el paral·lelisme, a costa que sigui més difícil predir el temps.</p>"
+      }
+    },
     "timeline": {
       "term": {
         "en": "Timeline",
@@ -711,6 +737,29 @@
         "en": "<p>Applying the same operation to several data at the same time. A SIMD instruction (<i>Single Instruction, Multiple Data</i>) operates on a vector: for example, it adds 4 doubles in a single instruction.</p>",
         "es": "<p>Aplicar la misma operación a varios datos a la vez. Una instrucción SIMD (<i>Single Instruction, Multiple Data</i>) opera sobre un vector: por ejemplo, suma 4 doubles en una sola instrucción.</p>",
         "ca": "<p>Aplicar la mateixa operació a diverses dades alhora. Una instrucció SIMD (<i>Single Instruction, Multiple Data</i>) opera sobre un vector: per exemple, suma 4 doubles en una sola instrucció.</p>"
+      }
+    },
+    "parallelism": {
+      "term": {
+        "en": "Parallelism",
+        "es": "Paralelismo",
+        "ca": "Paral·lelisme"
+      },
+      "forms": {
+        "en": [
+          "parallelism"
+        ],
+        "es": [
+          "paralelismo"
+        ],
+        "ca": [
+          "paral·lelisme"
+        ]
+      },
+      "def": {
+        "en": "<p>Doing several things at the same time. There are three kinds: <b>instruction-level parallelism</b>, the processor executes several instructions of the same program at the same time (what RVCAT shows); <b>data-level parallelism</b> (SIMD), an instruction operates on several data at the same time; and <b>thread-level parallelism</b>, several threads of execution, on several cores (not in RVCAT).</p><p>To execute several instructions at the same time there are two strategies: <b>pipelining</b>, which overlaps the stages of successive instructions, and <b>duplication</b> of resources, which executes several instructions in the same stage at the same time.</p>",
+        "es": "<p>Hacer varias cosas a la vez. Hay tres tipos: el <b>paralelismo a nivel de instrucción</b>, el procesador ejecuta varias instrucciones de un mismo programa a la vez (lo que muestra RVCAT); el <b>paralelismo de datos</b> (SIMD), una instrucción opera sobre varios datos a la vez; y el <b>paralelismo de threads</b>, varios hilos de ejecución, en varios núcleos (no en RVCAT).</p><p>Para ejecutar varias instrucciones a la vez hay dos estrategias: la <b>segmentación</b>, que solapa las etapas de instrucciones sucesivas, y la <b>duplicación</b> de recursos, que ejecuta varias instrucciones en la misma etapa a la vez.</p>",
+        "ca": "<p>Fer diverses coses alhora. N'hi ha tres tipus: el <b>paral·lelisme a nivell d'instrucció</b>, el processador executa diverses instruccions d'un mateix programa alhora (el que mostra RVCAT); el <b>paral·lelisme de dades</b> (SIMD), una instrucció opera sobre diverses dades alhora; i el <b>paral·lelisme de threads</b>, diversos fils d'execució, en diversos nuclis (no a RVCAT).</p><p>Per executar diverses instruccions alhora hi ha dues estratègies: la <b>segmentació</b>, que solapa les etapes d'instruccions successives, i la <b>duplicació</b> de recursos, que executa diverses instruccions a la mateixa etapa alhora.</p>"
       }
     },
     "ports": {

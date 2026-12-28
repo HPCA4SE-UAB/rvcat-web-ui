@@ -1405,32 +1405,49 @@
         },
         "selfCheck": {
           "prompt": {
-            "en": "<p>Before you read the conclusions of this part, <b>write your own</b>: the <b>3 most important ideas</b> that you think you have learned, one sentence for each one.</p>",
-            "es": "<p>Antes de leer las conclusiones de esta parte, <b>escribe las tuyas</b>: las <b>3 ideas más importantes</b> que crees haber aprendido, una frase para cada una.</p>",
-            "ca": "<p>Abans de llegir les conclusions d'aquesta part, <b>escriu les teves</b>: les <b>3 idees més importants</b> que creus haver après, una frase per a cadascuna.</p>"
+            "en": "<p>Before you read the conclusions of this part, <b>answer briefly</b>, in your own words, these questions:</p>",
+            "es": "<p>Antes de leer las conclusiones de esta parte, <b>responde brevemente</b>, con tus palabras, a estas preguntas:</p>",
+            "ca": "<p>Abans de llegir les conclusions d'aquesta part, <b>respon breument</b>, amb les teves paraules, aquestes preguntes:</p>"
           },
           "ideas": [
             {
-              "en": "The performance of a loop is measured with a number that does not depend on N: the <b>cycles per algorithmic operation</b>, the constant of Θ(N). It splits into <b>instructions per operation</b> × <b>cycles per instruction</b> (1/IPC).",
-              "es": "El rendimiento de un bucle se mide con un número que no depende de N: los <b>ciclos por operación algorítmica</b>, la constante de Θ(N). Se descompone en <b>instrucciones por operación</b> × <b>ciclos por instrucción</b> (1/IPC).",
-              "ca": "El rendiment d'un bucle es mesura amb un nombre que no depèn de N: els <b>cicles per operació algorísmica</b>, la constant de Θ(N). Es descompon en <b>instruccions per operació</b> × <b>cicles per instrucció</b> (1/IPC)."
+              "en": "The processor does not execute C, but the <b>machine instructions</b> that the compiler generates. The same computation admits many translations into instructions (another order, unrolled), and the programmer influences that translation with the options of the compiler or by rewriting the code.",
+              "es": "El procesador no ejecuta C, sino las <b>instrucciones máquina</b> que genera el compilador. El mismo cálculo admite muchas traducciones a instrucciones (en otro orden, desenrollado), y el programador influye en esa traducción con las opciones del compilador o reescribiendo el código.",
+              "ca": "El processador no executa C, sinó les <b>instruccions màquina</b> que genera el compilador. El mateix càlcul admet moltes traduccions a instruccions (en un altre ordre, desenrotllat), i el programador influeix en aquesta traducció amb les opcions del compilador o reescrivint el codi."
             },
             {
-              "en": "The processor does not execute C, but the <b>machine instructions</b> that the compiler generates. The same computation can be translated in many ways (another order, unrolled), and the programmer influences that translation with the options of the compiler or by rewriting the code.",
-              "es": "El procesador no ejecuta C, sino las <b>instrucciones máquina</b> que genera el compilador. El mismo cálculo admite muchas traducciones (en otro orden, desenrollado), y el programador influye en esa traducción con las opciones del compilador o reescribiendo el código.",
-              "ca": "El processador no executa C, sinó les <b>instruccions màquina</b> que genera el compilador. El mateix càlcul admet moltes traduccions (en un altre ordre, desenrotllat), i el programador influeix en aquesta traducció amb les opcions del compilador o reescrivint el codi."
+              "en": "It measures the performance of a loop with a number that does not depend on N and that is the constant of the complexity Θ(N): the <b>cycles per algorithmic operation</b>, which split into <b>instructions per operation</b> × <b>cycles per instruction</b> (1/IPC).",
+              "es": "Sirve para medir el rendimiento de un bucle con un número que no depende de N y que es la constante de la complejidad Θ(N): los <b>ciclos por operación algorítmica</b>, que se descomponen en <b>instrucciones por operación</b> × <b>ciclos por instrucción</b> (1/IPC).",
+              "ca": "Serveix per mesurar el rendiment d'un bucle amb un nombre que no depèn de N i que és la constant de la complexitat Θ(N): els <b>cicles per operació algorísmica</b>, que es descomponen en <b>instruccions per operació</b> × <b>cicles per instrucció</b> (1/IPC)."
             },
             {
-              "en": "<b>Counting instructions does not predict the time</b>: <span class=\"prog\">V1</span>, the same instructions and half the time; <span class=\"prog\">V2</span>, fewer instructions and the same time. With an IPC above 1, the processor executes several instructions at the same time, and something else sets the time.",
-              "es": "<b>Contar instrucciones no predice el tiempo</b>: <span class=\"prog\">V1</span>, las mismas instrucciones y la mitad de tiempo; <span class=\"prog\">V2</span>, menos instrucciones y el mismo tiempo. Con un IPC mayor que 1, el procesador ejecuta varias instrucciones a la vez, y el tiempo lo fija otra cosa.",
-              "ca": "<b>Comptar instruccions no prediu el temps</b>: <span class=\"prog\">V1</span>, les mateixes instruccions i la meitat de temps; <span class=\"prog\">V2</span>, menys instruccions i el mateix temps. Amb un IPC més gran que 1, el processador executa diverses instruccions alhora, i el temps el fixa una altra cosa."
+              "en": "Either of these two is right. <b>(a) Counting instructions does not predict the time</b>: <span class=\"prog\">V1</span>, with the same instructions, takes half the time; <span class=\"prog\">V2</span>, with fewer instructions, takes the same time. <b>(b) With an IPC above 1</b>, the processor executes several instructions at the same time.",
+              "es": "Vale cualquiera de estas dos. <b>(a) Contar instrucciones no predice el tiempo</b>: <span class=\"prog\">V1</span>, con las mismas instrucciones, tarda la mitad de tiempo; <span class=\"prog\">V2</span>, con menos instrucciones, tarda el mismo tiempo. <b>(b) Con un IPC mayor que 1</b>, el procesador ejecuta varias instrucciones a la vez.",
+              "ca": "Val qualsevol d'aquestes dues. <b>(a) Comptar instruccions no prediu el temps</b>: <span class=\"prog\">V1</span>, amb les mateixes instruccions, triga la meitat de temps; <span class=\"prog\">V2</span>, amb menys instruccions, triga el mateix temps. <b>(b) Amb un IPC més gran que 1</b>, el processador executa diverses instruccions alhora."
+            }
+          ],
+          "questions": [
+            {
+              "en": "<p><b>1.</b> What does the processor execute?</p>",
+              "es": "<p><b>1.</b> ¿Qué ejecuta el procesador?</p>",
+              "ca": "<p><b>1.</b> Què executa el processador?</p>"
+            },
+            {
+              "en": "<p><b>2.</b> Why is the computational work measured in algorithmic operations?</p>",
+              "es": "<p><b>2.</b> ¿Por qué se mide el trabajo computacional en operaciones algorítmicas?</p>",
+              "ca": "<p><b>2.</b> Per què es mesura el treball computacional en operacions algorísmiques?</p>"
+            },
+            {
+              "en": "<p><b>3.</b> What other idea do you think is fundamental?</p>",
+              "es": "<p><b>3.</b> ¿Qué otra idea te parece fundamental?</p>",
+              "ca": "<p><b>3.</b> Quina altra idea et sembla fonamental?</p>"
             }
           ]
         },
         "description": {
-          "en": "<p class=\"card-key\">Now you can measure a loop and split its time, and you know that counting its instructions is not enough: the next parts explain what sets the time.</p><p class=\"card-point\"><b>Cycles per operation</b>: the constant of Θ(N), the same for any N; it is instructions per operation × cycles per instruction (1/IPC).</p><p class=\"card-point\"><b>Machine instructions</b>: the compiler translates the C code, and the same computation admits many translations; the programmer chooses with the options of the compiler or by rewriting the code.</p><p class=\"card-point\"><b>Instructions are not time</b>: <span class=\"prog\">V1</span> is twice as fast as <span class=\"prog\">Base</span> with the same instructions, and <span class=\"prog\">V2</span> is not faster with fewer.</p>",
-          "es": "<p class=\"card-key\">Ahora sabes medir un bucle y descomponer su tiempo, y sabes que contar sus instrucciones no basta: las partes siguientes explican qué fija el tiempo.</p><p class=\"card-point\"><b>Ciclos por operación</b>: la constante de Θ(N), la misma para cualquier N; son instrucciones por operación × ciclos por instrucción (1/IPC).</p><p class=\"card-point\"><b>Instrucciones máquina</b>: el compilador traduce el código C, y el mismo cálculo admite muchas traducciones; el programador elige con las opciones del compilador o reescribiendo el código.</p><p class=\"card-point\"><b>Instrucciones no es tiempo</b>: <span class=\"prog\">V1</span> es el doble de rápido que <span class=\"prog\">Base</span> con las mismas instrucciones, y <span class=\"prog\">V2</span> no es más rápido con menos.</p>",
-          "ca": "<p class=\"card-key\">Ara saps mesurar un bucle i descompondre'n el temps, i saps que comptar-ne les instruccions no n'hi ha prou: les parts següents expliquen què fixa el temps.</p><p class=\"card-point\"><b>Cicles per operació</b>: la constant de Θ(N), la mateixa per a qualsevol N; són instruccions per operació × cicles per instrucció (1/IPC).</p><p class=\"card-point\"><b>Instruccions màquina</b>: el compilador tradueix el codi C, i el mateix càlcul admet moltes traduccions; el programador tria amb les opcions del compilador o reescrivint el codi.</p><p class=\"card-point\"><b>Instruccions no és temps</b>: <span class=\"prog\">V1</span> és el doble de ràpid que <span class=\"prog\">Base</span> amb les mateixes instruccions, i <span class=\"prog\">V2</span> no és més ràpid amb menys.</p>"
+          "en": "<p class=\"card-key\">Now you can measure a loop and split its time, and you know that counting its instructions is not enough: the next parts explain what sets the time.</p><p class=\"card-point\"><b>Cycles per operation</b>: the constant of Θ(N), the same for any N; it is instructions per operation × cycles per instruction (1/IPC).</p><p class=\"card-point\"><b>Machine instructions</b>: the compiler translates the C code, and the same computation admits many translations; the programmer chooses with the options of the compiler or by rewriting the code.</p><p class=\"card-point\"><b>Instructions are not time</b>: <span class=\"prog\">V1</span> is twice as fast as <span class=\"prog\">Base</span> with the same instructions, and <span class=\"prog\">V2</span> is not faster with fewer.</p><p class=\"card-point\"><b>The processor executes several instructions at the same time</b>: parallelism is the key to the execution time.</p>",
+          "es": "<p class=\"card-key\">Ahora sabes medir un bucle y descomponer su tiempo, y sabes que contar sus instrucciones no basta: las partes siguientes explican qué fija el tiempo.</p><p class=\"card-point\"><b>Ciclos por operación</b>: la constante de Θ(N), la misma para cualquier N; son instrucciones por operación × ciclos por instrucción (1/IPC).</p><p class=\"card-point\"><b>Instrucciones máquina</b>: el compilador traduce el código C, y el mismo cálculo admite muchas traducciones; el programador elige con las opciones del compilador o reescribiendo el código.</p><p class=\"card-point\"><b>Instrucciones no es tiempo</b>: <span class=\"prog\">V1</span> es el doble de rápido que <span class=\"prog\">Base</span> con las mismas instrucciones, y <span class=\"prog\">V2</span> no es más rápido con menos.</p><p class=\"card-point\"><b>El procesador ejecuta varias instrucciones a la vez</b>: el paralelismo es clave para determinar el tiempo de ejecución.</p>",
+          "ca": "<p class=\"card-key\">Ara saps mesurar un bucle i descompondre'n el temps, i saps que comptar-ne les instruccions no n'hi ha prou: les parts següents expliquen què fixa el temps.</p><p class=\"card-point\"><b>Cicles per operació</b>: la constant de Θ(N), la mateixa per a qualsevol N; són instruccions per operació × cicles per instrucció (1/IPC).</p><p class=\"card-point\"><b>Instruccions màquina</b>: el compilador tradueix el codi C, i el mateix càlcul admet moltes traduccions; el programador tria amb les opcions del compilador o reescrivint el codi.</p><p class=\"card-point\"><b>Instruccions no és temps</b>: <span class=\"prog\">V1</span> és el doble de ràpid que <span class=\"prog\">Base</span> amb les mateixes instruccions, i <span class=\"prog\">V2</span> no és més ràpid amb menys.</p><p class=\"card-point\"><b>El processador executa diverses instruccions alhora</b>: el paral·lelisme és clau per determinar el temps d'execució.</p>"
         },
         "actions": [
           "sourceCode:close"
@@ -1505,9 +1522,9 @@
           "ca": "Una instrucció cada vegada"
         },
         "questionText": {
-          "en": "<p><b>One instruction at a time</b>: <b class=\"stage\">D</b> (1 cycle), <b class=\"stage\">E</b> (its latency), <b class=\"stage\">W</b> (1 cycle), and then the next one.</p><p><b>Predict: how many cycles does an iteration take?</b></p><p class=\"card-note\">Retire (<b class=\"stage\">R</b>) does not count: it overlaps the dispatch (<b class=\"stage\">D</b>) of the next instruction.</p>",
-          "es": "<p><b>Una sola instrucción cada vez</b>: <b class=\"stage\">D</b> (1 ciclo), <b class=\"stage\">E</b> (su latencia), <b class=\"stage\">W</b> (1 ciclo), y después la siguiente.</p><p><b>Predice: ¿cuántos ciclos tarda una iteración?</b></p><p class=\"card-note\">La etapa Retire (<b class=\"stage\">R</b>) no cuenta: se solapa con el dispatch (<b class=\"stage\">D</b>) de la instrucción siguiente.</p>",
-          "ca": "<p><b>Una sola instrucció cada vegada</b>: <b class=\"stage\">D</b> (1 cicle), <b class=\"stage\">E</b> (la seva latència), <b class=\"stage\">W</b> (1 cicle), i després la següent.</p><p><b>Prediu: quants cicles triga una iteració?</b></p><p class=\"card-note\">L'etapa Retire (<b class=\"stage\">R</b>) no compta: se solapa amb el dispatch (<b class=\"stage\">D</b>) de la instrucció següent.</p>"
+          "en": "<p><b>One instruction at a time</b>: <b class=\"stage\">D</b> (1 cycle), <b class=\"stage\">E</b> (its latency), <b class=\"stage\">W</b> (1 cycle), and then the next one.</p><p><b>Predict: how many cycles does an iteration take?</b></p><p class=\"card-note\">The Fetch stage is not simulated in RVCAT: it is assumed not to affect the execution time.</p><p class=\"card-note\">The Retire stage (<b class=\"stage\">R</b>) does not affect the execution time: it overlaps with the dispatch (<b class=\"stage\">D</b>) of the next instruction.</p>",
+          "es": "<p><b>Una sola instrucción cada vez</b>: <b class=\"stage\">D</b> (1 ciclo), <b class=\"stage\">E</b> (su latencia), <b class=\"stage\">W</b> (1 ciclo), y después la siguiente.</p><p><b>Predice: ¿cuántos ciclos tarda una iteración?</b></p><p class=\"card-note\">La etapa Fetch no se simula en RVCAT: se asume que no afecta al tiempo de ejecución.</p><p class=\"card-note\">La etapa Retire (<b class=\"stage\">R</b>) no afecta al tiempo de ejecución: se solapa con el dispatch (<b class=\"stage\">D</b>) de la instrucción siguiente.</p>",
+          "ca": "<p><b>Una sola instrucció cada vegada</b>: <b class=\"stage\">D</b> (1 cicle), <b class=\"stage\">E</b> (la seva latència), <b class=\"stage\">W</b> (1 cicle), i després la següent.</p><p><b>Prediu: quants cicles triga una iteració?</b></p><p class=\"card-note\">L'etapa Fetch no se simula a RVCAT: se suposa que no afecta el temps d'execució.</p><p class=\"card-note\">L'etapa Retire (<b class=\"stage\">R</b>) no afecta el temps d'execució: se solapa amb el dispatch (<b class=\"stage\">D</b>) de la instrucció següent.</p>"
         },
         "answerMode": "numbers",
         "answers": [],
@@ -1867,32 +1884,49 @@
         },
         "selfCheck": {
           "prompt": {
-            "en": "<p>Before you read the conclusions of this part, <b>write your own</b>: the <b>3 most important ideas</b> that you think you have learned, one sentence for each one.</p>",
-            "es": "<p>Antes de leer las conclusiones de esta parte, <b>escribe las tuyas</b>: las <b>3 ideas más importantes</b> que crees haber aprendido, una frase para cada una.</p>",
-            "ca": "<p>Abans de llegir les conclusions d'aquesta part, <b>escriu les teves</b>: les <b>3 idees més importants</b> que creus haver après, una frase per a cadascuna.</p>"
+            "en": "<p>Before you read the conclusions of this part, <b>answer briefly</b>, in your own words, these questions:</p>",
+            "es": "<p>Antes de leer las conclusiones de esta parte, <b>responde brevemente</b>, con tus palabras, a estas preguntas:</p>",
+            "ca": "<p>Abans de llegir les conclusions d'aquesta part, <b>respon breument</b>, amb les teves paraules, aquestes preguntes:</p>"
           },
           "ideas": [
             {
-              "en": "Each instruction goes through <b>stages</b> (<b class=\"stage\">D</b> <b class=\"stage\">E</b> <b class=\"stage\">W</b> <b class=\"stage\">R</b>), and only the execution (<b class=\"stage\">E</b>) depends on the instruction: it lasts its <b>latency</b> (a load 4 cycles, a float addition 2, the rest 1); the other stages, 1 cycle each.",
-              "es": "Cada instrucción pasa por <b>etapas</b> (<b class=\"stage\">D</b> <b class=\"stage\">E</b> <b class=\"stage\">W</b> <b class=\"stage\">R</b>), y solo la ejecución (<b class=\"stage\">E</b>) depende de la instrucción: dura su <b>latencia</b> (una carga (load) 4 ciclos, una suma de reales 2, el resto 1); las demás etapas, 1 ciclo cada una.",
-              "ca": "Cada instrucció passa per <b>etapes</b> (<b class=\"stage\">D</b> <b class=\"stage\">E</b> <b class=\"stage\">W</b> <b class=\"stage\">R</b>), i només l'execució (<b class=\"stage\">E</b>) depèn de la instrucció: dura la seva <b>latència</b> (una càrrega (load) 4 cicles, una suma de reals 2, la resta 1); les altres etapes, 1 cicle cadascuna."
+              "en": "Each instruction goes through <b>stages</b> (<b class=\"stage\">D</b> <b class=\"stage\">E</b> <b class=\"stage\">W</b> <b class=\"stage\">R</b>): the stages <b class=\"stage\">D</b> and <b class=\"stage\">W</b> add 1 cycle each, and the execution (<b class=\"stage\">E</b>) adds a <b>latency</b> that depends on the instruction: a load 4 cycles, a float addition 2, the rest 1.",
+              "es": "Cada instrucción pasa por <b>etapas</b> (<b class=\"stage\">D</b> <b class=\"stage\">E</b> <b class=\"stage\">W</b> <b class=\"stage\">R</b>): las etapas <b class=\"stage\">D</b> y <b class=\"stage\">W</b> suman 1 ciclo cada una y la ejecución (<b class=\"stage\">E</b>) suma una <b>latencia</b> que depende de la instrucción: una carga (load) 4 ciclos, una suma de reales 2, el resto 1.",
+              "ca": "Cada instrucció passa per <b>etapes</b> (<b class=\"stage\">D</b> <b class=\"stage\">E</b> <b class=\"stage\">W</b> <b class=\"stage\">R</b>): les etapes <b class=\"stage\">D</b> i <b class=\"stage\">W</b> sumen 1 cicle cadascuna i l'execució (<b class=\"stage\">E</b>) suma una <b>latència</b> que depèn de la instrucció: una càrrega (load) 4 cicles, una suma de reals 2, la resta 1."
             },
             {
-              "en": "<b>One instruction at a time</b>, the time is a sum: <b class=\"stage\">D</b> + <b class=\"stage\">E</b> + <b class=\"stage\">W</b> of each instruction, <b>29 cycles</b> per iteration of <span class=\"prog\">Base</span>. The retire (<b class=\"stage\">R</b>) adds no time: it overlaps with the dispatch of the next one.",
-              "es": "<b>De una instrucción en una</b>, el tiempo es una suma: <b class=\"stage\">D</b> + <b class=\"stage\">E</b> + <b class=\"stage\">W</b> de cada instrucción, <b>29 ciclos</b> por iteración de <span class=\"prog\">Base</span>. El retiro (<b class=\"stage\">R</b>) no añade tiempo: se solapa con el dispatch de la siguiente.",
-              "ca": "<b>D'una instrucció en una</b>, el temps és una suma: <b class=\"stage\">D</b> + <b class=\"stage\">E</b> + <b class=\"stage\">W</b> de cada instrucció, <b>29 cicles</b> per iteració de <span class=\"prog\">Base</span>. La retirada (<b class=\"stage\">R</b>) no afegeix temps: se solapa amb el dispatch de la següent."
+              "en": "The <b>sequential execution model</b>: executing each instruction one at a time; the time per iteration is a sum, <b class=\"stage\">D</b> + <b class=\"stage\">E</b> + <b class=\"stage\">W</b>, because <b class=\"stage\">R</b> adds no time, as it overlaps with the dispatch of the next one.",
+              "es": "El <b>modelo de ejecución secuencial</b>: ejecutar cada instrucción de una en una; el tiempo por iteración es una suma, <b class=\"stage\">D</b> + <b class=\"stage\">E</b> + <b class=\"stage\">W</b>, porque <b class=\"stage\">R</b> no añade tiempo, al solaparse con el dispatch de la siguiente.",
+              "ca": "El <b>model d'execució seqüencial</b>: executar cada instrucció d'una en una; el temps per iteració és una suma, <b class=\"stage\">D</b> + <b class=\"stage\">E</b> + <b class=\"stage\">W</b>, perquè <b class=\"stage\">R</b> no afegeix temps, en solapar-se amb el dispatch de la següent."
             },
             {
-              "en": "<b>A model is checked against the measurements</b>, and this one fails: it gives 29 cycles for <span class=\"prog\">Base</span> and for <span class=\"prog\">V1</span>, and 4 and 2 are measured. The processor executes <b>several instructions at the same time</b>, and differently in <span class=\"prog\">Base</span> and in <span class=\"prog\">V1</span>.",
-              "es": "<b>Un modelo se valida comparándolo con lo que se mide</b>, y este falla: da 29 ciclos para <span class=\"prog\">Base</span> y para <span class=\"prog\">V1</span>, y se miden 4 y 2. El procesador ejecuta <b>varias instrucciones a la vez</b>, y de forma distinta en <span class=\"prog\">Base</span> y en <span class=\"prog\">V1</span>.",
-              "ca": "<b>Un model es valida comparant-lo amb el que es mesura</b>, i aquest falla: dona 29 cicles per a <span class=\"prog\">Base</span> i per a <span class=\"prog\">V1</span>, i se'n mesuren 4 i 2. El processador executa <b>diverses instruccions alhora</b>, i de manera diferent a <span class=\"prog\">Base</span> i a <span class=\"prog\">V1</span>."
+              "en": "<b>A model of how the processor works must be validated against empirical measurements</b>, and the sequential execution model fails: it predicts 29 cycles for <span class=\"prog\">Base</span> and for <span class=\"prog\">V1</span>, while 4 and 2 cycles are measured. The processor executes several instructions at the same time, and differently in <span class=\"prog\">Base</span> and in <span class=\"prog\">V1</span>: a more realistic model is needed.",
+              "es": "<b>Un modelo de funcionamiento se debe validar comparándolo con medidas empíricas</b>, y el modelo de ejecución secuencial falla: predice 29 ciclos para <span class=\"prog\">Base</span> y para <span class=\"prog\">V1</span>, mientras que se miden 4 y 2 ciclos. El procesador ejecuta varias instrucciones a la vez, y de forma distinta en <span class=\"prog\">Base</span> y en <span class=\"prog\">V1</span>: hace falta un modelo más realista.",
+              "ca": "<b>Un model de funcionament s'ha de validar comparant-lo amb mesures empíriques</b>, i el model d'execució seqüencial falla: prediu 29 cicles per a <span class=\"prog\">Base</span> i per a <span class=\"prog\">V1</span>, mentre que se'n mesuren 4 i 2. El processador executa diverses instruccions alhora, i de manera diferent a <span class=\"prog\">Base</span> i a <span class=\"prog\">V1</span>: cal un model més realista."
+            }
+          ],
+          "questions": [
+            {
+              "en": "<p><b>1.</b> Which phases of the processing of an instruction affect the time?</p>",
+              "es": "<p><b>1.</b> ¿Qué fases del procesamiento de una instrucción afectan al tiempo?</p>",
+              "ca": "<p><b>1.</b> Quines fases del processament d'una instrucció afecten el temps?</p>"
+            },
+            {
+              "en": "<p><b>2.</b> Which model of how the processor works predicts a time of 29 cycles per iteration for <span class=\"prog\">Base</span>?</p>",
+              "es": "<p><b>2.</b> ¿Qué modelo de funcionamiento predice un tiempo de 29 ciclos por iteración para <span class=\"prog\">Base</span>?</p>",
+              "ca": "<p><b>2.</b> Quin model de funcionament prediu un temps de 29 cicles per iteració per a <span class=\"prog\">Base</span>?</p>"
+            },
+            {
+              "en": "<p><b>3.</b> Which fundamental rule of Performance Engineering have you learned?</p>",
+              "es": "<p><b>3.</b> ¿Qué regla fundamental de la Ingeniería de Rendimiento has aprendido?</p>",
+              "ca": "<p><b>3.</b> Quina regla fonamental de l'Enginyeria de Rendiment has après?</p>"
             }
           ]
         },
         "description": {
-          "en": "<p class=\"card-key\">Now you know what an instruction costs, and how long a loop would take one instruction at a time; and you know that the processor does not work like that.</p><p class=\"card-point\"><b>Stages and latency</b>: <b class=\"stage\">D</b> <b class=\"stage\">E</b> <b class=\"stage\">W</b> <b class=\"stage\">R</b>; only <b class=\"stage\">E</b> depends on the instruction, and it lasts its latency.</p><p class=\"card-point\"><b>One at a time</b>: the sum of <b class=\"stage\">D</b> + <b class=\"stage\">E</b> + <b class=\"stage\">W</b> of each instruction, 29 cycles per iteration; <b class=\"stage\">R</b> overlaps with the next <b class=\"stage\">D</b>.</p><p class=\"card-point\"><b>Checked against the measurements</b>: 29 cycles for <span class=\"prog\">Base</span> and for <span class=\"prog\">V1</span>, and 4 and 2 are measured; the processor executes several instructions at the same time. How, the next part shows.</p>",
-          "es": "<p class=\"card-key\">Ahora sabes qué cuesta una instrucción y cuánto tardaría un bucle si se ejecutara de una en una; y sabes que el procesador no lo hace así.</p><p class=\"card-point\"><b>Etapas y latencia</b>: <b class=\"stage\">D</b> <b class=\"stage\">E</b> <b class=\"stage\">W</b> <b class=\"stage\">R</b>; solo <b class=\"stage\">E</b> depende de la instrucción, y dura su latencia.</p><p class=\"card-point\"><b>De una en una</b>: la suma de <b class=\"stage\">D</b> + <b class=\"stage\">E</b> + <b class=\"stage\">W</b> de cada instrucción, 29 ciclos por iteración; <b class=\"stage\">R</b> se solapa con el <b class=\"stage\">D</b> siguiente.</p><p class=\"card-point\"><b>Comparado con lo medido</b>: 29 ciclos para <span class=\"prog\">Base</span> y para <span class=\"prog\">V1</span>, y se miden 4 y 2; el procesador ejecuta varias instrucciones a la vez. Cómo, lo muestra la parte siguiente.</p>",
-          "ca": "<p class=\"card-key\">Ara saps què costa una instrucció i quant trigaria un bucle si s'executés d'una en una; i saps que el processador no ho fa així.</p><p class=\"card-point\"><b>Etapes i latència</b>: <b class=\"stage\">D</b> <b class=\"stage\">E</b> <b class=\"stage\">W</b> <b class=\"stage\">R</b>; només <b class=\"stage\">E</b> depèn de la instrucció, i dura la seva latència.</p><p class=\"card-point\"><b>D'una en una</b>: la suma de <b class=\"stage\">D</b> + <b class=\"stage\">E</b> + <b class=\"stage\">W</b> de cada instrucció, 29 cicles per iteració; <b class=\"stage\">R</b> se solapa amb el <b class=\"stage\">D</b> següent.</p><p class=\"card-point\"><b>Comparat amb el que es mesura</b>: 29 cicles per a <span class=\"prog\">Base</span> i per a <span class=\"prog\">V1</span>, i se'n mesuren 4 i 2; el processador executa diverses instruccions alhora. Com, ho mostra la part següent.</p>"
+          "en": "<p class=\"card-key\">Now you know what an instruction costs, and how long a loop would take one instruction at a time; and you know that the processor does not work like that.</p><p class=\"card-point\"><b>Stages and latency</b>: <b class=\"stage\">D</b> <b class=\"stage\">E</b> <b class=\"stage\">W</b> <b class=\"stage\">R</b>; only <b class=\"stage\">E</b> depends on the instruction, and it lasts its latency.</p><p class=\"card-point\"><b>One at a time</b> (sequential model): the sum of <b class=\"stage\">D</b> + <b class=\"stage\">E</b> + <b class=\"stage\">W</b> of each instruction, 29 cycles per iteration; <b class=\"stage\">R</b> overlaps with the next <b class=\"stage\">D</b>.</p><p class=\"card-point\"><b>The theoretical model disagrees with the measured reality</b>: 29 cycles for <span class=\"prog\">Base</span> and for <span class=\"prog\">V1</span>, but 4 and 2 cycles are measured; the processor executes several instructions at the same time. How, the next part shows.</p>",
+          "es": "<p class=\"card-key\">Ahora sabes qué cuesta una instrucción y cuánto tardaría un bucle si se ejecutara de una en una; y sabes que el procesador no lo hace así.</p><p class=\"card-point\"><b>Etapas y latencia</b>: <b class=\"stage\">D</b> <b class=\"stage\">E</b> <b class=\"stage\">W</b> <b class=\"stage\">R</b>; solo <b class=\"stage\">E</b> depende de la instrucción, y dura su latencia.</p><p class=\"card-point\"><b>De una en una</b> (modelo secuencial): la suma de <b class=\"stage\">D</b> + <b class=\"stage\">E</b> + <b class=\"stage\">W</b> de cada instrucción, 29 ciclos por iteración; <b class=\"stage\">R</b> se solapa con el <b class=\"stage\">D</b> siguiente.</p><p class=\"card-point\"><b>Modelo teórico discrepa de realidad medida</b>: 29 ciclos para <span class=\"prog\">Base</span> y para <span class=\"prog\">V1</span>, pero se miden 4 y 2 ciclos; el procesador ejecuta varias instrucciones a la vez. Cómo, lo muestra la parte siguiente.</p>",
+          "ca": "<p class=\"card-key\">Ara saps què costa una instrucció i quant trigaria un bucle si s'executés d'una en una; i saps que el processador no ho fa així.</p><p class=\"card-point\"><b>Etapes i latència</b>: <b class=\"stage\">D</b> <b class=\"stage\">E</b> <b class=\"stage\">W</b> <b class=\"stage\">R</b>; només <b class=\"stage\">E</b> depèn de la instrucció, i dura la seva latència.</p><p class=\"card-point\"><b>D'una en una</b> (model seqüencial): la suma de <b class=\"stage\">D</b> + <b class=\"stage\">E</b> + <b class=\"stage\">W</b> de cada instrucció, 29 cicles per iteració; <b class=\"stage\">R</b> se solapa amb el <b class=\"stage\">D</b> següent.</p><p class=\"card-point\"><b>El model teòric discrepa de la realitat mesurada</b>: 29 cicles per a <span class=\"prog\">Base</span> i per a <span class=\"prog\">V1</span>, però se'n mesuren 4 i 2 cicles; el processador executa diverses instruccions alhora. Com, ho mostra la part següent.</p>"
         },
         "next": [
           "welcome"
@@ -3555,35 +3589,42 @@
         },
         "selfCheck": {
           "prompt": {
-            "en": "<p>Before you read the conclusions of this part, <b>write your own</b>, in 2 to 4 sentences:</p><p>When does an instruction start executing? What happens in program order, and what does not?</p>",
-            "es": "<p>Antes de leer las conclusiones de esta parte, <b>escribe las tuyas</b>, en 2 a 4 frases:</p><p>¿Cuándo empieza a ejecutarse una instrucción? ¿Qué ocurre en orden de programa, y qué no?</p>",
-            "ca": "<p>Abans de llegir les conclusions d'aquesta part, <b>escriu les teves</b>, en 2 a 4 frases:</p><p>Quan comença a executar-se una instrucció? Què passa en ordre de programa, i què no?</p>"
+            "en": "<p>Before you read the conclusions of this part, <b>answer briefly</b>, in your own words, these questions:</p>",
+            "es": "<p>Antes de leer las conclusiones de esta parte, <b>responde brevemente</b>, con tus palabras, a estas preguntas:</p>",
+            "ca": "<p>Abans de llegir les conclusions d'aquesta part, <b>respon breument</b>, amb les teves paraules, aquestes preguntes:</p>"
           },
           "ideas": [
             {
-              "en": "An instruction <b>waits for its inputs</b> (cells with a dot, ·): it starts after the last E cell of the last instruction it depends on.",
-              "es": "Una instrucción <b>espera a sus entradas</b> (celdas con un punto, ·): empieza después de la última celda E de la última instrucción de la que depende.",
-              "ca": "Una instrucció <b>espera les seves entrades</b> (cel·les amb un punt, ·): comença després de l'última cel·la E de l'última instrucció de la qual depèn."
+              "en": "<b>The instructions execute (<b class=\"stage\">E</b>) out of order</b>: an instruction can execute before older ones, as the graph of the dependences allows. But the dispatch (<b class=\"stage\">D</b>) and the retire (<b class=\"stage\">R</b>) of the instructions are done <b>in program order</b>.",
+              "es": "<b>Las instrucciones se ejecutan (<b class=\"stage\">E</b>) fuera de orden</b>: una instrucción puede ejecutarse antes que otras más antiguas, como permite el grafo de las dependencias. Pero el despacho (<b class=\"stage\">D</b>) y la retirada (<b class=\"stage\">R</b>) de las instrucciones se hacen <b>en orden de programa</b>.",
+              "ca": "<b>Les instruccions s'executen (<b class=\"stage\">E</b>) fora d'ordre</b>: una instrucció pot executar-se abans que altres de més antigues, com permet el graf de les dependències. Però el despatx (<b class=\"stage\">D</b>) i la retirada (<b class=\"stage\">R</b>) de les instruccions es fan <b>en ordre de programa</b>."
             },
             {
-              "en": "The <b>bypass</b> gives it the result in the next cycle, without waiting for the W.",
-              "es": "El <b>bypass</b> le da el resultado en el ciclo siguiente, sin esperar a la W.",
-              "ca": "El <b>bypass</b> li dona el resultat al cicle següent, sense esperar la W."
+              "en": "An instruction <b>waits for its inputs</b> (cells with a dot, ·) and starts after the last E cell of the last instruction it depends on, and <b>waits to retire</b> (cells with a dash, -) without delaying any other instruction.",
+              "es": "Una instrucción <b>espera a sus entradas</b> (celdas con un punto, ·) y empieza después de la última celda E de la última instrucción de la que depende, y <b>espera para retirarse</b> (celdas con un guion, -) sin retrasar a ninguna otra instrucción.",
+              "ca": "Una instrucció <b>espera les seves entrades</b> (cel·les amb un punt, ·) i comença després de l'última cel·la E de l'última instrucció de la qual depèn, i <b>espera per retirar-se</b> (cel·les amb un guió, -) sense retardar cap altra instrucció."
             },
             {
-              "en": "<b>Register renaming</b>: each result has its own place; using a name again (tmp) is not a dependence.",
-              "es": "<b>Renombrado de registros</b>: cada resultado tiene su propio lugar; volver a usar un nombre (tmp) no es una dependencia.",
-              "ca": "<b>Reanomenament de registres</b>: cada resultat té el seu propi lloc; tornar a fer servir un nom (tmp) no és una dependència."
+              "en": "Either of these two is right. <b>(a) The bypass</b> gives the results in the next cycle, without waiting for the stage W. <b>(b) Register renaming</b> gives each result its own place, so that using a name again (tmp) does not create a (false) dependence.",
+              "es": "Vale cualquiera de estas dos. <b>(a) El bypass</b> proporciona los resultados en el ciclo siguiente, sin esperar a la etapa W. <b>(b) El renombrado de registros</b> hace que cada resultado tenga su propio lugar, y que volver a usar un nombre (tmp) no genere una dependencia (falsa).",
+              "ca": "Val qualsevol d'aquestes dues. <b>(a) El bypass</b> proporciona els resultats al cicle següent, sense esperar l'etapa W. <b>(b) El reanomenament de registres</b> fa que cada resultat tingui el seu propi lloc, i que tornar a fer servir un nom (tmp) no generi una dependència (falsa)."
+            }
+          ],
+          "questions": [
+            {
+              "en": "<p><b>1.</b> What have you learned about the order in which the instructions are processed?</p>",
+              "es": "<p><b>1.</b> ¿Qué has aprendido sobre el orden de procesamiento de las instrucciones?</p>",
+              "ca": "<p><b>1.</b> Què has après sobre l'ordre de processament de les instruccions?</p>"
             },
             {
-              "en": "<b>Out-of-order execution</b>: an instruction can execute before older ones, as the graph of the dependences allows.",
-              "es": "<b>Ejecución fuera de orden</b>: una instrucción puede ejecutarse antes que otras más antiguas, como permite el grafo de las dependencias.",
-              "ca": "<b>Execució fora d'ordre</b>: una instrucció pot executar-se abans que altres de més antigues, com permet el graf de les dependències."
+              "en": "<p><b>2.</b> What do the wait symbols in the cells of the timeline mean?</p>",
+              "es": "<p><b>2.</b> ¿Qué indican los símbolos de espera en las celdas del timeline?</p>",
+              "ca": "<p><b>2.</b> Què indiquen els símbols d'espera a les cel·les del timeline?</p>"
             },
             {
-              "en": "<b>Dispatch and retire in program order</b>: the waits to retire (cells with a dash, -) delay no other instruction.",
-              "es": "<b>Despacho y retirada en orden de programa</b>: las esperas para retirarse (celdas con un guion, -) no retrasan a ninguna otra instrucción.",
-              "ca": "<b>Despatx i retirada en ordre de programa</b>: les esperes per retirar-se (cel·les amb un guió, -) no retarden cap altra instrucció."
+              "en": "<p><b>3.</b> Name (and describe) a strategy of the processor to improve the performance.</p>",
+              "es": "<p><b>3.</b> Nombra (y describe) alguna estrategia en la gestión del procesador para mejorar el rendimiento.</p>",
+              "ca": "<p><b>3.</b> Anomena (i descriu) alguna estratègia en la gestió del processador per millorar el rendiment.</p>"
             }
           ]
         },
