@@ -36,7 +36,8 @@
   ],
   "studentLessons": [
     "L0-tour",
-    "L0A-ooo"
+    "L0A-ooo",
+    "L0B-bounds"
   ],
   "defaults": {
     "processor": "B4",
