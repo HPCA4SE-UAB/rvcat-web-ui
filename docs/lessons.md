@@ -226,6 +226,7 @@ who reads it can compute a valid code without doing the lesson. Use it for low-s
 - action `clearStoredResults`: removes the results of the last simulation and empties the table of stored results of the Simulation panel (e.g. to start a new part of a lesson).
 - `wWidth`: `"rightPanel"` makes a question as wide as the right panel (a long question without a scroll bar). A question with `prefillFrom` does not show the hint "Write the numbers" (they are already written).
 - action `processorPanel:fold|unfold`: the Processor panel folded to one line with a summary (more room for the program), or with its diagram. A lesson starts with it unfolded.
+- action `sidePanel:fit`: the side panel grows until the table of the program fits without a horizontal scroll (the column of the ports is seen); at most 60 % of the window, and not saved. Put it after the action that selects the program (also in a stop of a guide).
 - action `executionState:open|fold`: the functional execution of the Simulation panel unfolded or folded to one line (after a simulation). The student's choice is kept between sessions, so a card that points at its registers or arrays opens it first; `compareWith` opens it too.
 - hideable part `executionBranches`: the branches of the functional execution, for a lesson that is not about branches.
 - action `compareWith:NAME`: in the functional execution of the Simulation panel, chooses NAME in "Are the results the same as those of…?" (after a simulation; the parts `execution` and `compareVersions` must be revealed).

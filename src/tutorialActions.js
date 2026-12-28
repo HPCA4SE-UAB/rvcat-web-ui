@@ -28,7 +28,7 @@ export const TUTORIAL_ACTIONS = [
   ['reveal:PART,PART',         'show parts of the simulator hidden by the lesson'],
   ['hide:PART,PART',           'hide parts of the simulator during the lesson'],
   ['setProcessor:FIELD=VALUE', 'change a parameter of the current processor: dispatch, retire, ROBsize, bPenalty, nBlocks...'],
-  ['sidePanel:hide|show',      'hide or show the side panel (processor and program), to give room to the right panel'],
+  ['sidePanel:hide|show|fit',  'hide or show the side panel (processor and program), to give room to the right panel; fit: widen it until the table of the program fits (no horizontal scroll), at most 60 % of the window'],
   ['programView:type|perf',    'columns of the Program panel: type (type, operation, size) or perf (latency, ports)'],
   ['sourceCode:open|close',    'unfold or fold the source code (C) of the program, above the table of instructions'],
   ['autorun:on|off',           'turn the automatic simulation (after every change of the student) on or off'],
@@ -215,6 +215,14 @@ export function createActionRunner(ctx) {
       await sleep(200)
     },
     async sidePanel(a) {
+      if (a.arg === 'fit') {
+        // the table of the program, wider than its panel (a long text): the panel grows what is missing
+        await sleep(100)
+        const box = $('#process-panel .table-container')
+        const missing = box ? box.scrollWidth - box.clientWidth : 0
+        if (missing > 1) { simState.sideGrowRequest = { px: missing + 6, nonce: Date.now() }; await sleep(250) }
+        return
+      }
       const collapsed = !!$('#side-panel-expand')
       if ((a.arg === 'hide') !== collapsed) {
         const button = collapsed ? $('#side-panel-expand') : $('#side-panel-toggle')

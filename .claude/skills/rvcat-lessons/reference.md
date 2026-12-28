@@ -142,6 +142,7 @@ parentheses (`{{resource.P1+P3}}` for names with `+`).
 | `cacheTrace:KEY=VALUE` | `step=N|end`, `grid=on|off`, `hex=on|off`, `mode=global|trace`, `play=N|off` (N accesses per second) |
 | `reveal:P1,P2`, `hide:P1,P2` | parts of §4 |
 | `sidePanel:hide|show`, `processorPanel:fold|unfold` | layout |
+| `sidePanel:fit` | the side panel grows until the table of the program fits, without a horizontal scroll (a long instruction text, such as a shuffle with its list of lanes); at most 60 % of the window. Example: the cards of EVEN-SIMD in `L0C-simd` |
 | `executionState:open|fold` | the functional execution of the Simulation panel unfolded (registers, branches, arrays) or folded to one line, after a simulation; the student may have folded it (the choice is kept) |
 | `compareWith:NAME` | the functional execution compares the results with those of the program NAME ("Are the results the same as those of…?"); after a simulation, with `reveal:execution,compareVersions` in the actions of the card (a stop of a guide cannot point at a part still hidden). Example: `scale-check` of `L0C-simd` |
 | `programView:type|perf` | columns of the Program panel (operation types / latencies and ports) |

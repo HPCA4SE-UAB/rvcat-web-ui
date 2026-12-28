@@ -71,6 +71,7 @@ const SimulationState = reactive({
   lessonSimulation:    null,      // simulation options fixed by the card shown (e.g. { speculation })
   lessonTutorial:      null,      // { id, action: start|stop, nonce }: the lesson drives its tutorial
   sideWidthRequest:    null,      // x (px) up to which a card asks the side panel to reach ("sideWidth": "card")
+  sideGrowRequest:     null,      // { px, nonce }: the action sidePanel:fit asks the side panel to grow px (the program table fits)
   lessonPart:          null,      // { k, n, onContents }: the part of the lesson of the card shown (a card with "contents")
   lessonReplayCard:    null,      // { card, kind: answer|help, value|help, nonce }: the replay of a record acts on the card
   lessonExitAsk:       0,        // changed when the tutorial of the lesson is finished: the lesson asks to exit

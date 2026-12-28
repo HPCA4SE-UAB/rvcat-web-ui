@@ -6,9 +6,9 @@
     "ca": "Lliçó 3. I si una instrucció fa diverses operacions?"
   },
   "description": {
-    "en": "<p>What if one instruction does the same operation on several pieces of data? The <b>SIMD</b> instructions: how much they gain, which loops can use them, and how to check that the result is the same.</p><p>Four short parts, about 40 minutes in all. Do Lessons 1 and 2 first.</p>",
-    "es": "<p>¿Y si una instrucción hace la misma operación sobre varios datos? Las instrucciones <b>SIMD</b>: cuánto se gana, qué bucles las pueden usar, y cómo comprobar que el resultado es el mismo.</p><p>Cuatro partes cortas, unos 40 minutos en total. Haz antes las lecciones 1 y 2.</p>",
-    "ca": "<p>I si una instrucció fa la mateixa operació sobre diverses dades? Les instruccions <b>SIMD</b>: quant es guanya, quins bucles les poden fer servir, i com comprovar que el resultat és el mateix.</p><p>Quatre parts curtes, uns 40 minuts en total. Fes abans les lliçons 1 i 2.</p>"
+    "en": "<p>What if one instruction does the same operation on several pieces of data? The <b>SIMD</b> instructions: how much they gain, which loops can use them, and how to check that the result is the same.</p><p>Four short parts, about 50 minutes in all. Do Lessons 1 and 2 first.</p>",
+    "es": "<p>¿Y si una instrucción hace la misma operación sobre varios datos? Las instrucciones <b>SIMD</b>: cuánto se gana, qué bucles las pueden usar, y cómo comprobar que el resultado es el mismo.</p><p>Cuatro partes cortas, unos 50 minutos en total. Haz antes las lecciones 1 y 2.</p>",
+    "ca": "<p>I si una instrucció fa la mateixa operació sobre diverses dades? Les instruccions <b>SIMD</b>: quant es guanya, quins bucles les poden fer servir, i com comprovar que el resultat és el mateix.</p><p>Quatre parts curtes, uns 50 minuts en total. Fes abans les lliçons 1 i 2.</p>"
   },
   "version": 1,
   "programs": [
@@ -1301,6 +1301,478 @@
       "epilogue": []
     },
     {
+      "name": "EVEN",
+      "description": "void EVEN(float A[], float B[], float C[], int N)\n{\n  for (int i=0; i<N; i++)\n    C[i] = A[2*i] + B[i];\n}",
+      "sourceNote": {
+        "en": "executable: random values; it uses only the even elements of A",
+        "es": "ejecutable: valores aleatorios; usa solo los elementos pares de A",
+        "ca": "executable: valors aleatoris; fa servir només els elements parells de A"
+      },
+      "compile": "gcc -O2 even.c -o EVEN",
+      "N": 1000,
+      "vlen": null,
+      "rep": 1,
+      "repIndependent": true,
+      "repStrides": {},
+      "mapWidth": {},
+      "declarations": [
+        {
+          "name": "i",
+          "role": "index",
+          "type": "INT",
+          "size": "word"
+        },
+        {
+          "name": "c",
+          "role": "condition",
+          "type": "INT",
+          "size": "word"
+        },
+        {
+          "name": "N",
+          "role": "read-only",
+          "type": "INT",
+          "size": "word"
+        },
+        {
+          "name": "A",
+          "role": "array",
+          "type": "FLOAT",
+          "size": "single"
+        },
+        {
+          "name": "B",
+          "role": "array",
+          "type": "FLOAT",
+          "size": "single"
+        },
+        {
+          "name": "C",
+          "role": "array",
+          "type": "FLOAT",
+          "size": "single"
+        },
+        {
+          "name": "a",
+          "role": "data",
+          "type": "FLOAT",
+          "size": "single"
+        },
+        {
+          "name": "b",
+          "role": "data",
+          "type": "FLOAT",
+          "size": "single"
+        }
+      ],
+      "data": {
+        "seed": 1,
+        "arrays": {
+          "A": {
+            "length": "2*N",
+            "init": {
+              "kind": "random",
+              "min": 0,
+              "max": 1
+            }
+          },
+          "B": {
+            "length": "N",
+            "init": {
+              "kind": "random",
+              "min": 0,
+              "max": 1
+            }
+          },
+          "C": {
+            "length": "N",
+            "init": {
+              "kind": "constant",
+              "value": 0
+            }
+          }
+        },
+        "registers": {},
+        "results": [
+          "C"
+        ]
+      },
+      "instruction_list": [
+        {
+          "text": "i = 0",
+          "type": "INT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "i",
+          "source1": "",
+          "source2": "",
+          "source3": "",
+          "constant": "0",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 3
+        },
+        {
+          "label": "Loop",
+          "text": "a = A[2*i]",
+          "type": "MEM",
+          "oper": "LOAD",
+          "size": "word",
+          "destin": "a",
+          "source1": "i",
+          "source2": "A",
+          "source3": "",
+          "constant": "",
+          "stride": 0,
+          "lanes": 1,
+          "cLine": 4
+        },
+        {
+          "text": "b = B[i]",
+          "type": "MEM",
+          "oper": "LOAD",
+          "size": "word",
+          "destin": "b",
+          "source1": "i",
+          "source2": "B",
+          "source3": "",
+          "constant": "",
+          "stride": 0,
+          "lanes": 1,
+          "cLine": 4
+        },
+        {
+          "text": "a = a + b",
+          "type": "FLOAT",
+          "oper": "ADD",
+          "size": "single",
+          "destin": "a",
+          "source1": "a",
+          "source2": "b",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 4
+        },
+        {
+          "text": "C[i] = a",
+          "type": "MEM",
+          "oper": "STORE",
+          "size": "word",
+          "destin": "",
+          "source1": "a",
+          "source2": "C",
+          "source3": "i",
+          "constant": "",
+          "stride": 0,
+          "lanes": 1,
+          "cLine": 4
+        },
+        {
+          "text": "i = i + 1",
+          "type": "INT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "i",
+          "source1": "i",
+          "source2": "",
+          "source3": "",
+          "constant": "1",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 3
+        },
+        {
+          "text": "c = i != N",
+          "type": "INT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "c",
+          "source1": "i",
+          "source2": "N",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 3
+        },
+        {
+          "text": "if c go to Loop",
+          "type": "BRANCH",
+          "oper": "",
+          "size": "",
+          "destin": "",
+          "source1": "c",
+          "source2": "",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 3
+        }
+      ],
+      "epilogue": []
+    },
+    {
+      "name": "EVEN-SIMD",
+      "description": "void EVEN(float A[], float B[], float C[], int N)\n{\n  for (int i=0; i<N; i++)\n    C[i] = A[2*i] + B[i];\n}",
+      "sourceNote": {
+        "en": "executable: the values of EVEN, 4 at a time: two loads bring 8 consecutive elements of A, and a shuffle keeps the 4 even ones. N must be a multiple of 4",
+        "es": "ejecutable: los valores de EVEN, de 4 en 4: dos cargas traen 8 elementos seguidos de A, y un shuffle se queda con los 4 pares. N debe ser múltiplo de 4",
+        "ca": "executable: els valors de EVEN, de 4 en 4: dues càrregues porten 8 elements seguits de A, i un shuffle es queda amb els 4 parells. N ha de ser múltiple de 4"
+      },
+      "compile": "gcc -O2 -msse2 -ftree-vectorize even.c -o EVEN-SIMD",
+      "N": 1000,
+      "vlen": 16,
+      "rep": 1,
+      "repIndependent": true,
+      "repStrides": {},
+      "mapWidth": {},
+      "declarations": [
+        {
+          "name": "i",
+          "role": "index",
+          "type": "INT",
+          "size": "word"
+        },
+        {
+          "name": "c",
+          "role": "condition",
+          "type": "INT",
+          "size": "word"
+        },
+        {
+          "name": "N",
+          "role": "read-only",
+          "type": "INT",
+          "size": "word"
+        },
+        {
+          "name": "A",
+          "role": "array",
+          "type": "FLOAT",
+          "size": "single"
+        },
+        {
+          "name": "B",
+          "role": "array",
+          "type": "FLOAT",
+          "size": "single"
+        },
+        {
+          "name": "C",
+          "role": "array",
+          "type": "FLOAT",
+          "size": "single"
+        },
+        {
+          "name": "x",
+          "role": "data",
+          "type": "FLOAT",
+          "size": "single",
+          "lanes": 4
+        },
+        {
+          "name": "y",
+          "role": "data",
+          "type": "FLOAT",
+          "size": "single",
+          "lanes": 4
+        },
+        {
+          "name": "a",
+          "role": "data",
+          "type": "FLOAT",
+          "size": "single",
+          "lanes": 4
+        },
+        {
+          "name": "b",
+          "role": "data",
+          "type": "FLOAT",
+          "size": "single",
+          "lanes": 4
+        }
+      ],
+      "data": {
+        "seed": 1,
+        "arrays": {
+          "A": {
+            "length": "2*N",
+            "init": {
+              "kind": "random",
+              "min": 0,
+              "max": 1
+            }
+          },
+          "B": {
+            "length": "N",
+            "init": {
+              "kind": "random",
+              "min": 0,
+              "max": 1
+            }
+          },
+          "C": {
+            "length": "N",
+            "init": {
+              "kind": "constant",
+              "value": 0
+            }
+          }
+        },
+        "registers": {},
+        "results": [
+          "C"
+        ]
+      },
+      "instruction_list": [
+        {
+          "text": "i = 0",
+          "type": "INT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "i",
+          "source1": "",
+          "source2": "",
+          "source3": "",
+          "constant": "0",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 3
+        },
+        {
+          "label": "Loop",
+          "text": "x[0:3] = A[2*i:2*i+3]",
+          "type": "VMEM",
+          "oper": "LOAD",
+          "size": "word",
+          "destin": "x",
+          "source1": "i",
+          "source2": "A",
+          "source3": "",
+          "constant": "",
+          "stride": 0,
+          "lanes": 4,
+          "cLine": 4
+        },
+        {
+          "text": "y[0:3] = A[2*i+4:2*i+7]",
+          "type": "VMEM",
+          "oper": "LOAD",
+          "size": "word",
+          "destin": "y",
+          "source1": "i",
+          "source2": "A",
+          "source3": "",
+          "constant": "4",
+          "stride": 0,
+          "lanes": 4,
+          "cLine": 4
+        },
+        {
+          "text": "a[0:3] = shuffle(x[0:3], y[0:3], [0,2,4,6])",
+          "type": "VFLOAT",
+          "oper": "SHUFFLE",
+          "size": "single",
+          "destin": "a",
+          "source1": "x",
+          "source2": "y",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 4,
+          "cLine": 4
+        },
+        {
+          "text": "b[0:3] = B[i:i+3]",
+          "type": "VMEM",
+          "oper": "LOAD",
+          "size": "word",
+          "destin": "b",
+          "source1": "i",
+          "source2": "B",
+          "source3": "",
+          "constant": "",
+          "stride": 0,
+          "lanes": 4,
+          "cLine": 4
+        },
+        {
+          "text": "a[0:3] = a[0:3] + b[0:3]",
+          "type": "VFLOAT",
+          "oper": "ADD",
+          "size": "single",
+          "destin": "a",
+          "source1": "a",
+          "source2": "b",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 4,
+          "cLine": 4
+        },
+        {
+          "text": "C[i:i+3] = a[0:3]",
+          "type": "VMEM",
+          "oper": "STORE",
+          "size": "word",
+          "destin": "",
+          "source1": "a",
+          "source2": "C",
+          "source3": "i",
+          "constant": "",
+          "stride": 0,
+          "lanes": 4,
+          "cLine": 4
+        },
+        {
+          "text": "i = i + 4",
+          "type": "INT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "i",
+          "source1": "i",
+          "source2": "",
+          "source3": "",
+          "constant": "4",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 3
+        },
+        {
+          "text": "c = i != N",
+          "type": "INT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "c",
+          "source1": "i",
+          "source2": "N",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 3
+        },
+        {
+          "text": "if c go to Loop",
+          "type": "BRANCH",
+          "oper": "",
+          "size": "",
+          "destin": "",
+          "source1": "c",
+          "source2": "",
+          "source3": "",
+          "constant": "",
+          "stride": 4,
+          "lanes": 1,
+          "cLine": 3
+        }
+      ],
+      "epilogue": []
+    },
+    {
       "name": "DOT",
       "description": "float DOT(float X[], float Y[], int N)\n{\n  float sum = 0;\n  for (int i=0; i<N; i++)\n    sum = sum + X[i] * Y[i];\n  return sum;\n}",
       "sourceNote": {
@@ -1820,6 +2292,230 @@
         }
       ],
       "epilogue": []
+    },
+    {
+      "name": "AXPY-AVX",
+      "description": "void AXPY(float A[], float B[], float C[],\n          float a, int N)\n{\n  for (int i=0; i<N; i++)\n    C[i] = A[i] + a * B[i];\n}",
+      "sourceNote": {
+        "en": "executable: random values; 8 lanes (AVX, 32-byte registers): 8 elements per iteration, and an FMA does the multiplication and the addition. N must be a multiple of 8",
+        "es": "ejecutable: valores aleatorios; 8 carriles (AVX, registros de 32 bytes): 8 elementos por iteración, y una FMA hace la multiplicación y la suma. N debe ser múltiplo de 8",
+        "ca": "executable: valors aleatoris; 8 carrils (AVX, registres de 32 bytes): 8 elements per iteració, i una FMA fa la multiplicació i la suma. N ha de ser múltiple de 8"
+      },
+      "compile": "gcc -O2 -mavx2 -mfma -ftree-vectorize axpy.c -o AXPY-AVX",
+      "N": 1000,
+      "vlen": 32,
+      "rep": 1,
+      "repIndependent": true,
+      "repStrides": {},
+      "mapWidth": {},
+      "declarations": [
+        {
+          "name": "i",
+          "role": "index",
+          "type": "INT",
+          "size": "word"
+        },
+        {
+          "name": "c",
+          "role": "condition",
+          "type": "INT",
+          "size": "word"
+        },
+        {
+          "name": "N",
+          "role": "read-only",
+          "type": "INT",
+          "size": "word"
+        },
+        {
+          "name": "A",
+          "role": "array",
+          "type": "FLOAT",
+          "size": "single"
+        },
+        {
+          "name": "B",
+          "role": "array",
+          "type": "FLOAT",
+          "size": "single"
+        },
+        {
+          "name": "C",
+          "role": "array",
+          "type": "FLOAT",
+          "size": "single"
+        },
+        {
+          "name": "x",
+          "role": "data",
+          "type": "FLOAT",
+          "size": "single",
+          "lanes": 8
+        },
+        {
+          "name": "y",
+          "role": "data",
+          "type": "FLOAT",
+          "size": "single",
+          "lanes": 8
+        },
+        {
+          "name": "a",
+          "role": "read-only",
+          "type": "FLOAT",
+          "size": "single"
+        }
+      ],
+      "data": {
+        "seed": 3,
+        "arrays": {
+          "A": {
+            "length": "N",
+            "init": {
+              "kind": "random",
+              "min": 0,
+              "max": 1
+            }
+          },
+          "B": {
+            "length": "N",
+            "init": {
+              "kind": "random",
+              "min": 0,
+              "max": 1
+            }
+          },
+          "C": {
+            "length": "N",
+            "init": {
+              "kind": "constant",
+              "value": 0
+            }
+          }
+        },
+        "registers": {
+          "a": 3
+        },
+        "results": [
+          "C"
+        ]
+      },
+      "instruction_list": [
+        {
+          "text": "i = 0",
+          "type": "INT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "i",
+          "source1": "",
+          "source2": "",
+          "source3": "",
+          "constant": "0",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 4
+        },
+        {
+          "label": "Loop",
+          "text": "y[0:7] = B[i:i+7]",
+          "type": "VMEM",
+          "oper": "LOAD",
+          "size": "word",
+          "destin": "y",
+          "source1": "i",
+          "source2": "B",
+          "source3": "",
+          "constant": "",
+          "stride": 0,
+          "lanes": 8,
+          "cLine": 5
+        },
+        {
+          "text": "x[0:7] = A[i:i+7]",
+          "type": "VMEM",
+          "oper": "LOAD",
+          "size": "word",
+          "destin": "x",
+          "source1": "i",
+          "source2": "A",
+          "source3": "",
+          "constant": "",
+          "stride": 0,
+          "lanes": 8,
+          "cLine": 5
+        },
+        {
+          "text": "y[0:7] = y[0:7] * a + x[0:7]",
+          "type": "VFLOAT",
+          "oper": "FMA",
+          "size": "single",
+          "destin": "y",
+          "source1": "y",
+          "source2": "a",
+          "source3": "x",
+          "constant": "",
+          "stride": 1,
+          "lanes": 8,
+          "cLine": 5
+        },
+        {
+          "text": "C[i:i+7] = y[0:7]",
+          "type": "VMEM",
+          "oper": "STORE",
+          "size": "word",
+          "destin": "",
+          "source1": "y",
+          "source2": "C",
+          "source3": "i",
+          "constant": "",
+          "stride": 0,
+          "lanes": 8,
+          "cLine": 5
+        },
+        {
+          "text": "i = i + 8",
+          "type": "INT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "i",
+          "source1": "i",
+          "source2": "",
+          "source3": "",
+          "constant": "8",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 4
+        },
+        {
+          "text": "c = i != N",
+          "type": "INT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "c",
+          "source1": "i",
+          "source2": "N",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 4
+        },
+        {
+          "text": "if c go to Loop",
+          "type": "BRANCH",
+          "oper": "",
+          "size": "",
+          "destin": "",
+          "source1": "c",
+          "source2": "",
+          "source3": "",
+          "constant": "",
+          "stride": 8,
+          "lanes": 1,
+          "cLine": 4
+        }
+      ],
+      "epilogue": []
     }
   ],
   "processors": [
@@ -1949,11 +2645,11 @@
             },
             {
               "label": {
-                "en": "Can any loop be vectorized?",
-                "es": "¿Se puede vectorizar cualquier bucle?",
-                "ca": "Es pot vectoritzar qualsevol bucle?"
+                "en": "Can any loop be vectorized, and at what cost?",
+                "es": "¿Se puede vectorizar cualquier bucle, y a qué coste?",
+                "ca": "Es pot vectoritzar qualsevol bucle, i a quin cost?"
               },
-              "minutes": "6–8",
+              "minutes": "12–15",
               "first": "q-prefix-simd",
               "last": "recap-3"
             },
@@ -1963,9 +2659,9 @@
                 "es": "Tu turno: un bucle que no has visto",
                 "ca": "El teu torn: un bucle que no has vist"
               },
-              "minutes": "6–8",
+              "minutes": "8–10",
               "first": "dot-predict",
-              "last": "dot-check"
+              "last": "avx-check"
             }
           ],
           "end": "summary",
@@ -3291,6 +3987,454 @@
           "Rep"
         ],
         "next": [
+          "even-simd"
+        ]
+      },
+      {
+        "id": "even-simd",
+        "type": "step",
+        "title": {
+          "en": "Elements that are not consecutive",
+          "es": "Elementos que no están seguidos",
+          "ca": "Elements que no són seguits"
+        },
+        "guide": {
+          "again": {
+            "en": "See the animation again",
+            "es": "Ver otra vez la animación",
+            "ca": "Tornar a veure l'animació"
+          },
+          "stops": [
+            {
+              "targets": [
+                "#programs-list"
+              ],
+              "press": [
+                "selectProgram:EVEN"
+              ],
+              "text": {
+                "en": "<p><span class=\"prog\">EVEN</span>: <code>C[i] = A[2*i] + B[i]</code>. It uses only the even elements of A: A[0], A[2], A[4]…</p>",
+                "es": "<p><span class=\"prog\">EVEN</span>: <code>C[i] = A[2*i] + B[i]</code>. Usa solo los elementos pares de A: A[0], A[2], A[4]…</p>",
+                "ca": "<p><span class=\"prog\">EVEN</span>: <code>C[i] = A[2*i] + B[i]</code>. Fa servir només els elements parells de A: A[0], A[2], A[4]…</p>"
+              }
+            },
+            {
+              "targets": [
+                "#programs-list"
+              ],
+              "press": [
+                "selectProgram:EVEN-SIMD"
+              ],
+              "text": {
+                "en": "<p>Its iterations are independent, as in <span class=\"prog\">SCALE</span>. <span class=\"prog\">EVEN-SIMD</span> is <span class=\"prog\">EVEN</span> with SIMD instructions.</p>",
+                "es": "<p>Sus iteraciones son independientes, como en <span class=\"prog\">SCALE</span>. <span class=\"prog\">EVEN-SIMD</span> es <span class=\"prog\">EVEN</span> con instrucciones SIMD.</p>",
+                "ca": "<p>Les seves iteracions són independents, com a <span class=\"prog\">SCALE</span>. <span class=\"prog\">EVEN-SIMD</span> és <span class=\"prog\">EVEN</span> amb instruccions SIMD.</p>"
+              }
+            },
+            {
+              "targets": [
+                "tr[data-instr=\"1\"], tr[data-instr=\"2\"]"
+              ],
+              "actions": [
+                "sidePanel:fit"
+              ],
+              "text": {
+                "en": "<p>A vector load brings 4 consecutive elements. To have A[0], A[2], A[4] and A[6], two loads bring A[0] to A[7].</p>",
+                "es": "<p>Una carga (load) vectorial trae 4 elementos seguidos. Para tener A[0], A[2], A[4] y A[6], dos cargas traen de A[0] a A[7].</p>",
+                "ca": "<p>Una càrrega (load) vectorial porta 4 elements seguits. Per tenir A[0], A[2], A[4] i A[6], dues càrregues porten d'A[0] a A[7].</p>"
+              }
+            },
+            {
+              "targets": [
+                "tr[data-instr=\"3\"]"
+              ],
+              "text": {
+                "en": "<p>The <b>shuffle</b> joins the even ones in a: the lanes 0 and 2 of x, and the lanes 0 and 2 of y (4 and 6 in its list).</p>",
+                "es": "<p>El <b>shuffle</b> junta los pares en a: los carriles 0 y 2 de x, y los carriles 0 y 2 de y (4 y 6 en su lista).</p>",
+                "ca": "<p>El <b>shuffle</b> ajunta els parells a a: els carrils 0 i 2 de x, i els carrils 0 i 2 de y (4 i 6 a la seva llista).</p>"
+              }
+            },
+            {
+              "targets": [
+                "tr[data-instr=\"4\"], tr[data-instr=\"5\"], tr[data-instr=\"6\"]"
+              ],
+              "next": true,
+              "text": {
+                "en": "<p>Then, as in <span class=\"prog\">SCALE-SIMD</span>: B, the addition and the store of C, 4 elements at a time.</p>",
+                "es": "<p>Después, como en <span class=\"prog\">SCALE-SIMD</span>: B, la suma y el almacenamiento de C, de 4 en 4.</p>",
+                "ca": "<p>Després, com a <span class=\"prog\">SCALE-SIMD</span>: B, la suma i l'emmagatzematge de C, de 4 en 4.</p>"
+              }
+            }
+          ],
+          "end": [
+            "selectProgram:EVEN-SIMD",
+            "sidePanel:fit"
+          ]
+        },
+        "description": {
+          "en": "<p><span class=\"prog\">EVEN-SIMD</span>: two loads and a shuffle for the 4 even elements of A; B and C as in <span class=\"prog\">SCALE-SIMD</span>.</p>",
+          "es": "<p><span class=\"prog\">EVEN-SIMD</span>: dos cargas (load) y un shuffle para los 4 elementos pares de A; B y C como en <span class=\"prog\">SCALE-SIMD</span>.</p>",
+          "ca": "<p><span class=\"prog\">EVEN-SIMD</span>: dues càrregues (load) i un shuffle per als 4 elements parells de A; B i C com a <span class=\"prog\">SCALE-SIMD</span>.</p>"
+        },
+        "position": "right",
+        "wWidth": 520,
+        "actions": [
+          "autorun:off",
+          "revertProcessor",
+          "selectProcessor:L3-CPU",
+          "sidePanel:show",
+          "programView:perf",
+          "switchTo:simulationComponent",
+          "selectProgram:EVEN",
+          "processorPanel:fold",
+          "hide:execution,compareVersions",
+          "sourceCode:open"
+        ],
+        "lock": [
+          "program",
+          "N",
+          "Rep"
+        ],
+        "next": [
+          "q-even"
+        ]
+      },
+      {
+        "id": "q-even",
+        "type": "question",
+        "title": {
+          "en": "<span class=\"prog\">EVEN</span> and <span class=\"prog\">EVEN-SIMD</span>: predict their time",
+          "es": "<span class=\"prog\">EVEN</span> y <span class=\"prog\">EVEN-SIMD</span>: predice su tiempo",
+          "ca": "<span class=\"prog\">EVEN</span> i <span class=\"prog\">EVEN-SIMD</span>: prediu-ne el temps"
+        },
+        "questionText": {
+          "en": "<p>Apply the method to both programs: you can choose each one in the list.</p><p><b>How many cycles per operation will each one take?</b></p>",
+          "es": "<p>Aplica el método a los dos programas: puedes elegir cada uno en la lista.</p><p><b>¿Cuántos ciclos por operación tardará cada uno?</b></p>",
+          "ca": "<p>Aplica el mètode als dos programes: pots triar cadascun a la llista.</p><p><b>Quants cicles per operació trigarà cadascun?</b></p>"
+        },
+        "answerMode": "numbers",
+        "answers": [],
+        "numericFields": [
+          {
+            "label": "<span class=\"prog\">EVEN</span>",
+            "value": 3,
+            "tolerance": 0.01,
+            "unit": {
+              "en": "cycles/alg oper",
+              "es": "ciclos/oper. alg.",
+              "ca": "cicles/oper. alg."
+            },
+            "correct": {
+              "en": "Yes: P1, with 3 MEM instructions per iteration (2 loads and a store), and 1 operation.",
+              "es": "Sí: P1, con 3 instrucciones MEM por iteración (2 cargas y un almacenamiento), y 1 operación.",
+              "ca": "Sí: P1, amb 3 instruccions MEM per iteració (2 càrregues i un emmagatzematge), i 1 operació."
+            },
+            "wrong": {
+              "en": "Count the MEM instructions of <span class=\"prog\">EVEN</span>: P1 starts one per cycle.",
+              "es": "Cuenta las instrucciones MEM de <span class=\"prog\">EVEN</span>: P1 empieza una por ciclo.",
+              "ca": "Compta les instruccions MEM de <span class=\"prog\">EVEN</span>: P1 en comença una per cicle."
+            },
+            "wrongHigh": {
+              "en": "Which resource is the busiest? Look at P1, P3 and dispatch.",
+              "es": "¿Qué recurso está más ocupado? Mira P1, P3 y el dispatch.",
+              "ca": "Quin recurs està més ocupat? Mira P1, P3 i el dispatch."
+            }
+          },
+          {
+            "label": "<span class=\"prog\">EVEN-SIMD</span>",
+            "value": 1,
+            "tolerance": 0.01,
+            "unit": {
+              "en": "cycles/alg oper",
+              "es": "ciclos/oper. alg.",
+              "ca": "cicles/oper. alg."
+            },
+            "correct": {
+              "en": "Yes: P1, with 4 VMEM instructions (3 loads and a store): 4 cycles per iteration ÷ 4 operations = 1.",
+              "es": "Sí: P1, con 4 instrucciones VMEM (3 cargas y un almacenamiento): 4 ciclos por iteración ÷ 4 operaciones = 1.",
+              "ca": "Sí: P1, amb 4 instruccions VMEM (3 càrregues i un emmagatzematge): 4 cicles per iteració ÷ 4 operacions = 1."
+            },
+            "wrong": {
+              "en": "Count the VMEM rows of <span class=\"prog\">EVEN-SIMD</span>, and divide by the operations of one iteration.",
+              "es": "Cuenta las filas VMEM de <span class=\"prog\">EVEN-SIMD</span>, y divide por las operaciones de una iteración.",
+              "ca": "Compta les files VMEM de <span class=\"prog\">EVEN-SIMD</span>, i divideix per les operacions d'una iteració."
+            },
+            "wrongHigh": {
+              "en": "Each iteration does 4 operations: have you divided by 4?",
+              "es": "Cada iteración hace 4 operaciones: ¿has dividido por 4?",
+              "ca": "Cada iteració fa 4 operacions: has dividit per 4?"
+            }
+          }
+        ],
+        "help": {
+          "hint": {
+            "en": "The same steps for each one: the busiest resource per iteration, ÷ the operations of one iteration.",
+            "es": "Los mismos pasos para cada uno: el recurso más ocupado por iteración, ÷ las operaciones de una iteración.",
+            "ca": "Els mateixos passos per a cadascun: el recurs més ocupat per iteració, ÷ les operacions d'una iteració."
+          },
+          "show": {
+            "text": {
+              "en": "<p>In the table of <span class=\"prog\">EVEN-SIMD</span>: 4 VMEM rows (P1) and 2 VFLOAT rows (P3).</p>",
+              "es": "<p>En la tabla de <span class=\"prog\">EVEN-SIMD</span>: 4 filas VMEM (P1) y 2 filas VFLOAT (P3).</p>",
+              "ca": "<p>A la taula de <span class=\"prog\">EVEN-SIMD</span>: 4 files VMEM (P1) i 2 files VFLOAT (P3).</p>"
+            },
+            "selector": ".instructions-table",
+            "actions": [
+              "selectProgram:EVEN-SIMD"
+            ]
+          }
+        },
+        "position": "right",
+        "wWidth": 500,
+        "actions": [
+          "autorun:off",
+          "revertProcessor",
+          "selectProcessor:L3-CPU",
+          "sidePanel:show",
+          "programView:perf",
+          "switchTo:simulationComponent",
+          "selectProgram:EVEN-SIMD",
+          "sidePanel:fit",
+          "processorPanel:fold",
+          "hide:execution,compareVersions",
+          "clearStoredResults"
+        ],
+        "lock": [
+          "N",
+          "Rep"
+        ],
+        "allow": [
+          "program"
+        ],
+        "next": [
+          "even-check"
+        ]
+      },
+      {
+        "id": "even-check",
+        "type": "step",
+        "title": {
+          "en": "Four times faster?",
+          "es": "¿Cuatro veces más rápido?",
+          "ca": "Quatre vegades més ràpid?"
+        },
+        "guide": {
+          "again": {
+            "en": "See the animation again",
+            "es": "Ver otra vez la animación",
+            "ca": "Tornar a veure l'animació"
+          },
+          "stops": [
+            {
+              "targets": [
+                "#run-simulation-button"
+              ],
+              "press": [
+                "runSimulation"
+              ],
+              "text": {
+                "en": "<p>We simulate <span class=\"prog\">EVEN</span>.</p>",
+                "es": "<p>Simulamos <span class=\"prog\">EVEN</span>.</p>",
+                "ca": "<p>Simulem <span class=\"prog\">EVEN</span>.</p>"
+              }
+            },
+            {
+              "targets": [
+                "#cycles-per-alg-op-item"
+              ],
+              "text": {
+                "en": "<p><b><span class=\"prog\">EVEN</span>: {{cyclesPerAlgOp}}</b> cycles per operation. You said {{answer.q-even.0}}.</p>",
+                "es": "<p><b><span class=\"prog\">EVEN</span>: {{cyclesPerAlgOp}}</b> ciclos por operación. Dijiste {{answer.q-even.0}}.</p>",
+                "ca": "<p><b><span class=\"prog\">EVEN</span>: {{cyclesPerAlgOp}}</b> cicles per operació. Vas dir {{answer.q-even.0}}.</p>"
+              }
+            },
+            {
+              "targets": [
+                "#run-simulation-button"
+              ],
+              "press": [
+                "runSimulation"
+              ],
+              "text": {
+                "en": "<p>We simulate <span class=\"prog\">EVEN-SIMD</span>.</p>",
+                "es": "<p>Simulamos <span class=\"prog\">EVEN-SIMD</span>.</p>",
+                "ca": "<p>Simulem <span class=\"prog\">EVEN-SIMD</span>.</p>"
+              },
+              "actions": [
+                "selectProgram:EVEN-SIMD",
+                "clearStoredResults",
+                "sidePanel:fit"
+              ]
+            },
+            {
+              "targets": [
+                "#cycles-per-alg-op-item"
+              ],
+              "text": {
+                "en": "<p><b><span class=\"prog\">EVEN-SIMD</span>: {{cyclesPerAlgOp}}</b> cycles per operation. You said {{answer.q-even.1}}.</p>",
+                "es": "<p><b><span class=\"prog\">EVEN-SIMD</span>: {{cyclesPerAlgOp}}</b> ciclos por operación. Dijiste {{answer.q-even.1}}.</p>",
+                "ca": "<p><b><span class=\"prog\">EVEN-SIMD</span>: {{cyclesPerAlgOp}}</b> cicles per operació. Vas dir {{answer.q-even.1}}.</p>"
+              }
+            },
+            {
+              "targets": [
+                "#compare-versions-select"
+              ],
+              "press": [
+                "compareWith:EVEN"
+              ],
+              "actions": [
+                "reveal:execution,compareVersions"
+              ],
+              "text": {
+                "en": "<p>Does it compute the same? We compare its results with those of <span class=\"prog\">EVEN</span>.</p>",
+                "es": "<p>¿Calcula lo mismo? Comparamos sus resultados con los de <span class=\"prog\">EVEN</span>.</p>",
+                "ca": "<p>Calcula el mateix? Comparem els seus resultats amb els de <span class=\"prog\">EVEN</span>.</p>"
+              }
+            },
+            {
+              "targets": [
+                "#compare-versions-result"
+              ],
+              "text": {
+                "en": "<p><b>The same results</b>: the 1,000 elements of C.</p>",
+                "es": "<p><b>Los mismos resultados</b>: los 1.000 elementos de C.</p>",
+                "ca": "<p><b>Els mateixos resultats</b>: els 1.000 elements de C.</p>"
+              }
+            }
+          ],
+          "end": [
+            "selectProgram:EVEN-SIMD",
+            "sidePanel:fit",
+            "reveal:execution,compareVersions",
+            "runSimulation",
+            "compareWith:EVEN"
+          ]
+        },
+        "description": {
+          "en": "<p><span class=\"prog\">EVEN</span>, 3.01 cycles per operation; <span class=\"prog\">EVEN-SIMD</span>, 1.01, with the same results. <b>3 times faster, not 4.</b></p>",
+          "es": "<p><span class=\"prog\">EVEN</span>, 3,01 ciclos por operación; <span class=\"prog\">EVEN-SIMD</span>, 1,01, con los mismos resultados. <b>3 veces más rápido, no 4.</b></p>",
+          "ca": "<p><span class=\"prog\">EVEN</span>, 3,01 cicles per operació; <span class=\"prog\">EVEN-SIMD</span>, 1,01, amb els mateixos resultats. <b>3 vegades més ràpid, no 4.</b></p>"
+        },
+        "anchor": "#right-panel",
+        "position": "inside-top-left",
+        "wWidth": 600,
+        "actions": [
+          "autorun:off",
+          "revertProcessor",
+          "selectProcessor:L3-CPU",
+          "sidePanel:show",
+          "programView:perf",
+          "switchTo:simulationComponent",
+          "selectProgram:EVEN",
+          "processorPanel:fold",
+          "clearStoredResults",
+          "reveal:execution,compareVersions"
+        ],
+        "lock": [
+          "program",
+          "N",
+          "Rep"
+        ],
+        "next": [
+          "q-even-why"
+        ]
+      },
+      {
+        "id": "q-even-why",
+        "type": "question",
+        "title": {
+          "en": "Why not four times?",
+          "es": "¿Por qué no cuatro veces?",
+          "ca": "Per què no quatre vegades?"
+        },
+        "questionText": {
+          "en": "<p><b>Why is <span class=\"prog\">EVEN-SIMD</span> only 3 times faster than <span class=\"prog\">EVEN</span>?</b></p>",
+          "es": "<p><b>¿Por qué <span class=\"prog\">EVEN-SIMD</span> es solo 3 veces más rápido que <span class=\"prog\">EVEN</span>?</b></p>",
+          "ca": "<p><b>Per què <span class=\"prog\">EVEN-SIMD</span> és només 3 vegades més ràpid que <span class=\"prog\">EVEN</span>?</b></p>"
+        },
+        "answerMode": "single",
+        "answers": [
+          {
+            "text": {
+              "en": "P1 has 4 instructions per iteration, not 3",
+              "es": "P1 tiene 4 instrucciones por iteración, no 3",
+              "ca": "P1 té 4 instruccions per iteració, no 3"
+            },
+            "isCorrect": true,
+            "explanation": {
+              "en": "Yes: the even elements of A are not consecutive, and 2 loads bring 8 to use 4. 4 cycles per iteration ÷ 4 = 1; <span class=\"prog\">EVEN</span>, 3 ÷ 1 = 3.",
+              "es": "Sí: los elementos pares de A no están seguidos, y 2 cargas traen 8 para usar 4. 4 ciclos por iteración ÷ 4 = 1; <span class=\"prog\">EVEN</span>, 3 ÷ 1 = 3.",
+              "ca": "Sí: els elements parells de A no són seguits, i 2 càrregues en porten 8 per fer-ne servir 4. 4 cicles per iteració ÷ 4 = 1; <span class=\"prog\">EVEN</span>, 3 ÷ 1 = 3."
+            }
+          },
+          {
+            "text": {
+              "en": "The shuffle lengthens the chain of dependences from one iteration to the next",
+              "es": "El shuffle alarga la cadena de dependencias de una iteración a la siguiente",
+              "ca": "El shuffle allarga la cadena de dependències d'una iteració a la següent"
+            },
+            "isCorrect": false,
+            "explanation": {
+              "en": "Does the shuffle of one iteration need something of the iteration before?",
+              "es": "¿Necesita el shuffle de una iteración algo de la iteración anterior?",
+              "ca": "Necessita el shuffle d'una iteració alguna cosa de la iteració anterior?"
+            }
+          },
+          {
+            "text": {
+              "en": "The shuffle and the addition compete for P3, twice per iteration",
+              "es": "El shuffle y la suma compiten por P3, dos veces por iteración",
+              "ca": "El shuffle i la suma competeixen per P3, dues vegades per iteració"
+            },
+            "isCorrect": false,
+            "explanation": {
+              "en": "P3 has 2 instructions per iteration: is it the busiest resource?",
+              "es": "P3 tiene 2 instrucciones por iteración: ¿es el recurso más ocupado?",
+              "ca": "P3 té 2 instruccions per iteració: és el recurs més ocupat?"
+            }
+          },
+          {
+            "text": {
+              "en": "Each load of A brings 8 elements, and takes P1 for two cycles",
+              "es": "Cada carga (load) de A trae 8 elementos, y ocupa P1 dos ciclos",
+              "ca": "Cada càrrega (load) de A porta 8 elements, i ocupa P1 dos cicles"
+            },
+            "isCorrect": false,
+            "explanation": {
+              "en": "Look at the rows 1 and 2: how many elements does each load bring?",
+              "es": "Mira las filas 1 y 2: ¿cuántos elementos trae cada carga?",
+              "ca": "Mira les files 1 i 2: quants elements porta cada càrrega?"
+            }
+          }
+        ],
+        "help": {
+          "hint": {
+            "en": "Compare the busiest resource of both programs, per iteration.",
+            "es": "Compara el recurso más ocupado de los dos programas, por iteración.",
+            "ca": "Compara el recurs més ocupat dels dos programes, per iteració."
+          }
+        },
+        "position": "right",
+        "wWidth": 520,
+        "actions": [
+          "autorun:off",
+          "revertProcessor",
+          "selectProcessor:L3-CPU",
+          "sidePanel:show",
+          "programView:perf",
+          "switchTo:simulationComponent",
+          "selectProgram:EVEN-SIMD",
+          "sidePanel:fit",
+          "processorPanel:fold",
+          "hide:execution,compareVersions"
+        ],
+        "lock": [
+          "program",
+          "N",
+          "Rep"
+        ],
+        "next": [
           "recap-3"
         ]
       },
@@ -3321,6 +4465,11 @@
               "en": "<p><b>2. When it can be done.</b> What must a loop fulfil to be vectorized like <span class=\"prog\">SCALE</span> or <span class=\"prog\">Base</span>?</p>",
               "es": "<p><b>2. Cuándo se puede.</b> ¿Qué tiene que cumplir un bucle para vectorizarlo como <span class=\"prog\">SCALE</span> o <span class=\"prog\">Base</span>?</p>",
               "ca": "<p><b>2. Quan es pot.</b> Què ha de complir un bucle per vectoritzar-lo com <span class=\"prog\">SCALE</span> o <span class=\"prog\">Base</span>?</p>"
+            },
+            {
+              "en": "<p><b>3. The cost.</b> Why is <span class=\"prog\">EVEN-SIMD</span> 3 times faster than <span class=\"prog\">EVEN</span>, and not 4?</p>",
+              "es": "<p><b>3. El coste.</b> ¿Por qué <span class=\"prog\">EVEN-SIMD</span> es 3 veces más rápido que <span class=\"prog\">EVEN</span>, y no 4?</p>",
+              "ca": "<p><b>3. El cost.</b> Per què <span class=\"prog\">EVEN-SIMD</span> és 3 vegades més ràpid que <span class=\"prog\">EVEN</span>, i no 4?</p>"
             }
           ],
           "ideas": [
@@ -3333,13 +4482,18 @@
               "en": "<b>Independent iterations</b> (<span class=\"prog\">SCALE</span>, <code>C[i] = A[i] * B[i]</code>), <b>or a reduction</b>: a value that goes from one iteration to the next, but of which only the final value matters (<span class=\"prog\">Base</span>, <code>m = m + A[i] * A[i]</code>).",
               "es": "<b>Iteraciones independientes</b> (<span class=\"prog\">SCALE</span>, <code>C[i] = A[i] * B[i]</code>), <b>o una reducción</b>: un valor que pasa de una iteración a la siguiente, pero del que solo importa el valor final (<span class=\"prog\">Base</span>, <code>m = m + A[i] * A[i]</code>).",
               "ca": "<b>Iteracions independents</b> (<span class=\"prog\">SCALE</span>, <code>C[i] = A[i] * B[i]</code>), <b>o una reducció</b>: un valor que passa d'una iteració a la següent, però del qual només importa el valor final (<span class=\"prog\">Base</span>, <code>m = m + A[i] * A[i]</code>)."
+            },
+            {
+              "en": "<b>The even elements of A are not consecutive</b>: 2 loads bring 8 elements to use 4, and a shuffle joins them. P1 has 4 instructions per iteration, instead of 3: 4 ÷ 4 = 1 cycle per operation, against 3.",
+              "es": "<b>Los elementos pares de A no están seguidos</b>: 2 cargas (load) traen 8 elementos para usar 4, y un shuffle los junta. P1 tiene 4 instrucciones por iteración, en vez de 3: 4 ÷ 4 = 1 ciclo por operación, frente a 3.",
+              "ca": "<b>Els elements parells de A no són seguits</b>: 2 càrregues (load) porten 8 elements per fer-ne servir 4, i un shuffle els ajunta. P1 té 4 instruccions per iteració, en lloc de 3: 4 ÷ 4 = 1 cicle per operació, davant de 3."
             }
           ]
         },
         "description": {
-          "en": "<p class=\"card-key\">Now you can say whether a loop can be vectorized.</p><p class=\"card-point\"><b>Yes</b>: independent iterations, or a reduction.</p><p class=\"card-point\"><b>No</b>: an iteration needs a value of the one before, and every value is kept (<span class=\"prog\">PREFIX</span>).</p><p class=\"card-note\">There are SIMD versions of the prefix sum, which move data between lanes: more instructions, and far from 4 times faster.</p>",
-          "es": "<p class=\"card-key\">Ahora puedes decir si un bucle se puede vectorizar.</p><p class=\"card-point\"><b>Sí</b>: iteraciones independientes, o una reducción.</p><p class=\"card-point\"><b>No</b>: una iteración necesita un valor de la anterior, y se guardan todos (<span class=\"prog\">PREFIX</span>).</p><p class=\"card-note\">Hay versiones SIMD de la suma prefija, que mueven datos entre carriles: más instrucciones, y lejos de ser 4 veces más rápidas.</p>",
-          "ca": "<p class=\"card-key\">Ara pots dir si un bucle es pot vectoritzar.</p><p class=\"card-point\"><b>Sí</b>: iteracions independents, o una reducció.</p><p class=\"card-point\"><b>No</b>: una iteració necessita un valor de l'anterior, i es guarden tots (<span class=\"prog\">PREFIX</span>).</p><p class=\"card-note\">Hi ha versions SIMD de la suma prefixa, que mouen dades entre carrils: més instruccions, i lluny de ser 4 vegades més ràpides.</p>"
+          "en": "<p class=\"card-key\">Now you can say whether a loop can be vectorized, and at what cost.</p><p class=\"card-point\"><b>Yes</b>: independent iterations, or a reduction.</p><p class=\"card-point\"><b>No</b>: an iteration needs a value of the one before, and every value is kept (<span class=\"prog\">PREFIX</span>).</p><p class=\"card-point\"><b>The cost</b>: data that are not consecutive need more instructions (<span class=\"prog\">EVEN-SIMD</span>: 3 times, not 4).</p><p class=\"card-note\">There are SIMD versions of the prefix sum, which move data between lanes: more instructions, and far from 4 times faster.</p>",
+          "es": "<p class=\"card-key\">Ahora puedes decir si un bucle se puede vectorizar, y a qué coste.</p><p class=\"card-point\"><b>Sí</b>: iteraciones independientes, o una reducción.</p><p class=\"card-point\"><b>No</b>: una iteración necesita un valor de la anterior, y se guardan todos (<span class=\"prog\">PREFIX</span>).</p><p class=\"card-point\"><b>El coste</b>: los datos que no están seguidos necesitan más instrucciones (<span class=\"prog\">EVEN-SIMD</span>: 3 veces, no 4).</p><p class=\"card-note\">Hay versiones SIMD de la suma prefija, que mueven datos entre carriles: más instrucciones, y lejos de ser 4 veces más rápidas.</p>",
+          "ca": "<p class=\"card-key\">Ara pots dir si un bucle es pot vectoritzar, i a quin cost.</p><p class=\"card-point\"><b>Sí</b>: iteracions independents, o una reducció.</p><p class=\"card-point\"><b>No</b>: una iteració necessita un valor de l'anterior, i es guarden tots (<span class=\"prog\">PREFIX</span>).</p><p class=\"card-point\"><b>El cost</b>: les dades que no són seguides necessiten més instruccions (<span class=\"prog\">EVEN-SIMD</span>: 3 vegades, no 4).</p><p class=\"card-note\">Hi ha versions SIMD de la suma prefixa, que mouen dades entre carrils: més instruccions, i lluny de ser 4 vegades més ràpides.</p>"
         },
         "next": [
           "welcome"
@@ -3358,7 +4512,7 @@
           "sidePanel:show",
           "programView:perf",
           "switchTo:simulationComponent",
-          "selectProgram:PREFIX",
+          "selectProgram:EVEN-SIMD",
           "hide:execution,compareVersions"
         ]
       },
@@ -3555,6 +4709,135 @@
           "Rep"
         ],
         "next": [
+          "q-avx"
+        ]
+      },
+      {
+        "id": "q-avx",
+        "type": "question",
+        "title": {
+          "en": "And with 8 lanes?",
+          "es": "¿Y con 8 carriles?",
+          "ca": "I amb 8 carrils?"
+        },
+        "questionText": {
+          "en": "<p><span class=\"prog\">AXPY-AVX</span>: <code>C[i] = A[i] + a * B[i]</code>, with registers of 32 bytes, <b>8 lanes</b>. An <b>FMA</b> multiplies and adds in one instruction.</p><p><b>How many cycles per operation will it take?</b></p>",
+          "es": "<p><span class=\"prog\">AXPY-AVX</span>: <code>C[i] = A[i] + a * B[i]</code>, con registros de 32 bytes, <b>8 carriles</b>. Una <b>FMA</b> multiplica y suma en una instrucción.</p><p><b>¿Cuántos ciclos por operación tardará?</b></p>",
+          "ca": "<p><span class=\"prog\">AXPY-AVX</span>: <code>C[i] = A[i] + a * B[i]</code>, amb registres de 32 bytes, <b>8 carrils</b>. Una <b>FMA</b> multiplica i suma en una instrucció.</p><p><b>Quants cicles per operació trigarà?</b></p>"
+        },
+        "answerMode": "numbers",
+        "answers": [],
+        "predictOnly": true,
+        "numericFields": [
+          {
+            "label": "<span class=\"prog\">AXPY-AVX</span>",
+            "value": 0.375,
+            "tolerance": 0.01,
+            "unit": {
+              "en": "cycles/alg oper",
+              "es": "ciclos/oper. alg.",
+              "ca": "cicles/oper. alg."
+            }
+          }
+        ],
+        "savedText": {
+          "en": "<p>Prediction saved. Next, the simulator will check it.</p>",
+          "es": "<p>Predicción guardada. A continuación, el simulador la comprobará.</p>",
+          "ca": "<p>Predicció desada. A continuació, el simulador la comprovarà.</p>"
+        },
+        "position": "right",
+        "wWidth": 520,
+        "actions": [
+          "autorun:off",
+          "revertProcessor",
+          "selectProcessor:L3-CPU",
+          "sidePanel:show",
+          "programView:perf",
+          "switchTo:simulationComponent",
+          "selectProgram:AXPY-AVX",
+          "processorPanel:fold",
+          "hide:execution,compareVersions",
+          "clearStoredResults",
+          "sourceCode:open"
+        ],
+        "lock": [
+          "program",
+          "N",
+          "Rep"
+        ],
+        "next": [
+          "avx-check"
+        ]
+      },
+      {
+        "id": "avx-check",
+        "type": "step",
+        "title": {
+          "en": "Eight operations per iteration",
+          "es": "Ocho operaciones por iteración",
+          "ca": "Vuit operacions per iteració"
+        },
+        "guide": {
+          "again": {
+            "en": "See the animation again",
+            "es": "Ver otra vez la animación",
+            "ca": "Tornar a veure l'animació"
+          },
+          "stops": [
+            {
+              "targets": [
+                "#run-simulation-button"
+              ],
+              "press": [
+                "runSimulation"
+              ],
+              "text": {
+                "en": "<p>We simulate <span class=\"prog\">AXPY-AVX</span>.</p>",
+                "es": "<p>Simulamos <span class=\"prog\">AXPY-AVX</span>.</p>",
+                "ca": "<p>Simulem <span class=\"prog\">AXPY-AVX</span>.</p>"
+              }
+            },
+            {
+              "targets": [
+                "#cycles-per-alg-op-item"
+              ],
+              "text": {
+                "en": "<p><b><span class=\"prog\">AXPY-AVX</span>: {{cyclesPerAlgOp}}</b> cycles per operation. You said {{answer.q-avx.0}}.</p>",
+                "es": "<p><b><span class=\"prog\">AXPY-AVX</span>: {{cyclesPerAlgOp}}</b> ciclos por operación. Dijiste {{answer.q-avx.0}}.</p>",
+                "ca": "<p><b><span class=\"prog\">AXPY-AVX</span>: {{cyclesPerAlgOp}}</b> cicles per operació. Vas dir {{answer.q-avx.0}}.</p>"
+              }
+            }
+          ],
+          "end": [
+            "runSimulation"
+          ]
+        },
+        "description": {
+          "en": "<p>Your prediction: {{answerCheck.q-avx.0}}.</p><p class=\"card-point\"><b>8 lanes</b>: P1 limits, with 3 VMEM instructions per iteration, and each iteration does 8 operations: 3 ÷ 8 = 0.375.</p><p class=\"card-point\"><b>The FMA</b> saves an instruction of P3, which did not limit: it does not change the time.</p>",
+          "es": "<p>Tu predicción: {{answerCheck.q-avx.0}}.</p><p class=\"card-point\"><b>8 carriles</b>: limita P1, con 3 instrucciones VMEM por iteración, y cada iteración hace 8 operaciones: 3 ÷ 8 = 0,375.</p><p class=\"card-point\"><b>La FMA</b> ahorra una instrucción de P3, que no limitaba: no cambia el tiempo.</p>",
+          "ca": "<p>La teva predicció: {{answerCheck.q-avx.0}}.</p><p class=\"card-point\"><b>8 carrils</b>: limita P1, amb 3 instruccions VMEM per iteració, i cada iteració fa 8 operacions: 3 ÷ 8 = 0,375.</p><p class=\"card-point\"><b>La FMA</b> estalvia una instrucció de P3, que no limitava: no canvia el temps.</p>"
+        },
+        "anchor": "#right-panel",
+        "position": "inside-top-left",
+        "wWidth": 620,
+        "actions": [
+          "autorun:off",
+          "revertProcessor",
+          "selectProcessor:L3-CPU",
+          "sidePanel:show",
+          "programView:perf",
+          "switchTo:simulationComponent",
+          "selectProgram:AXPY-AVX",
+          "processorPanel:fold",
+          "clearStoredResults",
+          "hide:execution,compareVersions"
+        ],
+        "lock": [
+          "program",
+          "N",
+          "Rep"
+        ],
+        "next": [
           "summary"
         ]
       },
@@ -3570,9 +4853,9 @@
           "ca": "El que ja saps fer"
         },
         "description": {
-          "en": "<p class=\"card-point\"><b>Say whether a loop can be vectorized</b>: independent iterations, or a reduction.</p><p class=\"card-point\"><b>Predict the time of its SIMD version</b>: the limits per iteration ÷ the operations of one iteration.</p><p class=\"card-point\"><b>Check that it computes the same</b>, except for the rounding of the floats.</p><p>For <span class=\"prog\">DOT</span> you said {{answerCheck.dot-predict.0}} and {{answerCheck.dot-predict.1}}; the simulator, 2.01 and 0.52.</p><p>Real processors have SIMD registers of 16, 32 or 64 bytes: 4, 8 or 16 floats in each instruction.</p>",
-          "es": "<p class=\"card-point\"><b>Decir si un bucle se puede vectorizar</b>: iteraciones independientes, o una reducción.</p><p class=\"card-point\"><b>Predecir el tiempo de su versión SIMD</b>: los límites por iteración ÷ las operaciones de una iteración.</p><p class=\"card-point\"><b>Comprobar que calcula lo mismo</b>, salvo el redondeo de los floats.</p><p>Para <span class=\"prog\">DOT</span> dijiste {{answerCheck.dot-predict.0}} y {{answerCheck.dot-predict.1}}; el simulador, 2,01 y 0,52.</p><p>Los procesadores reales tienen registros SIMD de 16, 32 o 64 bytes: 4, 8 o 16 floats en cada instrucción.</p>",
-          "ca": "<p class=\"card-point\"><b>Dir si un bucle es pot vectoritzar</b>: iteracions independents, o una reducció.</p><p class=\"card-point\"><b>Predir el temps de la seva versió SIMD</b>: els límits per iteració ÷ les operacions d'una iteració.</p><p class=\"card-point\"><b>Comprovar que calcula el mateix</b>, llevat de l'arrodoniment dels floats.</p><p>Per a <span class=\"prog\">DOT</span> vas dir {{answerCheck.dot-predict.0}} i {{answerCheck.dot-predict.1}}; el simulador, 2,01 i 0,52.</p><p>Els processadors reals tenen registres SIMD de 16, 32 o 64 bytes: 4, 8 o 16 floats a cada instrucció.</p>"
+          "en": "<p class=\"card-point\"><b>Say whether a loop can be vectorized</b>: independent iterations, or a reduction.</p><p class=\"card-point\"><b>Predict the time of its SIMD version</b>: the limits per iteration ÷ the operations of one iteration, 4 or 8.</p><p class=\"card-point\"><b>Check that it computes the same</b>, except for the rounding of the floats.</p><p>For <span class=\"prog\">DOT</span> you said {{answerCheck.dot-predict.0}} and {{answerCheck.dot-predict.1}}; the simulator, 2.01 and 0.52. For <span class=\"prog\">AXPY-AVX</span>, {{answerCheck.q-avx.0}}; the simulator, 0.38.</p><p>Real processors have SIMD registers of 16, 32 or 64 bytes: 4, 8 or 16 floats in each instruction.</p>",
+          "es": "<p class=\"card-point\"><b>Decir si un bucle se puede vectorizar</b>: iteraciones independientes, o una reducción.</p><p class=\"card-point\"><b>Predecir el tiempo de su versión SIMD</b>: los límites por iteración ÷ las operaciones de una iteración, 4 u 8.</p><p class=\"card-point\"><b>Comprobar que calcula lo mismo</b>, salvo el redondeo de los floats.</p><p>Para <span class=\"prog\">DOT</span> dijiste {{answerCheck.dot-predict.0}} y {{answerCheck.dot-predict.1}}; el simulador, 2,01 y 0,52. Para <span class=\"prog\">AXPY-AVX</span>, {{answerCheck.q-avx.0}}; el simulador, 0,38.</p><p>Los procesadores reales tienen registros SIMD de 16, 32 o 64 bytes: 4, 8 o 16 floats en cada instrucción.</p>",
+          "ca": "<p class=\"card-point\"><b>Dir si un bucle es pot vectoritzar</b>: iteracions independents, o una reducció.</p><p class=\"card-point\"><b>Predir el temps de la seva versió SIMD</b>: els límits per iteració ÷ les operacions d'una iteració, 4 o 8.</p><p class=\"card-point\"><b>Comprovar que calcula el mateix</b>, llevat de l'arrodoniment dels floats.</p><p>Per a <span class=\"prog\">DOT</span> vas dir {{answerCheck.dot-predict.0}} i {{answerCheck.dot-predict.1}}; el simulador, 2,01 i 0,52. Per a <span class=\"prog\">AXPY-AVX</span>, {{answerCheck.q-avx.0}}; el simulador, 0,38.</p><p>Els processadors reals tenen registres SIMD de 16, 32 o 64 bytes: 4, 8 o 16 floats a cada instrucció.</p>"
         },
         "actions": [
           "autorun:off",
@@ -3603,9 +4886,9 @@
               "ca": "<b>El mètode de la Lliçó 2 continua valent</b>: el límit més gran per iteració (cadenes i recursos), ÷ les operacions d'una iteració. <span class=\"prog\">V1-SIMD</span>: 2 ÷ 4 = 0,5 cicles per operació."
             },
             {
-              "en": "<b>A loop can be vectorized if its iterations are independent, or if it is a reduction</b> (4 partial sums, with another rounding). Not if each iteration needs a value of the one before and every value is kept, as in <span class=\"prog\">PREFIX</span>.",
-              "es": "<b>Un bucle se puede vectorizar si sus iteraciones son independientes, o si es una reducción</b> (4 sumas parciales, con otro redondeo). No si cada iteración necesita un valor de la anterior y se guardan todos, como en <span class=\"prog\">PREFIX</span>.",
-              "ca": "<b>Un bucle es pot vectoritzar si les seves iteracions són independents, o si és una reducció</b> (4 sumes parcials, amb un altre arrodoniment). No si cada iteració necessita un valor de l'anterior i es guarden tots, com a <span class=\"prog\">PREFIX</span>."
+              "en": "<b>A loop can be vectorized if its iterations are independent, or if it is a reduction</b> (4 partial sums, with another rounding). Not if each iteration needs a value of the one before and every value is kept, as in <span class=\"prog\">PREFIX</span>. Data that are not consecutive cost more instructions.",
+              "es": "<b>Un bucle se puede vectorizar si sus iteraciones son independientes, o si es una reducción</b> (4 sumas parciales, con otro redondeo). No si cada iteración necesita un valor de la anterior y se guardan todos, como en <span class=\"prog\">PREFIX</span>. Los datos que no están seguidos cuestan más instrucciones.",
+              "ca": "<b>Un bucle es pot vectoritzar si les seves iteracions són independents, o si és una reducció</b> (4 sumes parcials, amb un altre arrodoniment). No si cada iteració necessita un valor de l'anterior i es guarden tots, com a <span class=\"prog\">PREFIX</span>. Les dades que no són seguides costen més instruccions."
             }
           ]
         }

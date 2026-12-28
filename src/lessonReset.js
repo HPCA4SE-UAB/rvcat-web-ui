@@ -44,7 +44,7 @@ const LESSON_STATE = () => ({
   executionResults: null, performanceAnalysis: null, storedResultPrograms: [],
   // what a card or the user asked the panels
   autorunRequest: null, clearResultsRequest: null, graphOptionsRequest: null, cacheTraceRequest: null,
-  helpRequest: null, sideWidthRequest: null,
+  helpRequest: null, sideWidthRequest: null, sideGrowRequest: null,
   // timeline
   timelineView: 'detailed', timelineCriticalOnly: false, timelinePrefetch: false,
   timelineShown: null, timelineShownNow: [], timelineLesson: {},

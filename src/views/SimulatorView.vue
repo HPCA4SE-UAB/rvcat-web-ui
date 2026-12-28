@@ -121,6 +121,15 @@ const { importRVCAT }               = useRVCAT_Api();
   // gutter moves right to the x asked (simState.sideWidthRequest, in px of the window) while the card
   // is shown; the width of before comes back after it (unless the student moved the gutter)
   let widthBefore = null
+  // the action sidePanel:fit: the side panel grows px, so that the table of the program fits (not saved)
+  watch(() => simState.sideGrowRequest?.nonce, () => {
+    const r = simState.sideGrowRequest
+    const container = document.getElementById('panels-gutter')?.parentElement
+    if (!r || !container) return
+    const pct = 100 * r.px / container.getBoundingClientRect().width
+    sideWidth.value = Math.round(10 * Math.min(MAX_SIDE_PCT, sideWidth.value + pct)) / 10
+    notifyResize()
+  })
   watch(() => simState.sideWidthRequest, (x) => {
     const container = document.getElementById('panels-gutter')?.parentElement
     if (x && container) {
