@@ -2412,9 +2412,9 @@
         "position": "inside-right",
         "wWidth": 570,
         "description": {
-          "en": "<p>The panel gets the same numbers as you. Use it to check your analysis, or for long loops.</p><p>It also has rows for <b>groups of ports</b>, such as P0+P2+P3: the instructions that can only use those ports. In these programs they never decide.</p>",
-          "es": "<p>El panel obtiene los mismos números que tú. Sirve para comprobar tu análisis, o para bucles largos.</p><p>También tiene filas de <b>grupos de puertos</b>, como P0+P2+P3: las instrucciones que solo pueden usar esos puertos. En estos programas nunca deciden.</p>",
-          "ca": "<p>El panell obté els mateixos números que tu. Serveix per comprovar la teva anàlisi, o per a bucles llargs.</p><p>També té files de <b>grups de ports</b>, com P0+P2+P3: les instruccions que només poden fer servir aquests ports. En aquests programes mai no decideixen.</p>"
+          "en": "<p>The panel gets the same numbers as you.<br>Use it to check your analysis, or for long loops.</p><p>It also has rows for <b>groups of ports</b>, such as P0+P2+P3: the instructions that can only use those ports. In these programs they never decide.</p>",
+          "es": "<p>El panel obtiene los mismos números que tú.<br>Sirve para comprobar tu análisis, o para bucles largos.</p><p>También tiene filas de <b>grupos de puertos</b>, como P0+P2+P3: las instrucciones que solo pueden usar esos puertos. En estos programas nunca deciden.</p>",
+          "ca": "<p>El panell obté els mateixos números que tu.<br>Serveix per comprovar la teva anàlisi, o per a bucles llargs.</p><p>També té files de <b>grups de ports</b>, com P0+P2+P3: les instruccions que només poden fer servir aquests ports. En aquests programes mai no decideixen.</p>"
         },
         "actions": [
           "revertProcessor",
@@ -2426,19 +2426,13 @@
           "waitFor:#latency-bounds [data-chain]"
         ],
         "next": [
-          "q-prefix",
-          "bounds-more"
+          "q-prefix"
         ],
         "nextLabels": [
           {
             "en": "Continue",
             "es": "Continuar",
             "ca": "Continua"
-          },
-          {
-            "en": "In depth: the dependence graph",
-            "es": "En profundidad: el grafo de dependencias",
-            "ca": "En profunditat: el graf de dependències"
           }
         ],
         "guide": {
@@ -2473,173 +2467,6 @@
                 "ca": "<p>Passos 3 i 4: el <b>temps mínim</b>, la més gran de les dues cotes (4 cicles per iteració, 2 per operació), i quina limita: el throughput, per P1 i P3, amb la seva marca max.</p>"
               }
             }
-          ]
-        }
-      },
-      {
-        "id": "bounds-more",
-        "type": "step",
-        "title": {
-          "en": "In depth: the dependence graph",
-          "es": "En profundidad: el grafo de dependencias",
-          "ca": "En profunditat: el graf de dependències"
-        },
-        "position": "bottom-right",
-        "wWidth": 1000,
-        "graphWindow": "wide",
-        "description": {
-          "en": "<p><b>Latencies</b> gives the latency bound of each chain of dependences; <b>Non-cyclic nodes</b>, the instructions that count only in the throughput bound. With 2 iterations, only the chains of sum and of i join one iteration to the next.</p>",
-          "es": "<p><b>Latencias</b> da la cota de latencia de cada cadena de dependencias; <b>Nodos no cíclicos</b>, las instrucciones que solo cuentan en la cota de throughput. Con 2 iteraciones, solo las cadenas de sum y de i unen una iteración con la siguiente.</p>",
-          "ca": "<p><b>Latències</b> dona la cota de latència de cada cadena de dependències; <b>Nodes no cíclics</b>, les instruccions que només compten a la cota de throughput. Amb 2 iteracions, només les cadenes de sum i d'i uneixen una iteració amb la següent.</p>"
-        },
-        "next": [
-          "q-prefix"
-        ],
-        "nextLabels": [
-          {
-            "en": "Continue",
-            "es": "Continuar",
-            "ca": "Continua"
-          }
-        ],
-        "actions": [
-          "revertProcessor",
-          "selectProcessor:L2-CPU",
-          "sidePanel:hide",
-          "selectProgram:V3",
-          "switchTo:staticAnalysisComponent",
-          "closeGraph",
-          "graphOption:iters=1",
-          "graphOption:latencies=off",
-          "graphOption:nonCyclic=off",
-          "graphOption:text=on",
-          "graphOption:inputs=off",
-          "waitFor:#latency-bounds [data-chain]"
-        ],
-        "guide": {
-          "again": {
-            "en": "See the animation again",
-            "es": "Ver otra vez la animación",
-            "ca": "Tornar a veure l'animació"
-          },
-          "stops": [
-            {
-              "targets": [
-                "#open-dependence-graph"
-              ],
-              "text": {
-                "en": "<p><b>Dependence graph</b> opens the graph of <span class=\"prog\">V3</span>, with 1 iteration.</p>",
-                "es": "<p><b>Grafo de dependencias</b> abre el grafo de <span class=\"prog\">V3</span>, con 1 iteración.</p>",
-                "ca": "<p><b>Graf de dependències</b> obre el graf de <span class=\"prog\">V3</span>, amb 1 iteració.</p>"
-              },
-              "place": "bottom-right",
-              "press": [
-                "openGraph"
-              ],
-              "wide": true
-            },
-            {
-              "targets": [
-                "#dependence-graph-window"
-              ],
-              "text": {
-                "en": "<p>Only the instructions of the chains of dependences between iterations are shown: that of sum and that of i. The arrow at the left brings the value of the previous iteration, and the one at the right takes the result to the next one.</p>",
-                "es": "<p>Solo aparecen las instrucciones de las cadenas de dependencias entre iteraciones: la de sum y la de i. La flecha de la izquierda trae el valor de la iteración anterior, y la de la derecha lleva el resultado a la siguiente.</p>",
-                "ca": "<p>Només hi surten les instruccions de les cadenes de dependències entre iteracions: la de sum i la d'i. La fletxa de l'esquerra porta el valor de la iteració anterior, i la de la dreta porta el resultat a la següent.</p>"
-              },
-              "place": "bottom-right",
-              "wide": true
-            },
-            {
-              "targets": [
-                "#show-latency-dependences",
-                "#dependence-graph-window"
-              ],
-              "text": {
-                "en": "<p>Now, <b>Latencies</b>.</p>",
-                "es": "<p>Ahora, <b>Latencias</b>.</p>",
-                "ca": "<p>Ara, <b>Latències</b>.</p>"
-              },
-              "place": "bottom-right",
-              "press": [
-                "graphOption:latencies=on"
-              ],
-              "wide": true
-            },
-            {
-              "targets": [
-                "#dependence-graph-window"
-              ],
-              "text": {
-                "en": "<p>Each instruction shows its latency in brackets: (2) in sum&nbsp;=&nbsp;sum&nbsp;+&nbsp;a. At the right, the latency bound of each chain of dependences, the sum of its latencies: that of sum, 2 cycles per iteration.</p>",
-                "es": "<p>Cada instrucción muestra su latencia entre paréntesis: (2) en sum&nbsp;=&nbsp;sum&nbsp;+&nbsp;a. A la derecha, la cota de latencia de cada cadena de dependencias, la suma de sus latencias: la de sum, 2 ciclos por iteración.</p>",
-                "ca": "<p>Cada instrucció mostra la seva latència entre parèntesis: (2) a sum&nbsp;=&nbsp;sum&nbsp;+&nbsp;a. A la dreta, la cota de latència de cada cadena de dependències, la suma de les seves latències: la de sum, 2 cicles per iteració.</p>"
-              },
-              "place": "bottom-right",
-              "wide": true
-            },
-            {
-              "targets": [
-                "#show-internal-dependences",
-                "#dependence-graph-window"
-              ],
-              "text": {
-                "en": "<p>Now, <b>Non-cyclic nodes</b>.</p>",
-                "es": "<p>Ahora, <b>Nodos no cíclicos</b>.</p>",
-                "ca": "<p>Ara, <b>Nodes no cíclics</b>.</p>"
-              },
-              "place": "bottom-right",
-              "press": [
-                "graphOption:nonCyclic=on"
-              ],
-              "wide": true
-            },
-            {
-              "targets": [
-                "#dependence-graph-window"
-              ],
-              "text": {
-                "en": "<p>The loads and the additions of a and d appear: they are in no chain between iterations, each iteration starts them anew. They do not count in the latency bound, but they do in the throughput bound.</p>",
-                "es": "<p>Aparecen las cargas (loads) y las sumas de a y d: no están en ninguna cadena entre iteraciones, cada iteración las empieza de nuevo. No cuentan en la cota de latencia, pero sí en la de throughput.</p>",
-                "ca": "<p>Hi surten les càrregues (loads) i les sumes de a i d: no són en cap cadena entre iteracions, cada iteració les comença de nou. No compten a la cota de latència, però sí a la de throughput.</p>"
-              },
-              "place": "bottom-right",
-              "wide": true
-            },
-            {
-              "targets": [
-                "#dependence-graph-iterations",
-                "#dependence-graph-window"
-              ],
-              "text": {
-                "en": "<p>Now, <b>2 iterations</b>.</p>",
-                "es": "<p>Ahora, <b>2 iteraciones</b>.</p>",
-                "ca": "<p>Ara, <b>2 iteracions</b>.</p>"
-              },
-              "place": "bottom-right",
-              "press": [
-                "graphOption:iters=2"
-              ],
-              "wide": true
-            },
-            {
-              "targets": [
-                "#dependence-graph-window"
-              ],
-              "text": {
-                "en": "<p>From one iteration to the next only the arrows of sum and of i cross. The loads of the second iteration only wait for i, which is ready soon: they can start before the first iteration ends.</p>",
-                "es": "<p>De una iteración a la siguiente solo cruzan las flechas de sum y de i. Las cargas (loads) de la segunda iteración solo esperan a i, que está listo pronto: pueden empezar antes de que acabe la primera iteración.</p>",
-                "ca": "<p>D'una iteració a la següent només hi creuen les fletxes de sum i d'i. Les càrregues (loads) de la segona iteració només esperen i, que és a punt aviat: poden començar abans que acabi la primera iteració.</p>"
-              },
-              "place": "bottom-right",
-              "wide": true
-            }
-          ],
-          "end": [
-            "openGraph",
-            "graphOption:latencies=on",
-            "graphOption:nonCyclic=on",
-            "graphOption:iters=2"
           ]
         }
       },
@@ -2808,9 +2635,9 @@
                 "#cycles-per-alg-op-item"
               ],
               "text": {
-                "en": "<p><b><span class=\"prog\">PREFIX</span>: {{cyclesPerAlgOp}}</b> cycles per operation, not 2. You said {{answer.q-prefix.2}}.</p><p>Something prevents reaching the minimum. Let us look at the timeline.</p>",
-                "es": "<p><b><span class=\"prog\">PREFIX</span>: {{cyclesPerAlgOp}}</b> ciclos por operación, no 2. Dijiste {{answer.q-prefix.2}}.</p><p>Algo impide alcanzar el mínimo. Veamos el timeline.</p>",
-                "ca": "<p><b><span class=\"prog\">PREFIX</span>: {{cyclesPerAlgOp}}</b> cicles per operació, no 2. Vas dir {{answer.q-prefix.2}}.</p><p>Alguna cosa impedeix arribar al mínim. Mirem el timeline.</p>"
+                "en": "<p><b><span class=\"prog\">PREFIX</span>: {{cyclesPerAlgOp}}</b> cycles per operation, not the 2 cycles per operation expected (your prediction was {{answer.q-prefix.2}}).</p><p>Something prevents reaching the minimum. Let us look at the timeline.</p>",
+                "es": "<p><b><span class=\"prog\">PREFIX</span>: {{cyclesPerAlgOp}}</b> ciclos por operación, no los 2 ciclos por operación previstos (tu predicción fue {{answer.q-prefix.2}}).</p><p>Algo impide alcanzar el mínimo. Veamos el timeline.</p>",
+                "ca": "<p><b><span class=\"prog\">PREFIX</span>: {{cyclesPerAlgOp}}</b> cicles per operació, no els 2 cicles per operació previstos (la teva predicció va ser {{answer.q-prefix.2}}).</p><p>Alguna cosa impedeix arribar al mínim. Mirem el timeline.</p>"
               },
               "actions": []
             },

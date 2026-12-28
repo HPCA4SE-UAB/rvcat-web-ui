@@ -4815,8 +4815,177 @@
           ]
         },
         "next": [
-          "rule"
+          "bounds-more"
         ]
+      },
+      {
+        "id": "bounds-more",
+        "type": "step",
+        "title": {
+          "en": "The options of the dependence graph",
+          "es": "Las opciones del grafo de dependencias",
+          "ca": "Les opcions del graf de dependències"
+        },
+        "position": "bottom-right",
+        "wWidth": 1000,
+        "graphWindow": "wide",
+        "description": {
+          "en": "<p><b>Latencies</b> shows the latency of each instruction and of each chain of dependences; <b>Non-cyclic nodes</b>, the instructions out of the cyclic chains of dependences. With 2 iterations, only the chains of sum and of i join one iteration to the next.</p>",
+          "es": "<p><b>Latencias</b> muestra la latencia de cada instrucción y de cada cadena de dependencias; <b>Nodos no cíclicos</b>, las instrucciones fuera de las cadenas cíclicas de dependencias. Con 2 iteraciones, solo las cadenas de sum y de i unen una iteración con la siguiente.</p>",
+          "ca": "<p><b>Latències</b> mostra la latència de cada instrucció i de cada cadena de dependències; <b>Nodes no cíclics</b>, les instruccions fora de les cadenes cícliques de dependències. Amb 2 iteracions, només les cadenes de sum i d'i uneixen una iteració amb la següent.</p>"
+        },
+        "next": [
+          "rule"
+        ],
+        "nextLabels": [
+          {
+            "en": "Continue",
+            "es": "Continuar",
+            "ca": "Continua"
+          }
+        ],
+        "actions": [
+          "revertProcessor",
+          "sidePanel:show",
+          "selectProgram:Base",
+          "programView:perf",
+          "reveal:analysis",
+          "switchTo:staticAnalysisComponent",
+          "closeGraph",
+          "graphOption:chain=off",
+          "graphOption:iters=1",
+          "graphOption:latencies=off",
+          "graphOption:nonCyclic=off",
+          "graphOption:text=on",
+          "graphOption:inputs=off",
+          "waitFor:#latency-bounds [data-chain]"
+        ],
+        "guide": {
+          "again": {
+            "en": "See the animation again",
+            "es": "Ver otra vez la animación",
+            "ca": "Tornar a veure l'animació"
+          },
+          "stops": [
+            {
+              "targets": [
+                "#open-dependence-graph"
+              ],
+              "text": {
+                "en": "<p><b>Dependence graph</b> opens the graph of <span class=\"prog\">Base</span>, with 1 iteration.</p>",
+                "es": "<p><b>Grafo de dependencias</b> abre el grafo de <span class=\"prog\">Base</span>, con 1 iteración.</p>",
+                "ca": "<p><b>Graf de dependències</b> obre el graf de <span class=\"prog\">Base</span>, amb 1 iteració.</p>"
+              },
+              "place": "bottom-right",
+              "press": [
+                "openGraph"
+              ],
+              "wide": true
+            },
+            {
+              "targets": [
+                "#dependence-graph-window"
+              ],
+              "text": {
+                "en": "<p>Only the instructions of the chains of dependences between iterations are shown: that of sum and that of i. The arrow at the left brings the value of the previous iteration, and the one at the right takes the result to the next one.</p>",
+                "es": "<p>Solo aparecen las instrucciones de las cadenas de dependencias entre iteraciones: la de sum y la de i. La flecha de la izquierda trae el valor de la iteración anterior, y la de la derecha lleva el resultado a la siguiente.</p>",
+                "ca": "<p>Només hi surten les instruccions de les cadenes de dependències entre iteracions: la de sum i la d'i. La fletxa de l'esquerra porta el valor de la iteració anterior, i la de la dreta porta el resultat a la següent.</p>"
+              },
+              "place": "bottom-right",
+              "wide": true
+            },
+            {
+              "targets": [
+                "#show-latency-dependences",
+                "#dependence-graph-window"
+              ],
+              "text": {
+                "en": "<p>Now, <b>Latencies</b>.</p>",
+                "es": "<p>Ahora, <b>Latencias</b>.</p>",
+                "ca": "<p>Ara, <b>Latències</b>.</p>"
+              },
+              "place": "bottom-right",
+              "press": [
+                "graphOption:latencies=on"
+              ],
+              "wide": true
+            },
+            {
+              "targets": [
+                "#dependence-graph-window"
+              ],
+              "text": {
+                "en": "<p>Each instruction shows its latency in brackets: (2) in sum&nbsp;=&nbsp;sum&nbsp;+&nbsp;tmp. At the right, the latency of each chain of dependences, the sum of the latencies of its instructions: that of sum, 2 + 2 = 4 cycles per iteration.</p>",
+                "es": "<p>Cada instrucción muestra su latencia entre paréntesis: (2) en sum&nbsp;=&nbsp;sum&nbsp;+&nbsp;tmp. A la derecha, la latencia de cada cadena de dependencias, la suma de las latencias de sus instrucciones: la de sum, 2 + 2 = 4 ciclos por iteración.</p>",
+                "ca": "<p>Cada instrucció mostra la seva latència entre parèntesis: (2) a sum&nbsp;=&nbsp;sum&nbsp;+&nbsp;tmp. A la dreta, la latència de cada cadena de dependències, la suma de les latències de les seves instruccions: la de sum, 2 + 2 = 4 cicles per iteració.</p>"
+              },
+              "place": "bottom-right",
+              "wide": true
+            },
+            {
+              "targets": [
+                "#show-internal-dependences",
+                "#dependence-graph-window"
+              ],
+              "text": {
+                "en": "<p>Now, <b>Non-cyclic nodes</b>.</p>",
+                "es": "<p>Ahora, <b>Nodos no cíclicos</b>.</p>",
+                "ca": "<p>Ara, <b>Nodes no cíclics</b>.</p>"
+              },
+              "place": "bottom-right",
+              "press": [
+                "graphOption:nonCyclic=on"
+              ],
+              "wide": true
+            },
+            {
+              "targets": [
+                "#dependence-graph-window"
+              ],
+              "text": {
+                "en": "<p>The loads, the comparison and the branch appear: they are out of the cyclic chains of dependences, because none of them passes its result to the next iteration.</p>",
+                "es": "<p>Aparecen las cargas (loads), la comparación y el salto: están fuera de las cadenas cíclicas de dependencias, porque ninguna pasa su resultado a la iteración siguiente.</p>",
+                "ca": "<p>Hi surten les càrregues (loads), la comparació i el salt: són fora de les cadenes cícliques de dependències, perquè cap no passa el seu resultat a la iteració següent.</p>"
+              },
+              "place": "bottom-right",
+              "wide": true
+            },
+            {
+              "targets": [
+                "#dependence-graph-iterations",
+                "#dependence-graph-window"
+              ],
+              "text": {
+                "en": "<p>Now, <b>2 iterations</b>.</p>",
+                "es": "<p>Ahora, <b>2 iteraciones</b>.</p>",
+                "ca": "<p>Ara, <b>2 iteracions</b>.</p>"
+              },
+              "place": "bottom-right",
+              "press": [
+                "graphOption:iters=2"
+              ],
+              "wide": true
+            },
+            {
+              "targets": [
+                "#dependence-graph-window"
+              ],
+              "text": {
+                "en": "<p>From one iteration to the next only the arrows of sum and of i cross. The loads of the second iteration only wait for i, which is ready soon: they can start before the first iteration ends.</p>",
+                "es": "<p>De una iteración a la siguiente solo cruzan las flechas de sum y de i. Las cargas (loads) de la segunda iteración solo esperan a i, que está listo pronto: pueden empezar antes de que acabe la primera iteración.</p>",
+                "ca": "<p>D'una iteració a la següent només hi creuen les fletxes de sum i d'i. Les càrregues (loads) de la segona iteració només esperen i, que és a punt aviat: poden començar abans que acabi la primera iteració.</p>"
+              },
+              "place": "bottom-right",
+              "wide": true
+            }
+          ],
+          "end": [
+            "openGraph",
+            "graphOption:latencies=on",
+            "graphOption:nonCyclic=on",
+            "graphOption:iters=2"
+          ]
+        }
       },
       {
         "id": "rule",

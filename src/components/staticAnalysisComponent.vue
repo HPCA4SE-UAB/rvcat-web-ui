@@ -33,7 +33,9 @@
   function applyGraphRequest() {
     const request = simState.graphOptionsRequest
     if (!request) return
-    Object.assign(dependenceGraphOptions, request)
+    const { clearChain, ...options } = request      // (graphOption:chain=off: no chain selected, the whole graph)
+    if (clearChain) selectedChainKey.value = null
+    Object.assign(dependenceGraphOptions, options)
     simState.graphOptionsRequest = null
   }
   watch(() => simState.graphOptionsRequest, applyGraphRequest, { deep: true })

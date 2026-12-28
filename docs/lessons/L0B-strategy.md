@@ -114,10 +114,10 @@ make a loop faster.
 - **How**: reads the five steps, each one with the numbers of V3 that the student computed.
 - **Awareness**: recognizes in the method what they have just done.
 
-### 4.2 The panel that does the sums (`bounds`; optional: `bounds-more`)
+### 4.2 The panel that does the sums (`bounds`)
 - **Before**: the two limits computed by hand (3.1–3.3).
 - **To learn**: the names, latency bound and throughput bound, and where the panel shows them.
-- **How**: an animation goes over the panel, whose latency bounds were seen in Lesson 1 (`chains-panel`), now complete, and points at their own numbers for V3. The optional `bounds-more` shows only what Lesson 1 did not: the graph options Latencies and Non-cyclic nodes.
+- **How**: an animation goes over the panel, whose latency bounds were seen in Lesson 1 (`chains-panel`), now complete, and points at their own numbers for V3. (The graph options Latencies and Non-cyclic nodes are shown in Lesson 1, in its optional card `bounds-more`.)
 - **Awareness**: the panel agrees with the student, and not the other way round.
 
 ### 4.3 Is a faster addition worth it? (`q-fast`, `fast-check`)

@@ -14,7 +14,7 @@ export const TUTORIAL_ACTIONS = [
   ['runSimulation',            'run the simulation and wait for the results'],
   ['clickChain:VAR',           'select the latency bound of variable VAR (opens the dependence graph)'],
   ['openGraph',                'open the dependence graph window'],
-  ['graphOption:KEY=VALUE',    'option of the dependence graph: iters=1..7, nonCyclic, latencies, text (whole instruction text), inputs (constants and inputs) = on|off'],
+  ['graphOption:KEY=VALUE',    'option of the dependence graph: iters=1..7, nonCyclic, latencies, text (whole instruction text), inputs (constants and inputs) = on|off; chain=off: no chain selected (the whole graph)'],
   ['closeGraph',               'close the dependence graph window'],
   ['timeline:critical=on|off', 'what the timeline shows in the lesson: critical, ports, cache, portRows (unfold the rows of the ports; off: fold them), cacheRows (unfold the cache lines) (on/off), cycles=NUMBER (only the first cycles; all: every cycle), or width=FRACTION (the timeline ends at that fraction of the window width), fill=on (large cells: the cycles of cycles=NUMBER fill the width), bare=on (without the minimap, and with the panel of details folded), reveal=NUMBER (only the letters up to that cycle; off: all) and brace=7-35 (a brace under those cycles), both only for their card; iterations=NUMBER (only the rows of the first iterations, and a row ⋮ under them, as large as the panel allows and with the cycles that fit in its width; only for the cards that ask for it; scaleIterations=2: the cells as large as with 2 iterations, and the rest of the rows with the scroll); view=compact|critical|detailed (the view of the timeline; critical: compact, only the critical path); details=on|off (the panel of details); pin=ROW,CYCLE (pins that cell, as a click; off: releases it); spans=2-9/0,3-13/1,10-13/+ (lines with an arrow at each end under the rows, each from a cycle to another: /0 "Iteration 0: 8 cycles", /+ "+4 cycles", without it "8 cycles"; the overlap of two iterations is shaded; only for its card); marks=19:16-17,17:14-15 (those cells, ROW:FROM-TO, marked in red; only for its card); rows=2-5,17 (those rows of instructions emphasised; only for its card); cols=5,8-9 (those cycles emphasised, the whole column; only for its card); bottomRow=ROW (the rows scrolled so that ROW is the last one seen, with as many as fit above it; only for its card); scale=1.2 (the cells 20 % larger than in Fit; only for its card); in a lesson the panel of details stays folded unless a card opens it (details=on) or a cell is pinned'],
   ['expandPorts',              '(no effect: the diagram of the processor always shows the operation types of the ports)'],
@@ -165,10 +165,10 @@ export function createActionRunner(ctx) {
     },
     async graphOption(a) {
       // applied by the Static Analysis panel when it is shown (simState.graphOptionsRequest)
-      const KEYS = { iters: 'iters', nonCyclic: 'showIntern', latencies: 'showLaten', text: 'showSmall', inputs: 'showFull' }
+      const KEYS = { iters: 'iters', nonCyclic: 'showIntern', latencies: 'showLaten', text: 'showSmall', inputs: 'showFull', chain: 'clearChain' }
       const key = KEYS[a.key]
       if (!key) return
-      const value = key === 'iters' ? Math.min(7, Math.max(1, Math.round(Number(a.value)) || 1))
+      const value = key === 'clearChain' ? true : key === 'iters' ? Math.min(7, Math.max(1, Math.round(Number(a.value)) || 1))
                   : key === 'showSmall' ? a.value === 'off' : a.value !== 'off'
       simState.graphOptionsRequest = { ...(simState.graphOptionsRequest ?? {}), [key]: value }
       await sleep(100)
