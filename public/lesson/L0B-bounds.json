@@ -2484,21 +2484,14 @@
           "es": "En profundidad: el grafo de dependencias",
           "ca": "En profunditat: el graf de dependències"
         },
-        "selector": "#open-dependence-graph",
-        "anchor": "#right-panel",
-        "position": "inside-bottom",
-        "wWidth": 640,
-        "graphWindow": "top-right",
+        "position": "bottom-right",
+        "wWidth": 1000,
+        "graphWindow": "wide",
         "description": {
-          "en": "<p>Two options of the graph that Lesson 1 did not use:</p><p><b>Latencies</b>: each instruction shows its latency. Adding those of the chain of dependences in red gives its bound: in <span class=\"prog\">V3</span>, 2 cycles.</p><p><b>Non-cyclic nodes</b>: it adds the instructions that are in no chain between iterations, such as the loads. Each iteration starts them anew: they do not count in the latency bound, but they do in the throughput bound.</p><p>▶ Show me opens the graph of <span class=\"prog\">V3</span> with both options.</p>",
-          "es": "<p>Dos opciones del grafo que la Lección 1 no usaba:</p><p><b>Latencias</b>: cada instrucción muestra su latencia. Sumando las de la cadena de dependencias en rojo sale su cota: en <span class=\"prog\">V3</span>, 2 ciclos.</p><p><b>Nodos no cíclicos</b>: añade las instrucciones que no están en ninguna cadena entre iteraciones, como las cargas (loads). Cada iteración las empieza de nuevo: no cuentan en la cota de latencia, pero sí en la de throughput.</p><p>▶ Muéstramelo abre el grafo de <span class=\"prog\">V3</span> con las dos opciones.</p>",
-          "ca": "<p>Dues opcions del graf que la Lliçó 1 no feia servir:</p><p><b>Latències</b>: cada instrucció mostra la seva latència. Sumant les de la cadena de dependències en vermell surt la seva cota: a <span class=\"prog\">V3</span>, 2 cicles.</p><p><b>Nodes no cíclics</b>: afegeix les instruccions que no són en cap cadena entre iteracions, com les càrregues (loads). Cada iteració les comença de nou: no compten a la cota de latència, però sí a la de throughput.</p><p>▶ Mostra-m'ho obre el graf de <span class=\"prog\">V3</span> amb les dues opcions.</p>"
+          "en": "<p><b>Latencies</b> gives the latency bound of each chain of dependences; <b>Non-cyclic nodes</b>, the instructions that count only in the throughput bound. With 2 iterations, only the chains of sum and of i join one iteration to the next.</p>",
+          "es": "<p><b>Latencias</b> da la cota de latencia de cada cadena de dependencias; <b>Nodos no cíclicos</b>, las instrucciones que solo cuentan en la cota de throughput. Con 2 iteraciones, solo las cadenas de sum y de i unen una iteración con la siguiente.</p>",
+          "ca": "<p><b>Latències</b> dona la cota de latència de cada cadena de dependències; <b>Nodes no cíclics</b>, les instruccions que només compten a la cota de throughput. Amb 2 iteracions, només les cadenes de sum i d'i uneixen una iteració amb la següent.</p>"
         },
-        "showMe": [
-          "graphOption:latencies=on",
-          "graphOption:nonCyclic=on",
-          "clickChain:sum"
-        ],
         "next": [
           "q-prefix"
         ],
@@ -2514,8 +2507,141 @@
           "selectProcessor:L2-CPU",
           "sidePanel:hide",
           "selectProgram:V3",
-          "switchTo:staticAnalysisComponent"
-        ]
+          "switchTo:staticAnalysisComponent",
+          "closeGraph",
+          "graphOption:iters=1",
+          "graphOption:latencies=off",
+          "graphOption:nonCyclic=off",
+          "graphOption:text=on",
+          "graphOption:inputs=off",
+          "waitFor:#latency-bounds [data-chain]"
+        ],
+        "guide": {
+          "again": {
+            "en": "See the animation again",
+            "es": "Ver otra vez la animación",
+            "ca": "Tornar a veure l'animació"
+          },
+          "stops": [
+            {
+              "targets": [
+                "#open-dependence-graph"
+              ],
+              "text": {
+                "en": "<p><b>Dependence graph</b> opens the graph of <span class=\"prog\">V3</span>, with 1 iteration.</p>",
+                "es": "<p><b>Grafo de dependencias</b> abre el grafo de <span class=\"prog\">V3</span>, con 1 iteración.</p>",
+                "ca": "<p><b>Graf de dependències</b> obre el graf de <span class=\"prog\">V3</span>, amb 1 iteració.</p>"
+              },
+              "place": "bottom-right",
+              "press": [
+                "openGraph"
+              ],
+              "wide": true
+            },
+            {
+              "targets": [
+                "#dependence-graph-window"
+              ],
+              "text": {
+                "en": "<p>Only the instructions of the chains of dependences between iterations are shown: that of sum and that of i. The arrow at the left brings the value of the previous iteration, and the one at the right takes the result to the next one.</p>",
+                "es": "<p>Solo aparecen las instrucciones de las cadenas de dependencias entre iteraciones: la de sum y la de i. La flecha de la izquierda trae el valor de la iteración anterior, y la de la derecha lleva el resultado a la siguiente.</p>",
+                "ca": "<p>Només hi surten les instruccions de les cadenes de dependències entre iteracions: la de sum i la d'i. La fletxa de l'esquerra porta el valor de la iteració anterior, i la de la dreta porta el resultat a la següent.</p>"
+              },
+              "place": "bottom-right",
+              "wide": true
+            },
+            {
+              "targets": [
+                "#show-latency-dependences",
+                "#dependence-graph-window"
+              ],
+              "text": {
+                "en": "<p>Now, <b>Latencies</b>.</p>",
+                "es": "<p>Ahora, <b>Latencias</b>.</p>",
+                "ca": "<p>Ara, <b>Latències</b>.</p>"
+              },
+              "place": "bottom-right",
+              "press": [
+                "graphOption:latencies=on"
+              ],
+              "wide": true
+            },
+            {
+              "targets": [
+                "#dependence-graph-window"
+              ],
+              "text": {
+                "en": "<p>Each instruction shows its latency in brackets: (2) in sum&nbsp;=&nbsp;sum&nbsp;+&nbsp;a. At the right, the latency bound of each chain of dependences, the sum of its latencies: that of sum, 2 cycles per iteration.</p>",
+                "es": "<p>Cada instrucción muestra su latencia entre paréntesis: (2) en sum&nbsp;=&nbsp;sum&nbsp;+&nbsp;a. A la derecha, la cota de latencia de cada cadena de dependencias, la suma de sus latencias: la de sum, 2 ciclos por iteración.</p>",
+                "ca": "<p>Cada instrucció mostra la seva latència entre parèntesis: (2) a sum&nbsp;=&nbsp;sum&nbsp;+&nbsp;a. A la dreta, la cota de latència de cada cadena de dependències, la suma de les seves latències: la de sum, 2 cicles per iteració.</p>"
+              },
+              "place": "bottom-right",
+              "wide": true
+            },
+            {
+              "targets": [
+                "#show-internal-dependences",
+                "#dependence-graph-window"
+              ],
+              "text": {
+                "en": "<p>Now, <b>Non-cyclic nodes</b>.</p>",
+                "es": "<p>Ahora, <b>Nodos no cíclicos</b>.</p>",
+                "ca": "<p>Ara, <b>Nodes no cíclics</b>.</p>"
+              },
+              "place": "bottom-right",
+              "press": [
+                "graphOption:nonCyclic=on"
+              ],
+              "wide": true
+            },
+            {
+              "targets": [
+                "#dependence-graph-window"
+              ],
+              "text": {
+                "en": "<p>The loads and the additions of a and d appear: they are in no chain between iterations, each iteration starts them anew. They do not count in the latency bound, but they do in the throughput bound.</p>",
+                "es": "<p>Aparecen las cargas (loads) y las sumas de a y d: no están en ninguna cadena entre iteraciones, cada iteración las empieza de nuevo. No cuentan en la cota de latencia, pero sí en la de throughput.</p>",
+                "ca": "<p>Hi surten les càrregues (loads) i les sumes de a i d: no són en cap cadena entre iteracions, cada iteració les comença de nou. No compten a la cota de latència, però sí a la de throughput.</p>"
+              },
+              "place": "bottom-right",
+              "wide": true
+            },
+            {
+              "targets": [
+                "#dependence-graph-iterations",
+                "#dependence-graph-window"
+              ],
+              "text": {
+                "en": "<p>Now, <b>2 iterations</b>.</p>",
+                "es": "<p>Ahora, <b>2 iteraciones</b>.</p>",
+                "ca": "<p>Ara, <b>2 iteracions</b>.</p>"
+              },
+              "place": "bottom-right",
+              "press": [
+                "graphOption:iters=2"
+              ],
+              "wide": true
+            },
+            {
+              "targets": [
+                "#dependence-graph-window"
+              ],
+              "text": {
+                "en": "<p>From one iteration to the next only the arrows of sum and of i cross. The loads of the second iteration only wait for i, which is ready soon: they can start before the first iteration ends.</p>",
+                "es": "<p>De una iteración a la siguiente solo cruzan las flechas de sum y de i. Las cargas (loads) de la segunda iteración solo esperan a i, que está listo pronto: pueden empezar antes de que acabe la primera iteración.</p>",
+                "ca": "<p>D'una iteració a la següent només hi creuen les fletxes de sum i d'i. Les càrregues (loads) de la segona iteració només esperen i, que és a punt aviat: poden començar abans que acabi la primera iteració.</p>"
+              },
+              "place": "bottom-right",
+              "wide": true
+            }
+          ],
+          "end": [
+            "openGraph",
+            "graphOption:latencies=on",
+            "graphOption:nonCyclic=on",
+            "graphOption:iters=2"
+          ]
+        }
       },
       {
         "id": "q-prefix",
@@ -2526,9 +2652,9 @@
           "ca": "<span class=\"prog\">PREFIX</span>: calcula'n el mínim"
         },
         "questionText": {
-          "en": "<p>A new loop, <b><span class=\"prog\">PREFIX</span></b>: each element of Y is k times the sum of the elements of X up to it. 7 instructions in each iteration, which does 1 operation.</p><p><b>Compute its limits per iteration and, with them, its minimum time per operation.</b></p>",
-          "es": "<p>Un bucle nuevo, <b><span class=\"prog\">PREFIX</span></b>: cada elemento de Y es k por la suma de los elementos de X hasta él. 7 instrucciones en cada iteración, que hace 1 operación.</p><p><b>Calcula sus límites por iteración y, con ellos, su tiempo mínimo por operación.</b></p>",
-          "ca": "<p>Un bucle nou, <b><span class=\"prog\">PREFIX</span></b>: cada element de Y és k per la suma dels elements de X fins a ell. 7 instruccions a cada iteració, que fa 1 operació.</p><p><b>Calcula els seus límits per iteració i, amb ells, el seu temps mínim per operació.</b></p>"
+          "es": "<p>Un bucle nuevo, <b><span class=\"prog\">PREFIX</span></b>: calcula, para cada i, Y[i] = k * (X[i] + X[i-1] + … + X[0]). Cada iteración del bucle realiza una operación algorítmica (7 instrucciones).</p><p><b>Calcula los límites por iteración y, con ellos, el tiempo mínimo por operación.</b></p>",
+          "en": "<p>A new loop, <b><span class=\"prog\">PREFIX</span></b>: it computes, for each i, Y[i] = k * (X[i] + X[i-1] + … + X[0]). Each iteration of the loop does one algorithmic operation (7 instructions).</p><p><b>Compute the limits per iteration and, with them, the minimum time per operation.</b></p>",
+          "ca": "<p>Un bucle nou, <b><span class=\"prog\">PREFIX</span></b>: calcula, per a cada i, Y[i] = k * (X[i] + X[i-1] + … + X[0]). Cada iteració del bucle fa una operació algorísmica (7 instruccions).</p><p><b>Calcula els límits per iteració i, amb ells, el temps mínim per operació.</b></p>"
         },
         "answerMode": "numbers",
         "answers": [],
@@ -2637,6 +2763,7 @@
           "revertProcessor",
           "selectProcessor:L2-CPU",
           "sidePanel:show",
+          "processorPanel:fold",
           "programView:perf",
           "switchTo:simulationComponent",
           "selectProgram:PREFIX"
@@ -2817,7 +2944,7 @@
               "actions": [
                 "timeline:details=on"
               ],
-              "place": "bottom-right",
+              "place": "bottom-left-of",
               "next": true,
               "text": {
                 "en": "<p>The panel of details confirms it: a <b>port conflict</b> with [0,4], which is older. An instruction that is not in the chain of dependences of s makes the chain longer.</p>",
@@ -2828,7 +2955,7 @@
           ]
         },
         "position": "right",
-        "wWidth": 460,
+        "wWidth": 400,
         "actions": [
           "autorun:off",
           "revertProcessor",
@@ -2865,7 +2992,8 @@
             },
             "selector": "#canvas-container"
           }
-        }
+        },
+        "wTop": 4
       },
       {
         "id": "prefix-min",

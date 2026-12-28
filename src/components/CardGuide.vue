@@ -135,8 +135,10 @@
     // (what it speaks of is hidden for a moment, e.g. simulating: the box stays where it was)
     if (b && stop.value.place === 'bottom-right')        // (the box in a corner, not beside its targets)
       boxPlace.value = { side: 'corner', left: Math.round(size.value.w - b.width - 16), top: Math.round(size.value.h - b.height - 16) }
-    else if (b && stop.value.place === 'bottom-left-of' && holes.value.length)   // (at the left of its targets, at the bottom: e.g. the panel Program state)
-      boxPlace.value = { side: 'corner', left: Math.round(Math.max(16, unionRect(holes.value).x - b.width - 16)), top: Math.round(size.value.h - b.height - 16) }
+    else if (b && stop.value.place === 'bottom-left-of' && holes.value.length) {  // (at the left of its last target, at the bottom: e.g. the panel Program state, or the panel of details)
+      const last = unionRect(zones(targets.value.slice(-1))) ?? unionRect(holes.value)
+      boxPlace.value = { side: 'corner', left: Math.round(Math.max(16, last.x - b.width - 16)), top: Math.round(size.value.h - b.height - 16) }
+    }
     else if (b && (holes.value.length || !placed || !targets.value.length)) boxPlace.value = placeBox(unionRect(placeBy), { w: b.width, h: b.height }, room, 64, holes.value)
     if (b && holes.value.length) placed = true
   }

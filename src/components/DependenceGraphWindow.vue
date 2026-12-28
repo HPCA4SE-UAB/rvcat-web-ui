@@ -3,7 +3,7 @@
   // Floating, movable and resizable window with the data dependence graph.
   // Graph options are owned by the parent (they regenerate the graph in RVCAT);
   // the window geometry and zoom are stored here.
-  import { ref, reactive, watch, nextTick, onMounted, onUnmounted, inject } from 'vue'
+  import { ref, reactive, computed, watch, nextTick, onMounted, onUnmounted, inject } from 'vue'
   import { useDraggable, useResizeObserver }                     from '@vueuse/core'
   import { parseNode, parseEdge, chainSteps, isChainEdge }      from '@/graphHighlight'
 
@@ -17,6 +17,7 @@
 
   const STORAGE_KEY = 'dependenceGraphWindow'
   const HEADER_H = 36, MIN_W = 320, MIN_H = 220, MARGIN = 8
+  const zoom = ref(1)             // (1: the graph fills the window; see Zoom below)
 
   // Default: wide and low (the graph is laid out left to right), at the bottom-right corner,
   // so the program panel (where hovered instructions are highlighted) stays visible.
@@ -30,7 +31,11 @@
     y: Math.max(MARGIN, window.innerHeight - defaultH - BOTTOM_FREE),
   })
   try { Object.assign(geometry, JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}')) } catch { /* defaults */ }
-  const save = () => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(geometry)) } catch { /* ignore */ } }
+  // (not while a lesson has the window wide: the geometry of the student is kept for later)
+  const save = () => {
+    if (simState?.graphWindowPlace === 'wide') return
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(geometry)) } catch { /* ignore */ }
+  }
 
   // Keep the whole window on screen (e.g. after the browser window is made smaller)
   function keepInWindow() {
@@ -39,17 +44,36 @@
     geometry.x = Math.min(Math.max(geometry.x, MARGIN), window.innerWidth  - geometry.w - MARGIN)
     geometry.y = Math.min(Math.max(geometry.y, MARGIN), window.innerHeight - geometry.h - MARGIN)
   }
+  const simState = inject('simulationState', null)
   keepInWindow()
 
   // A tutorial card can ask for the window in a corner, so that the card does not cover it
   // ("graphWindow": "top-right"): the window goes there when it opens while that card is shown
-  const simState = inject('simulationState', null)
   const TOP_FREE = 90             // the header of the page and the bar of the lesson
   // "bottom-left": at the bottom left, narrow enough to leave free the question panel at the right
   const QUESTION_W = 460
+  // "wide": as wide as the window, from the bar of the lesson down to wideFree() above the bottom (room for the
+  // small boxes of an animation), with the graph fitted to the width and the height; when the card goes,
+  // the window goes back to where the student had it
+  const wideFree = () => Math.max(235, Math.round(0.3 * window.innerHeight))   // (the card grows with the screen)
+  const wide = computed(() => simState?.graphWindowPlace === 'wide')
+  let before = null               // the geometry of the student, while the window is wide
   function placeForTutorial() {
     const place = simState?.graphWindowPlace
-    if (place === 'top-right') {
+    if (place !== 'wide' && before) {
+      Object.assign(geometry, before)
+      before = null
+      keepInWindow()
+      save()
+    }
+    if (place === 'wide') {
+      before ??= { ...geometry }
+      geometry.x = MARGIN
+      geometry.y = TOP_FREE
+      geometry.w = window.innerWidth - 2 * MARGIN
+      geometry.h = window.innerHeight - TOP_FREE - wideFree()
+      zoom.value = 1
+    } else if (place === 'top-right') {
       geometry.x = window.innerWidth - geometry.w - 2 * MARGIN
       geometry.y = TOP_FREE
     } else if (place === 'bottom-left') {
@@ -80,12 +104,11 @@
     geometry.h = box ? box.blockSize  : entries[0].contentRect.height
     save()
   })
-  const onWindowResize = () => { keepInWindow(); save() }
+  const onWindowResize = () => { if (wide.value) placeForTutorial(); keepInWindow(); save() }
   onMounted(() => window.addEventListener('resize', onWindowResize))
   onUnmounted(() => window.removeEventListener('resize', onWindowResize))
 
   // ---- Zoom (mouse wheel) and pan (drag the graph) ----
-  const zoom     = ref(1)
   const graphRef = ref(null)
   // Zoom keeping the point under the mouse in place
   async function onWheel(event) {
@@ -153,7 +176,7 @@
 </script>
 
 <template>
-  <div ref="windowRef" class="graph-window"
+  <div ref="windowRef" class="graph-window" id="dependence-graph-window"
        :style="{ left: geometry.x + 'px', top: geometry.y + 'px', width: geometry.w + 'px', height: geometry.h + 'px' }">
     <div ref="headerRef" class="graph-window-header no-pin" :title="t('Drag to move the window')">
       <span class="graph-window-title">{{ t('Data dependence graph') }}</span>
@@ -199,7 +222,7 @@
          :title="t('Mouse wheel: zoom · Drag: move · Double click: zoom 100%')"
          @wheel.prevent="onWheel" @mousedown="startPan" @mousemove="movePan"
          @mouseup="endPan" @mouseleave="endPan" @dblclick="fit">
-      <div class="graph-zoom" :style="{ width: (zoom * 100) + '%' }" v-html="svg"></div>
+      <div class="graph-zoom" :class="{ 'fit-all': wide && zoom === 1 }" :style="{ width: (zoom * 100) + '%' }" v-html="svg"></div>
       <div v-if="!svg" class="graph-empty">{{ t('No graph') }}</div>
     </div>
   </div>
@@ -278,6 +301,9 @@
     width:   100%;
     height:  auto;
   }
+  /* (the window wide for a lesson: the whole graph, fitted to the width and the height) */
+  .graph-zoom.fit-all { height: 100%; }
+  .graph-zoom.fit-all :deep(svg) { height: 100%; }
   .graph-empty { padding: 1em; color: #888; }
 
   /* Highlighting */
