@@ -1,5 +1,6 @@
 <script setup>
   import { goTo } from '@/controlFlow'
+  import FirstTimeTip from '@/components/FirstTimeTip.vue'
   import { record as logRecord } from '@/lessonLog'
   import { t, tNames, fmtNum } from '@/i18n'
   import { ref, toRaw, computed, onMounted, onUnmounted, onBeforeUnmount,
@@ -1017,9 +1018,9 @@
                   :title="(formattedResults.MMTitle ? formattedResults.MMTitle + '. ' : '') + t('Rd = Main Memory reads caused by cache misses (including STORE read-for-write); Wr = writes of dirty blocks evicted from the cache.')">{{ formattedResults.MM }}</span>
           </div>
         </div>
-        <div class="usage-note sim-usage-part">
+        <FirstTimeTip name="usage" tag="div" class="usage-note sim-usage-part">
           {{ t('The usage of each resource (%) is shown on the diagram of the processor, in the left panel.') }}
-        </div>
+        </FirstTimeTip>
       </template>
     </div>
     <ExecutionState v-if="simState.executionResults?.execution && !executionError"

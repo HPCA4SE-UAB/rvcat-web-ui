@@ -1,4 +1,5 @@
 <script setup>
+  import FirstTimeTip from '@/components/FirstTimeTip.vue'
   // Panel Cache: the accesses of the program to the cache in a sequential execution, without time
   // (only the LOADs and STOREs, in program order). The space of the panel is shared, without a scroll
   // of the whole panel (each part scrolls by itself):
@@ -523,7 +524,8 @@
               <td class="ct-instr">{{ p.text }}</td><td>{{ p.accesses }}</td><td>{{ p.hit }}</td><td>{{ p.cold }}</td><td>{{ p.capacity }}</td><td>{{ pct(p.cold + p.capacity, p.accesses) }}</td></tr></tbody>
           </table>
         </div>
-        <div class="ct-dim ct-hint">{{ t('Step through the accesses with the controls above (▶, →); Σ comes back here.') }}<span v-if="trace.truncated"> {{ t('Only the first {n} accesses can be shown step by step.', { n: total }) }}</span></div>
+        <FirstTimeTip name="cache-trace-steps" tag="div" class="ct-dim ct-hint">{{ t('Step through the accesses with the controls above (▶, →); Σ comes back here.') }}</FirstTimeTip>
+        <div v-if="trace.truncated" class="ct-dim ct-hint">{{ t('Only the first {n} accesses can be shown step by step.', { n: total }) }}</div>
       </div>
 
       <!-- 4 and 5: memory map and lines of the cache (the same height) -->

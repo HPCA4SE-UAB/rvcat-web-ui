@@ -4,6 +4,7 @@
   // Lessons: menu (load a lesson file, start, export a self-contained copy, remove), the bar of
   // the lesson in progress (student, tasks, completion code, exit) and their dialogs.
   import { ref, computed, inject, watch, nextTick, onMounted } from 'vue'
+  import { onClickOutside, onKeyStroke } from '@vueuse/core'
   import { validateLesson, normalizeLocks, lessonResources, exportLesson, lessonTasks,
            completionCode, validStudentId, normalizeId } from '@/lessons'
   import { createActionRunner }                         from '@/tutorialActions'
@@ -38,6 +39,10 @@
 
   const lessons   = ref(read(INDEX_KEY) ?? [])        // [{ id, title, description }]
   const showMenu  = ref(false)
+  // the list of lessons closes, like the other lists, with a click outside it or with Esc
+  const menuAnchor = ref(null)
+  onClickOutside(menuAnchor, () => { showMenu.value = false })
+  onKeyStroke('Escape', () => { showMenu.value = false })
   const message   = ref('')
   const fileInput = ref(null)
   const DEFAULT_N = 100                        // N of a lesson that gives none (nor its program)
@@ -445,7 +450,7 @@
 
 <template>
   <!-- Header button and menu -->
-  <div class="lesson-menu-anchor">
+  <div class="lesson-menu-anchor" ref="menuAnchor">
     <button v-if="!lesson" class="blue-button" id="lessons-button" :class="{ active: showMenu }"
             :title="t('Lessons: a set of programs, processors and a tutorial with tasks')" @click="showMenu = !showMenu">
       📘 {{ t('Lessons') }}

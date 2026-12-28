@@ -1,4 +1,5 @@
 <script setup>
+  import FirstTimeTip from '@/components/FirstTimeTip.vue'
   import { hasLabels, pathText } from '@/controlFlow'
   import { t, tNames, locale } from '@/i18n'
   import { ref, toRaw, onMounted, nextTick, onUnmounted, onBeforeUnmount,
@@ -4505,7 +4506,7 @@
         <span class="cl" style="background:#ffd600"></span>{{ t('mispredicted branch') }}
         <span class="dbl">· {{ t('double click: detailed view') }}</span>
       </span>
-      <span v-else-if="!bare && !stepView" class="status-hint">{{ t('Point at a cell to see its relations; click it to pin it and see its explanation.') }}</span>
+      <FirstTimeTip v-else-if="!bare && !stepView" name="timeline-cells" class="status-hint">{{ t('Point at a cell to see its relations; click it to pin it and see its explanation.') }}</FirstTimeTip>
       <!-- a text that does not fit: move it, or see it whole (a pinned cell; else a mark) -->
       <span v-if="statusText && statusOverflow && pinned" class="status-scroll" id="timeline-status-scroll">
         <button type="button" :disabled="statusAtStart" @click="scrollStatus(-1)" :title="t('Back: the start of the text')">◀</button>
@@ -4555,7 +4556,7 @@
             </div>
           </div>
         </div>
-        <p v-if="!simState.lesson" class="details-hint state-keys">{{ t('Enter: one cycle. Page Down: one instruction. With Shift, or Page Up: back.') }}</p>
+        <FirstTimeTip name="timeline-step-keys" tag="p" class="details-hint state-keys">{{ t('Enter: one cycle. Page Down: one instruction. With Shift, or Page Up: back.') }}</FirstTimeTip>
       </aside>
       <aside v-else-if="detailsShown && !bare && simState.timelineView === 'detailed'" class="timeline-details" id="timeline-details">
         <div class="details-head">

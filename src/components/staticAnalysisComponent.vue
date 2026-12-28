@@ -1,4 +1,5 @@
 <script setup>
+  import FirstTimeTip from '@/components/FirstTimeTip.vue'
   import { t, tNames, fmtNum } from '@/i18n'
   import { ref, toRaw, onMounted, onUnmounted, onBeforeUnmount,
            nextTick, inject, watch, reactive, computed }      from 'vue'
@@ -508,9 +509,9 @@
           </tr>
         </tbody>
       </table>
-      <div class="bounds-note" id="throughput-legend">
+      <FirstTimeTip name="throughput-legend" tag="div" class="bounds-note" id="throughput-legend">
         {{ t('Instructions: the numbers are the instructions that can only use this resource; in grey and in parentheses, those that can also use other ports. Hover a number to see the instruction.') }}
-      </div>
+      </FirstTimeTip>
       <div v-if="throughputTable.hidden" class="bounds-note">
         {{ t('Showing the {n} highest bounds ({h} lower bounds hidden).', { n: throughputTable.rows.length, h: throughputTable.hidden }) }}
       </div>
