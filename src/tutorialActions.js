@@ -257,10 +257,15 @@ export function createActionRunner(ctx) {
     },
     async executionState(a) {
       // the functional execution of the Simulation panel, unfolded or folded (its button, as the student does)
-      const toggle = await waitUntil(() => $('#execution-state-toggle'), 8000)
-      if (!toggle) return
+      // without results the panel is not drawn: the choice is kept for the next results (ExecutionState.vue)
+      const want = a.arg !== 'fold'
+      const toggle = await waitUntil(() => $('#execution-state-toggle'), 1500)
+      if (!toggle) {
+        try { localStorage.setItem('executionStateOptions', JSON.stringify({ open: want })) } catch { /* not kept */ }
+        return
+      }
       const open = !!$('#execution-state .exec-body')
-      if (open !== (a.arg !== 'fold')) { $('#execution-state-toggle').click(); await sleep(200) }
+      if (open !== want) { $('#execution-state-toggle').click(); await sleep(200) }
     },
     async compareWith(a) {
       // the list "Are the results the same as those of…?" of the functional execution: chooses NAME

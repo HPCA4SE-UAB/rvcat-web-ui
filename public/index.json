@@ -28,7 +28,7 @@
     "L0-tour",
     "L0A-ooo",
     "L0B-bounds",
-    "L0C-simd",
+    "L0C-simd", "L0D-branches",
     "L0-intro",
     "L1-locality",
     "L2-cache",

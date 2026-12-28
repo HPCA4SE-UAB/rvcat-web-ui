@@ -1,0 +1,3855 @@
+{
+  "lesson": "L0D-branches",
+  "title": {
+    "en": "Lesson 4. What if the path depends on the data?",
+    "es": "Lección 4. ¿Y si el camino depende de los datos?",
+    "ca": "Lliçó 4. I si el camí depèn de les dades?"
+  },
+  "description": {
+    "en": "<p>A loop with an if: how the processor guesses the branches, what a wrong guess costs, and how a SIMD mask removes the branch.</p><p>Four short parts, about 50 minutes in all. Do Lessons 1 to 3 first.</p>",
+    "es": "<p>Un bucle con un if: cómo adivina el procesador los saltos, cuánto cuesta equivocarse, y cómo una máscara SIMD quita el salto.</p><p>Cuatro partes cortas, unos 50 minutos en total. Haz antes las lecciones 1 a 3.</p>",
+    "ca": "<p>Un bucle amb un if: com endevina el processador els salts, quant costa equivocar-se, i com una màscara SIMD treu el salt.</p><p>Quatre parts curtes, uns 50 minuts en total. Fes abans les lliçons 1 a 3.</p>"
+  },
+  "version": 1,
+  "programs": [
+    {
+      "name": "CondMove-sorted",
+      "description": "void CondMove(float A[], float B[], float C[], int N)\n{\n  for (int i=0; i<N; i++)\n    if (A[i] < B[i])\n      C[i] = A[i];\n}",
+      "sourceNote": {
+        "en": "executable: A in order, from 0 to 1; B[i] = 0.5. The branch of the if changes its result only once",
+        "es": "ejecutable: A en orden, de 0 a 1; B[i] = 0,5. El salto del if cambia de resultado una sola vez",
+        "ca": "executable: A en ordre, de 0 a 1; B[i] = 0,5. El salt de l'if canvia de resultat una sola vegada"
+      },
+      "compile": "gcc -O2 condmove.c -o CondMove-sorted",
+      "N": 1000,
+      "vlen": null,
+      "rep": 1,
+      "repIndependent": true,
+      "repStrides": {},
+      "mapWidth": {},
+      "declarations": [
+        {
+          "name": "i",
+          "role": "index",
+          "type": "INT",
+          "size": "word"
+        },
+        {
+          "name": "c",
+          "role": "condition",
+          "type": "INT",
+          "size": "word"
+        },
+        {
+          "name": "N",
+          "role": "read-only",
+          "type": "INT",
+          "size": "word"
+        },
+        {
+          "name": "A",
+          "role": "array",
+          "type": "FLOAT",
+          "size": "single"
+        },
+        {
+          "name": "B",
+          "role": "array",
+          "type": "FLOAT",
+          "size": "single"
+        },
+        {
+          "name": "C",
+          "role": "array",
+          "type": "FLOAT",
+          "size": "single"
+        },
+        {
+          "name": "a",
+          "role": "data",
+          "type": "FLOAT",
+          "size": "single"
+        },
+        {
+          "name": "b",
+          "role": "data",
+          "type": "FLOAT",
+          "size": "single"
+        },
+        {
+          "name": "t",
+          "role": "condition",
+          "type": "INT",
+          "size": "word"
+        }
+      ],
+      "data": {
+        "seed": 3,
+        "arrays": {
+          "A": {
+            "length": "N",
+            "init": {
+              "kind": "sorted",
+              "min": 0,
+              "max": 1
+            }
+          },
+          "B": {
+            "length": "N",
+            "init": {
+              "kind": "constant",
+              "value": 0.5
+            }
+          },
+          "C": {
+            "length": "N",
+            "init": {
+              "kind": "constant",
+              "value": 0
+            }
+          }
+        },
+        "registers": {},
+        "results": [
+          "C"
+        ]
+      },
+      "instruction_list": [
+        {
+          "text": "i = 0",
+          "type": "INT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "i",
+          "source1": "",
+          "source2": "",
+          "source3": "",
+          "constant": "0",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 3
+        },
+        {
+          "label": "Loop",
+          "text": "a = A[i]",
+          "type": "MEM",
+          "oper": "LOAD",
+          "size": "word",
+          "destin": "a",
+          "source1": "i",
+          "source2": "A",
+          "source3": "",
+          "constant": "",
+          "stride": 0,
+          "lanes": 1,
+          "cLine": 4
+        },
+        {
+          "text": "b = B[i]",
+          "type": "MEM",
+          "oper": "LOAD",
+          "size": "word",
+          "destin": "b",
+          "source1": "i",
+          "source2": "B",
+          "source3": "",
+          "constant": "",
+          "stride": 0,
+          "lanes": 1,
+          "cLine": 4
+        },
+        {
+          "text": "t = a >= b",
+          "type": "FLOAT",
+          "oper": "CMP",
+          "size": "single",
+          "destin": "t",
+          "source1": "a",
+          "source2": "b",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 4
+        },
+        {
+          "text": "if t go to Next",
+          "type": "BRANCH",
+          "oper": "",
+          "size": "",
+          "destin": "",
+          "source1": "t",
+          "source2": "",
+          "source3": "",
+          "constant": "",
+          "stride": 0,
+          "lanes": 1,
+          "cLine": 4
+        },
+        {
+          "text": "C[i] = a",
+          "type": "MEM",
+          "oper": "STORE",
+          "size": "word",
+          "destin": "",
+          "source1": "a",
+          "source2": "C",
+          "source3": "i",
+          "constant": "",
+          "stride": 0,
+          "lanes": 1,
+          "cLine": 5
+        },
+        {
+          "label": "Next",
+          "text": "i = i + 1",
+          "type": "INT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "i",
+          "source1": "i",
+          "source2": "",
+          "source3": "",
+          "constant": "1",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 3
+        },
+        {
+          "text": "c = i != N",
+          "type": "INT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "c",
+          "source1": "i",
+          "source2": "N",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 3
+        },
+        {
+          "text": "if c go to Loop",
+          "type": "BRANCH",
+          "oper": "",
+          "size": "",
+          "destin": "",
+          "source1": "c",
+          "source2": "",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 3
+        }
+      ],
+      "epilogue": []
+    },
+    {
+      "name": "CondMove-random",
+      "description": "void CondMove(float A[], float B[], float C[], int N)\n{\n  for (int i=0; i<N; i++)\n    if (A[i] < B[i])\n      C[i] = A[i];\n}",
+      "sourceNote": {
+        "en": "executable: A in random order, from 0 to 1; B[i] = 0.5. The branch of the if is unpredictable",
+        "es": "ejecutable: A en orden aleatorio, de 0 a 1; B[i] = 0,5. El salto del if es impredecible",
+        "ca": "executable: A en ordre aleatori, de 0 a 1; B[i] = 0,5. El salt de l'if és impredictible"
+      },
+      "compile": "gcc -O2 condmove.c -o CondMove-random",
+      "N": 1000,
+      "vlen": null,
+      "rep": 1,
+      "repIndependent": true,
+      "repStrides": {},
+      "mapWidth": {},
+      "declarations": [
+        {
+          "name": "i",
+          "role": "index",
+          "type": "INT",
+          "size": "word"
+        },
+        {
+          "name": "c",
+          "role": "condition",
+          "type": "INT",
+          "size": "word"
+        },
+        {
+          "name": "N",
+          "role": "read-only",
+          "type": "INT",
+          "size": "word"
+        },
+        {
+          "name": "A",
+          "role": "array",
+          "type": "FLOAT",
+          "size": "single"
+        },
+        {
+          "name": "B",
+          "role": "array",
+          "type": "FLOAT",
+          "size": "single"
+        },
+        {
+          "name": "C",
+          "role": "array",
+          "type": "FLOAT",
+          "size": "single"
+        },
+        {
+          "name": "a",
+          "role": "data",
+          "type": "FLOAT",
+          "size": "single"
+        },
+        {
+          "name": "b",
+          "role": "data",
+          "type": "FLOAT",
+          "size": "single"
+        },
+        {
+          "name": "t",
+          "role": "condition",
+          "type": "INT",
+          "size": "word"
+        }
+      ],
+      "data": {
+        "seed": 3,
+        "arrays": {
+          "A": {
+            "length": "N",
+            "init": {
+              "kind": "random",
+              "min": 0,
+              "max": 1
+            }
+          },
+          "B": {
+            "length": "N",
+            "init": {
+              "kind": "constant",
+              "value": 0.5
+            }
+          },
+          "C": {
+            "length": "N",
+            "init": {
+              "kind": "constant",
+              "value": 0
+            }
+          }
+        },
+        "registers": {},
+        "results": [
+          "C"
+        ]
+      },
+      "instruction_list": [
+        {
+          "text": "i = 0",
+          "type": "INT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "i",
+          "source1": "",
+          "source2": "",
+          "source3": "",
+          "constant": "0",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 3
+        },
+        {
+          "label": "Loop",
+          "text": "a = A[i]",
+          "type": "MEM",
+          "oper": "LOAD",
+          "size": "word",
+          "destin": "a",
+          "source1": "i",
+          "source2": "A",
+          "source3": "",
+          "constant": "",
+          "stride": 0,
+          "lanes": 1,
+          "cLine": 4
+        },
+        {
+          "text": "b = B[i]",
+          "type": "MEM",
+          "oper": "LOAD",
+          "size": "word",
+          "destin": "b",
+          "source1": "i",
+          "source2": "B",
+          "source3": "",
+          "constant": "",
+          "stride": 0,
+          "lanes": 1,
+          "cLine": 4
+        },
+        {
+          "text": "t = a >= b",
+          "type": "FLOAT",
+          "oper": "CMP",
+          "size": "single",
+          "destin": "t",
+          "source1": "a",
+          "source2": "b",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 4
+        },
+        {
+          "text": "if t go to Next",
+          "type": "BRANCH",
+          "oper": "",
+          "size": "",
+          "destin": "",
+          "source1": "t",
+          "source2": "",
+          "source3": "",
+          "constant": "",
+          "stride": 0,
+          "lanes": 1,
+          "cLine": 4
+        },
+        {
+          "text": "C[i] = a",
+          "type": "MEM",
+          "oper": "STORE",
+          "size": "word",
+          "destin": "",
+          "source1": "a",
+          "source2": "C",
+          "source3": "i",
+          "constant": "",
+          "stride": 0,
+          "lanes": 1,
+          "cLine": 5
+        },
+        {
+          "label": "Next",
+          "text": "i = i + 1",
+          "type": "INT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "i",
+          "source1": "i",
+          "source2": "",
+          "source3": "",
+          "constant": "1",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 3
+        },
+        {
+          "text": "c = i != N",
+          "type": "INT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "c",
+          "source1": "i",
+          "source2": "N",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 3
+        },
+        {
+          "text": "if c go to Loop",
+          "type": "BRANCH",
+          "oper": "",
+          "size": "",
+          "destin": "",
+          "source1": "c",
+          "source2": "",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 3
+        }
+      ],
+      "epilogue": []
+    },
+    {
+      "name": "CondMove-90",
+      "description": "void CondMove(float A[], float B[], float C[], int N)\n{\n  for (int i=0; i<N; i++)\n    if (A[i] < B[i])\n      C[i] = A[i];\n}",
+      "sourceNote": {
+        "en": "executable: A in random order, from 0 to 1; B[i] = 0.9: 9 of every 10 elements are copied",
+        "es": "ejecutable: A en orden aleatorio, de 0 a 1; B[i] = 0,9: se copian 9 de cada 10 elementos",
+        "ca": "executable: A en ordre aleatori, de 0 a 1; B[i] = 0,9: es copien 9 de cada 10 elements"
+      },
+      "compile": "gcc -O2 condmove.c -o CondMove-90",
+      "N": 1000,
+      "vlen": null,
+      "rep": 1,
+      "repIndependent": true,
+      "repStrides": {},
+      "mapWidth": {},
+      "declarations": [
+        {
+          "name": "i",
+          "role": "index",
+          "type": "INT",
+          "size": "word"
+        },
+        {
+          "name": "c",
+          "role": "condition",
+          "type": "INT",
+          "size": "word"
+        },
+        {
+          "name": "N",
+          "role": "read-only",
+          "type": "INT",
+          "size": "word"
+        },
+        {
+          "name": "A",
+          "role": "array",
+          "type": "FLOAT",
+          "size": "single"
+        },
+        {
+          "name": "B",
+          "role": "array",
+          "type": "FLOAT",
+          "size": "single"
+        },
+        {
+          "name": "C",
+          "role": "array",
+          "type": "FLOAT",
+          "size": "single"
+        },
+        {
+          "name": "a",
+          "role": "data",
+          "type": "FLOAT",
+          "size": "single"
+        },
+        {
+          "name": "b",
+          "role": "data",
+          "type": "FLOAT",
+          "size": "single"
+        },
+        {
+          "name": "t",
+          "role": "condition",
+          "type": "INT",
+          "size": "word"
+        }
+      ],
+      "data": {
+        "seed": 3,
+        "arrays": {
+          "A": {
+            "length": "N",
+            "init": {
+              "kind": "random",
+              "min": 0,
+              "max": 1
+            }
+          },
+          "B": {
+            "length": "N",
+            "init": {
+              "kind": "constant",
+              "value": 0.9
+            }
+          },
+          "C": {
+            "length": "N",
+            "init": {
+              "kind": "constant",
+              "value": 0
+            }
+          }
+        },
+        "registers": {},
+        "results": [
+          "C"
+        ]
+      },
+      "instruction_list": [
+        {
+          "text": "i = 0",
+          "type": "INT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "i",
+          "source1": "",
+          "source2": "",
+          "source3": "",
+          "constant": "0",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 3
+        },
+        {
+          "label": "Loop",
+          "text": "a = A[i]",
+          "type": "MEM",
+          "oper": "LOAD",
+          "size": "word",
+          "destin": "a",
+          "source1": "i",
+          "source2": "A",
+          "source3": "",
+          "constant": "",
+          "stride": 0,
+          "lanes": 1,
+          "cLine": 4
+        },
+        {
+          "text": "b = B[i]",
+          "type": "MEM",
+          "oper": "LOAD",
+          "size": "word",
+          "destin": "b",
+          "source1": "i",
+          "source2": "B",
+          "source3": "",
+          "constant": "",
+          "stride": 0,
+          "lanes": 1,
+          "cLine": 4
+        },
+        {
+          "text": "t = a >= b",
+          "type": "FLOAT",
+          "oper": "CMP",
+          "size": "single",
+          "destin": "t",
+          "source1": "a",
+          "source2": "b",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 4
+        },
+        {
+          "text": "if t go to Next",
+          "type": "BRANCH",
+          "oper": "",
+          "size": "",
+          "destin": "",
+          "source1": "t",
+          "source2": "",
+          "source3": "",
+          "constant": "",
+          "stride": 0,
+          "lanes": 1,
+          "cLine": 4
+        },
+        {
+          "text": "C[i] = a",
+          "type": "MEM",
+          "oper": "STORE",
+          "size": "word",
+          "destin": "",
+          "source1": "a",
+          "source2": "C",
+          "source3": "i",
+          "constant": "",
+          "stride": 0,
+          "lanes": 1,
+          "cLine": 5
+        },
+        {
+          "label": "Next",
+          "text": "i = i + 1",
+          "type": "INT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "i",
+          "source1": "i",
+          "source2": "",
+          "source3": "",
+          "constant": "1",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 3
+        },
+        {
+          "text": "c = i != N",
+          "type": "INT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "c",
+          "source1": "i",
+          "source2": "N",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 3
+        },
+        {
+          "text": "if c go to Loop",
+          "type": "BRANCH",
+          "oper": "",
+          "size": "",
+          "destin": "",
+          "source1": "c",
+          "source2": "",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 3
+        }
+      ],
+      "epilogue": []
+    },
+    {
+      "name": "CondMove-SIMD",
+      "description": "void CondMove(float A[], float B[], float C[], int N)\n{\n  for (int i=0; i<N; i++)\n    if (A[i] < B[i])\n      C[i] = A[i];\n}",
+      "sourceNote": {
+        "en": "executable: the values of CondMove-random, 4 at a time: a mask chooses the lanes that are stored. N must be a multiple of 4",
+        "es": "ejecutable: los valores de CondMove-random, de 4 en 4: una máscara elige los carriles que se almacenan. N debe ser múltiplo de 4",
+        "ca": "executable: els valors de CondMove-random, de 4 en 4: una màscara tria els carrils que s'emmagatzemen. N ha de ser múltiple de 4"
+      },
+      "compile": "gcc -O2 -msse4.1 -mavx -ftree-vectorize condmove.c -o CondMove-SIMD",
+      "N": 1000,
+      "vlen": 16,
+      "rep": 1,
+      "repIndependent": true,
+      "repStrides": {},
+      "mapWidth": {},
+      "declarations": [
+        {
+          "name": "i",
+          "role": "index",
+          "type": "INT",
+          "size": "word"
+        },
+        {
+          "name": "c",
+          "role": "condition",
+          "type": "INT",
+          "size": "word"
+        },
+        {
+          "name": "N",
+          "role": "read-only",
+          "type": "INT",
+          "size": "word"
+        },
+        {
+          "name": "A",
+          "role": "array",
+          "type": "FLOAT",
+          "size": "single"
+        },
+        {
+          "name": "B",
+          "role": "array",
+          "type": "FLOAT",
+          "size": "single"
+        },
+        {
+          "name": "C",
+          "role": "array",
+          "type": "FLOAT",
+          "size": "single"
+        },
+        {
+          "name": "a",
+          "role": "data",
+          "type": "FLOAT",
+          "size": "single",
+          "lanes": 4
+        },
+        {
+          "name": "b",
+          "role": "data",
+          "type": "FLOAT",
+          "size": "single",
+          "lanes": 4
+        },
+        {
+          "name": "m",
+          "role": "condition",
+          "type": "INT",
+          "size": "word",
+          "lanes": 4
+        }
+      ],
+      "data": {
+        "seed": 3,
+        "arrays": {
+          "A": {
+            "length": "N",
+            "init": {
+              "kind": "random",
+              "min": 0,
+              "max": 1
+            }
+          },
+          "B": {
+            "length": "N",
+            "init": {
+              "kind": "constant",
+              "value": 0.5
+            }
+          },
+          "C": {
+            "length": "N",
+            "init": {
+              "kind": "constant",
+              "value": 0
+            }
+          }
+        },
+        "registers": {},
+        "results": [
+          "C"
+        ]
+      },
+      "instruction_list": [
+        {
+          "text": "i = 0",
+          "type": "INT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "i",
+          "source1": "",
+          "source2": "",
+          "source3": "",
+          "constant": "0",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 3
+        },
+        {
+          "label": "Loop",
+          "text": "a[0:3] = A[i:i+3]",
+          "type": "VMEM",
+          "oper": "LOAD",
+          "size": "word",
+          "destin": "a",
+          "source1": "i",
+          "source2": "A",
+          "source3": "",
+          "constant": "",
+          "stride": 0,
+          "lanes": 4,
+          "cLine": 4
+        },
+        {
+          "text": "b[0:3] = B[i:i+3]",
+          "type": "VMEM",
+          "oper": "LOAD",
+          "size": "word",
+          "destin": "b",
+          "source1": "i",
+          "source2": "B",
+          "source3": "",
+          "constant": "",
+          "stride": 0,
+          "lanes": 4,
+          "cLine": 4
+        },
+        {
+          "text": "m[0:3] = a[0:3] < b[0:3]",
+          "type": "VFLOAT",
+          "oper": "CMP",
+          "size": "single",
+          "destin": "m",
+          "source1": "a",
+          "source2": "b",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 4,
+          "cLine": 4
+        },
+        {
+          "text": "C[i:i+3] = a[0:3] if m[0:3]",
+          "type": "VMEM",
+          "oper": "STORE",
+          "size": "word",
+          "destin": "",
+          "source1": "a",
+          "source2": "C",
+          "source3": "i",
+          "constant": "",
+          "stride": 0,
+          "lanes": 4,
+          "cLine": 5
+        },
+        {
+          "text": "i = i + 4",
+          "type": "INT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "i",
+          "source1": "i",
+          "source2": "",
+          "source3": "",
+          "constant": "4",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 3
+        },
+        {
+          "text": "c = i != N",
+          "type": "INT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "c",
+          "source1": "i",
+          "source2": "N",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 3
+        },
+        {
+          "text": "if c go to Loop",
+          "type": "BRANCH",
+          "oper": "",
+          "size": "",
+          "destin": "",
+          "source1": "c",
+          "source2": "",
+          "source3": "",
+          "constant": "",
+          "stride": 4,
+          "lanes": 1,
+          "cLine": 3
+        }
+      ],
+      "epilogue": []
+    },
+    {
+      "name": "IF-else",
+      "description": "// lo = hi = 0 before the loop\nfor (int i=0; i<N; i++)\n  if (A[i] < T)\n    lo += A[i];\n  else\n    hi += A[i];",
+      "sourceNote": {
+        "en": "executable: if-else with random values from 0 to 99 and T = 50: the branch of the if is unpredictable",
+        "es": "ejecutable: if-else con valores aleatorios de 0 a 99 y T = 50: el salto del if es impredecible",
+        "ca": "executable: if-else amb valors aleatoris de 0 a 99 i T = 50: el salt de l'if és impredictible"
+      },
+      "compile": "",
+      "N": 1000,
+      "vlen": null,
+      "rep": 1,
+      "repIndependent": true,
+      "repStrides": {},
+      "mapWidth": {},
+      "declarations": [
+        {
+          "name": "A",
+          "role": "array",
+          "type": "INT",
+          "size": "word"
+        },
+        {
+          "name": "x",
+          "role": "data",
+          "type": "INT",
+          "size": "word"
+        },
+        {
+          "name": "T",
+          "role": "data",
+          "type": "INT",
+          "size": "word"
+        },
+        {
+          "name": "hi",
+          "role": "data",
+          "type": "INT",
+          "size": "word"
+        },
+        {
+          "name": "lo",
+          "role": "data",
+          "type": "INT",
+          "size": "word"
+        },
+        {
+          "name": "i",
+          "role": "index",
+          "type": "INT",
+          "size": "word"
+        },
+        {
+          "name": "N",
+          "role": "read-only",
+          "type": "INT",
+          "size": "word"
+        },
+        {
+          "name": "c",
+          "role": "condition",
+          "type": "INT",
+          "size": "word"
+        }
+      ],
+      "data": {
+        "seed": 3,
+        "arrays": {
+          "A": {
+            "length": "N",
+            "init": {
+              "kind": "random",
+              "min": 0,
+              "max": 99
+            }
+          }
+        },
+        "registers": {
+          "T": 50,
+          "lo": 0,
+          "hi": 0
+        },
+        "results": [
+          "lo",
+          "hi"
+        ]
+      },
+      "instruction_list": [
+        {
+          "text": "i = 0",
+          "type": "INT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "i",
+          "source1": "",
+          "source2": "",
+          "source3": "",
+          "constant": "0",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": [
+            2
+          ]
+        },
+        {
+          "label": "Loop",
+          "text": "x = A[i]",
+          "type": "MEM",
+          "oper": "LOAD",
+          "size": "word",
+          "destin": "x",
+          "source1": "i",
+          "source2": "A",
+          "source3": "",
+          "constant": "",
+          "stride": 0,
+          "lanes": 1,
+          "cLine": [
+            3
+          ]
+        },
+        {
+          "text": "c = x < T",
+          "type": "INT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "c",
+          "source1": "x",
+          "source2": "T",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": [
+            3
+          ]
+        },
+        {
+          "text": "if c go to Less",
+          "type": "BRANCH",
+          "oper": "",
+          "size": "",
+          "destin": "",
+          "source1": "c",
+          "source2": "",
+          "source3": "",
+          "constant": "",
+          "stride": 0,
+          "lanes": 1,
+          "cLine": [
+            3
+          ]
+        },
+        {
+          "text": "hi = hi + x",
+          "type": "INT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "hi",
+          "source1": "hi",
+          "source2": "x",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": [
+            6
+          ]
+        },
+        {
+          "text": "go to Next",
+          "type": "BRANCH",
+          "oper": "",
+          "size": "",
+          "destin": "",
+          "source1": "",
+          "source2": "",
+          "source3": "",
+          "constant": "",
+          "stride": 0,
+          "lanes": 1,
+          "cLine": [
+            6
+          ]
+        },
+        {
+          "label": "Less",
+          "text": "lo = lo + x",
+          "type": "INT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "lo",
+          "source1": "lo",
+          "source2": "x",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": [
+            4
+          ]
+        },
+        {
+          "label": "Next",
+          "text": "i = i + 1",
+          "type": "INT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "i",
+          "source1": "i",
+          "source2": "",
+          "source3": "",
+          "constant": "1",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": [
+            2
+          ]
+        },
+        {
+          "text": "c = i < N",
+          "type": "INT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "c",
+          "source1": "i",
+          "source2": "N",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": [
+            2
+          ]
+        },
+        {
+          "text": "if c go to Loop",
+          "type": "BRANCH",
+          "oper": "",
+          "size": "",
+          "destin": "",
+          "source1": "c",
+          "source2": "",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": [
+            2
+          ]
+        }
+      ],
+      "epilogue": []
+    },
+    {
+      "name": "IF-simd",
+      "description": "// lo = hi = 0 before the loop\nfor (int i=0; i<N; i++)\n  if (A[i] < T)\n    lo += A[i];\n  else\n    hi += A[i];",
+      "sourceNote": {
+        "en": "executable: the values of IF-else, 8 at a time (256-bit registers) and without branches: a mask chooses the lanes added to each sum. At the end, the 8 lanes of each sum are added in three steps of a shuffle and an addition. N must be a multiple of 8",
+        "es": "ejecutable: los valores de IF-else, de 8 en 8 (registros de 256 bits) y sin saltos: una máscara elige los carriles que se suman en cada parte. Al final, los 8 carriles de cada suma se suman en tres pasos de un shuffle y una suma. N debe ser múltiplo de 8",
+        "ca": "executable: els valors de IF-else, de 8 en 8 (registres de 256 bits) i sense salts: una màscara tria els carrils que se sumen a cada part. Al final, els 8 carrils de cada suma se sumen en tres passos d'un shuffle i una suma. N ha de ser múltiple de 8"
+      },
+      "compile": "",
+      "N": 1000,
+      "vlen": 32,
+      "rep": 1,
+      "repIndependent": true,
+      "repStrides": {},
+      "mapWidth": {},
+      "declarations": [
+        {
+          "name": "A",
+          "role": "array",
+          "type": "INT",
+          "size": "word"
+        },
+        {
+          "name": "x",
+          "role": "data",
+          "type": "INT",
+          "size": "word",
+          "lanes": 8
+        },
+        {
+          "name": "m",
+          "role": "condition",
+          "type": "INT",
+          "size": "word",
+          "lanes": 8
+        },
+        {
+          "name": "a",
+          "role": "data",
+          "type": "INT",
+          "size": "word",
+          "lanes": 8
+        },
+        {
+          "name": "b",
+          "role": "data",
+          "type": "INT",
+          "size": "word",
+          "lanes": 8
+        },
+        {
+          "name": "vlo",
+          "role": "data",
+          "type": "INT",
+          "size": "word",
+          "lanes": 8
+        },
+        {
+          "name": "vhi",
+          "role": "data",
+          "type": "INT",
+          "size": "word",
+          "lanes": 8
+        },
+        {
+          "name": "i",
+          "role": "index",
+          "type": "INT",
+          "size": "word"
+        },
+        {
+          "name": "c",
+          "role": "condition",
+          "type": "INT",
+          "size": "word"
+        },
+        {
+          "name": "h",
+          "role": "data",
+          "type": "INT",
+          "size": "word",
+          "lanes": 4
+        },
+        {
+          "name": "l",
+          "role": "data",
+          "type": "INT",
+          "size": "word",
+          "lanes": 4
+        },
+        {
+          "name": "lo",
+          "role": "data",
+          "type": "INT",
+          "size": "word"
+        },
+        {
+          "name": "hi",
+          "role": "data",
+          "type": "INT",
+          "size": "word"
+        },
+        {
+          "name": "N",
+          "role": "read-only",
+          "type": "INT",
+          "size": "word"
+        },
+        {
+          "name": "T",
+          "role": "data",
+          "type": "INT",
+          "size": "word"
+        }
+      ],
+      "data": {
+        "seed": 3,
+        "arrays": {
+          "A": {
+            "length": "N",
+            "init": {
+              "kind": "random",
+              "min": 0,
+              "max": 99
+            }
+          }
+        },
+        "registers": {
+          "T": 50,
+          "lo": 0,
+          "hi": 0
+        },
+        "results": [
+          "lo",
+          "hi"
+        ]
+      },
+      "instruction_list": [
+        {
+          "text": "vlo[0:7] = 0",
+          "type": "VINT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "vlo",
+          "source1": "",
+          "source2": "",
+          "source3": "",
+          "constant": "0",
+          "stride": 1,
+          "lanes": 8
+        },
+        {
+          "text": "vhi[0:7] = 0",
+          "type": "VINT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "vhi",
+          "source1": "",
+          "source2": "",
+          "source3": "",
+          "constant": "0",
+          "stride": 1,
+          "lanes": 8
+        },
+        {
+          "text": "i = 0",
+          "type": "INT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "i",
+          "source1": "",
+          "source2": "",
+          "source3": "",
+          "constant": "0",
+          "stride": 1,
+          "lanes": 1
+        },
+        {
+          "label": "Loop",
+          "text": "x[0:7] = A[i:i+7]",
+          "type": "VMEM",
+          "oper": "LOAD",
+          "size": "word",
+          "destin": "x",
+          "source1": "i",
+          "source2": "A",
+          "source3": "",
+          "constant": "",
+          "stride": 0,
+          "lanes": 8
+        },
+        {
+          "text": "m[0:7] = x[0:7] < T",
+          "type": "VINT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "m",
+          "source1": "x",
+          "source2": "T",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 8
+        },
+        {
+          "text": "a[0:7] = m[0:7] ? x[0:7] : 0",
+          "type": "VINT",
+          "oper": "LOGIC",
+          "size": "word",
+          "destin": "a",
+          "source1": "m",
+          "source2": "x",
+          "source3": "",
+          "constant": "0",
+          "stride": 1,
+          "lanes": 8
+        },
+        {
+          "text": "b[0:7] = m[0:7] ? 0 : x[0:7]",
+          "type": "VINT",
+          "oper": "LOGIC",
+          "size": "word",
+          "destin": "b",
+          "source1": "m",
+          "source2": "x",
+          "source3": "",
+          "constant": "0",
+          "stride": 1,
+          "lanes": 8
+        },
+        {
+          "text": "vlo[0:7] = vlo[0:7] + a[0:7]",
+          "type": "VINT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "vlo",
+          "source1": "vlo",
+          "source2": "a",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 8
+        },
+        {
+          "text": "vhi[0:7] = vhi[0:7] + b[0:7]",
+          "type": "VINT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "vhi",
+          "source1": "vhi",
+          "source2": "b",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 8
+        },
+        {
+          "text": "i = i + 8",
+          "type": "INT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "i",
+          "source1": "i",
+          "source2": "",
+          "source3": "",
+          "constant": "8",
+          "stride": 1,
+          "lanes": 1
+        },
+        {
+          "text": "c = i < N",
+          "type": "INT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "c",
+          "source1": "i",
+          "source2": "N",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 1
+        },
+        {
+          "text": "if c go to Loop",
+          "type": "BRANCH",
+          "oper": "",
+          "size": "",
+          "destin": "",
+          "source1": "c",
+          "source2": "",
+          "source3": "",
+          "constant": "",
+          "stride": 8,
+          "lanes": 1
+        },
+        {
+          "text": "h[0:3] = permute(vlo[0:7], [4, 5, 6, 7])",
+          "type": "VINT",
+          "oper": "PERMUTE",
+          "size": "word",
+          "destin": "h",
+          "source1": "vlo",
+          "source2": "",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 4
+        },
+        {
+          "text": "l[0:3] = vlo[0:3] + h[0:3]",
+          "type": "VINT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "l",
+          "source1": "vlo",
+          "source2": "h",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 4
+        },
+        {
+          "text": "h[0:3] = shuffle(l[0:3], [2, 3, 0, 1])",
+          "type": "VINT",
+          "oper": "SHUFFLE",
+          "size": "word",
+          "destin": "h",
+          "source1": "l",
+          "source2": "",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 4
+        },
+        {
+          "text": "l[0:3] = l[0:3] + h[0:3]",
+          "type": "VINT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "l",
+          "source1": "l",
+          "source2": "h",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 4
+        },
+        {
+          "text": "h[0:3] = shuffle(l[0:3], [1, 0, 3, 2])",
+          "type": "VINT",
+          "oper": "SHUFFLE",
+          "size": "word",
+          "destin": "h",
+          "source1": "l",
+          "source2": "",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 4
+        },
+        {
+          "text": "l[0:3] = l[0:3] + h[0:3]",
+          "type": "VINT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "l",
+          "source1": "l",
+          "source2": "h",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 4
+        },
+        {
+          "text": "lo = l[0]",
+          "type": "VINT",
+          "oper": "CVT",
+          "size": "word",
+          "destin": "lo",
+          "source1": "l",
+          "source2": "",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 4
+        },
+        {
+          "text": "h[0:3] = permute(vhi[0:7], [4, 5, 6, 7])",
+          "type": "VINT",
+          "oper": "PERMUTE",
+          "size": "word",
+          "destin": "h",
+          "source1": "vhi",
+          "source2": "",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 4
+        },
+        {
+          "text": "l[0:3] = vhi[0:3] + h[0:3]",
+          "type": "VINT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "l",
+          "source1": "vhi",
+          "source2": "h",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 4
+        },
+        {
+          "text": "h[0:3] = shuffle(l[0:3], [2, 3, 0, 1])",
+          "type": "VINT",
+          "oper": "SHUFFLE",
+          "size": "word",
+          "destin": "h",
+          "source1": "l",
+          "source2": "",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 4
+        },
+        {
+          "text": "l[0:3] = l[0:3] + h[0:3]",
+          "type": "VINT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "l",
+          "source1": "l",
+          "source2": "h",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 4
+        },
+        {
+          "text": "h[0:3] = shuffle(l[0:3], [1, 0, 3, 2])",
+          "type": "VINT",
+          "oper": "SHUFFLE",
+          "size": "word",
+          "destin": "h",
+          "source1": "l",
+          "source2": "",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 4
+        },
+        {
+          "text": "l[0:3] = l[0:3] + h[0:3]",
+          "type": "VINT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "l",
+          "source1": "l",
+          "source2": "h",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 4
+        },
+        {
+          "text": "hi = l[0]",
+          "type": "VINT",
+          "oper": "CVT",
+          "size": "word",
+          "destin": "hi",
+          "source1": "l",
+          "source2": "",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 4
+        }
+      ],
+      "epilogue": []
+    }
+  ],
+  "processors": [
+    {
+      "name": "L4-CPU",
+      "dispatch": 4,
+      "retire": 4,
+      "ROBsize": 100,
+      "bPenalty": 5,
+      "nBlocks": 0,
+      "blkSize": 64,
+      "mPenalty": 10,
+      "mIssueTime": 1,
+      "nFillBuffers": 2,
+      "nWriteBuffers": 2,
+      "rThru": 1,
+      "nStoreBuffers": 16,
+      "prefetchDistance": 0,
+      "latencies": {
+        "INT": 1,
+        "BRANCH": 1,
+        "FLOAT": 2,
+        "MEM": 4,
+        "MEM.LOAD": 4,
+        "MEM.STORE": 1,
+        "VINT": 1,
+        "VFLOAT": 2,
+        "VMEM": 4,
+        "VMEM.LOAD": 4,
+        "VMEM.STORE": 1
+      },
+      "ports": {
+        "0": [
+          "INT",
+          "BRANCH"
+        ],
+        "1": [
+          "MEM",
+          "VMEM"
+        ],
+        "2": [
+          "INT",
+          "VINT"
+        ],
+        "3": [
+          "FLOAT",
+          "INT",
+          "VFLOAT"
+        ]
+      }
+    }
+  ],
+  "start": {
+    "program": "CondMove-sorted",
+    "processor": "L4-CPU",
+    "N": 16
+  },
+  "hidden": [
+    "execution",
+    "executionBranches",
+    "compareVersions",
+    "branchPrediction",
+    "timeline",
+    "timelineCritical",
+    "timelineResources",
+    "analysis",
+    "usage",
+    "cacheStats",
+    "simOptions",
+    "storedResults",
+    "criticalPattern",
+    "timelineCycles",
+    "programCritical",
+    "timelineCache",
+    "programRep",
+    "cacheTrace"
+  ],
+  "locks": {
+    "programEditor": true,
+    "tutorialEditor": true,
+    "upload": true,
+    "remove": true,
+    "processor": "all",
+    "simulation": {
+      "sched": "optimal",
+      "speculation": "stall"
+    }
+  },
+  "tutorial": {
+    "id": "L0D-branches-tutorial",
+    "name": "L0D-branches",
+    "flowVersion": 2,
+    "steps": [
+      {
+        "id": "welcome",
+        "type": "step",
+        "focus": true,
+        "wWidth": 680,
+        "position": "center",
+        "actions": [
+          "switchTo:simulationComponent"
+        ],
+        "contents": {
+          "parts": [
+            {
+              "label": {
+                "en": "The path depends on the data",
+                "es": "El camino depende de los datos",
+                "ca": "El camí depèn de les dades"
+              },
+              "minutes": "12–15",
+              "first": "cm-program",
+              "last": "recap-1"
+            },
+            {
+              "label": {
+                "en": "What a misprediction costs",
+                "es": "Lo que cuesta equivocarse",
+                "ca": "El que costa equivocar-se"
+              },
+              "minutes": "12–15",
+              "first": "q-time",
+              "last": "recap-2"
+            },
+            {
+              "label": {
+                "en": "Remove the branch: a mask",
+                "es": "Quitar el salto: una máscara",
+                "ca": "Treure el salt: una màscara"
+              },
+              "minutes": "10–12",
+              "first": "simd-mask",
+              "last": "recap-3"
+            },
+            {
+              "label": {
+                "en": "Your turn: an if with an else",
+                "es": "Tu turno: un if con else",
+                "ca": "El teu torn: un if amb else"
+              },
+              "minutes": "8–10",
+              "first": "q-ifelse",
+              "last": "ifelse-check"
+            }
+          ],
+          "end": "summary",
+          "endLabel": {
+            "en": "What you can do now",
+            "es": "Lo que ya sabes hacer",
+            "ca": "El que ja saps fer"
+          }
+        },
+        "title": {
+          "en": "Lesson 4. What if the path depends on the data?",
+          "es": "Lección 4. ¿Y si el camino depende de los datos?",
+          "ca": "Lliçó 4. I si el camí depèn de les dades?"
+        },
+        "description": {
+          "en": "<p>In Lessons 1 to 3 every iteration ran the same instructions. With an <b>if</b>, the path depends on the data, and the processor must guess it before it knows it. In this lesson you find out what a wrong guess costs, and how to avoid it.</p><p>Do the <b>four parts</b> in order: at the end of each one you come back here.</p>",
+          "es": "<p>En las lecciones 1 a 3 cada iteración ejecutaba las mismas instrucciones. Con un <b>if</b>, el camino depende de los datos, y el procesador tiene que adivinarlo antes de saberlo. En esta lección descubres cuánto cuesta equivocarse, y cómo evitarlo.</p><p>Haz las <b>cuatro partes</b> en orden: al final de cada una vuelves aquí.</p>",
+          "ca": "<p>A les lliçons 1 a 3 cada iteració executava les mateixes instruccions. Amb un <b>if</b>, el camí depèn de les dades, i el processador l'ha d'endevinar abans de saber-lo. En aquesta lliçó descobreixes quant costa equivocar-se, i com evitar-ho.</p><p>Fes les <b>quatre parts</b> en ordre: al final de cadascuna tornes aquí.</p>"
+        }
+      },
+      {
+        "id": "cm-program",
+        "type": "step",
+        "title": {
+          "en": "A loop with an if",
+          "es": "Un bucle con un if",
+          "ca": "Un bucle amb un if"
+        },
+        "guide": {
+          "again": {
+            "en": "See the animation again",
+            "es": "Ver otra vez la animación",
+            "ca": "Tornar a veure l'animació"
+          },
+          "stops": [
+            {
+              "targets": [
+                "#program-source-code"
+              ],
+              "mark": [
+                "#program-source .ps-line:nth-child(4), #program-source .ps-line:nth-child(5)"
+              ],
+              "text": {
+                "en": "<p><span class=\"prog\">CondMove-sorted</span> copies to C the elements of A smaller than B[i]. Here every B[i] is 0.5.</p>",
+                "es": "<p><span class=\"prog\">CondMove-sorted</span> copia en C los elementos de A menores que B[i]. Aquí todos los B[i] valen 0,5.</p>",
+                "ca": "<p><span class=\"prog\">CondMove-sorted</span> copia a C els elements de A més petits que B[i]. Aquí tots els B[i] valen 0,5.</p>"
+              }
+            },
+            {
+              "targets": [
+                "#program-source .ps-line:nth-child(4)",
+                "tr[data-instr=\"1\"], tr[data-instr=\"2\"], tr[data-instr=\"3\"], tr[data-instr=\"4\"]"
+              ],
+              "link": true,
+              "mark": [
+                "tr[data-instr=\"4\"]"
+              ],
+              "text": {
+                "en": "<p>The processor sees the <b>if</b> like this: it loads a and b, compares them, and <b>instruction 4</b> decides the path. If a ≥ b, it goes to Next, over the store.</p>",
+                "es": "<p>El procesador ve el <b>if</b> así: carga a y b, los compara, y la <b>instrucción 4</b> decide el camino. Si a ≥ b, va a Next, por encima del almacenamiento.</p>",
+                "ca": "<p>El processador veu l'<b>if</b> així: carrega a i b, els compara, i la <b>instrucció 4</b> decideix el camí. Si a ≥ b, va a Next, per sobre de l'emmagatzematge.</p>"
+              }
+            },
+            {
+              "targets": [
+                "#program-source .ps-line:nth-child(3)",
+                "tr[data-instr=\"6\"], tr[data-instr=\"7\"], tr[data-instr=\"8\"]"
+              ],
+              "link": true,
+              "mark": [
+                "tr[data-instr=\"8\"]"
+              ],
+              "text": {
+                "en": "<p>And the <b>for</b>: <b>instruction 8</b> goes back to Loop while i ≠ N.</p>",
+                "es": "<p>Y el <b>for</b>: la <b>instrucción 8</b> vuelve a Loop mientras i ≠ N.</p>",
+                "ca": "<p>I el <b>for</b>: la <b>instrucció 8</b> torna a Loop mentre i ≠ N.</p>"
+              }
+            },
+            {
+              "targets": [
+                "tr[data-instr=\"4\"]",
+                "tr[data-instr=\"8\"]"
+              ],
+              "next": true,
+              "text": {
+                "en": "<p>Two <b>conditional branches</b>. A branch that goes to its label is <b>taken</b>: <b>T</b>. One that goes on with the next instruction is <b>not taken</b>: <b>N</b>.</p>",
+                "es": "<p>Dos <b>saltos condicionales</b>. Un salto que va a su etiqueta es <b>tomado</b>: <b>T</b>. Uno que sigue en la instrucción siguiente es <b>no tomado</b>: <b>N</b>.</p>",
+                "ca": "<p>Dos <b>salts condicionals</b>. Un salt que va a la seva etiqueta és <b>pres</b>: <b>T</b>. Un que continua a la instrucció següent és <b>no pres</b>: <b>N</b>.</p>"
+              }
+            }
+          ]
+        },
+        "description": {
+          "en": "<p>Instruction 4 jumps over the store when a ≥ b; instruction 8 closes the loop. Taken: T; not taken: N.</p>",
+          "es": "<p>La instrucción 4 salta por encima del almacenamiento cuando a ≥ b; la instrucción 8 cierra el bucle. Tomado: T; no tomado: N.</p>",
+          "ca": "<p>La instrucció 4 salta per sobre de l'emmagatzematge quan a ≥ b; la instrucció 8 tanca el bucle. Pres: T; no pres: N.</p>"
+        },
+        "position": "right",
+        "wWidth": 520,
+        "actions": [
+          "autorun:off",
+          "revertProcessor",
+          "selectProcessor:L4-CPU",
+          "sidePanel:show",
+          "programView:perf",
+          "switchTo:simulationComponent",
+          "selectProgram:CondMove-sorted",
+          "setN:16",
+          "programView:type",
+          "sourceCode:open",
+          "processorPanel:fold",
+          "clearStoredResults"
+        ],
+        "lock": [
+          "program",
+          "N",
+          "Rep"
+        ],
+        "next": [
+          "q-trace"
+        ]
+      },
+      {
+        "id": "q-trace",
+        "type": "question",
+        "title": {
+          "en": "From the data to the trace",
+          "es": "De los datos a la traza",
+          "ca": "De les dades a la traça"
+        },
+        "questionText": {
+          "en": "<p>The <b>trace</b> of a branch: its results, in order. With N = 16, A has these values, in order:</p><p style=\"text-align:center;font-family:monospace;font-size:1.05em\"><b>0.20 0.21 0.23 0.27 0.33 0.33 0.37 0.40 0.46 0.49 0.54 0.56 0.68 0.72 0.84 0.86</b></p><p><b>What is the trace of instruction 4?</b></p>",
+          "es": "<p>La <b>traza</b> de un salto: sus resultados, en orden. Con N = 16, A tiene estos valores, en orden:</p><p style=\"text-align:center;font-family:monospace;font-size:1.05em\"><b>0,20 0,21 0,23 0,27 0,33 0,33 0,37 0,40 0,46 0,49 0,54 0,56 0,68 0,72 0,84 0,86</b></p><p><b>¿Cuál es la traza de la instrucción 4?</b></p>",
+          "ca": "<p>La <b>traça</b> d'un salt: els seus resultats, en ordre. Amb N = 16, A té aquests valors, en ordre:</p><p style=\"text-align:center;font-family:monospace;font-size:1.05em\"><b>0,20 0,21 0,23 0,27 0,33 0,33 0,37 0,40 0,46 0,49 0,54 0,56 0,68 0,72 0,84 0,86</b></p><p><b>Quina és la traça de la instrucció 4?</b></p>"
+        },
+        "answerMode": "single",
+        "answers": [
+          {
+            "text": "<span class=\"branch-trace\"><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b></span>",
+            "isCorrect": true,
+            "explanation": {
+              "en": "Yes: the 10 values smaller than 0.5 do not take the branch, and are copied; the other 6 jump over the store.",
+              "es": "Sí: los 10 valores menores que 0,5 no toman el salto, y se copian; los otros 6 saltan por encima del almacenamiento.",
+              "ca": "Sí: els 10 valors més petits que 0,5 no prenen el salt, i es copien; els altres 6 salten per sobre de l'emmagatzematge."
+            }
+          },
+          {
+            "text": "<span class=\"branch-trace\"><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i></span>",
+            "isCorrect": false,
+            "explanation": {
+              "en": "The other way round: the branch is taken when a ≥ b, when the element is not copied.",
+              "es": "Al revés: el salto se toma cuando a ≥ b, cuando el elemento no se copia.",
+              "ca": "Al revés: el salt es pren quan a ≥ b, quan l'element no es copia."
+            }
+          },
+          {
+            "text": "<span class=\"branch-trace\"><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b></span>",
+            "isCorrect": false,
+            "explanation": {
+              "en": "Almost: count again the values smaller than 0.5.",
+              "es": "Casi: cuenta otra vez los valores menores que 0,5.",
+              "ca": "Gairebé: compta un altre cop els valors més petits que 0,5."
+            }
+          },
+          {
+            "text": "<span class=\"branch-trace\"><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><i>N</i></span>",
+            "isCorrect": false,
+            "explanation": {
+              "en": "That is the trace of instruction 8, the branch of the loop.",
+              "es": "Esa es la traza de la instrucción 8, el salto del bucle.",
+              "ca": "Aquesta és la traça de la instrucció 8, el salt del bucle."
+            }
+          }
+        ],
+        "help": {
+          "hint": {
+            "en": "The first value, 0.20: is a ≥ b? Then, does the branch go to Next?",
+            "es": "El primer valor, 0,20: ¿es a ≥ b? Entonces, ¿el salto va a Next?",
+            "ca": "El primer valor, 0,20: és a ≥ b? Aleshores, el salt va a Next?"
+          }
+        },
+        "position": "bottom-right",
+        "wWidth": 600,
+        "actions": [
+          "autorun:off",
+          "revertProcessor",
+          "selectProcessor:L4-CPU",
+          "sidePanel:show",
+          "programView:perf",
+          "switchTo:simulationComponent",
+          "selectProgram:CondMove-sorted",
+          "setN:16",
+          "programView:type",
+          "sourceCode:open",
+          "processorPanel:fold",
+          "clearStoredResults"
+        ],
+        "lock": [
+          "program",
+          "N",
+          "Rep"
+        ],
+        "next": [
+          "trace-check"
+        ]
+      },
+      {
+        "id": "trace-check",
+        "type": "step",
+        "title": {
+          "en": "The traces, in the simulator",
+          "es": "Las trazas, en el simulador",
+          "ca": "Les traces, al simulador"
+        },
+        "guide": {
+          "again": {
+            "en": "See the animation again",
+            "es": "Ver otra vez la animación",
+            "ca": "Tornar a veure l'animació"
+          },
+          "stops": [
+            {
+              "targets": [
+                "#run-simulation-button"
+              ],
+              "press": [
+                "runSimulation"
+              ],
+              "text": {
+                "en": "<p>We simulate <span class=\"prog\">CondMove-sorted</span> (N = 16).</p>",
+                "es": "<p>Simulamos <span class=\"prog\">CondMove-sorted</span> (N = 16).</p>",
+                "ca": "<p>Simulem <span class=\"prog\">CondMove-sorted</span> (N = 16).</p>"
+              }
+            },
+            {
+              "targets": [
+                "#execution-arrays"
+              ],
+              "actions": [
+                "executionState:open"
+              ],
+              "text": {
+                "en": "<p>The functional execution: A, with its 16 values in order. They decide the path.</p>",
+                "es": "<p>La ejecución funcional: A, con sus 16 valores en orden. Ellos deciden el camino.</p>",
+                "ca": "<p>L'execució funcional: A, amb els seus 16 valors en ordre. Ells decideixen el camí.</p>"
+              }
+            },
+            {
+              "targets": [
+                "[data-branch=\"4\"]"
+              ],
+              "text": {
+                "en": "<p>New: the <b>trace</b> of instruction 4, one box for each execution. A dark box is taken; a light one, not taken. 10 N, then 6 T.</p>",
+                "es": "<p>Nuevo: la <b>traza</b> de la instrucción 4, una casilla por ejecución. Una casilla oscura es tomado; una clara, no tomado. 10 N, y después 6 T.</p>",
+                "ca": "<p>Nou: la <b>traça</b> de la instrucció 4, una casella per execució. Una casella fosca és pres; una de clara, no pres. 10 N, i després 6 T.</p>"
+              }
+            },
+            {
+              "targets": [
+                "[data-branch=\"8\"]"
+              ],
+              "next": true,
+              "text": {
+                "en": "<p>And that of instruction 8: always taken, except in the last iteration.</p>",
+                "es": "<p>Y la de la instrucción 8: siempre tomado, excepto en la última iteración.</p>",
+                "ca": "<p>I la de la instrucció 8: sempre pres, excepte a l'última iteració.</p>"
+              }
+            }
+          ],
+          "end": [
+            "runSimulation",
+            "executionState:open"
+          ]
+        },
+        "description": {
+          "en": "<p>Instruction 4: <span class=\"branch-trace\"><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b></span>. Instruction 8: <span class=\"branch-trace\"><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><i>N</i></span>.</p>",
+          "es": "<p>Instrucción 4: <span class=\"branch-trace\"><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b></span>. Instrucción 8: <span class=\"branch-trace\"><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><i>N</i></span>.</p>",
+          "ca": "<p>Instrucció 4: <span class=\"branch-trace\"><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b></span>. Instrucció 8: <span class=\"branch-trace\"><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><i>N</i></span>.</p>"
+        },
+        "anchor": "#right-panel",
+        "position": "inside-top-left",
+        "wWidth": 640,
+        "actions": [
+          "autorun:off",
+          "revertProcessor",
+          "selectProcessor:L4-CPU",
+          "sidePanel:show",
+          "programView:perf",
+          "switchTo:simulationComponent",
+          "selectProgram:CondMove-sorted",
+          "setN:16",
+          "programView:type",
+          "sourceCode:open",
+          "processorPanel:fold",
+          "clearStoredResults",
+          "reveal:simulation,simulationPanel,execution,executionBranches"
+        ],
+        "lock": [
+          "program",
+          "N",
+          "Rep"
+        ],
+        "next": [
+          "q-order"
+        ]
+      },
+      {
+        "id": "q-order",
+        "type": "question",
+        "title": {
+          "en": "The same data, in random order",
+          "es": "Los mismos datos, desordenados",
+          "ca": "Les mateixes dades, desordenades"
+        },
+        "questionText": {
+          "en": "<p><span class=\"prog\">CondMove-random</span> has the same 16 values, in random order:</p><p style=\"text-align:center;font-family:monospace;font-size:1.05em\"><b>0.46 0.56 0.27 0.54 0.49 0.68 0.84 0.33 0.86 0.40 0.21 0.23 0.37 0.33 0.72 0.20</b></p><p><b>What changes in the trace of instruction 4?</b></p>",
+          "es": "<p><span class=\"prog\">CondMove-random</span> tiene los mismos 16 valores, en orden aleatorio:</p><p style=\"text-align:center;font-family:monospace;font-size:1.05em\"><b>0,46 0,56 0,27 0,54 0,49 0,68 0,84 0,33 0,86 0,40 0,21 0,23 0,37 0,33 0,72 0,20</b></p><p><b>¿Qué cambia en la traza de la instrucción 4?</b></p>",
+          "ca": "<p><span class=\"prog\">CondMove-random</span> té els mateixos 16 valors, en ordre aleatori:</p><p style=\"text-align:center;font-family:monospace;font-size:1.05em\"><b>0,46 0,56 0,27 0,54 0,49 0,68 0,84 0,33 0,86 0,40 0,21 0,23 0,37 0,33 0,72 0,20</b></p><p><b>Què canvia a la traça de la instrucció 4?</b></p>"
+        },
+        "answerMode": "single",
+        "answers": [
+          {
+            "text": {
+              "en": "The same 6 T and 10 N, mixed",
+              "es": "Las mismas 6 T y 10 N, mezcladas",
+              "ca": "Les mateixes 6 T i 10 N, barrejades"
+            },
+            "isCorrect": true,
+            "explanation": {
+              "en": "Yes: each value gives the same result as before, but in another order: <span class=\"branch-trace\"><i>N</i><b>T</b><i>N</i><b>T</b><i>N</i><b>T</b><b>T</b><i>N</i><b>T</b><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><b>T</b><i>N</i></span>.",
+              "es": "Sí: cada valor da el mismo resultado que antes, pero en otro orden: <span class=\"branch-trace\"><i>N</i><b>T</b><i>N</i><b>T</b><i>N</i><b>T</b><b>T</b><i>N</i><b>T</b><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><b>T</b><i>N</i></span>.",
+              "ca": "Sí: cada valor dona el mateix resultat que abans, però en un altre ordre: <span class=\"branch-trace\"><i>N</i><b>T</b><i>N</i><b>T</b><i>N</i><b>T</b><b>T</b><i>N</i><b>T</b><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><b>T</b><i>N</i></span>."
+            }
+          },
+          {
+            "text": {
+              "en": "Nothing: the values are the same, so the trace is the same",
+              "es": "Nada: los valores son los mismos, así que la traza es la misma",
+              "ca": "Res: els valors són els mateixos, així que la traça és la mateixa"
+            },
+            "isCorrect": false,
+            "explanation": {
+              "en": "The trace is in the order of the executions. Is the first value still smaller than 0.5?",
+              "es": "La traza va en el orden de las ejecuciones. ¿Sigue siendo el primer valor menor que 0,5?",
+              "ca": "La traça va en l'ordre de les execucions. El primer valor encara és més petit que 0,5?"
+            }
+          },
+          {
+            "text": {
+              "en": "Half T and half N, because the order of the values is random",
+              "es": "Mitad T y mitad N, porque el orden de los valores es aleatorio",
+              "ca": "Meitat T i meitat N, perquè l'ordre dels valors és aleatori"
+            },
+            "isCorrect": false,
+            "explanation": {
+              "en": "How many of the 16 values are smaller than 0.5? Does the order change that?",
+              "es": "¿Cuántos de los 16 valores son menores que 0,5? ¿Cambia eso el orden?",
+              "ca": "Quants dels 16 valors són més petits que 0,5? Canvia això l'ordre?"
+            }
+          }
+        ],
+        "help": {
+          "hint": {
+            "en": "Write T or N under each value: T when the value is 0.5 or more.",
+            "es": "Escribe T o N debajo de cada valor: T cuando el valor es 0,5 o más.",
+            "ca": "Escriu T o N sota cada valor: T quan el valor és 0,5 o més."
+          }
+        },
+        "position": "bottom-right",
+        "wWidth": 600,
+        "actions": [
+          "autorun:off",
+          "revertProcessor",
+          "selectProcessor:L4-CPU",
+          "sidePanel:show",
+          "programView:perf",
+          "switchTo:simulationComponent",
+          "selectProgram:CondMove-random",
+          "setN:16",
+          "programView:type",
+          "sourceCode:open",
+          "processorPanel:fold",
+          "clearStoredResults"
+        ],
+        "lock": [
+          "program",
+          "N",
+          "Rep"
+        ],
+        "next": [
+          "predictor"
+        ]
+      },
+      {
+        "id": "predictor",
+        "type": "step",
+        "title": {
+          "en": "The processor guesses",
+          "es": "El procesador adivina",
+          "ca": "El processador endevina"
+        },
+        "guide": {
+          "again": {
+            "en": "See the animation again",
+            "es": "Ver otra vez la animación",
+            "ca": "Tornar a veure l'animació"
+          },
+          "stops": [
+            {
+              "targets": [
+                "#run-simulation-button"
+              ],
+              "press": [
+                "runSimulation"
+              ],
+              "text": {
+                "en": "<p>We simulate <span class=\"prog\">CondMove-random</span> (N = 16).</p>",
+                "es": "<p>Simulamos <span class=\"prog\">CondMove-random</span> (N = 16).</p>",
+                "ca": "<p>Simulem <span class=\"prog\">CondMove-random</span> (N = 16).</p>"
+              },
+              "actions": [
+                "executionState:open"
+              ]
+            },
+            {
+              "targets": [
+                "[data-branch=\"4\"]"
+              ],
+              "text": {
+                "en": "<p>The trace of <span class=\"prog\">CondMove-random</span>: <span class=\"branch-trace\"><i>N</i><b>T</b><i>N</i><b>T</b><i>N</i><b>T</b><b>T</b><i>N</i><b>T</b><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><b>T</b><i>N</i></span>, as you said.</p>",
+                "es": "<p>La traza de <span class=\"prog\">CondMove-random</span>: <span class=\"branch-trace\"><i>N</i><b>T</b><i>N</i><b>T</b><i>N</i><b>T</b><b>T</b><i>N</i><b>T</b><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><b>T</b><i>N</i></span>, como dijiste.</p>",
+                "ca": "<p>La traça de <span class=\"prog\">CondMove-random</span>: <span class=\"branch-trace\"><i>N</i><b>T</b><i>N</i><b>T</b><i>N</i><b>T</b><b>T</b><i>N</i><b>T</b><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><b>T</b><i>N</i></span>, com vas dir.</p>"
+              }
+            },
+            {
+              "targets": [
+                "tr[data-instr=\"1\"], tr[data-instr=\"3\"], tr[data-instr=\"4\"]"
+              ],
+              "text": {
+                "en": "<p>Instruction 4 needs t, and t needs a: a load (load) of 4 cycles. Until then, which instruction comes after the branch? The processor does not wait: it <b>predicts</b> the result, and goes on.</p>",
+                "es": "<p>La instrucción 4 necesita t, y t necesita a: una carga (load) de 4 ciclos. Hasta entonces, ¿qué instrucción va después del salto? El procesador no espera: <b>predice</b> el resultado, y sigue.</p>",
+                "ca": "<p>La instrucció 4 necessita t, i t necessita a: una càrrega (load) de 4 cicles. Fins aleshores, quina instrucció va després del salt? El processador no espera: <b>prediu</b> el resultat, i continua.</p>"
+              }
+            },
+            {
+              "targets": [
+                "[data-branch=\"4\"], [data-branch=\"8\"]"
+              ],
+              "wide": true,
+              "text": {
+                "en": "<p>Each branch has a <b>counter from 0 to 3</b>. With 2 or 3 it predicts T; with 0 or 1, N. Then the counter goes up 1 with T, and down 1 with N.</p><p>It starts at 3 in a branch that goes back (8), and at 1 in one that goes forward (4).</p>",
+                "es": "<p>Cada salto tiene un <b>contador de 0 a 3</b>. Con 2 o 3 predice T; con 0 o 1, N. Después el contador sube 1 con T, y baja 1 con N.</p><p>Empieza en 3 en un salto hacia atrás (8), y en 1 en uno hacia delante (4).</p>",
+                "ca": "<p>Cada salt té un <b>comptador de 0 a 3</b>. Amb 2 o 3 prediu T; amb 0 o 1, N. Després el comptador puja 1 amb T, i baixa 1 amb N.</p><p>Comença a 3 en un salt cap enrere (8), i a 1 en un cap endavant (4).</p>"
+              }
+            },
+            {
+              "targets": [
+                "[data-branch=\"4\"]"
+              ],
+              "mark": [
+                "[data-branch=\"4\"] [data-k=\"0\"]"
+              ],
+              "text": {
+                "en": "<p><b>1st execution.</b> The counter is at 1: it predicts N. The result is N: <b>right</b>. The counter goes down to 0.</p>",
+                "es": "<p><b>1.ª ejecución.</b> El contador está a 1: predice N. El resultado es N: <b>acierta</b>. El contador baja a 0.</p>",
+                "ca": "<p><b>1a execució.</b> El comptador és a 1: prediu N. El resultat és N: <b>encerta</b>. El comptador baixa a 0.</p>"
+              }
+            },
+            {
+              "targets": [
+                "[data-branch=\"4\"]"
+              ],
+              "mark": [
+                "[data-branch=\"4\"] [data-k=\"1\"]"
+              ],
+              "next": true,
+              "text": {
+                "en": "<p><b>2nd.</b> At 0 it predicts N, but the result is T: a <b>misprediction</b>. The counter goes up to 1.</p>",
+                "es": "<p><b>2.ª</b> A 0 predice N, pero el resultado es T: una <b>predicción errónea</b>. El contador sube a 1.</p>",
+                "ca": "<p><b>2a.</b> A 0 prediu N, però el resultat és T: una <b>predicció errònia</b>. El comptador puja a 1.</p>"
+              }
+            }
+          ],
+          "end": [
+            "runSimulation",
+            "executionState:open"
+          ]
+        },
+        "description": {
+          "en": "<p>A counter from 0 to 3 for each branch: 2 or 3 predicts T; then +1 with T, −1 with N. It starts at 1 (forward) or 3 (back).</p>",
+          "es": "<p>Un contador de 0 a 3 por salto: 2 o 3 predice T; después +1 con T, −1 con N. Empieza en 1 (hacia delante) o 3 (hacia atrás).</p>",
+          "ca": "<p>Un comptador de 0 a 3 per salt: 2 o 3 prediu T; després +1 amb T, −1 amb N. Comença a 1 (cap endavant) o 3 (cap enrere).</p>"
+        },
+        "anchor": "#right-panel",
+        "position": "inside-top-left",
+        "wWidth": 640,
+        "actions": [
+          "autorun:off",
+          "revertProcessor",
+          "selectProcessor:L4-CPU",
+          "sidePanel:show",
+          "programView:perf",
+          "switchTo:simulationComponent",
+          "selectProgram:CondMove-random",
+          "setN:16",
+          "programView:type",
+          "sourceCode:open",
+          "processorPanel:fold",
+          "clearStoredResults"
+        ],
+        "lock": [
+          "program",
+          "N",
+          "Rep"
+        ],
+        "next": [
+          "q-misses"
+        ]
+      },
+      {
+        "id": "q-misses",
+        "type": "question",
+        "title": {
+          "en": "Be the predictor",
+          "es": "Haz de predictor",
+          "ca": "Fes de predictor"
+        },
+        "questionText": {
+          "en": "<p><b>How many of the 16 executions of each trace are mispredicted?</b></p>",
+          "es": "<p><b>¿Cuántas de las 16 ejecuciones de cada traza se predicen mal?</b></p>",
+          "ca": "<p><b>Quantes de les 16 execucions de cada traça es prediuen malament?</b></p>"
+        },
+        "answerMode": "numbers",
+        "answers": [],
+        "numericFields": [
+          {
+            "label": {
+              "en": "Instruction 8, counter at 3<br><span class=\"branch-trace\"><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><i>N</i></span>",
+              "es": "Instrucción 8, contador a 3<br><span class=\"branch-trace\"><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><i>N</i></span>",
+              "ca": "Instrucció 8, comptador a 3<br><span class=\"branch-trace\"><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><i>N</i></span>"
+            },
+            "value": 1,
+            "tolerance": 0,
+            "unit": {
+              "en": "of 16",
+              "es": "de 16",
+              "ca": "de 16"
+            },
+            "correct": {
+              "en": "Yes: only the last one, at the end of the loop.",
+              "es": "Sí: solo la última, al acabar el bucle.",
+              "ca": "Sí: només l'última, en acabar el bucle."
+            },
+            "wrong": {
+              "en": "Write the counter before each execution, and its prediction. It starts at 1, and stays between 0 and 3.",
+              "es": "Escribe el contador antes de cada ejecución, y su predicción. Empieza en 1, y se queda entre 0 y 3.",
+              "ca": "Escriu el comptador abans de cada execució, i la seva predicció. Comença a 1, i es queda entre 0 i 3."
+            }
+          },
+          {
+            "label": {
+              "en": "Instruction 4, data in order<br><span class=\"branch-trace\"><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b></span>",
+              "es": "Instrucción 4, datos en orden<br><span class=\"branch-trace\"><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b></span>",
+              "ca": "Instrucció 4, dades en ordre<br><span class=\"branch-trace\"><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b></span>"
+            },
+            "value": 2,
+            "tolerance": 0,
+            "unit": {
+              "en": "of 16",
+              "es": "de 16",
+              "ca": "de 16"
+            },
+            "correct": {
+              "en": "Yes: the first two T. The counter, at 0 after the N, needs two mistakes to reach 2.",
+              "es": "Sí: las dos primeras T. El contador, a 0 después de las N, necesita dos errores para llegar a 2.",
+              "ca": "Sí: les dues primeres T. El comptador, a 0 després de les N, necessita dos errors per arribar a 2."
+            },
+            "wrong": {
+              "en": "Write the counter before each execution, and its prediction. It starts at 1, and stays between 0 and 3.",
+              "es": "Escribe el contador antes de cada ejecución, y su predicción. Empieza en 1, y se queda entre 0 y 3.",
+              "ca": "Escriu el comptador abans de cada execució, i la seva predicció. Comença a 1, i es queda entre 0 i 3."
+            }
+          },
+          {
+            "label": {
+              "en": "Instruction 4, data in random order<br><span class=\"branch-trace\"><i>N</i><b>T</b><i>N</i><b>T</b><i>N</i><b>T</b><b>T</b><i>N</i><b>T</b><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><b>T</b><i>N</i></span>",
+              "es": "Instrucción 4, datos desordenados<br><span class=\"branch-trace\"><i>N</i><b>T</b><i>N</i><b>T</b><i>N</i><b>T</b><b>T</b><i>N</i><b>T</b><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><b>T</b><i>N</i></span>",
+              "ca": "Instrucció 4, dades desordenades<br><span class=\"branch-trace\"><i>N</i><b>T</b><i>N</i><b>T</b><i>N</i><b>T</b><b>T</b><i>N</i><b>T</b><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><b>T</b><i>N</i></span>"
+            },
+            "value": 8,
+            "tolerance": 0,
+            "unit": {
+              "en": "of 16",
+              "es": "de 16",
+              "ca": "de 16"
+            },
+            "correct": {
+              "en": "Yes: half of them, no better than tossing a coin.",
+              "es": "Sí: la mitad, no mejor que lanzar una moneda.",
+              "ca": "Sí: la meitat, no millor que llançar una moneda."
+            },
+            "wrong": {
+              "en": "Write the counter before each execution, and its prediction. It starts at 1, and stays between 0 and 3.",
+              "es": "Escribe el contador antes de cada ejecución, y su predicción. Empieza en 1, y se queda entre 0 y 3.",
+              "ca": "Escriu el comptador abans de cada execució, i la seva predicció. Comença a 1, i es queda entre 0 i 3."
+            }
+          }
+        ],
+        "help": {
+          "hint": {
+            "en": "Random order: you have seen the first two executions, with the counter at 1 and 0, and one misprediction.",
+            "es": "Desordenados: ya has visto las dos primeras ejecuciones, con el contador a 1 y a 0, y una predicción errónea.",
+            "ca": "Desordenades: ja has vist les dues primeres execucions, amb el comptador a 1 i a 0, i una predicció errònia."
+          },
+          "show": {
+            "text": {
+              "en": "<p>The counter before each execution of instruction 4:</p><p>In order: 1 0 0 0 0 0 0 0 0 0 0 1 2 3 3 3.<br>Random order: 1 0 1 0 1 0 1 2 1 2 1 0 0 0 0 1.</p>",
+              "es": "<p>El contador antes de cada ejecución de la instrucción 4:</p><p>En orden: 1 0 0 0 0 0 0 0 0 0 0 1 2 3 3 3.<br>Desordenados: 1 0 1 0 1 0 1 2 1 2 1 0 0 0 0 1.</p>",
+              "ca": "<p>El comptador abans de cada execució de la instrucció 4:</p><p>En ordre: 1 0 0 0 0 0 0 0 0 0 0 1 2 3 3 3.<br>Desordenades: 1 0 1 0 1 0 1 2 1 2 1 0 0 0 0 1.</p>"
+            }
+          }
+        },
+        "position": "bottom-right",
+        "wWidth": 620,
+        "actions": [
+          "autorun:off",
+          "revertProcessor",
+          "selectProcessor:L4-CPU",
+          "sidePanel:show",
+          "programView:perf",
+          "switchTo:simulationComponent",
+          "selectProgram:CondMove-random",
+          "setN:16",
+          "programView:type",
+          "sourceCode:open",
+          "processorPanel:fold",
+          "runSimulation",
+          "executionState:open"
+        ],
+        "lock": [
+          "program",
+          "N",
+          "Rep"
+        ],
+        "next": [
+          "misses"
+        ]
+      },
+      {
+        "id": "misses",
+        "type": "step",
+        "title": {
+          "en": "Where it goes wrong",
+          "es": "Dónde se equivoca",
+          "ca": "On s'equivoca"
+        },
+        "guide": {
+          "again": {
+            "en": "See the animation again",
+            "es": "Ver otra vez la animación",
+            "ca": "Tornar a veure l'animació"
+          },
+          "stops": [
+            {
+              "targets": [
+                "[data-branch=\"4\"]"
+              ],
+              "actions": [
+                "reveal:branchPrediction"
+              ],
+              "text": {
+                "en": "<p>An <b>orange mark</b> under a box is a misprediction. With the data in random order, 8 of 16: the counter is always one step behind.</p>",
+                "es": "<p>Una <b>marca naranja</b> debajo de una casilla es una predicción errónea. Con los datos desordenados, 8 de 16: el contador va siempre un paso por detrás.</p>",
+                "ca": "<p>Una <b>marca taronja</b> sota una casella és una predicció errònia. Amb les dades desordenades, 8 de 16: el comptador va sempre un pas per darrere.</p>"
+              }
+            },
+            {
+              "targets": [
+                "#run-simulation-button"
+              ],
+              "press": [
+                "runSimulation"
+              ],
+              "text": {
+                "en": "<p>We simulate <span class=\"prog\">CondMove-sorted</span> (N = 16).</p>",
+                "es": "<p>Simulamos <span class=\"prog\">CondMove-sorted</span> (N = 16).</p>",
+                "ca": "<p>Simulem <span class=\"prog\">CondMove-sorted</span> (N = 16).</p>"
+              },
+              "actions": [
+                "selectProgram:CondMove-sorted",
+                "setN:16",
+                "clearStoredResults",
+                "executionState:open"
+              ]
+            },
+            {
+              "targets": [
+                "[data-branch=\"4\"]"
+              ],
+              "text": {
+                "en": "<p>With the data in order, 2: when the result changes from N to T.</p>",
+                "es": "<p>Con los datos en orden, 2: cuando el resultado cambia de N a T.</p>",
+                "ca": "<p>Amb les dades en ordre, 2: quan el resultat canvia de N a T.</p>"
+              }
+            },
+            {
+              "targets": [
+                "[data-branch=\"8\"]"
+              ],
+              "next": true,
+              "text": {
+                "en": "<p>And the branch of the loop, only at the end. What matters is <b>how often the result changes</b>.</p>",
+                "es": "<p>Y el salto del bucle, solo al final. Lo que importa es <b>cuántas veces cambia el resultado</b>.</p>",
+                "ca": "<p>I el salt del bucle, només al final. El que importa és <b>quantes vegades canvia el resultat</b>.</p>"
+              }
+            }
+          ],
+          "end": [
+            "reveal:branchPrediction",
+            "selectProgram:CondMove-sorted",
+            "setN:16",
+            "runSimulation",
+            "executionState:open"
+          ]
+        },
+        "description": {
+          "en": "<p>In order: 2 mispredictions of instruction 4; in random order: 8. The counter fails when the result changes.</p>",
+          "es": "<p>En orden: 2 predicciones erróneas de la instrucción 4; desordenados: 8. El contador falla cuando el resultado cambia.</p>",
+          "ca": "<p>En ordre: 2 prediccions errònies de la instrucció 4; desordenades: 8. El comptador falla quan el resultat canvia.</p>"
+        },
+        "anchor": "#right-panel",
+        "position": "inside-top-left",
+        "wWidth": 640,
+        "actions": [
+          "autorun:off",
+          "revertProcessor",
+          "selectProcessor:L4-CPU",
+          "sidePanel:show",
+          "programView:perf",
+          "switchTo:simulationComponent",
+          "selectProgram:CondMove-random",
+          "setN:16",
+          "programView:type",
+          "sourceCode:open",
+          "processorPanel:fold",
+          "clearStoredResults",
+          "runSimulation",
+          "executionState:open"
+        ],
+        "lock": [
+          "program",
+          "N",
+          "Rep"
+        ],
+        "next": [
+          "recap-1"
+        ]
+      },
+      {
+        "id": "recap-1",
+        "type": "step",
+        "style": "takeaway",
+        "position": "center",
+        "wWidth": 720,
+        "title": {
+          "en": "What you have learned",
+          "es": "Lo que has aprendido",
+          "ca": "El que has après"
+        },
+        "selfCheck": {
+          "prompt": {
+            "en": "<p>Before you read the conclusions of this part, <b>answer briefly</b>, in your own words, these questions:</p>",
+            "es": "<p>Antes de leer las conclusiones de esta parte, <b>responde brevemente</b>, con tus palabras, a estas preguntas:</p>",
+            "ca": "<p>Abans de llegir les conclusions d'aquesta part, <b>respon breument</b>, amb les teves paraules, aquestes preguntes:</p>"
+          },
+          "questions": [
+            {
+              "en": "<p><b>1. The trace.</b> Where does the trace of the branch of an if come from?</p>",
+              "es": "<p><b>1. La traza.</b> ¿De dónde sale la traza del salto de un if?</p>",
+              "ca": "<p><b>1. La traça.</b> D'on surt la traça del salt d'un if?</p>"
+            },
+            {
+              "en": "<p><b>2. The prediction.</b> Why does the processor predict a branch, and how does the counter do it?</p>",
+              "es": "<p><b>2. La predicción.</b> ¿Por qué predice el procesador un salto, y cómo lo hace el contador?</p>",
+              "ca": "<p><b>2. La predicció.</b> Per què prediu el processador un salt, i com ho fa el comptador?</p>"
+            },
+            {
+              "en": "<p><b>3. The order.</b> Why does the counter fail more with the data in random order?</p>",
+              "es": "<p><b>3. El orden.</b> ¿Por qué falla más el contador con los datos desordenados?</p>",
+              "ca": "<p><b>3. L'ordre.</b> Per què falla més el comptador amb les dades desordenades?</p>"
+            }
+          ],
+          "ideas": [
+            {
+              "en": "<b>From the data</b>: each element gives a result, T or N, and the trace keeps them in the order of the iterations.",
+              "es": "<b>De los datos</b>: cada elemento da un resultado, T o N, y la traza los guarda en el orden de las iteraciones.",
+              "ca": "<b>De les dades</b>: cada element dona un resultat, T o N, i la traça els guarda en l'ordre de les iteracions."
+            },
+            {
+              "en": "<b>So as not to wait</b> for the comparison: it goes on by the predicted path. The counter predicts T with 2 or 3, and moves toward each result.",
+              "es": "<b>Para no esperar</b> a la comparación: sigue por el camino predicho. El contador predice T con 2 o 3, y se mueve hacia cada resultado.",
+              "ca": "<b>Per no esperar</b> la comparació: continua pel camí predit. El comptador prediu T amb 2 o 3, i es mou cap a cada resultat."
+            },
+            {
+              "en": "<b>The result changes often</b>, and the counter follows it one step behind: 8 of 16, against 2 when the data are in order.",
+              "es": "<b>El resultado cambia a menudo</b>, y el contador lo sigue un paso por detrás: 8 de 16, frente a 2 con los datos en orden.",
+              "ca": "<b>El resultat canvia sovint</b>, i el comptador el segueix un pas per darrere: 8 de 16, davant de 2 amb les dades en ordre."
+            }
+          ]
+        },
+        "description": {
+          "en": "<p class=\"card-key\">Now you can write the trace of a branch, and predict it as the processor does.</p><p class=\"card-point\"><b>The trace</b> comes from the data, in the order of the iterations.</p><p class=\"card-point\"><b>The counter</b> fails when the result changes.</p>",
+          "es": "<p class=\"card-key\">Ahora sabes escribir la traza de un salto, y predecirla como el procesador.</p><p class=\"card-point\"><b>La traza</b> sale de los datos, en el orden de las iteraciones.</p><p class=\"card-point\"><b>El contador</b> falla cuando el resultado cambia.</p>",
+          "ca": "<p class=\"card-key\">Ara saps escriure la traça d'un salt, i predir-la com el processador.</p><p class=\"card-point\"><b>La traça</b> surt de les dades, en l'ordre de les iteracions.</p><p class=\"card-point\"><b>El comptador</b> falla quan el resultat canvia.</p>"
+        },
+        "actions": [
+          "reveal:branchPrediction",
+          "autorun:off",
+          "revertProcessor",
+          "selectProcessor:L4-CPU",
+          "sidePanel:show",
+          "programView:perf",
+          "switchTo:simulationComponent",
+          "selectProgram:CondMove-sorted",
+          "setN:16",
+          "programView:type",
+          "processorPanel:fold"
+        ],
+        "next": [
+          "welcome"
+        ],
+        "nextLabels": [
+          {
+            "en": "Back to the contents",
+            "es": "Volver al contenido",
+            "ca": "Tornar al contingut"
+          }
+        ]
+      },
+      {
+        "id": "q-time",
+        "type": "question",
+        "title": {
+          "en": "And the time?",
+          "es": "¿Y el tiempo?",
+          "ca": "I el temps?"
+        },
+        "questionText": {
+          "en": "<p>With N = 1,000, both programs run the same 7,508 instructions. In order, 3 mispredictions; in random order, 489.</p><p><b>How long will <span class=\"prog\">CondMove-random</span> take, compared with <span class=\"prog\">CondMove-sorted</span>?</b></p>",
+          "es": "<p>Con N = 1.000, los dos programas ejecutan las mismas 7.508 instrucciones. En orden, 3 predicciones erróneas; desordenados, 489.</p><p><b>¿Cuánto tardará <span class=\"prog\">CondMove-random</span>, comparado con <span class=\"prog\">CondMove-sorted</span>?</b></p>",
+          "ca": "<p>Amb N = 1.000, els dos programes executen les mateixes 7.508 instruccions. En ordre, 3 prediccions errònies; desordenades, 489.</p><p><b>Quant trigarà <span class=\"prog\">CondMove-random</span>, comparat amb <span class=\"prog\">CondMove-sorted</span>?</b></p>"
+        },
+        "answerMode": "single",
+        "answers": [
+          {
+            "text": {
+              "en": "Several times more",
+              "es": "Varias veces más",
+              "ca": "Diverses vegades més"
+            },
+            "isCorrect": true,
+            "explanation": {
+              "en": "Yes: after each misprediction, the processor has to undo its work and start again. Let us see how much.",
+              "es": "Sí: después de cada predicción errónea, el procesador tiene que deshacer su trabajo y empezar otra vez. Veamos cuánto.",
+              "ca": "Sí: després de cada predicció errònia, el processador ha de desfer la feina i tornar a començar. Vegem quant."
+            }
+          },
+          {
+            "text": {
+              "en": "The same: the same instructions, with the same values",
+              "es": "Lo mismo: las mismas instrucciones, con los mismos valores",
+              "ca": "El mateix: les mateixes instruccions, amb els mateixos valors"
+            },
+            "isCorrect": false,
+            "explanation": {
+              "en": "What does the processor do with the instructions of the wrong path?",
+              "es": "¿Qué hace el procesador con las instrucciones del camino equivocado?",
+              "ca": "Què fa el processador amb les instruccions del camí equivocat?"
+            }
+          },
+          {
+            "text": {
+              "en": "A bit more: each misprediction costs the cycle of the branch",
+              "es": "Un poco más: cada predicción errónea cuesta el ciclo del salto",
+              "ca": "Una mica més: cada predicció errònia costa el cicle del salt"
+            },
+            "isCorrect": false,
+            "explanation": {
+              "en": "Until when does the processor not know that it was wrong? Look at what the branch waits for.",
+              "es": "¿Hasta cuándo no sabe el procesador que se equivocó? Mira a qué espera el salto.",
+              "ca": "Fins quan no sap el processador que es va equivocar? Mira què espera el salt."
+            }
+          }
+        ],
+        "help": {
+          "hint": {
+            "en": "When the processor finds out that it was wrong, what happens to the instructions of the wrong path?",
+            "es": "Cuando el procesador descubre que se equivocó, ¿qué pasa con las instrucciones del camino equivocado?",
+            "ca": "Quan el processador descobreix que es va equivocar, què passa amb les instruccions del camí equivocat?"
+          }
+        },
+        "position": "right",
+        "wWidth": 520,
+        "actions": [
+          "autorun:off",
+          "revertProcessor",
+          "selectProcessor:L4-CPU",
+          "sidePanel:show",
+          "programView:perf",
+          "switchTo:simulationComponent",
+          "selectProgram:CondMove-random",
+          "setN:1000",
+          "processorPanel:fold",
+          "clearStoredResults",
+          "executionState:fold"
+        ],
+        "lock": [
+          "program",
+          "N",
+          "Rep"
+        ],
+        "next": [
+          "time-check"
+        ]
+      },
+      {
+        "id": "time-check",
+        "type": "step",
+        "title": {
+          "en": "The same instructions, another time",
+          "es": "Las mismas instrucciones, otro tiempo",
+          "ca": "Les mateixes instruccions, un altre temps"
+        },
+        "guide": {
+          "again": {
+            "en": "See the animation again",
+            "es": "Ver otra vez la animación",
+            "ca": "Tornar a veure l'animació"
+          },
+          "stops": [
+            {
+              "targets": [
+                "#run-simulation-button"
+              ],
+              "press": [
+                "runSimulation"
+              ],
+              "text": {
+                "en": "<p>We simulate <span class=\"prog\">CondMove-sorted</span> (N = 1,000).</p>",
+                "es": "<p>Simulamos <span class=\"prog\">CondMove-sorted</span> (N = 1,000).</p>",
+                "ca": "<p>Simulem <span class=\"prog\">CondMove-sorted</span> (N = 1,000).</p>"
+              }
+            },
+            {
+              "targets": [
+                "#cycles-per-alg-op-item"
+              ],
+              "text": {
+                "en": "<p><b><span class=\"prog\">CondMove-sorted</span>: {{cyclesPerAlgOp}}</b> cycles per operation.</p>",
+                "es": "<p><b><span class=\"prog\">CondMove-sorted</span>: {{cyclesPerAlgOp}}</b> ciclos por operación.</p>",
+                "ca": "<p><b><span class=\"prog\">CondMove-sorted</span>: {{cyclesPerAlgOp}}</b> cicles per operació.</p>"
+              }
+            },
+            {
+              "targets": [
+                "#run-simulation-button"
+              ],
+              "press": [
+                "runSimulation"
+              ],
+              "text": {
+                "en": "<p>We simulate <span class=\"prog\">CondMove-random</span> (N = 1,000).</p>",
+                "es": "<p>Simulamos <span class=\"prog\">CondMove-random</span> (N = 1,000).</p>",
+                "ca": "<p>Simulem <span class=\"prog\">CondMove-random</span> (N = 1,000).</p>"
+              },
+              "actions": [
+                "selectProgram:CondMove-random",
+                "clearStoredResults"
+              ]
+            },
+            {
+              "targets": [
+                "#cycles-per-alg-op-item"
+              ],
+              "text": {
+                "en": "<p><b><span class=\"prog\">CondMove-random</span>: {{cyclesPerAlgOp}}</b> cycles per operation.</p>",
+                "es": "<p><b><span class=\"prog\">CondMove-random</span>: {{cyclesPerAlgOp}}</b> ciclos por operación.</p>",
+                "ca": "<p><b><span class=\"prog\">CondMove-random</span>: {{cyclesPerAlgOp}}</b> cicles per operació.</p>"
+              }
+            },
+            {
+              "targets": [
+                "#mispredicted-branches-item"
+              ],
+              "actions": [
+                "executionState:fold"
+              ],
+              "next": true,
+              "text": {
+                "en": "<p>The mispredicted branches, now in the results: 488, plus the end of the loop.</p>",
+                "es": "<p>Los saltos mal predichos, ahora en los resultados: 488, más el final del bucle.</p>",
+                "ca": "<p>Els salts mal predits, ara als resultats: 488, més el final del bucle.</p>"
+              }
+            }
+          ],
+          "end": [
+            "selectProgram:CondMove-random",
+            "runSimulation"
+          ]
+        },
+        "description": {
+          "en": "<p><span class=\"prog\">CondMove-sorted</span>, 2.54 cycles per operation; <span class=\"prog\">CondMove-random</span>, 8.08: <b>the same instructions, 3 times slower</b>.</p>",
+          "es": "<p><span class=\"prog\">CondMove-sorted</span>, 2,54 ciclos por operación; <span class=\"prog\">CondMove-random</span>, 8,08: <b>las mismas instrucciones, 3 veces más lento</b>.</p>",
+          "ca": "<p><span class=\"prog\">CondMove-sorted</span>, 2,54 cicles per operació; <span class=\"prog\">CondMove-random</span>, 8,08: <b>les mateixes instruccions, 3 vegades més lent</b>.</p>"
+        },
+        "anchor": "#right-panel",
+        "position": "inside-top-left",
+        "wWidth": 620,
+        "actions": [
+          "autorun:off",
+          "revertProcessor",
+          "selectProcessor:L4-CPU",
+          "sidePanel:show",
+          "programView:perf",
+          "switchTo:simulationComponent",
+          "selectProgram:CondMove-sorted",
+          "setN:1000",
+          "processorPanel:fold",
+          "clearStoredResults",
+          "executionState:fold"
+        ],
+        "lock": [
+          "program",
+          "N",
+          "Rep"
+        ],
+        "next": [
+          "timeline"
+        ]
+      },
+      {
+        "id": "timeline",
+        "type": "step",
+        "title": {
+          "en": "A misprediction in the timeline",
+          "es": "Una predicción errónea en el timeline",
+          "ca": "Una predicció errònia al timeline"
+        },
+        "description": {
+          "en": "<p>The first two iterations of <span class=\"prog\">CondMove-random</span>. In iteration 1, instruction 4 is mispredicted.</p><p class=\"card-point\"><b>Resolution</b>, first red cells: the branch waits for its load and its comparison, and executes in cycle 10.</p><p class=\"card-point\"><b>Penalty</b>, the red cells below: 5 cycles more, until the right instructions enter, in cycle 16.</p>",
+          "es": "<p>Las dos primeras iteraciones de <span class=\"prog\">CondMove-random</span>. En la iteración 1, la instrucción 4 se predice mal.</p><p class=\"card-point\"><b>Resolución</b>, las primeras celdas rojas: el salto espera a su carga (load) y su comparación, y se ejecuta en el ciclo 10.</p><p class=\"card-point\"><b>Penalización</b>, las celdas rojas de debajo: 5 ciclos más, hasta que entran las instrucciones buenas, en el ciclo 16.</p>",
+          "ca": "<p>Les dues primeres iteracions de <span class=\"prog\">CondMove-random</span>. A la iteració 1, la instrucció 4 es prediu malament.</p><p class=\"card-point\"><b>Resolució</b>, les primeres cel·les vermelles: el salt espera la seva càrrega (load) i la seva comparació, i s'executa al cicle 10.</p><p class=\"card-point\"><b>Penalització</b>, les cel·les vermelles de sota: 5 cicles més, fins que entren les instruccions bones, al cicle 16.</p>"
+        },
+        "position": "right",
+        "wWidth": 480,
+        "actions": [
+          "autorun:off",
+          "revertProcessor",
+          "selectProcessor:L4-CPU",
+          "sidePanel:show",
+          "programView:perf",
+          "switchTo:simulationComponent",
+          "selectProgram:CondMove-random",
+          "setN:16",
+          "processorPanel:fold",
+          "reveal:timeline",
+          "hide:timelineCritical",
+          "sidePanel:hide",
+          "switchTo:timelineComponent",
+          "timeline:view=detailed",
+          "timeline:critical=off",
+          "timeline:details=off",
+          "timeline:bare=on",
+          "timeline:iterations=2",
+          "timeline:cycles=18",
+          "timeline:width=0.66",
+          "timeline:rows=12-13",
+          "timeline:marks=12:4-10,13:11-15"
+        ],
+        "lock": [
+          "program",
+          "N",
+          "Rep"
+        ],
+        "next": [
+          "q-cost"
+        ]
+      },
+      {
+        "id": "q-cost",
+        "type": "question",
+        "title": {
+          "en": "The price of a mistake",
+          "es": "El precio de equivocarse",
+          "ca": "El preu d'equivocar-se"
+        },
+        "questionText": {
+          "en": "<p><span class=\"prog\">CondMove-sorted</span>: 2,540 cycles, 3 mispredictions. <span class=\"prog\">CondMove-random</span>: 8,076 cycles, 489.</p><p><b>How many cycles does each misprediction cost?</b></p>",
+          "es": "<p><span class=\"prog\">CondMove-sorted</span>: 2.540 ciclos, 3 predicciones erróneas. <span class=\"prog\">CondMove-random</span>: 8.076 ciclos, 489.</p><p><b>¿Cuántos ciclos cuesta cada predicción errónea?</b></p>",
+          "ca": "<p><span class=\"prog\">CondMove-sorted</span>: 2.540 cicles, 3 prediccions errònies. <span class=\"prog\">CondMove-random</span>: 8.076 cicles, 489.</p><p><b>Quants cicles costa cada predicció errònia?</b></p>"
+        },
+        "answerMode": "numbers",
+        "answers": [],
+        "numericFields": [
+          {
+            "label": {
+              "en": "Cost",
+              "es": "Coste",
+              "ca": "Cost"
+            },
+            "value": 11.4,
+            "tolerance": 0.4,
+            "unit": {
+              "en": "cycles",
+              "es": "ciclos",
+              "ca": "cicles"
+            },
+            "correct": {
+              "en": "Yes: (8,076 − 2,540) ÷ (489 − 3) = 11.4 cycles. The timeline gives 6 + 5 = 11.",
+              "es": "Sí: (8.076 − 2.540) ÷ (489 − 3) = 11,4 ciclos. El timeline da 6 + 5 = 11.",
+              "ca": "Sí: (8.076 − 2.540) ÷ (489 − 3) = 11,4 cicles. El timeline dona 6 + 5 = 11."
+            },
+            "wrong": {
+              "en": "The cycles that <span class=\"prog\">CondMove-random</span> takes more come from its mispredictions more.",
+              "es": "Los ciclos de más de <span class=\"prog\">CondMove-random</span> vienen de sus predicciones erróneas de más.",
+              "ca": "Els cicles de més de <span class=\"prog\">CondMove-random</span> vénen de les seves prediccions errònies de més."
+            }
+          }
+        ],
+        "help": {
+          "hint": {
+            "en": "Divide the difference of cycles by the difference of mispredictions.",
+            "es": "Divide la diferencia de ciclos por la diferencia de predicciones erróneas.",
+            "ca": "Divideix la diferència de cicles per la diferència de prediccions errònies."
+          }
+        },
+        "position": "right",
+        "wWidth": 520,
+        "actions": [
+          "autorun:off",
+          "revertProcessor",
+          "selectProcessor:L4-CPU",
+          "sidePanel:show",
+          "programView:perf",
+          "switchTo:simulationComponent",
+          "selectProgram:CondMove-random",
+          "setN:1000",
+          "processorPanel:fold",
+          "hide:timeline",
+          "clearStoredResults",
+          "executionState:fold"
+        ],
+        "lock": [
+          "program",
+          "N",
+          "Rep"
+        ],
+        "next": [
+          "rule"
+        ]
+      },
+      {
+        "id": "rule",
+        "type": "step",
+        "title": {
+          "en": "The time of a loop with an if",
+          "es": "El tiempo de un bucle con un if",
+          "ca": "El temps d'un bucle amb un if"
+        },
+        "description": {
+          "en": "<p class=\"card-key\">time ≈ minimum + mispredictions per operation × cost of one</p><p class=\"card-point\"><b>The minimum</b>, with the method of Lesson 2: P1, 2 loads and half a store per iteration, 2.5 cycles.</p><p class=\"card-point\"><b>The cost</b>: the resolution, which depends on the program, plus the penalty, 5 in <span class=\"cpu\">L4-CPU</span>.</p><p><span class=\"prog\">CondMove-random</span>: 2.5 + 0.489 × 11.4 = 8.1 cycles per operation.</p>",
+          "es": "<p class=\"card-key\">tiempo ≈ mínimo + predicciones erróneas por operación × coste de una</p><p class=\"card-point\"><b>El mínimo</b>, con el método de la Lección 2: P1, 2 cargas y medio almacenamiento por iteración, 2,5 ciclos.</p><p class=\"card-point\"><b>El coste</b>: la resolución, que depende del programa, más la penalización, 5 en <span class=\"cpu\">L4-CPU</span>.</p><p><span class=\"prog\">CondMove-random</span>: 2,5 + 0,489 × 11,4 = 8,1 ciclos por operación.</p>",
+          "ca": "<p class=\"card-key\">temps ≈ mínim + prediccions errònies per operació × cost d'una</p><p class=\"card-point\"><b>El mínim</b>, amb el mètode de la Lliçó 2: P1, 2 càrregues i mig emmagatzematge per iteració, 2,5 cicles.</p><p class=\"card-point\"><b>El cost</b>: la resolució, que depèn del programa, més la penalització, 5 a <span class=\"cpu\">L4-CPU</span>.</p><p><span class=\"prog\">CondMove-random</span>: 2,5 + 0,489 × 11,4 = 8,1 cicles per operació.</p>"
+        },
+        "position": "center",
+        "wWidth": 640,
+        "actions": [
+          "autorun:off",
+          "revertProcessor",
+          "selectProcessor:L4-CPU",
+          "sidePanel:show",
+          "programView:perf",
+          "switchTo:simulationComponent",
+          "selectProgram:CondMove-random",
+          "setN:1000",
+          "processorPanel:fold",
+          "executionState:fold"
+        ],
+        "lock": [
+          "program",
+          "N",
+          "Rep"
+        ],
+        "next": [
+          "q-90"
+        ]
+      },
+      {
+        "id": "q-90",
+        "type": "question",
+        "title": {
+          "en": "<span class=\"prog\">CondMove-90</span>: predict its time",
+          "es": "<span class=\"prog\">CondMove-90</span>: predice su tiempo",
+          "ca": "<span class=\"prog\">CondMove-90</span>: prediu-ne el temps"
+        },
+        "questionText": {
+          "en": "<p><span class=\"prog\">CondMove-90</span>: B[i] = 0.9, so 9 of every 10 elements are copied. Its if is mispredicted 96 times in 1,000.</p><p><b>How long will it take?</b></p>",
+          "es": "<p><span class=\"prog\">CondMove-90</span>: B[i] = 0,9, así que se copian 9 de cada 10 elementos. Su if se predice mal 96 veces de 1.000.</p><p><b>¿Cuánto tardará?</b></p>",
+          "ca": "<p><span class=\"prog\">CondMove-90</span>: B[i] = 0,9, així que es copien 9 de cada 10 elements. El seu if es prediu malament 96 vegades de 1.000.</p><p><b>Quant trigarà?</b></p>"
+        },
+        "answerMode": "numbers",
+        "answers": [],
+        "numericFields": [
+          {
+            "label": {
+              "en": "The minimum",
+              "es": "El mínimo",
+              "ca": "El mínim"
+            },
+            "value": 2.9,
+            "tolerance": 0.02,
+            "unit": {
+              "en": "cycles/alg oper",
+              "es": "ciclos/oper. alg.",
+              "ca": "cicles/oper. alg."
+            },
+            "correct": {
+              "en": "Yes: P1, 2 loads and 0.9 stores per iteration.",
+              "es": "Sí: P1, 2 cargas y 0,9 almacenamientos por iteración.",
+              "ca": "Sí: P1, 2 càrregues i 0,9 emmagatzematges per iteració."
+            },
+            "wrong": {
+              "en": "Which instructions go to P1, and how often does the store run now?",
+              "es": "¿Qué instrucciones van a P1, y cuántas veces se ejecuta ahora el almacenamiento?",
+              "ca": "Quines instruccions van a P1, i quantes vegades s'executa ara l'emmagatzematge?"
+            }
+          },
+          {
+            "label": {
+              "en": "Time",
+              "es": "Tiempo",
+              "ca": "Temps"
+            },
+            "value": 4.0,
+            "tolerance": 0.15,
+            "unit": {
+              "en": "cycles/alg oper",
+              "es": "ciclos/oper. alg.",
+              "ca": "cicles/oper. alg."
+            },
+            "correct": {
+              "en": "Yes: 2.9 + 0.096 × 11.4 = 4.0 cycles per operation.",
+              "es": "Sí: 2,9 + 0,096 × 11,4 = 4,0 ciclos por operación.",
+              "ca": "Sí: 2,9 + 0,096 × 11,4 = 4,0 cicles per operació."
+            },
+            "wrong": {
+              "en": "The minimum, plus the mispredictions per operation times the cost of one.",
+              "es": "El mínimo, más las predicciones erróneas por operación por el coste de una.",
+              "ca": "El mínim, més les prediccions errònies per operació pel cost d'una."
+            }
+          }
+        ],
+        "help": {
+          "hint": {
+            "en": "The rule of the card before: the minimum, then 96 ÷ 1,000 mispredictions per operation, each one of 11.4 cycles.",
+            "es": "La regla de la tarjeta anterior: el mínimo, y después 96 ÷ 1.000 predicciones erróneas por operación, de 11,4 ciclos cada una.",
+            "ca": "La regla de la targeta anterior: el mínim, i després 96 ÷ 1.000 prediccions errònies per operació, d'11,4 cicles cadascuna."
+          }
+        },
+        "position": "right",
+        "wWidth": 520,
+        "actions": [
+          "autorun:off",
+          "revertProcessor",
+          "selectProcessor:L4-CPU",
+          "sidePanel:show",
+          "programView:perf",
+          "switchTo:simulationComponent",
+          "selectProgram:CondMove-90",
+          "setN:1000",
+          "processorPanel:fold",
+          "clearStoredResults",
+          "executionState:fold"
+        ],
+        "lock": [
+          "program",
+          "N",
+          "Rep"
+        ],
+        "next": [
+          "check-90"
+        ]
+      },
+      {
+        "id": "check-90",
+        "type": "step",
+        "title": {
+          "en": "The rule, checked",
+          "es": "La regla, comprobada",
+          "ca": "La regla, comprovada"
+        },
+        "guide": {
+          "again": {
+            "en": "See the animation again",
+            "es": "Ver otra vez la animación",
+            "ca": "Tornar a veure l'animació"
+          },
+          "stops": [
+            {
+              "targets": [
+                "#run-simulation-button"
+              ],
+              "press": [
+                "runSimulation"
+              ],
+              "text": {
+                "en": "<p>We simulate <span class=\"prog\">CondMove-90</span>.</p>",
+                "es": "<p>Simulamos <span class=\"prog\">CondMove-90</span>.</p>",
+                "ca": "<p>Simulem <span class=\"prog\">CondMove-90</span>.</p>"
+              }
+            },
+            {
+              "targets": [
+                "#cycles-per-alg-op-item"
+              ],
+              "text": {
+                "en": "<p><b><span class=\"prog\">CondMove-90</span>: {{cyclesPerAlgOp}}</b> cycles per operation. You said {{answer.q-90.1}}.</p>",
+                "es": "<p><b><span class=\"prog\">CondMove-90</span>: {{cyclesPerAlgOp}}</b> ciclos por operación. Dijiste {{answer.q-90.1}}.</p>",
+                "ca": "<p><b><span class=\"prog\">CondMove-90</span>: {{cyclesPerAlgOp}}</b> cicles per operació. Vas dir {{answer.q-90.1}}.</p>"
+              }
+            }
+          ],
+          "end": [
+            "runSimulation"
+          ]
+        },
+        "description": {
+          "en": "<p>Your prediction: {{answerCheck.q-90.1}}. Fewer changes of the result, fewer mispredictions: 4.05 cycles per operation, against 8.08.</p>",
+          "es": "<p>Tu predicción: {{answerCheck.q-90.1}}. Menos cambios del resultado, menos predicciones erróneas: 4,05 ciclos por operación, frente a 8,08.</p>",
+          "ca": "<p>La teva predicció: {{answerCheck.q-90.1}}. Menys canvis del resultat, menys prediccions errònies: 4,05 cicles per operació, davant de 8,08.</p>"
+        },
+        "anchor": "#right-panel",
+        "position": "inside-top-left",
+        "wWidth": 600,
+        "actions": [
+          "autorun:off",
+          "revertProcessor",
+          "selectProcessor:L4-CPU",
+          "sidePanel:show",
+          "programView:perf",
+          "switchTo:simulationComponent",
+          "selectProgram:CondMove-90",
+          "setN:1000",
+          "processorPanel:fold",
+          "clearStoredResults",
+          "executionState:fold"
+        ],
+        "lock": [
+          "program",
+          "N",
+          "Rep"
+        ],
+        "next": [
+          "recap-2"
+        ]
+      },
+      {
+        "id": "recap-2",
+        "type": "step",
+        "style": "takeaway",
+        "position": "center",
+        "wWidth": 720,
+        "title": {
+          "en": "What you have learned",
+          "es": "Lo que has aprendido",
+          "ca": "El que has après"
+        },
+        "selfCheck": {
+          "prompt": {
+            "en": "<p>Before you read the conclusions of this part, <b>answer briefly</b>, in your own words, these questions:</p>",
+            "es": "<p>Antes de leer las conclusiones de esta parte, <b>responde brevemente</b>, con tus palabras, a estas preguntas:</p>",
+            "ca": "<p>Abans de llegir les conclusions d'aquesta part, <b>respon breument</b>, amb les teves paraules, aquestes preguntes:</p>"
+          },
+          "questions": [
+            {
+              "en": "<p><b>1. The cost.</b> What does a misprediction cost, and where do those cycles come from?</p>",
+              "es": "<p><b>1. El coste.</b> ¿Cuánto cuesta una predicción errónea, y de dónde salen esos ciclos?</p>",
+              "ca": "<p><b>1. El cost.</b> Quant costa una predicció errònia, i d'on surten aquests cicles?</p>"
+            },
+            {
+              "en": "<p><b>2. The time.</b> How do you estimate the time of a loop with an if?</p>",
+              "es": "<p><b>2. El tiempo.</b> ¿Cómo estimas el tiempo de un bucle con un if?</p>",
+              "ca": "<p><b>2. El temps.</b> Com estimes el temps d'un bucle amb un if?</p>"
+            }
+          ],
+          "ideas": [
+            {
+              "en": "<b>About 11 cycles in <span class=\"prog\">CondMove-random</span></b>: the resolution (the branch waits for its load and its comparison) and the penalty, 5 cycles, until the right instructions enter.",
+              "es": "<b>Unos 11 ciclos en <span class=\"prog\">CondMove-random</span></b>: la resolución (el salto espera a su carga y su comparación) y la penalización, 5 ciclos, hasta que entran las instrucciones buenas.",
+              "ca": "<b>Uns 11 cicles a <span class=\"prog\">CondMove-random</span></b>: la resolució (el salt espera la seva càrrega i la seva comparació) i la penalització, 5 cicles, fins que entren les instruccions bones."
+            },
+            {
+              "en": "<b>The minimum</b>, with the method of Lesson 2, <b>plus the mispredictions per operation × the cost of one</b>: 2.9 + 0.096 × 11.4 = 4.0 for <span class=\"prog\">CondMove-90</span>.",
+              "es": "<b>El mínimo</b>, con el método de la Lección 2, <b>más las predicciones erróneas por operación × el coste de una</b>: 2,9 + 0,096 × 11,4 = 4,0 para <span class=\"prog\">CondMove-90</span>.",
+              "ca": "<b>El mínim</b>, amb el mètode de la Lliçó 2, <b>més les prediccions errònies per operació × el cost d'una</b>: 2,9 + 0,096 × 11,4 = 4,0 per a <span class=\"prog\">CondMove-90</span>."
+            }
+          ]
+        },
+        "description": {
+          "en": "<p class=\"card-key\">Now you can estimate what the mispredictions of a loop cost.</p><p class=\"card-point\"><b>The cost of one</b>: the resolution plus the penalty.</p><p class=\"card-point\"><b>The time</b>: the minimum + mispredictions per operation × that cost.</p>",
+          "es": "<p class=\"card-key\">Ahora sabes estimar cuánto cuestan las predicciones erróneas de un bucle.</p><p class=\"card-point\"><b>El coste de una</b>: la resolución más la penalización.</p><p class=\"card-point\"><b>El tiempo</b>: el mínimo + predicciones erróneas por operación × ese coste.</p>",
+          "ca": "<p class=\"card-key\">Ara saps estimar quant costen les prediccions errònies d'un bucle.</p><p class=\"card-point\"><b>El cost d'una</b>: la resolució més la penalització.</p><p class=\"card-point\"><b>El temps</b>: el mínim + prediccions errònies per operació × aquest cost.</p>"
+        },
+        "actions": [
+          "autorun:off",
+          "revertProcessor",
+          "selectProcessor:L4-CPU",
+          "sidePanel:show",
+          "programView:perf",
+          "switchTo:simulationComponent",
+          "selectProgram:CondMove-90",
+          "setN:1000",
+          "processorPanel:fold"
+        ],
+        "next": [
+          "welcome"
+        ],
+        "nextLabels": [
+          {
+            "en": "Back to the contents",
+            "es": "Volver al contenido",
+            "ca": "Tornar al contingut"
+          }
+        ]
+      },
+      {
+        "id": "simd-mask",
+        "type": "step",
+        "title": {
+          "en": "An if without a branch",
+          "es": "Un if sin salto",
+          "ca": "Un if sense salt"
+        },
+        "guide": {
+          "again": {
+            "en": "See the animation again",
+            "es": "Ver otra vez la animación",
+            "ca": "Tornar a veure l'animació"
+          },
+          "stops": [
+            {
+              "targets": [
+                "#programs-list"
+              ],
+              "press": [
+                "selectProgram:CondMove-SIMD"
+              ],
+              "text": {
+                "en": "<p><span class=\"prog\">CondMove-SIMD</span>: the same loop, 4 elements at a time, as in Lesson 3. And without the branch of the if.</p>",
+                "es": "<p><span class=\"prog\">CondMove-SIMD</span>: el mismo bucle, de 4 en 4, como en la Lección 3. Y sin el salto del if.</p>",
+                "ca": "<p><span class=\"prog\">CondMove-SIMD</span>: el mateix bucle, de 4 en 4, com a la Lliçó 3. I sense el salt de l'if.</p>"
+              }
+            },
+            {
+              "targets": [
+                "tr[data-instr=\"3\"]"
+              ],
+              "text": {
+                "en": "<p>The SIMD comparison gives a <b>mask</b>: in each lane, true if a &lt; b, and false if not.</p>",
+                "es": "<p>La comparación SIMD da una <b>máscara</b>: en cada carril, cierto si a &lt; b, y falso si no.</p>",
+                "ca": "<p>La comparació SIMD dona una <b>màscara</b>: a cada carril, cert si a &lt; b, i fals si no.</p>"
+              }
+            },
+            {
+              "targets": [
+                "tr[data-instr=\"4\"]"
+              ],
+              "text": {
+                "en": "<p>The <b>masked store</b> writes in C only the lanes where the mask is true. It runs in every iteration.</p>",
+                "es": "<p>El <b>almacenamiento con máscara</b> escribe en C solo los carriles donde la máscara es cierta. Se ejecuta en todas las iteraciones.</p>",
+                "ca": "<p>L'<b>emmagatzematge amb màscara</b> escriu a C només els carrils on la màscara és certa. S'executa a totes les iteracions.</p>"
+              }
+            },
+            {
+              "targets": [
+                "tr[data-instr=\"7\"]"
+              ],
+              "next": true,
+              "text": {
+                "en": "<p>Only one branch is left: that of the loop. Nothing depends on guessing the data.</p>",
+                "es": "<p>Solo queda un salto: el del bucle. Nada depende de adivinar los datos.</p>",
+                "ca": "<p>Només queda un salt: el del bucle. Res no depèn d'endevinar les dades.</p>"
+              }
+            }
+          ],
+          "end": [
+            "selectProgram:CondMove-SIMD"
+          ]
+        },
+        "description": {
+          "en": "<p><span class=\"prog\">CondMove-SIMD</span>: a comparison gives a mask, and the masked store writes only its true lanes. No branch of the if.</p>",
+          "es": "<p><span class=\"prog\">CondMove-SIMD</span>: una comparación da una máscara, y el almacenamiento con máscara escribe solo sus carriles ciertos. Sin salto del if.</p>",
+          "ca": "<p><span class=\"prog\">CondMove-SIMD</span>: una comparació dona una màscara, i l'emmagatzematge amb màscara escriu només els seus carrils certs. Sense salt de l'if.</p>"
+        },
+        "position": "right",
+        "wWidth": 520,
+        "actions": [
+          "autorun:off",
+          "revertProcessor",
+          "selectProcessor:L4-CPU",
+          "sidePanel:show",
+          "programView:perf",
+          "switchTo:simulationComponent",
+          "selectProgram:CondMove-random",
+          "setN:1000",
+          "processorPanel:fold",
+          "clearStoredResults",
+          "executionState:fold",
+          "sourceCode:open"
+        ],
+        "lock": [
+          "program",
+          "N",
+          "Rep"
+        ],
+        "next": [
+          "q-simd"
+        ]
+      },
+      {
+        "id": "q-simd",
+        "type": "question",
+        "title": {
+          "en": "<span class=\"prog\">CondMove-SIMD</span>: predict its time",
+          "es": "<span class=\"prog\">CondMove-SIMD</span>: predice su tiempo",
+          "ca": "<span class=\"prog\">CondMove-SIMD</span>: prediu-ne el temps"
+        },
+        "questionText": {
+          "en": "<p>Apply the method of Lesson 3. <b>How many cycles per operation will <span class=\"prog\">CondMove-SIMD</span> take?</b></p>",
+          "es": "<p>Aplica el método de la Lección 3. <b>¿Cuántos ciclos por operación tardará <span class=\"prog\">CondMove-SIMD</span>?</b></p>",
+          "ca": "<p>Aplica el mètode de la Lliçó 3. <b>Quants cicles per operació trigarà <span class=\"prog\">CondMove-SIMD</span>?</b></p>"
+        },
+        "answerMode": "numbers",
+        "answers": [],
+        "numericFields": [
+          {
+            "label": "<span class=\"prog\">CondMove-SIMD</span>",
+            "value": 0.75,
+            "tolerance": 0.01,
+            "unit": {
+              "en": "cycles/alg oper",
+              "es": "ciclos/oper. alg.",
+              "ca": "cicles/oper. alg."
+            },
+            "correct": {
+              "en": "Yes: P1, with 3 VMEM instructions per iteration (2 loads and the masked store): 3 ÷ 4 = 0.75.",
+              "es": "Sí: P1, con 3 instrucciones VMEM por iteración (2 cargas y el almacenamiento con máscara): 3 ÷ 4 = 0,75.",
+              "ca": "Sí: P1, amb 3 instruccions VMEM per iteració (2 càrregues i l'emmagatzematge amb màscara): 3 ÷ 4 = 0,75."
+            },
+            "wrong": {
+              "en": "The busiest resource per iteration, ÷ the 4 operations of one iteration. Is the store executed always now?",
+              "es": "El recurso más ocupado por iteración, ÷ las 4 operaciones de una iteración. ¿Se ejecuta ahora siempre el almacenamiento?",
+              "ca": "El recurs més ocupat per iteració, ÷ les 4 operacions d'una iteració. S'executa ara sempre l'emmagatzematge?"
+            },
+            "wrongHigh": {
+              "en": "Each iteration does 4 operations: have you divided by 4?",
+              "es": "Cada iteración hace 4 operaciones: ¿has dividido por 4?",
+              "ca": "Cada iteració fa 4 operacions: has dividit per 4?"
+            }
+          }
+        ],
+        "help": {
+          "hint": {
+            "en": "The same steps as in Lesson 3: the busiest resource per iteration, ÷ 4.",
+            "es": "Los mismos pasos que en la Lección 3: el recurso más ocupado por iteración, ÷ 4.",
+            "ca": "Els mateixos passos que a la Lliçó 3: el recurs més ocupat per iteració, ÷ 4."
+          }
+        },
+        "position": "right",
+        "wWidth": 500,
+        "actions": [
+          "autorun:off",
+          "revertProcessor",
+          "selectProcessor:L4-CPU",
+          "sidePanel:show",
+          "programView:perf",
+          "switchTo:simulationComponent",
+          "selectProgram:CondMove-SIMD",
+          "setN:1000",
+          "processorPanel:fold",
+          "clearStoredResults",
+          "executionState:fold"
+        ],
+        "lock": [
+          "program",
+          "N",
+          "Rep"
+        ],
+        "next": [
+          "simd-check"
+        ]
+      },
+      {
+        "id": "simd-check",
+        "type": "step",
+        "title": {
+          "en": "Ten times faster?",
+          "es": "¿Diez veces más rápido?",
+          "ca": "Deu vegades més ràpid?"
+        },
+        "guide": {
+          "again": {
+            "en": "See the animation again",
+            "es": "Ver otra vez la animación",
+            "ca": "Tornar a veure l'animació"
+          },
+          "stops": [
+            {
+              "targets": [
+                "#run-simulation-button"
+              ],
+              "press": [
+                "runSimulation"
+              ],
+              "text": {
+                "en": "<p>We simulate <span class=\"prog\">CondMove-SIMD</span>.</p>",
+                "es": "<p>Simulamos <span class=\"prog\">CondMove-SIMD</span>.</p>",
+                "ca": "<p>Simulem <span class=\"prog\">CondMove-SIMD</span>.</p>"
+              }
+            },
+            {
+              "targets": [
+                "#cycles-per-alg-op-item"
+              ],
+              "text": {
+                "en": "<p><b><span class=\"prog\">CondMove-SIMD</span>: {{cyclesPerAlgOp}}</b> cycles per operation. You said {{answer.q-simd.0}}.</p>",
+                "es": "<p><b><span class=\"prog\">CondMove-SIMD</span>: {{cyclesPerAlgOp}}</b> ciclos por operación. Dijiste {{answer.q-simd.0}}.</p>",
+                "ca": "<p><b><span class=\"prog\">CondMove-SIMD</span>: {{cyclesPerAlgOp}}</b> cicles per operació. Vas dir {{answer.q-simd.0}}.</p>"
+              }
+            },
+            {
+              "targets": [
+                "#compare-versions-select"
+              ],
+              "press": [
+                "compareWith:CondMove-random"
+              ],
+              "text": {
+                "en": "<p>Does it compute the same? We compare its results with those of <span class=\"prog\">CondMove-random</span>.</p>",
+                "es": "<p>¿Calcula lo mismo? Comparamos sus resultados con los de <span class=\"prog\">CondMove-random</span>.</p>",
+                "ca": "<p>Calcula el mateix? Comparem els seus resultats amb els de <span class=\"prog\">CondMove-random</span>.</p>"
+              }
+            },
+            {
+              "targets": [
+                "#compare-versions-result"
+              ],
+              "text": {
+                "en": "<p><b>The same results</b>: the 1,000 elements of C.</p>",
+                "es": "<p><b>Los mismos resultados</b>: los 1.000 elementos de C.</p>",
+                "ca": "<p><b>Els mateixos resultats</b>: els 1.000 elements de C.</p>"
+              }
+            },
+            {
+              "targets": [
+                "#mispredicted-branches-item"
+              ],
+              "actions": [
+                "executionState:fold"
+              ],
+              "next": true,
+              "text": {
+                "en": "<p>And only one misprediction: the end of the loop.</p>",
+                "es": "<p>Y una sola predicción errónea: el final del bucle.</p>",
+                "ca": "<p>I una sola predicció errònia: el final del bucle.</p>"
+              }
+            }
+          ],
+          "end": [
+            "reveal:compareVersions",
+            "runSimulation",
+            "compareWith:CondMove-random"
+          ]
+        },
+        "description": {
+          "en": "<p class=\"card-point\"><b>0.76 cycles per operation</b>: 10 times less than <span class=\"prog\">CondMove-random</span> (8.08), and 3 times less than <span class=\"prog\">CondMove-sorted</span> (2.54).</p><p class=\"card-point\"><b>The order of the data no longer matters</b>: there is no branch of the if to guess.</p><p class=\"card-note\">A compiler often adds a branch that skips the store when the mask is all false. With scalars, a conditional move (cmov) also removes the branch.</p>",
+          "es": "<p class=\"card-point\"><b>0,76 ciclos por operación</b>: 10 veces menos que <span class=\"prog\">CondMove-random</span> (8,08), y 3 veces menos que <span class=\"prog\">CondMove-sorted</span> (2,54).</p><p class=\"card-point\"><b>El orden de los datos ya no importa</b>: no hay salto del if que adivinar.</p><p class=\"card-note\">Un compilador suele añadir un salto que se salta el almacenamiento cuando la máscara es toda falsa. Con escalares, un movimiento condicional (cmov) también quita el salto.</p>",
+          "ca": "<p class=\"card-point\"><b>0,76 cicles per operació</b>: 10 vegades menys que <span class=\"prog\">CondMove-random</span> (8,08), i 3 vegades menys que <span class=\"prog\">CondMove-sorted</span> (2,54).</p><p class=\"card-point\"><b>L'ordre de les dades ja no importa</b>: no hi ha salt de l'if per endevinar.</p><p class=\"card-note\">Un compilador sol afegir un salt que se salta l'emmagatzematge quan la màscara és tota falsa. Amb escalars, un moviment condicional (cmov) també treu el salt.</p>"
+        },
+        "anchor": "#right-panel",
+        "position": "inside-top-left",
+        "wWidth": 640,
+        "actions": [
+          "autorun:off",
+          "revertProcessor",
+          "selectProcessor:L4-CPU",
+          "sidePanel:show",
+          "programView:perf",
+          "switchTo:simulationComponent",
+          "selectProgram:CondMove-SIMD",
+          "setN:1000",
+          "processorPanel:fold",
+          "clearStoredResults",
+          "reveal:compareVersions"
+        ],
+        "lock": [
+          "program",
+          "N",
+          "Rep"
+        ],
+        "next": [
+          "recap-3"
+        ]
+      },
+      {
+        "id": "recap-3",
+        "type": "step",
+        "style": "takeaway",
+        "position": "center",
+        "wWidth": 720,
+        "title": {
+          "en": "What you have learned",
+          "es": "Lo que has aprendido",
+          "ca": "El que has après"
+        },
+        "selfCheck": {
+          "prompt": {
+            "en": "<p>Before you read the conclusions of this part, <b>answer briefly</b>, in your own words, these questions:</p>",
+            "es": "<p>Antes de leer las conclusiones de esta parte, <b>responde brevemente</b>, con tus palabras, a estas preguntas:</p>",
+            "ca": "<p>Abans de llegir les conclusions d'aquesta part, <b>respon breument</b>, amb les teves paraules, aquestes preguntes:</p>"
+          },
+          "questions": [
+            {
+              "en": "<p><b>1. The mask.</b> How does <span class=\"prog\">CondMove-SIMD</span> do the if without a branch?</p>",
+              "es": "<p><b>1. La máscara.</b> ¿Cómo hace <span class=\"prog\">CondMove-SIMD</span> el if sin un salto?</p>",
+              "ca": "<p><b>1. La màscara.</b> Com fa <span class=\"prog\">CondMove-SIMD</span> l'if sense un salt?</p>"
+            },
+            {
+              "en": "<p><b>2. The time.</b> Why does <span class=\"prog\">CondMove-SIMD</span> take 0.76 cycles per operation, with the data in any order?</p>",
+              "es": "<p><b>2. El tiempo.</b> ¿Por qué tarda <span class=\"prog\">CondMove-SIMD</span> 0,76 ciclos por operación, con los datos en cualquier orden?</p>",
+              "ca": "<p><b>2. El temps.</b> Per què triga <span class=\"prog\">CondMove-SIMD</span> 0,76 cicles per operació, amb les dades en qualsevol ordre?</p>"
+            }
+          ],
+          "ideas": [
+            {
+              "en": "<b>A comparison gives a mask</b>, true or false in each lane, and <b>the masked store</b> writes only the true lanes. Both run in every iteration.",
+              "es": "<b>Una comparación da una máscara</b>, cierta o falsa en cada carril, y <b>el almacenamiento con máscara</b> escribe solo los carriles ciertos. Los dos se ejecutan en todas las iteraciones.",
+              "ca": "<b>Una comparació dona una màscara</b>, certa o falsa a cada carril, i <b>l'emmagatzematge amb màscara</b> escriu només els carrils certs. Tots dos s'executen a totes les iteracions."
+            },
+            {
+              "en": "<b>P1 limits</b>, with 3 VMEM instructions per iteration, and each one does 4 operations: 3 ÷ 4 = 0.75. <b>No branch depends on the data</b>, so there are no mispredictions to pay.",
+              "es": "<b>Limita P1</b>, con 3 instrucciones VMEM por iteración, y cada una hace 4 operaciones: 3 ÷ 4 = 0,75. <b>Ningún salto depende de los datos</b>, así que no hay predicciones erróneas que pagar.",
+              "ca": "<b>Limita P1</b>, amb 3 instruccions VMEM per iteració, i cadascuna fa 4 operacions: 3 ÷ 4 = 0,75. <b>Cap salt no depèn de les dades</b>, així que no hi ha prediccions errònies per pagar."
+            }
+          ]
+        },
+        "description": {
+          "en": "<p class=\"card-key\">Now you can remove the branch of an if with a mask.</p><p class=\"card-point\"><b>The mask</b> chooses the lanes; nothing has to be guessed.</p><p class=\"card-point\"><b>The time</b>: the method of Lesson 3, whatever the order of the data.</p>",
+          "es": "<p class=\"card-key\">Ahora sabes quitar el salto de un if con una máscara.</p><p class=\"card-point\"><b>La máscara</b> elige los carriles; no hay nada que adivinar.</p><p class=\"card-point\"><b>El tiempo</b>: el método de la Lección 3, sea cual sea el orden de los datos.</p>",
+          "ca": "<p class=\"card-key\">Ara saps treure el salt d'un if amb una màscara.</p><p class=\"card-point\"><b>La màscara</b> tria els carrils; no cal endevinar res.</p><p class=\"card-point\"><b>El temps</b>: el mètode de la Lliçó 3, sigui quin sigui l'ordre de les dades.</p>"
+        },
+        "actions": [
+          "reveal:compareVersions",
+          "autorun:off",
+          "revertProcessor",
+          "selectProcessor:L4-CPU",
+          "sidePanel:show",
+          "programView:perf",
+          "switchTo:simulationComponent",
+          "selectProgram:CondMove-SIMD",
+          "setN:1000",
+          "processorPanel:fold",
+          "hide:compareVersions"
+        ],
+        "next": [
+          "welcome"
+        ],
+        "nextLabels": [
+          {
+            "en": "Back to the contents",
+            "es": "Volver al contenido",
+            "ca": "Tornar al contingut"
+          }
+        ]
+      },
+      {
+        "id": "q-ifelse",
+        "type": "question",
+        "title": {
+          "en": "An if with an else",
+          "es": "Un if con else",
+          "ca": "Un if amb else"
+        },
+        "questionText": {
+          "en": "<p><span class=\"prog\">IF-else</span> adds each element of A to lo or to hi; A is in random order. Minimum: 2.5 cycles per operation; 473 mispredictions in 1,000; each one costs about 10 cycles.</p><p><span class=\"prog\">IF-simd</span>: 8 lanes, no branch of the if; its busiest resource, 5 instructions per iteration.</p><p><b>How many cycles per operation will each one take?</b></p>",
+          "es": "<p><span class=\"prog\">IF-else</span> suma cada elemento de A a lo o a hi; A está desordenado. Mínimo: 2,5 ciclos por operación; 473 predicciones erróneas de 1.000; cada una cuesta unos 10 ciclos.</p><p><span class=\"prog\">IF-simd</span>: 8 carriles, sin salto del if; su recurso más ocupado, 5 instrucciones por iteración.</p><p><b>¿Cuántos ciclos por operación tardará cada uno?</b></p>",
+          "ca": "<p><span class=\"prog\">IF-else</span> suma cada element de A a lo o a hi; A està desordenat. Mínim: 2,5 cicles per operació; 473 prediccions errònies de 1.000; cadascuna costa uns 10 cicles.</p><p><span class=\"prog\">IF-simd</span>: 8 carrils, sense salt de l'if; el seu recurs més ocupat, 5 instruccions per iteració.</p><p><b>Quants cicles per operació trigarà cadascun?</b></p>"
+        },
+        "answerMode": "numbers",
+        "answers": [],
+        "predictOnly": true,
+        "numericFields": [
+          {
+            "label": "<span class=\"prog\">IF-else</span>",
+            "value": 7.23,
+            "tolerance": 0.3,
+            "unit": {
+              "en": "cycles/alg oper",
+              "es": "ciclos/oper. alg.",
+              "ca": "cicles/oper. alg."
+            }
+          },
+          {
+            "label": "<span class=\"prog\">IF-simd</span>",
+            "value": 0.625,
+            "tolerance": 0.05,
+            "unit": {
+              "en": "cycles/alg oper",
+              "es": "ciclos/oper. alg.",
+              "ca": "cicles/oper. alg."
+            }
+          }
+        ],
+        "savedText": {
+          "en": "<p>Prediction saved. Next, the simulator will check it.</p>",
+          "es": "<p>Predicción guardada. A continuación, el simulador la comprobará.</p>",
+          "ca": "<p>Predicció desada. A continuació, el simulador la comprovarà.</p>"
+        },
+        "position": "right",
+        "wWidth": 560,
+        "actions": [
+          "autorun:off",
+          "revertProcessor",
+          "selectProcessor:L4-CPU",
+          "sidePanel:show",
+          "programView:perf",
+          "switchTo:simulationComponent",
+          "selectProgram:IF-else",
+          "setN:1000",
+          "processorPanel:fold",
+          "clearStoredResults",
+          "executionState:fold",
+          "hide:compareVersions"
+        ],
+        "lock": [
+          "N",
+          "Rep"
+        ],
+        "allow": [
+          "program"
+        ],
+        "next": [
+          "ifelse-check"
+        ]
+      },
+      {
+        "id": "ifelse-check",
+        "type": "step",
+        "title": {
+          "en": "The simulator checks it",
+          "es": "El simulador lo comprueba",
+          "ca": "El simulador ho comprova"
+        },
+        "guide": {
+          "again": {
+            "en": "See the animation again",
+            "es": "Ver otra vez la animación",
+            "ca": "Tornar a veure l'animació"
+          },
+          "stops": [
+            {
+              "targets": [
+                "#run-simulation-button"
+              ],
+              "press": [
+                "runSimulation"
+              ],
+              "text": {
+                "en": "<p>We simulate <span class=\"prog\">IF-else</span>.</p>",
+                "es": "<p>Simulamos <span class=\"prog\">IF-else</span>.</p>",
+                "ca": "<p>Simulem <span class=\"prog\">IF-else</span>.</p>"
+              }
+            },
+            {
+              "targets": [
+                "#cycles-per-alg-op-item"
+              ],
+              "text": {
+                "en": "<p><b><span class=\"prog\">IF-else</span>: {{cyclesPerAlgOp}}</b> cycles per operation. You said {{answer.q-ifelse.0}}.</p>",
+                "es": "<p><b><span class=\"prog\">IF-else</span>: {{cyclesPerAlgOp}}</b> ciclos por operación. Dijiste {{answer.q-ifelse.0}}.</p>",
+                "ca": "<p><b><span class=\"prog\">IF-else</span>: {{cyclesPerAlgOp}}</b> cicles per operació. Vas dir {{answer.q-ifelse.0}}.</p>"
+              }
+            },
+            {
+              "targets": [
+                "#run-simulation-button"
+              ],
+              "press": [
+                "runSimulation"
+              ],
+              "text": {
+                "en": "<p>We simulate <span class=\"prog\">IF-simd</span>.</p>",
+                "es": "<p>Simulamos <span class=\"prog\">IF-simd</span>.</p>",
+                "ca": "<p>Simulem <span class=\"prog\">IF-simd</span>.</p>"
+              },
+              "actions": [
+                "selectProgram:IF-simd",
+                "sidePanel:fit",
+                "clearStoredResults"
+              ]
+            },
+            {
+              "targets": [
+                "#cycles-per-alg-op-item"
+              ],
+              "text": {
+                "en": "<p><b><span class=\"prog\">IF-simd</span>: {{cyclesPerAlgOp}}</b> cycles per operation. You said {{answer.q-ifelse.1}}.</p>",
+                "es": "<p><b><span class=\"prog\">IF-simd</span>: {{cyclesPerAlgOp}}</b> ciclos por operación. Dijiste {{answer.q-ifelse.1}}.</p>",
+                "ca": "<p><b><span class=\"prog\">IF-simd</span>: {{cyclesPerAlgOp}}</b> cicles per operació. Vas dir {{answer.q-ifelse.1}}.</p>"
+              }
+            },
+            {
+              "targets": [
+                "#compare-versions-select"
+              ],
+              "press": [
+                "compareWith:IF-else"
+              ],
+              "text": {
+                "en": "<p>Does it compute the same? We compare its results with those of <span class=\"prog\">IF-else</span>.</p>",
+                "es": "<p>¿Calcula lo mismo? Comparamos sus resultados con los de <span class=\"prog\">IF-else</span>.</p>",
+                "ca": "<p>Calcula el mateix? Comparem els seus resultats amb els de <span class=\"prog\">IF-else</span>.</p>"
+              }
+            },
+            {
+              "targets": [
+                "#compare-versions-result"
+              ],
+              "text": {
+                "en": "<p><b>The same lo and hi</b>: integers, so the order of the additions does not change them.</p>",
+                "es": "<p><b>Los mismos lo y hi</b>: son enteros, así que el orden de las sumas no los cambia.</p>",
+                "ca": "<p><b>Els mateixos lo i hi</b>: són enters, així que l'ordre de les sumes no els canvia.</p>"
+              }
+            }
+          ],
+          "end": [
+            "selectProgram:IF-simd",
+            "sidePanel:fit",
+            "reveal:compareVersions",
+            "runSimulation",
+            "compareWith:IF-else"
+          ]
+        },
+        "description": {
+          "en": "<p>Your predictions: {{answerCheck.q-ifelse.0}} and {{answerCheck.q-ifelse.1}}.</p><p class=\"card-point\"><b><span class=\"prog\">IF-else</span></b>: 2.5 + 0.473 × 10 = 7.2 cycles per operation.</p><p class=\"card-point\"><b><span class=\"prog\">IF-simd</span></b>: 5 ÷ 8 = 0.625, 11 times less, without mispredictions.</p>",
+          "es": "<p>Tus predicciones: {{answerCheck.q-ifelse.0}} y {{answerCheck.q-ifelse.1}}.</p><p class=\"card-point\"><b><span class=\"prog\">IF-else</span></b>: 2,5 + 0,473 × 10 = 7,2 ciclos por operación.</p><p class=\"card-point\"><b><span class=\"prog\">IF-simd</span></b>: 5 ÷ 8 = 0,625, 11 veces menos, sin predicciones erróneas.</p>",
+          "ca": "<p>Les teves prediccions: {{answerCheck.q-ifelse.0}} i {{answerCheck.q-ifelse.1}}.</p><p class=\"card-point\"><b><span class=\"prog\">IF-else</span></b>: 2,5 + 0,473 × 10 = 7,2 cicles per operació.</p><p class=\"card-point\"><b><span class=\"prog\">IF-simd</span></b>: 5 ÷ 8 = 0,625, 11 vegades menys, sense prediccions errònies.</p>"
+        },
+        "anchor": "#right-panel",
+        "position": "inside-top-left",
+        "wWidth": 620,
+        "actions": [
+          "autorun:off",
+          "revertProcessor",
+          "selectProcessor:L4-CPU",
+          "sidePanel:show",
+          "programView:perf",
+          "switchTo:simulationComponent",
+          "selectProgram:IF-else",
+          "setN:1000",
+          "processorPanel:fold",
+          "clearStoredResults",
+          "executionState:fold",
+          "reveal:compareVersions"
+        ],
+        "lock": [
+          "program",
+          "N",
+          "Rep"
+        ],
+        "next": [
+          "summary"
+        ]
+      },
+      {
+        "id": "summary",
+        "type": "step",
+        "style": "takeaway",
+        "position": "center",
+        "wWidth": 680,
+        "title": {
+          "en": "What you can do now",
+          "es": "Lo que ya sabes hacer",
+          "ca": "El que ja saps fer"
+        },
+        "description": {
+          "en": "<p class=\"card-point\"><b>Write the trace of a branch</b> from the data, and predict it with a 2-bit counter.</p><p class=\"card-point\"><b>Estimate the time</b>: the minimum + mispredictions per operation × the cost of one.</p><p class=\"card-point\"><b>Remove the branch of an if</b> with a mask, and predict its time.</p><p>For <span class=\"prog\">IF-else</span> you said {{answerCheck.q-ifelse.0}} and {{answerCheck.q-ifelse.1}}; the simulator, 7.23 and 0.65.</p><p>Real processors use the history of the branches to predict them, but no predictor guesses data in random order.</p>",
+          "es": "<p class=\"card-point\"><b>Escribir la traza de un salto</b> a partir de los datos, y predecirla con un contador de 2 bits.</p><p class=\"card-point\"><b>Estimar el tiempo</b>: el mínimo + predicciones erróneas por operación × el coste de una.</p><p class=\"card-point\"><b>Quitar el salto de un if</b> con una máscara, y predecir su tiempo.</p><p>Para <span class=\"prog\">IF-else</span> dijiste {{answerCheck.q-ifelse.0}} y {{answerCheck.q-ifelse.1}}; el simulador, 7,23 y 0,65.</p><p>Los procesadores reales usan la historia de los saltos para predecirlos, pero ningún predictor adivina datos desordenados.</p>",
+          "ca": "<p class=\"card-point\"><b>Escriure la traça d'un salt</b> a partir de les dades, i predir-la amb un comptador de 2 bits.</p><p class=\"card-point\"><b>Estimar el temps</b>: el mínim + prediccions errònies per operació × el cost d'una.</p><p class=\"card-point\"><b>Treure el salt d'un if</b> amb una màscara, i predir-ne el temps.</p><p>Per a <span class=\"prog\">IF-else</span> vas dir {{answerCheck.q-ifelse.0}} i {{answerCheck.q-ifelse.1}}; el simulador, 7,23 i 0,65.</p><p>Els processadors reals fan servir la història dels salts per predir-los, però cap predictor no endevina dades desordenades.</p>"
+        },
+        "actions": [
+          "reveal:compareVersions",
+          "autorun:off",
+          "revertProcessor",
+          "selectProcessor:L4-CPU",
+          "sidePanel:show",
+          "programView:perf",
+          "switchTo:simulationComponent",
+          "selectProgram:CondMove-sorted",
+          "setN:1000",
+          "hide:compareVersions"
+        ],
+        "next": [],
+        "selfCheck": {
+          "prompt": {
+            "en": "<p>Before you read the conclusions of the lesson, <b>write your own</b>: the <b>3 most important ideas</b> that you think you have learned in the whole lesson, one sentence for each one.</p>",
+            "es": "<p>Antes de leer las conclusiones de la lección, <b>escribe las tuyas</b>: las <b>3 ideas más importantes</b> que crees haber aprendido en toda la lección, una frase para cada una.</p>",
+            "ca": "<p>Abans de llegir les conclusions de la lliçó, <b>escriu les teves</b>: les <b>3 idees més importants</b> que creus haver après en tota la lliçó, una frase per a cadascuna.</p>"
+          },
+          "ideas": [
+            {
+              "en": "<b>The processor predicts each branch so as not to wait</b>, and a 2-bit counter fails when the result changes: often with data in random order, almost never with data in order.",
+              "es": "<b>El procesador predice cada salto para no esperar</b>, y un contador de 2 bits falla cuando el resultado cambia: a menudo con los datos desordenados, casi nunca con los datos en orden.",
+              "ca": "<b>El processador prediu cada salt per no esperar</b>, i un comptador de 2 bits falla quan el resultat canvia: sovint amb les dades desordenades, gairebé mai amb les dades en ordre."
+            },
+            {
+              "en": "<b>Each misprediction costs the resolution plus the penalty</b>, about 11 cycles in <span class=\"prog\">CondMove-random</span>: the same instructions take 2.54 or 8.08 cycles per operation.",
+              "es": "<b>Cada predicción errónea cuesta la resolución más la penalización</b>, unos 11 ciclos en <span class=\"prog\">CondMove-random</span>: las mismas instrucciones tardan 2,54 u 8,08 ciclos por operación.",
+              "ca": "<b>Cada predicció errònia costa la resolució més la penalització</b>, uns 11 cicles a <span class=\"prog\">CondMove-random</span>: les mateixes instruccions triguen 2,54 o 8,08 cicles per operació."
+            },
+            {
+              "en": "<b>A mask removes the branch of an if</b>: SIMD comparisons and masked stores, without mispredictions. <span class=\"prog\">CondMove-SIMD</span>: 0.76 cycles per operation, with the data in any order.",
+              "es": "<b>Una máscara quita el salto de un if</b>: comparaciones SIMD y almacenamientos con máscara, sin predicciones erróneas. <span class=\"prog\">CondMove-SIMD</span>: 0,76 ciclos por operación, con los datos en cualquier orden.",
+              "ca": "<b>Una màscara treu el salt d'un if</b>: comparacions SIMD i emmagatzematges amb màscara, sense prediccions errònies. <span class=\"prog\">CondMove-SIMD</span>: 0,76 cicles per operació, amb les dades en qualsevol ordre."
+            }
+          ]
+        }
+      }
+    ]
+  }
+}
