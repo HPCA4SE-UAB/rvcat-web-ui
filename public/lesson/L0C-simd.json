@@ -1879,6 +1879,7 @@
   },
   "hidden": [
     "execution",
+    "executionBranches",
     "compareVersions",
     "branchPrediction",
     "timeline",
@@ -2238,6 +2239,39 @@
                 "en": "<p><b><span class=\"prog\">SCALE-SIMD</span>: {{cyclesPerAlgOp}}</b> cycles per operation; <span class=\"prog\">SCALE</span>, 2.01. You said {{answer.q-scale-simd.1}}.</p>",
                 "es": "<p><b><span class=\"prog\">SCALE-SIMD</span>: {{cyclesPerAlgOp}}</b> ciclos por operación; <span class=\"prog\">SCALE</span>, 2,01. Dijiste {{answer.q-scale-simd.1}}.</p>",
                 "ca": "<p><b><span class=\"prog\">SCALE-SIMD</span>: {{cyclesPerAlgOp}}</b> cicles per operació; <span class=\"prog\">SCALE</span>, 2,01. Vas dir {{answer.q-scale-simd.1}}.</p>"
+              }
+            },
+            {
+              "targets": [
+                "#execution-state-toggle"
+              ],
+              "actions": [
+                "executionState:open"
+              ],
+              "text": {
+                "en": "<p>New: the <b>functional execution</b>. RVCAT runs the instructions with real values, the data of the program.</p>",
+                "es": "<p>Nuevo: la <b>ejecución funcional</b>. RVCAT ejecuta las instrucciones con valores reales, los datos del programa.</p>",
+                "ca": "<p>Nou: l'<b>execució funcional</b>. RVCAT executa les instruccions amb valors reals, les dades del programa.</p>"
+              }
+            },
+            {
+              "targets": [
+                "#execution-registers"
+              ],
+              "text": {
+                "en": "<p>The registers at the end of the loop. <b>x</b> and <b>y</b> are SIMD registers: 4 values, one in each lane.</p>",
+                "es": "<p>Los registros al final del bucle. <b>x</b> e <b>y</b> son registros SIMD: 4 valores, uno en cada carril.</p>",
+                "ca": "<p>Els registres al final del bucle. <b>x</b> i <b>y</b> són registres SIMD: 4 valors, un a cada carril.</p>"
+              }
+            },
+            {
+              "targets": [
+                "#execution-arrays"
+              ],
+              "text": {
+                "en": "<p>The first elements of the arrays in memory. <b>Y</b> holds the results: Y[0] = a × X[0] = 3 × 0.853063.</p>",
+                "es": "<p>Los primeros elementos de los arrays en memoria. <b>Y</b> guarda los resultados: Y[0] = a × X[0] = 3 × 0,853063.</p>",
+                "ca": "<p>Els primers elements dels arrays a memòria. <b>Y</b> guarda els resultats: Y[0] = a × X[0] = 3 × 0,853063.</p>"
               }
             },
             {

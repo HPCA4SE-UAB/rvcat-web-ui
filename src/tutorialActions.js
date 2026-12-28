@@ -35,6 +35,7 @@ export const TUTORIAL_ACTIONS = [
   ['clearStoredResults',       'remove the results of the last simulation and all the stored results (table of the Simulation panel)'],
   ['cacheTrace:step=N',        'Cache panel: step=N (the cache after N accesses; end: all of them), grid=on|off, hex=on|off, mode=global|trace (the totals, or step by step), play=N|off (the accesses one after another, N per second)'],
   ['processorPanel:fold|unfold', 'fold the Processor panel to one line (more room for the program) or show its diagram'],
+  ['executionState:open|fold', 'Simulation panel, functional execution: unfold its registers, branches and arrays, or fold it to one line (after a simulation)'],
   ['compareWith:NAME',         'Simulation panel, functional execution: compare the results with those of the program NAME (after a simulation; reveal:execution,compareVersions first)'],
 ]
 
@@ -246,8 +247,16 @@ export function createActionRunner(ctx) {
       const fold = a.arg === 'fold'
       if (simState.processorFolded !== fold) { simState.processorFolded = fold; await sleep(200) }
     },
+    async executionState(a) {
+      // the functional execution of the Simulation panel, unfolded or folded (its button, as the student does)
+      const toggle = await waitUntil(() => $('#execution-state-toggle'), 8000)
+      if (!toggle) return
+      const open = !!$('#execution-state .exec-body')
+      if (open !== (a.arg !== 'fold')) { $('#execution-state-toggle').click(); await sleep(200) }
+    },
     async compareWith(a) {
       // the list "Are the results the same as those of…?" of the functional execution: chooses NAME
+      await handlers.executionState({ arg: 'open' })
       const pick = () => $('#compare-versions-select')?.querySelector(`option[value="${CSS.escape(a.arg)}"]`)
       if (!await waitUntil(pick, 8000)) return
       const select = $('#compare-versions-select')

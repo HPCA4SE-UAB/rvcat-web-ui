@@ -44,8 +44,9 @@ Objective: the student can predict the time of a SIMD loop with the method of L0
 ### 1.2 The same method, divided by 4 (`q-scale-simd`, `scale-check`, `q-why4`)
 - **Before**: the method of L0B. Wrong idea: SIMD instructions are slower, or the count per iteration changes.
 - **To learn**: the limit per iteration does not change (P1, 2), and each iteration does 4 operations: 0.5.
-- **How**: computes the busiest resource and the time per operation; an animation simulates (0.51) and compares
-  the results with SCALE (the same 1,000 elements); a why-question with typical errors (lower latency, more ports, 16 times).
+- **How**: computes the busiest resource and the time per operation; an animation simulates (0.51), introduces the
+  functional execution (new in this lesson: its button, the registers, with x and y of 4 lanes, and the arrays, with
+  Y[0] = 3 × X[0]; its branches stay hidden, part `executionBranches`) and compares the results with SCALE (the same 1,000 elements); a why-question with typical errors (lower latency, more ports, 16 times).
 - **Awareness**: the student's number next to 0.51; the comparison "the same results".
 
 ## Part 2. A sum of many elements: four at a time? (12–15 min; `q-base-can` – `recap-2`)

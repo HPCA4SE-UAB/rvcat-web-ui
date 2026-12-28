@@ -712,6 +712,7 @@
   .lesson-hide-simResults #simulation-results-info,
   .lesson-hide-execution #execution-state,
   .lesson-hide-compareVersions #compare-versions,
+  .lesson-hide-executionBranches #execution-branches,
   .lesson-hide-branchPrediction .prediction-part,
   .lesson-hide-branchPrediction .stat-branch,
   .lesson-hide-branchPrediction #branch-analysis,

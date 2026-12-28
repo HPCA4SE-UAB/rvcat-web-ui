@@ -99,6 +99,7 @@ parentheses (`{{resource.P1+P3}}` for names with `+`).
 | `processor` | Processor panel |
 | `simResults` | results of the Simulation panel (cycles, IPC, mispredicted branches...), not the functional execution |
 | `execution` | functional execution of the Simulation panel (registers, traces of the branches, arrays) |
+| `executionBranches` | the branches of the functional execution (their traces of outcomes): hide it when the lesson is not about branches (example: `L0C-simd`) |
 | `compareVersions` | the question "Are the results the same as those of…" of the functional execution: hide it when the lesson does not compare versions of a program |
 | `branchPrediction` | predictions of the branches: orange marks, 2-bit counter, sentence of the tooltip, mispredictions of the Simulation and Static Analysis panels |
 | `processorRevert` | the button that discards the processor changes |
@@ -141,6 +142,7 @@ parentheses (`{{resource.P1+P3}}` for names with `+`).
 | `cacheTrace:KEY=VALUE` | `step=N|end`, `grid=on|off`, `hex=on|off`, `mode=global|trace`, `play=N|off` (N accesses per second) |
 | `reveal:P1,P2`, `hide:P1,P2` | parts of §4 |
 | `sidePanel:hide|show`, `processorPanel:fold|unfold` | layout |
+| `executionState:open|fold` | the functional execution of the Simulation panel unfolded (registers, branches, arrays) or folded to one line, after a simulation; the student may have folded it (the choice is kept) |
 | `compareWith:NAME` | the functional execution compares the results with those of the program NAME ("Are the results the same as those of…?"); after a simulation, with `reveal:execution,compareVersions` in the actions of the card (a stop of a guide cannot point at a part still hidden). Example: `scale-check` of `L0C-simd` |
 | `programView:type|perf` | columns of the Program panel (operation types / latencies and ports) |
 | `sourceCode:open|close` | the C source above the instructions |
