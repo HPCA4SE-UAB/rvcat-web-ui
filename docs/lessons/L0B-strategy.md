@@ -101,7 +101,7 @@ instructions in one port take about N cycles, the base of counting. Parts 4 and 
   operation).
 - **Awareness**: a new case; the result is the one measured in 1.1.
 
-## Part 4. A method: static analysis (8–10 min)
+## Part 3. A method: static analysis (10–12 min)
 
 Objective: the student can apply the five steps of the method, and say whether a given improvement will
 make a loop faster.
@@ -127,6 +127,48 @@ make a loop faster.
   an animation changes the latency and simulates Base, that improves, and V3, that does not.
 - **Awareness**: closes the part: their four numbers, in green or red, next to the reasons. Base and V2
   go from 4 to 2; V1 and V3 stay at 2: all four end up limited by the ports.
+
+## Part 4 (2026-12-28). Shared ports: when counting is not enough (12–15 min)
+
+Objective: the student can compute the bound of a group of ports, and can explain with the timeline why a
+loop takes more than its minimum. PREFIX was moved here from part 3, and part 3 (`method`, `bounds`,
+`q-fast`, `fast-check`, `recap-4`) ends with three questions (the method, the two bounds, improve what limits).
+
+PREFIX goes through X and Y with two pointers p and q (9 instructions: load, FLOAT add, FLOAT mul, store,
+p+1, q+1, i+1, compare, branch). On L2-CPU: chain of s 2; P1 2; P3 2; dispatch 9/4 = 2.25; group
+P0+P2+P3 7/3 = **2.33** (the bound); simulated 3.01 (the conflict of the multiplication with the next
+addition of the chain, every iteration). On L2-FLOAT: group P0+P2+P3+P4 7/4 = 1.75, dispatch 2.25,
+simulated 2.26.
+
+### 4.1 The count you know (`q-prefix`)
+- **Before**: the method (part 3). Wrong idea: only the single ports and dispatch count.
+- **To learn**: nothing new; it sets up the surprise.
+- **How**: four numbers: chain 2, P1 2, P3 2, dispatch 2.25.
+- **Awareness**: the next card shows that the minimum is not 2.25.
+
+### 4.2 A group of ports (`q-group`)
+- **Before**: 4.1; the panel has rows of groups (`bounds`, named only).
+- **To learn**: the instructions that can only use a group of ports ÷ its ports; it can limit although no
+  port alone does.
+- **How**: an animation shows their numbers in the panel and the row P0+P2+P3 with max (2.33); the
+  student says what the row counts (typical errors: only INT, 4/3; all 9, 9/3; without the branch, 6/3).
+- **Awareness**: 7/3 = 2.33 is the minimum of the panel.
+
+### 4.3 The conflict lengthens the chain (`q-prefix-why`, `prefix-min`)
+- **Before**: `*` waits for a port (part 1).
+- **To learn**: a port conflict can delay an instruction of the longest chain, and the critical path goes
+  through that wait: 3 cycles, more than the bound.
+- **How**: simulates (3.01); in the timeline, the `*` of [1,5] in cycle 8: P3 taken by [0,6] y = k * s,
+  older (distractor: the group P0+P2+P3 is full).
+- **Awareness**: the details panel names [0,6].
+
+### 4.4 Close: another port for floats (`q-prefix-float`, `prefix-float-check`, `recap-prefix`)
+- **Before**: 4.2 and 4.3.
+- **To learn**: nothing new: both ideas together.
+- **How**: predicts PREFIX on L2-FLOAT (2.25: the group with P4 is 1.75, dispatch limits, and the
+  conflict disappears); the next card simulates it (2.26). `recap-prefix`: three questions (groups of
+  ports, port conflicts, more than the minimum).
+- **Awareness**: their number next to 2.26 and to the 3.01 of L2-CPU.
 
 ## Part 5. Your turn: which processor would you buy? (10 min)
 
