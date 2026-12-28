@@ -1827,9 +1827,9 @@
           "ca": "Lliçó 4. I si el camí depèn de les dades?"
         },
         "description": {
-          "en": "<p>In Lessons 1 to 3 every iteration ran the same instructions. With an <b>if</b>, the path depends on the data, and the processor must guess it before it knows it. In this lesson you find out what a wrong guess costs, and how to avoid it.</p><p>Do the <b>four parts</b> in order: at the end of each one you come back here.</p>",
-          "es": "<p>En las lecciones 1 a 3 cada iteración ejecutaba las mismas instrucciones. Con un <b>if</b>, el camino depende de los datos, y el procesador tiene que adivinarlo antes de saberlo. En esta lección descubres cuánto cuesta equivocarse, y cómo evitarlo.</p><p>Haz las <b>cuatro partes</b> en orden: al final de cada una vuelves aquí.</p>",
-          "ca": "<p>A les lliçons 1 a 3 cada iteració executava les mateixes instruccions. Amb un <b>if</b>, el camí depèn de les dades, i el processador l'ha d'endevinar abans de saber-lo. En aquesta lliçó descobreixes quant costa equivocar-se, i com evitar-ho.</p><p>Fes les <b>quatre parts</b> en ordre: al final de cadascuna tornes aquí.</p>"
+          "en": "<p>In Lessons 1 to 3 every iteration ran the same instructions. With an <b>if</b>, the path depends on the data, and the processor must guess the path of the execution before it knows the result of the if. In this lesson you find out what a wrong guess costs, and how to avoid it.</p><p>Do the <b>four parts</b> in order: at the end of each one you come back here.</p>",
+          "es": "<p>En las lecciones 1 a 3 cada iteración ejecutaba las mismas instrucciones. Con un <b>if</b>, el camino depende de los datos, y el procesador tiene que adivinar el camino de la ejecución antes de conocer el resultado del if. En esta lección descubres cuánto cuesta equivocarse, y cómo evitarlo.</p><p>Haz las <b>cuatro partes</b> en orden: al final de cada una vuelves aquí.</p>",
+          "ca": "<p>A les lliçons 1 a 3 cada iteració executava les mateixes instruccions. Amb un <b>if</b>, el camí depèn de les dades, i el processador ha d'endevinar el camí de l'execució abans de conèixer el resultat de l'if. En aquesta lliçó descobreixes quant costa equivocar-se, i com evitar-ho.</p><p>Fes les <b>quatre parts</b> en ordre: al final de cadascuna tornes aquí.</p>"
         }
       },
       {
@@ -1855,9 +1855,9 @@
                 "#program-source .ps-line:nth-child(4), #program-source .ps-line:nth-child(5)"
               ],
               "text": {
-                "en": "<p><span class=\"prog\">CondMove-sorted</span> copies to C the elements of A smaller than B[i]. Here every B[i] is 0.5.</p>",
-                "es": "<p><span class=\"prog\">CondMove-sorted</span> copia en C los elementos de A menores que B[i]. Aquí todos los B[i] valen 0,5.</p>",
-                "ca": "<p><span class=\"prog\">CondMove-sorted</span> copia a C els elements de A més petits que B[i]. Aquí tots els B[i] valen 0,5.</p>"
+                "en": "<p><span class=\"prog\">CondMove-sorted</span> copies to C the elements of A smaller than B[i].</p>",
+                "es": "<p><span class=\"prog\">CondMove-sorted</span> copia en C los elementos de A menores que B[i].</p>",
+                "ca": "<p><span class=\"prog\">CondMove-sorted</span> copia a C els elements de A més petits que B[i].</p>"
               }
             },
             {
@@ -1871,8 +1871,8 @@
               ],
               "text": {
                 "en": "<p>The processor sees the <b>if</b> like this: it loads a and b, compares them, and <b>instruction 4</b> decides the path. If a ≥ b, it goes to Next, over the store.</p>",
-                "es": "<p>El procesador ve el <b>if</b> así: carga a y b, los compara, y la <b>instrucción 4</b> decide el camino. Si a ≥ b, va a Next, por encima del almacenamiento.</p>",
-                "ca": "<p>El processador veu l'<b>if</b> així: carrega a i b, els compara, i la <b>instrucció 4</b> decideix el camí. Si a ≥ b, va a Next, per sobre de l'emmagatzematge.</p>"
+                "es": "<p>El procesador ve el <b>if</b> así: carga (load) a y b, los compara, y la <b>instrucción 4</b> decide el camino. Si a ≥ b, va a Next, por encima del almacenamiento (store).</p>",
+                "ca": "<p>El processador veu l'<b>if</b> així: carrega (load) a i b, els compara, i la <b>instrucció 4</b> decideix el camí. Si a ≥ b, va a Next, per sobre de l'emmagatzematge (store).</p>"
               }
             },
             {
@@ -1897,17 +1897,17 @@
               ],
               "next": true,
               "text": {
-                "en": "<p>Two <b>conditional branches</b>. A branch that goes to its label is <b>taken</b>: <b>T</b>. One that goes on with the next instruction is <b>not taken</b>: <b>N</b>.</p>",
-                "es": "<p>Dos <b>saltos condicionales</b>. Un salto que va a su etiqueta es <b>tomado</b>: <b>T</b>. Uno que sigue en la instrucción siguiente es <b>no tomado</b>: <b>N</b>.</p>",
-                "ca": "<p>Dos <b>salts condicionals</b>. Un salt que va a la seva etiqueta és <b>pres</b>: <b>T</b>. Un que continua a la instrucció següent és <b>no pres</b>: <b>N</b>.</p>"
+                "en": "<p>Two <b>conditional branches</b>. A branch that goes to its label is <b>taken</b>: <b>T</b>. If it does not jump, it goes on with the next instruction: <b>not taken</b>, <b>N</b>.</p>",
+                "es": "<p>Dos <b>saltos condicionales</b>. Un salto que va a su etiqueta es <b>tomado</b>: <b>T</b>. Si no salta, continúa en la instrucción siguiente: <b>no tomado</b>, <b>N</b>.</p>",
+                "ca": "<p>Dos <b>salts condicionals</b>. Un salt que va a la seva etiqueta és <b>pres</b>: <b>T</b>. Si no salta, continua a la instrucció següent: <b>no pres</b>, <b>N</b>.</p>"
               }
             }
           ]
         },
         "description": {
-          "en": "<p>Instruction 4 jumps over the store when a ≥ b; instruction 8 closes the loop. Taken: T; not taken: N.</p>",
-          "es": "<p>La instrucción 4 salta por encima del almacenamiento cuando a ≥ b; la instrucción 8 cierra el bucle. Tomado: T; no tomado: N.</p>",
-          "ca": "<p>La instrucció 4 salta per sobre de l'emmagatzematge quan a ≥ b; la instrucció 8 tanca el bucle. Pres: T; no pres: N.</p>"
+          "en": "<p>Two conditional branches: instruction 4 (the if) and instruction 8 (the for). Taken: T; not taken: N.</p>",
+          "es": "<p>Dos saltos condicionales: la instrucción 4 (el if) y la 8 (el for). Tomado: T; no tomado: N.</p>",
+          "ca": "<p>Dos salts condicionals: la instrucció 4 (l'if) i la 8 (el for). Pres: T; no pres: N.</p>"
         },
         "position": "right",
         "wWidth": 520,
@@ -1943,9 +1943,9 @@
           "ca": "De les dades a la traça"
         },
         "questionText": {
-          "en": "<p>The <b>trace</b> of a branch: its results, in order. With N = 16, A has these values, in order:</p><p style=\"text-align:center;font-family:monospace;font-size:1.05em\"><b>0.20 0.21 0.23 0.27 0.33 0.33 0.37 0.40 0.46 0.49 0.54 0.56 0.68 0.72 0.84 0.86</b></p><p><b>What is the trace of instruction 4?</b></p>",
-          "es": "<p>La <b>traza</b> de un salto: sus resultados, en orden. Con N = 16, A tiene estos valores, en orden:</p><p style=\"text-align:center;font-family:monospace;font-size:1.05em\"><b>0,20 0,21 0,23 0,27 0,33 0,33 0,37 0,40 0,46 0,49 0,54 0,56 0,68 0,72 0,84 0,86</b></p><p><b>¿Cuál es la traza de la instrucción 4?</b></p>",
-          "ca": "<p>La <b>traça</b> d'un salt: els seus resultats, en ordre. Amb N = 16, A té aquests valors, en ordre:</p><p style=\"text-align:center;font-family:monospace;font-size:1.05em\"><b>0,20 0,21 0,23 0,27 0,33 0,33 0,37 0,40 0,46 0,49 0,54 0,56 0,68 0,72 0,84 0,86</b></p><p><b>Quina és la traça de la instrucció 4?</b></p>"
+          "en": "<p>The <b>trace</b> of a branch: its results, in order. With N = 16, every B[i] is 0.5, and A has these values, in order:</p><p style=\"text-align:center;font-family:monospace;font-size:1.05em\"><b>0.20 0.21 0.23 0.27 0.33 0.33 0.37 0.40 0.46 0.49 0.54 0.56 0.68 0.72 0.84 0.86</b></p><p><b>What is the trace of instruction 4?</b></p>",
+          "es": "<p>La <b>traza</b> de un salto: sus resultados, en orden. Con N = 16, todos los B[i] valen 0,5, y A tiene estos valores, en orden:</p><p style=\"text-align:center;font-family:monospace;font-size:1.05em\"><b>0,20 0,21 0,23 0,27 0,33 0,33 0,37 0,40 0,46 0,49 0,54 0,56 0,68 0,72 0,84 0,86</b></p><p><b>¿Cuál es la traza de la instrucción 4?</b></p>",
+          "ca": "<p>La <b>traça</b> d'un salt: els seus resultats, en ordre. Amb N = 16, tots els B[i] valen 0,5, i A té aquests valors, en ordre:</p><p style=\"text-align:center;font-family:monospace;font-size:1.05em\"><b>0,20 0,21 0,23 0,27 0,33 0,33 0,37 0,40 0,46 0,49 0,54 0,56 0,68 0,72 0,84 0,86</b></p><p><b>Quina és la traça de la instrucció 4?</b></p>"
         },
         "answerMode": "single",
         "answers": [
@@ -1953,9 +1953,9 @@
             "text": "<span class=\"branch-trace\"><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b></span>",
             "isCorrect": true,
             "explanation": {
-              "en": "Yes: the 10 values smaller than 0.5 do not take the branch, and are copied; the other 6 jump over the store.",
-              "es": "Sí: los 10 valores menores que 0,5 no toman el salto, y se copian; los otros 6 saltan por encima del almacenamiento.",
-              "ca": "Sí: els 10 valors més petits que 0,5 no prenen el salt, i es copien; els altres 6 salten per sobre de l'emmagatzematge."
+              "en": "Yes: the 10 values smaller than 0.5 do not take the branch (N), and are copied; the other 6 jump (T) over the store.",
+              "es": "Sí: los 10 valores menores que 0,5 no toman el salto (N), y se copian; los otros 6 saltan (T) por encima del almacenamiento (store).",
+              "ca": "Sí: els 10 valors més petits que 0,5 no prenen el salt (N), i es copien; els altres 6 salten (T) per sobre de l'emmagatzematge (store)."
             }
           },
           {
@@ -2054,9 +2054,9 @@
                 "executionState:open"
               ],
               "text": {
-                "en": "<p>The functional execution: A, with its 16 values in order. They decide the path.</p>",
-                "es": "<p>La ejecución funcional: A, con sus 16 valores en orden. Ellos deciden el camino.</p>",
-                "ca": "<p>L'execució funcional: A, amb els seus 16 valors en ordre. Ells decideixen el camí.</p>"
+                "en": "<p>The functional execution: A, with its 16 values in order, and B, all 0.5: these values decide the path.</p>",
+                "es": "<p>La ejecución funcional: A, con sus 16 valores en orden, y B, todo 0,5: estos valores deciden el camino.</p>",
+                "ca": "<p>L'execució funcional: A, amb els seus 16 valors en ordre, i B, tot 0,5: aquests valors decideixen el camí.</p>"
               }
             },
             {
@@ -2064,9 +2064,9 @@
                 "[data-branch=\"4\"]"
               ],
               "text": {
-                "en": "<p>New: the <b>trace</b> of instruction 4, one box for each execution. A dark box is taken; a light one, not taken. 10 N, then 6 T.</p>",
-                "es": "<p>Nuevo: la <b>traza</b> de la instrucción 4, una casilla por ejecución. Una casilla oscura es tomado; una clara, no tomado. 10 N, y después 6 T.</p>",
-                "ca": "<p>Nou: la <b>traça</b> de la instrucció 4, una casella per execució. Una casella fosca és pres; una de clara, no pres. 10 N, i després 6 T.</p>"
+                "en": "<p>New: the <b>trace</b> of instruction 4, one box for each execution. A dark box is taken; a light one, not taken.</p>",
+                "es": "<p>Nuevo: la <b>traza</b> de la instrucción 4, una casilla por ejecución. Una casilla oscura es tomado; una clara, no tomado.</p>",
+                "ca": "<p>Nou: la <b>traça</b> de la instrucció 4, una casella per execució. Una casella fosca és pres; una de clara, no pres.</p>"
               }
             },
             {
@@ -2075,9 +2075,9 @@
               ],
               "next": true,
               "text": {
-                "en": "<p>And that of instruction 8: always taken, except in the last iteration.</p>",
-                "es": "<p>Y la de la instrucción 8: siempre tomado, excepto en la última iteración.</p>",
-                "ca": "<p>I la de la instrucció 8: sempre pres, excepte a l'última iteració.</p>"
+                "en": "<p>And that of instruction 8: always taken, except when it leaves the loop, in execution 16.</p>",
+                "es": "<p>Y la de la instrucción 8: siempre tomado, excepto al salir del bucle, en la ejecución 16.</p>",
+                "ca": "<p>I la de la instrucció 8: sempre pres, excepte en sortir del bucle, a l'execució 16.</p>"
               }
             }
           ],
@@ -2087,9 +2087,9 @@
           ]
         },
         "description": {
-          "en": "<p>Instruction 4: <span class=\"branch-trace\"><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b></span>. Instruction 8: <span class=\"branch-trace\"><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><i>N</i></span>.</p>",
-          "es": "<p>Instrucción 4: <span class=\"branch-trace\"><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b></span>. Instrucción 8: <span class=\"branch-trace\"><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><i>N</i></span>.</p>",
-          "ca": "<p>Instrucció 4: <span class=\"branch-trace\"><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b></span>. Instrucció 8: <span class=\"branch-trace\"><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><i>N</i></span>.</p>"
+          "en": "<p>Instruction 4: <span class=\"branch-trace\"><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b></span>. Instruction 8: <span class=\"branch-trace\"><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><i>N</i></span>.</p><p>The trace comes from the data: the branch of the if follows the values of A; that of the loop, i.</p>",
+          "es": "<p>Instrucción 4: <span class=\"branch-trace\"><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b></span>. Instrucción 8: <span class=\"branch-trace\"><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><i>N</i></span>.</p><p>La traza sale de los datos: el salto del if sigue a los valores de A; el del bucle, a i.</p>",
+          "ca": "<p>Instrucció 4: <span class=\"branch-trace\"><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b></span>. Instrucció 8: <span class=\"branch-trace\"><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><i>N</i></span>.</p><p>La traça surt de les dades: el salt de l'if segueix els valors de A; el del bucle, i.</p>"
         },
         "anchor": "#right-panel",
         "position": "inside-top-left",
@@ -2127,17 +2127,17 @@
           "ca": "Les mateixes dades, desordenades"
         },
         "questionText": {
-          "en": "<p><span class=\"prog\">CondMove-random</span> has the same 16 values, in random order:</p><p style=\"text-align:center;font-family:monospace;font-size:1.05em\"><b>0.46 0.56 0.27 0.54 0.49 0.68 0.84 0.33 0.86 0.40 0.21 0.23 0.37 0.33 0.72 0.20</b></p><p><b>What changes in the trace of instruction 4?</b></p>",
-          "es": "<p><span class=\"prog\">CondMove-random</span> tiene los mismos 16 valores, en orden aleatorio:</p><p style=\"text-align:center;font-family:monospace;font-size:1.05em\"><b>0,46 0,56 0,27 0,54 0,49 0,68 0,84 0,33 0,86 0,40 0,21 0,23 0,37 0,33 0,72 0,20</b></p><p><b>¿Qué cambia en la traza de la instrucción 4?</b></p>",
-          "ca": "<p><span class=\"prog\">CondMove-random</span> té els mateixos 16 valors, en ordre aleatori:</p><p style=\"text-align:center;font-family:monospace;font-size:1.05em\"><b>0,46 0,56 0,27 0,54 0,49 0,68 0,84 0,33 0,86 0,40 0,21 0,23 0,37 0,33 0,72 0,20</b></p><p><b>Què canvia a la traça de la instrucció 4?</b></p>"
+          "en": "<p><span class=\"prog\">CondMove-random</span>: the same 16 values of A, in random order; B is still 0.5:</p><p style=\"text-align:center;font-family:monospace;font-size:1.05em\"><b>0.46 0.56 0.27 0.54 0.49 0.68 0.84 0.33 0.86 0.40 0.21 0.23 0.37 0.33 0.72 0.20</b></p><p><b>What changes in the trace of instruction 4?</b></p>",
+          "es": "<p><span class=\"prog\">CondMove-random</span>: los mismos 16 valores de A, en orden aleatorio; B sigue siendo 0,5:</p><p style=\"text-align:center;font-family:monospace;font-size:1.05em\"><b>0,46 0,56 0,27 0,54 0,49 0,68 0,84 0,33 0,86 0,40 0,21 0,23 0,37 0,33 0,72 0,20</b></p><p><b>¿Qué cambia en la traza de la instrucción 4?</b></p>",
+          "ca": "<p><span class=\"prog\">CondMove-random</span>: els mateixos 16 valors de A, en ordre aleatori; B continua sent 0,5:</p><p style=\"text-align:center;font-family:monospace;font-size:1.05em\"><b>0,46 0,56 0,27 0,54 0,49 0,68 0,84 0,33 0,86 0,40 0,21 0,23 0,37 0,33 0,72 0,20</b></p><p><b>Què canvia a la traça de la instrucció 4?</b></p>"
         },
         "answerMode": "single",
         "answers": [
           {
             "text": {
-              "en": "The same 6 T and 10 N, mixed",
-              "es": "Las mismas 6 T y 10 N, mezcladas",
-              "ca": "Les mateixes 6 T i 10 N, barrejades"
+              "en": "The same 10 N and 6 T, mixed",
+              "es": "Las mismas 10 N y 6 T, mezcladas",
+              "ca": "Les mateixes 10 N i 6 T, barrejades"
             },
             "isCorrect": true,
             "explanation": {
@@ -2154,9 +2154,9 @@
             },
             "isCorrect": false,
             "explanation": {
-              "en": "The trace is in the order of the executions. Is the first value still smaller than 0.5?",
-              "es": "La traza va en el orden de las ejecuciones. ¿Sigue siendo el primer valor menor que 0,5?",
-              "ca": "La traça va en l'ordre de les execucions. El primer valor encara és més petit que 0,5?"
+              "en": "The trace is in the order of the executions. What does the second value, 0.56, give now?",
+              "es": "La traza va en el orden de las ejecuciones. ¿Qué da ahora el segundo valor, 0,56?",
+              "ca": "La traça va en l'ordre de les execucions. Què dona ara el segon valor, 0,56?"
             }
           },
           {
@@ -2167,9 +2167,9 @@
             },
             "isCorrect": false,
             "explanation": {
-              "en": "How many of the 16 values are smaller than 0.5? Does the order change that?",
-              "es": "¿Cuántos de los 16 valores son menores que 0,5? ¿Cambia eso el orden?",
-              "ca": "Quants dels 16 valors són més petits que 0,5? Canvia això l'ordre?"
+              "en": "How many of the 16 values are smaller than 0.5? Does that number depend on the order?",
+              "es": "¿Cuántos de los 16 valores son menores que 0,5? ¿Depende ese número del orden?",
+              "ca": "Quants dels 16 valors són més petits que 0,5? Depèn aquest nombre de l'ordre?"
             }
           }
         ],
@@ -2241,19 +2241,19 @@
                 "[data-branch=\"4\"]"
               ],
               "text": {
-                "en": "<p>The trace of <span class=\"prog\">CondMove-random</span>: <span class=\"branch-trace\"><i>N</i><b>T</b><i>N</i><b>T</b><i>N</i><b>T</b><b>T</b><i>N</i><b>T</b><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><b>T</b><i>N</i></span>, as you said.</p>",
-                "es": "<p>La traza de <span class=\"prog\">CondMove-random</span>: <span class=\"branch-trace\"><i>N</i><b>T</b><i>N</i><b>T</b><i>N</i><b>T</b><b>T</b><i>N</i><b>T</b><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><b>T</b><i>N</i></span>, como dijiste.</p>",
-                "ca": "<p>La traça de <span class=\"prog\">CondMove-random</span>: <span class=\"branch-trace\"><i>N</i><b>T</b><i>N</i><b>T</b><i>N</i><b>T</b><b>T</b><i>N</i><b>T</b><i>N</i><i>N</i><i>N</i><i>N</i><i>N</i><b>T</b><i>N</i></span>, com vas dir.</p>"
+                "en": "<p>The trace of <span class=\"prog\">CondMove-random</span>: the same 10 N and 6 T, mixed.</p>",
+                "es": "<p>La traza de <span class=\"prog\">CondMove-random</span>: las mismas 10 N y 6 T, mezcladas.</p>",
+                "ca": "<p>La traça de <span class=\"prog\">CondMove-random</span>: les mateixes 10 N i 6 T, barrejades.</p>"
               }
             },
             {
               "targets": [
-                "tr[data-instr=\"1\"], tr[data-instr=\"3\"], tr[data-instr=\"4\"]"
+                "tr[data-instr=\"1\"], tr[data-instr=\"2\"], tr[data-instr=\"3\"], tr[data-instr=\"4\"]"
               ],
               "text": {
-                "en": "<p>Instruction 4 needs t, and t needs a: a load (load) of 4 cycles. Until then, which instruction comes after the branch? The processor does not wait: it <b>predicts</b> the result, and goes on.</p>",
-                "es": "<p>La instrucción 4 necesita t, y t necesita a: una carga (load) de 4 ciclos. Hasta entonces, ¿qué instrucción va después del salto? El procesador no espera: <b>predice</b> el resultado, y sigue.</p>",
-                "ca": "<p>La instrucció 4 necessita t, i t necessita a: una càrrega (load) de 4 cicles. Fins aleshores, quina instrucció va després del salt? El processador no espera: <b>prediu</b> el resultat, i continua.</p>"
+                "en": "<p>Instruction 4 needs t, and t needs a and b: two loads of 4 cycles. Until then, which instruction comes after the branch? The processor does not wait: it <b>predicts</b> the result, and goes on.</p>",
+                "es": "<p>La instrucción 4 necesita t, y t necesita a y b: dos cargas (load) de 4 ciclos. Hasta entonces, ¿qué instrucción va después del salto? El procesador no espera: <b>predice</b> el resultado, y sigue.</p>",
+                "ca": "<p>La instrucció 4 necessita t, i t necessita a i b: dues càrregues (load) de 4 cicles. Fins aleshores, quina instrucció va després del salt? El processador no espera: <b>prediu</b> el resultat, i continua.</p>"
               }
             },
             {
@@ -2262,9 +2262,9 @@
               ],
               "wide": true,
               "text": {
-                "en": "<p>Each branch has a <b>counter from 0 to 3</b>. With 2 or 3 it predicts T; with 0 or 1, N. Then the counter goes up 1 with T, and down 1 with N.</p><p>It starts at 3 in a branch that goes back (8), and at 1 in one that goes forward (4).</p>",
-                "es": "<p>Cada salto tiene un <b>contador de 0 a 3</b>. Con 2 o 3 predice T; con 0 o 1, N. Después el contador sube 1 con T, y baja 1 con N.</p><p>Empieza en 3 en un salto hacia atrás (8), y en 1 en uno hacia delante (4).</p>",
-                "ca": "<p>Cada salt té un <b>comptador de 0 a 3</b>. Amb 2 o 3 prediu T; amb 0 o 1, N. Després el comptador puja 1 amb T, i baixa 1 amb N.</p><p>Comença a 3 en un salt cap enrere (8), i a 1 en un cap endavant (4).</p>"
+                "en": "<p>Each branch has a <b>counter from 0 to 3</b>. With 2 or 3 it predicts T; with 0 or 1, N. Then the counter goes up 1 with T, and down 1 with N, without going below 0 or above 3.</p><p>It starts at 3 in a branch that goes back (8), because a loop usually repeats; at 1 in one that goes forward (4).</p>",
+                "es": "<p>Cada salto tiene un <b>contador de 0 a 3</b>. Con 2 o 3 predice T; con 0 o 1, N. Después el contador sube 1 con T, y baja 1 con N, sin bajar de 0 ni pasar de 3.</p><p>Empieza en 3 en un salto hacia atrás (8), porque un bucle suele repetirse; en 1 en uno hacia delante (4).</p>",
+                "ca": "<p>Cada salt té un <b>comptador de 0 a 3</b>. Amb 2 o 3 prediu T; amb 0 o 1, N. Després el comptador puja 1 amb T, i baixa 1 amb N, sense baixar de 0 ni passar de 3.</p><p>Comença a 3 en un salt cap enrere (8), perquè un bucle sol repetir-se; a 1 en un cap endavant (4).</p>"
               }
             },
             {
@@ -2289,9 +2289,9 @@
               ],
               "next": true,
               "text": {
-                "en": "<p><b>2nd.</b> At 0 it predicts N, but the result is T: a <b>misprediction</b>. The counter goes up to 1.</p>",
-                "es": "<p><b>2.ª</b> A 0 predice N, pero el resultado es T: una <b>predicción errónea</b>. El contador sube a 1.</p>",
-                "ca": "<p><b>2a.</b> A 0 prediu N, però el resultat és T: una <b>predicció errònia</b>. El comptador puja a 1.</p>"
+                "en": "<p><b>2nd execution.</b> At 0 it predicts N, but the result is T: a <b>misprediction</b>. The counter goes up to 1.</p>",
+                "es": "<p><b>2.ª ejecución.</b> A 0 predice N, pero el resultado es T: una <b>predicción errónea</b>. El contador sube a 1.</p>",
+                "ca": "<p><b>2a execució.</b> A 0 prediu N, però el resultat és T: una <b>predicció errònia</b>. El comptador puja a 1.</p>"
               }
             }
           ],
@@ -2301,9 +2301,9 @@
           ]
         },
         "description": {
-          "en": "<p>A counter from 0 to 3 for each branch: 2 or 3 predicts T; then +1 with T, −1 with N. It starts at 1 (forward) or 3 (back).</p>",
-          "es": "<p>Un contador de 0 a 3 por salto: 2 o 3 predice T; después +1 con T, −1 con N. Empieza en 1 (hacia delante) o 3 (hacia atrás).</p>",
-          "ca": "<p>Un comptador de 0 a 3 per salt: 2 o 3 prediu T; després +1 amb T, −1 amb N. Comença a 1 (cap endavant) o 3 (cap enrere).</p>"
+          "en": "<p>A counter from 0 to 3 for each branch: 2 or 3 predicts T; then +1 with T, −1 with N, between 0 and 3. It starts at 1 (forward) or 3 (back).</p>",
+          "es": "<p>Un contador de 0 a 3 por salto: 2 o 3 predice T; después +1 con T, −1 con N, entre 0 y 3. Empieza en 1 (hacia delante) o 3 (hacia atrás).</p>",
+          "ca": "<p>Un comptador de 0 a 3 per salt: 2 o 3 prediu T; després +1 amb T, −1 amb N, entre 0 i 3. Comença a 1 (cap endavant) o 3 (cap enrere).</p>"
         },
         "anchor": "#right-panel",
         "position": "inside-top-left",
@@ -2349,9 +2349,9 @@
         "numericFields": [
           {
             "label": {
-              "en": "Instruction 8, counter at 3<br><span class=\"branch-trace\"><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><i>N</i></span>",
-              "es": "Instrucción 8, contador a 3<br><span class=\"branch-trace\"><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><i>N</i></span>",
-              "ca": "Instrucció 8, comptador a 3<br><span class=\"branch-trace\"><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><i>N</i></span>"
+              "en": "Instruction 8<br><span class=\"branch-trace\"><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><i>N</i></span>",
+              "es": "Instrucción 8<br><span class=\"branch-trace\"><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><i>N</i></span>",
+              "ca": "Instrucció 8<br><span class=\"branch-trace\"><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><b>T</b><i>N</i></span>"
             },
             "value": 1,
             "tolerance": 0,
@@ -2366,9 +2366,9 @@
               "ca": "Sí: només l'última, en acabar el bucle."
             },
             "wrong": {
-              "en": "Write the counter before each execution, and its prediction. It starts at 1, and stays between 0 and 3.",
-              "es": "Escribe el contador antes de cada ejecución, y su predicción. Empieza en 1, y se queda entre 0 y 3.",
-              "ca": "Escriu el comptador abans de cada execució, i la seva predicció. Comença a 1, i es queda entre 0 i 3."
+              "en": "It starts at 3. When does it go below 2?",
+              "es": "Empieza en 3. ¿Cuándo baja de 2?",
+              "ca": "Comença a 3. Quan baixa de 2?"
             }
           },
           {
@@ -2390,9 +2390,9 @@
               "ca": "Sí: les dues primeres T. El comptador, a 0 després de les N, necessita dos errors per arribar a 2."
             },
             "wrong": {
-              "en": "Write the counter before each execution, and its prediction. It starts at 1, and stays between 0 and 3.",
-              "es": "Escribe el contador antes de cada ejecución, y su predicción. Empieza en 1, y se queda entre 0 y 3.",
-              "ca": "Escriu el comptador abans de cada execució, i la seva predicció. Comença a 1, i es queda entre 0 i 3."
+              "en": "After the 10 N, where is the counter? How many T does it need to reach 2?",
+              "es": "Después de las 10 N, ¿dónde está el contador? ¿Cuántas T necesita para llegar a 2?",
+              "ca": "Després de les 10 N, on és el comptador? Quantes T necessita per arribar a 2?"
             }
           },
           {
@@ -2409,14 +2409,14 @@
               "ca": "de 16"
             },
             "correct": {
-              "en": "Yes: half of them, no better than tossing a coin.",
-              "es": "Sí: la mitad, no mejor que lanzar una moneda.",
-              "ca": "Sí: la meitat, no millor que llançar una moneda."
+              "en": "Yes: half of them. With data in random order, the counter hardly helps.",
+              "es": "Sí: la mitad. Con datos desordenados, el contador apenas ayuda.",
+              "ca": "Sí: la meitat. Amb dades desordenades, el comptador gairebé no ajuda."
             },
             "wrong": {
-              "en": "Write the counter before each execution, and its prediction. It starts at 1, and stays between 0 and 3.",
-              "es": "Escribe el contador antes de cada ejecución, y su predicción. Empieza en 1, y se queda entre 0 y 3.",
-              "ca": "Escriu el comptador abans de cada execució, i la seva predicció. Comença a 1, i es queda entre 0 i 3."
+              "en": "Write the counter before each execution: it starts at 1, and stays between 0 and 3.",
+              "es": "Escribe el contador antes de cada ejecución: empieza en 1, y se queda entre 0 y 3.",
+              "ca": "Escriu el comptador abans de cada execució: comença a 1, i es queda entre 0 i 3."
             }
           }
         ],
@@ -2483,9 +2483,9 @@
                 "reveal:branchPrediction"
               ],
               "text": {
-                "en": "<p>An <b>orange mark</b> under a box is a misprediction. With the data in random order, 8 of 16: the counter is always one step behind.</p>",
-                "es": "<p>Una <b>marca naranja</b> debajo de una casilla es una predicción errónea. Con los datos desordenados, 8 de 16: el contador va siempre un paso por detrás.</p>",
-                "ca": "<p>Una <b>marca taronja</b> sota una casella és una predicció errònia. Amb les dades desordenades, 8 de 16: el comptador va sempre un pas per darrere.</p>"
+                "en": "<p>An <b>orange mark</b> under a box is a misprediction. With the data in random order, 8 of 16: each time the result changes, the counter still predicts the one before.</p><p>Point at a box to see the counter before that execution.</p>",
+                "es": "<p>Una <b>marca naranja</b> debajo de una casilla es una predicción errónea. Con los datos desordenados, 8 de 16: cada vez que el resultado cambia, el contador todavía predice el anterior.</p><p>Señala una casilla para ver el contador antes de esa ejecución.</p>",
+                "ca": "<p>Una <b>marca taronja</b> sota una casella és una predicció errònia. Amb les dades desordenades, 8 de 16: cada vegada que el resultat canvia, el comptador encara prediu l'anterior.</p><p>Assenyala una casella per veure el comptador abans d'aquella execució.</p>"
               }
             },
             {
@@ -2512,9 +2512,9 @@
                 "[data-branch=\"4\"]"
               ],
               "text": {
-                "en": "<p>With the data in order, 2: when the result changes from N to T.</p>",
-                "es": "<p>Con los datos en orden, 2: cuando el resultado cambia de N a T.</p>",
-                "ca": "<p>Amb les dades en ordre, 2: quan el resultat canvia de N a T.</p>"
+                "en": "<p>With the data in order, 2: the first two T, after the change from N to T.</p>",
+                "es": "<p>Con los datos en orden, 2: las dos primeras T, después del cambio de N a T.</p>",
+                "ca": "<p>Amb les dades en ordre, 2: les dues primeres T, després del canvi de N a T.</p>"
               }
             },
             {
@@ -2538,9 +2538,9 @@
           ]
         },
         "description": {
-          "en": "<p>In order: 2 mispredictions of instruction 4; in random order: 8. The counter fails when the result changes.</p>",
-          "es": "<p>En orden: 2 predicciones erróneas de la instrucción 4; desordenados: 8. El contador falla cuando el resultado cambia.</p>",
-          "ca": "<p>En ordre: 2 prediccions errònies de la instrucció 4; desordenades: 8. El comptador falla quan el resultat canvia.</p>"
+          "en": "<p>In order: 2 mispredictions of instruction 4; in random order: 8. <b>The counter fails when the result changes</b>: what matters is how many times it changes, not how many T there are.</p>",
+          "es": "<p>En orden: 2 predicciones erróneas de la instrucción 4; desordenados: 8. <b>El contador falla cuando el resultado cambia</b>: importa cuántas veces cambia, no cuántas T hay.</p>",
+          "ca": "<p>En ordre: 2 prediccions errònies de la instrucció 4; desordenades: 8. <b>El comptador falla quan el resultat canvia</b>: importa quantes vegades canvia, no quantes T hi ha.</p>"
         },
         "anchor": "#right-panel",
         "position": "inside-top-left",
@@ -2606,26 +2606,26 @@
           ],
           "ideas": [
             {
-              "en": "<b>From the data</b>: each element gives a result, T or N, and the trace keeps them in the order of the iterations.",
-              "es": "<b>De los datos</b>: cada elemento da un resultado, T o N, y la traza los guarda en el orden de las iteraciones.",
-              "ca": "<b>De les dades</b>: cada element dona un resultat, T o N, i la traça els guarda en l'ordre de les iteracions."
+              "en": "<b>From the data</b>: each element gives a result, T or N, and the trace keeps them in the order of the executions.",
+              "es": "<b>De los datos</b>: cada elemento da un resultado, T o N, y la traza los guarda en el orden de las ejecuciones.",
+              "ca": "<b>De les dades</b>: cada element dona un resultat, T o N, i la traça els guarda en l'ordre de les execucions."
             },
             {
-              "en": "<b>So as not to wait</b> for the comparison: it goes on by the predicted path. The counter predicts T with 2 or 3, and moves toward each result.",
-              "es": "<b>Para no esperar</b> a la comparación: sigue por el camino predicho. El contador predice T con 2 o 3, y se mueve hacia cada resultado.",
-              "ca": "<b>Per no esperar</b> la comparació: continua pel camí predit. El comptador prediu T amb 2 o 3, i es mou cap a cada resultat."
+              "en": "<b>So as not to wait</b> for the loads and the comparison: it goes on by the predicted path. The counter predicts T with 2 or 3, and moves toward each result, between 0 and 3.",
+              "es": "<b>Para no esperar</b> a las cargas (load) y la comparación: sigue por el camino predicho. El contador predice T con 2 o 3, y se mueve hacia cada resultado, entre 0 y 3.",
+              "ca": "<b>Per no esperar</b> les càrregues (load) i la comparació: continua pel camí predit. El comptador prediu T amb 2 o 3, i es mou cap a cada resultat, entre 0 i 3."
             },
             {
-              "en": "<b>The result changes often</b>, and the counter follows it one step behind: 8 of 16, against 2 when the data are in order.",
-              "es": "<b>El resultado cambia a menudo</b>, y el contador lo sigue un paso por detrás: 8 de 16, frente a 2 con los datos en orden.",
-              "ca": "<b>El resultat canvia sovint</b>, i el comptador el segueix un pas per darrere: 8 de 16, davant de 2 amb les dades en ordre."
+              "en": "<b>The result changes often</b>, and at each change the counter still predicts the result before: 8 of 16, against 2 when the data are in order.",
+              "es": "<b>El resultado cambia a menudo</b>, y en cada cambio el contador todavía predice el anterior: 8 de 16, frente a 2 con los datos en orden.",
+              "ca": "<b>El resultat canvia sovint</b>, i a cada canvi el comptador encara prediu l'anterior: 8 de 16, davant de 2 amb les dades en ordre."
             }
           ]
         },
         "description": {
-          "en": "<p class=\"card-key\">Now you can write the trace of a branch, and predict it as the processor does.</p><p class=\"card-point\"><b>The trace</b> comes from the data, in the order of the iterations.</p><p class=\"card-point\"><b>The counter</b> fails when the result changes.</p>",
-          "es": "<p class=\"card-key\">Ahora sabes escribir la traza de un salto, y predecirla como el procesador.</p><p class=\"card-point\"><b>La traza</b> sale de los datos, en el orden de las iteraciones.</p><p class=\"card-point\"><b>El contador</b> falla cuando el resultado cambia.</p>",
-          "ca": "<p class=\"card-key\">Ara saps escriure la traça d'un salt, i predir-la com el processador.</p><p class=\"card-point\"><b>La traça</b> surt de les dades, en l'ordre de les iteracions.</p><p class=\"card-point\"><b>El comptador</b> falla quan el resultat canvia.</p>"
+          "en": "<p class=\"card-key\">Now you can write the trace of a branch, and count its mispredictions as the processor does.</p><p class=\"card-point\"><b>The trace</b> comes from the data, in the order of the executions.</p><p class=\"card-point\"><b>The counter</b> fails when the result changes: a few times with the data in order, half of them in random order.</p>",
+          "es": "<p class=\"card-key\">Ahora sabes escribir la traza de un salto, y contar sus predicciones erróneas como el procesador.</p><p class=\"card-point\"><b>La traza</b> sale de los datos, en el orden de las ejecuciones.</p><p class=\"card-point\"><b>El contador</b> falla cuando el resultado cambia: pocas veces con los datos en orden, la mitad desordenados.</p>",
+          "ca": "<p class=\"card-key\">Ara saps escriure la traça d'un salt, i comptar-ne les prediccions errònies com el processador.</p><p class=\"card-point\"><b>La traça</b> surt de les dades, en l'ordre de les execucions.</p><p class=\"card-point\"><b>El comptador</b> falla quan el resultat canvia: poques vegades amb les dades en ordre, la meitat desordenades.</p>"
         },
         "actions": [
           "reveal:branchPrediction",
@@ -2674,9 +2674,9 @@
             },
             "isCorrect": true,
             "explanation": {
-              "en": "Yes: after each misprediction, the processor has to undo its work and start again. Let us see how much.",
-              "es": "Sí: después de cada predicción errónea, el procesador tiene que deshacer su trabajo y empezar otra vez. Veamos cuánto.",
-              "ca": "Sí: després de cada predicció errònia, el processador ha de desfer la feina i tornar a començar. Vegem quant."
+              "en": "Yes: the processor does not know that it was wrong until the branch executes, and then it starts again by the right path. Let us see how much.",
+              "es": "Sí: el procesador no sabe que se equivocó hasta que el salto se ejecuta, y entonces empieza otra vez por el camino bueno. Veamos cuánto.",
+              "ca": "Sí: el processador no sap que es va equivocar fins que el salt s'executa, i aleshores torna a començar pel camí bo. Vegem quant."
             }
           },
           {
@@ -2687,9 +2687,9 @@
             },
             "isCorrect": false,
             "explanation": {
-              "en": "What does the processor do with the instructions of the wrong path?",
-              "es": "¿Qué hace el procesador con las instrucciones del camino equivocado?",
-              "ca": "Què fa el processador amb les instruccions del camí equivocat?"
+              "en": "After a misprediction, can instructions keep entering?",
+              "es": "Después de una predicción errónea, ¿pueden seguir entrando instrucciones?",
+              "ca": "Després d'una predicció errònia, poden continuar entrant instruccions?"
             }
           },
           {
@@ -2708,9 +2708,9 @@
         ],
         "help": {
           "hint": {
-            "en": "When the processor finds out that it was wrong, what happens to the instructions of the wrong path?",
-            "es": "Cuando el procesador descubre que se equivocó, ¿qué pasa con las instrucciones del camino equivocado?",
-            "ca": "Quan el processador descobreix que es va equivocar, què passa amb les instruccions del camí equivocat?"
+            "en": "Until the branch executes, the processor does not know if it chose well. The branch waits for the loads and the comparison: more than 5 cycles. And how long does one operation take?",
+            "es": "Hasta que el salto se ejecuta, el procesador no sabe si eligió bien. El salto espera a las cargas (load) y a la comparación: más de 5 ciclos. ¿Y cuánto tarda una operación?",
+            "ca": "Fins que el salt s'executa, el processador no sap si va triar bé. El salt espera les càrregues (load) i la comparació: més de 5 cicles. I quant triga una operació?"
           }
         },
         "position": "right",
@@ -2761,8 +2761,8 @@
               ],
               "text": {
                 "en": "<p>We simulate <span class=\"prog\">CondMove-sorted</span> (N = 1,000).</p>",
-                "es": "<p>Simulamos <span class=\"prog\">CondMove-sorted</span> (N = 1,000).</p>",
-                "ca": "<p>Simulem <span class=\"prog\">CondMove-sorted</span> (N = 1,000).</p>"
+                "es": "<p>Simulamos <span class=\"prog\">CondMove-sorted</span> (N = 1.000).</p>",
+                "ca": "<p>Simulem <span class=\"prog\">CondMove-sorted</span> (N = 1.000).</p>"
               }
             },
             {
@@ -2784,8 +2784,8 @@
               ],
               "text": {
                 "en": "<p>We simulate <span class=\"prog\">CondMove-random</span> (N = 1,000).</p>",
-                "es": "<p>Simulamos <span class=\"prog\">CondMove-random</span> (N = 1,000).</p>",
-                "ca": "<p>Simulem <span class=\"prog\">CondMove-random</span> (N = 1,000).</p>"
+                "es": "<p>Simulamos <span class=\"prog\">CondMove-random</span> (N = 1.000).</p>",
+                "ca": "<p>Simulem <span class=\"prog\">CondMove-random</span> (N = 1.000).</p>"
               },
               "actions": [
                 "selectProgram:CondMove-random",
@@ -2811,9 +2811,9 @@
               ],
               "next": true,
               "text": {
-                "en": "<p>The mispredicted branches, now in the results: 488, plus the end of the loop.</p>",
-                "es": "<p>Los saltos mal predichos, ahora en los resultados: 488, más el final del bucle.</p>",
-                "ca": "<p>Els salts mal predits, ara als resultats: 488, més el final del bucle.</p>"
+                "en": "<p>New in the results: the <b>mispredicted branches</b>. 488 of instruction 4, and 1 when leaving the loop.</p>",
+                "es": "<p>Nuevo en los resultados: los <b>saltos mal predichos</b>. 488 de la instrucción 4, y 1 al salir del bucle.</p>",
+                "ca": "<p>Nou als resultats: els <b>salts mal predits</b>. 488 de la instrucció 4, i 1 en sortir del bucle.</p>"
               }
             }
           ],
@@ -2823,9 +2823,9 @@
           ]
         },
         "description": {
-          "en": "<p><span class=\"prog\">CondMove-sorted</span>, 2.54 cycles per operation; <span class=\"prog\">CondMove-random</span>, 8.08: <b>the same instructions, 3 times slower</b>.</p>",
-          "es": "<p><span class=\"prog\">CondMove-sorted</span>, 2,54 ciclos por operación; <span class=\"prog\">CondMove-random</span>, 8,08: <b>las mismas instrucciones, 3 veces más lento</b>.</p>",
-          "ca": "<p><span class=\"prog\">CondMove-sorted</span>, 2,54 cicles per operació; <span class=\"prog\">CondMove-random</span>, 8,08: <b>les mateixes instruccions, 3 vegades més lent</b>.</p>"
+          "en": "<p><span class=\"prog\">CondMove-sorted</span>, 2.54 cycles per operation; <span class=\"prog\">CondMove-random</span>, 8.08: <b>the same instructions, 3 times more time</b>.</p>",
+          "es": "<p><span class=\"prog\">CondMove-sorted</span>, 2,54 ciclos por operación; <span class=\"prog\">CondMove-random</span>, 8,08: <b>las mismas instrucciones, 3 veces más tiempo</b>.</p>",
+          "ca": "<p><span class=\"prog\">CondMove-sorted</span>, 2,54 cicles per operació; <span class=\"prog\">CondMove-random</span>, 8,08: <b>les mateixes instruccions, 3 vegades més temps</b>.</p>"
         },
         "anchor": "#right-panel",
         "position": "inside-top-left",
@@ -2861,9 +2861,9 @@
           "ca": "Una predicció errònia al timeline"
         },
         "description": {
-          "en": "<p>The first two iterations of <span class=\"prog\">CondMove-random</span>. In iteration 1, instruction 4 is mispredicted.</p><p class=\"card-point\"><b>Resolution</b>, first red cells: the branch waits for its load and its comparison, and executes in cycle 10.</p><p class=\"card-point\"><b>Penalty</b>, the red cells below: 5 cycles more, until the right instructions enter, in cycle 16.</p>",
-          "es": "<p>Las dos primeras iteraciones de <span class=\"prog\">CondMove-random</span>. En la iteración 1, la instrucción 4 se predice mal.</p><p class=\"card-point\"><b>Resolución</b>, las primeras celdas rojas: el salto espera a su carga (load) y su comparación, y se ejecuta en el ciclo 10.</p><p class=\"card-point\"><b>Penalización</b>, las celdas rojas de debajo: 5 ciclos más, hasta que entran las instrucciones buenas, en el ciclo 16.</p>",
-          "ca": "<p>Les dues primeres iteracions de <span class=\"prog\">CondMove-random</span>. A la iteració 1, la instrucció 4 es prediu malament.</p><p class=\"card-point\"><b>Resolució</b>, les primeres cel·les vermelles: el salt espera la seva càrrega (load) i la seva comparació, i s'executa al cicle 10.</p><p class=\"card-point\"><b>Penalització</b>, les cel·les vermelles de sota: 5 cicles més, fins que entren les instruccions bones, al cicle 16.</p>"
+          "en": "<p>The first two iterations of <span class=\"prog\">CondMove-random</span>. In the second iteration, instruction 4 is mispredicted: it is the 2nd execution of the trace.</p><p class=\"card-point\"><b>Resolution</b>, first red cells: the branch waits for the loads and the comparison, and executes in cycle 10.</p><p class=\"card-point\"><b>Penalty</b>, the red cells below: 5 cycles more, until the right instructions enter, in cycle 16.</p><p class=\"card-key\">Between cycle 3 and cycle 16 no instruction enters: that is the loss.</p>",
+          "es": "<p>Las dos primeras iteraciones de <span class=\"prog\">CondMove-random</span>. En la segunda iteración, la instrucción 4 se predice mal: es la 2.ª ejecución de la traza.</p><p class=\"card-point\"><b>Resolución</b>, las primeras celdas rojas: el salto espera a las cargas (load) y a la comparación, y se ejecuta en el ciclo 10.</p><p class=\"card-point\"><b>Penalización</b>, las celdas rojas de debajo: 5 ciclos más, hasta que entran las instrucciones buenas, en el ciclo 16.</p><p class=\"card-key\">Entre el ciclo 3 y el 16 no entra ninguna instrucción: esa es la pérdida.</p>",
+          "ca": "<p>Les dues primeres iteracions de <span class=\"prog\">CondMove-random</span>. A la segona iteració, la instrucció 4 es prediu malament: és la 2a execució de la traça.</p><p class=\"card-point\"><b>Resolució</b>, les primeres cel·les vermelles: el salt espera les càrregues (load) i la comparació, i s'executa al cicle 10.</p><p class=\"card-point\"><b>Penalització</b>, les cel·les vermelles de sota: 5 cicles més, fins que entren les instruccions bones, al cicle 16.</p><p class=\"card-key\">Entre el cicle 3 i el 16 no entra cap instrucció: aquesta és la pèrdua.</p>"
         },
         "position": "right",
         "wWidth": 480,
@@ -2930,9 +2930,9 @@
               "ca": "cicles"
             },
             "correct": {
-              "en": "Yes: (8,076 − 2,540) ÷ (489 − 3) = 11.4 cycles. The timeline gives 6 + 5 = 11.",
-              "es": "Sí: (8.076 − 2.540) ÷ (489 − 3) = 11,4 ciclos. El timeline da 6 + 5 = 11.",
-              "ca": "Sí: (8.076 − 2.540) ÷ (489 − 3) = 11,4 cicles. El timeline dona 6 + 5 = 11."
+              "en": "Yes: (8,076 − 2,540) ÷ (489 − 3) = 11.4 cycles. In the timeline, 13 cycles without instructions entering, minus the 2.5 that the iteration would take anyway.",
+              "es": "Sí: (8.076 − 2.540) ÷ (489 − 3) = 11,4 ciclos. En el timeline, 13 ciclos sin entrar instrucciones, menos los 2,5 que la iteración tardaría de todos modos.",
+              "ca": "Sí: (8.076 − 2.540) ÷ (489 − 3) = 11,4 cicles. Al timeline, 13 cicles sense entrar instruccions, menys els 2,5 que la iteració trigaria igualment."
             },
             "wrong": {
               "en": "The cycles that <span class=\"prog\">CondMove-random</span> takes more come from its mispredictions more.",
@@ -2982,9 +2982,9 @@
           "ca": "El temps d'un bucle amb un if"
         },
         "description": {
-          "en": "<p class=\"card-key\">time ≈ minimum + mispredictions per operation × cost of one</p><p class=\"card-point\"><b>The minimum</b>, with the method of Lesson 2: P1, 2 loads and half a store per iteration, 2.5 cycles.</p><p class=\"card-point\"><b>The cost</b>: the resolution, which depends on the program, plus the penalty, 5 in <span class=\"cpu\">L4-CPU</span>.</p><p><span class=\"prog\">CondMove-random</span>: 2.5 + 0.489 × 11.4 = 8.1 cycles per operation.</p>",
-          "es": "<p class=\"card-key\">tiempo ≈ mínimo + predicciones erróneas por operación × coste de una</p><p class=\"card-point\"><b>El mínimo</b>, con el método de la Lección 2: P1, 2 cargas y medio almacenamiento por iteración, 2,5 ciclos.</p><p class=\"card-point\"><b>El coste</b>: la resolución, que depende del programa, más la penalización, 5 en <span class=\"cpu\">L4-CPU</span>.</p><p><span class=\"prog\">CondMove-random</span>: 2,5 + 0,489 × 11,4 = 8,1 ciclos por operación.</p>",
-          "ca": "<p class=\"card-key\">temps ≈ mínim + prediccions errònies per operació × cost d'una</p><p class=\"card-point\"><b>El mínim</b>, amb el mètode de la Lliçó 2: P1, 2 càrregues i mig emmagatzematge per iteració, 2,5 cicles.</p><p class=\"card-point\"><b>El cost</b>: la resolució, que depèn del programa, més la penalització, 5 a <span class=\"cpu\">L4-CPU</span>.</p><p><span class=\"prog\">CondMove-random</span>: 2,5 + 0,489 × 11,4 = 8,1 cicles per operació.</p>"
+          "en": "<p class=\"card-key\">time ≈ minimum + mispredictions per operation × cost of one</p><p class=\"card-point\"><b>The minimum</b>, with the method of Lesson 2: P1, 2 loads and half a store per iteration (the if skips it half of the times), 2.5 cycles.</p><p class=\"card-point\"><b>The cost</b>: about 11 cycles, measured. It depends on how long the branch waits for its data (the resolution), plus the penalty, 5 in <span class=\"cpu\">L4-CPU</span>.</p><p><span class=\"prog\">CondMove-random</span>: 2.5 + 0.489 × 11.4 = 8.1 cycles per operation.<br><span class=\"prog\">CondMove-sorted</span>: 2.5 + 0.003 × 11.4 = 2.54.</p>",
+          "es": "<p class=\"card-key\">tiempo ≈ mínimo + predicciones erróneas por operación × coste de una</p><p class=\"card-point\"><b>El mínimo</b>, con el método de la Lección 2: P1, 2 cargas (load) y medio almacenamiento (store) por iteración (el if lo salta la mitad de las veces), 2,5 ciclos.</p><p class=\"card-point\"><b>El coste</b>: unos 11 ciclos, medidos. Depende de cuánto espera el salto a sus datos (la resolución), más la penalización, 5 en <span class=\"cpu\">L4-CPU</span>.</p><p><span class=\"prog\">CondMove-random</span>: 2,5 + 0,489 × 11,4 = 8,1 ciclos por operación.<br><span class=\"prog\">CondMove-sorted</span>: 2,5 + 0,003 × 11,4 = 2,54.</p>",
+          "ca": "<p class=\"card-key\">temps ≈ mínim + prediccions errònies per operació × cost d'una</p><p class=\"card-point\"><b>El mínim</b>, amb el mètode de la Lliçó 2: P1, 2 càrregues (load) i mig emmagatzematge (store) per iteració (l'if el salta la meitat de les vegades), 2,5 cicles.</p><p class=\"card-point\"><b>El cost</b>: uns 11 cicles, mesurats. Depèn de quant espera el salt les seves dades (la resolució), més la penalització, 5 a <span class=\"cpu\">L4-CPU</span>.</p><p><span class=\"prog\">CondMove-random</span>: 2,5 + 0,489 × 11,4 = 8,1 cicles per operació.<br><span class=\"prog\">CondMove-sorted</span>: 2,5 + 0,003 × 11,4 = 2,54.</p>"
         },
         "position": "center",
         "wWidth": 640,
@@ -3018,9 +3018,9 @@
           "ca": "<span class=\"prog\">CondMove-90</span>: prediu-ne el temps"
         },
         "questionText": {
-          "en": "<p><span class=\"prog\">CondMove-90</span>: B[i] = 0.9, so 9 of every 10 elements are copied. Its if is mispredicted 96 times in 1,000.</p><p><b>How long will it take?</b></p>",
-          "es": "<p><span class=\"prog\">CondMove-90</span>: B[i] = 0,9, así que se copian 9 de cada 10 elementos. Su if se predice mal 96 veces de 1.000.</p><p><b>¿Cuánto tardará?</b></p>",
-          "ca": "<p><span class=\"prog\">CondMove-90</span>: B[i] = 0,9, així que es copien 9 de cada 10 elements. El seu if es prediu malament 96 vegades de 1.000.</p><p><b>Quant trigarà?</b></p>"
+          "en": "<p><span class=\"prog\">CondMove-90</span>: B[i] = 0.9, so 9 of every 10 elements are copied. Its branches are mispredicted 96 times in 1,000 operations.</p><p><b>How long will it take?</b></p>",
+          "es": "<p><span class=\"prog\">CondMove-90</span>: B[i] = 0,9, así que se copian 9 de cada 10 elementos. Sus saltos se predicen mal 96 veces en 1.000 operaciones.</p><p><b>¿Cuánto tardará?</b></p>",
+          "ca": "<p><span class=\"prog\">CondMove-90</span>: B[i] = 0,9, així que es copien 9 de cada 10 elements. Els seus salts es prediuen malament 96 vegades en 1.000 operacions.</p><p><b>Quant trigarà?</b></p>"
         },
         "answerMode": "numbers",
         "answers": [],
@@ -3040,8 +3040,8 @@
             },
             "correct": {
               "en": "Yes: P1, 2 loads and 0.9 stores per iteration.",
-              "es": "Sí: P1, 2 cargas y 0,9 almacenamientos por iteración.",
-              "ca": "Sí: P1, 2 càrregues i 0,9 emmagatzematges per iteració."
+              "es": "Sí: P1, 2 cargas (load) y 0,9 almacenamientos (store) por iteración.",
+              "ca": "Sí: P1, 2 càrregues (load) i 0,9 emmagatzematges (store) per iteració."
             },
             "wrong": {
               "en": "Which instructions go to P1, and how often does the store run now?",
@@ -3051,9 +3051,9 @@
           },
           {
             "label": {
-              "en": "Time",
-              "es": "Tiempo",
-              "ca": "Temps"
+              "en": "The time",
+              "es": "El tiempo",
+              "ca": "El temps"
             },
             "value": 4.0,
             "tolerance": 0.15,
@@ -3076,9 +3076,9 @@
         ],
         "help": {
           "hint": {
-            "en": "The rule of the card before: the minimum, then 96 ÷ 1,000 mispredictions per operation, each one of 11.4 cycles.",
-            "es": "La regla de la tarjeta anterior: el mínimo, y después 96 ÷ 1.000 predicciones erróneas por operación, de 11,4 ciclos cada una.",
-            "ca": "La regla de la targeta anterior: el mínim, i després 96 ÷ 1.000 prediccions errònies per operació, d'11,4 cicles cadascuna."
+            "en": "The rule of the card before. How many mispredictions are there per operation?",
+            "es": "La regla de la tarjeta anterior. ¿Cuántas predicciones erróneas hay por operación?",
+            "ca": "La regla de la targeta anterior. Quantes prediccions errònies hi ha per operació?"
           }
         },
         "position": "right",
@@ -3128,9 +3128,9 @@
                 "runSimulation"
               ],
               "text": {
-                "en": "<p>We simulate <span class=\"prog\">CondMove-90</span>.</p>",
-                "es": "<p>Simulamos <span class=\"prog\">CondMove-90</span>.</p>",
-                "ca": "<p>Simulem <span class=\"prog\">CondMove-90</span>.</p>"
+                "en": "<p>We simulate <span class=\"prog\">CondMove-90</span> (N = 1,000).</p>",
+                "es": "<p>Simulamos <span class=\"prog\">CondMove-90</span> (N = 1.000).</p>",
+                "ca": "<p>Simulem <span class=\"prog\">CondMove-90</span> (N = 1.000).</p>"
               }
             },
             {
@@ -3138,14 +3138,29 @@
                 "#cycles-per-alg-op-item"
               ],
               "text": {
-                "en": "<p><b><span class=\"prog\">CondMove-90</span>: {{cyclesPerAlgOp}}</b> cycles per operation. You said {{answer.q-90.1}}.</p>",
-                "es": "<p><b><span class=\"prog\">CondMove-90</span>: {{cyclesPerAlgOp}}</b> ciclos por operación. Dijiste {{answer.q-90.1}}.</p>",
-                "ca": "<p><b><span class=\"prog\">CondMove-90</span>: {{cyclesPerAlgOp}}</b> cicles per operació. Vas dir {{answer.q-90.1}}.</p>"
+                "en": "<p><b><span class=\"prog\">CondMove-90</span>: {{cyclesPerAlgOp}}</b> cycles per operation.</p>",
+                "es": "<p><b><span class=\"prog\">CondMove-90</span>: {{cyclesPerAlgOp}}</b> ciclos por operación.</p>",
+                "ca": "<p><b><span class=\"prog\">CondMove-90</span>: {{cyclesPerAlgOp}}</b> cicles per operació.</p>"
+              }
+            },
+            {
+              "targets": [
+                "#mispredicted-branches-item"
+              ],
+              "actions": [
+                "executionState:fold"
+              ],
+              "next": true,
+              "text": {
+                "en": "<p>96 mispredicted branches: 95 of the if and 1 when leaving the loop.</p>",
+                "es": "<p>96 saltos mal predichos: 95 del if y 1 al salir del bucle.</p>",
+                "ca": "<p>96 salts mal predits: 95 de l'if i 1 en sortir del bucle.</p>"
               }
             }
           ],
           "end": [
-            "runSimulation"
+            "runSimulation",
+            "executionState:fold"
           ]
         },
         "description": {
@@ -3205,25 +3220,35 @@
               "en": "<p><b>2. The time.</b> How do you estimate the time of a loop with an if?</p>",
               "es": "<p><b>2. El tiempo.</b> ¿Cómo estimas el tiempo de un bucle con un if?</p>",
               "ca": "<p><b>2. El temps.</b> Com estimes el temps d'un bucle amb un if?</p>"
+            },
+            {
+              "en": "<p><b>3. The data.</b> Why does <span class=\"prog\">CondMove-random</span> take longer than <span class=\"prog\">CondMove-90</span>, if they do the same work?</p>",
+              "es": "<p><b>3. Los datos.</b> ¿Por qué tarda más <span class=\"prog\">CondMove-random</span> que <span class=\"prog\">CondMove-90</span>, si hacen el mismo trabajo?</p>",
+              "ca": "<p><b>3. Les dades.</b> Per què triga més <span class=\"prog\">CondMove-random</span> que <span class=\"prog\">CondMove-90</span>, si fan la mateixa feina?</p>"
             }
           ],
           "ideas": [
             {
-              "en": "<b>About 11 cycles in <span class=\"prog\">CondMove-random</span></b>: the resolution (the branch waits for its load and its comparison) and the penalty, 5 cycles, until the right instructions enter.",
-              "es": "<b>Unos 11 ciclos en <span class=\"prog\">CondMove-random</span></b>: la resolución (el salto espera a su carga y su comparación) y la penalización, 5 ciclos, hasta que entran las instrucciones buenas.",
-              "ca": "<b>Uns 11 cicles a <span class=\"prog\">CondMove-random</span></b>: la resolució (el salt espera la seva càrrega i la seva comparació) i la penalització, 5 cicles, fins que entren les instruccions bones."
+              "en": "<b>About 11 cycles in <span class=\"prog\">CondMove-random</span></b>. While the branch waits for the loads and the comparison (the resolution), and during the penalty, 5 cycles, <b>no instruction enters</b>.",
+              "es": "<b>Unos 11 ciclos en <span class=\"prog\">CondMove-random</span></b>. Mientras el salto espera a las cargas (load) y a la comparación (la resolución), y durante la penalización, 5 ciclos, <b>no entra ninguna instrucción</b>.",
+              "ca": "<b>Uns 11 cicles a <span class=\"prog\">CondMove-random</span></b>. Mentre el salt espera les càrregues (load) i la comparació (la resolució), i durant la penalització, 5 cicles, <b>no entra cap instrucció</b>."
             },
             {
               "en": "<b>The minimum</b>, with the method of Lesson 2, <b>plus the mispredictions per operation × the cost of one</b>: 2.9 + 0.096 × 11.4 = 4.0 for <span class=\"prog\">CondMove-90</span>.",
               "es": "<b>El mínimo</b>, con el método de la Lección 2, <b>más las predicciones erróneas por operación × el coste de una</b>: 2,9 + 0,096 × 11,4 = 4,0 para <span class=\"prog\">CondMove-90</span>.",
               "ca": "<b>El mínim</b>, amb el mètode de la Lliçó 2, <b>més les prediccions errònies per operació × el cost d'una</b>: 2,9 + 0,096 × 11,4 = 4,0 per a <span class=\"prog\">CondMove-90</span>."
+            },
+            {
+              "en": "<b>Its result changes more times</b>: 489 mispredictions against 96, and each one costs the same.",
+              "es": "<b>Su resultado cambia más veces</b>: 489 predicciones erróneas frente a 96, y cada una cuesta lo mismo.",
+              "ca": "<b>El seu resultat canvia més vegades</b>: 489 prediccions errònies davant de 96, i cadascuna costa el mateix."
             }
           ]
         },
         "description": {
-          "en": "<p class=\"card-key\">Now you can estimate what the mispredictions of a loop cost.</p><p class=\"card-point\"><b>The cost of one</b>: the resolution plus the penalty.</p><p class=\"card-point\"><b>The time</b>: the minimum + mispredictions per operation × that cost.</p>",
-          "es": "<p class=\"card-key\">Ahora sabes estimar cuánto cuestan las predicciones erróneas de un bucle.</p><p class=\"card-point\"><b>El coste de una</b>: la resolución más la penalización.</p><p class=\"card-point\"><b>El tiempo</b>: el mínimo + predicciones erróneas por operación × ese coste.</p>",
-          "ca": "<p class=\"card-key\">Ara saps estimar quant costen les prediccions errònies d'un bucle.</p><p class=\"card-point\"><b>El cost d'una</b>: la resolució més la penalització.</p><p class=\"card-point\"><b>El temps</b>: el mínim + prediccions errònies per operació × aquest cost.</p>"
+          "en": "<p class=\"card-key\">Now you can estimate what the mispredictions of a loop cost.</p><p class=\"card-point\"><b>The cost of one</b>: the resolution plus the penalty, about 11 cycles in CondMove.</p><p class=\"card-point\"><b>The time</b>: the minimum + mispredictions per operation × that cost.</p>",
+          "es": "<p class=\"card-key\">Ahora sabes estimar cuánto cuestan las predicciones erróneas de un bucle.</p><p class=\"card-point\"><b>El coste de una</b>: la resolución más la penalización, unos 11 ciclos en CondMove.</p><p class=\"card-point\"><b>El tiempo</b>: el mínimo + predicciones erróneas por operación × ese coste.</p>",
+          "ca": "<p class=\"card-key\">Ara saps estimar quant costen les prediccions errònies d'un bucle.</p><p class=\"card-point\"><b>El cost d'una</b>: la resolució més la penalització, uns 11 cicles a CondMove.</p><p class=\"card-point\"><b>El temps</b>: el mínim + prediccions errònies per operació × aquest cost.</p>"
         },
         "actions": [
           "autorun:off",
@@ -3280,9 +3305,9 @@
                 "tr[data-instr=\"3\"]"
               ],
               "text": {
-                "en": "<p>The SIMD comparison gives a <b>mask</b>: in each lane, true if a &lt; b, and false if not.</p>",
-                "es": "<p>La comparación SIMD da una <b>máscara</b>: en cada carril, cierto si a &lt; b, y falso si no.</p>",
-                "ca": "<p>La comparació SIMD dona una <b>màscara</b>: a cada carril, cert si a &lt; b, i fals si no.</p>"
+                "en": "<p>The SIMD comparison gives a <b>mask</b>: in each lane, true if a &lt; b (the element is copied), and false if not.</p>",
+                "es": "<p>La comparación SIMD da una <b>máscara</b>: en cada carril, cierto si a &lt; b (el elemento se copia), y falso si no.</p>",
+                "ca": "<p>La comparació SIMD dona una <b>màscara</b>: a cada carril, cert si a &lt; b (l'element es copia), i fals si no.</p>"
               }
             },
             {
@@ -3291,8 +3316,8 @@
               ],
               "text": {
                 "en": "<p>The <b>masked store</b> writes in C only the lanes where the mask is true. It runs in every iteration.</p>",
-                "es": "<p>El <b>almacenamiento con máscara</b> escribe en C solo los carriles donde la máscara es cierta. Se ejecuta en todas las iteraciones.</p>",
-                "ca": "<p>L'<b>emmagatzematge amb màscara</b> escriu a C només els carrils on la màscara és certa. S'executa a totes les iteracions.</p>"
+                "es": "<p>El <b>almacenamiento con máscara</b> (masked store) escribe en C solo los carriles donde la máscara es cierta. Se ejecuta en todas las iteraciones.</p>",
+                "ca": "<p>L'<b>emmagatzematge amb màscara</b> (masked store) escriu a C només els carrils on la màscara és certa. S'executa a totes les iteracions.</p>"
               }
             },
             {
@@ -3301,9 +3326,9 @@
               ],
               "next": true,
               "text": {
-                "en": "<p>Only one branch is left: that of the loop. Nothing depends on guessing the data.</p>",
-                "es": "<p>Solo queda un salto: el del bucle. Nada depende de adivinar los datos.</p>",
-                "ca": "<p>Només queda un salt: el del bucle. Res no depèn d'endevinar les dades.</p>"
+                "en": "<p>Only one branch is left: that of the loop, almost always predicted right. The path no longer depends on the data.</p>",
+                "es": "<p>Solo queda un salto: el del bucle, que casi siempre se predice bien. El camino ya no depende de los datos.</p>",
+                "ca": "<p>Només queda un salt: el del bucle, que gairebé sempre es prediu bé. El camí ja no depèn de les dades.</p>"
               }
             }
           ],
@@ -3312,9 +3337,9 @@
           ]
         },
         "description": {
-          "en": "<p><span class=\"prog\">CondMove-SIMD</span>: a comparison gives a mask, and the masked store writes only its true lanes. No branch of the if.</p>",
-          "es": "<p><span class=\"prog\">CondMove-SIMD</span>: una comparación da una máscara, y el almacenamiento con máscara escribe solo sus carriles ciertos. Sin salto del if.</p>",
-          "ca": "<p><span class=\"prog\">CondMove-SIMD</span>: una comparació dona una màscara, i l'emmagatzematge amb màscara escriu només els seus carrils certs. Sense salt de l'if.</p>"
+          "en": "<p><span class=\"prog\">CondMove-SIMD</span>: a comparison gives a mask, and the masked store writes only the lanes with the mask true. No branch of the if.</p>",
+          "es": "<p><span class=\"prog\">CondMove-SIMD</span>: una comparación da una máscara, y el almacenamiento con máscara escribe solo los carriles con la máscara cierta. Sin salto del if.</p>",
+          "ca": "<p><span class=\"prog\">CondMove-SIMD</span>: una comparació dona una màscara, i l'emmagatzematge amb màscara escriu només els carrils amb la màscara certa. Sense salt de l'if.</p>"
         },
         "position": "right",
         "wWidth": 520,
@@ -3367,9 +3392,9 @@
               "ca": "cicles/oper. alg."
             },
             "correct": {
-              "en": "Yes: P1, with 3 VMEM instructions per iteration (2 loads and the masked store): 3 ÷ 4 = 0.75.",
-              "es": "Sí: P1, con 3 instrucciones VMEM por iteración (2 cargas y el almacenamiento con máscara): 3 ÷ 4 = 0,75.",
-              "ca": "Sí: P1, amb 3 instruccions VMEM per iteració (2 càrregues i l'emmagatzematge amb màscara): 3 ÷ 4 = 0,75."
+              "en": "Yes: P1, with 3 VMEM instructions per iteration (2 loads and the masked store): 3 ÷ 4 = 0.75. Without the branch of the if, there are no mispredictions to add: the time is the minimum.",
+              "es": "Sí: P1, con 3 instrucciones VMEM por iteración (2 cargas (load) y el almacenamiento con máscara (masked store)): 3 ÷ 4 = 0,75. Sin salto del if, no hay predicciones erróneas que sumar: el tiempo es el mínimo.",
+              "ca": "Sí: P1, amb 3 instruccions VMEM per iteració (2 càrregues (load) i l'emmagatzematge amb màscara (masked store)): 3 ÷ 4 = 0,75. Sense salt de l'if, no hi ha prediccions errònies per sumar: el temps és el mínim."
             },
             "wrong": {
               "en": "The busiest resource per iteration, ÷ the 4 operations of one iteration. Is the store executed always now?",
@@ -3385,9 +3410,9 @@
         ],
         "help": {
           "hint": {
-            "en": "The same steps as in Lesson 3: the busiest resource per iteration, ÷ 4.",
-            "es": "Los mismos pasos que en la Lección 3: el recurso más ocupado por iteración, ÷ 4.",
-            "ca": "Els mateixos passos que a la Lliçó 3: el recurs més ocupat per iteració, ÷ 4."
+            "en": "Look at the ports in the table of the program: which port do more instructions use per iteration?",
+            "es": "Mira los puertos de la tabla del programa: ¿qué puerto usan más instrucciones por iteración?",
+            "ca": "Mira els ports de la taula del programa: quin port fan servir més instruccions per iteració?"
           }
         },
         "position": "right",
@@ -3418,9 +3443,9 @@
         "id": "simd-check",
         "type": "step",
         "title": {
-          "en": "Ten times faster?",
-          "es": "¿Diez veces más rápido?",
-          "ca": "Deu vegades més ràpid?"
+          "en": "<span class=\"prog\">CondMove-SIMD</span>, in the simulator",
+          "es": "<span class=\"prog\">CondMove-SIMD</span>, en el simulador",
+          "ca": "<span class=\"prog\">CondMove-SIMD</span>, al simulador"
         },
         "guide": {
           "again": {
@@ -3437,9 +3462,9 @@
                 "runSimulation"
               ],
               "text": {
-                "en": "<p>We simulate <span class=\"prog\">CondMove-SIMD</span>.</p>",
-                "es": "<p>Simulamos <span class=\"prog\">CondMove-SIMD</span>.</p>",
-                "ca": "<p>Simulem <span class=\"prog\">CondMove-SIMD</span>.</p>"
+                "en": "<p>We simulate <span class=\"prog\">CondMove-SIMD</span> (N = 1,000).</p>",
+                "es": "<p>Simulamos <span class=\"prog\">CondMove-SIMD</span> (N = 1.000).</p>",
+                "ca": "<p>Simulem <span class=\"prog\">CondMove-SIMD</span> (N = 1.000).</p>"
               }
             },
             {
@@ -3497,9 +3522,9 @@
           ]
         },
         "description": {
-          "en": "<p class=\"card-point\"><b>0.76 cycles per operation</b>: 10 times less than <span class=\"prog\">CondMove-random</span> (8.08), and 3 times less than <span class=\"prog\">CondMove-sorted</span> (2.54).</p><p class=\"card-point\"><b>The order of the data no longer matters</b>: there is no branch of the if to guess.</p><p class=\"card-note\">A compiler often adds a branch that skips the store when the mask is all false. With scalars, a conditional move (cmov) also removes the branch.</p>",
-          "es": "<p class=\"card-point\"><b>0,76 ciclos por operación</b>: 10 veces menos que <span class=\"prog\">CondMove-random</span> (8,08), y 3 veces menos que <span class=\"prog\">CondMove-sorted</span> (2,54).</p><p class=\"card-point\"><b>El orden de los datos ya no importa</b>: no hay salto del if que adivinar.</p><p class=\"card-note\">Un compilador suele añadir un salto que se salta el almacenamiento cuando la máscara es toda falsa. Con escalares, un movimiento condicional (cmov) también quita el salto.</p>",
-          "ca": "<p class=\"card-point\"><b>0,76 cicles per operació</b>: 10 vegades menys que <span class=\"prog\">CondMove-random</span> (8,08), i 3 vegades menys que <span class=\"prog\">CondMove-sorted</span> (2,54).</p><p class=\"card-point\"><b>L'ordre de les dades ja no importa</b>: no hi ha salt de l'if per endevinar.</p><p class=\"card-note\">Un compilador sol afegir un salt que se salta l'emmagatzematge quan la màscara és tota falsa. Amb escalars, un moviment condicional (cmov) també treu el salt.</p>"
+          "en": "<p class=\"card-point\"><b>0.76 cycles per operation</b>: 10 times less time than <span class=\"prog\">CondMove-random</span> (8.08), and 3 times less than <span class=\"prog\">CondMove-sorted</span> (2.54).</p><p class=\"card-point\"><b>The order of the data no longer matters</b>: there is no branch of the if to guess.</p><p class=\"card-note\">A real compiler often adds a branch that avoids the store when the mask is all false. With scalars, a conditional move (cmov) also removes the branch.</p>",
+          "es": "<p class=\"card-point\"><b>0,76 ciclos por operación</b>: 10 veces menos tiempo que <span class=\"prog\">CondMove-random</span> (8,08), y 3 veces menos que <span class=\"prog\">CondMove-sorted</span> (2,54).</p><p class=\"card-point\"><b>El orden de los datos ya no importa</b>: no hay salto del if que adivinar.</p><p class=\"card-note\">Un compilador real suele añadir un salto que evita el almacenamiento (store) cuando la máscara es toda falsa. Con escalares, un movimiento condicional (cmov) también quita el salto.</p>",
+          "ca": "<p class=\"card-point\"><b>0,76 cicles per operació</b>: 10 vegades menys temps que <span class=\"prog\">CondMove-random</span> (8,08), i 3 vegades menys que <span class=\"prog\">CondMove-sorted</span> (2,54).</p><p class=\"card-point\"><b>L'ordre de les dades ja no importa</b>: no hi ha salt de l'if per endevinar.</p><p class=\"card-note\">Un compilador real sol afegir un salt que evita l'emmagatzematge (store) quan la màscara és tota falsa. Amb escalars, un moviment condicional (cmov) també treu el salt.</p>"
         },
         "anchor": "#right-panel",
         "position": "inside-top-left",
@@ -3553,25 +3578,35 @@
               "en": "<p><b>2. The time.</b> Why does <span class=\"prog\">CondMove-SIMD</span> take 0.76 cycles per operation, with the data in any order?</p>",
               "es": "<p><b>2. El tiempo.</b> ¿Por qué tarda <span class=\"prog\">CondMove-SIMD</span> 0,76 ciclos por operación, con los datos en cualquier orden?</p>",
               "ca": "<p><b>2. El temps.</b> Per què triga <span class=\"prog\">CondMove-SIMD</span> 0,76 cicles per operació, amb les dades en qualsevol ordre?</p>"
+            },
+            {
+              "en": "<p><b>3. The price.</b> What does <span class=\"prog\">CondMove-SIMD</span> do that the scalar program did not do?</p>",
+              "es": "<p><b>3. El precio.</b> ¿Qué hace <span class=\"prog\">CondMove-SIMD</span> que el programa escalar no hacía?</p>",
+              "ca": "<p><b>3. El preu.</b> Què fa <span class=\"prog\">CondMove-SIMD</span> que el programa escalar no feia?</p>"
             }
           ],
           "ideas": [
             {
-              "en": "<b>A comparison gives a mask</b>, true or false in each lane, and <b>the masked store</b> writes only the true lanes. Both run in every iteration.",
-              "es": "<b>Una comparación da una máscara</b>, cierta o falsa en cada carril, y <b>el almacenamiento con máscara</b> escribe solo los carriles ciertos. Los dos se ejecutan en todas las iteraciones.",
-              "ca": "<b>Una comparació dona una màscara</b>, certa o falsa a cada carril, i <b>l'emmagatzematge amb màscara</b> escriu només els carrils certs. Tots dos s'executen a totes les iteracions."
+              "en": "<b>A comparison gives a mask</b>, true or false in each lane, and <b>the masked store</b> writes only the lanes with the mask true. Both run in every iteration.",
+              "es": "<b>Una comparación da una máscara</b>, cierta o falsa en cada carril, y <b>el almacenamiento con máscara</b> (masked store) escribe solo los carriles con la máscara cierta. Los dos se ejecutan en todas las iteraciones.",
+              "ca": "<b>Una comparació dona una màscara</b>, certa o falsa a cada carril, i <b>l'emmagatzematge amb màscara</b> (masked store) escriu només els carrils amb la màscara certa. Tots dos s'executen a totes les iteracions."
             },
             {
               "en": "<b>P1 limits</b>, with 3 VMEM instructions per iteration, and each one does 4 operations: 3 ÷ 4 = 0.75. <b>No branch depends on the data</b>, so there are no mispredictions to pay.",
               "es": "<b>Limita P1</b>, con 3 instrucciones VMEM por iteración, y cada una hace 4 operaciones: 3 ÷ 4 = 0,75. <b>Ningún salto depende de los datos</b>, así que no hay predicciones erróneas que pagar.",
               "ca": "<b>Limita P1</b>, amb 3 instruccions VMEM per iteració, i cadascuna fa 4 operacions: 3 ÷ 4 = 0,75. <b>Cap salt no depèn de les dades</b>, així que no hi ha prediccions errònies per pagar."
+            },
+            {
+              "en": "<b>It always runs the store</b>, also when no lane is copied: that is why it is not 4 times faster than <span class=\"prog\">CondMove-sorted</span>, but 3.",
+              "es": "<b>Ejecuta siempre el almacenamiento (store)</b>, también cuando ningún carril se copia: por eso no es 4 veces más rápido que <span class=\"prog\">CondMove-sorted</span>, sino 3.",
+              "ca": "<b>Executa sempre l'emmagatzematge (store)</b>, també quan cap carril no es copia: per això no és 4 vegades més ràpid que <span class=\"prog\">CondMove-sorted</span>, sinó 3."
             }
           ]
         },
         "description": {
-          "en": "<p class=\"card-key\">Now you can remove the branch of an if with a mask.</p><p class=\"card-point\"><b>The mask</b> chooses the lanes; nothing has to be guessed.</p><p class=\"card-point\"><b>The time</b>: the method of Lesson 3, whatever the order of the data.</p>",
-          "es": "<p class=\"card-key\">Ahora sabes quitar el salto de un if con una máscara.</p><p class=\"card-point\"><b>La máscara</b> elige los carriles; no hay nada que adivinar.</p><p class=\"card-point\"><b>El tiempo</b>: el método de la Lección 3, sea cual sea el orden de los datos.</p>",
-          "ca": "<p class=\"card-key\">Ara saps treure el salt d'un if amb una màscara.</p><p class=\"card-point\"><b>La màscara</b> tria els carrils; no cal endevinar res.</p><p class=\"card-point\"><b>El temps</b>: el mètode de la Lliçó 3, sigui quin sigui l'ordre de les dades.</p>"
+          "en": "<p class=\"card-key\">Now you can remove the branch of an if with a mask.</p><p class=\"card-point\"><b>The mask</b> chooses the lanes: the path does not depend on the data.</p><p class=\"card-point\"><b>The time</b>: the method of Lesson 3, whatever the order of the data.</p>",
+          "es": "<p class=\"card-key\">Ahora sabes quitar el salto de un if con una máscara.</p><p class=\"card-point\"><b>La máscara</b> elige los carriles: el camino no depende de los datos.</p><p class=\"card-point\"><b>El tiempo</b>: el método de la Lección 3, sea cual sea el orden de los datos.</p>",
+          "ca": "<p class=\"card-key\">Ara saps treure el salt d'un if amb una màscara.</p><p class=\"card-point\"><b>La màscara</b> tria els carrils: el camí no depèn de les dades.</p><p class=\"card-point\"><b>El temps</b>: el mètode de la Lliçó 3, sigui quin sigui l'ordre de les dades.</p>"
         },
         "actions": [
           "reveal:compareVersions",
@@ -3606,9 +3641,9 @@
           "ca": "Un if amb else"
         },
         "questionText": {
-          "en": "<p><span class=\"prog\">IF-else</span> adds each element of A to lo or to hi; A is in random order. Minimum: 2.5 cycles per operation; 473 mispredictions in 1,000; each one costs about 10 cycles.</p><p><span class=\"prog\">IF-simd</span>: 8 lanes, no branch of the if; its busiest resource, 5 instructions per iteration.</p><p><b>How many cycles per operation will each one take?</b></p>",
-          "es": "<p><span class=\"prog\">IF-else</span> suma cada elemento de A a lo o a hi; A está desordenado. Mínimo: 2,5 ciclos por operación; 473 predicciones erróneas de 1.000; cada una cuesta unos 10 ciclos.</p><p><span class=\"prog\">IF-simd</span>: 8 carriles, sin salto del if; su recurso más ocupado, 5 instrucciones por iteración.</p><p><b>¿Cuántos ciclos por operación tardará cada uno?</b></p>",
-          "ca": "<p><span class=\"prog\">IF-else</span> suma cada element de A a lo o a hi; A està desordenat. Mínim: 2,5 cicles per operació; 473 prediccions errònies de 1.000; cadascuna costa uns 10 cicles.</p><p><span class=\"prog\">IF-simd</span>: 8 carrils, sense salt de l'if; el seu recurs més ocupat, 5 instruccions per iteració.</p><p><b>Quants cicles per operació trigarà cadascun?</b></p>"
+          "en": "<p><span class=\"prog\">IF-else</span> adds each element of A to lo or to hi; A is in random order. Minimum: 2.5 cycles per operation; its branches are mispredicted 473 times in 1,000 operations; each one costs about 10 cycles (the branch waits for only one load).</p><p><span class=\"prog\">IF-simd</span>: 8 lanes, no branch of the if.</p><p><b>How many cycles per operation will each one take?</b></p>",
+          "es": "<p><span class=\"prog\">IF-else</span> suma cada elemento de A a lo o a hi; A está desordenado. Mínimo: 2,5 ciclos por operación; sus saltos se predicen mal 473 veces en 1.000 operaciones; cada una cuesta unos 10 ciclos (el salto espera a una sola carga (load)).</p><p><span class=\"prog\">IF-simd</span>: 8 carriles, sin salto del if.</p><p><b>¿Cuántos ciclos por operación tardará cada uno?</b></p>",
+          "ca": "<p><span class=\"prog\">IF-else</span> suma cada element de A a lo o a hi; A està desordenat. Mínim: 2,5 cicles per operació; els seus salts es prediuen malament 473 vegades en 1.000 operacions; cadascuna costa uns 10 cicles (el salt espera una sola càrrega (load)).</p><p><span class=\"prog\">IF-simd</span>: 8 carrils, sense salt de l'if.</p><p><b>Quants cicles per operació trigarà cadascun?</b></p>"
         },
         "answerMode": "numbers",
         "answers": [],
@@ -3635,6 +3670,13 @@
             }
           }
         ],
+        "help": {
+          "hint": {
+            "en": "The rules of parts 2 and 3: the minimum + mispredictions per operation × cost; and the busiest resource ÷ the lanes.",
+            "es": "Las reglas de las partes 2 y 3: el mínimo + predicciones erróneas por operación × coste; y el recurso más ocupado ÷ los carriles.",
+            "ca": "Les regles de les parts 2 i 3: el mínim + prediccions errònies per operació × cost; i el recurs més ocupat ÷ els carrils."
+          }
+        },
         "savedText": {
           "en": "<p>Prediction saved. Next, the simulator will check it.</p>",
           "es": "<p>Predicción guardada. A continuación, el simulador la comprobará.</p>",
@@ -3690,9 +3732,9 @@
                 "runSimulation"
               ],
               "text": {
-                "en": "<p>We simulate <span class=\"prog\">IF-else</span>.</p>",
-                "es": "<p>Simulamos <span class=\"prog\">IF-else</span>.</p>",
-                "ca": "<p>Simulem <span class=\"prog\">IF-else</span>.</p>"
+                "en": "<p>We simulate <span class=\"prog\">IF-else</span> (N = 1,000).</p>",
+                "es": "<p>Simulamos <span class=\"prog\">IF-else</span> (N = 1.000).</p>",
+                "ca": "<p>Simulem <span class=\"prog\">IF-else</span> (N = 1.000).</p>"
               }
             },
             {
@@ -3700,9 +3742,9 @@
                 "#cycles-per-alg-op-item"
               ],
               "text": {
-                "en": "<p><b><span class=\"prog\">IF-else</span>: {{cyclesPerAlgOp}}</b> cycles per operation. You said {{answer.q-ifelse.0}}.</p>",
-                "es": "<p><b><span class=\"prog\">IF-else</span>: {{cyclesPerAlgOp}}</b> ciclos por operación. Dijiste {{answer.q-ifelse.0}}.</p>",
-                "ca": "<p><b><span class=\"prog\">IF-else</span>: {{cyclesPerAlgOp}}</b> cicles per operació. Vas dir {{answer.q-ifelse.0}}.</p>"
+                "en": "<p><b><span class=\"prog\">IF-else</span>: {{cyclesPerAlgOp}}</b> cycles per operation.</p>",
+                "es": "<p><b><span class=\"prog\">IF-else</span>: {{cyclesPerAlgOp}}</b> ciclos por operación.</p>",
+                "ca": "<p><b><span class=\"prog\">IF-else</span>: {{cyclesPerAlgOp}}</b> cicles per operació.</p>"
               }
             },
             {
@@ -3713,9 +3755,9 @@
                 "runSimulation"
               ],
               "text": {
-                "en": "<p>We simulate <span class=\"prog\">IF-simd</span>.</p>",
-                "es": "<p>Simulamos <span class=\"prog\">IF-simd</span>.</p>",
-                "ca": "<p>Simulem <span class=\"prog\">IF-simd</span>.</p>"
+                "en": "<p>We simulate <span class=\"prog\">IF-simd</span> (N = 1,000).</p>",
+                "es": "<p>Simulamos <span class=\"prog\">IF-simd</span> (N = 1.000).</p>",
+                "ca": "<p>Simulem <span class=\"prog\">IF-simd</span> (N = 1.000).</p>"
               },
               "actions": [
                 "selectProgram:IF-simd",
@@ -3728,9 +3770,9 @@
                 "#cycles-per-alg-op-item"
               ],
               "text": {
-                "en": "<p><b><span class=\"prog\">IF-simd</span>: {{cyclesPerAlgOp}}</b> cycles per operation. You said {{answer.q-ifelse.1}}.</p>",
-                "es": "<p><b><span class=\"prog\">IF-simd</span>: {{cyclesPerAlgOp}}</b> ciclos por operación. Dijiste {{answer.q-ifelse.1}}.</p>",
-                "ca": "<p><b><span class=\"prog\">IF-simd</span>: {{cyclesPerAlgOp}}</b> cicles per operació. Vas dir {{answer.q-ifelse.1}}.</p>"
+                "en": "<p><b><span class=\"prog\">IF-simd</span>: {{cyclesPerAlgOp}}</b> cycles per operation.</p>",
+                "es": "<p><b><span class=\"prog\">IF-simd</span>: {{cyclesPerAlgOp}}</b> ciclos por operación.</p>",
+                "ca": "<p><b><span class=\"prog\">IF-simd</span>: {{cyclesPerAlgOp}}</b> cicles per operació.</p>"
               }
             },
             {
@@ -3766,9 +3808,9 @@
           ]
         },
         "description": {
-          "en": "<p>Your predictions: {{answerCheck.q-ifelse.0}} and {{answerCheck.q-ifelse.1}}.</p><p class=\"card-point\"><b><span class=\"prog\">IF-else</span></b>: 2.5 + 0.473 × 10 = 7.2 cycles per operation.</p><p class=\"card-point\"><b><span class=\"prog\">IF-simd</span></b>: 5 ÷ 8 = 0.625, 11 times less, without mispredictions.</p>",
-          "es": "<p>Tus predicciones: {{answerCheck.q-ifelse.0}} y {{answerCheck.q-ifelse.1}}.</p><p class=\"card-point\"><b><span class=\"prog\">IF-else</span></b>: 2,5 + 0,473 × 10 = 7,2 ciclos por operación.</p><p class=\"card-point\"><b><span class=\"prog\">IF-simd</span></b>: 5 ÷ 8 = 0,625, 11 veces menos, sin predicciones erróneas.</p>",
-          "ca": "<p>Les teves prediccions: {{answerCheck.q-ifelse.0}} i {{answerCheck.q-ifelse.1}}.</p><p class=\"card-point\"><b><span class=\"prog\">IF-else</span></b>: 2,5 + 0,473 × 10 = 7,2 cicles per operació.</p><p class=\"card-point\"><b><span class=\"prog\">IF-simd</span></b>: 5 ÷ 8 = 0,625, 11 vegades menys, sense prediccions errònies.</p>"
+          "en": "<p>Your predictions: {{answerCheck.q-ifelse.0}} and {{answerCheck.q-ifelse.1}}.</p><p class=\"card-point\"><b><span class=\"prog\">IF-else</span></b>: 2.5 + 0.473 × 10 = 7.2 cycles per operation.</p><p class=\"card-point\"><b><span class=\"prog\">IF-simd</span></b>: P2, 5 instructions per iteration ÷ 8 lanes = 0.625; 11 times less time, without mispredictions.</p>",
+          "es": "<p>Tus predicciones: {{answerCheck.q-ifelse.0}} y {{answerCheck.q-ifelse.1}}.</p><p class=\"card-point\"><b><span class=\"prog\">IF-else</span></b>: 2,5 + 0,473 × 10 = 7,2 ciclos por operación.</p><p class=\"card-point\"><b><span class=\"prog\">IF-simd</span></b>: P2, 5 instrucciones por iteración ÷ 8 carriles = 0,625; 11 veces menos tiempo, sin predicciones erróneas.</p>",
+          "ca": "<p>Les teves prediccions: {{answerCheck.q-ifelse.0}} i {{answerCheck.q-ifelse.1}}.</p><p class=\"card-point\"><b><span class=\"prog\">IF-else</span></b>: 2,5 + 0,473 × 10 = 7,2 cicles per operació.</p><p class=\"card-point\"><b><span class=\"prog\">IF-simd</span></b>: P2, 5 instruccions per iteració ÷ 8 carrils = 0,625; 11 vegades menys temps, sense prediccions errònies.</p>"
         },
         "anchor": "#right-panel",
         "position": "inside-top-left",
@@ -3808,9 +3850,9 @@
           "ca": "El que ja saps fer"
         },
         "description": {
-          "en": "<p class=\"card-point\"><b>Write the trace of a branch</b> from the data, and predict it with a 2-bit counter.</p><p class=\"card-point\"><b>Estimate the time</b>: the minimum + mispredictions per operation × the cost of one.</p><p class=\"card-point\"><b>Remove the branch of an if</b> with a mask, and predict its time.</p><p>For <span class=\"prog\">IF-else</span> you said {{answerCheck.q-ifelse.0}} and {{answerCheck.q-ifelse.1}}; the simulator, 7.23 and 0.65.</p><p>Real processors use the history of the branches to predict them, but no predictor guesses data in random order.</p>",
-          "es": "<p class=\"card-point\"><b>Escribir la traza de un salto</b> a partir de los datos, y predecirla con un contador de 2 bits.</p><p class=\"card-point\"><b>Estimar el tiempo</b>: el mínimo + predicciones erróneas por operación × el coste de una.</p><p class=\"card-point\"><b>Quitar el salto de un if</b> con una máscara, y predecir su tiempo.</p><p>Para <span class=\"prog\">IF-else</span> dijiste {{answerCheck.q-ifelse.0}} y {{answerCheck.q-ifelse.1}}; el simulador, 7,23 y 0,65.</p><p>Los procesadores reales usan la historia de los saltos para predecirlos, pero ningún predictor adivina datos desordenados.</p>",
-          "ca": "<p class=\"card-point\"><b>Escriure la traça d'un salt</b> a partir de les dades, i predir-la amb un comptador de 2 bits.</p><p class=\"card-point\"><b>Estimar el temps</b>: el mínim + prediccions errònies per operació × el cost d'una.</p><p class=\"card-point\"><b>Treure el salt d'un if</b> amb una màscara, i predir-ne el temps.</p><p>Per a <span class=\"prog\">IF-else</span> vas dir {{answerCheck.q-ifelse.0}} i {{answerCheck.q-ifelse.1}}; el simulador, 7,23 i 0,65.</p><p>Els processadors reals fan servir la història dels salts per predir-los, però cap predictor no endevina dades desordenades.</p>"
+          "en": "<p class=\"card-point\"><b>Write the trace of a branch</b> from the data, and count its mispredictions with a counter from 0 to 3 (of 2 bits).</p><p class=\"card-point\"><b>Estimate the time</b>: the minimum + mispredictions per operation × the cost of one.</p><p class=\"card-point\"><b>Remove the branch of an if</b> with a mask, and predict its time.</p><p>For <span class=\"prog\">IF-else</span> and <span class=\"prog\">IF-simd</span> you said {{answerCheck.q-ifelse.0}} and {{answerCheck.q-ifelse.1}}; the simulator, 7.23 and 0.65.</p><p>Real processors use the history of the branches to predict them, but no predictor guesses random data.</p>",
+          "es": "<p class=\"card-point\"><b>Escribir la traza de un salto</b> a partir de los datos, y contar sus predicciones erróneas con un contador de 0 a 3 (de 2 bits).</p><p class=\"card-point\"><b>Estimar el tiempo</b>: el mínimo + predicciones erróneas por operación × el coste de una.</p><p class=\"card-point\"><b>Quitar el salto de un if</b> con una máscara, y predecir su tiempo.</p><p>Para <span class=\"prog\">IF-else</span> e <span class=\"prog\">IF-simd</span> dijiste {{answerCheck.q-ifelse.0}} y {{answerCheck.q-ifelse.1}}; el simulador, 7,23 y 0,65.</p><p>Los procesadores reales usan la historia de los saltos para predecirlos, pero ningún predictor adivina datos aleatorios.</p>",
+          "ca": "<p class=\"card-point\"><b>Escriure la traça d'un salt</b> a partir de les dades, i comptar-ne les prediccions errònies amb un comptador de 0 a 3 (de 2 bits).</p><p class=\"card-point\"><b>Estimar el temps</b>: el mínim + prediccions errònies per operació × el cost d'una.</p><p class=\"card-point\"><b>Treure el salt d'un if</b> amb una màscara, i predir-ne el temps.</p><p>Per a <span class=\"prog\">IF-else</span> i <span class=\"prog\">IF-simd</span> vas dir {{answerCheck.q-ifelse.0}} i {{answerCheck.q-ifelse.1}}; el simulador, 7,23 i 0,65.</p><p>Els processadors reals fan servir la història dels salts per predir-los, però cap predictor no endevina dades aleatòries.</p>"
         },
         "actions": [
           "reveal:compareVersions",
@@ -3833,9 +3875,9 @@
           },
           "ideas": [
             {
-              "en": "<b>The processor predicts each branch so as not to wait</b>, and a 2-bit counter fails when the result changes: often with data in random order, almost never with data in order.",
-              "es": "<b>El procesador predice cada salto para no esperar</b>, y un contador de 2 bits falla cuando el resultado cambia: a menudo con los datos desordenados, casi nunca con los datos en orden.",
-              "ca": "<b>El processador prediu cada salt per no esperar</b>, i un comptador de 2 bits falla quan el resultat canvia: sovint amb les dades desordenades, gairebé mai amb les dades en ordre."
+              "en": "<b>The processor predicts each branch so as not to wait</b>, and a counter from 0 to 3 (of 2 bits) fails when the result changes: often with data in random order, almost never with data in order.",
+              "es": "<b>El procesador predice cada salto para no esperar</b>, y un contador de 0 a 3 (de 2 bits) falla cuando el resultado cambia: a menudo con los datos desordenados, casi nunca con los datos en orden.",
+              "ca": "<b>El processador prediu cada salt per no esperar</b>, i un comptador de 0 a 3 (de 2 bits) falla quan el resultat canvia: sovint amb les dades desordenades, gairebé mai amb les dades en ordre."
             },
             {
               "en": "<b>Each misprediction costs the resolution plus the penalty</b>, about 11 cycles in <span class=\"prog\">CondMove-random</span>: the same instructions take 2.54 or 8.08 cycles per operation.",
@@ -3844,8 +3886,8 @@
             },
             {
               "en": "<b>A mask removes the branch of an if</b>: SIMD comparisons and masked stores, without mispredictions. <span class=\"prog\">CondMove-SIMD</span>: 0.76 cycles per operation, with the data in any order.",
-              "es": "<b>Una máscara quita el salto de un if</b>: comparaciones SIMD y almacenamientos con máscara, sin predicciones erróneas. <span class=\"prog\">CondMove-SIMD</span>: 0,76 ciclos por operación, con los datos en cualquier orden.",
-              "ca": "<b>Una màscara treu el salt d'un if</b>: comparacions SIMD i emmagatzematges amb màscara, sense prediccions errònies. <span class=\"prog\">CondMove-SIMD</span>: 0,76 cicles per operació, amb les dades en qualsevol ordre."
+              "es": "<b>Una máscara quita el salto de un if</b>: comparaciones SIMD y almacenamientos con máscara (masked store), sin predicciones erróneas. <span class=\"prog\">CondMove-SIMD</span>: 0,76 ciclos por operación, con los datos en cualquier orden.",
+              "ca": "<b>Una màscara treu el salt d'un if</b>: comparacions SIMD i emmagatzematges amb màscara (masked store), sense prediccions errònies. <span class=\"prog\">CondMove-SIMD</span>: 0,76 cicles per operació, amb les dades en qualsevol ordre."
             }
           ]
         }
