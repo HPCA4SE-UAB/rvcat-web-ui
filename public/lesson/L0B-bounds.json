@@ -6,9 +6,9 @@
     "ca": "Lliçó 2. I si no hi ha lloc per a totes?"
   },
   "description": {
-    "en": "<p>What limits a loop on a processor with few resources, and what is worth improving? The <b>execution ports</b>, the widths of the processor, and a method of <b>static analysis</b> that predicts the time without simulating.</p><p>Four short parts, about 70 minutes in all. Do Lesson 1 first.</p>",
-    "es": "<p>¿Qué limita un bucle en un procesador con pocos recursos, y qué vale la pena mejorar? Los <b>puertos de ejecución</b>, los anchos del procesador, y un método de <b>análisis estático</b> que predice el tiempo sin simular.</p><p>Cuatro partes cortas, unos 70 minutos en total. Haz antes la Lección 1.</p>",
-    "ca": "<p>Què limita un bucle en un processador amb pocs recursos, i què val la pena millorar? Els <b>ports d'execució</b>, les amplades del processador, i un mètode d'<b>anàlisi estàtica</b> que prediu el temps sense simular.</p><p>Quatre parts curtes, uns 70 minuts en total. Fes abans la Lliçó 1.</p>"
+    "en": "<p>What limits a loop on a processor with few resources, and what is worth improving? The <b>execution ports</b>, the widths of the processor, and a method of <b>static analysis</b> that predicts the time without simulating.</p><p>Five short parts, about 80 minutes in all. Do Lesson 1 first.</p>",
+    "es": "<p>¿Qué limita un bucle en un procesador con pocos recursos, y qué vale la pena mejorar? Los <b>puertos de ejecución</b>, los anchos del procesador, y un método de <b>análisis estático</b> que predice el tiempo sin simular.</p><p>Cinco partes cortas, unos 80 minutos en total. Haz antes la Lección 1.</p>",
+    "ca": "<p>Què limita un bucle en un processador amb pocs recursos, i què val la pena millorar? Els <b>ports d'execució</b>, les amplades del processador, i un mètode d'<b>anàlisi estàtica</b> que prediu el temps sense simular.</p><p>Cinc parts curtes, uns 80 minuts en total. Fes abans la Lliçó 1.</p>"
   },
   "version": 1,
   "programs": [
@@ -1134,9 +1134,9 @@
           "ca": "Lliçó 2. I si no hi ha lloc per a totes?"
         },
         "description": {
-          "en": "<p>In Lesson 1 you predicted the time of a loop from its dependences, on a processor with <b>resources to spare</b>. Real processors have limited resources. This lesson gives a method to predict, <b>without simulating</b>, how long a loop takes, what limits it and what is worth improving.</p><p>Do the <b>four parts</b> in order: at the end of each one you come back here.</p>",
-          "es": "<p>En la Lección 1 predijiste el tiempo de un bucle por sus dependencias, en un procesador con <b>recursos de sobra</b>. Los procesadores reales tienen recursos limitados. Esta lección da un método para predecir, <b>sin simular</b>, cuánto tarda un bucle, qué lo limita y qué vale la pena mejorar.</p><p>Haz las <b>cuatro partes</b> en orden: al final de cada una vuelves aquí.</p>",
-          "ca": "<p>A la Lliçó 1 vas predir el temps d'un bucle per les seves dependències, en un processador amb <b>recursos de sobres</b>. Els processadors reals tenen recursos limitats. Aquesta lliçó dona un mètode per predir, <b>sense simular</b>, quant triga un bucle, què el limita i què val la pena millorar.</p><p>Fes les <b>quatre parts</b> en ordre: al final de cadascuna tornes aquí.</p>"
+          "en": "<p>In Lesson 1 you predicted the time of a loop from its dependences, on a processor with <b>resources to spare</b>. Real processors have limited resources. This lesson gives a method to predict, <b>without simulating</b>, how long a loop takes, what limits it and what is worth improving.</p><p>Do the <b>five parts</b> in order: at the end of each one you come back here.</p>",
+          "es": "<p>En la Lección 1 predijiste el tiempo de un bucle por sus dependencias, en un procesador con <b>recursos de sobra</b>. Los procesadores reales tienen recursos limitados. Esta lección da un método para predecir, <b>sin simular</b>, cuánto tarda un bucle, qué lo limita y qué vale la pena mejorar.</p><p>Haz las <b>cinco partes</b> en orden: al final de cada una vuelves aquí.</p>",
+          "ca": "<p>A la Lliçó 1 vas predir el temps d'un bucle per les seves dependències, en un processador amb <b>recursos de sobres</b>. Els processadors reals tenen recursos limitats. Aquesta lliçó dona un mètode per predir, <b>sense simular</b>, quant triga un bucle, què el limita i què val la pena millorar.</p><p>Fes les <b>cinc parts</b> en ordre: al final de cadascuna tornes aquí.</p>"
         }
       },
       {

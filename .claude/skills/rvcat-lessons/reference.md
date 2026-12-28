@@ -141,6 +141,7 @@ parentheses (`{{resource.P1+P3}}` for names with `+`).
 | `cacheTrace:KEY=VALUE` | `step=N|end`, `grid=on|off`, `hex=on|off`, `mode=global|trace`, `play=N|off` (N accesses per second) |
 | `reveal:P1,P2`, `hide:P1,P2` | parts of §4 |
 | `sidePanel:hide|show`, `processorPanel:fold|unfold` | layout |
+| `compareWith:NAME` | the functional execution compares the results with those of the program NAME ("Are the results the same as those of…?"); after a simulation, with `reveal:execution,compareVersions` in the actions of the card (a stop of a guide cannot point at a part still hidden). Example: `scale-check` of `L0C-simd` |
 | `programView:type|perf` | columns of the Program panel (operation types / latencies and ports) |
 | `sourceCode:open|close` | the C source above the instructions |
 | `click:SELECTOR`, `waitFor:SELECTOR`, `wait:MS` | generic |

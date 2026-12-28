@@ -1,0 +1,3581 @@
+{
+  "lesson": "L0C-simd",
+  "title": {
+    "en": "Lesson 3. What if an instruction does several operations?",
+    "es": "Lección 3. ¿Y si una instrucción hace varias operaciones?",
+    "ca": "Lliçó 3. I si una instrucció fa diverses operacions?"
+  },
+  "description": {
+    "en": "<p>What if one instruction does the same operation on several pieces of data? The <b>SIMD</b> instructions: how much they gain, which loops can use them, and how to check that the result is the same.</p><p>Four short parts, about 40 minutes in all. Do Lessons 1 and 2 first.</p>",
+    "es": "<p>¿Y si una instrucción hace la misma operación sobre varios datos? Las instrucciones <b>SIMD</b>: cuánto se gana, qué bucles las pueden usar, y cómo comprobar que el resultado es el mismo.</p><p>Cuatro partes cortas, unos 40 minutos en total. Haz antes las lecciones 1 y 2.</p>",
+    "ca": "<p>I si una instrucció fa la mateixa operació sobre diverses dades? Les instruccions <b>SIMD</b>: quant es guanya, quins bucles les poden fer servir, i com comprovar que el resultat és el mateix.</p><p>Quatre parts curtes, uns 40 minuts en total. Fes abans les lliçons 1 i 2.</p>"
+  },
+  "version": 1,
+  "programs": [
+    {
+      "name": "SCALE",
+      "description": "void SCALE(float X[], float Y[],\n           float a, int N)\n{\n  for (int i=0; i<N; i++)\n    Y[i] = a * X[i];\n}",
+      "sourceNote": {
+        "en": "executable: random values; each element of X, multiplied by a, is written in Y",
+        "es": "ejecutable: valores aleatorios; cada elemento de X, multiplicado por a, se escribe en Y",
+        "ca": "executable: valors aleatoris; cada element de X, multiplicat per a, s'escriu a Y"
+      },
+      "compile": "gcc -O2 scale.c -o SCALE",
+      "N": 1000,
+      "vlen": null,
+      "rep": 1,
+      "repIndependent": true,
+      "repStrides": {},
+      "mapWidth": {},
+      "declarations": [
+        {
+          "name": "i",
+          "role": "index",
+          "type": "INT",
+          "size": "word"
+        },
+        {
+          "name": "c",
+          "role": "condition",
+          "type": "INT",
+          "size": "word"
+        },
+        {
+          "name": "N",
+          "role": "read-only",
+          "type": "INT",
+          "size": "word"
+        },
+        {
+          "name": "X",
+          "role": "array",
+          "type": "FLOAT",
+          "size": "single"
+        },
+        {
+          "name": "Y",
+          "role": "array",
+          "type": "FLOAT",
+          "size": "single"
+        },
+        {
+          "name": "x",
+          "role": "data",
+          "type": "FLOAT",
+          "size": "single"
+        },
+        {
+          "name": "y",
+          "role": "data",
+          "type": "FLOAT",
+          "size": "single"
+        },
+        {
+          "name": "a",
+          "role": "read-only",
+          "type": "FLOAT",
+          "size": "single"
+        }
+      ],
+      "data": {
+        "seed": 1,
+        "arrays": {
+          "X": {
+            "length": "N",
+            "init": {
+              "kind": "random",
+              "min": 0,
+              "max": 1
+            }
+          },
+          "Y": {
+            "length": "N",
+            "init": {
+              "kind": "constant",
+              "value": 0
+            }
+          }
+        },
+        "registers": {
+          "a": 3
+        },
+        "results": [
+          "Y"
+        ]
+      },
+      "instruction_list": [
+        {
+          "text": "i = 0",
+          "type": "INT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "i",
+          "source1": "",
+          "source2": "",
+          "source3": "",
+          "constant": "0",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 4
+        },
+        {
+          "label": "Loop",
+          "text": "x = X[i]",
+          "type": "MEM",
+          "oper": "LOAD",
+          "size": "word",
+          "destin": "x",
+          "source1": "i",
+          "source2": "X",
+          "source3": "",
+          "constant": "",
+          "stride": 0,
+          "lanes": 1,
+          "cLine": 5
+        },
+        {
+          "text": "y = a * x",
+          "type": "FLOAT",
+          "oper": "MUL",
+          "size": "single",
+          "destin": "y",
+          "source1": "a",
+          "source2": "x",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 5
+        },
+        {
+          "text": "Y[i] = y",
+          "type": "MEM",
+          "oper": "STORE",
+          "size": "word",
+          "destin": "",
+          "source1": "y",
+          "source2": "Y",
+          "source3": "i",
+          "constant": "",
+          "stride": 0,
+          "lanes": 1,
+          "cLine": 5
+        },
+        {
+          "text": "i = i + 1",
+          "type": "INT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "i",
+          "source1": "i",
+          "source2": "",
+          "source3": "",
+          "constant": "1",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 4
+        },
+        {
+          "text": "c = i != N",
+          "type": "INT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "c",
+          "source1": "i",
+          "source2": "N",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 4
+        },
+        {
+          "text": "if c go to Loop",
+          "type": "BRANCH",
+          "oper": "",
+          "size": "",
+          "destin": "",
+          "source1": "c",
+          "source2": "",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 4
+        }
+      ],
+      "epilogue": []
+    },
+    {
+      "name": "SCALE-SIMD",
+      "description": "void SCALE(float X[], float Y[],\n           float a, int N)\n{\n  for (int i=0; i<N; i++)\n    Y[i] = a * X[i];\n}",
+      "sourceNote": {
+        "en": "executable: the values of SCALE, 4 at a time (16-byte registers): 4 elements per iteration. N must be a multiple of 4",
+        "es": "ejecutable: los valores de SCALE, de 4 en 4 (registros de 16 bytes): 4 elementos por iteración. N debe ser múltiplo de 4",
+        "ca": "executable: els valors de SCALE, de 4 en 4 (registres de 16 bytes): 4 elements per iteració. N ha de ser múltiple de 4"
+      },
+      "compile": "gcc -O2 -msse2 -ftree-vectorize scale.c -o SCALE-SIMD",
+      "N": 1000,
+      "vlen": 16,
+      "rep": 1,
+      "repIndependent": true,
+      "repStrides": {},
+      "mapWidth": {},
+      "declarations": [
+        {
+          "name": "i",
+          "role": "index",
+          "type": "INT",
+          "size": "word"
+        },
+        {
+          "name": "c",
+          "role": "condition",
+          "type": "INT",
+          "size": "word"
+        },
+        {
+          "name": "N",
+          "role": "read-only",
+          "type": "INT",
+          "size": "word"
+        },
+        {
+          "name": "X",
+          "role": "array",
+          "type": "FLOAT",
+          "size": "single"
+        },
+        {
+          "name": "Y",
+          "role": "array",
+          "type": "FLOAT",
+          "size": "single"
+        },
+        {
+          "name": "x",
+          "role": "data",
+          "type": "FLOAT",
+          "size": "single",
+          "lanes": 4
+        },
+        {
+          "name": "y",
+          "role": "data",
+          "type": "FLOAT",
+          "size": "single",
+          "lanes": 4
+        },
+        {
+          "name": "a",
+          "role": "read-only",
+          "type": "FLOAT",
+          "size": "single"
+        }
+      ],
+      "data": {
+        "seed": 1,
+        "arrays": {
+          "X": {
+            "length": "N",
+            "init": {
+              "kind": "random",
+              "min": 0,
+              "max": 1
+            }
+          },
+          "Y": {
+            "length": "N",
+            "init": {
+              "kind": "constant",
+              "value": 0
+            }
+          }
+        },
+        "registers": {
+          "a": 3
+        },
+        "results": [
+          "Y"
+        ]
+      },
+      "instruction_list": [
+        {
+          "text": "i = 0",
+          "type": "INT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "i",
+          "source1": "",
+          "source2": "",
+          "source3": "",
+          "constant": "0",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 4
+        },
+        {
+          "label": "Loop",
+          "text": "x[0:3] = X[i:i+3]",
+          "type": "VMEM",
+          "oper": "LOAD",
+          "size": "word",
+          "destin": "x",
+          "source1": "i",
+          "source2": "X",
+          "source3": "",
+          "constant": "",
+          "stride": 0,
+          "lanes": 4,
+          "cLine": 5
+        },
+        {
+          "text": "y[0:3] = x[0:3] * a",
+          "type": "VFLOAT",
+          "oper": "MUL",
+          "size": "single",
+          "destin": "y",
+          "source1": "x",
+          "source2": "a",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 4,
+          "cLine": 5
+        },
+        {
+          "text": "Y[i:i+3] = y[0:3]",
+          "type": "VMEM",
+          "oper": "STORE",
+          "size": "word",
+          "destin": "",
+          "source1": "y",
+          "source2": "Y",
+          "source3": "i",
+          "constant": "",
+          "stride": 0,
+          "lanes": 4,
+          "cLine": 5
+        },
+        {
+          "text": "i = i + 4",
+          "type": "INT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "i",
+          "source1": "i",
+          "source2": "",
+          "source3": "",
+          "constant": "4",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 4
+        },
+        {
+          "text": "c = i != N",
+          "type": "INT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "c",
+          "source1": "i",
+          "source2": "N",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 4
+        },
+        {
+          "text": "if c go to Loop",
+          "type": "BRANCH",
+          "oper": "",
+          "size": "",
+          "destin": "",
+          "source1": "c",
+          "source2": "",
+          "source3": "",
+          "constant": "",
+          "stride": 4,
+          "lanes": 1,
+          "cLine": 4
+        }
+      ],
+      "epilogue": []
+    },
+    "Base",
+    {
+      "name": "Base-SIMD",
+      "description": "float Base(float V[], float W[], int N)\n{\n  float sum = 0;\n  for (int i=0; i<N; i++) {\n    sum = sum + V[i] + W[i];\n  }\n  return sum;\n}",
+      "sourceNote": {
+        "en": "executable: the values of Base, 4 at a time: 4 partial sums, one in each lane of vs, added at the end in two steps (another rounding). N must be a multiple of 4",
+        "es": "ejecutable: los valores de Base, de 4 en 4: 4 sumas parciales, una en cada carril de vs, que se suman al final en dos pasos (otro redondeo). N debe ser múltiplo de 4",
+        "ca": "executable: els valors de Base, de 4 en 4: 4 sumes parcials, una a cada carril de vs, que se sumen al final en dos passos (un altre arrodoniment). N ha de ser múltiple de 4"
+      },
+      "compile": "gcc -O2 -msse2 -ftree-vectorize -ffast-math sum.c -o Base-SIMD",
+      "N": 1000,
+      "vlen": 16,
+      "rep": 1,
+      "repIndependent": true,
+      "repStrides": {},
+      "mapWidth": {},
+      "declarations": [
+        {
+          "name": "V",
+          "role": "array",
+          "type": "FLOAT",
+          "size": "single"
+        },
+        {
+          "name": "W",
+          "role": "array",
+          "type": "FLOAT",
+          "size": "single"
+        },
+        {
+          "name": "i",
+          "role": "index",
+          "type": "INT",
+          "size": "word"
+        },
+        {
+          "name": "c",
+          "role": "condition",
+          "type": "INT",
+          "size": "word"
+        },
+        {
+          "name": "N",
+          "role": "read-only",
+          "type": "INT",
+          "size": "word"
+        },
+        {
+          "name": "sum",
+          "role": "data",
+          "type": "FLOAT",
+          "size": "single"
+        },
+        {
+          "name": "vs",
+          "role": "data",
+          "type": "FLOAT",
+          "size": "single",
+          "lanes": 4
+        },
+        {
+          "name": "a",
+          "role": "data",
+          "type": "FLOAT",
+          "size": "single",
+          "lanes": 4
+        },
+        {
+          "name": "b",
+          "role": "data",
+          "type": "FLOAT",
+          "size": "single",
+          "lanes": 4
+        },
+        {
+          "name": "h",
+          "role": "data",
+          "type": "FLOAT",
+          "size": "single",
+          "lanes": 4
+        },
+        {
+          "name": "l",
+          "role": "data",
+          "type": "FLOAT",
+          "size": "single",
+          "lanes": 4
+        }
+      ],
+      "data": {
+        "seed": 2,
+        "arrays": {
+          "V": {
+            "length": "N",
+            "init": {
+              "kind": "random",
+              "min": 0,
+              "max": 1
+            }
+          },
+          "W": {
+            "length": "N",
+            "init": {
+              "kind": "random",
+              "min": 0,
+              "max": 1
+            }
+          }
+        },
+        "registers": {},
+        "results": [
+          "sum"
+        ]
+      },
+      "instruction_list": [
+        {
+          "text": "vs[0:3] = 0.0",
+          "type": "VFLOAT",
+          "oper": "ADD",
+          "size": "single",
+          "destin": "vs",
+          "source1": "",
+          "source2": "",
+          "source3": "",
+          "constant": "0.0",
+          "stride": 1,
+          "lanes": 4,
+          "cLine": 3
+        },
+        {
+          "text": "i = 0",
+          "type": "INT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "i",
+          "source1": "",
+          "source2": "",
+          "source3": "",
+          "constant": "0",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 4
+        },
+        {
+          "label": "Loop",
+          "text": "a[0:3] = V[i:i+3]",
+          "type": "VMEM",
+          "oper": "LOAD",
+          "size": "word",
+          "destin": "a",
+          "source1": "i",
+          "source2": "V",
+          "source3": "",
+          "constant": "",
+          "stride": 0,
+          "lanes": 4,
+          "cLine": 5
+        },
+        {
+          "text": "vs[0:3] = vs[0:3] + a[0:3]",
+          "type": "VFLOAT",
+          "oper": "ADD",
+          "size": "single",
+          "destin": "vs",
+          "source1": "vs",
+          "source2": "a",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 4,
+          "cLine": 5
+        },
+        {
+          "text": "b[0:3] = W[i:i+3]",
+          "type": "VMEM",
+          "oper": "LOAD",
+          "size": "word",
+          "destin": "b",
+          "source1": "i",
+          "source2": "W",
+          "source3": "",
+          "constant": "",
+          "stride": 0,
+          "lanes": 4,
+          "cLine": 5
+        },
+        {
+          "text": "vs[0:3] = vs[0:3] + b[0:3]",
+          "type": "VFLOAT",
+          "oper": "ADD",
+          "size": "single",
+          "destin": "vs",
+          "source1": "vs",
+          "source2": "b",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 4,
+          "cLine": 5
+        },
+        {
+          "text": "i = i + 4",
+          "type": "INT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "i",
+          "source1": "i",
+          "source2": "",
+          "source3": "",
+          "constant": "4",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 4
+        },
+        {
+          "text": "c = i != N",
+          "type": "INT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "c",
+          "source1": "i",
+          "source2": "N",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 4
+        },
+        {
+          "text": "if c go to Loop",
+          "type": "BRANCH",
+          "oper": "",
+          "size": "",
+          "destin": "",
+          "source1": "c",
+          "source2": "",
+          "source3": "",
+          "constant": "",
+          "stride": 4,
+          "lanes": 1,
+          "cLine": 4
+        },
+        {
+          "text": "h[0:3] = shuffle(vs[0:3], [2, 3, 0, 1])",
+          "type": "VFLOAT",
+          "oper": "SHUFFLE",
+          "size": "single",
+          "destin": "h",
+          "source1": "vs",
+          "source2": "",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 4,
+          "cLine": 7
+        },
+        {
+          "text": "l[0:3] = vs[0:3] + h[0:3]",
+          "type": "VFLOAT",
+          "oper": "ADD",
+          "size": "single",
+          "destin": "l",
+          "source1": "vs",
+          "source2": "h",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 4,
+          "cLine": 7
+        },
+        {
+          "text": "h[0:3] = shuffle(l[0:3], [1, 0, 3, 2])",
+          "type": "VFLOAT",
+          "oper": "SHUFFLE",
+          "size": "single",
+          "destin": "h",
+          "source1": "l",
+          "source2": "",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 4,
+          "cLine": 7
+        },
+        {
+          "text": "sum = l[0] + h[0]",
+          "type": "FLOAT",
+          "oper": "ADD",
+          "size": "single",
+          "destin": "sum",
+          "source1": "l",
+          "source2": "h",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 7
+        }
+      ],
+      "epilogue": []
+    },
+    "V1",
+    {
+      "name": "V1-SIMD",
+      "description": "float V1(float V[], float W[], int N)\n{\n  float sum = 0;\n  for (int i=0; i<N; i++)\n    sum = sum + (V[i] + W[i]);\n  return sum;\n}",
+      "sourceNote": {
+        "en": "executable: the values of V1, 4 at a time: V and W are added first, lane by lane, and then to the 4 partial sums of vs, added at the end in two steps. N must be a multiple of 4",
+        "es": "ejecutable: los valores de V1, de 4 en 4: primero se suman V y W, carril a carril, y después a las 4 sumas parciales de vs, que se suman al final en dos pasos. N debe ser múltiplo de 4",
+        "ca": "executable: els valors de V1, de 4 en 4: primer se sumen V i W, carril a carril, i després a les 4 sumes parcials de vs, que se sumen al final en dos passos. N ha de ser múltiple de 4"
+      },
+      "compile": "gcc -O2 -msse2 -ftree-vectorize -ffast-math sum_v1.c -o V1-SIMD",
+      "N": 1000,
+      "vlen": 16,
+      "rep": 1,
+      "repIndependent": true,
+      "repStrides": {},
+      "mapWidth": {},
+      "declarations": [
+        {
+          "name": "V",
+          "role": "array",
+          "type": "FLOAT",
+          "size": "single"
+        },
+        {
+          "name": "W",
+          "role": "array",
+          "type": "FLOAT",
+          "size": "single"
+        },
+        {
+          "name": "i",
+          "role": "index",
+          "type": "INT",
+          "size": "word"
+        },
+        {
+          "name": "c",
+          "role": "condition",
+          "type": "INT",
+          "size": "word"
+        },
+        {
+          "name": "N",
+          "role": "read-only",
+          "type": "INT",
+          "size": "word"
+        },
+        {
+          "name": "sum",
+          "role": "data",
+          "type": "FLOAT",
+          "size": "single"
+        },
+        {
+          "name": "vs",
+          "role": "data",
+          "type": "FLOAT",
+          "size": "single",
+          "lanes": 4
+        },
+        {
+          "name": "a",
+          "role": "data",
+          "type": "FLOAT",
+          "size": "single",
+          "lanes": 4
+        },
+        {
+          "name": "b",
+          "role": "data",
+          "type": "FLOAT",
+          "size": "single",
+          "lanes": 4
+        },
+        {
+          "name": "h",
+          "role": "data",
+          "type": "FLOAT",
+          "size": "single",
+          "lanes": 4
+        },
+        {
+          "name": "l",
+          "role": "data",
+          "type": "FLOAT",
+          "size": "single",
+          "lanes": 4
+        }
+      ],
+      "data": {
+        "seed": 2,
+        "arrays": {
+          "V": {
+            "length": "N",
+            "init": {
+              "kind": "random",
+              "min": 0,
+              "max": 1
+            }
+          },
+          "W": {
+            "length": "N",
+            "init": {
+              "kind": "random",
+              "min": 0,
+              "max": 1
+            }
+          }
+        },
+        "registers": {},
+        "results": [
+          "sum"
+        ]
+      },
+      "instruction_list": [
+        {
+          "text": "vs[0:3] = 0.0",
+          "type": "VFLOAT",
+          "oper": "ADD",
+          "size": "single",
+          "destin": "vs",
+          "source1": "",
+          "source2": "",
+          "source3": "",
+          "constant": "0.0",
+          "stride": 1,
+          "lanes": 4,
+          "cLine": 3
+        },
+        {
+          "text": "i = 0",
+          "type": "INT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "i",
+          "source1": "",
+          "source2": "",
+          "source3": "",
+          "constant": "0",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 4
+        },
+        {
+          "label": "Loop",
+          "text": "a[0:3] = V[i:i+3]",
+          "type": "VMEM",
+          "oper": "LOAD",
+          "size": "word",
+          "destin": "a",
+          "source1": "i",
+          "source2": "V",
+          "source3": "",
+          "constant": "",
+          "stride": 0,
+          "lanes": 4,
+          "cLine": 5
+        },
+        {
+          "text": "b[0:3] = W[i:i+3]",
+          "type": "VMEM",
+          "oper": "LOAD",
+          "size": "word",
+          "destin": "b",
+          "source1": "i",
+          "source2": "W",
+          "source3": "",
+          "constant": "",
+          "stride": 0,
+          "lanes": 4,
+          "cLine": 5
+        },
+        {
+          "text": "a[0:3] = a[0:3] + b[0:3]",
+          "type": "VFLOAT",
+          "oper": "ADD",
+          "size": "single",
+          "destin": "a",
+          "source1": "a",
+          "source2": "b",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 4,
+          "cLine": 5
+        },
+        {
+          "text": "vs[0:3] = vs[0:3] + a[0:3]",
+          "type": "VFLOAT",
+          "oper": "ADD",
+          "size": "single",
+          "destin": "vs",
+          "source1": "vs",
+          "source2": "a",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 4,
+          "cLine": 5
+        },
+        {
+          "text": "i = i + 4",
+          "type": "INT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "i",
+          "source1": "i",
+          "source2": "",
+          "source3": "",
+          "constant": "4",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 4
+        },
+        {
+          "text": "c = i != N",
+          "type": "INT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "c",
+          "source1": "i",
+          "source2": "N",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 4
+        },
+        {
+          "text": "if c go to Loop",
+          "type": "BRANCH",
+          "oper": "",
+          "size": "",
+          "destin": "",
+          "source1": "c",
+          "source2": "",
+          "source3": "",
+          "constant": "",
+          "stride": 4,
+          "lanes": 1,
+          "cLine": 4
+        },
+        {
+          "text": "h[0:3] = shuffle(vs[0:3], [2, 3, 0, 1])",
+          "type": "VFLOAT",
+          "oper": "SHUFFLE",
+          "size": "single",
+          "destin": "h",
+          "source1": "vs",
+          "source2": "",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 4,
+          "cLine": 6
+        },
+        {
+          "text": "l[0:3] = vs[0:3] + h[0:3]",
+          "type": "VFLOAT",
+          "oper": "ADD",
+          "size": "single",
+          "destin": "l",
+          "source1": "vs",
+          "source2": "h",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 4,
+          "cLine": 6
+        },
+        {
+          "text": "h[0:3] = shuffle(l[0:3], [1, 0, 3, 2])",
+          "type": "VFLOAT",
+          "oper": "SHUFFLE",
+          "size": "single",
+          "destin": "h",
+          "source1": "l",
+          "source2": "",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 4,
+          "cLine": 6
+        },
+        {
+          "text": "sum = l[0] + h[0]",
+          "type": "FLOAT",
+          "oper": "ADD",
+          "size": "single",
+          "destin": "sum",
+          "source1": "l",
+          "source2": "h",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 6
+        }
+      ],
+      "epilogue": []
+    },
+    {
+      "name": "PREFIX",
+      "description": "void PREFIX(float X[], float Y[],\n            float k, int N)\n{\n  float s = 0;\n  float *p = X, *q = Y;\n  for (int i=0; i<N; i++) {\n    s = s + *p++;\n    *q++ = k * s;\n  }\n}",
+      "sourceNote": {
+        "en": "executable: random values; each element of Y is the sum of the elements of X up to it, multiplied by k. The pointers p and q go through X and Y: in the instructions, X[p] is *p",
+        "es": "ejecutable: valores aleatorios; cada elemento de Y es la suma de los elementos de X hasta él, multiplicada por k. Los punteros p y q recorren X e Y: en las instrucciones, X[p] es *p",
+        "ca": "executable: valors aleatoris; cada element de Y és la suma dels elements de X fins a ell, multiplicada per k. Els punters p i q recorren X i Y: a les instruccions, X[p] és *p"
+      },
+      "compile": "gcc -O2 prefix.c -o PREFIX",
+      "N": 1000,
+      "vlen": null,
+      "rep": 1,
+      "repIndependent": true,
+      "repStrides": {},
+      "mapWidth": {},
+      "declarations": [
+        {
+          "name": "X",
+          "role": "array",
+          "type": "FLOAT",
+          "size": "single"
+        },
+        {
+          "name": "Y",
+          "role": "array",
+          "type": "FLOAT",
+          "size": "single"
+        },
+        {
+          "name": "i",
+          "role": "index",
+          "type": "INT",
+          "size": "word"
+        },
+        {
+          "name": "c",
+          "role": "condition",
+          "type": "INT",
+          "size": "word"
+        },
+        {
+          "name": "N",
+          "role": "read-only",
+          "type": "INT",
+          "size": "word"
+        },
+        {
+          "name": "x",
+          "role": "data",
+          "type": "FLOAT",
+          "size": "single"
+        },
+        {
+          "name": "s",
+          "role": "data",
+          "type": "FLOAT",
+          "size": "single"
+        },
+        {
+          "name": "y",
+          "role": "data",
+          "type": "FLOAT",
+          "size": "single"
+        },
+        {
+          "name": "k",
+          "role": "read-only",
+          "type": "FLOAT",
+          "size": "single"
+        },
+        {
+          "name": "p",
+          "role": "index",
+          "type": "INT",
+          "size": "word"
+        },
+        {
+          "name": "q",
+          "role": "index",
+          "type": "INT",
+          "size": "word"
+        }
+      ],
+      "data": {
+        "seed": 3,
+        "arrays": {
+          "X": {
+            "length": "N",
+            "init": {
+              "kind": "random",
+              "min": 0,
+              "max": 1
+            }
+          },
+          "Y": {
+            "length": "N",
+            "init": {
+              "kind": "constant",
+              "value": 0
+            }
+          }
+        },
+        "registers": {
+          "k": 2
+        },
+        "results": [
+          "Y"
+        ]
+      },
+      "instruction_list": [
+        {
+          "text": "s = 0.0",
+          "type": "FLOAT",
+          "oper": "ADD",
+          "size": "single",
+          "destin": "s",
+          "source1": "",
+          "source2": "",
+          "source3": "",
+          "constant": "0.0",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 4
+        },
+        {
+          "text": "p = 0",
+          "type": "INT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "p",
+          "source1": "",
+          "source2": "",
+          "source3": "",
+          "constant": "0",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 5
+        },
+        {
+          "text": "q = 0",
+          "type": "INT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "q",
+          "source1": "",
+          "source2": "",
+          "source3": "",
+          "constant": "0",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 5
+        },
+        {
+          "text": "i = 0",
+          "type": "INT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "i",
+          "source1": "",
+          "source2": "",
+          "source3": "",
+          "constant": "0",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 6
+        },
+        {
+          "label": "Loop",
+          "text": "x = X[p]",
+          "type": "MEM",
+          "oper": "LOAD",
+          "size": "word",
+          "destin": "x",
+          "source1": "p",
+          "source2": "X",
+          "source3": "",
+          "constant": "",
+          "stride": 0,
+          "lanes": 1,
+          "cLine": 7
+        },
+        {
+          "text": "s = s + x",
+          "type": "FLOAT",
+          "oper": "ADD",
+          "size": "single",
+          "destin": "s",
+          "source1": "s",
+          "source2": "x",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 7
+        },
+        {
+          "text": "y = k * s",
+          "type": "FLOAT",
+          "oper": "MUL",
+          "size": "single",
+          "destin": "y",
+          "source1": "k",
+          "source2": "s",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 8
+        },
+        {
+          "text": "Y[q] = y",
+          "type": "MEM",
+          "oper": "STORE",
+          "size": "word",
+          "destin": "",
+          "source1": "y",
+          "source2": "Y",
+          "source3": "q",
+          "constant": "",
+          "stride": 0,
+          "lanes": 1,
+          "cLine": 8
+        },
+        {
+          "text": "p = p + 1",
+          "type": "INT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "p",
+          "source1": "p",
+          "source2": "",
+          "source3": "",
+          "constant": "1",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 7
+        },
+        {
+          "text": "q = q + 1",
+          "type": "INT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "q",
+          "source1": "q",
+          "source2": "",
+          "source3": "",
+          "constant": "1",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 8
+        },
+        {
+          "text": "i = i + 1",
+          "type": "INT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "i",
+          "source1": "i",
+          "source2": "",
+          "source3": "",
+          "constant": "1",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 6
+        },
+        {
+          "text": "c = i != N",
+          "type": "INT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "c",
+          "source1": "i",
+          "source2": "N",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 6
+        },
+        {
+          "text": "if c go to Loop",
+          "type": "BRANCH",
+          "oper": "",
+          "size": "",
+          "destin": "",
+          "source1": "c",
+          "source2": "",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 6
+        }
+      ],
+      "epilogue": []
+    },
+    {
+      "name": "DOT",
+      "description": "float DOT(float X[], float Y[], int N)\n{\n  float sum = 0;\n  for (int i=0; i<N; i++)\n    sum = sum + X[i] * Y[i];\n  return sum;\n}",
+      "sourceNote": {
+        "en": "executable: random values; the dot product of X and Y",
+        "es": "ejecutable: valores aleatorios; el producto escalar de X e Y",
+        "ca": "executable: valors aleatoris; el producte escalar de X i Y"
+      },
+      "compile": "gcc -O2 dot.c -o DOT",
+      "N": 1000,
+      "vlen": null,
+      "rep": 1,
+      "repIndependent": true,
+      "repStrides": {},
+      "mapWidth": {},
+      "declarations": [
+        {
+          "name": "X",
+          "role": "array",
+          "type": "FLOAT",
+          "size": "single"
+        },
+        {
+          "name": "Y",
+          "role": "array",
+          "type": "FLOAT",
+          "size": "single"
+        },
+        {
+          "name": "i",
+          "role": "index",
+          "type": "INT",
+          "size": "word"
+        },
+        {
+          "name": "c",
+          "role": "condition",
+          "type": "INT",
+          "size": "word"
+        },
+        {
+          "name": "N",
+          "role": "read-only",
+          "type": "INT",
+          "size": "word"
+        },
+        {
+          "name": "sum",
+          "role": "data",
+          "type": "FLOAT",
+          "size": "single"
+        },
+        {
+          "name": "x",
+          "role": "data",
+          "type": "FLOAT",
+          "size": "single"
+        },
+        {
+          "name": "y",
+          "role": "data",
+          "type": "FLOAT",
+          "size": "single"
+        }
+      ],
+      "data": {
+        "seed": 4,
+        "arrays": {
+          "X": {
+            "length": "N",
+            "init": {
+              "kind": "random",
+              "min": 0,
+              "max": 1
+            }
+          },
+          "Y": {
+            "length": "N",
+            "init": {
+              "kind": "random",
+              "min": 0,
+              "max": 1
+            }
+          }
+        },
+        "registers": {},
+        "results": [
+          "sum"
+        ]
+      },
+      "instruction_list": [
+        {
+          "text": "sum = 0.0",
+          "type": "FLOAT",
+          "oper": "ADD",
+          "size": "single",
+          "destin": "sum",
+          "source1": "",
+          "source2": "",
+          "source3": "",
+          "constant": "0.0",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 3
+        },
+        {
+          "text": "i = 0",
+          "type": "INT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "i",
+          "source1": "",
+          "source2": "",
+          "source3": "",
+          "constant": "0",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 4
+        },
+        {
+          "label": "Loop",
+          "text": "x = X[i]",
+          "type": "MEM",
+          "oper": "LOAD",
+          "size": "word",
+          "destin": "x",
+          "source1": "i",
+          "source2": "X",
+          "source3": "",
+          "constant": "",
+          "stride": 0,
+          "lanes": 1,
+          "cLine": 5
+        },
+        {
+          "text": "y = Y[i]",
+          "type": "MEM",
+          "oper": "LOAD",
+          "size": "word",
+          "destin": "y",
+          "source1": "i",
+          "source2": "Y",
+          "source3": "",
+          "constant": "",
+          "stride": 0,
+          "lanes": 1,
+          "cLine": 5
+        },
+        {
+          "text": "x = x * y",
+          "type": "FLOAT",
+          "oper": "MUL",
+          "size": "single",
+          "destin": "x",
+          "source1": "x",
+          "source2": "y",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 5
+        },
+        {
+          "text": "sum = sum + x",
+          "type": "FLOAT",
+          "oper": "ADD",
+          "size": "single",
+          "destin": "sum",
+          "source1": "sum",
+          "source2": "x",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 5
+        },
+        {
+          "text": "i = i + 1",
+          "type": "INT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "i",
+          "source1": "i",
+          "source2": "",
+          "source3": "",
+          "constant": "1",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 4
+        },
+        {
+          "text": "c = i != N",
+          "type": "INT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "c",
+          "source1": "i",
+          "source2": "N",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 4
+        },
+        {
+          "text": "if c go to Loop",
+          "type": "BRANCH",
+          "oper": "",
+          "size": "",
+          "destin": "",
+          "source1": "c",
+          "source2": "",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 4
+        }
+      ],
+      "epilogue": []
+    },
+    {
+      "name": "DOT-SIMD",
+      "description": "float DOT(float X[], float Y[], int N)\n{\n  float sum = 0;\n  for (int i=0; i<N; i++)\n    sum = sum + X[i] * Y[i];\n  return sum;\n}",
+      "sourceNote": {
+        "en": "executable: the values of DOT, 4 at a time: 4 partial sums in the lanes of vs, added at the end in two steps (another rounding). N must be a multiple of 4",
+        "es": "ejecutable: los valores de DOT, de 4 en 4: 4 sumas parciales en los carriles de vs, que se suman al final en dos pasos (otro redondeo). N debe ser múltiplo de 4",
+        "ca": "executable: els valors de DOT, de 4 en 4: 4 sumes parcials als carrils de vs, que se sumen al final en dos passos (un altre arrodoniment). N ha de ser múltiple de 4"
+      },
+      "compile": "gcc -O2 -msse2 -ftree-vectorize -ffast-math dot.c -o DOT-SIMD",
+      "N": 1000,
+      "vlen": 16,
+      "rep": 1,
+      "repIndependent": true,
+      "repStrides": {},
+      "mapWidth": {},
+      "declarations": [
+        {
+          "name": "X",
+          "role": "array",
+          "type": "FLOAT",
+          "size": "single"
+        },
+        {
+          "name": "Y",
+          "role": "array",
+          "type": "FLOAT",
+          "size": "single"
+        },
+        {
+          "name": "i",
+          "role": "index",
+          "type": "INT",
+          "size": "word"
+        },
+        {
+          "name": "c",
+          "role": "condition",
+          "type": "INT",
+          "size": "word"
+        },
+        {
+          "name": "N",
+          "role": "read-only",
+          "type": "INT",
+          "size": "word"
+        },
+        {
+          "name": "sum",
+          "role": "data",
+          "type": "FLOAT",
+          "size": "single"
+        },
+        {
+          "name": "vs",
+          "role": "data",
+          "type": "FLOAT",
+          "size": "single",
+          "lanes": 4
+        },
+        {
+          "name": "x",
+          "role": "data",
+          "type": "FLOAT",
+          "size": "single",
+          "lanes": 4
+        },
+        {
+          "name": "y",
+          "role": "data",
+          "type": "FLOAT",
+          "size": "single",
+          "lanes": 4
+        },
+        {
+          "name": "h",
+          "role": "data",
+          "type": "FLOAT",
+          "size": "single",
+          "lanes": 4
+        },
+        {
+          "name": "l",
+          "role": "data",
+          "type": "FLOAT",
+          "size": "single",
+          "lanes": 4
+        }
+      ],
+      "data": {
+        "seed": 4,
+        "arrays": {
+          "X": {
+            "length": "N",
+            "init": {
+              "kind": "random",
+              "min": 0,
+              "max": 1
+            }
+          },
+          "Y": {
+            "length": "N",
+            "init": {
+              "kind": "random",
+              "min": 0,
+              "max": 1
+            }
+          }
+        },
+        "registers": {},
+        "results": [
+          "sum"
+        ]
+      },
+      "instruction_list": [
+        {
+          "text": "vs[0:3] = 0.0",
+          "type": "VFLOAT",
+          "oper": "ADD",
+          "size": "single",
+          "destin": "vs",
+          "source1": "",
+          "source2": "",
+          "source3": "",
+          "constant": "0.0",
+          "stride": 1,
+          "lanes": 4,
+          "cLine": 3
+        },
+        {
+          "text": "i = 0",
+          "type": "INT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "i",
+          "source1": "",
+          "source2": "",
+          "source3": "",
+          "constant": "0",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 4
+        },
+        {
+          "label": "Loop",
+          "text": "x[0:3] = X[i:i+3]",
+          "type": "VMEM",
+          "oper": "LOAD",
+          "size": "word",
+          "destin": "x",
+          "source1": "i",
+          "source2": "X",
+          "source3": "",
+          "constant": "",
+          "stride": 0,
+          "lanes": 4,
+          "cLine": 5
+        },
+        {
+          "text": "y[0:3] = Y[i:i+3]",
+          "type": "VMEM",
+          "oper": "LOAD",
+          "size": "word",
+          "destin": "y",
+          "source1": "i",
+          "source2": "Y",
+          "source3": "",
+          "constant": "",
+          "stride": 0,
+          "lanes": 4,
+          "cLine": 5
+        },
+        {
+          "text": "x[0:3] = x[0:3] * y[0:3]",
+          "type": "VFLOAT",
+          "oper": "MUL",
+          "size": "single",
+          "destin": "x",
+          "source1": "x",
+          "source2": "y",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 4,
+          "cLine": 5
+        },
+        {
+          "text": "vs[0:3] = vs[0:3] + x[0:3]",
+          "type": "VFLOAT",
+          "oper": "ADD",
+          "size": "single",
+          "destin": "vs",
+          "source1": "vs",
+          "source2": "x",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 4,
+          "cLine": 5
+        },
+        {
+          "text": "i = i + 4",
+          "type": "INT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "i",
+          "source1": "i",
+          "source2": "",
+          "source3": "",
+          "constant": "4",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 4
+        },
+        {
+          "text": "c = i != N",
+          "type": "INT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "c",
+          "source1": "i",
+          "source2": "N",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 4
+        },
+        {
+          "text": "if c go to Loop",
+          "type": "BRANCH",
+          "oper": "",
+          "size": "",
+          "destin": "",
+          "source1": "c",
+          "source2": "",
+          "source3": "",
+          "constant": "",
+          "stride": 4,
+          "lanes": 1,
+          "cLine": 4
+        },
+        {
+          "text": "h[0:3] = shuffle(vs[0:3], [2, 3, 0, 1])",
+          "type": "VFLOAT",
+          "oper": "SHUFFLE",
+          "size": "single",
+          "destin": "h",
+          "source1": "vs",
+          "source2": "",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 4,
+          "cLine": 6
+        },
+        {
+          "text": "l[0:3] = vs[0:3] + h[0:3]",
+          "type": "VFLOAT",
+          "oper": "ADD",
+          "size": "single",
+          "destin": "l",
+          "source1": "vs",
+          "source2": "h",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 4,
+          "cLine": 6
+        },
+        {
+          "text": "h[0:3] = shuffle(l[0:3], [1, 0, 3, 2])",
+          "type": "VFLOAT",
+          "oper": "SHUFFLE",
+          "size": "single",
+          "destin": "h",
+          "source1": "l",
+          "source2": "",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 4,
+          "cLine": 6
+        },
+        {
+          "text": "sum = l[0] + h[0]",
+          "type": "FLOAT",
+          "oper": "ADD",
+          "size": "single",
+          "destin": "sum",
+          "source1": "l",
+          "source2": "h",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 6
+        }
+      ],
+      "epilogue": []
+    }
+  ],
+  "processors": [
+    {
+      "name": "L3-CPU",
+      "dispatch": 4,
+      "retire": 4,
+      "ROBsize": 100,
+      "bPenalty": 5,
+      "nBlocks": 0,
+      "blkSize": 64,
+      "mPenalty": 10,
+      "mIssueTime": 1,
+      "nFillBuffers": 2,
+      "nWriteBuffers": 2,
+      "rThru": 1,
+      "nStoreBuffers": 16,
+      "prefetchDistance": 0,
+      "latencies": {
+        "INT": 1,
+        "BRANCH": 1,
+        "FLOAT": 2,
+        "MEM": 4,
+        "MEM.LOAD": 4,
+        "MEM.STORE": 1,
+        "VINT": 1,
+        "VFLOAT": 2,
+        "VMEM": 4,
+        "VMEM.LOAD": 4,
+        "VMEM.STORE": 1
+      },
+      "ports": {
+        "0": [
+          "INT",
+          "BRANCH"
+        ],
+        "1": [
+          "MEM",
+          "VMEM"
+        ],
+        "2": [
+          "INT",
+          "VINT"
+        ],
+        "3": [
+          "FLOAT",
+          "INT",
+          "VFLOAT"
+        ]
+      }
+    }
+  ],
+  "start": {
+    "program": "SCALE",
+    "processor": "L3-CPU",
+    "N": 1000
+  },
+  "hidden": [
+    "execution",
+    "compareVersions",
+    "branchPrediction",
+    "timeline",
+    "timelineCritical",
+    "timelineResources",
+    "analysis",
+    "usage",
+    "cacheStats",
+    "simOptions",
+    "storedResults",
+    "criticalPattern",
+    "timelineCycles",
+    "programCritical",
+    "timelineCache",
+    "programRep",
+    "cacheTrace"
+  ],
+  "locks": {
+    "programEditor": true,
+    "tutorialEditor": true,
+    "upload": true,
+    "remove": true,
+    "processor": "all",
+    "N": {
+      "fixed": 1000
+    },
+    "simulation": {
+      "sched": "optimal",
+      "speculation": "stall"
+    }
+  },
+  "tutorial": {
+    "id": "L0C-simd-tutorial",
+    "name": "L0C-simd",
+    "flowVersion": 2,
+    "steps": [
+      {
+        "id": "welcome",
+        "type": "step",
+        "focus": true,
+        "wWidth": 680,
+        "position": "center",
+        "actions": [
+          "switchTo:simulationComponent"
+        ],
+        "contents": {
+          "parts": [
+            {
+              "label": {
+                "en": "One instruction, four operations",
+                "es": "Una instrucción, cuatro operaciones",
+                "ca": "Una instrucció, quatre operacions"
+              },
+              "minutes": "10–12",
+              "first": "simd-scale",
+              "last": "recap-1"
+            },
+            {
+              "label": {
+                "en": "A sum of many elements: four at a time?",
+                "es": "Una suma de muchos elementos: ¿cuatro a la vez?",
+                "ca": "Una suma de molts elements: quatre alhora?"
+              },
+              "minutes": "12–15",
+              "first": "q-base-can",
+              "last": "recap-2"
+            },
+            {
+              "label": {
+                "en": "Can any loop be vectorized?",
+                "es": "¿Se puede vectorizar cualquier bucle?",
+                "ca": "Es pot vectoritzar qualsevol bucle?"
+              },
+              "minutes": "6–8",
+              "first": "q-prefix-simd",
+              "last": "recap-3"
+            },
+            {
+              "label": {
+                "en": "Your turn: a loop that you have not seen",
+                "es": "Tu turno: un bucle que no has visto",
+                "ca": "El teu torn: un bucle que no has vist"
+              },
+              "minutes": "6–8",
+              "first": "dot-predict",
+              "last": "dot-check"
+            }
+          ],
+          "end": "summary",
+          "endLabel": {
+            "en": "What you can do now",
+            "es": "Lo que ya sabes hacer",
+            "ca": "El que ja saps fer"
+          }
+        },
+        "title": {
+          "en": "Lesson 3. What if an instruction does several operations?",
+          "es": "Lección 3. ¿Y si una instrucción hace varias operaciones?",
+          "ca": "Lliçó 3. I si una instrucció fa diverses operacions?"
+        },
+        "description": {
+          "en": "<p>In Lessons 1 and 2 each instruction did one operation, on one piece of data. <b>SIMD</b> instructions do the same operation on several pieces of data at once. In this lesson you predict, with the method of Lesson 2, how much they gain, and you find out when a loop cannot use them.</p><p>Do the <b>four parts</b> in order: at the end of each one you come back here.</p>",
+          "es": "<p>En las lecciones 1 y 2 cada instrucción hacía una operación, sobre un dato. Las instrucciones <b>SIMD</b> hacen la misma operación sobre varios datos a la vez. En esta lección predices, con el método de la Lección 2, cuánto se gana, y descubres cuándo un bucle no las puede usar.</p><p>Haz las <b>cuatro partes</b> en orden: al final de cada una vuelves aquí.</p>",
+          "ca": "<p>A les lliçons 1 i 2 cada instrucció feia una operació, sobre una dada. Les instruccions <b>SIMD</b> fan la mateixa operació sobre diverses dades alhora. En aquesta lliçó predius, amb el mètode de la Lliçó 2, quant es guanya, i descobreixes quan un bucle no les pot fer servir.</p><p>Fes les <b>quatre parts</b> en ordre: al final de cadascuna tornes aquí.</p>"
+        }
+      },
+      {
+        "id": "simd-scale",
+        "type": "step",
+        "title": {
+          "en": "The same loop, four elements at a time",
+          "es": "El mismo bucle, de cuatro en cuatro",
+          "ca": "El mateix bucle, de quatre en quatre"
+        },
+        "guide": {
+          "again": {
+            "en": "See the animation again",
+            "es": "Ver otra vez la animación",
+            "ca": "Tornar a veure l'animació"
+          },
+          "stops": [
+            {
+              "targets": [
+                "#programs-list"
+              ],
+              "press": [
+                "selectProgram:SCALE"
+              ],
+              "text": {
+                "en": "<p><span class=\"prog\">SCALE</span>, from Lesson 2: <code>Y[i] = a * X[i]</code>. On <span class=\"cpu\">L3-CPU</span>, the same as <span class=\"cpu\">L2-CPU</span>, it takes 2 cycles per operation, limited by P1: a load and a store per iteration.</p>",
+                "es": "<p><span class=\"prog\">SCALE</span>, de la Lección 2: <code>Y[i] = a * X[i]</code>. En <span class=\"cpu\">L3-CPU</span>, igual que <span class=\"cpu\">L2-CPU</span>, tarda 2 ciclos por operación, limitado por P1: una carga (load) y un almacenamiento por iteración.</p>",
+                "ca": "<p><span class=\"prog\">SCALE</span>, de la Lliçó 2: <code>Y[i] = a * X[i]</code>. A <span class=\"cpu\">L3-CPU</span>, igual que <span class=\"cpu\">L2-CPU</span>, triga 2 cicles per operació, limitat per P1: una càrrega (load) i un emmagatzematge per iteració.</p>"
+              }
+            },
+            {
+              "targets": [
+                "#programs-list"
+              ],
+              "press": [
+                "selectProgram:SCALE-SIMD"
+              ],
+              "text": {
+                "en": "<p><span class=\"prog\">SCALE-SIMD</span> is the same loop with <b>SIMD instructions</b>: each one does the same operation on 4 pieces of data.</p>",
+                "es": "<p><span class=\"prog\">SCALE-SIMD</span> es el mismo bucle con <b>instrucciones SIMD</b>: cada una hace la misma operación sobre 4 datos.</p>",
+                "ca": "<p><span class=\"prog\">SCALE-SIMD</span> és el mateix bucle amb <b>instruccions SIMD</b>: cadascuna fa la mateixa operació sobre 4 dades.</p>"
+              }
+            },
+            {
+              "targets": [
+                "tr[data-instr=\"1\"]"
+              ],
+              "text": {
+                "en": "<p><code>x[0:3] = X[i:i+3]</code> loads 4 consecutive elements of X into the <b>SIMD register</b> x, of 16 bytes. Each element goes in a <b>lane</b>: x[0], x[1], x[2] and x[3].</p>",
+                "es": "<p><code>x[0:3] = X[i:i+3]</code> carga 4 elementos seguidos de X en el <b>registro SIMD</b> x, de 16 bytes. Cada elemento va en un <b>carril</b>: x[0], x[1], x[2] y x[3].</p>",
+                "ca": "<p><code>x[0:3] = X[i:i+3]</code> carrega 4 elements seguits de X al <b>registre SIMD</b> x, de 16 bytes. Cada element va en un <b>carril</b>: x[0], x[1], x[2] i x[3].</p>"
+              }
+            },
+            {
+              "targets": [
+                "tr[data-instr=\"2\"], tr[data-instr=\"3\"]",
+                "tr[data-instr=\"4\"]"
+              ],
+              "text": {
+                "en": "<p>The multiplication and the store also work on the 4 lanes at once. And <code>i = i + 4</code>: each iteration does <b>4 algorithmic operations</b>.</p>",
+                "es": "<p>La multiplicación y el almacenamiento también trabajan con los 4 carriles a la vez. Y <code>i = i + 4</code>: cada iteración hace <b>4 operaciones algorítmicas</b>.</p>",
+                "ca": "<p>La multiplicació i l'emmagatzematge també treballen amb els 4 carrils alhora. I <code>i = i + 4</code>: cada iteració fa <b>4 operacions algorísmiques</b>.</p>"
+              }
+            },
+            {
+              "targets": [
+                ".pd-port"
+              ],
+              "next": true,
+              "text": {
+                "en": "<p>The SIMD instructions use the same ports: VMEM goes to P1, and VFLOAT to P3.</p>",
+                "es": "<p>Las instrucciones SIMD usan los mismos puertos: VMEM va a P1, y VFLOAT a P3.</p>",
+                "ca": "<p>Les instruccions SIMD fan servir els mateixos ports: VMEM va a P1, i VFLOAT a P3.</p>"
+              }
+            }
+          ],
+          "end": [
+            "selectProgram:SCALE-SIMD"
+          ]
+        },
+        "description": {
+          "en": "<p><span class=\"prog\">SCALE-SIMD</span>: the same 6 instructions per iteration as <span class=\"prog\">SCALE</span>, and each iteration does 4 operations.</p>",
+          "es": "<p><span class=\"prog\">SCALE-SIMD</span>: las mismas 6 instrucciones por iteración que <span class=\"prog\">SCALE</span>, y cada iteración hace 4 operaciones.</p>",
+          "ca": "<p><span class=\"prog\">SCALE-SIMD</span>: les mateixes 6 instruccions per iteració que <span class=\"prog\">SCALE</span>, i cada iteració fa 4 operacions.</p>"
+        },
+        "position": "right",
+        "wWidth": 520,
+        "actions": [
+          "autorun:off",
+          "revertProcessor",
+          "selectProcessor:L3-CPU",
+          "sidePanel:show",
+          "programView:perf",
+          "switchTo:simulationComponent",
+          "selectProgram:SCALE",
+          "processorPanel:unfold",
+          "clearStoredResults"
+        ],
+        "lock": [
+          "program",
+          "N",
+          "Rep"
+        ],
+        "next": [
+          "q-scale-simd"
+        ]
+      },
+      {
+        "id": "q-scale-simd",
+        "type": "question",
+        "title": {
+          "en": "<span class=\"prog\">SCALE-SIMD</span>: predict its time",
+          "es": "<span class=\"prog\">SCALE-SIMD</span>: predice su tiempo",
+          "ca": "<span class=\"prog\">SCALE-SIMD</span>: prediu-ne el temps"
+        },
+        "questionText": {
+          "en": "<p>Apply the method of Lesson 2 to <span class=\"prog\">SCALE-SIMD</span>. Careful: each iteration does 4 algorithmic operations.</p><p><b>How long will it take?</b></p>",
+          "es": "<p>Aplica el método de la Lección 2 a <span class=\"prog\">SCALE-SIMD</span>. Cuidado: cada iteración hace 4 operaciones algorítmicas.</p><p><b>¿Cuánto tardará?</b></p>",
+          "ca": "<p>Aplica el mètode de la Lliçó 2 a <span class=\"prog\">SCALE-SIMD</span>. Compte: cada iteració fa 4 operacions algorísmiques.</p><p><b>Quant trigarà?</b></p>"
+        },
+        "answerMode": "numbers",
+        "answers": [],
+        "numericFields": [
+          {
+            "label": {
+              "en": "The busiest resource",
+              "es": "El recurso más ocupado",
+              "ca": "El recurs més ocupat"
+            },
+            "value": 2,
+            "tolerance": 0.01,
+            "unit": {
+              "en": "cycles/iter",
+              "es": "ciclos/iter",
+              "ca": "cicles/iter"
+            },
+            "correct": {
+              "en": "Yes: P1, with a vector load and a vector store, 2 ÷ 1.",
+              "es": "Sí: P1, con una carga (load) y un almacenamiento vectoriales, 2 ÷ 1.",
+              "ca": "Sí: P1, amb una càrrega (load) i un emmagatzematge vectorials, 2 ÷ 1."
+            },
+            "wrong": {
+              "en": "How many VMEM instructions are there per iteration? P1 starts one per cycle.",
+              "es": "¿Cuántas instrucciones VMEM hay por iteración? P1 empieza una por ciclo.",
+              "ca": "Quantes instruccions VMEM hi ha per iteració? P1 en comença una per cicle."
+            },
+            "wrongHigh": {
+              "en": "A SIMD instruction takes P1 for one cycle, although it carries 4 pieces of data.",
+              "es": "Una instrucción SIMD ocupa P1 un ciclo, aunque lleve 4 datos.",
+              "ca": "Una instrucció SIMD ocupa P1 un cicle, encara que porti 4 dades."
+            }
+          },
+          {
+            "label": {
+              "en": "Minimum time per operation",
+              "es": "Tiempo mínimo por operación",
+              "ca": "Temps mínim per operació"
+            },
+            "value": 0.5,
+            "tolerance": 0.01,
+            "unit": {
+              "en": "cycles/alg oper",
+              "es": "ciclos/oper. alg.",
+              "ca": "cicles/oper. alg."
+            },
+            "correct": {
+              "en": "Yes: 2 cycles per iteration ÷ 4 operations = <b>0.5 cycles per operation</b>.",
+              "es": "Sí: 2 ciclos por iteración ÷ 4 operaciones = <b>0,5 ciclos por operación</b>.",
+              "ca": "Sí: 2 cicles per iteració ÷ 4 operacions = <b>0,5 cicles per operació</b>."
+            },
+            "wrong": {
+              "en": "The largest limit per iteration, divided by the operations of one iteration.",
+              "es": "El mayor límite por iteración, dividido por las operaciones de una iteración.",
+              "ca": "El límit més gran per iteració, dividit per les operacions d'una iteració."
+            },
+            "wrongHigh": {
+              "en": "Each iteration does 4 operations: have you divided by 4?",
+              "es": "Cada iteración hace 4 operaciones: ¿has dividido por 4?",
+              "ca": "Cada iteració fa 4 operacions: has dividit per 4?"
+            }
+          }
+        ],
+        "help": {
+          "hint": {
+            "en": "The same steps: the busiest resource per iteration, and divide by the operations of one iteration.",
+            "es": "Los mismos pasos: el recurso más ocupado por iteración, y divide por las operaciones de una iteración.",
+            "ca": "Els mateixos passos: el recurs més ocupat per iteració, i divideix per les operacions d'una iteració."
+          },
+          "show": {
+            "text": {
+              "en": "<p>In the table: 2 VMEM rows (P1), 1 VFLOAT row (P3) and 3 rows of control.</p>",
+              "es": "<p>En la tabla: 2 filas VMEM (P1), 1 fila VFLOAT (P3) y 3 filas de control.</p>",
+              "ca": "<p>A la taula: 2 files VMEM (P1), 1 fila VFLOAT (P3) i 3 files de control.</p>"
+            },
+            "selector": ".instructions-table"
+          }
+        },
+        "position": "right",
+        "wWidth": 500,
+        "actions": [
+          "autorun:off",
+          "revertProcessor",
+          "selectProcessor:L3-CPU",
+          "sidePanel:show",
+          "programView:perf",
+          "switchTo:simulationComponent",
+          "selectProgram:SCALE-SIMD",
+          "processorPanel:fold",
+          "clearStoredResults"
+        ],
+        "lock": [
+          "program",
+          "N",
+          "Rep"
+        ],
+        "next": [
+          "scale-check"
+        ]
+      },
+      {
+        "id": "scale-check",
+        "type": "step",
+        "title": {
+          "en": "Four times faster, and the same result?",
+          "es": "¿Cuatro veces más rápido, y el mismo resultado?",
+          "ca": "Quatre vegades més ràpid, i el mateix resultat?"
+        },
+        "guide": {
+          "again": {
+            "en": "See the animation again",
+            "es": "Ver otra vez la animación",
+            "ca": "Tornar a veure l'animació"
+          },
+          "stops": [
+            {
+              "targets": [
+                "#run-simulation-button"
+              ],
+              "press": [
+                "runSimulation"
+              ],
+              "text": {
+                "en": "<p>We simulate <span class=\"prog\">SCALE-SIMD</span>.</p>",
+                "es": "<p>Simulamos <span class=\"prog\">SCALE-SIMD</span>.</p>",
+                "ca": "<p>Simulem <span class=\"prog\">SCALE-SIMD</span>.</p>"
+              }
+            },
+            {
+              "targets": [
+                "#cycles-per-alg-op-item"
+              ],
+              "text": {
+                "en": "<p><b><span class=\"prog\">SCALE-SIMD</span>: {{cyclesPerAlgOp}}</b> cycles per operation; <span class=\"prog\">SCALE</span>, 2.01. You said {{answer.q-scale-simd.1}}.</p>",
+                "es": "<p><b><span class=\"prog\">SCALE-SIMD</span>: {{cyclesPerAlgOp}}</b> ciclos por operación; <span class=\"prog\">SCALE</span>, 2,01. Dijiste {{answer.q-scale-simd.1}}.</p>",
+                "ca": "<p><b><span class=\"prog\">SCALE-SIMD</span>: {{cyclesPerAlgOp}}</b> cicles per operació; <span class=\"prog\">SCALE</span>, 2,01. Vas dir {{answer.q-scale-simd.1}}.</p>"
+              }
+            },
+            {
+              "targets": [
+                "#compare-versions-select"
+              ],
+              "press": [
+                "compareWith:SCALE"
+              ],
+              "actions": [
+                "reveal:execution,compareVersions"
+              ],
+              "text": {
+                "en": "<p>Does it compute the same? We compare its results with those of <span class=\"prog\">SCALE</span>.</p>",
+                "es": "<p>¿Calcula lo mismo? Comparamos sus resultados con los de <span class=\"prog\">SCALE</span>.</p>",
+                "ca": "<p>Calcula el mateix? Comparem els seus resultats amb els de <span class=\"prog\">SCALE</span>.</p>"
+              }
+            },
+            {
+              "targets": [
+                "#compare-versions-result"
+              ],
+              "text": {
+                "en": "<p><b>The same results</b>: the 1,000 elements of Y. It is another version of the same program.</p>",
+                "es": "<p><b>Los mismos resultados</b>: los 1.000 elementos de Y. Es otra versión del mismo programa.</p>",
+                "ca": "<p><b>Els mateixos resultats</b>: els 1.000 elements de Y. És una altra versió del mateix programa.</p>"
+              }
+            }
+          ],
+          "end": [
+            "reveal:execution,compareVersions",
+            "runSimulation",
+            "compareWith:SCALE"
+          ]
+        },
+        "description": {
+          "en": "<p class=\"card-point\"><b>Four times faster</b>: P1 still limits, with 2 cycles per iteration, but each iteration does 4 operations.</p><p class=\"card-point\"><b>The same result</b>: each lane computes a different element of Y.</p>",
+          "es": "<p class=\"card-point\"><b>Cuatro veces más rápido</b>: P1 sigue limitando, con 2 ciclos por iteración, pero cada iteración hace 4 operaciones.</p><p class=\"card-point\"><b>El mismo resultado</b>: cada carril calcula un elemento distinto de Y.</p>",
+          "ca": "<p class=\"card-point\"><b>Quatre vegades més ràpid</b>: P1 continua limitant, amb 2 cicles per iteració, però cada iteració fa 4 operacions.</p><p class=\"card-point\"><b>El mateix resultat</b>: cada carril calcula un element diferent de Y.</p>"
+        },
+        "anchor": "#right-panel",
+        "position": "inside-top-left",
+        "wWidth": 600,
+        "actions": [
+          "autorun:off",
+          "revertProcessor",
+          "selectProcessor:L3-CPU",
+          "sidePanel:show",
+          "programView:perf",
+          "switchTo:simulationComponent",
+          "selectProgram:SCALE-SIMD",
+          "processorPanel:fold",
+          "clearStoredResults",
+          "reveal:execution,compareVersions"
+        ],
+        "lock": [
+          "program",
+          "N",
+          "Rep"
+        ],
+        "next": [
+          "q-why4"
+        ]
+      },
+      {
+        "id": "q-why4",
+        "type": "question",
+        "title": {
+          "en": "Why four times?",
+          "es": "¿Por qué cuatro veces?",
+          "ca": "Per què quatre vegades?"
+        },
+        "questionText": {
+          "en": "<p><b>Why is <span class=\"prog\">SCALE-SIMD</span> 4 times faster than <span class=\"prog\">SCALE</span>?</b></p>",
+          "es": "<p><b>¿Por qué <span class=\"prog\">SCALE-SIMD</span> es 4 veces más rápido que <span class=\"prog\">SCALE</span>?</b></p>",
+          "ca": "<p><b>Per què <span class=\"prog\">SCALE-SIMD</span> és 4 vegades més ràpid que <span class=\"prog\">SCALE</span>?</b></p>"
+        },
+        "answerMode": "single",
+        "answers": [
+          {
+            "text": {
+              "en": "Each iteration takes the same, and does 4 operations",
+              "es": "Cada iteración tarda lo mismo, y hace 4 operaciones",
+              "ca": "Cada iteració triga el mateix, i fa 4 operacions"
+            },
+            "isCorrect": true,
+            "explanation": {
+              "en": "Yes: the same 6 instructions per iteration, and P1 limits in the same way, 2 cycles per iteration. But each iteration does 4 operations, not 1.",
+              "es": "Sí: las mismas 6 instrucciones por iteración, y P1 limita igual, 2 ciclos por iteración. Pero cada iteración hace 4 operaciones, no 1.",
+              "ca": "Sí: les mateixes 6 instruccions per iteració, i P1 limita igual, 2 cicles per iteració. Però cada iteració fa 4 operacions, no 1."
+            }
+          },
+          {
+            "text": {
+              "en": "The SIMD instructions have a lower latency than the scalar ones",
+              "es": "Las instrucciones SIMD tienen menos latencia que las escalares",
+              "ca": "Les instruccions SIMD tenen menys latència que les escalars"
+            },
+            "isCorrect": false,
+            "explanation": {
+              "en": "Look at the column of latencies: do they change? And no chain limited <span class=\"prog\">SCALE</span>.",
+              "es": "Mira la columna de latencias: ¿cambian? Y ninguna cadena limitaba <span class=\"prog\">SCALE</span>.",
+              "ca": "Mira la columna de latències: canvien? I cap cadena no limitava <span class=\"prog\">SCALE</span>."
+            }
+          },
+          {
+            "text": {
+              "en": "It uses 4 times more ports: one port for each lane of the register",
+              "es": "Usa 4 veces más puertos: un puerto para cada carril del registro",
+              "ca": "Fa servir 4 vegades més ports: un port per a cada carril del registre"
+            },
+            "isCorrect": false,
+            "explanation": {
+              "en": "Which port do the VMEM instructions use? And the MEM instructions of <span class=\"prog\">SCALE</span>?",
+              "es": "¿Qué puerto usan las instrucciones VMEM? ¿Y las MEM de <span class=\"prog\">SCALE</span>?",
+              "ca": "Quin port fan servir les instruccions VMEM? I les MEM de <span class=\"prog\">SCALE</span>?"
+            }
+          },
+          {
+            "text": {
+              "en": "It runs 4 times fewer iterations, and each one is 4 times faster",
+              "es": "Ejecuta 4 veces menos iteraciones, y cada una 4 veces más rápida",
+              "ca": "Executa 4 vegades menys iteracions, i cadascuna 4 vegades més ràpida"
+            },
+            "isCorrect": false,
+            "explanation": {
+              "en": "4 × 4 would make it 16 times faster. How many cycles does each iteration take?",
+              "es": "4 × 4 daría 16 veces más rápido. ¿Cuántos ciclos tarda cada iteración?",
+              "ca": "4 × 4 donaria 16 vegades més ràpid. Quants cicles triga cada iteració?"
+            }
+          }
+        ],
+        "help": {
+          "hint": {
+            "en": "Compare the two programs: instructions per iteration, cycles per iteration and operations per iteration.",
+            "es": "Compara los dos programas: instrucciones por iteración, ciclos por iteración y operaciones por iteración.",
+            "ca": "Compara els dos programes: instruccions per iteració, cicles per iteració i operacions per iteració."
+          },
+          "show": {
+            "text": {
+              "en": "<p>In the table: the latency and the port of each instruction, the same in both programs.</p>",
+              "es": "<p>En la tabla: la latencia y el puerto de cada instrucción, iguales en los dos programas.</p>",
+              "ca": "<p>A la taula: la latència i el port de cada instrucció, iguals als dos programes.</p>"
+            },
+            "selector": ".instructions-table"
+          }
+        },
+        "position": "right",
+        "wWidth": 500,
+        "actions": [
+          "autorun:off",
+          "revertProcessor",
+          "selectProcessor:L3-CPU",
+          "sidePanel:show",
+          "programView:perf",
+          "switchTo:simulationComponent",
+          "selectProgram:SCALE-SIMD",
+          "processorPanel:fold"
+        ],
+        "lock": [
+          "program",
+          "N",
+          "Rep"
+        ],
+        "next": [
+          "recap-1"
+        ]
+      },
+      {
+        "id": "recap-1",
+        "type": "step",
+        "style": "takeaway",
+        "position": "center",
+        "wWidth": 720,
+        "title": {
+          "en": "What you have learned",
+          "es": "Lo que has aprendido",
+          "ca": "El que has après"
+        },
+        "selfCheck": {
+          "prompt": {
+            "en": "<p>Before you read the conclusions of this part, <b>answer briefly</b>, in your own words, these questions:</p>",
+            "es": "<p>Antes de leer las conclusiones de esta parte, <b>responde brevemente</b>, con tus palabras, a estas preguntas:</p>",
+            "ca": "<p>Abans de llegir les conclusions d'aquesta part, <b>respon breument</b>, amb les teves paraules, aquestes preguntes:</p>"
+          },
+          "questions": [
+            {
+              "en": "<p><b>1. A SIMD instruction.</b> What does a SIMD instruction do, and what is a lane?</p>",
+              "es": "<p><b>1. Una instrucción SIMD.</b> ¿Qué hace una instrucción SIMD, y qué es un carril?</p>",
+              "ca": "<p><b>1. Una instrucció SIMD.</b> Què fa una instrucció SIMD, i què és un carril?</p>"
+            },
+            {
+              "en": "<p><b>2. The time.</b> How is the time of <span class=\"prog\">SCALE-SIMD</span> predicted with the method of Lesson 2?</p>",
+              "es": "<p><b>2. El tiempo.</b> ¿Cómo se predice el tiempo de <span class=\"prog\">SCALE-SIMD</span> con el método de la Lección 2?</p>",
+              "ca": "<p><b>2. El temps.</b> Com es prediu el temps de <span class=\"prog\">SCALE-SIMD</span> amb el mètode de la Lliçó 2?</p>"
+            },
+            {
+              "en": "<p><b>3. The result.</b> How do you know that <span class=\"prog\">SCALE-SIMD</span> computes the same as <span class=\"prog\">SCALE</span>?</p>",
+              "es": "<p><b>3. El resultado.</b> ¿Cómo sabes que <span class=\"prog\">SCALE-SIMD</span> calcula lo mismo que <span class=\"prog\">SCALE</span>?</p>",
+              "ca": "<p><b>3. El resultat.</b> Com saps que <span class=\"prog\">SCALE-SIMD</span> calcula el mateix que <span class=\"prog\">SCALE</span>?</p>"
+            }
+          ],
+          "ideas": [
+            {
+              "en": "<b>A SIMD instruction does the same operation on several pieces of data at once</b>, one in each lane of a SIMD register. With registers of 16 bytes, 4 floats: <code>x[0:3] = X[i:i+3]</code> loads 4 consecutive elements.",
+              "es": "<b>Una instrucción SIMD hace la misma operación sobre varios datos a la vez</b>, uno en cada carril de un registro SIMD. Con registros de 16 bytes, 4 floats: <code>x[0:3] = X[i:i+3]</code> carga 4 elementos seguidos.",
+              "ca": "<b>Una instrucció SIMD fa la mateixa operació sobre diverses dades alhora</b>, una a cada carril d'un registre SIMD. Amb registres de 16 bytes, 4 floats: <code>x[0:3] = X[i:i+3]</code> carrega 4 elements seguits."
+            },
+            {
+              "en": "<b>The same method, dividing by the operations of one iteration</b>: P1 limits with 2 cycles per iteration, and each iteration does 4 operations: 0.5 cycles per operation, 4 times less than <span class=\"prog\">SCALE</span>.",
+              "es": "<b>El mismo método, dividiendo por las operaciones de una iteración</b>: P1 limita con 2 ciclos por iteración, y cada iteración hace 4 operaciones: 0,5 ciclos por operación, 4 veces menos que <span class=\"prog\">SCALE</span>.",
+              "ca": "<b>El mateix mètode, dividint per les operacions d'una iteració</b>: P1 limita amb 2 cicles per iteració, i cada iteració fa 4 operacions: 0,5 cicles per operació, 4 vegades menys que <span class=\"prog\">SCALE</span>."
+            },
+            {
+              "en": "<b>The functional execution compares the results of the two versions</b>: the 1,000 elements of Y are equal. Each lane computes a different element of Y, independent of the others.",
+              "es": "<b>La ejecución funcional compara los resultados de las dos versiones</b>: los 1.000 elementos de Y son iguales. Cada carril calcula un elemento distinto de Y, independiente de los otros.",
+              "ca": "<b>L'execució funcional compara els resultats de les dues versions</b>: els 1.000 elements de Y són iguals. Cada carril calcula un element diferent de Y, independent dels altres."
+            }
+          ]
+        },
+        "description": {
+          "en": "<p class=\"card-key\">Now you can predict the time of a loop with SIMD instructions, and check that it computes the same.</p><p class=\"card-point\"><b>SIMD</b>: the same operation on 4 pieces of data, one in each lane.</p><p class=\"card-point\"><b>The time</b>: the limit per iteration ÷ the operations of one iteration.</p><p class=\"card-point\"><b>The result</b>: the same, checked by the functional execution.</p>",
+          "es": "<p class=\"card-key\">Ahora puedes predecir el tiempo de un bucle con instrucciones SIMD, y comprobar que calcula lo mismo.</p><p class=\"card-point\"><b>SIMD</b>: la misma operación sobre 4 datos, uno en cada carril.</p><p class=\"card-point\"><b>El tiempo</b>: el límite por iteración ÷ las operaciones de una iteración.</p><p class=\"card-point\"><b>El resultado</b>: el mismo, comprobado por la ejecución funcional.</p>",
+          "ca": "<p class=\"card-key\">Ara pots predir el temps d'un bucle amb instruccions SIMD, i comprovar que calcula el mateix.</p><p class=\"card-point\"><b>SIMD</b>: la mateixa operació sobre 4 dades, una a cada carril.</p><p class=\"card-point\"><b>El temps</b>: el límit per iteració ÷ les operacions d'una iteració.</p><p class=\"card-point\"><b>El resultat</b>: el mateix, comprovat per l'execució funcional.</p>"
+        },
+        "next": [
+          "welcome"
+        ],
+        "nextLabels": [
+          {
+            "en": "Back to the contents",
+            "es": "Volver al contenido",
+            "ca": "Tornar al contingut"
+          }
+        ],
+        "actions": [
+          "autorun:off",
+          "revertProcessor",
+          "selectProcessor:L3-CPU",
+          "sidePanel:show",
+          "programView:perf",
+          "switchTo:simulationComponent",
+          "selectProgram:SCALE-SIMD"
+        ]
+      },
+      {
+        "id": "q-base-can",
+        "type": "question",
+        "title": {
+          "en": "<span class=\"prog\">Base</span> with SIMD?",
+          "es": "¿<span class=\"prog\">Base</span> con SIMD?",
+          "ca": "<span class=\"prog\">Base</span> amb SIMD?"
+        },
+        "questionText": {
+          "en": "<p><span class=\"prog\">Base</span> adds all the elements of V and W in sum: each addition needs the sum of the one before.</p><p><b>Can it be done with SIMD instructions, 4 elements at a time?</b></p>",
+          "es": "<p><span class=\"prog\">Base</span> suma todos los elementos de V y W en sum: cada suma necesita el sum de la anterior.</p><p><b>¿Se puede hacer con instrucciones SIMD, 4 elementos a la vez?</b></p>",
+          "ca": "<p><span class=\"prog\">Base</span> suma tots els elements de V i W a sum: cada suma necessita el sum de l'anterior.</p><p><b>Es pot fer amb instruccions SIMD, 4 elements alhora?</b></p>"
+        },
+        "answerMode": "single",
+        "answers": [
+          {
+            "text": {
+              "en": "Yes, with 4 partial sums joined at the end",
+              "es": "Sí, con 4 sumas parciales que se juntan al final",
+              "ca": "Sí, amb 4 sumes parcials que s'ajunten al final"
+            },
+            "isCorrect": true,
+            "explanation": {
+              "en": "Yes: each lane adds one element of every 4. Only the final sum matters, and the additions can be done in another order: it is a reduction.",
+              "es": "Sí: cada carril suma un elemento de cada 4. Solo importa el sum final, y las sumas se pueden hacer en otro orden: es una reducción.",
+              "ca": "Sí: cada carril suma un element de cada 4. Només importa el sum final, i les sumes es poden fer en un altre ordre: és una reducció."
+            }
+          },
+          {
+            "text": {
+              "en": "No: each addition needs the result of the one before, and the lanes go at the same time",
+              "es": "No: cada suma necesita el resultado de la anterior, y los carriles van a la vez",
+              "ca": "No: cada suma necessita el resultat de l'anterior, i els carrils van alhora"
+            },
+            "isCorrect": false,
+            "explanation": {
+              "en": "True for a single sum. And if each lane carries its own sum, of one element of every 4?",
+              "es": "Cierto para una sola suma. ¿Y si cada carril lleva su propia suma, de un elemento de cada 4?",
+              "ca": "Cert per a una sola suma. I si cada carril porta la seva pròpia suma, d'un element de cada 4?"
+            }
+          },
+          {
+            "text": {
+              "en": "Only with 4 processors, each one adding a quarter of the vectors",
+              "es": "Solo con 4 procesadores, cada uno sumando una cuarta parte de los vectores",
+              "ca": "Només amb 4 processadors, cadascun sumant una quarta part dels vectors"
+            },
+            "isCorrect": false,
+            "explanation": {
+              "en": "One processor has 4 lanes: can each lane carry a different sum?",
+              "es": "Un solo procesador tiene 4 carriles: ¿puede cada carril llevar una suma distinta?",
+              "ca": "Un sol processador té 4 carrils: pot cada carril portar una suma diferent?"
+            }
+          }
+        ],
+        "help": {
+          "hint": {
+            "en": "Must the additions be done in the order of the C code, or does only the final sum matter?",
+            "es": "¿Hay que hacer las sumas en el orden del código C, o solo importa el sum final?",
+            "ca": "Cal fer les sumes en l'ordre del codi C, o només importa el sum final?"
+          }
+        },
+        "position": "right",
+        "wWidth": 500,
+        "actions": [
+          "autorun:off",
+          "revertProcessor",
+          "selectProcessor:L3-CPU",
+          "sidePanel:show",
+          "programView:perf",
+          "switchTo:simulationComponent",
+          "selectProgram:Base",
+          "processorPanel:fold",
+          "hide:execution,compareVersions"
+        ],
+        "lock": [
+          "program",
+          "N",
+          "Rep"
+        ],
+        "next": [
+          "base-simd"
+        ]
+      },
+      {
+        "id": "base-simd",
+        "type": "step",
+        "title": {
+          "en": "Four partial sums",
+          "es": "Cuatro sumas parciales",
+          "ca": "Quatre sumes parcials"
+        },
+        "guide": {
+          "again": {
+            "en": "See the animation again",
+            "es": "Ver otra vez la animación",
+            "ca": "Tornar a veure l'animació"
+          },
+          "stops": [
+            {
+              "targets": [
+                "#programs-list"
+              ],
+              "press": [
+                "selectProgram:Base-SIMD"
+              ],
+              "text": {
+                "en": "<p><span class=\"prog\">Base-SIMD</span> is <span class=\"prog\">Base</span> with SIMD instructions.</p>",
+                "es": "<p><span class=\"prog\">Base-SIMD</span> es <span class=\"prog\">Base</span> con instrucciones SIMD.</p>",
+                "ca": "<p><span class=\"prog\">Base-SIMD</span> és <span class=\"prog\">Base</span> amb instruccions SIMD.</p>"
+              }
+            },
+            {
+              "targets": [
+                "tr[data-instr=\"0\"]"
+              ],
+              "text": {
+                "en": "<p><code>vs[0:3] = 0.0</code>: 4 partial sums, one in each lane of vs.</p>",
+                "es": "<p><code>vs[0:3] = 0.0</code>: 4 sumas parciales, una en cada carril de vs.</p>",
+                "ca": "<p><code>vs[0:3] = 0.0</code>: 4 sumes parcials, una a cada carril de vs.</p>"
+              }
+            },
+            {
+              "targets": [
+                "tr[data-instr=\"3\"]",
+                "tr[data-instr=\"5\"]"
+              ],
+              "text": {
+                "en": "<p>In each iteration, each lane adds its element of V and its element of W: the lane 0 adds V[0], W[0], V[4], W[4]…</p>",
+                "es": "<p>En cada iteración, cada carril suma su elemento de V y su elemento de W: el carril 0 suma V[0], W[0], V[4], W[4]…</p>",
+                "ca": "<p>A cada iteració, cada carril suma el seu element de V i el seu element de W: el carril 0 suma V[0], W[0], V[4], W[4]…</p>"
+              }
+            },
+            {
+              "targets": [
+                "tr[data-instr=\"9\"], tr[data-instr=\"10\"], tr[data-instr=\"11\"], tr[data-instr=\"12\"]"
+              ],
+              "next": true,
+              "text": {
+                "en": "<p>After the loop, 2 shuffles and 2 additions join the 4 lanes in sum: first the lane 2 with the 0 and the 3 with the 1, and then the two that are left. Only once.</p>",
+                "es": "<p>Después del bucle, 2 shuffles y 2 sumas juntan los 4 carriles en sum: primero el carril 2 con el 0 y el 3 con el 1, y después los dos que quedan. Una sola vez.</p>",
+                "ca": "<p>Després del bucle, 2 shuffles i 2 sumes ajunten els 4 carrils a sum: primer el carril 2 amb el 0 i el 3 amb l'1, i després els dos que queden. Una sola vegada.</p>"
+              }
+            }
+          ],
+          "end": [
+            "selectProgram:Base-SIMD"
+          ]
+        },
+        "description": {
+          "en": "<p><span class=\"prog\">Base-SIMD</span>: the 4 lanes of vs carry 4 partial sums, joined in sum after the loop.</p>",
+          "es": "<p><span class=\"prog\">Base-SIMD</span>: los 4 carriles de vs llevan 4 sumas parciales, que se juntan en sum después del bucle.</p>",
+          "ca": "<p><span class=\"prog\">Base-SIMD</span>: els 4 carrils de vs porten 4 sumes parcials, que s'ajunten a sum després del bucle.</p>"
+        },
+        "position": "right",
+        "wWidth": 520,
+        "actions": [
+          "autorun:off",
+          "revertProcessor",
+          "selectProcessor:L3-CPU",
+          "sidePanel:show",
+          "programView:perf",
+          "switchTo:simulationComponent",
+          "selectProgram:Base",
+          "processorPanel:fold",
+          "hide:execution,compareVersions"
+        ],
+        "lock": [
+          "program",
+          "N",
+          "Rep"
+        ],
+        "next": [
+          "q-base-simd"
+        ]
+      },
+      {
+        "id": "q-base-simd",
+        "type": "question",
+        "title": {
+          "en": "<span class=\"prog\">Base-SIMD</span>: predict its time",
+          "es": "<span class=\"prog\">Base-SIMD</span>: predice su tiempo",
+          "ca": "<span class=\"prog\">Base-SIMD</span>: prediu-ne el temps"
+        },
+        "questionText": {
+          "en": "<p><b>How long will <span class=\"prog\">Base-SIMD</span> take?</b> The 4 instructions after the loop run only once: do not count them.</p>",
+          "es": "<p><b>¿Cuánto tardará <span class=\"prog\">Base-SIMD</span>?</b> Las 4 instrucciones de después del bucle se ejecutan una sola vez: no las cuentes.</p>",
+          "ca": "<p><b>Quant trigarà <span class=\"prog\">Base-SIMD</span>?</b> Les 4 instruccions de després del bucle s'executen una sola vegada: no les comptis.</p>"
+        },
+        "answerMode": "numbers",
+        "answers": [],
+        "numericFields": [
+          {
+            "label": {
+              "en": "Chain of dependences (vs)",
+              "es": "Cadena de dependencias (vs)",
+              "ca": "Cadena de dependències (vs)"
+            },
+            "value": 4,
+            "tolerance": 0.01,
+            "unit": {
+              "en": "cycles/iter",
+              "es": "ciclos/iter",
+              "ca": "cicles/iter"
+            },
+            "correct": {
+              "en": "Yes: 2 additions of 2 cycles, as in <span class=\"prog\">Base</span>. Each lane has its chain, and they go at the same time.",
+              "es": "Sí: 2 sumas de 2 ciclos, como en <span class=\"prog\">Base</span>. Cada carril tiene su cadena, y van a la vez.",
+              "ca": "Sí: 2 sumes de 2 cicles, com a <span class=\"prog\">Base</span>. Cada carril té la seva cadena, i van alhora."
+            },
+            "wrong": {
+              "en": "How many instructions read vs and write vs? Add up their latencies.",
+              "es": "¿Cuántas instrucciones leen vs y escriben vs? Suma sus latencias.",
+              "ca": "Quantes instruccions llegeixen vs i escriuen vs? Suma les seves latències."
+            },
+            "wrongHigh": {
+              "en": "The 4 lanes go at the same time: the chain of one lane is that of all of them.",
+              "es": "Los 4 carriles van a la vez: la cadena de un carril es la de todos.",
+              "ca": "Els 4 carrils van alhora: la cadena d'un carril és la de tots."
+            }
+          },
+          {
+            "label": {
+              "en": "Minimum time per operation",
+              "es": "Tiempo mínimo por operación",
+              "ca": "Temps mínim per operació"
+            },
+            "value": 1,
+            "tolerance": 0.01,
+            "unit": {
+              "en": "cycles/alg oper",
+              "es": "ciclos/oper. alg.",
+              "ca": "cicles/oper. alg."
+            },
+            "correct": {
+              "en": "Yes: 4 cycles per iteration ÷ 4 operations = 1, 4 times less than <span class=\"prog\">Base</span>.",
+              "es": "Sí: 4 ciclos por iteración ÷ 4 operaciones = 1, 4 veces menos que <span class=\"prog\">Base</span>.",
+              "ca": "Sí: 4 cicles per iteració ÷ 4 operacions = 1, 4 vegades menys que <span class=\"prog\">Base</span>."
+            },
+            "wrong": {
+              "en": "The largest limit per iteration, divided by the operations of one iteration.",
+              "es": "El mayor límite por iteración, dividido por las operaciones de una iteración.",
+              "ca": "El límit més gran per iteració, dividit per les operacions d'una iteració."
+            },
+            "wrongHigh": {
+              "en": "Each iteration does 4 operations: have you divided by 4?",
+              "es": "Cada iteración hace 4 operaciones: ¿has dividido por 4?",
+              "ca": "Cada iteració fa 4 operacions: has dividit per 4?"
+            }
+          }
+        ],
+        "help": {
+          "hint": {
+            "en": "The same steps: the longest chain of dependences, the resources, the largest, and divide by the operations of one iteration.",
+            "es": "Los mismos pasos: la cadena de dependencias más larga, los recursos, el mayor, y divide por las operaciones de una iteración.",
+            "ca": "Els mateixos passos: la cadena de dependències més llarga, els recursos, el més gran, i divideix per les operacions d'una iteració."
+          },
+          "show": {
+            "text": {
+              "en": "<p>The chain of vs goes through the rows 3 and 5: their latencies are in the table.</p>",
+              "es": "<p>La cadena de vs pasa por las filas 3 y 5: sus latencias están en la tabla.</p>",
+              "ca": "<p>La cadena de vs passa per les files 3 i 5: les seves latències són a la taula.</p>"
+            },
+            "selector": ".instructions-table"
+          }
+        },
+        "position": "right",
+        "wWidth": 500,
+        "actions": [
+          "autorun:off",
+          "revertProcessor",
+          "selectProcessor:L3-CPU",
+          "sidePanel:show",
+          "programView:perf",
+          "switchTo:simulationComponent",
+          "selectProgram:Base-SIMD",
+          "processorPanel:fold",
+          "hide:execution,compareVersions",
+          "clearStoredResults"
+        ],
+        "lock": [
+          "program",
+          "N",
+          "Rep"
+        ],
+        "next": [
+          "base-check"
+        ]
+      },
+      {
+        "id": "base-check",
+        "type": "step",
+        "title": {
+          "en": "Four times faster, and the same sum?",
+          "es": "¿Cuatro veces más rápido, y la misma suma?",
+          "ca": "Quatre vegades més ràpid, i la mateixa suma?"
+        },
+        "guide": {
+          "again": {
+            "en": "See the animation again",
+            "es": "Ver otra vez la animación",
+            "ca": "Tornar a veure l'animació"
+          },
+          "stops": [
+            {
+              "targets": [
+                "#run-simulation-button"
+              ],
+              "press": [
+                "runSimulation"
+              ],
+              "text": {
+                "en": "<p>We simulate <span class=\"prog\">Base-SIMD</span>.</p>",
+                "es": "<p>Simulamos <span class=\"prog\">Base-SIMD</span>.</p>",
+                "ca": "<p>Simulem <span class=\"prog\">Base-SIMD</span>.</p>"
+              }
+            },
+            {
+              "targets": [
+                "#cycles-per-alg-op-item"
+              ],
+              "text": {
+                "en": "<p><b><span class=\"prog\">Base-SIMD</span>: {{cyclesPerAlgOp}}</b> cycles per operation; <span class=\"prog\">Base</span>, 4.01. You said {{answer.q-base-simd.1}}.</p>",
+                "es": "<p><b><span class=\"prog\">Base-SIMD</span>: {{cyclesPerAlgOp}}</b> ciclos por operación; <span class=\"prog\">Base</span>, 4,01. Dijiste {{answer.q-base-simd.1}}.</p>",
+                "ca": "<p><b><span class=\"prog\">Base-SIMD</span>: {{cyclesPerAlgOp}}</b> cicles per operació; <span class=\"prog\">Base</span>, 4,01. Vas dir {{answer.q-base-simd.1}}.</p>"
+              }
+            },
+            {
+              "targets": [
+                "#compare-versions-select"
+              ],
+              "press": [
+                "compareWith:Base"
+              ],
+              "actions": [
+                "reveal:execution,compareVersions"
+              ],
+              "text": {
+                "en": "<p>Does it compute the same? We compare its results with those of <span class=\"prog\">Base</span>.</p>",
+                "es": "<p>¿Calcula lo mismo? Comparamos sus resultados con los de <span class=\"prog\">Base</span>.</p>",
+                "ca": "<p>Calcula el mateix? Comparem els seus resultats amb els de <span class=\"prog\">Base</span>.</p>"
+              }
+            },
+            {
+              "targets": [
+                "#compare-versions-result"
+              ],
+              "text": {
+                "en": "<p><b>Almost the same</b>: sum differs from the fourth decimal on. With floats, (a + b) + c is not always a + (b + c), because each addition rounds, and <span class=\"prog\">Base-SIMD</span> adds in another order. That is why a compiler does it only if it is allowed (-ffast-math).</p>",
+                "es": "<p><b>Casi lo mismo</b>: sum difiere a partir del cuarto decimal. Con floats, (a + b) + c no siempre es a + (b + c), porque cada suma redondea, y <span class=\"prog\">Base-SIMD</span> suma en otro orden. Por eso un compilador solo lo hace si se le permite (-ffast-math).</p>",
+                "ca": "<p><b>Gairebé el mateix</b>: sum difereix a partir del quart decimal. Amb floats, (a + b) + c no sempre és a + (b + c), perquè cada suma arrodoneix, i <span class=\"prog\">Base-SIMD</span> suma en un altre ordre. Per això un compilador només ho fa si se li permet (-ffast-math).</p>"
+              }
+            }
+          ],
+          "end": [
+            "reveal:execution,compareVersions",
+            "runSimulation",
+            "compareWith:Base"
+          ]
+        },
+        "description": {
+          "en": "<p class=\"card-point\"><b>4 times faster</b>: the chain of vs takes 4 cycles per iteration, like that of sum in <span class=\"prog\">Base</span>, but each iteration does 4 operations.</p><p class=\"card-point\"><b>Another rounding</b>: the additions in another order give other last decimals.</p>",
+          "es": "<p class=\"card-point\"><b>4 veces más rápido</b>: la cadena de vs tarda 4 ciclos por iteración, como la de sum en <span class=\"prog\">Base</span>, pero cada iteración hace 4 operaciones.</p><p class=\"card-point\"><b>Otro redondeo</b>: las sumas en otro orden dan otros últimos decimales.</p>",
+          "ca": "<p class=\"card-point\"><b>4 vegades més ràpid</b>: la cadena de vs triga 4 cicles per iteració, com la de sum a <span class=\"prog\">Base</span>, però cada iteració fa 4 operacions.</p><p class=\"card-point\"><b>Un altre arrodoniment</b>: les sumes en un altre ordre donen uns altres últims decimals.</p>"
+        },
+        "anchor": "#right-panel",
+        "position": "inside-top-left",
+        "wWidth": 600,
+        "actions": [
+          "autorun:off",
+          "revertProcessor",
+          "selectProcessor:L3-CPU",
+          "sidePanel:show",
+          "programView:perf",
+          "switchTo:simulationComponent",
+          "selectProgram:Base-SIMD",
+          "processorPanel:fold",
+          "clearStoredResults",
+          "reveal:execution,compareVersions"
+        ],
+        "lock": [
+          "program",
+          "N",
+          "Rep"
+        ],
+        "next": [
+          "q-v1-simd"
+        ]
+      },
+      {
+        "id": "q-v1-simd",
+        "type": "question",
+        "title": {
+          "en": "And <span class=\"prog\">V1-SIMD</span>?",
+          "es": "¿Y <span class=\"prog\">V1-SIMD</span>?",
+          "ca": "I <span class=\"prog\">V1-SIMD</span>?"
+        },
+        "questionText": {
+          "en": "<p><span class=\"prog\">V1-SIMD</span> is <span class=\"prog\">V1</span> with SIMD instructions: V and W are added first, lane by lane, and then to vs.</p><p><b>How many cycles per operation will it take?</b></p>",
+          "es": "<p><span class=\"prog\">V1-SIMD</span> es <span class=\"prog\">V1</span> con instrucciones SIMD: primero se suman V y W, carril a carril, y después a vs.</p><p><b>¿Cuántos ciclos por operación tardará?</b></p>",
+          "ca": "<p><span class=\"prog\">V1-SIMD</span> és <span class=\"prog\">V1</span> amb instruccions SIMD: primer se sumen V i W, carril a carril, i després a vs.</p><p><b>Quants cicles per operació trigarà?</b></p>"
+        },
+        "answerMode": "numbers",
+        "answers": [],
+        "numericFields": [
+          {
+            "label": "<span class=\"prog\">V1-SIMD</span>",
+            "value": 0.5,
+            "tolerance": 0.01,
+            "unit": {
+              "en": "cycles/alg oper",
+              "es": "ciclos/oper. alg.",
+              "ca": "cicles/oper. alg."
+            },
+            "correct": {
+              "en": "Yes: the chain of vs, 2 cycles; P1 and P3, 2 instructions each: 2 cycles per iteration ÷ 4 = 0.5.",
+              "es": "Sí: la cadena de vs, 2 ciclos; P1 y P3, 2 instrucciones cada uno: 2 ciclos por iteración ÷ 4 = 0,5.",
+              "ca": "Sí: la cadena de vs, 2 cicles; P1 i P3, 2 instruccions cadascun: 2 cicles per iteració ÷ 4 = 0,5."
+            },
+            "wrong": {
+              "en": "Look at every limit per iteration, not only the chain: P1 and P3 too.",
+              "es": "Mira todos los límites por iteración, no solo la cadena: también P1 y P3.",
+              "ca": "Mira tots els límits per iteració, no només la cadena: també P1 i P3."
+            },
+            "wrongHigh": {
+              "en": "The chain of vs has only one addition: how long does it take?",
+              "es": "La cadena de vs tiene una sola suma: ¿cuánto tarda?",
+              "ca": "La cadena de vs té una sola suma: quant triga?"
+            }
+          }
+        ],
+        "help": {
+          "hint": {
+            "en": "As with <span class=\"prog\">Base-SIMD</span>: the chain of vs, each resource, the largest, ÷ 4.",
+            "es": "Como con <span class=\"prog\">Base-SIMD</span>: la cadena de vs, cada recurso, el mayor, ÷ 4.",
+            "ca": "Com amb <span class=\"prog\">Base-SIMD</span>: la cadena de vs, cada recurs, el més gran, ÷ 4."
+          }
+        },
+        "position": "right",
+        "wWidth": 500,
+        "actions": [
+          "autorun:off",
+          "revertProcessor",
+          "selectProcessor:L3-CPU",
+          "sidePanel:show",
+          "programView:perf",
+          "switchTo:simulationComponent",
+          "selectProgram:V1-SIMD",
+          "processorPanel:fold",
+          "hide:execution,compareVersions",
+          "clearStoredResults"
+        ],
+        "lock": [
+          "program",
+          "N",
+          "Rep"
+        ],
+        "next": [
+          "v1-check"
+        ]
+      },
+      {
+        "id": "v1-check",
+        "type": "step",
+        "title": {
+          "en": "Two ideas together",
+          "es": "Dos ideas juntas",
+          "ca": "Dues idees juntes"
+        },
+        "guide": {
+          "again": {
+            "en": "See the animation again",
+            "es": "Ver otra vez la animación",
+            "ca": "Tornar a veure l'animació"
+          },
+          "stops": [
+            {
+              "targets": [
+                "#run-simulation-button"
+              ],
+              "press": [
+                "runSimulation"
+              ],
+              "text": {
+                "en": "<p>We simulate <span class=\"prog\">V1-SIMD</span>.</p>",
+                "es": "<p>Simulamos <span class=\"prog\">V1-SIMD</span>.</p>",
+                "ca": "<p>Simulem <span class=\"prog\">V1-SIMD</span>.</p>"
+              }
+            },
+            {
+              "targets": [
+                "#cycles-per-alg-op-item"
+              ],
+              "text": {
+                "en": "<p><b><span class=\"prog\">V1-SIMD</span>: {{cyclesPerAlgOp}}</b> cycles per operation; <span class=\"prog\">V1</span>, 2.01. You said {{answer.q-v1-simd.0}}.</p>",
+                "es": "<p><b><span class=\"prog\">V1-SIMD</span>: {{cyclesPerAlgOp}}</b> ciclos por operación; <span class=\"prog\">V1</span>, 2,01. Dijiste {{answer.q-v1-simd.0}}.</p>",
+                "ca": "<p><b><span class=\"prog\">V1-SIMD</span>: {{cyclesPerAlgOp}}</b> cicles per operació; <span class=\"prog\">V1</span>, 2,01. Vas dir {{answer.q-v1-simd.0}}.</p>"
+              }
+            }
+          ],
+          "end": [
+            "runSimulation"
+          ]
+        },
+        "description": {
+          "en": "<p class=\"card-point\"><b>The two ideas add up</b>: the parentheses of <span class=\"prog\">V1</span> shorten the chain, from 4 to 2 cycles per iteration; SIMD does 4 operations per iteration.</p><p class=\"card-point\"><b>Now P1 and P3 limit too</b>: 2 instructions per iteration each. <span class=\"prog\">Base</span> took 4 cycles per operation; <span class=\"prog\">V1-SIMD</span>, 0.52: almost 8 times less.</p>",
+          "es": "<p class=\"card-point\"><b>Las dos ideas se suman</b>: los paréntesis de <span class=\"prog\">V1</span> acortan la cadena, de 4 a 2 ciclos por iteración; SIMD hace 4 operaciones por iteración.</p><p class=\"card-point\"><b>Ahora limitan también P1 y P3</b>: 2 instrucciones por iteración cada uno. <span class=\"prog\">Base</span> tardaba 4 ciclos por operación; <span class=\"prog\">V1-SIMD</span>, 0,52: casi 8 veces menos.</p>",
+          "ca": "<p class=\"card-point\"><b>Les dues idees se sumen</b>: els parèntesis de <span class=\"prog\">V1</span> escurcen la cadena, de 4 a 2 cicles per iteració; SIMD fa 4 operacions per iteració.</p><p class=\"card-point\"><b>Ara limiten també P1 i P3</b>: 2 instruccions per iteració cadascun. <span class=\"prog\">Base</span> trigava 4 cicles per operació; <span class=\"prog\">V1-SIMD</span>, 0,52: gairebé 8 vegades menys.</p>"
+        },
+        "anchor": "#right-panel",
+        "position": "inside-top-left",
+        "wWidth": 640,
+        "actions": [
+          "autorun:off",
+          "revertProcessor",
+          "selectProcessor:L3-CPU",
+          "sidePanel:show",
+          "programView:perf",
+          "switchTo:simulationComponent",
+          "selectProgram:V1-SIMD",
+          "processorPanel:fold",
+          "hide:execution,compareVersions",
+          "clearStoredResults"
+        ],
+        "lock": [
+          "program",
+          "N",
+          "Rep"
+        ],
+        "next": [
+          "recap-2"
+        ]
+      },
+      {
+        "id": "recap-2",
+        "type": "step",
+        "style": "takeaway",
+        "position": "center",
+        "wWidth": 720,
+        "title": {
+          "en": "What you have learned",
+          "es": "Lo que has aprendido",
+          "ca": "El que has après"
+        },
+        "selfCheck": {
+          "prompt": {
+            "en": "<p>Before you read the conclusions of this part, <b>answer briefly</b>, in your own words, these questions:</p>",
+            "es": "<p>Antes de leer las conclusiones de esta parte, <b>responde brevemente</b>, con tus palabras, a estas preguntas:</p>",
+            "ca": "<p>Abans de llegir les conclusions d'aquesta part, <b>respon breument</b>, amb les teves paraules, aquestes preguntes:</p>"
+          },
+          "questions": [
+            {
+              "en": "<p><b>1. A reduction with SIMD.</b> How are all the elements of a vector added with SIMD, if each addition needs the one before?</p>",
+              "es": "<p><b>1. Una reducción con SIMD.</b> ¿Cómo se suman con SIMD todos los elementos de un vector, si cada suma necesita la anterior?</p>",
+              "ca": "<p><b>1. Una reducció amb SIMD.</b> Com se sumen amb SIMD tots els elements d'un vector, si cada suma necessita l'anterior?</p>"
+            },
+            {
+              "en": "<p><b>2. The rounding.</b> Why does <span class=\"prog\">Base-SIMD</span> not give exactly the same sum as <span class=\"prog\">Base</span>?</p>",
+              "es": "<p><b>2. El redondeo.</b> ¿Por qué <span class=\"prog\">Base-SIMD</span> no da exactamente el mismo sum que <span class=\"prog\">Base</span>?</p>",
+              "ca": "<p><b>2. L'arrodoniment.</b> Per què <span class=\"prog\">Base-SIMD</span> no dona exactament el mateix sum que <span class=\"prog\">Base</span>?</p>"
+            },
+            {
+              "en": "<p><b>3. The time.</b> How many cycles per operation do <span class=\"prog\">Base-SIMD</span> and <span class=\"prog\">V1-SIMD</span> take, and why?</p>",
+              "es": "<p><b>3. El tiempo.</b> ¿Cuántos ciclos por operación tardan <span class=\"prog\">Base-SIMD</span> y <span class=\"prog\">V1-SIMD</span>, y por qué?</p>",
+              "ca": "<p><b>3. El temps.</b> Quants cicles per operació triguen <span class=\"prog\">Base-SIMD</span> i <span class=\"prog\">V1-SIMD</span>, i per què?</p>"
+            }
+          ],
+          "ideas": [
+            {
+              "en": "<b>With a partial sum in each lane</b>: the lane 0 adds the elements 0, 4, 8…, and so the others. At the end, a few instructions join the 4 lanes. It can be done because only the final value matters: it is a reduction.",
+              "es": "<b>Con una suma parcial en cada carril</b>: el carril 0 suma los elementos 0, 4, 8…, y así los demás. Al final, unas pocas instrucciones juntan los 4 carriles. Se puede porque solo importa el valor final: es una reducción.",
+              "ca": "<b>Amb una suma parcial a cada carril</b>: el carril 0 suma els elements 0, 4, 8…, i així els altres. Al final, unes poques instruccions ajunten els 4 carrils. Es pot perquè només importa el valor final: és una reducció."
+            },
+            {
+              "en": "<b>The additions are done in another order</b>, and with floats each addition rounds: the result changes in the last decimals. A compiler does it only if it is allowed.",
+              "es": "<b>Las sumas se hacen en otro orden</b>, y con floats cada suma redondea: el resultado cambia en los últimos decimales. Un compilador solo lo hace si se le permite.",
+              "ca": "<b>Les sumes es fan en un altre ordre</b>, i amb floats cada suma arrodoneix: el resultat canvia en els últims decimals. Un compilador només ho fa si se li permet."
+            },
+            {
+              "en": "<b><span class=\"prog\">Base-SIMD</span>, 1</b>: the chain of vs takes 4 cycles per iteration, like that of sum in <span class=\"prog\">Base</span>, but each iteration does 4 operations. <b><span class=\"prog\">V1-SIMD</span>, 0.5</b>: its chain takes 2, and P1 and P3 also limit with 2.",
+              "es": "<b><span class=\"prog\">Base-SIMD</span>, 1</b>: la cadena de vs tarda 4 ciclos por iteración, como la de sum en <span class=\"prog\">Base</span>, pero cada iteración hace 4 operaciones. <b><span class=\"prog\">V1-SIMD</span>, 0,5</b>: su cadena tarda 2, y P1 y P3 también limitan con 2.",
+              "ca": "<b><span class=\"prog\">Base-SIMD</span>, 1</b>: la cadena de vs triga 4 cicles per iteració, com la de sum a <span class=\"prog\">Base</span>, però cada iteració fa 4 operacions. <b><span class=\"prog\">V1-SIMD</span>, 0,5</b>: la seva cadena triga 2, i P1 i P3 també limiten amb 2."
+            }
+          ]
+        },
+        "description": {
+          "en": "<p class=\"card-key\">Now you can vectorize a reduction, and predict its time.</p><p class=\"card-point\"><b>A reduction</b>: a partial sum in each lane, joined at the end.</p><p class=\"card-point\"><b>The rounding</b>: another order of the additions, other last decimals.</p><p class=\"card-point\"><b>The time</b>: the limits per iteration ÷ 4 operations.</p>",
+          "es": "<p class=\"card-key\">Ahora sabes vectorizar una reducción, y predecir su tiempo.</p><p class=\"card-point\"><b>Una reducción</b>: una suma parcial en cada carril, y se juntan al final.</p><p class=\"card-point\"><b>El redondeo</b>: otro orden de las sumas, otros últimos decimales.</p><p class=\"card-point\"><b>El tiempo</b>: los límites por iteración ÷ 4 operaciones.</p>",
+          "ca": "<p class=\"card-key\">Ara saps vectoritzar una reducció, i predir-ne el temps.</p><p class=\"card-point\"><b>Una reducció</b>: una suma parcial a cada carril, i s'ajunten al final.</p><p class=\"card-point\"><b>L'arrodoniment</b>: un altre ordre de les sumes, uns altres últims decimals.</p><p class=\"card-point\"><b>El temps</b>: els límits per iteració ÷ 4 operacions.</p>"
+        },
+        "next": [
+          "welcome"
+        ],
+        "nextLabels": [
+          {
+            "en": "Back to the contents",
+            "es": "Volver al contenido",
+            "ca": "Tornar al contingut"
+          }
+        ],
+        "actions": [
+          "autorun:off",
+          "revertProcessor",
+          "selectProcessor:L3-CPU",
+          "sidePanel:show",
+          "programView:perf",
+          "switchTo:simulationComponent",
+          "selectProgram:V1-SIMD",
+          "hide:execution,compareVersions"
+        ]
+      },
+      {
+        "id": "q-prefix-simd",
+        "type": "question",
+        "title": {
+          "en": "<span class=\"prog\">PREFIX</span> with SIMD?",
+          "es": "¿<span class=\"prog\">PREFIX</span> con SIMD?",
+          "ca": "<span class=\"prog\">PREFIX</span> amb SIMD?"
+        },
+        "questionText": {
+          "en": "<p><span class=\"prog\">PREFIX</span>, from Lesson 2: Y[i] = k * (X[0] + … + X[i]). Its s also goes from one iteration to the next.</p><p><b>Can it be vectorized like <span class=\"prog\">Base</span>?</b></p>",
+          "es": "<p><span class=\"prog\">PREFIX</span>, de la Lección 2: Y[i] = k * (X[0] + … + X[i]). Su s también pasa de una iteración a la siguiente.</p><p><b>¿Se puede vectorizar como <span class=\"prog\">Base</span>?</b></p>",
+          "ca": "<p><span class=\"prog\">PREFIX</span>, de la Lliçó 2: Y[i] = k * (X[0] + … + X[i]). La seva s també passa d'una iteració a la següent.</p><p><b>Es pot vectoritzar com <span class=\"prog\">Base</span>?</b></p>"
+        },
+        "answerMode": "single",
+        "answers": [
+          {
+            "text": {
+              "en": "No: each Y[i] needs the whole sum up to i",
+              "es": "No: cada Y[i] necesita la suma completa hasta i",
+              "ca": "No: cada Y[i] necessita la suma completa fins a i"
+            },
+            "isCorrect": true,
+            "explanation": {
+              "en": "Yes: <span class=\"prog\">Base</span> keeps only the final sum. <span class=\"prog\">PREFIX</span> writes every sum in Y, and the sum up to i needs that of i−1: 4 lanes cannot compute 4 of them at once.",
+              "es": "Sí: <span class=\"prog\">Base</span> solo guarda el sum final. <span class=\"prog\">PREFIX</span> escribe cada suma en Y, y la suma hasta i necesita la de i−1: 4 carriles no pueden calcular 4 a la vez.",
+              "ca": "Sí: <span class=\"prog\">Base</span> només guarda el sum final. <span class=\"prog\">PREFIX</span> escriu cada suma a Y, i la suma fins a i necessita la d'i−1: 4 carrils no en poden calcular 4 alhora."
+            }
+          },
+          {
+            "text": {
+              "en": "Yes: with 4 partial sums, one in each lane, as in <span class=\"prog\">Base</span>",
+              "es": "Sí: con 4 sumas parciales, una en cada carril, como en <span class=\"prog\">Base</span>",
+              "ca": "Sí: amb 4 sumes parcials, una a cada carril, com a <span class=\"prog\">Base</span>"
+            },
+            "isCorrect": false,
+            "explanation": {
+              "en": "Then the lane 1 would add X[1], X[5]… Is that what Y[5] needs?",
+              "es": "Entonces el carril 1 sumaría X[1], X[5]… ¿Es eso lo que necesita Y[5]?",
+              "ca": "Aleshores el carril 1 sumaria X[1], X[5]… És això el que necessita Y[5]?"
+            }
+          },
+          {
+            "text": {
+              "en": "Yes: X and Y are different vectors, and one does not overwrite the other",
+              "es": "Sí: X e Y son vectores distintos, y uno no pisa al otro",
+              "ca": "Sí: X i Y són vectors diferents, i l'un no trepitja l'altre"
+            },
+            "isCorrect": false,
+            "explanation": {
+              "en": "The data do not overlap, but what does Y[i+1] need from the iteration i?",
+              "es": "Los datos no se pisan, pero ¿qué necesita Y[i+1] de la iteración i?",
+              "ca": "Les dades no es trepitgen, però què necessita Y[i+1] de la iteració i?"
+            }
+          }
+        ],
+        "help": {
+          "hint": {
+            "en": "What does the iteration i+1 need from the iteration i? And in <span class=\"prog\">Base</span>?",
+            "es": "¿Qué necesita la iteración i+1 de la iteración i? ¿Y en <span class=\"prog\">Base</span>?",
+            "ca": "Què necessita la iteració i+1 de la iteració i? I a <span class=\"prog\">Base</span>?"
+          }
+        },
+        "position": "right",
+        "wWidth": 500,
+        "actions": [
+          "autorun:off",
+          "revertProcessor",
+          "selectProcessor:L3-CPU",
+          "sidePanel:show",
+          "programView:perf",
+          "switchTo:simulationComponent",
+          "selectProgram:PREFIX",
+          "processorPanel:fold",
+          "hide:execution,compareVersions",
+          "sourceCode:open"
+        ],
+        "lock": [
+          "program",
+          "N",
+          "Rep"
+        ],
+        "next": [
+          "q-which"
+        ]
+      },
+      {
+        "id": "q-which",
+        "type": "question",
+        "title": {
+          "en": "Which loops?",
+          "es": "¿Qué bucles?",
+          "ca": "Quins bucles?"
+        },
+        "questionText": {
+          "en": "<p><b>Which loops can be vectorized like <span class=\"prog\">SCALE</span> or like <span class=\"prog\">Base</span>?</b> Mark all of them.</p>",
+          "es": "<p><b>¿Qué bucles se pueden vectorizar como <span class=\"prog\">SCALE</span> o como <span class=\"prog\">Base</span>?</b> Marca todos.</p>",
+          "ca": "<p><b>Quins bucles es poden vectoritzar com <span class=\"prog\">SCALE</span> o com <span class=\"prog\">Base</span>?</b> Marca'ls tots.</p>"
+        },
+        "answerMode": "multiple",
+        "answers": [
+          {
+            "text": "<code>C[i] = A[i] * B[i]</code>",
+            "isCorrect": true,
+            "explanation": {
+              "en": "Yes: each iteration is independent, as in <span class=\"prog\">SCALE</span>.",
+              "es": "Sí: cada iteración es independiente, como en <span class=\"prog\">SCALE</span>.",
+              "ca": "Sí: cada iteració és independent, com a <span class=\"prog\">SCALE</span>."
+            }
+          },
+          {
+            "text": "<code>C[i] = C[i-1] * A[i]</code>",
+            "isCorrect": false,
+            "explanation": {
+              "en": "C[i] needs the C[i-1] of the iteration before, and each one is written in C: as in <span class=\"prog\">PREFIX</span>.",
+              "es": "C[i] necesita el C[i-1] de la iteración anterior, y cada uno se escribe en C: como en <span class=\"prog\">PREFIX</span>.",
+              "ca": "C[i] necessita el C[i-1] de la iteració anterior, i cadascun s'escriu a C: com a <span class=\"prog\">PREFIX</span>."
+            }
+          },
+          {
+            "text": "<code>m = m + A[i] * A[i]</code>",
+            "isCorrect": true,
+            "explanation": {
+              "en": "Yes: a reduction, as in <span class=\"prog\">Base</span>: 4 partial sums.",
+              "es": "Sí: una reducción, como en <span class=\"prog\">Base</span>: 4 sumas parciales.",
+              "ca": "Sí: una reducció, com a <span class=\"prog\">Base</span>: 4 sumes parcials."
+            }
+          },
+          {
+            "text": "<code>C[i] = A[i+1] - A[i]</code>",
+            "isCorrect": true,
+            "explanation": {
+              "en": "Yes: it reads A in two places, but it does not write A: the iterations are independent.",
+              "es": "Sí: lee A en dos posiciones, pero no escribe A: las iteraciones son independientes.",
+              "ca": "Sí: llegeix A en dues posicions, però no escriu A: les iteracions són independents."
+            }
+          }
+        ],
+        "help": {
+          "hint": {
+            "en": "In each loop: does an iteration need a value written by the one before? If so, does only the final value matter?",
+            "es": "En cada bucle: ¿necesita una iteración un valor que escribe la anterior? Si es así, ¿solo importa el valor final?",
+            "ca": "A cada bucle: necessita una iteració un valor que escriu l'anterior? Si és així, només importa el valor final?"
+          }
+        },
+        "position": "right",
+        "wWidth": 500,
+        "actions": [
+          "autorun:off",
+          "revertProcessor",
+          "selectProcessor:L3-CPU",
+          "sidePanel:show",
+          "programView:perf",
+          "switchTo:simulationComponent",
+          "selectProgram:PREFIX",
+          "processorPanel:fold",
+          "hide:execution,compareVersions"
+        ],
+        "lock": [
+          "program",
+          "N",
+          "Rep"
+        ],
+        "next": [
+          "recap-3"
+        ]
+      },
+      {
+        "id": "recap-3",
+        "type": "step",
+        "style": "takeaway",
+        "position": "center",
+        "wWidth": 720,
+        "title": {
+          "en": "What you have learned",
+          "es": "Lo que has aprendido",
+          "ca": "El que has après"
+        },
+        "selfCheck": {
+          "prompt": {
+            "en": "<p>Before you read the conclusions of this part, <b>answer briefly</b>, in your own words, these questions:</p>",
+            "es": "<p>Antes de leer las conclusiones de esta parte, <b>responde brevemente</b>, con tus palabras, a estas preguntas:</p>",
+            "ca": "<p>Abans de llegir les conclusions d'aquesta part, <b>respon breument</b>, amb les teves paraules, aquestes preguntes:</p>"
+          },
+          "questions": [
+            {
+              "en": "<p><b>1. <span class=\"prog\">Base</span> and <span class=\"prog\">PREFIX</span>.</b> Both have a sum that goes from one iteration to the next: why can one be vectorized, and the other not?</p>",
+              "es": "<p><b>1. <span class=\"prog\">Base</span> y <span class=\"prog\">PREFIX</span>.</b> Las dos tienen una suma que pasa de una iteración a la siguiente: ¿por qué una se puede vectorizar y la otra no?</p>",
+              "ca": "<p><b>1. <span class=\"prog\">Base</span> i <span class=\"prog\">PREFIX</span>.</b> Les dues tenen una suma que passa d'una iteració a la següent: per què una es pot vectoritzar i l'altra no?</p>"
+            },
+            {
+              "en": "<p><b>2. When it can be done.</b> What must a loop fulfil to be vectorized like <span class=\"prog\">SCALE</span> or <span class=\"prog\">Base</span>?</p>",
+              "es": "<p><b>2. Cuándo se puede.</b> ¿Qué tiene que cumplir un bucle para vectorizarlo como <span class=\"prog\">SCALE</span> o <span class=\"prog\">Base</span>?</p>",
+              "ca": "<p><b>2. Quan es pot.</b> Què ha de complir un bucle per vectoritzar-lo com <span class=\"prog\">SCALE</span> o <span class=\"prog\">Base</span>?</p>"
+            }
+          ],
+          "ideas": [
+            {
+              "en": "<b><span class=\"prog\">Base</span> needs only the final sum</b>: it is a reduction, and its additions can be regrouped in 4 partial sums. <b><span class=\"prog\">PREFIX</span> needs every sum</b>, to write Y[i]: the sum up to i depends on that of i−1.",
+              "es": "<b><span class=\"prog\">Base</span> solo necesita la suma final</b>: es una reducción, y sus sumas se pueden reagrupar en 4 sumas parciales. <b><span class=\"prog\">PREFIX</span> necesita cada suma</b>, para escribir Y[i]: la suma hasta i depende de la de i−1.",
+              "ca": "<b><span class=\"prog\">Base</span> només necessita la suma final</b>: és una reducció, i les seves sumes es poden reagrupar en 4 sumes parcials. <b><span class=\"prog\">PREFIX</span> necessita cada suma</b>, per escriure Y[i]: la suma fins a i depèn de la d'i−1."
+            },
+            {
+              "en": "<b>Independent iterations</b> (<span class=\"prog\">SCALE</span>, <code>C[i] = A[i] * B[i]</code>), <b>or a reduction</b>: a value that goes from one iteration to the next, but of which only the final value matters (<span class=\"prog\">Base</span>, <code>m = m + A[i] * A[i]</code>).",
+              "es": "<b>Iteraciones independientes</b> (<span class=\"prog\">SCALE</span>, <code>C[i] = A[i] * B[i]</code>), <b>o una reducción</b>: un valor que pasa de una iteración a la siguiente, pero del que solo importa el valor final (<span class=\"prog\">Base</span>, <code>m = m + A[i] * A[i]</code>).",
+              "ca": "<b>Iteracions independents</b> (<span class=\"prog\">SCALE</span>, <code>C[i] = A[i] * B[i]</code>), <b>o una reducció</b>: un valor que passa d'una iteració a la següent, però del qual només importa el valor final (<span class=\"prog\">Base</span>, <code>m = m + A[i] * A[i]</code>)."
+            }
+          ]
+        },
+        "description": {
+          "en": "<p class=\"card-key\">Now you can say whether a loop can be vectorized.</p><p class=\"card-point\"><b>Yes</b>: independent iterations, or a reduction.</p><p class=\"card-point\"><b>No</b>: an iteration needs a value of the one before, and every value is kept (<span class=\"prog\">PREFIX</span>).</p><p class=\"card-note\">There are SIMD versions of the prefix sum, which move data between lanes: more instructions, and far from 4 times faster.</p>",
+          "es": "<p class=\"card-key\">Ahora puedes decir si un bucle se puede vectorizar.</p><p class=\"card-point\"><b>Sí</b>: iteraciones independientes, o una reducción.</p><p class=\"card-point\"><b>No</b>: una iteración necesita un valor de la anterior, y se guardan todos (<span class=\"prog\">PREFIX</span>).</p><p class=\"card-note\">Hay versiones SIMD de la suma prefija, que mueven datos entre carriles: más instrucciones, y lejos de ser 4 veces más rápidas.</p>",
+          "ca": "<p class=\"card-key\">Ara pots dir si un bucle es pot vectoritzar.</p><p class=\"card-point\"><b>Sí</b>: iteracions independents, o una reducció.</p><p class=\"card-point\"><b>No</b>: una iteració necessita un valor de l'anterior, i es guarden tots (<span class=\"prog\">PREFIX</span>).</p><p class=\"card-note\">Hi ha versions SIMD de la suma prefixa, que mouen dades entre carrils: més instruccions, i lluny de ser 4 vegades més ràpides.</p>"
+        },
+        "next": [
+          "welcome"
+        ],
+        "nextLabels": [
+          {
+            "en": "Back to the contents",
+            "es": "Volver al contenido",
+            "ca": "Tornar al contingut"
+          }
+        ],
+        "actions": [
+          "autorun:off",
+          "revertProcessor",
+          "selectProcessor:L3-CPU",
+          "sidePanel:show",
+          "programView:perf",
+          "switchTo:simulationComponent",
+          "selectProgram:PREFIX",
+          "hide:execution,compareVersions"
+        ]
+      },
+      {
+        "id": "dot-predict",
+        "type": "question",
+        "title": {
+          "en": "A loop that you have not seen",
+          "es": "Un bucle que no has visto",
+          "ca": "Un bucle que no has vist"
+        },
+        "questionText": {
+          "en": "<p><span class=\"prog\">DOT</span>: the dot product of X and Y, <code>sum = sum + X[i] * Y[i]</code>. <span class=\"prog\">DOT-SIMD</span>: the same, with 4 partial sums.</p><p><b>How many cycles per operation will each one take?</b></p>",
+          "es": "<p><span class=\"prog\">DOT</span>: el producto escalar de X e Y, <code>sum = sum + X[i] * Y[i]</code>. <span class=\"prog\">DOT-SIMD</span>: lo mismo, con 4 sumas parciales.</p><p><b>¿Cuántos ciclos por operación tardará cada uno?</b></p>",
+          "ca": "<p><span class=\"prog\">DOT</span>: el producte escalar de X i Y, <code>sum = sum + X[i] * Y[i]</code>. <span class=\"prog\">DOT-SIMD</span>: el mateix, amb 4 sumes parcials.</p><p><b>Quants cicles per operació trigarà cadascun?</b></p>"
+        },
+        "answerMode": "numbers",
+        "answers": [],
+        "predictOnly": true,
+        "numericFields": [
+          {
+            "label": "<span class=\"prog\">DOT</span>",
+            "value": 2,
+            "tolerance": 0.1,
+            "unit": {
+              "en": "cycles/alg oper",
+              "es": "ciclos/oper. alg.",
+              "ca": "cicles/oper. alg."
+            }
+          },
+          {
+            "label": "<span class=\"prog\">DOT-SIMD</span>",
+            "value": 0.5,
+            "tolerance": 0.05,
+            "unit": {
+              "en": "cycles/alg oper",
+              "es": "ciclos/oper. alg.",
+              "ca": "cicles/oper. alg."
+            }
+          }
+        ],
+        "savedText": {
+          "en": "<p>Prediction saved. Next, the simulator will check it.</p>",
+          "es": "<p>Predicción guardada. A continuación, el simulador la comprobará.</p>",
+          "ca": "<p>Predicció desada. A continuació, el simulador la comprovarà.</p>"
+        },
+        "position": "right",
+        "wWidth": 500,
+        "actions": [
+          "autorun:off",
+          "revertProcessor",
+          "selectProcessor:L3-CPU",
+          "sidePanel:show",
+          "programView:perf",
+          "switchTo:simulationComponent",
+          "selectProgram:DOT",
+          "processorPanel:fold",
+          "hide:execution,compareVersions",
+          "clearStoredResults"
+        ],
+        "lock": [
+          "N",
+          "Rep"
+        ],
+        "allow": [
+          "program"
+        ],
+        "next": [
+          "dot-check"
+        ]
+      },
+      {
+        "id": "dot-check",
+        "type": "step",
+        "title": {
+          "en": "The simulator checks it",
+          "es": "El simulador lo comprueba",
+          "ca": "El simulador ho comprova"
+        },
+        "guide": {
+          "again": {
+            "en": "See the animation again",
+            "es": "Ver otra vez la animación",
+            "ca": "Tornar a veure l'animació"
+          },
+          "stops": [
+            {
+              "targets": [
+                "#run-simulation-button"
+              ],
+              "press": [
+                "runSimulation"
+              ],
+              "text": {
+                "en": "<p>We simulate <span class=\"prog\">DOT</span>.</p>",
+                "es": "<p>Simulamos <span class=\"prog\">DOT</span>.</p>",
+                "ca": "<p>Simulem <span class=\"prog\">DOT</span>.</p>"
+              }
+            },
+            {
+              "targets": [
+                "#cycles-per-alg-op-item"
+              ],
+              "text": {
+                "en": "<p><b><span class=\"prog\">DOT</span>: {{cyclesPerAlgOp}}</b> cycles per operation. You said {{answer.dot-predict.0}}.</p>",
+                "es": "<p><b><span class=\"prog\">DOT</span>: {{cyclesPerAlgOp}}</b> ciclos por operación. Dijiste {{answer.dot-predict.0}}.</p>",
+                "ca": "<p><b><span class=\"prog\">DOT</span>: {{cyclesPerAlgOp}}</b> cicles per operació. Vas dir {{answer.dot-predict.0}}.</p>"
+              }
+            },
+            {
+              "targets": [
+                "#run-simulation-button"
+              ],
+              "press": [
+                "runSimulation"
+              ],
+              "text": {
+                "en": "<p>We simulate <span class=\"prog\">DOT-SIMD</span>.</p>",
+                "es": "<p>Simulamos <span class=\"prog\">DOT-SIMD</span>.</p>",
+                "ca": "<p>Simulem <span class=\"prog\">DOT-SIMD</span>.</p>"
+              },
+              "actions": [
+                "selectProgram:DOT-SIMD",
+                "clearStoredResults"
+              ]
+            },
+            {
+              "targets": [
+                "#cycles-per-alg-op-item"
+              ],
+              "text": {
+                "en": "<p><b><span class=\"prog\">DOT-SIMD</span>: {{cyclesPerAlgOp}}</b> cycles per operation. You said {{answer.dot-predict.1}}.</p>",
+                "es": "<p><b><span class=\"prog\">DOT-SIMD</span>: {{cyclesPerAlgOp}}</b> ciclos por operación. Dijiste {{answer.dot-predict.1}}.</p>",
+                "ca": "<p><b><span class=\"prog\">DOT-SIMD</span>: {{cyclesPerAlgOp}}</b> cicles per operació. Vas dir {{answer.dot-predict.1}}.</p>"
+              }
+            },
+            {
+              "targets": [
+                "#compare-versions-select"
+              ],
+              "press": [
+                "compareWith:DOT"
+              ],
+              "actions": [
+                "reveal:execution,compareVersions"
+              ],
+              "text": {
+                "en": "<p>Does it compute the same? We compare its results with those of <span class=\"prog\">DOT</span>.</p>",
+                "es": "<p>¿Calcula lo mismo? Comparamos sus resultados con los de <span class=\"prog\">DOT</span>.</p>",
+                "ca": "<p>Calcula el mateix? Comparem els seus resultats amb els de <span class=\"prog\">DOT</span>.</p>"
+              }
+            },
+            {
+              "targets": [
+                "#compare-versions-result"
+              ],
+              "text": {
+                "en": "<p>The same, except for the rounding: again, the additions in another order.</p>",
+                "es": "<p>Lo mismo, salvo el redondeo: otra vez, las sumas en otro orden.</p>",
+                "ca": "<p>El mateix, llevat de l'arrodoniment: un altre cop, les sumes en un altre ordre.</p>"
+              }
+            }
+          ],
+          "end": [
+            "selectProgram:DOT-SIMD",
+            "reveal:execution,compareVersions",
+            "runSimulation",
+            "compareWith:DOT"
+          ]
+        },
+        "description": {
+          "en": "<p>Your predictions: {{answerCheck.dot-predict.0}} and {{answerCheck.dot-predict.1}}.</p><p class=\"card-point\"><b><span class=\"prog\">DOT</span></b>: the chain of sum, 2 cycles, and P1 and P3, 2 instructions each: 2 cycles per operation.</p><p class=\"card-point\"><b><span class=\"prog\">DOT-SIMD</span></b>: the same limits per iteration, ÷ 4 operations: 0.5. It is a reduction, like <span class=\"prog\">Base</span>.</p>",
+          "es": "<p>Tus predicciones: {{answerCheck.dot-predict.0}} y {{answerCheck.dot-predict.1}}.</p><p class=\"card-point\"><b><span class=\"prog\">DOT</span></b>: la cadena de sum, 2 ciclos, y P1 y P3, 2 instrucciones cada uno: 2 ciclos por operación.</p><p class=\"card-point\"><b><span class=\"prog\">DOT-SIMD</span></b>: los mismos límites por iteración, ÷ 4 operaciones: 0,5. Es una reducción, como <span class=\"prog\">Base</span>.</p>",
+          "ca": "<p>Les teves prediccions: {{answerCheck.dot-predict.0}} i {{answerCheck.dot-predict.1}}.</p><p class=\"card-point\"><b><span class=\"prog\">DOT</span></b>: la cadena de sum, 2 cicles, i P1 i P3, 2 instruccions cadascun: 2 cicles per operació.</p><p class=\"card-point\"><b><span class=\"prog\">DOT-SIMD</span></b>: els mateixos límits per iteració, ÷ 4 operacions: 0,5. És una reducció, com <span class=\"prog\">Base</span>.</p>"
+        },
+        "anchor": "#right-panel",
+        "position": "inside-top-left",
+        "wWidth": 620,
+        "actions": [
+          "autorun:off",
+          "revertProcessor",
+          "selectProcessor:L3-CPU",
+          "sidePanel:show",
+          "programView:perf",
+          "switchTo:simulationComponent",
+          "selectProgram:DOT",
+          "processorPanel:fold",
+          "clearStoredResults",
+          "reveal:execution,compareVersions"
+        ],
+        "lock": [
+          "program",
+          "N",
+          "Rep"
+        ],
+        "next": [
+          "summary"
+        ]
+      },
+      {
+        "id": "summary",
+        "type": "step",
+        "style": "takeaway",
+        "position": "center",
+        "wWidth": 680,
+        "title": {
+          "en": "What you can do now",
+          "es": "Lo que ya sabes hacer",
+          "ca": "El que ja saps fer"
+        },
+        "description": {
+          "en": "<p class=\"card-point\"><b>Say whether a loop can be vectorized</b>: independent iterations, or a reduction.</p><p class=\"card-point\"><b>Predict the time of its SIMD version</b>: the limits per iteration ÷ the operations of one iteration.</p><p class=\"card-point\"><b>Check that it computes the same</b>, except for the rounding of the floats.</p><p>For <span class=\"prog\">DOT</span> you said {{answerCheck.dot-predict.0}} and {{answerCheck.dot-predict.1}}; the simulator, 2.01 and 0.52.</p><p>Real processors have SIMD registers of 16, 32 or 64 bytes: 4, 8 or 16 floats in each instruction.</p>",
+          "es": "<p class=\"card-point\"><b>Decir si un bucle se puede vectorizar</b>: iteraciones independientes, o una reducción.</p><p class=\"card-point\"><b>Predecir el tiempo de su versión SIMD</b>: los límites por iteración ÷ las operaciones de una iteración.</p><p class=\"card-point\"><b>Comprobar que calcula lo mismo</b>, salvo el redondeo de los floats.</p><p>Para <span class=\"prog\">DOT</span> dijiste {{answerCheck.dot-predict.0}} y {{answerCheck.dot-predict.1}}; el simulador, 2,01 y 0,52.</p><p>Los procesadores reales tienen registros SIMD de 16, 32 o 64 bytes: 4, 8 o 16 floats en cada instrucción.</p>",
+          "ca": "<p class=\"card-point\"><b>Dir si un bucle es pot vectoritzar</b>: iteracions independents, o una reducció.</p><p class=\"card-point\"><b>Predir el temps de la seva versió SIMD</b>: els límits per iteració ÷ les operacions d'una iteració.</p><p class=\"card-point\"><b>Comprovar que calcula el mateix</b>, llevat de l'arrodoniment dels floats.</p><p>Per a <span class=\"prog\">DOT</span> vas dir {{answerCheck.dot-predict.0}} i {{answerCheck.dot-predict.1}}; el simulador, 2,01 i 0,52.</p><p>Els processadors reals tenen registres SIMD de 16, 32 o 64 bytes: 4, 8 o 16 floats a cada instrucció.</p>"
+        },
+        "actions": [
+          "autorun:off",
+          "revertProcessor",
+          "selectProcessor:L3-CPU",
+          "sidePanel:show",
+          "programView:perf",
+          "switchTo:simulationComponent",
+          "selectProgram:SCALE-SIMD",
+          "hide:execution,compareVersions"
+        ],
+        "next": [],
+        "selfCheck": {
+          "prompt": {
+            "en": "<p>Before you read the conclusions of the lesson, <b>write your own</b>: the <b>3 most important ideas</b> that you think you have learned in the whole lesson, one sentence for each one.</p>",
+            "es": "<p>Antes de leer las conclusiones de la lección, <b>escribe las tuyas</b>: las <b>3 ideas más importantes</b> que crees haber aprendido en toda la lección, una frase para cada una.</p>",
+            "ca": "<p>Abans de llegir les conclusions de la lliçó, <b>escriu les teves</b>: les <b>3 idees més importants</b> que creus haver après en tota la lliçó, una frase per a cadascuna.</p>"
+          },
+          "ideas": [
+            {
+              "en": "<b>A SIMD instruction does the same operation on several pieces of data, one in each lane</b>: with the same instructions and cycles per iteration, each iteration does 4 operations. <span class=\"prog\">SCALE-SIMD</span> and <span class=\"prog\">Base-SIMD</span> go 4 times faster.",
+              "es": "<b>Una instrucción SIMD hace la misma operación sobre varios datos, uno en cada carril</b>: con las mismas instrucciones y ciclos por iteración, cada iteración hace 4 operaciones. <span class=\"prog\">SCALE-SIMD</span> y <span class=\"prog\">Base-SIMD</span> van 4 veces más rápido.",
+              "ca": "<b>Una instrucció SIMD fa la mateixa operació sobre diverses dades, una a cada carril</b>: amb les mateixes instruccions i cicles per iteració, cada iteració fa 4 operacions. <span class=\"prog\">SCALE-SIMD</span> i <span class=\"prog\">Base-SIMD</span> van 4 vegades més ràpid."
+            },
+            {
+              "en": "<b>The method of Lesson 2 still works</b>: the largest limit per iteration (chains and resources), ÷ the operations of one iteration. <span class=\"prog\">V1-SIMD</span>: 2 ÷ 4 = 0.5 cycles per operation.",
+              "es": "<b>El método de la Lección 2 sigue valiendo</b>: el mayor límite por iteración (cadenas y recursos), ÷ las operaciones de una iteración. <span class=\"prog\">V1-SIMD</span>: 2 ÷ 4 = 0,5 ciclos por operación.",
+              "ca": "<b>El mètode de la Lliçó 2 continua valent</b>: el límit més gran per iteració (cadenes i recursos), ÷ les operacions d'una iteració. <span class=\"prog\">V1-SIMD</span>: 2 ÷ 4 = 0,5 cicles per operació."
+            },
+            {
+              "en": "<b>A loop can be vectorized if its iterations are independent, or if it is a reduction</b> (4 partial sums, with another rounding). Not if each iteration needs a value of the one before and every value is kept, as in <span class=\"prog\">PREFIX</span>.",
+              "es": "<b>Un bucle se puede vectorizar si sus iteraciones son independientes, o si es una reducción</b> (4 sumas parciales, con otro redondeo). No si cada iteración necesita un valor de la anterior y se guardan todos, como en <span class=\"prog\">PREFIX</span>.",
+              "ca": "<b>Un bucle es pot vectoritzar si les seves iteracions són independents, o si és una reducció</b> (4 sumes parcials, amb un altre arrodoniment). No si cada iteració necessita un valor de l'anterior i es guarden tots, com a <span class=\"prog\">PREFIX</span>."
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

@@ -35,6 +35,7 @@ export const TUTORIAL_ACTIONS = [
   ['clearStoredResults',       'remove the results of the last simulation and all the stored results (table of the Simulation panel)'],
   ['cacheTrace:step=N',        'Cache panel: step=N (the cache after N accesses; end: all of them), grid=on|off, hex=on|off, mode=global|trace (the totals, or step by step), play=N|off (the accesses one after another, N per second)'],
   ['processorPanel:fold|unfold', 'fold the Processor panel to one line (more room for the program) or show its diagram'],
+  ['compareWith:NAME',         'Simulation panel, functional execution: compare the results with those of the program NAME (after a simulation; reveal:execution,compareVersions first)'],
 ]
 
 // "type:argument" -> { type, arg, key, value } (key=value arguments are split)
@@ -244,6 +245,16 @@ export function createActionRunner(ctx) {
     async processorPanel(a) {
       const fold = a.arg === 'fold'
       if (simState.processorFolded !== fold) { simState.processorFolded = fold; await sleep(200) }
+    },
+    async compareWith(a) {
+      // the list "Are the results the same as those of…?" of the functional execution: chooses NAME
+      const pick = () => $('#compare-versions-select')?.querySelector(`option[value="${CSS.escape(a.arg)}"]`)
+      if (!await waitUntil(pick, 8000)) return
+      const select = $('#compare-versions-select')
+      select.value = a.arg
+      select.dispatchEvent(new Event('change', { bubbles: true }))
+      await waitUntil(() => $('#compare-versions-result'), 8000)
+      await sleep(200)
     },
     async expandPorts()   { await togglePorts(true) },
     async collapsePorts() { await togglePorts(false) },
