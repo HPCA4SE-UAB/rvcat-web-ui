@@ -18,10 +18,13 @@ describe('conclusions of the student', () => {
 
   it('keeps the sentences in the record', () => {
     expect(marksForRecord([{ level: 'part', phrase: 1 }, { level: 'no' }], 'One. Two.')).toEqual([{ level: 'part', phrase: 'Two.' }, { level: 'no' }])
+    // (with questions: the list of the answers)
+    expect(marksForRecord([{ level: 'yes', phrase: 0 }, { level: 'part', phrase: 1 }], ['First. Two sentences.', 'Second'])).toEqual([{ level: 'yes', phrase: 'First. Two sentences.' }, { level: 'part', phrase: 'Second' }])
   })
 
   it('finds what it lacks', () => {
     expect(selfCheckErrors({})).toHaveLength(2)
     expect(selfCheckErrors({ prompt: 'a', ideas: ['b'] })).toEqual([])
+    expect(selfCheckErrors({ prompt: 'a', ideas: ['b', 'c'], questions: ['q'] })).toHaveLength(1)
   })
 })

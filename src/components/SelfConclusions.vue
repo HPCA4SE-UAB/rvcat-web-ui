@@ -20,14 +20,19 @@
 
   const draft   = computed({ get: () => props.state.draft ?? '', set: (v) => change({ draft: v }) })
   const ideas   = computed(() => props.check.ideas ?? [])
-  const phrases = computed(() => sentences(props.state.text))
+  // "questions": one box for each question, and each idea compared with the answer to its question
+  const questions = computed(() => props.check.questions ?? null)
+  const drafts  = computed(() => questions.value.map((_, k) => props.state.drafts?.[k] ?? ''))
+  const setDraft = (k, v) => change({ drafts: drafts.value.map((d, i) => (i === k ? v : d)) })
+  const phrases = computed(() => questions.value ? (props.state.answers ?? []) : sentences(props.state.text))
   const marks   = computed(() => props.state.marks ?? [])
-  const canClose = computed(() => sentences(draft.value).length > 0)
+  const canClose = computed(() => questions.value ? drafts.value.every(d => sentences(d).length > 0) : sentences(draft.value).length > 0)
   const rootEl = ref(null)
 
   function closeText() {
-    const text = draft.value.trim()
-    change({ text, draft: '', marks: [] })
+    const answers = questions.value ? drafts.value.map(d => d.trim()) : null
+    const text = answers ? answers.join('\n') : draft.value.trim()
+    change({ text, draft: '', drafts: [], marks: [], ...(answers ? { answers } : {}) })
     emit('event', { step: 'text', text })
     nextTick(() => rootEl.value?.querySelector('.self-level')?.focus({ preventScroll: true }))
   }
@@ -58,7 +63,7 @@
   }
   function tryAgain() {
     warning.value = 0
-    nextTick(() => rootEl.value?.querySelector('#self-check-text')?.focus({ preventScroll: true }))
+    nextTick(() => rootEl.value?.querySelector('#self-check-text, #self-check-text-0')?.focus({ preventScroll: true }))
   }
   const STUDIES = ['10.1111/j.1467-9280.2006.01693.x', '10.1126/science.1199327', '10.1177/1529100612453266']
   const studies = STUDIES.map((d, i) => `<a href="https://doi.org/${d}" target="_blank" rel="noopener">${i + 1}</a>`).join(', ')
@@ -69,7 +74,8 @@
     const list = ideas.value.map((_, i) => marks.value[i] ?? null)
     // (only one idea waits at a time; with only one sentence in the text, there is nothing to choose)
     if (waiting.value >= 0 && waiting.value !== k) list[waiting.value] = null
-    list[k] = level === 'no' ? { level } : { level, phrase: list[k]?.phrase ?? (phrases.value.length === 1 ? 0 : null) }
+    // (with questions, the sentence is the answer to the question of the idea)
+    list[k] = level === 'no' ? { level } : { level, phrase: questions.value ? k : list[k]?.phrase ?? (phrases.value.length === 1 ? 0 : null) }
     change({ marks: list })
   }
   function choosePhrase(i) {
@@ -79,7 +85,7 @@
   const complete = computed(() => allMarked(marks.value, ideas.value.length))
   function finish() {
     change({ done: true })
-    emit('event', { step: 'marks', marks: marksForRecord(marks.value, props.state.text) })
+    emit('event', { step: 'marks', marks: marksForRecord(marks.value, questions.value ? phrases.value : props.state.text) })
   }
   const LEVELS = computed(() => [['yes', '✓ ' + t('It is there')], ['part', '≈ ' + t('In part')], ['no', '✗ ' + t('It is not')]])
   const levelText = (m) => LEVELS.value.find(([l]) => l === m?.level)?.[1] ?? ''
@@ -90,7 +96,14 @@
     <!-- 1. The text of the student -->
     <template v-if="!state.text && !state.skipped">
       <div class="step-description" v-html="rt(check.prompt)"></div>
-      <textarea id="self-check-text" v-model="draft" rows="6" maxlength="3000" :aria-label="t('Your conclusions')"
+      <template v-if="questions">
+        <div v-for="(q, k) in questions" :key="k" class="self-question">
+          <label :for="`self-check-text-${k}`" v-html="rt(q)"></label>
+          <textarea :id="`self-check-text-${k}`" class="self-answer" :value="drafts[k]" @input="setDraft(k, $event.target.value)" rows="2" maxlength="1000"
+                    :placeholder="t('Your answer, in your own words')" @keydown.stop></textarea>
+        </div>
+      </template>
+      <textarea v-else id="self-check-text" v-model="draft" rows="6" maxlength="3000" :aria-label="t('Your conclusions')"
                 :placeholder="t('Your conclusions, in your own words')" @keydown.stop></textarea>
       <p class="self-note">{{ recording ? t('When you go on, the text is closed, and it is kept in the record of the lesson, for your teacher.')
                                         : t('When you go on, the text is closed. It stays in this browser: nobody else sees it.') }}</p>
@@ -112,20 +125,21 @@
 
     <!-- 2. The comparison, idea by idea -->
     <template v-else-if="state.text && !state.done">
-      <div class="self-title">{{ t('Your text') }}</div>
-      <div class="self-text" id="self-check-phrases" :class="{ asking: waiting >= 0 }">
+      <div v-if="!questions" class="self-title">{{ t('Your text') }}</div>
+      <div v-if="!questions" class="self-text" id="self-check-phrases" :class="{ asking: waiting >= 0 }">
         <button v-for="(p, i) in phrases" :key="i" class="self-phrase" :data-track="`self-phrase-${i}`" :disabled="waiting < 0" @click="choosePhrase(i)">{{ p }}</button>
       </div>
-      <div class="self-title">{{ t('Is each idea of the lesson in your text?') }}</div>
+      <div class="self-title">{{ questions ? t('Is each idea of the lesson in your answer?') : t('Is each idea of the lesson in your text?') }}</div>
       <ol class="self-ideas">
         <li v-for="(idea, k) in ideas" :key="k" :class="{ now: waiting === k }">
           <div v-html="rt(idea)"></div>
+          <div v-if="questions" class="self-quote">{{ t('Your answer') }}: «{{ phrases[k] }}»</div>
           <div class="self-levels">
             <button v-for="[level, label] in LEVELS" :key="level" class="self-level" :class="[level, { chosen: marks[k]?.level === level }]"
                     :id="`self-check-${k}-${level}`" :data-track="`self-check-${k}-${level}`" :aria-pressed="marks[k]?.level === level" @click="mark(k, level)">{{ label }}</button>
           </div>
           <div v-if="waiting === k" class="self-ask" role="status">👆 {{ t('Click the sentence of your text that says it. If you find none, it is not there.') }}</div>
-          <div v-else-if="Number.isInteger(marks[k]?.phrase)" class="self-quote">«{{ phrases[marks[k].phrase] }}»</div>
+          <div v-else-if="!questions && Number.isInteger(marks[k]?.phrase)" class="self-quote">«{{ phrases[marks[k].phrase] }}»</div>
         </li>
       </ol>
       <div class="self-actions">
@@ -144,7 +158,10 @@
 
 <style scoped>
   .self-check { text-align: left; }
-  #self-check-text { width: 100%; box-sizing: border-box; font: inherit; font-size: 1.02rem; padding: 8px; border: 1px solid #b0a060; border-radius: 6px; resize: vertical; }
+  .self-question { margin: 6px 0; }
+  .self-question label { display: block; margin-bottom: 2px; }
+  .self-question label :deep(p) { margin: 0; }
+  #self-check-text, .self-answer { width: 100%; box-sizing: border-box; font: inherit; font-size: 1.02rem; padding: 8px; border: 1px solid #b0a060; border-radius: 6px; resize: vertical; }
   .self-note { margin: 4px 0 8px; color: #666; font-size: 0.88rem; }
   .self-actions { display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap; margin: 8px 0; }
   .self-title { font-weight: 700; margin: 8px 0 4px; }

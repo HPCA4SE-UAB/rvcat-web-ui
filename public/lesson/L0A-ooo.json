@@ -4943,9 +4943,9 @@
                 "#dependence-graph-window"
               ],
               "text": {
-                "en": "<p>The loads, the comparison and the branch appear: they are out of the cyclic chains of dependences, because none of them passes its result to the next iteration.</p>",
-                "es": "<p>Aparecen las cargas (loads), la comparación y el salto: están fuera de las cadenas cíclicas de dependencias, porque ninguna pasa su resultado a la iteración siguiente.</p>",
-                "ca": "<p>Hi surten les càrregues (loads), la comparació i el salt: són fora de les cadenes cícliques de dependències, perquè cap no passa el seu resultat a la iteració següent.</p>"
+                "en": "<p>The loads, the comparison and the branch appear: they are out of the cyclic chains of dependences.</p>",
+                "es": "<p>Aparecen las cargas (loads), la comparación y el salto: están fuera de las cadenas cíclicas de dependencias.</p>",
+                "ca": "<p>Hi surten les càrregues (loads), la comparació i el salt: són fora de les cadenes cícliques de dependències.</p>"
               },
               "place": "bottom-right",
               "wide": true
@@ -4996,9 +4996,9 @@
           "ca": "La regla"
         },
         "description": {
-          "en": "<p style=\"font-size:1.1em\"><b>Cycles per operation = latency of the longest chain of dependences between iterations ÷ operations per iteration</b></p><ul><li><span class=\"prog\">Base</span>: (2 + 2) ÷ 1 = 4</li><li><span class=\"prog\">V1</span>: 2 ÷ 1 = 2</li><li><span class=\"prog\">V2</span>: (2 + 2 + 2 + 2) ÷ 2 = 4</li></ul><p>You can now explain the time of these three loops without simulating them. The next part checks it with one that you have not seen.</p>",
-          "es": "<p style=\"font-size:1.1em\"><b>Ciclos por operación = latencia de la cadena de dependencias más larga entre iteraciones ÷ operaciones por iteración</b></p><ul><li><span class=\"prog\">Base</span>: (2 + 2) ÷ 1 = 4</li><li><span class=\"prog\">V1</span>: 2 ÷ 1 = 2</li><li><span class=\"prog\">V2</span>: (2 + 2 + 2 + 2) ÷ 2 = 4</li></ul><p>Ya sabes explicar el tiempo de estos tres bucles sin simularlos. La parte siguiente lo comprueba con uno que no has visto.</p>",
-          "ca": "<p style=\"font-size:1.1em\"><b>Cicles per operació = latència de la cadena de dependències més llarga entre iteracions ÷ operacions per iteració</b></p><ul><li><span class=\"prog\">Base</span>: (2 + 2) ÷ 1 = 4</li><li><span class=\"prog\">V1</span>: 2 ÷ 1 = 2</li><li><span class=\"prog\">V2</span>: (2 + 2 + 2 + 2) ÷ 2 = 4</li></ul><p>Ja saps explicar el temps d'aquests tres bucles sense simular-los. La part següent ho comprova amb un que no has vist.</p>"
+          "en": "<p style=\"font-size:1.1em\"><b>Cycles per operation = latency of the longest chain of dependences between iterations DIVIDED BY operations per iteration</b></p><table style=\"margin: 0.4em auto; border-collapse: collapse\"><tr><td style=\"padding: 0 1.2em 0 0\"><span class=\"prog\">Base</span>:</td><td style=\"padding: 0 0.6em 0 0\">(2 + 2) ÷ 1</td><td>=&nbsp;4&nbsp;cycles</td></tr><tr><td style=\"padding: 0 1.2em 0 0\"><span class=\"prog\">V1</span>:</td><td style=\"padding: 0 0.6em 0 0\">2 ÷ 1</td><td>=&nbsp;2&nbsp;cycles</td></tr><tr><td style=\"padding: 0 1.2em 0 0\"><span class=\"prog\">V2</span>:</td><td style=\"padding: 0 0.6em 0 0\">(2 + 2 + 2 + 2) ÷ 2</td><td>=&nbsp;4&nbsp;cycles</td></tr></table><p>You can now explain the time of these three loops without simulating them. The next part checks it with one that you have not seen.</p>",
+          "es": "<p style=\"font-size:1.1em\"><b>Ciclos por operación = latencia de la cadena de dependencias más larga entre iteraciones DIVIDIDO POR operaciones por iteración</b></p><table style=\"margin: 0.4em auto; border-collapse: collapse\"><tr><td style=\"padding: 0 1.2em 0 0\"><span class=\"prog\">Base</span>:</td><td style=\"padding: 0 0.6em 0 0\">(2 + 2) ÷ 1</td><td>=&nbsp;4&nbsp;ciclos</td></tr><tr><td style=\"padding: 0 1.2em 0 0\"><span class=\"prog\">V1</span>:</td><td style=\"padding: 0 0.6em 0 0\">2 ÷ 1</td><td>=&nbsp;2&nbsp;ciclos</td></tr><tr><td style=\"padding: 0 1.2em 0 0\"><span class=\"prog\">V2</span>:</td><td style=\"padding: 0 0.6em 0 0\">(2 + 2 + 2 + 2) ÷ 2</td><td>=&nbsp;4&nbsp;ciclos</td></tr></table><p>Ya sabes explicar el tiempo de estos tres bucles sin simularlos. La parte siguiente lo comprueba con uno que no has visto.</p>",
+          "ca": "<p style=\"font-size:1.1em\"><b>Cicles per operació = latència de la cadena de dependències més llarga entre iteracions DIVIDIT PER operacions per iteració</b></p><table style=\"margin: 0.4em auto; border-collapse: collapse\"><tr><td style=\"padding: 0 1.2em 0 0\"><span class=\"prog\">Base</span>:</td><td style=\"padding: 0 0.6em 0 0\">(2 + 2) ÷ 1</td><td>=&nbsp;4&nbsp;cicles</td></tr><tr><td style=\"padding: 0 1.2em 0 0\"><span class=\"prog\">V1</span>:</td><td style=\"padding: 0 0.6em 0 0\">2 ÷ 1</td><td>=&nbsp;2&nbsp;cicles</td></tr><tr><td style=\"padding: 0 1.2em 0 0\"><span class=\"prog\">V2</span>:</td><td style=\"padding: 0 0.6em 0 0\">(2 + 2 + 2 + 2) ÷ 2</td><td>=&nbsp;4&nbsp;cicles</td></tr></table><p>Ja saps explicar el temps d'aquests tres bucles sense simular-los. La part següent ho comprova amb un que no has vist.</p>"
         },
         "style": "takeaway",
         "position": "center",
@@ -5020,9 +5020,9 @@
         },
         "selfCheck": {
           "prompt": {
-            "en": "<p>Before you read the conclusions of this part, <b>write your own</b>: the <b>3 most important ideas</b> that you think you have learned, one sentence for each one.</p>",
-            "es": "<p>Antes de leer las conclusiones de esta parte, <b>escribe las tuyas</b>: las <b>3 ideas más importantes</b> que crees haber aprendido, una frase para cada una.</p>",
-            "ca": "<p>Abans de llegir les conclusions d'aquesta part, <b>escriu les teves</b>: les <b>3 idees més importants</b> que creus haver après, una frase per a cadascuna.</p>"
+            "en": "<p>Before you read the conclusions of this part, <b>explain briefly</b>, in your own words, what each of these ideas means:</p>",
+            "es": "<p>Antes de leer las conclusiones de esta parte, <b>explica brevemente</b>, con tus palabras, lo que significa cada una de estas ideas:</p>",
+            "ca": "<p>Abans de llegir les conclusions d'aquesta part, <b>explica breument</b>, amb les teves paraules, què vol dir cadascuna d'aquestes idees:</p>"
           },
           "ideas": [
             {
@@ -5040,12 +5040,29 @@
               "es": "<b>Para acelerar un bucle hay que acortar la cadena</b>: ciclos por operación = latencia de la cadena ÷ operaciones por iteración. Esto explica la paradoja: <span class=\"prog\">V1</span> saca una suma de la cadena y tarda la mitad; <span class=\"prog\">V2</span> ahorra instrucciones, pero todas de fuera de la cadena, y tarda lo mismo.",
               "ca": "<b>Per accelerar un bucle cal escurçar la cadena</b>: cicles per operació = latència de la cadena ÷ operacions per iteració. Això explica la paradoxa: <span class=\"prog\">V1</span> treu una suma de la cadena i triga la meitat; <span class=\"prog\">V2</span> estalvia instruccions, però totes de fora de la cadena, i triga el mateix."
             }
+          ],
+          "questions": [
+            {
+              "en": "<p><b>1. Pace, not duration.</b> Why does the time that an iteration lasts not give the time of the loop?</p>",
+              "es": "<p><b>1. Ritmo, no duración.</b> ¿Por qué lo que dura una iteración no da el tiempo del bucle?</p>",
+              "ca": "<p><b>1. Ritme, no durada.</b> Per què el que dura una iteració no dona el temps del bucle?</p>"
+            },
+            {
+              "en": "<p><b>2. The critical path.</b> How is it found, and what happens when there are several chains of dependences?</p>",
+              "es": "<p><b>2. El camino crítico.</b> ¿Cómo se encuentra, y qué pasa si hay varias cadenas de dependencias?</p>",
+              "ca": "<p><b>2. El camí crític.</b> Com es troba, i què passa si hi ha diverses cadenes de dependències?</p>"
+            },
+            {
+              "en": "<p><b>3. Improve the performance.</b> How is the performance of a loop improved, and why does <span class=\"prog\">V1</span> take half the time of <span class=\"prog\">Base</span> and <span class=\"prog\">V2</span> does not?</p>",
+              "es": "<p><b>3. Mejorar el rendimiento.</b> ¿Cómo se mejora el rendimiento de un bucle, y por qué <span class=\"prog\">V1</span> tarda la mitad que <span class=\"prog\">Base</span> y <span class=\"prog\">V2</span> no?</p>",
+              "ca": "<p><b>3. Millorar el rendiment.</b> Com es millora el rendiment d'un bucle, i per què <span class=\"prog\">V1</span> triga la meitat que <span class=\"prog\">Base</span> i <span class=\"prog\">V2</span> no?</p>"
+            }
           ]
         },
         "description": {
-          "en": "<p class=\"card-key\">Now you can explain the time of a loop without simulating it: find the longest chain of dependences that crosses the iterations, and add up its latencies.</p><p class=\"card-point\"><b>Pace, not duration</b>: the iterations overlap; what counts is how much each new one adds.</p><p class=\"card-point\"><b>The critical path</b>: backwards from the end, to whoever gave the last data; with several chains, the longest decides, and what is off it costs nothing.</p><p class=\"card-point\"><b>Shorten the chain</b>: cycles per operation = latency of the chain ÷ operations per iteration; <span class=\"prog\">V1</span> takes one addition out of it, <span class=\"prog\">V2</span> saves instructions off it.</p>",
-          "es": "<p class=\"card-key\">Ahora sabes explicar el tiempo de un bucle sin simularlo: busca la cadena de dependencias más larga que cruza las iteraciones y suma sus latencias.</p><p class=\"card-point\"><b>Ritmo, no duración</b>: las iteraciones se solapan; lo que cuenta es cuánto añade cada nueva.</p><p class=\"card-point\"><b>El camino crítico</b>: hacia atrás desde el final, a quien dio el último dato; si hay varias cadenas, decide la más larga, y lo que está fuera no cuesta nada.</p><p class=\"card-point\"><b>Acortar la cadena</b>: ciclos por operación = latencia de la cadena ÷ operaciones por iteración; <span class=\"prog\">V1</span> saca una suma de ella, <span class=\"prog\">V2</span> ahorra instrucciones de fuera.</p>",
-          "ca": "<p class=\"card-key\">Ara saps explicar el temps d'un bucle sense simular-lo: busca la cadena de dependències més llarga que creua les iteracions i suma'n les latències.</p><p class=\"card-point\"><b>Ritme, no durada</b>: les iteracions se solapen; el que compta és quant n'afegeix cada nova.</p><p class=\"card-point\"><b>El camí crític</b>: cap enrere des del final, a qui va donar l'última dada; si hi ha diverses cadenes, decideix la més llarga, i el que és fora no costa res.</p><p class=\"card-point\"><b>Escurçar la cadena</b>: cicles per operació = latència de la cadena ÷ operacions per iteració; <span class=\"prog\">V1</span> en treu una suma, <span class=\"prog\">V2</span> estalvia instruccions de fora.</p>"
+          "en": "<p class=\"card-key\">Now you can explain the time of a loop without simulating it: find the longest chain of dependences that crosses the iterations, and add up its latencies.</p><p class=\"card-point\"><b>Pace, not duration</b>: the iterations overlap; what counts is how many cycles each new iteration adds.</p><p class=\"card-point\"><b>The critical path</b>: backwards from the end, to the instruction that gave the last data; with several chains, the longest decides, and what is off that chain costs no time.</p><p class=\"card-point\"><b>Improve the performance</b>: by shortening the chain of dependences, as <span class=\"prog\">V1</span> does by taking one addition out of it, while <span class=\"prog\">V2</span> saves instructions off the chain and does not improve.</p>",
+          "es": "<p class=\"card-key\">Ahora sabes explicar el tiempo de un bucle sin simularlo: busca la cadena de dependencias más larga que cruza las iteraciones y suma sus latencias.</p><p class=\"card-point\"><b>Ritmo, no duración</b>: las iteraciones se solapan; lo que cuenta es cuántos ciclos añade cada nueva iteración.</p><p class=\"card-point\"><b>El camino crítico</b>: hacia atrás desde el final, a la instrucción que dio el último dato; si hay varias cadenas, decide la más larga, y lo que está fuera de esta cadena no cuesta tiempo.</p><p class=\"card-point\"><b>Mejorar el rendimiento</b>: acortando la cadena de dependencias, como hace <span class=\"prog\">V1</span> sacando fuera una suma, mientras que <span class=\"prog\">V2</span> ahorra instrucciones de fuera de la cadena y no mejora.</p>",
+          "ca": "<p class=\"card-key\">Ara saps explicar el temps d'un bucle sense simular-lo: busca la cadena de dependències més llarga que creua les iteracions i suma'n les latències.</p><p class=\"card-point\"><b>Ritme, no durada</b>: les iteracions se solapen; el que compta és quants cicles afegeix cada nova iteració.</p><p class=\"card-point\"><b>El camí crític</b>: cap enrere des del final, a la instrucció que va donar l'última dada; si hi ha diverses cadenes, decideix la més llarga, i el que és fora d'aquesta cadena no costa temps.</p><p class=\"card-point\"><b>Millorar el rendiment</b>: escurçant la cadena de dependències, com fa <span class=\"prog\">V1</span> traient-ne una suma, mentre que <span class=\"prog\">V2</span> estalvia instruccions de fora de la cadena i no millora.</p>"
         },
         "next": [
           "welcome"
