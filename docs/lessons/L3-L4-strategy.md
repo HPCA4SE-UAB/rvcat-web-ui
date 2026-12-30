@@ -1,8 +1,10 @@
 # L0B "What if there is no room for all of them?": teaching strategy
 
+> Since 2026-12-30 this lesson (L0B-bounds) is split in two: Lesson 3 (L3-bounds, parts 1-3) and Lesson 4 (L4-ports, parts 4-5); its processors L2-* are now L3-*. See split-strategy.md. Below, "Lesson 1" means the present Lessons 1 and 2.
+
 The method and the meaning of the four questions: `.claude/skills/rvcat-lessons/strategy.md`.
 **Status**: describes version 1 of `L0B-bounds.json` (25 cards, 14 tasks), pending the review of the author.
-The ids of the cards are in parentheses. It continues L0A (`L0A-strategy.md`).
+The ids of the cards are in parentheses. It continues L0A (`L1-L2-strategy.md`).
 
 **Prerequisites**: L0A: dependences, the chain between iterations, the rule "latency of the chain /
 operations per iteration", and the programs Base, V1, V2 and V3.

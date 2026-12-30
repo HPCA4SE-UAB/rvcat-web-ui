@@ -1,0 +1,2394 @@
+{
+  "lesson": "L4-ports",
+  "title": {
+    "en": "Lesson 4. Shared ports, and which processor you would buy",
+    "es": "Lección 4. Puertos compartidos, y qué procesador comprarías",
+    "ca": "Lliçó 4. Ports compartits, i quin processador compraries"
+  },
+  "description": {
+    "en": "<p>When does a loop take longer than its minimum time? <b>Shared ports</b> and port conflicts; and the method of Lesson 3 to choose a processor.</p><p>Two short parts, about 30 minutes in all. Do Lesson 3 first.</p>",
+    "es": "<p>¿Cuándo tarda un bucle más que su tiempo mínimo? Los <b>puertos compartidos</b> y los conflictos de puerto; y el método de la Lección 3 para elegir un procesador.</p><p>Dos partes cortas, unos 30 minutos en total. Haz antes la Lección 3.</p>",
+    "ca": "<p>Quan triga un bucle més que el seu temps mínim? Els <b>ports compartits</b> i els conflictes de port; i el mètode de la Lliçó 3 per triar un processador.</p><p>Dues parts curtes, uns 30 minuts en total. Fes abans la Lliçó 3.</p>"
+  },
+  "version": 1,
+  "programs": [
+    "Base",
+    {
+      "name": "V3",
+      "description": "float V3(float V[], float W[], int N)\n{\n  float sum = 0;\n  for (int i=0; i<N; i+=2) {\n    sum = sum + ((V[i]   + W[i])\n               + (V[i+1] + W[i+1]));\n  }\n  return sum;\n}",
+      "sourceNote": {
+        "en": "executable: unrolled 2 times like V2, with the parentheses of V1: the 4 elements are added first, and then their sum to sum. N must be even",
+        "es": "ejecutable: desenrollado 2 veces como V2, con los paréntesis de V1: primero se suman los 4 elementos, y después su suma a sum. N debe ser par",
+        "ca": "executable: desenrotllat 2 vegades com V2, amb els parèntesis de V1: primer se sumen els 4 elements, i després la seva suma a sum. N ha de ser parell"
+      },
+      "compile": "gcc -O2 sum_v3.c -o V3",
+      "N": 1000,
+      "vlen": null,
+      "rep": 1,
+      "repIndependent": true,
+      "repStrides": {},
+      "mapWidth": {},
+      "declarations": [
+        {
+          "name": "V",
+          "role": "array",
+          "type": "FLOAT",
+          "size": "single"
+        },
+        {
+          "name": "i",
+          "role": "index",
+          "type": "INT",
+          "size": "word"
+        },
+        {
+          "name": "sum",
+          "role": "data",
+          "type": "FLOAT",
+          "size": "single"
+        },
+        {
+          "name": "W",
+          "role": "array",
+          "type": "FLOAT",
+          "size": "single"
+        },
+        {
+          "name": "c",
+          "role": "condition",
+          "type": "INT",
+          "size": "word"
+        },
+        {
+          "name": "N",
+          "role": "read-only",
+          "type": "INT",
+          "size": "word"
+        },
+        {
+          "name": "a",
+          "role": "data",
+          "type": "FLOAT",
+          "size": "single"
+        },
+        {
+          "name": "b",
+          "role": "data",
+          "type": "FLOAT",
+          "size": "single"
+        },
+        {
+          "name": "d",
+          "role": "data",
+          "type": "FLOAT",
+          "size": "single"
+        },
+        {
+          "name": "e",
+          "role": "data",
+          "type": "FLOAT",
+          "size": "single"
+        }
+      ],
+      "data": {
+        "seed": 2,
+        "arrays": {
+          "V": {
+            "length": "N",
+            "init": {
+              "kind": "random",
+              "min": 0,
+              "max": 1
+            }
+          },
+          "W": {
+            "length": "N",
+            "init": {
+              "kind": "random",
+              "min": 0,
+              "max": 1
+            }
+          }
+        },
+        "registers": {},
+        "results": [
+          "sum"
+        ]
+      },
+      "instruction_list": [
+        {
+          "text": "sum = 0.0",
+          "type": "FLOAT",
+          "oper": "ADD",
+          "size": "single",
+          "destin": "sum",
+          "source1": "",
+          "source2": "",
+          "source3": "",
+          "constant": "0.0",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 3
+        },
+        {
+          "text": "i = 0",
+          "type": "INT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "i",
+          "source1": "",
+          "source2": "",
+          "source3": "",
+          "constant": "0",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 4
+        },
+        {
+          "label": "Loop",
+          "text": "a = V[i]",
+          "type": "MEM",
+          "oper": "LOAD",
+          "size": "word",
+          "destin": "a",
+          "source1": "i",
+          "source2": "V",
+          "source3": "",
+          "constant": "",
+          "stride": 0,
+          "lanes": 1,
+          "cLine": 5
+        },
+        {
+          "text": "b = W[i]",
+          "type": "MEM",
+          "oper": "LOAD",
+          "size": "word",
+          "destin": "b",
+          "source1": "i",
+          "source2": "W",
+          "source3": "",
+          "constant": "",
+          "stride": 0,
+          "lanes": 1,
+          "cLine": 5
+        },
+        {
+          "text": "d = V[i+1]",
+          "type": "MEM",
+          "oper": "LOAD",
+          "size": "word",
+          "destin": "d",
+          "source1": "i",
+          "source2": "V",
+          "source3": "",
+          "constant": "1",
+          "stride": 0,
+          "lanes": 1,
+          "cLine": 6
+        },
+        {
+          "text": "e = W[i+1]",
+          "type": "MEM",
+          "oper": "LOAD",
+          "size": "word",
+          "destin": "e",
+          "source1": "i",
+          "source2": "W",
+          "source3": "",
+          "constant": "1",
+          "stride": 0,
+          "lanes": 1,
+          "cLine": 6
+        },
+        {
+          "text": "a = a + b",
+          "type": "FLOAT",
+          "oper": "ADD",
+          "size": "single",
+          "destin": "a",
+          "source1": "a",
+          "source2": "b",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 5
+        },
+        {
+          "text": "d = d + e",
+          "type": "FLOAT",
+          "oper": "ADD",
+          "size": "single",
+          "destin": "d",
+          "source1": "d",
+          "source2": "e",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 6
+        },
+        {
+          "text": "a = a + d",
+          "type": "FLOAT",
+          "oper": "ADD",
+          "size": "single",
+          "destin": "a",
+          "source1": "a",
+          "source2": "d",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 5
+        },
+        {
+          "text": "sum = sum + a",
+          "type": "FLOAT",
+          "oper": "ADD",
+          "size": "single",
+          "destin": "sum",
+          "source1": "sum",
+          "source2": "a",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 5
+        },
+        {
+          "text": "i = i + 2",
+          "type": "INT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "i",
+          "source1": "i",
+          "source2": "",
+          "source3": "",
+          "constant": "2",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 4
+        },
+        {
+          "text": "c = i != N",
+          "type": "INT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "c",
+          "source1": "i",
+          "source2": "N",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 4
+        },
+        {
+          "text": "if c go to Loop",
+          "type": "BRANCH",
+          "oper": "",
+          "size": "",
+          "destin": "",
+          "source1": "c",
+          "source2": "",
+          "source3": "",
+          "constant": "",
+          "stride": 2,
+          "lanes": 1,
+          "cLine": 4
+        }
+      ],
+      "epilogue": []
+    },
+    {
+      "name": "PREFIX",
+      "description": "void PREFIX(float X[], float Y[],\n            float k, int N)\n{\n  float s = 0;\n  float *p = X, *q = Y;\n  for (int i=0; i<N; i++) {\n    s = s + *p++;\n    *q++ = k * s;\n  }\n}",
+      "sourceNote": {
+        "en": "executable: random values; each element of Y is the sum of the elements of X up to it, multiplied by k. The pointers p and q go through X and Y: in the instructions, X[p] is *p",
+        "es": "ejecutable: valores aleatorios; cada elemento de Y es la suma de los elementos de X hasta él, multiplicada por k. Los punteros p y q recorren X e Y: en las instrucciones, X[p] es *p",
+        "ca": "executable: valors aleatoris; cada element de Y és la suma dels elements de X fins a ell, multiplicada per k. Els punters p i q recorren X i Y: a les instruccions, X[p] és *p"
+      },
+      "compile": "gcc -O2 prefix.c -o PREFIX",
+      "N": 1000,
+      "vlen": null,
+      "rep": 1,
+      "repIndependent": true,
+      "repStrides": {},
+      "mapWidth": {},
+      "declarations": [
+        {
+          "name": "X",
+          "role": "array",
+          "type": "FLOAT",
+          "size": "single"
+        },
+        {
+          "name": "Y",
+          "role": "array",
+          "type": "FLOAT",
+          "size": "single"
+        },
+        {
+          "name": "i",
+          "role": "index",
+          "type": "INT",
+          "size": "word"
+        },
+        {
+          "name": "c",
+          "role": "condition",
+          "type": "INT",
+          "size": "word"
+        },
+        {
+          "name": "N",
+          "role": "read-only",
+          "type": "INT",
+          "size": "word"
+        },
+        {
+          "name": "x",
+          "role": "data",
+          "type": "FLOAT",
+          "size": "single"
+        },
+        {
+          "name": "s",
+          "role": "data",
+          "type": "FLOAT",
+          "size": "single"
+        },
+        {
+          "name": "y",
+          "role": "data",
+          "type": "FLOAT",
+          "size": "single"
+        },
+        {
+          "name": "k",
+          "role": "read-only",
+          "type": "FLOAT",
+          "size": "single"
+        },
+        {
+          "name": "p",
+          "role": "index",
+          "type": "INT",
+          "size": "word"
+        },
+        {
+          "name": "q",
+          "role": "index",
+          "type": "INT",
+          "size": "word"
+        }
+      ],
+      "data": {
+        "seed": 3,
+        "arrays": {
+          "X": {
+            "length": "N",
+            "init": {
+              "kind": "random",
+              "min": 0,
+              "max": 1
+            }
+          },
+          "Y": {
+            "length": "N",
+            "init": {
+              "kind": "constant",
+              "value": 0
+            }
+          }
+        },
+        "registers": {
+          "k": 2
+        },
+        "results": [
+          "Y"
+        ]
+      },
+      "instruction_list": [
+        {
+          "text": "s = 0.0",
+          "type": "FLOAT",
+          "oper": "ADD",
+          "size": "single",
+          "destin": "s",
+          "source1": "",
+          "source2": "",
+          "source3": "",
+          "constant": "0.0",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 4
+        },
+        {
+          "text": "p = 0",
+          "type": "INT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "p",
+          "source1": "",
+          "source2": "",
+          "source3": "",
+          "constant": "0",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 5
+        },
+        {
+          "text": "q = 0",
+          "type": "INT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "q",
+          "source1": "",
+          "source2": "",
+          "source3": "",
+          "constant": "0",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 5
+        },
+        {
+          "text": "i = 0",
+          "type": "INT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "i",
+          "source1": "",
+          "source2": "",
+          "source3": "",
+          "constant": "0",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 6
+        },
+        {
+          "label": "Loop",
+          "text": "x = X[p]",
+          "type": "MEM",
+          "oper": "LOAD",
+          "size": "word",
+          "destin": "x",
+          "source1": "p",
+          "source2": "X",
+          "source3": "",
+          "constant": "",
+          "stride": 0,
+          "lanes": 1,
+          "cLine": 7
+        },
+        {
+          "text": "s = s + x",
+          "type": "FLOAT",
+          "oper": "ADD",
+          "size": "single",
+          "destin": "s",
+          "source1": "s",
+          "source2": "x",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 7
+        },
+        {
+          "text": "y = k * s",
+          "type": "FLOAT",
+          "oper": "MUL",
+          "size": "single",
+          "destin": "y",
+          "source1": "k",
+          "source2": "s",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 8
+        },
+        {
+          "text": "Y[q] = y",
+          "type": "MEM",
+          "oper": "STORE",
+          "size": "word",
+          "destin": "",
+          "source1": "y",
+          "source2": "Y",
+          "source3": "q",
+          "constant": "",
+          "stride": 0,
+          "lanes": 1,
+          "cLine": 8
+        },
+        {
+          "text": "p = p + 1",
+          "type": "INT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "p",
+          "source1": "p",
+          "source2": "",
+          "source3": "",
+          "constant": "1",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 7
+        },
+        {
+          "text": "q = q + 1",
+          "type": "INT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "q",
+          "source1": "q",
+          "source2": "",
+          "source3": "",
+          "constant": "1",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 8
+        },
+        {
+          "text": "i = i + 1",
+          "type": "INT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "i",
+          "source1": "i",
+          "source2": "",
+          "source3": "",
+          "constant": "1",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 6
+        },
+        {
+          "text": "c = i != N",
+          "type": "INT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "c",
+          "source1": "i",
+          "source2": "N",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 6
+        },
+        {
+          "text": "if c go to Loop",
+          "type": "BRANCH",
+          "oper": "",
+          "size": "",
+          "destin": "",
+          "source1": "c",
+          "source2": "",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 6
+        }
+      ],
+      "epilogue": []
+    },
+    {
+      "name": "SCALE",
+      "description": "void SCALE(float X[], float Y[],\n           float a, int N)\n{\n  for (int i=0; i<N; i++)\n    Y[i] = a * X[i];\n}",
+      "sourceNote": {
+        "en": "executable: random values; each element of X, multiplied by a, is written in Y",
+        "es": "ejecutable: valores aleatorios; cada elemento de X, multiplicado por a, se escribe en Y",
+        "ca": "executable: valors aleatoris; cada element de X, multiplicat per a, s'escriu a Y"
+      },
+      "compile": "gcc -O2 scale.c -o SCALE",
+      "N": 1000,
+      "vlen": null,
+      "rep": 1,
+      "repIndependent": true,
+      "repStrides": {},
+      "mapWidth": {},
+      "declarations": [
+        {
+          "name": "i",
+          "role": "index",
+          "type": "INT",
+          "size": "word"
+        },
+        {
+          "name": "c",
+          "role": "condition",
+          "type": "INT",
+          "size": "word"
+        },
+        {
+          "name": "N",
+          "role": "read-only",
+          "type": "INT",
+          "size": "word"
+        },
+        {
+          "name": "X",
+          "role": "array",
+          "type": "FLOAT",
+          "size": "single"
+        },
+        {
+          "name": "Y",
+          "role": "array",
+          "type": "FLOAT",
+          "size": "single"
+        },
+        {
+          "name": "x",
+          "role": "data",
+          "type": "FLOAT",
+          "size": "single"
+        },
+        {
+          "name": "y",
+          "role": "data",
+          "type": "FLOAT",
+          "size": "single"
+        },
+        {
+          "name": "a",
+          "role": "read-only",
+          "type": "FLOAT",
+          "size": "single"
+        }
+      ],
+      "data": {
+        "seed": 1,
+        "arrays": {
+          "X": {
+            "length": "N",
+            "init": {
+              "kind": "random",
+              "min": 0,
+              "max": 1
+            }
+          },
+          "Y": {
+            "length": "N",
+            "init": {
+              "kind": "constant",
+              "value": 0
+            }
+          }
+        },
+        "registers": {
+          "a": 3
+        },
+        "results": [
+          "Y"
+        ]
+      },
+      "instruction_list": [
+        {
+          "text": "i = 0",
+          "type": "INT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "i",
+          "source1": "",
+          "source2": "",
+          "source3": "",
+          "constant": "0",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 4
+        },
+        {
+          "label": "Loop",
+          "text": "x = X[i]",
+          "type": "MEM",
+          "oper": "LOAD",
+          "size": "word",
+          "destin": "x",
+          "source1": "i",
+          "source2": "X",
+          "source3": "",
+          "constant": "",
+          "stride": 0,
+          "lanes": 1,
+          "cLine": 5
+        },
+        {
+          "text": "y = a * x",
+          "type": "FLOAT",
+          "oper": "MUL",
+          "size": "single",
+          "destin": "y",
+          "source1": "a",
+          "source2": "x",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 5
+        },
+        {
+          "text": "Y[i] = y",
+          "type": "MEM",
+          "oper": "STORE",
+          "size": "word",
+          "destin": "",
+          "source1": "y",
+          "source2": "Y",
+          "source3": "i",
+          "constant": "",
+          "stride": 0,
+          "lanes": 1,
+          "cLine": 5
+        },
+        {
+          "text": "i = i + 1",
+          "type": "INT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "i",
+          "source1": "i",
+          "source2": "",
+          "source3": "",
+          "constant": "1",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 4
+        },
+        {
+          "text": "c = i != N",
+          "type": "INT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "c",
+          "source1": "i",
+          "source2": "N",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 4
+        },
+        {
+          "text": "if c go to Loop",
+          "type": "BRANCH",
+          "oper": "",
+          "size": "",
+          "destin": "",
+          "source1": "c",
+          "source2": "",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 4
+        }
+      ],
+      "epilogue": []
+    }
+  ],
+  "processors": [
+    {
+      "name": "L3-CPU",
+      "dispatch": 4,
+      "retire": 4,
+      "ROBsize": 100,
+      "bPenalty": 5,
+      "nBlocks": 0,
+      "blkSize": 64,
+      "mPenalty": 10,
+      "mIssueTime": 1,
+      "nFillBuffers": 2,
+      "nWriteBuffers": 2,
+      "rThru": 1,
+      "nStoreBuffers": 16,
+      "prefetchDistance": 0,
+      "latencies": {
+        "INT": 1,
+        "BRANCH": 1,
+        "FLOAT": 2,
+        "MEM": 4,
+        "MEM.LOAD": 4,
+        "MEM.STORE": 1,
+        "VINT": 1,
+        "VFLOAT": 2,
+        "VMEM": 4,
+        "VMEM.LOAD": 4,
+        "VMEM.STORE": 1
+      },
+      "ports": {
+        "0": [
+          "INT",
+          "BRANCH"
+        ],
+        "1": [
+          "MEM",
+          "VMEM"
+        ],
+        "2": [
+          "INT",
+          "VINT"
+        ],
+        "3": [
+          "FLOAT",
+          "INT",
+          "VFLOAT"
+        ]
+      }
+    },
+    {
+      "name": "L3-MEM",
+      "dispatch": 4,
+      "retire": 4,
+      "ROBsize": 100,
+      "bPenalty": 5,
+      "nBlocks": 0,
+      "blkSize": 64,
+      "mPenalty": 10,
+      "mIssueTime": 1,
+      "nFillBuffers": 2,
+      "nWriteBuffers": 2,
+      "rThru": 1,
+      "nStoreBuffers": 16,
+      "prefetchDistance": 0,
+      "latencies": {
+        "INT": 1,
+        "BRANCH": 1,
+        "FLOAT": 2,
+        "MEM": 4,
+        "MEM.LOAD": 4,
+        "MEM.STORE": 1,
+        "VINT": 1,
+        "VFLOAT": 2,
+        "VMEM": 4,
+        "VMEM.LOAD": 4,
+        "VMEM.STORE": 1
+      },
+      "ports": {
+        "0": [
+          "INT",
+          "BRANCH"
+        ],
+        "1": [
+          "MEM",
+          "VMEM"
+        ],
+        "2": [
+          "INT",
+          "VINT"
+        ],
+        "3": [
+          "FLOAT",
+          "INT",
+          "VFLOAT"
+        ],
+        "4": [
+          "MEM",
+          "VMEM"
+        ]
+      }
+    },
+    {
+      "name": "L3-FLOAT",
+      "dispatch": 4,
+      "retire": 4,
+      "ROBsize": 100,
+      "bPenalty": 5,
+      "nBlocks": 0,
+      "blkSize": 64,
+      "mPenalty": 10,
+      "mIssueTime": 1,
+      "nFillBuffers": 2,
+      "nWriteBuffers": 2,
+      "rThru": 1,
+      "nStoreBuffers": 16,
+      "prefetchDistance": 0,
+      "latencies": {
+        "INT": 1,
+        "BRANCH": 1,
+        "FLOAT": 2,
+        "MEM": 4,
+        "MEM.LOAD": 4,
+        "MEM.STORE": 1,
+        "VINT": 1,
+        "VFLOAT": 2,
+        "VMEM": 4,
+        "VMEM.LOAD": 4,
+        "VMEM.STORE": 1
+      },
+      "ports": {
+        "0": [
+          "INT",
+          "BRANCH"
+        ],
+        "1": [
+          "MEM",
+          "VMEM"
+        ],
+        "2": [
+          "INT",
+          "VINT"
+        ],
+        "3": [
+          "FLOAT",
+          "INT",
+          "VFLOAT"
+        ],
+        "4": [
+          "FLOAT",
+          "VFLOAT"
+        ]
+      }
+    },
+    {
+      "name": "L3-both",
+      "dispatch": 4,
+      "retire": 4,
+      "ROBsize": 100,
+      "bPenalty": 5,
+      "nBlocks": 0,
+      "blkSize": 64,
+      "mPenalty": 10,
+      "mIssueTime": 1,
+      "nFillBuffers": 2,
+      "nWriteBuffers": 2,
+      "rThru": 1,
+      "nStoreBuffers": 16,
+      "prefetchDistance": 0,
+      "latencies": {
+        "INT": 1,
+        "BRANCH": 1,
+        "FLOAT": 2,
+        "MEM": 4,
+        "MEM.LOAD": 4,
+        "MEM.STORE": 1,
+        "VINT": 1,
+        "VFLOAT": 2,
+        "VMEM": 4,
+        "VMEM.LOAD": 4,
+        "VMEM.STORE": 1
+      },
+      "ports": {
+        "0": [
+          "INT",
+          "BRANCH"
+        ],
+        "1": [
+          "MEM",
+          "VMEM"
+        ],
+        "2": [
+          "INT",
+          "VINT"
+        ],
+        "3": [
+          "FLOAT",
+          "INT",
+          "VFLOAT"
+        ],
+        "4": [
+          "MEM",
+          "VMEM"
+        ],
+        "5": [
+          "FLOAT",
+          "VFLOAT"
+        ]
+      }
+    }
+  ],
+  "start": {
+    "program": "V3",
+    "processor": "L3-CPU",
+    "N": 1000
+  },
+  "hidden": [
+    "execution",
+    "branchPrediction",
+    "compareVersions",
+    "timelineCritical",
+    "usage",
+    "cacheStats",
+    "simOptions",
+    "storedResults",
+    "criticalPattern",
+    "timelineCycles",
+    "programCritical",
+    "timelineCache",
+    "programRep",
+    "cacheTrace",
+    "analysis"
+  ],
+  "locks": {
+    "programEditor": true,
+    "tutorialEditor": true,
+    "upload": true,
+    "remove": true,
+    "processor": "all",
+    "N": {
+      "fixed": 1000
+    },
+    "simulation": {
+      "sched": "optimal",
+      "speculation": "stall"
+    }
+  },
+  "tutorial": {
+    "id": "L4-ports-tutorial",
+    "name": "L4-ports",
+    "description": {
+      "en": "Capacity limits and static analysis",
+      "es": "Límites por capacidad y análisis estático",
+      "ca": "Límits per capacitat i anàlisi estàtica"
+    },
+    "flowVersion": 2,
+    "steps": [
+      {
+        "id": "welcome",
+        "type": "step",
+        "focus": true,
+        "wWidth": 680,
+        "position": "center",
+        "actions": [
+          "switchTo:simulationComponent"
+        ],
+        "contents": {
+          "parts": [
+            {
+              "label": {
+                "en": "Shared ports: when counting is not enough",
+                "es": "Puertos compartidos: cuando contar no basta",
+                "ca": "Ports compartits: quan comptar no n'hi ha prou"
+              },
+              "minutes": "13–16",
+              "first": "where",
+              "last": "recap-prefix"
+            },
+            {
+              "label": {
+                "en": "Your turn: which processor would you buy?",
+                "es": "Tu turno: ¿qué procesador comprarías?",
+                "ca": "El teu torn: quin processador compraries?"
+              },
+              "minutes": "12–15",
+              "first": "buy",
+              "last": "scale-check"
+            }
+          ],
+          "end": "summary",
+          "endLabel": {
+            "en": "What you can do now",
+            "es": "Lo que ya sabes hacer",
+            "ca": "El que ja saps fer"
+          }
+        },
+        "title": {
+          "en": "Lesson 4. Shared ports, and which processor you would buy",
+          "es": "Lección 4. Puertos compartidos, y qué procesador comprarías",
+          "ca": "Lliçó 4. Ports compartits, i quin processador compraries"
+        },
+        "description": {
+          "en": "<p>In Lesson 3 you learned a method that gives the minimum time of a loop without simulating. In this lesson you see when a loop takes longer than that minimum, and you use the method to choose a processor.</p><p>Do the <b>two parts</b> in order: at the end of each one you come back here.</p>",
+          "es": "<p>En la Lección 3 aprendiste un método que da el tiempo mínimo de un bucle sin simular. En esta lección ves cuándo un bucle tarda más que ese mínimo, y usas el método para elegir un procesador.</p><p>Haz las <b>dos partes</b> en orden: al final de cada una vuelves aquí.</p>",
+          "ca": "<p>A la Lliçó 3 vas aprendre un mètode que dona el temps mínim d'un bucle sense simular. En aquesta lliçó veus quan un bucle triga més que aquest mínim, i fas servir el mètode per triar un processador.</p><p>Fes les <b>dues parts</b> en ordre: al final de cadascuna tornes aquí.</p>"
+        }
+      },
+      {
+        "id": "where",
+        "type": "step",
+        "position": "right",
+        "wWidth": 600,
+        "title": {
+          "en": "Where we were",
+          "es": "Dónde estábamos",
+          "ca": "On érem"
+        },
+        "description": {
+          "en": "<p>The method of Lesson 3 gives, without simulating, the minimum time of a loop: the largest of its limits, one for each chain of dependences (the sum of its latencies) and one for each resource (its instructions ÷ its capacity).</p><p>With it, <span class=\"prog\">V3</span> on <span class=\"cpu\">L3-CPU</span>: 4 cycles per iteration, because of P1 and P3, so 2 cycles per operation.</p><p>Does a loop always reach its minimum?</p>",
+          "es": "<p>El método de la Lección 3 da, sin simular, el tiempo mínimo de un bucle: el mayor de sus límites, uno por cada cadena de dependencias (la suma de sus latencias) y uno por cada recurso (sus instrucciones ÷ su capacidad).</p><p>Con él, <span class=\"prog\">V3</span> en <span class=\"cpu\">L3-CPU</span>: 4 ciclos por iteración, por P1 y P3, es decir, 2 ciclos por operación.</p><p>¿Alcanza siempre un bucle su mínimo?</p>",
+          "ca": "<p>El mètode de la Lliçó 3 dona, sense simular, el temps mínim d'un bucle: el més gran dels seus límits, un per cada cadena de dependències (la suma de les seves latències) i un per cada recurs (les seves instruccions ÷ la seva capacitat).</p><p>Amb ell, <span class=\"prog\">V3</span> a <span class=\"cpu\">L3-CPU</span>: 4 cicles per iteració, per P1 i P3, és a dir, 2 cicles per operació.</p><p>Arriba sempre un bucle al seu mínim?</p>"
+        },
+        "actions": [
+          "revertProcessor",
+          "selectProcessor:L3-CPU",
+          "sidePanel:show",
+          "selectProgram:V3",
+          "programView:perf",
+          "switchTo:simulationComponent",
+          "timeline:critical=off",
+          "timeline:ports=on",
+          "timeline:portRows=on",
+          "timeline:cycles=30"
+        ],
+        "next": [
+          "q-prefix"
+        ]
+      },
+      {
+        "id": "q-prefix",
+        "type": "question",
+        "title": {
+          "en": "<span class=\"prog\">PREFIX</span>: compute its minimum",
+          "es": "<span class=\"prog\">PREFIX</span>: calcula su mínimo",
+          "ca": "<span class=\"prog\">PREFIX</span>: calcula'n el mínim"
+        },
+        "questionText": {
+          "en": "<p>A new loop, <b><span class=\"prog\">PREFIX</span></b>: it computes, for each i, Y[i] = k * (X[i] + X[i-1] + … + X[0]). It goes through X and Y with two pointers, p and q. Each iteration of the loop does one algorithmic operation (9 instructions).</p><p><b>Compute the limits per iteration that you know.</b></p>",
+          "es": "<p>Un bucle nuevo, <b><span class=\"prog\">PREFIX</span></b>: calcula, para cada i, Y[i] = k * (X[i] + X[i-1] + … + X[0]). Recorre X e Y con dos punteros, p y q. Cada iteración del bucle realiza una operación algorítmica (9 instrucciones).</p><p><b>Calcula los límites por iteración que conoces.</b></p>",
+          "ca": "<p>Un bucle nou, <b><span class=\"prog\">PREFIX</span></b>: calcula, per a cada i, Y[i] = k * (X[i] + X[i-1] + … + X[0]). Recorre X i Y amb dos punters, p i q. Cada iteració del bucle fa una operació algorísmica (9 instruccions).</p><p><b>Calcula els límits per iteració que coneixes.</b></p>"
+        },
+        "answerMode": "numbers",
+        "answers": [],
+        "numericFields": [
+          {
+            "label": {
+              "en": "Chain of dependences (s)",
+              "es": "Cadena de dependencias (s)",
+              "ca": "Cadena de dependències (s)"
+            },
+            "value": 2,
+            "tolerance": 0.01,
+            "unit": {
+              "en": "cycles/iter",
+              "es": "ciclos/iter",
+              "ca": "cicles/iter"
+            },
+            "correct": {
+              "en": "Yes: 1 addition of 2 cycles. The multiplication reads s, but does not write it: it is not in the chain.",
+              "es": "Sí: 1 suma de 2 ciclos. La multiplicación lee s, pero no la escribe: no está en la cadena.",
+              "ca": "Sí: 1 suma de 2 cicles. La multiplicació llegeix s, però no l'escriu: no és a la cadena."
+            },
+            "wrong": {
+              "en": "How many instructions read s and write s? Add their latencies.",
+              "es": "¿Cuántas instrucciones leen s y escriben s? Suma sus latencias.",
+              "ca": "Quantes instruccions llegeixen s i escriuen s? Suma les seves latències."
+            },
+            "wrongHigh": {
+              "en": "The multiplication reads s, but does not write it: is it in the chain of dependences of s?",
+              "es": "La multiplicación lee s, pero no la escribe: ¿está en la cadena de dependencias de s?",
+              "ca": "La multiplicació llegeix s, però no l'escriu: és a la cadena de dependències de s?"
+            }
+          },
+          {
+            "label": {
+              "en": "P1: loads and stores",
+              "es": "P1: cargas (loads) y almacenamientos",
+              "ca": "P1: càrregues (loads) i emmagatzematges"
+            },
+            "value": 2,
+            "tolerance": 0.01,
+            "unit": {
+              "en": "cycles/iter",
+              "es": "ciclos/iter",
+              "ca": "cicles/iter"
+            },
+            "correct": {
+              "en": "Yes: the load and the store, 2 ÷ 1.",
+              "es": "Sí: la carga (load) y el almacenamiento, 2 ÷ 1.",
+              "ca": "Sí: la càrrega (load) i l'emmagatzematge, 2 ÷ 1."
+            },
+            "wrong": {
+              "en": "How many MEM instructions are there? P1 starts one per cycle.",
+              "es": "¿Cuántas instrucciones MEM hay? P1 empieza una por ciclo.",
+              "ca": "Quantes instruccions MEM hi ha? P1 en comença una per cicle."
+            }
+          },
+          {
+            "label": {
+              "en": "P3: floats",
+              "es": "P3: floats",
+              "ca": "P3: floats"
+            },
+            "value": 2,
+            "tolerance": 0.01,
+            "unit": {
+              "en": "cycles/iter",
+              "es": "ciclos/iter",
+              "ca": "cicles/iter"
+            },
+            "correct": {
+              "en": "Yes: the addition and the multiplication, 2 ÷ 1.",
+              "es": "Sí: la suma y la multiplicación, 2 ÷ 1.",
+              "ca": "Sí: la suma i la multiplicació, 2 ÷ 1."
+            },
+            "wrong": {
+              "en": "Only the FLOAT instructions must use P3: how many are there?",
+              "es": "Solo las instrucciones FLOAT tienen que usar P3: ¿cuántas hay?",
+              "ca": "Només les instruccions FLOAT han de fer servir P3: quantes n'hi ha?"
+            }
+          },
+          {
+            "label": {
+              "en": "Dispatch: all of them",
+              "es": "Dispatch: todas",
+              "ca": "Dispatch: totes"
+            },
+            "value": 2.25,
+            "tolerance": 0.01,
+            "unit": {
+              "en": "cycles/iter",
+              "es": "ciclos/iter",
+              "ca": "cicles/iter"
+            },
+            "correct": {
+              "en": "Yes: 9 instructions ÷ 4 = 2.25, the largest of your four limits.",
+              "es": "Sí: 9 instrucciones ÷ 4 = 2,25, el mayor de tus cuatro límites.",
+              "ca": "Sí: 9 instruccions ÷ 4 = 2,25, el més gran dels teus quatre límits."
+            },
+            "wrong": {
+              "en": "All the instructions of the loop go through dispatch: how many, and how many per cycle?",
+              "es": "Todas las instrucciones del bucle pasan por dispatch: ¿cuántas son, y cuántas por ciclo?",
+              "ca": "Totes les instruccions del bucle passen per dispatch: quantes són, i quantes per cicle?"
+            }
+          }
+        ],
+        "help": {
+          "hint": {
+            "en": "The same steps as with <span class=\"prog\">V2</span>: the longest chain of dependences, and each resource: its instructions ÷ its capacity.",
+            "es": "Los mismos pasos que con <span class=\"prog\">V2</span>: la cadena de dependencias más larga, y cada recurso: sus instrucciones ÷ su capacidad.",
+            "ca": "Els mateixos passos que amb <span class=\"prog\">V2</span>: la cadena de dependències més llarga, i cada recurs: les seves instruccions ÷ la seva capacitat."
+          },
+          "show": {
+            "text": {
+              "en": "<p>In the table: 2 MEM rows, a load and a store; 2 FLOAT rows, an addition and a multiplication; 4 INT rows and the branch.</p>",
+              "es": "<p>En la tabla: 2 filas MEM, una carga (load) y un almacenamiento; 2 filas FLOAT, una suma y una multiplicación; 4 filas INT y el salto.</p>",
+              "ca": "<p>A la taula: 2 files MEM, una càrrega (load) i un emmagatzematge; 2 files FLOAT, una suma i una multiplicació; 4 files INT i el salt.</p>"
+            },
+            "selector": ".instructions-table"
+          }
+        },
+        "position": "right",
+        "wWidth": 520,
+        "actions": [
+          "revertProcessor",
+          "selectProcessor:L3-CPU",
+          "sidePanel:show",
+          "processorPanel:fold",
+          "programView:perf",
+          "switchTo:simulationComponent",
+          "selectProgram:PREFIX"
+        ],
+        "next": [
+          "q-group"
+        ]
+      },
+      {
+        "id": "q-group",
+        "type": "question",
+        "title": {
+          "en": "<span class=\"prog\">PREFIX</span>: one more row",
+          "es": "<span class=\"prog\">PREFIX</span>: una fila más",
+          "ca": "<span class=\"prog\">PREFIX</span>: una fila més"
+        },
+        "guide": {
+          "again": {
+            "en": "See the animation again",
+            "es": "Ver otra vez la animación",
+            "ca": "Tornar a veure l'animació"
+          },
+          "stops": [
+            {
+              "targets": [
+                "#throughput-bounds tr[data-resource=\"Dispatch\"], #throughput-bounds tr[data-resource=\"Retire\"]",
+                "#throughput-bounds tr[data-resource=\"P1\"]",
+                "#throughput-bounds tr[data-resource=\"P3\"]"
+              ],
+              "text": {
+                "en": "<p>The Static Analysis panel has your numbers: 2.25 for dispatch and retire, 2 for P1 and for P3.</p>",
+                "es": "<p>El panel de análisis estático tiene tus números: 2,25 para dispatch y retire, 2 para P1 y para P3.</p>",
+                "ca": "<p>El panell d'anàlisi estàtica té els teus números: 2,25 per a dispatch i retire, 2 per a P1 i per a P3.</p>"
+              }
+            },
+            {
+              "targets": [
+                "#throughput-bounds tr[data-resource=\"P0+P2+P3\"]",
+                "#best-limit"
+              ],
+              "text": {
+                "en": "<p>But the minimum is <b>2.33</b> cycles per iteration, not 2.25: it comes from the row <b>P0+P2+P3</b>, with its mark max.</p>",
+                "es": "<p>Pero el mínimo es <b>2,33</b> ciclos por iteración, no 2,25: lo da la fila <b>P0+P2+P3</b>, con su marca max.</p>",
+                "ca": "<p>Però el mínim és <b>2,33</b> cicles per iteració, no 2,25: el dona la fila <b>P0+P2+P3</b>, amb la seva marca max.</p>"
+              }
+            }
+          ],
+          "end": [
+            "reveal:analysis",
+            "switchTo:staticAnalysisComponent"
+          ]
+        },
+        "questionText": {
+          "en": "<p><b>Which instructions does the row P0+P2+P3 count?</b></p>",
+          "es": "<p><b>¿Qué instrucciones cuenta la fila P0+P2+P3?</b></p>",
+          "ca": "<p><b>Quines instruccions compta la fila P0+P2+P3?</b></p>"
+        },
+        "answerMode": "single",
+        "answers": [
+          {
+            "text": {
+              "en": "Those that can only use P0, P2 or P3",
+              "es": "Las que solo pueden usar P0, P2 o P3",
+              "ca": "Les que només poden fer servir P0, P2 o P3"
+            },
+            "isCorrect": true,
+            "explanation": {
+              "en": "Yes: 4 INT (P0, P2 or P3), the branch (only P0) and 2 floats (only P3). The 7 share 3 ports: 7 ÷ 3 = 2.33 cycles per iteration, although no port alone goes over 2.",
+              "es": "Sí: 4 INT (P0, P2 o P3), el salto (solo P0) y 2 de floats (solo P3). Las 7 comparten 3 puertos: 7 ÷ 3 = 2,33 ciclos por iteración, aunque ningún puerto por separado pase de 2.",
+              "ca": "Sí: 4 INT (P0, P2 o P3), el salt (només P0) i 2 de floats (només P3). Les 7 comparteixen 3 ports: 7 ÷ 3 = 2,33 cicles per iteració, encara que cap port per separat passi de 2."
+            }
+          },
+          {
+            "text": {
+              "en": "The 4 INT instructions, which can go to any of the three ports",
+              "es": "Las 4 instrucciones INT, que pueden ir a cualquiera de los tres puertos",
+              "ca": "Les 4 instruccions INT, que poden anar a qualsevol dels tres ports"
+            },
+            "isCorrect": false,
+            "explanation": {
+              "en": "4 ÷ 3 = 1.33, not 2.33. Which other instructions can only go to those ports?",
+              "es": "4 ÷ 3 = 1,33, no 2,33. ¿Qué otras instrucciones solo pueden ir a esos puertos?",
+              "ca": "4 ÷ 3 = 1,33, no 2,33. Quines altres instruccions només poden anar a aquests ports?"
+            }
+          },
+          {
+            "text": {
+              "en": "The 9 of the loop, spread over the ports that are not for memory",
+              "es": "Las 9 del bucle, repartidas entre los puertos que no son de memoria",
+              "ca": "Les 9 del bucle, repartides entre els ports que no són de memòria"
+            },
+            "isCorrect": false,
+            "explanation": {
+              "en": "9 ÷ 3 = 3, not 2.33. Can the load and the store use P0, P2 or P3?",
+              "es": "9 ÷ 3 = 3, no 2,33. ¿Pueden la carga (load) y el almacenamiento usar P0, P2 o P3?",
+              "ca": "9 ÷ 3 = 3, no 2,33. Poden la càrrega (load) i l'emmagatzematge fer servir P0, P2 o P3?"
+            }
+          },
+          {
+            "text": {
+              "en": "The 2 floats and the 4 INT, which share P3 in this processor",
+              "es": "Las 2 de floats y las 4 INT, que comparten P3 en este procesador",
+              "ca": "Les 2 de floats i les 4 INT, que comparteixen P3 en aquest processador"
+            },
+            "isCorrect": false,
+            "explanation": {
+              "en": "6 ÷ 3 = 2, not 2.33. Is an instruction missing that can only use one of the three?",
+              "es": "6 ÷ 3 = 2, no 2,33. ¿Falta alguna instrucción que solo pueda usar uno de los tres?",
+              "ca": "6 ÷ 3 = 2, no 2,33. Falta alguna instrucció que només pugui fer servir un dels tres?"
+            }
+          }
+        ],
+        "help": {
+          "hint": {
+            "en": "Which ports can each type of instruction use: INT, FLOAT and the branch?",
+            "es": "¿Qué puertos puede usar cada tipo de instrucción: INT, FLOAT y el salto?",
+            "ca": "Quins ports pot fer servir cada tipus d'instrucció: INT, FLOAT i el salt?"
+          },
+          "show": {
+            "text": {
+              "en": "<p>Hover over each number of the row P0+P2+P3: it is an instruction of the loop.</p>",
+              "es": "<p>Pasa el ratón por cada número de la fila P0+P2+P3: es una instrucción del bucle.</p>",
+              "ca": "<p>Passa el ratolí per cada número de la fila P0+P2+P3: és una instrucció del bucle.</p>"
+            },
+            "selector": "#throughput-bounds tr[data-resource=\"P0+P2+P3\"]"
+          }
+        },
+        "position": "bottom-right",
+        "wWidth": 520,
+        "actions": [
+          "revertProcessor",
+          "selectProcessor:L3-CPU",
+          "sidePanel:hide",
+          "selectProgram:PREFIX",
+          "reveal:analysis",
+          "switchTo:staticAnalysisComponent",
+          "waitFor:#latency-bounds [data-chain]"
+        ],
+        "lock": [
+          "program",
+          "N",
+          "Rep"
+        ],
+        "next": [
+          "q-prefix-why"
+        ]
+      },
+      {
+        "id": "q-prefix-why",
+        "type": "question",
+        "title": {
+          "en": "<span class=\"prog\">PREFIX</span>: why does it take longer?",
+          "es": "<span class=\"prog\">PREFIX</span>: ¿por qué tarda más?",
+          "ca": "<span class=\"prog\">PREFIX</span>: per què triga més?"
+        },
+        "guide": {
+          "again": {
+            "en": "See the animation again",
+            "es": "Ver otra vez la animación",
+            "ca": "Tornar a veure l'animació"
+          },
+          "stops": [
+            {
+              "targets": [
+                "#run-simulation-button"
+              ],
+              "press": [
+                "runSimulation"
+              ],
+              "text": {
+                "en": "<p>We simulate <span class=\"prog\">PREFIX</span> on <span class=\"cpu\">L3-CPU</span>.</p>",
+                "es": "<p>Simulamos <span class=\"prog\">PREFIX</span> en <span class=\"cpu\">L3-CPU</span>.</p>",
+                "ca": "<p>Simulem <span class=\"prog\">PREFIX</span> a <span class=\"cpu\">L3-CPU</span>.</p>"
+              },
+              "actions": [
+                "switchTo:simulationComponent"
+              ]
+            },
+            {
+              "targets": [
+                "#cycles-per-alg-op-item"
+              ],
+              "text": {
+                "en": "<p><b><span class=\"prog\">PREFIX</span>: {{cyclesPerAlgOp}}</b> cycles per operation, not the 2.33 cycles per operation of the minimum.</p><p>Something prevents reaching the minimum. Let us look at the timeline.</p>",
+                "es": "<p><b><span class=\"prog\">PREFIX</span>: {{cyclesPerAlgOp}}</b> ciclos por operación, no los 2,33 ciclos por operación del mínimo.</p><p>Algo impide alcanzar el mínimo. Veamos el timeline.</p>",
+                "ca": "<p><b><span class=\"prog\">PREFIX</span>: {{cyclesPerAlgOp}}</b> cicles per operació, no els 2,33 cicles per operació del mínim.</p><p>Alguna cosa impedeix arribar al mínim. Mirem el timeline.</p>"
+              },
+              "actions": []
+            },
+            {
+              "targets": [
+                {
+                  "timeline": {
+                    "row": 6
+                  }
+                },
+                {
+                  "timeline": {
+                    "row": 14
+                  }
+                }
+              ],
+              "actions": [
+                "reveal:timeline,timelineResources",
+                "switchTo:timelineComponent",
+                "timeline:critical=off",
+                "timeline:ports=on",
+                "timeline:portRows=off",
+                "timeline:cycles=16",
+                "timeline:rows=6,14",
+                "timeline:scale=1.3"
+              ],
+              "text": {
+                "en": "<p>Look at two rows: [0,6] y = k * s, which reads s, and [1,5] s = s + x, the next addition of the chain of dependences of s.</p>",
+                "es": "<p>Fíjate en dos filas: [0,6] y = k * s, que lee s, y [1,5] s = s + x, la suma siguiente de la cadena de dependencias de s.</p>",
+                "ca": "<p>Fixa't en dues files: [0,6] y = k * s, que llegeix s, i [1,5] s = s + x, la suma següent de la cadena de dependències de s.</p>"
+              }
+            }
+          ],
+          "end": [
+            "selectProgram:PREFIX",
+            "reveal:timeline,timelineResources",
+            "switchTo:timelineComponent",
+            "timeline:critical=off",
+            "timeline:ports=on",
+            "timeline:portRows=off",
+            "timeline:cycles=16",
+            "timeline:rows=6,14",
+            "timeline:scale=1.3"
+          ]
+        },
+        "questionText": {
+          "en": "<p>The addition <b>[1,5] s = s + x</b>, of the chain of dependences of s, has a cell with an asterisk (<b>*</b>) in cycle 8.</p><p><b>What has happened?</b></p>",
+          "es": "<p>La suma <b>[1,5] s = s + x</b>, de la cadena de dependencias de s, tiene una celda con un asterisco (<b>*</b>) en el ciclo 8.</p><p><b>¿Qué ha pasado?</b></p>",
+          "ca": "<p>La suma <b>[1,5] s = s + x</b>, de la cadena de dependències de s, té una cel·la amb un asterisc (<b>*</b>) al cicle 8.</p><p><b>Què ha passat?</b></p>"
+        },
+        "answers": [
+          {
+            "text": {
+              "en": "It waited for the port P3, taken by [0,6] y = k * s",
+              "es": "Esperó al puerto P3, que ocupó [0,6] y = k * s",
+              "ca": "Va esperar el port P3, que va ocupar [0,6] y = k * s"
+            },
+            "isCorrect": true,
+            "explanation": {
+              "en": "Yes: [0,5] ended in cycle 7, and in cycle 8 [0,6] and [1,5] already had their input s. Both need P3, and [0,6], older, goes first. The addition of the chain waits one cycle, and it happens in every iteration: the chain of dependences of s takes 3 cycles per iteration, not 2.",
+              "es": "Sí: [0,5] acabó en el ciclo 7, y en el ciclo 8 [0,6] y [1,5] ya tenían su entrada s. Las dos necesitan P3, y va primero [0,6], más antigua. La suma de la cadena espera un ciclo, y pasa en cada iteración: la cadena de dependencias de s tarda 3 ciclos por iteración, no 2.",
+              "ca": "Sí: [0,5] va acabar al cicle 7, i al cicle 8 [0,6] i [1,5] ja tenien la seva entrada s. Les dues necessiten P3, i va primer [0,6], més antiga. La suma de la cadena espera un cicle, i passa a cada iteració: la cadena de dependències de s triga 3 cicles per iteració, no 2."
+            }
+          },
+          {
+            "text": {
+              "en": "In cycle 8 it was still waiting for its load [1,4] x = X[p], which reads from memory",
+              "es": "En el ciclo 8 todavía esperaba a su carga (load) [1,4] x = X[p], que lee de memoria",
+              "ca": "Al cicle 8 encara esperava la seva càrrega (load) [1,4] x = X[p], que llegeix de memòria"
+            },
+            "isCorrect": false,
+            "explanation": {
+              "en": "In which cycle is the last E cell of [1,4]?",
+              "es": "¿En qué ciclo está la última celda E de [1,4]?",
+              "ca": "En quin cicle és l'última cel·la E de [1,4]?"
+            }
+          },
+          {
+            "text": {
+              "en": "It waited for [0,5] s = s + x, because on this processor an addition of floats takes 3 cycles",
+              "es": "Esperaba a [0,5] s = s + x, porque en este procesador una suma de floats tarda 3 ciclos",
+              "ca": "Esperava [0,5] s = s + x, perquè en aquest processador una suma de floats triga 3 cicles"
+            },
+            "isCorrect": false,
+            "explanation": {
+              "en": "Count the E cells of [0,5]: in which cycle does it end?",
+              "es": "Cuenta las celdas E de [0,5]: ¿en qué ciclo acaba?",
+              "ca": "Compta les cel·les E de [0,5]: en quin cicle acaba?"
+            }
+          },
+          {
+            "text": {
+              "en": "It waited for a free port of the group P0+P2+P3, full with its 7 instructions",
+              "es": "Esperó a un puerto libre del grupo P0+P2+P3, lleno con sus 7 instrucciones",
+              "ca": "Va esperar un port lliure del grup P0+P2+P3, ple amb les seves 7 instruccions"
+            },
+            "isCorrect": false,
+            "explanation": {
+              "en": "An addition of floats can only use P3: which instruction takes P3 in cycle 8?",
+              "es": "Una suma de floats solo puede usar P3: ¿qué instrucción ocupa P3 en el ciclo 8?",
+              "ca": "Una suma de floats només pot fer servir P3: quina instrucció ocupa P3 al cicle 8?"
+            }
+          }
+        ],
+        "doneGuide": {
+          "again": {
+            "en": "See the animation again",
+            "es": "Ver otra vez la animación",
+            "ca": "Tornar a veure l'animació"
+          },
+          "stops": [
+            {
+              "targets": [
+                {
+                  "timeline": {
+                    "cell": [
+                      14,
+                      8
+                    ]
+                  }
+                },
+                {
+                  "timeline": {
+                    "row": 6
+                  }
+                },
+                "#timeline-status",
+                "#timeline-details"
+              ],
+              "pin": true,
+              "actions": [
+                "timeline:details=on"
+              ],
+              "place": "bottom-left-of",
+              "next": true,
+              "text": {
+                "en": "<p>The details panel confirms it: a <b>port conflict</b> with [0,6], older. An instruction that is not in the chain of dependences of s makes the chain longer.</p>",
+                "es": "<p>El panel de detalles lo confirma: un <b>conflicto de puerto</b> con [0,6], más antigua. Una instrucción que no está en la cadena de dependencias de s alarga la cadena.</p>",
+                "ca": "<p>El panell de detalls ho confirma: un <b>conflicte de port</b> amb [0,6], més antiga. Una instrucció que no és a la cadena de dependències de s allarga la cadena.</p>"
+              }
+            }
+          ]
+        },
+        "position": "right",
+        "wWidth": 400,
+        "actions": [
+          "autorun:off",
+          "revertProcessor",
+          "selectProcessor:L3-CPU",
+          "sidePanel:hide",
+          "programView:perf",
+          "switchTo:simulationComponent",
+          "selectProgram:PREFIX",
+          "clearStoredResults",
+          "reveal:timeline,timelineResources",
+          "switchTo:timelineComponent",
+          "timeline:critical=off",
+          "timeline:ports=on",
+          "timeline:portRows=off",
+          "timeline:cycles=16",
+          "timeline:rows=6,14",
+          "timeline:scale=1.3"
+        ],
+        "next": [
+          "prefix-min"
+        ],
+        "answerMode": "single",
+        "help": {
+          "hint": {
+            "en": "Which instruction gives s to [1,5], and when does it end? Which instruction starts in the port P3 in cycle 8?",
+            "es": "¿Qué instrucción le da s a [1,5], y cuándo acaba? ¿Qué instrucción empieza en el puerto P3 en el ciclo 8?",
+            "ca": "Quina instrucció dona s a [1,5], i quan acaba? Quina instrucció comença al port P3 al cicle 8?"
+          },
+          "show": {
+            "text": {
+              "en": "<p>Click the cell with an asterisk (*) of the row [1,5]: the details panel names the instruction that uses the port.</p>",
+              "es": "<p>Haz clic en la celda con un asterisco (*) de la fila [1,5]: el panel de detalles nombra la instrucción que usa el puerto.</p>",
+              "ca": "<p>Fes clic a la cel·la amb un asterisc (*) de la fila [1,5]: el panell de detalls anomena la instrucció que fa servir el port.</p>"
+            },
+            "selector": "#canvas-container"
+          }
+        },
+        "wTop": 4
+      },
+      {
+        "id": "prefix-min",
+        "type": "step",
+        "style": "takeaway",
+        "position": "center",
+        "wWidth": 700,
+        "title": {
+          "en": "The bound gives a minimum",
+          "es": "La cota da un mínimo",
+          "ca": "La cota dona un mínim"
+        },
+        "description": {
+          "en": "<p>The bound of <span class=\"prog\">PREFIX</span> gives 2.33 cycles per iteration, and it takes 3. The bound is not wrong: it gives the <b>minimum time</b>, and it does not see in which order the instructions get ready.</p><p class=\"card-point\"><b>A port conflict can make the chain of dependences longer</b>: the multiplication reads the result of the addition, and gets ready in the same cycle as the next addition of the chain. The multiplication is older, and takes P3.</p><p class=\"card-point\"><b>The critical path goes through the chain of dependences of s and through the wait for P3</b>: 3 cycles per iteration, more than the 2.33 of the group of ports.</p><p>When the simulator gives more than the minimum, the timeline says why: look for the cells with an asterisk (*) in the longest chain of dependences.</p>",
+          "es": "<p>La cota de <span class=\"prog\">PREFIX</span> da 2,33 ciclos por iteración, y tarda 3. La cota no se equivoca: da el <b>tiempo mínimo</b>, y no ve en qué orden quedan listas las instrucciones.</p><p class=\"card-point\"><b>Un conflicto de puerto puede alargar la cadena de dependencias</b>: la multiplicación lee el resultado de la suma, y queda lista en el mismo ciclo que la suma siguiente de la cadena. La multiplicación es más antigua, y ocupa P3.</p><p class=\"card-point\"><b>El camino crítico pasa por la cadena de dependencias de s y por la espera de P3</b>: 3 ciclos por iteración, más que los 2,33 del grupo de puertos.</p><p>Cuando el simulador da más que el mínimo, el timeline dice por qué: busca las celdas con un asterisco (*) en la cadena de dependencias más larga.</p>",
+          "ca": "<p>La cota de <span class=\"prog\">PREFIX</span> dona 2,33 cicles per iteració, i triga 3. La cota no s'equivoca: dona el <b>temps mínim</b>, i no veu en quin ordre queden a punt les instruccions.</p><p class=\"card-point\"><b>Un conflicte de port pot allargar la cadena de dependències</b>: la multiplicació llegeix el resultat de la suma, i queda a punt al mateix cicle que la suma següent de la cadena. La multiplicació és més antiga, i ocupa P3.</p><p class=\"card-point\"><b>El camí crític passa per la cadena de dependències de s i per l'espera de P3</b>: 3 cicles per iteració, més que els 2,33 del grup de ports.</p><p>Quan el simulador dona més que el mínim, el timeline diu per què: busca les cel·les amb un asterisc (*) a la cadena de dependències més llarga.</p>"
+        },
+        "actions": [
+          "revertProcessor",
+          "selectProcessor:L3-CPU",
+          "sidePanel:show",
+          "programView:perf",
+          "switchTo:simulationComponent",
+          "selectProgram:PREFIX"
+        ],
+        "next": [
+          "q-prefix-float"
+        ]
+      },
+      {
+        "id": "q-prefix-float",
+        "type": "question",
+        "title": {
+          "en": "<span class=\"prog\">PREFIX</span> with another port for floats",
+          "es": "<span class=\"prog\">PREFIX</span> con otro puerto de floats",
+          "ca": "<span class=\"prog\">PREFIX</span> amb un altre port de floats"
+        },
+        "questionText": {
+          "en": "<p>The processor <span class=\"cpu\">L3-FLOAT</span> is <span class=\"cpu\">L3-CPU</span> with one more port, P4, only for floats.</p><p><b>How many cycles per operation will <span class=\"prog\">PREFIX</span> take?</b></p>",
+          "es": "<p>El procesador <span class=\"cpu\">L3-FLOAT</span> es <span class=\"cpu\">L3-CPU</span> con un puerto más, P4, solo para floats.</p><p><b>¿Cuántos ciclos por operación tardará <span class=\"prog\">PREFIX</span>?</b></p>",
+          "ca": "<p>El processador <span class=\"cpu\">L3-FLOAT</span> és <span class=\"cpu\">L3-CPU</span> amb un port més, P4, només per a floats.</p><p><b>Quants cicles per operació trigarà <span class=\"prog\">PREFIX</span>?</b></p>"
+        },
+        "answerMode": "numbers",
+        "answers": [],
+        "numericFields": [
+          {
+            "label": {
+              "en": "<span class=\"prog\">PREFIX</span> on <span class=\"cpu\">L3-FLOAT</span>",
+              "es": "<span class=\"prog\">PREFIX</span> en <span class=\"cpu\">L3-FLOAT</span>",
+              "ca": "<span class=\"prog\">PREFIX</span> a <span class=\"cpu\">L3-FLOAT</span>"
+            },
+            "value": 2.25,
+            "tolerance": 0.05,
+            "unit": {
+              "en": "cycles/alg oper",
+              "es": "ciclos/oper. alg.",
+              "ca": "cicles/oper. alg."
+            },
+            "correct": {
+              "en": "Yes: the group becomes P0+P2+P3+P4, 7 ÷ 4 = 1.75; now dispatch limits, 9 ÷ 4 = 2.25.",
+              "es": "Sí: el grupo pasa a P0+P2+P3+P4, 7 ÷ 4 = 1,75; ahora limita dispatch, 9 ÷ 4 = 2,25.",
+              "ca": "Sí: el grup passa a P0+P2+P3+P4, 7 ÷ 4 = 1,75; ara limita dispatch, 9 ÷ 4 = 2,25."
+            },
+            "wrong": {
+              "en": "Count every resource, also dispatch and retire: 9 instructions.",
+              "es": "Cuenta todos los recursos, también dispatch y retire: 9 instrucciones.",
+              "ca": "Compta tots els recursos, també dispatch i retire: 9 instruccions."
+            },
+            "wrongHigh": {
+              "en": "With P4, how many ports has the group? And do the addition and the multiplication still compete for P3?",
+              "es": "Con P4, ¿cuántos puertos tiene el grupo? ¿Y aún compiten la suma y la multiplicación por P3?",
+              "ca": "Amb P4, quants ports té el grup? I encara competeixen la suma i la multiplicació per P3?"
+            }
+          }
+        ],
+        "help": {
+          "hint": {
+            "en": "The same steps: the chain, each resource (also the group of ports, which now has P4) and the largest. And the conflict: is it still there?",
+            "es": "Los mismos pasos: la cadena, cada recurso (también el grupo de puertos, que ahora tiene P4) y el mayor. Y el conflicto: ¿sigue?",
+            "ca": "Els mateixos passos: la cadena, cada recurs (també el grup de ports, que ara té P4) i el més gran. I el conflicte: hi continua?"
+          },
+          "show": {
+            "text": {
+              "en": "<p>The diagram of the processor shows P4 and its types of instruction.</p>",
+              "es": "<p>El diagrama del procesador muestra P4 y sus tipos de instrucción.</p>",
+              "ca": "<p>El diagrama del processador mostra P4 i els seus tipus d'instrucció.</p>"
+            },
+            "selector": ".pd-port"
+          }
+        },
+        "position": "right",
+        "wWidth": 480,
+        "actions": [
+          "autorun:off",
+          "revertProcessor",
+          "selectProcessor:L3-FLOAT",
+          "closeGraph",
+          "hide:analysis",
+          "sidePanel:show",
+          "processorPanel:unfold",
+          "programView:perf",
+          "switchTo:simulationComponent",
+          "selectProgram:PREFIX",
+          "clearStoredResults"
+        ],
+        "lock": [
+          "program",
+          "N",
+          "Rep"
+        ],
+        "next": [
+          "prefix-float-check"
+        ]
+      },
+      {
+        "id": "prefix-float-check",
+        "type": "step",
+        "title": {
+          "en": "Without the conflict",
+          "es": "Sin el conflicto",
+          "ca": "Sense el conflicte"
+        },
+        "guide": {
+          "again": {
+            "en": "See the animation again",
+            "es": "Ver otra vez la animación",
+            "ca": "Tornar a veure l'animació"
+          },
+          "stops": [
+            {
+              "targets": [
+                "#run-simulation-button"
+              ],
+              "press": [
+                "runSimulation"
+              ],
+              "text": {
+                "en": "<p>We simulate <span class=\"prog\">PREFIX</span> on <span class=\"cpu\">L3-FLOAT</span>.</p>",
+                "es": "<p>Simulamos <span class=\"prog\">PREFIX</span> en <span class=\"cpu\">L3-FLOAT</span>.</p>",
+                "ca": "<p>Simulem <span class=\"prog\">PREFIX</span> a <span class=\"cpu\">L3-FLOAT</span>.</p>"
+              }
+            },
+            {
+              "targets": [
+                "#cycles-per-alg-op-item"
+              ],
+              "text": {
+                "en": "<p><b><span class=\"prog\">PREFIX</span>: {{cyclesPerAlgOp}}</b> cycles per operation; on <span class=\"cpu\">L3-CPU</span>, 3.01. You said {{answer.q-prefix-float.0}}.</p>",
+                "es": "<p><b><span class=\"prog\">PREFIX</span>: {{cyclesPerAlgOp}}</b> ciclos por operación; en <span class=\"cpu\">L3-CPU</span>, 3,01. Dijiste {{answer.q-prefix-float.0}}.</p>",
+                "ca": "<p><b><span class=\"prog\">PREFIX</span>: {{cyclesPerAlgOp}}</b> cicles per operació; a <span class=\"cpu\">L3-CPU</span>, 3,01. Vas dir {{answer.q-prefix-float.0}}.</p>"
+              }
+            }
+          ],
+          "end": [
+            "runSimulation"
+          ]
+        },
+        "description": {
+          "en": "<p class=\"card-point\"><b>The conflict disappears</b>: the multiplication and the addition of the chain of dependences of s no longer compete for one port, and the addition does not wait.</p><p class=\"card-point\"><b>Now dispatch limits</b>: 9 instructions ÷ 4 = 2.25 cycles per iteration. With P4, the group of ports goes down to 7 ÷ 4 = 1.75.</p>",
+          "es": "<p class=\"card-point\"><b>El conflicto desaparece</b>: la multiplicación y la suma de la cadena de dependencias de s ya no compiten por un solo puerto, y la suma no espera.</p><p class=\"card-point\"><b>Ahora limita dispatch</b>: 9 instrucciones ÷ 4 = 2,25 ciclos por iteración. Con P4, el grupo de puertos baja a 7 ÷ 4 = 1,75.</p>",
+          "ca": "<p class=\"card-point\"><b>El conflicte desapareix</b>: la multiplicació i la suma de la cadena de dependències de s ja no competeixen per un sol port, i la suma no espera.</p><p class=\"card-point\"><b>Ara limita dispatch</b>: 9 instruccions ÷ 4 = 2,25 cicles per iteració. Amb P4, el grup de ports baixa a 7 ÷ 4 = 1,75.</p>"
+        },
+        "anchor": "#right-panel",
+        "position": "inside-top-left",
+        "wWidth": 600,
+        "actions": [
+          "autorun:off",
+          "revertProcessor",
+          "selectProcessor:L3-FLOAT",
+          "sidePanel:show",
+          "processorPanel:unfold",
+          "programView:perf",
+          "switchTo:simulationComponent",
+          "selectProgram:PREFIX",
+          "clearStoredResults"
+        ],
+        "lock": [
+          "program",
+          "N",
+          "Rep"
+        ],
+        "next": [
+          "recap-prefix"
+        ]
+      },
+      {
+        "id": "recap-prefix",
+        "type": "step",
+        "style": "takeaway",
+        "position": "center",
+        "wWidth": 720,
+        "title": {
+          "en": "What you have learned",
+          "es": "Lo que has aprendido",
+          "ca": "El que has après"
+        },
+        "selfCheck": {
+          "prompt": {
+            "en": "<p>Before you read the conclusions of this part, <b>answer briefly</b>, in your own words, these questions:</p>",
+            "es": "<p>Antes de leer las conclusiones de esta parte, <b>responde brevemente</b>, con tus palabras, a estas preguntas:</p>",
+            "ca": "<p>Abans de llegir les conclusions d'aquesta part, <b>respon breument</b>, amb les teves paraules, aquestes preguntes:</p>"
+          },
+          "questions": [
+            {
+              "en": "<p><b>1. Groups of ports.</b> When does a group of ports limit, and how is its bound computed?</p>",
+              "es": "<p><b>1. Grupos de puertos.</b> ¿Cuándo limita un grupo de puertos, y cómo se calcula su cota?</p>",
+              "ca": "<p><b>1. Grups de ports.</b> Quan limita un grup de ports, i com es calcula la seva cota?</p>"
+            },
+            {
+              "en": "<p><b>2. Port conflicts.</b> Why does <span class=\"prog\">PREFIX</span> take 3 cycles per operation, and not the 2.33 of the minimum?</p>",
+              "es": "<p><b>2. Conflictos de puerto.</b> ¿Por qué <span class=\"prog\">PREFIX</span> tarda 3 ciclos por operación, y no los 2,33 del mínimo?</p>",
+              "ca": "<p><b>2. Conflictes de port.</b> Per què <span class=\"prog\">PREFIX</span> triga 3 cicles per operació, i no els 2,33 del mínim?</p>"
+            },
+            {
+              "en": "<p><b>3. More than the minimum.</b> If the simulator gives more than the minimum, where do you look for the cause, and how was it removed in <span class=\"prog\">PREFIX</span>?</p>",
+              "es": "<p><b>3. Más que el mínimo.</b> Si el simulador da más que el mínimo, ¿dónde buscas la causa, y cómo se quitó en <span class=\"prog\">PREFIX</span>?</p>",
+              "ca": "<p><b>3. Més que el mínim.</b> Si el simulador dona més que el mínim, on busques la causa, i com es va treure a <span class=\"prog\">PREFIX</span>?</p>"
+            }
+          ],
+          "ideas": [
+            {
+              "en": "<b>A group of ports limits when several types of instructions share its ports.</b> Its bound: the instructions that can only use those ports ÷ the number of ports. In <span class=\"prog\">PREFIX</span>, 7 instructions in P0, P2 and P3: 2.33 cycles per iteration, more than any port alone (2) and than dispatch (2.25).",
+              "es": "<b>Un grupo de puertos limita cuando varios tipos de instrucciones comparten sus puertos.</b> Su cota: las instrucciones que solo pueden usar esos puertos ÷ el número de puertos. En <span class=\"prog\">PREFIX</span>, 7 instrucciones en P0, P2 y P3: 2,33 ciclos por iteración, más que cualquier puerto por separado (2) y que dispatch (2,25).",
+              "ca": "<b>Un grup de ports limita quan diversos tipus d'instruccions comparteixen els seus ports.</b> La seva cota: les instruccions que només poden fer servir aquests ports ÷ el nombre de ports. A <span class=\"prog\">PREFIX</span>, 7 instruccions a P0, P2 i P3: 2,33 cicles per iteració, més que qualsevol port per separat (2) i que dispatch (2,25)."
+            },
+            {
+              "en": "<b>A port conflict can make the longest chain of dependences longer.</b> The multiplication, older, takes P3 in the cycle in which the next addition of the chain of s is already ready. The addition waits 1 cycle in every iteration: 3 cycles, not 2. The critical path goes through that wait.",
+              "es": "<b>Un conflicto de puerto puede alargar la cadena de dependencias más larga.</b> La multiplicación, más antigua, ocupa P3 en el ciclo en que la suma siguiente de la cadena de s ya está lista. La suma espera 1 ciclo en cada iteración: 3 ciclos, no 2. El camino crítico pasa por esa espera.",
+              "ca": "<b>Un conflicte de port pot allargar la cadena de dependències més llarga.</b> La multiplicació, més antiga, ocupa P3 al cicle en què la suma següent de la cadena de s ja és a punt. La suma espera 1 cicle a cada iteració: 3 cicles, no 2. El camí crític passa per aquesta espera."
+            },
+            {
+              "en": "<b>The bounds give a minimum, and they do not see in which order the instructions get ready.</b> In the timeline, look for the cells with an asterisk (*) in the longest chain of dependences, and who takes the port. With a second port for floats (<span class=\"cpu\">L3-FLOAT</span>), the conflict disappears, and <span class=\"prog\">PREFIX</span> goes down to 2.26, limited by dispatch.",
+              "es": "<b>Las cotas dan un mínimo, y no ven en qué orden quedan listas las instrucciones.</b> En el timeline, busca las celdas con un asterisco (*) en la cadena de dependencias más larga, y quién ocupa el puerto. Con un segundo puerto de floats (<span class=\"cpu\">L3-FLOAT</span>), el conflicto desaparece, y <span class=\"prog\">PREFIX</span> baja a 2,26, limitado por dispatch.",
+              "ca": "<b>Les cotes donen un mínim, i no veuen en quin ordre queden a punt les instruccions.</b> Al timeline, busca les cel·les amb un asterisc (*) a la cadena de dependències més llarga, i qui ocupa el port. Amb un segon port de floats (<span class=\"cpu\">L3-FLOAT</span>), el conflicte desapareix, i <span class=\"prog\">PREFIX</span> baixa a 2,26, limitat per dispatch."
+            }
+          ]
+        },
+        "description": {
+          "en": "<p class=\"card-key\">Now you can count the ports that are shared, and explain why a loop takes longer than its minimum.</p><p class=\"card-point\"><b>Groups of ports</b>: instructions that can only use the group ÷ its ports.</p><p class=\"card-point\"><b>Port conflicts</b>: they can make the chain of dependences longer.</p><p class=\"card-point\"><b>More than the minimum</b>: the asterisks (*) of the timeline say who took the port.</p>",
+          "es": "<p class=\"card-key\">Ahora sabes contar los puertos compartidos, y explicar por qué un bucle tarda más que su mínimo.</p><p class=\"card-point\"><b>Grupos de puertos</b>: instrucciones que solo pueden usar el grupo ÷ sus puertos.</p><p class=\"card-point\"><b>Conflictos de puerto</b>: pueden alargar la cadena de dependencias.</p><p class=\"card-point\"><b>Más que el mínimo</b>: los asteriscos (*) del timeline dicen quién ocupó el puerto.</p>",
+          "ca": "<p class=\"card-key\">Ara saps comptar els ports compartits, i explicar per què un bucle triga més que el seu mínim.</p><p class=\"card-point\"><b>Grups de ports</b>: instruccions que només poden fer servir el grup ÷ els seus ports.</p><p class=\"card-point\"><b>Conflictes de port</b>: poden allargar la cadena de dependències.</p><p class=\"card-point\"><b>Més que el mínim</b>: els asteriscs (*) del timeline diuen qui va ocupar el port.</p>"
+        },
+        "actions": [
+          "revertProcessor",
+          "selectProcessor:L3-CPU",
+          "sidePanel:show",
+          "selectProgram:PREFIX",
+          "programView:perf",
+          "switchTo:simulationComponent"
+        ],
+        "next": [
+          "welcome"
+        ],
+        "nextLabels": [
+          {
+            "en": "Back to the contents",
+            "es": "Volver al contenido",
+            "ca": "Tornar al contingut"
+          }
+        ]
+      },
+      {
+        "id": "buy",
+        "type": "step",
+        "title": {
+          "en": "Predict: a better processor for <span class=\"prog\">V3</span>",
+          "es": "Predice: un procesador mejor para <span class=\"prog\">V3</span>",
+          "ca": "Prediu: un processador millor per a <span class=\"prog\">V3</span>"
+        },
+        "description": {
+          "en": "<p><span class=\"prog\">V3</span> (cycles per iteration):</p><p style=\"padding-left:1.2em\">longest chain of dependences: 2 cycles;<br>memory loads: 4 cycles;<br>FLOAT additions: 4 cycles;<br>dispatch: 2.75 cycles.</p><p><b>What is the least you have to buy to make it faster?</b></p>",
+          "es": "<p><span class=\"prog\">V3</span> (ciclos por iteración):</p><p style=\"padding-left:1.2em\">cadena de dependencias más larga: 2 ciclos;<br>cargas de memoria: 4 ciclos;<br>sumas FLOAT: 4 ciclos;<br>dispatch: 2,75 ciclos.</p><p><b>¿Qué es lo mínimo que hay que comprar para acelerarlo?</b></p>",
+          "ca": "<p><span class=\"prog\">V3</span> (cicles per iteració):</p><p style=\"padding-left:1.2em\">cadena de dependències més llarga: 2 cicles;<br>càrregues de memòria: 4 cicles;<br>sumes FLOAT: 4 cicles;<br>dispatch: 2,75 cicles.</p><p><b>Què és el mínim que cal comprar per accelerar-lo?</b></p>"
+        },
+        "anchor": "#right-panel",
+        "position": "inside-top-left",
+        "wWidth": 620,
+        "actions": [
+          "revertProcessor",
+          "selectProcessor:L3-CPU",
+          "autorun:off",
+          "hide:analysis",
+          "reveal:processor,programPorts",
+          "sidePanel:show",
+          "selectProgram:V3",
+          "programView:perf",
+          "switchTo:simulationComponent"
+        ],
+        "choices": [
+          {
+            "label": {
+              "en": "Another port for loads",
+              "es": "Otro puerto para cargas (loads)",
+              "ca": "Un altre port per a càrregues (loads)"
+            },
+            "actions": [
+              "revertProcessor",
+              "selectProcessor:L3-MEM",
+              "runSimulation"
+            ],
+            "reply": {
+              "en": "✗ It is still the same",
+              "es": "✗ Sigue igual",
+              "ca": "✗ Continua igual"
+            }
+          },
+          {
+            "label": {
+              "en": "Another port for floats",
+              "es": "Otro puerto para floats",
+              "ca": "Un altre port per a floats"
+            },
+            "actions": [
+              "revertProcessor",
+              "selectProcessor:L3-FLOAT",
+              "runSimulation"
+            ],
+            "reply": {
+              "en": "✗ It is still the same",
+              "es": "✗ Sigue igual",
+              "ca": "✗ Continua igual"
+            }
+          },
+          {
+            "label": {
+              "en": "Both ports",
+              "es": "Los dos puertos",
+              "ca": "Tots dos ports"
+            },
+            "actions": [
+              "revertProcessor",
+              "selectProcessor:L3-both",
+              "runSimulation"
+            ],
+            "reply": {
+              "en": "✓ Both are needed",
+              "es": "✓ Hacen falta los dos",
+              "ca": "✓ Calen tots dos"
+            }
+          }
+        ],
+        "doneDescription": {
+          "en": "<p>With your purchase <span class=\"prog\">V3</span> takes <b>{{cyclesPerAlgOp}}</b> cycles per operation. The three options:</p><ul><li>another port for loads: the additions still need 4: <b>2.01</b>;</li><li>another port for floats: the loads still need 4: <b>2.01</b>;</li><li>both: <b>1.39</b>.</li></ul><p>When two resources limit equally, improving only one is wasted money.</p>",
+          "es": "<p>Con tu compra <span class=\"prog\">V3</span> tarda <b>{{cyclesPerAlgOp}}</b> ciclos por operación. Las tres opciones:</p><ul><li>otro puerto para cargas (loads): las sumas siguen necesitando 4: <b>2,01</b>;</li><li>otro puerto para floats: las cargas siguen necesitando 4: <b>2,01</b>;</li><li>los dos: <b>1,39</b>.</li></ul><p>Cuando dos recursos limitan por igual, mejorar solo uno es tirar el dinero.</p>",
+          "ca": "<p>Amb la teva compra <span class=\"prog\">V3</span> triga <b>{{cyclesPerAlgOp}}</b> cicles per operació. Les tres opcions:</p><ul><li>un altre port per a càrregues (loads): les sumes continuen necessitant 4: <b>2,01</b>;</li><li>un altre port per a floats: les càrregues continuen necessitant 4: <b>2,01</b>;</li><li>tots dos: <b>1,39</b>.</li></ul><p>Quan dos recursos limiten per igual, millorar-ne només un és llençar els diners.</p>"
+        },
+        "next": [
+          "q-next"
+        ]
+      },
+      {
+        "id": "q-next",
+        "type": "question",
+        "title": {
+          "en": "Why 1.39, and not 1?",
+          "es": "¿Por qué 1,39 y no 1?",
+          "ca": "Per què 1,39 i no 1?"
+        },
+        "questionText": {
+          "en": "<p>With 2 ports for loads and 2 for floats, <span class=\"prog\">V3</span> takes 1.39 cycles per operation: 2.78 per iteration. The longest chain of dependences would give 2 per iteration.</p><p><b>Who limits now?</b></p>",
+          "es": "<p>Con 2 puertos para cargas (loads) y 2 para floats, <span class=\"prog\">V3</span> tarda 1,39 ciclos por operación: 2,78 por iteración. La cadena de dependencias más larga daría 2 por iteración.</p><p><b>¿Quién limita ahora?</b></p>",
+          "ca": "<p>Amb 2 ports per a càrregues (loads) i 2 per a floats, <span class=\"prog\">V3</span> triga 1,39 cicles per operació: 2,78 per iteració. La cadena de dependències més llarga donaria 2 per iteració.</p><p><b>Qui limita ara?</b></p>"
+        },
+        "answerMode": "single",
+        "answers": [
+          {
+            "text": {
+              "en": "Dispatch",
+              "es": "El dispatch",
+              "ca": "El dispatch"
+            },
+            "isCorrect": true,
+            "explanation": {
+              "en": "Yes: 11 ÷ 4 = 2.75 cycles per iteration. It was already there, behind the ports. With dispatch and retire of 6 instructions, <span class=\"prog\">V3</span> takes <b>1.01</b>: the time of Lesson 2, with far fewer resources than there.",
+              "es": "Sí: 11 ÷ 4 = 2,75 ciclos por iteración. Ya estaba ahí, detrás de los puertos. Con dispatch y retire de 6 instrucciones, <span class=\"prog\">V3</span> tarda <b>1,01</b>: el tiempo de la Lección 2, con muchos menos recursos que allí.",
+              "ca": "Sí: 11 ÷ 4 = 2,75 cicles per iteració. Ja hi era, darrere dels ports. Amb dispatch i retire de 6 instruccions, <span class=\"prog\">V3</span> triga <b>1,01</b>: el temps de la Lliçó 2, amb molts menys recursos que allà."
+            }
+          },
+          {
+            "text": {
+              "en": "The chain of dependences of sum",
+              "es": "La cadena de dependencias de sum",
+              "ca": "La cadena de dependències de sum"
+            },
+            "isCorrect": false,
+            "explanation": {
+              "en": "It needs 2 cycles per iteration, and the iteration takes 2.78.",
+              "es": "Necesita 2 ciclos por iteración, y la iteración tarda 2,78.",
+              "ca": "Necessita 2 cicles per iteració, i la iteració triga 2,78."
+            }
+          },
+          {
+            "text": {
+              "en": "The ports for loads",
+              "es": "Los puertos de cargas",
+              "ca": "Els ports de càrregues"
+            },
+            "isCorrect": false,
+            "explanation": {
+              "en": "There are 4 loads, and now 2 can start per cycle: how many cycles is that?",
+              "es": "Hay 4 cargas (loads), y ahora pueden empezar 2 por ciclo: ¿cuántos ciclos son?",
+              "ca": "Hi ha 4 càrregues (loads), i ara en poden començar 2 per cicle: quants cicles són?"
+            }
+          },
+          {
+            "text": {
+              "en": "The ports for floats",
+              "es": "Los puertos de floats",
+              "ca": "Els ports de floats"
+            },
+            "isCorrect": false,
+            "explanation": {
+              "en": "There are 4 additions, and now 2 can start per cycle: how many cycles is that?",
+              "es": "Hay 4 sumas, y ahora pueden empezar 2 por ciclo: ¿cuántos ciclos son?",
+              "ca": "Hi ha 4 sumes, i ara en poden començar 2 per cicle: quants cicles són?"
+            }
+          }
+        ],
+        "help": {
+          "hint": {
+            "en": "Repeat step 2 of the method with the new capacities, and look for the one that gives about 2.78.",
+            "es": "Repite el paso 2 del método con las capacidades nuevas, y busca el que da alrededor de 2,78.",
+            "ca": "Repeteix el pas 2 del mètode amb les capacitats noves, i busca el que dona al voltant de 2,78."
+          },
+          "show": {
+            "text": {
+              "en": "<p>Longest chain of dependences: 2. Loads: 4 ÷ 2. Additions: 4 ÷ 2. All: 11 ÷ 4.</p>",
+              "es": "<p>Cadena de dependencias más larga: 2. Cargas (loads): 4 ÷ 2. Sumas: 4 ÷ 2. Todas: 11 ÷ 4.</p>",
+              "ca": "<p>Cadena de dependències més llarga: 2. Càrregues (loads): 4 ÷ 2. Sumes: 4 ÷ 2. Totes: 11 ÷ 4.</p>"
+            }
+          }
+        },
+        "position": "right",
+        "wWidth": 440,
+        "actions": [
+          "revertProcessor",
+          "selectProcessor:L3-both",
+          "sidePanel:show",
+          "selectProgram:V3",
+          "programView:perf",
+          "switchTo:simulationComponent"
+        ],
+        "next": [
+          "scale-predict"
+        ]
+      },
+      {
+        "id": "scale-predict",
+        "type": "question",
+        "title": {
+          "en": "A loop that you have not seen",
+          "es": "Un bucle que no has visto",
+          "ca": "Un bucle que no has vist"
+        },
+        "questionText": {
+          "en": "<p>Analyse with the method the program <b><span class=\"prog\">SCALE</span></b>, <code>Y[i] = a * X[i]</code>, on <span class=\"cpu\">L3-CPU</span>, the processor of the beginning.</p><p><b>How many cycles per operation will it take?</b></p>",
+          "es": "<p>Analiza con el método el programa <b><span class=\"prog\">SCALE</span></b>, <code>Y[i] = a * X[i]</code>, en <span class=\"cpu\">L3-CPU</span>, el procesador del principio.</p><p><b>¿Cuántos ciclos por operación tardará?</b></p>",
+          "ca": "<p>Analitza amb el mètode el programa <b><span class=\"prog\">SCALE</span></b>, <code>Y[i] = a * X[i]</code>, a <span class=\"cpu\">L3-CPU</span>, el processador del principi.</p><p><b>Quants cicles per operació trigarà?</b></p>"
+        },
+        "answerMode": "numbers",
+        "answers": [],
+        "predictOnly": true,
+        "numericFields": [
+          {
+            "label": "SCALE",
+            "value": 2,
+            "tolerance": 0.1,
+            "unit": {
+              "en": "cycles/alg oper",
+              "es": "ciclos/oper. alg.",
+              "ca": "cicles/oper. alg."
+            }
+          }
+        ],
+        "savedText": {
+          "en": "<p>Prediction saved. Next, the simulator will check it.</p>",
+          "es": "<p>Predicción guardada. A continuación, el simulador la comprobará.</p>",
+          "ca": "<p>Predicció desada. Tot seguit, el simulador la comprovarà.</p>"
+        },
+        "position": "right",
+        "wWidth": 500,
+        "actions": [
+          "revertProcessor",
+          "selectProcessor:L3-CPU",
+          "hide:analysis,timeline",
+          "sidePanel:show",
+          "selectProgram:SCALE",
+          "programView:perf",
+          "switchTo:simulationComponent"
+        ],
+        "next": [
+          "scale-sim"
+        ]
+      },
+      {
+        "id": "scale-sim",
+        "type": "step",
+        "title": {
+          "en": "<span class=\"prog\">SCALE</span>, simulated",
+          "es": "<span class=\"prog\">SCALE</span>, simulado",
+          "ca": "<span class=\"prog\">SCALE</span>, simulat"
+        },
+        "description": {
+          "en": "<p>Your prediction: {{answerCheck.scale-predict.0}}. The simulator: <b>{{cyclesPerAlgOp}}</b> cycles per operation.</p><p style=\"padding-left:1.2em\">longest chain of dependences: that of i, 1 cycle;<br>port P1: the load <b>and the store</b>, 2 cycles: <b>it decides</b>;<br>port P3: the multiplication, 1 cycle;<br>dispatch: 6 ÷ 4 = 1.5 cycles.</p><p>If you said 1, you counted only the chain. If you said 1.5, you forgot that the store also uses P1: then dispatch rules.</p>",
+          "es": "<p>Tu predicción: {{answerCheck.scale-predict.0}}. El simulador: <b>{{cyclesPerAlgOp}}</b> ciclos por operación.</p><p style=\"padding-left:1.2em\">cadena de dependencias más larga: la de i, 1 ciclo;<br>puerto P1: la carga (load) <b>y el almacenamiento</b>, 2 ciclos: <b>es el que decide</b>;<br>puerto P3: la multiplicación, 1 ciclo;<br>dispatch: 6 ÷ 4 = 1,5 ciclos.</p><p>Si dijiste 1, contaste solo la cadena. Si dijiste 1,5, olvidaste que el almacenamiento también usa P1: entonces manda el dispatch.</p>",
+          "ca": "<p>La teva predicció: {{answerCheck.scale-predict.0}}. El simulador: <b>{{cyclesPerAlgOp}}</b> cicles per operació.</p><p style=\"padding-left:1.2em\">cadena de dependències més llarga: la de i, 1 cicle;<br>port P1: la càrrega (load) <b>i l'emmagatzematge</b>, 2 cicles: <b>és el que decideix</b>;<br>port P3: la multiplicació, 1 cicle;<br>dispatch: 6 ÷ 4 = 1,5 cicles.</p><p>Si vas dir 1, només vas comptar la cadena. Si vas dir 1,5, vas oblidar que l'emmagatzematge també fa servir P1: aleshores mana el dispatch.</p>"
+        },
+        "anchor": "#right-panel",
+        "position": "inside-top-left",
+        "wWidth": 620,
+        "actions": [
+          "revertProcessor",
+          "selectProcessor:L3-CPU",
+          "sidePanel:show",
+          "selectProgram:SCALE",
+          "switchTo:simulationComponent",
+          "runSimulation"
+        ],
+        "next": [
+          "scale-buy"
+        ]
+      },
+      {
+        "id": "scale-buy",
+        "type": "question",
+        "title": {
+          "en": "One purchase for <span class=\"prog\">SCALE</span>",
+          "es": "Una compra para <span class=\"prog\">SCALE</span>",
+          "ca": "Una compra per a <span class=\"prog\">SCALE</span>"
+        },
+        "questionText": {
+          "en": "<p>You can buy <b>only one thing</b> to make <span class=\"prog\">SCALE</span> faster. <b>Which one?</b></p>",
+          "es": "<p>Puedes comprar <b>una sola cosa</b> para que <span class=\"prog\">SCALE</span> sea más rápido. <b>¿Cuál?</b></p>",
+          "ca": "<p>Pots comprar <b>una sola cosa</b> perquè <span class=\"prog\">SCALE</span> sigui més ràpid. <b>Quina?</b></p>"
+        },
+        "answerMode": "single",
+        "answers": [
+          {
+            "text": {
+              "en": "Another memory port",
+              "es": "Otro puerto de memoria",
+              "ca": "Un altre port de memòria"
+            },
+            "isCorrect": true,
+            "explanation": {
+              "en": "Yes: P1 is the only one that limits. But how much will you gain?",
+              "es": "Sí: P1 es el único que limita. Pero ¿cuánto ganarás?",
+              "ca": "Sí: P1 és l'únic que limita. Però quant guanyaràs?"
+            }
+          },
+          {
+            "text": {
+              "en": "A faster multiplication",
+              "es": "Una multiplicación más rápida",
+              "ca": "Una multiplicació més ràpida"
+            },
+            "isCorrect": false,
+            "explanation": {
+              "en": "Is the multiplication in a chain of dependences between iterations?",
+              "es": "¿Está la multiplicación en una cadena de dependencias entre iteraciones?",
+              "ca": "És la multiplicació en una cadena de dependències entre iteracions?"
+            }
+          },
+          {
+            "text": {
+              "en": "Another port for floats",
+              "es": "Otro puerto para floats",
+              "ca": "Un altre port per a floats"
+            },
+            "isCorrect": false,
+            "explanation": {
+              "en": "There is one multiplication per iteration: P3 is free half of the time.",
+              "es": "Hay una multiplicación por iteración: P3 está libre la mitad del tiempo.",
+              "ca": "Hi ha una multiplicació per iteració: P3 està lliure la meitat del temps."
+            }
+          },
+          {
+            "text": {
+              "en": "Wider dispatch and retire",
+              "es": "Más ancho de dispatch y de retire",
+              "ca": "Més amplada de dispatch i de retire"
+            },
+            "isCorrect": false,
+            "explanation": {
+              "en": "It needs 1.5 cycles per iteration: it is not the one that limits. Not yet.",
+              "es": "Necesita 1,5 ciclos por iteración: no es el que limita. Todavía no.",
+              "ca": "Necessita 1,5 cicles per iteració: no és el que limita. Encara no."
+            }
+          }
+        ],
+        "help": {
+          "hint": {
+            "en": "Step 4 of the method: whose is the largest number?",
+            "es": "Paso 4 del método: ¿de quién es el número mayor?",
+            "ca": "Pas 4 del mètode: de qui és el número més gran?"
+          },
+          "show": {
+            "text": {
+              "en": "<p>Longest chain of dependences: 1; P1: 2; P3: 1; dispatch: 1.5.</p>",
+              "es": "<p>Cadena de dependencias más larga: 1; P1: 2; P3: 1; dispatch: 1,5.</p>",
+              "ca": "<p>Cadena de dependències més llarga: 1; P1: 2; P3: 1; dispatch: 1,5.</p>"
+            }
+          }
+        },
+        "position": "right",
+        "wWidth": 440,
+        "actions": [
+          "revertProcessor",
+          "selectProcessor:L3-CPU",
+          "sidePanel:show",
+          "selectProgram:SCALE",
+          "programView:perf",
+          "switchTo:simulationComponent"
+        ],
+        "next": [
+          "scale-new"
+        ]
+      },
+      {
+        "id": "scale-new",
+        "type": "question",
+        "title": {
+          "en": "Predict: how much will you gain?",
+          "es": "Predice: ¿cuánto ganarás?",
+          "ca": "Prediu: quant hi guanyaràs?"
+        },
+        "questionText": {
+          "en": "<p>The processor on the left, <span class=\"cpu\">L3-MEM</span>, has now <b>two ports</b> for loads and stores. <b>How many cycles per operation will <span class=\"prog\">SCALE</span> take?</b></p>",
+          "es": "<p>El procesador de la izquierda, <span class=\"cpu\">L3-MEM</span>, tiene ahora <b>dos puertos</b> para cargas (loads) y almacenamientos. <b>¿Cuántos ciclos por operación tardará <span class=\"prog\">SCALE</span>?</b></p>",
+          "ca": "<p>El processador de l'esquerra, <span class=\"cpu\">L3-MEM</span>, té ara <b>dos ports</b> per a càrregues (loads) i emmagatzematges. <b>Quants cicles per operació trigarà <span class=\"prog\">SCALE</span>?</b></p>"
+        },
+        "answerMode": "numbers",
+        "answers": [],
+        "predictOnly": true,
+        "numericFields": [
+          {
+            "label": "SCALE",
+            "value": 1.5,
+            "tolerance": 0.05,
+            "unit": {
+              "en": "cycles/alg oper",
+              "es": "ciclos/oper. alg.",
+              "ca": "cicles/oper. alg."
+            }
+          }
+        ],
+        "savedText": {
+          "en": "<p>Prediction saved. Next, the simulator will check it.</p>",
+          "es": "<p>Predicción guardada. A continuación, el simulador la comprobará.</p>",
+          "ca": "<p>Predicció desada. Tot seguit, el simulador la comprovarà.</p>"
+        },
+        "position": "right",
+        "wWidth": 440,
+        "actions": [
+          "revertProcessor",
+          "selectProcessor:L3-MEM",
+          "sidePanel:show",
+          "selectProgram:SCALE",
+          "programView:perf",
+          "switchTo:simulationComponent"
+        ],
+        "next": [
+          "scale-check"
+        ]
+      },
+      {
+        "id": "scale-check",
+        "type": "step",
+        "title": {
+          "en": "The new bottleneck",
+          "es": "El nuevo cuello de botella",
+          "ca": "El nou coll d'ampolla"
+        },
+        "description": {
+          "en": "<p>Your prediction: {{answerCheck.scale-new.0}}. The simulator: <b>{{cyclesPerAlgOp}}</b> cycles per operation.</p><p>The loads and stores need now 2 ÷ 2 = 1 cycle, like the chain of dependences of i. But <b>dispatch</b> still needs 6 ÷ 4 = <b>1.5</b>, and takes over. If you expected 1, half, you forgot the limit that came behind.</p><p>Check it in the <b>Static Analysis</b> panel: now the mark max is on Dispatch.</p><p>You have analysed a loop and a processor that you had not seen: its time, what limits it, what to buy and what you gain.</p>",
+          "es": "<p>Tu predicción: {{answerCheck.scale-new.0}}. El simulador: <b>{{cyclesPerAlgOp}}</b> ciclos por operación.</p><p>Las cargas (loads) y los almacenamientos necesitan ahora 2 ÷ 2 = 1 ciclo, como la cadena de dependencias de i. Pero el <b>dispatch</b> sigue necesitando 6 ÷ 4 = <b>1,5</b>, y pasa a mandar. Si esperabas 1, la mitad, olvidaste el límite que venía detrás.</p><p>Compruébalo en el panel de <b>Análisis estático</b>: ahora la marca max está en Dispatch.</p><p>Has analizado un bucle y un procesador que no habías visto: cuánto tarda, qué lo limita, qué comprar y cuánto se gana.</p>",
+          "ca": "<p>La teva predicció: {{answerCheck.scale-new.0}}. El simulador: <b>{{cyclesPerAlgOp}}</b> cicles per operació.</p><p>Les càrregues (loads) i els emmagatzematges necessiten ara 2 ÷ 2 = 1 cicle, com la cadena de dependències de i. Però el <b>dispatch</b> continua necessitant 6 ÷ 4 = <b>1,5</b>, i passa a manar. Si esperaves 1, la meitat, vas oblidar el límit que venia darrere.</p><p>Comprova-ho al panell d'<b>Anàlisi estàtica</b>: ara la marca max és a Dispatch.</p><p>Has analitzat un bucle i un processador que no havies vist: quant triga, què el limita, què comprar i quant s'hi guanya.</p>"
+        },
+        "anchor": "#right-panel",
+        "position": "inside-top-left",
+        "wWidth": 620,
+        "actions": [
+          "revertProcessor",
+          "selectProcessor:L3-MEM",
+          "reveal:analysis,timeline",
+          "sidePanel:show",
+          "selectProgram:SCALE",
+          "switchTo:simulationComponent",
+          "runSimulation"
+        ],
+        "next": [
+          "welcome"
+        ],
+        "nextLabels": [
+          {
+            "en": "Back to the contents",
+            "es": "Volver al contenido",
+            "ca": "Torna al contingut"
+          }
+        ]
+      },
+      {
+        "id": "summary",
+        "type": "step",
+        "title": {
+          "en": "What you can do now",
+          "es": "Lo que ya sabes hacer",
+          "ca": "El que ja saps fer"
+        },
+        "description": {
+          "en": "<p class=\"card-point\"><b>Count the shared ports, and tell why a loop takes longer than its minimum</b> (<span class=\"prog\">PREFIX</span>: a port conflict on its chain).</p><p class=\"card-point\"><b>Choose what is worth improving, and predict how much you gain.</b></p><p>For <span class=\"prog\">SCALE</span>, you said {{answerCheck.scale-predict.0}} and {{answerCheck.scale-new.0}}; the simulator, 2.01 and 1.51.</p><p>The method gives a <b>minimum</b>. If a loop takes longer, something prevents reaching it: port conflicts that make the chain of dependences longer, data that are not in the cache, mispredicted branches, a full ROB. That is the subject of the next lessons.</p>",
+          "es": "<p class=\"card-point\"><b>Contar los puertos compartidos, y explicar por qué un bucle tarda más que su mínimo</b> (<span class=\"prog\">PREFIX</span>: un conflicto de puerto en su cadena).</p><p class=\"card-point\"><b>Elegir qué vale la pena mejorar, y predecir cuánto se gana.</b></p><p>Para <span class=\"prog\">SCALE</span>, dijiste {{answerCheck.scale-predict.0}} y {{answerCheck.scale-new.0}}; el simulador, 2,01 y 1,51.</p><p>El método da un <b>mínimo</b>. Si un bucle tarda más, algo impide alcanzarlo: conflictos de puerto que alargan la cadena de dependencias, datos que no están en la cache, saltos mal predichos, un ROB lleno. Es el tema de las lecciones siguientes.</p>",
+          "ca": "<p class=\"card-point\"><b>Comptar els ports compartits, i explicar per què un bucle triga més que el seu mínim</b> (<span class=\"prog\">PREFIX</span>: un conflicte de port a la seva cadena).</p><p class=\"card-point\"><b>Triar què val la pena millorar, i predir quant s'hi guanya.</b></p><p>Per a <span class=\"prog\">SCALE</span>, vas dir {{answerCheck.scale-predict.0}} i {{answerCheck.scale-new.0}}; el simulador, 2,01 i 1,51.</p><p>El mètode dona un <b>mínim</b>. Si un bucle triga més, alguna cosa impedeix arribar-hi: conflictes de port que allarguen la cadena de dependències, dades que no són a la cache, salts mal predits, un ROB ple. És el tema de les lliçons següents.</p>"
+        },
+        "style": "takeaway",
+        "position": "center",
+        "wWidth": 680,
+        "actions": [
+          "revertProcessor",
+          "selectProcessor:L3-CPU",
+          "reveal:analysis,timeline",
+          "selectProgram:Base",
+          "switchTo:simulationComponent"
+        ],
+        "next": [],
+        "selfCheck": {
+          "prompt": {
+            "en": "<p>Before you read the conclusions of the lesson, <b>write your own</b>: the <b>3 most important ideas</b> that you think you have learned in the whole lesson, one sentence for each one.</p>",
+            "es": "<p>Antes de leer las conclusiones de la lección, <b>escribe las tuyas</b>: las <b>3 ideas más importantes</b> que crees haber aprendido en toda la lección, una frase para cada una.</p>",
+            "ca": "<p>Abans de llegir les conclusions de la lliçó, <b>escriu les teves</b>: les <b>3 idees més importants</b> que creus haver après en tota la lliçó, una frase per a cadascuna.</p>"
+          },
+          "ideas": [
+            {
+              "en": "<b>A group of ports limits when several types of instructions share its ports.</b> Its bound: the instructions that can only use those ports ÷ the number of ports. In <span class=\"prog\">PREFIX</span>, 7 instructions in P0, P2 and P3: 2.33 cycles per iteration, more than any port alone (2) and than dispatch (2.25).",
+              "es": "<b>Un grupo de puertos limita cuando varios tipos de instrucciones comparten sus puertos.</b> Su cota: las instrucciones que solo pueden usar esos puertos ÷ el número de puertos. En <span class=\"prog\">PREFIX</span>, 7 instrucciones en P0, P2 y P3: 2,33 ciclos por iteración, más que cualquier puerto por separado (2) y que dispatch (2,25).",
+              "ca": "<b>Un grup de ports limita quan diversos tipus d'instruccions comparteixen els seus ports.</b> La seva cota: les instruccions que només poden fer servir aquests ports ÷ el nombre de ports. A <span class=\"prog\">PREFIX</span>, 7 instruccions a P0, P2 i P3: 2,33 cicles per iteració, més que qualsevol port per separat (2) i que dispatch (2,25)."
+            },
+            {
+              "en": "<b>A port conflict can make the longest chain of dependences longer.</b> The multiplication, older, takes P3 in the cycle in which the next addition of the chain of s is already ready. The addition waits 1 cycle in every iteration: 3 cycles, not 2. The critical path goes through that wait.",
+              "es": "<b>Un conflicto de puerto puede alargar la cadena de dependencias más larga.</b> La multiplicación, más antigua, ocupa P3 en el ciclo en que la suma siguiente de la cadena de s ya está lista. La suma espera 1 ciclo en cada iteración: 3 ciclos, no 2. El camino crítico pasa por esa espera.",
+              "ca": "<b>Un conflicte de port pot allargar la cadena de dependències més llarga.</b> La multiplicació, més antiga, ocupa P3 al cicle en què la suma següent de la cadena de s ja és a punt. La suma espera 1 cicle a cada iteració: 3 cicles, no 2. El camí crític passa per aquesta espera."
+            },
+            {
+              "en": "<b>It is only worth improving what limits, and only until another limit takes over</b>: <span class=\"prog\">V3</span> needs both ports at once, and then the dispatch rules; <span class=\"prog\">SCALE</span>, with another memory port, goes from 2 to 1.5, not to 1.",
+              "es": "<b>Solo vale la pena mejorar lo que limita, y solo hasta que otro límite pasa a mandar</b>: <span class=\"prog\">V3</span> necesita los dos puertos a la vez, y después manda el dispatch; <span class=\"prog\">SCALE</span>, con otro puerto de memoria, pasa de 2 a 1,5, no a 1.",
+              "ca": "<b>Només val la pena millorar el que limita, i només fins que un altre límit passa a manar</b>: <span class=\"prog\">V3</span> necessita els dos ports alhora, i després mana el dispatch; <span class=\"prog\">SCALE</span>, amb un altre port de memòria, passa de 2 a 1,5, no a 1."
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

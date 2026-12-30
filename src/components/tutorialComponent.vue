@@ -694,13 +694,13 @@ const isBranchingTutorial = computed(() =>
 // {{answer.ID.K}}: the K-th number answered by the student in the question ID (e.g. a prediction);
 // {{answerCheck.ID.K}}: the same with the label of its field, e.g. "2 (Base)", in bold, green if it
 // is right (the value of that field of the question, with its tolerance) and red if it is wrong
-function answerCheck(id, k, v) {
+function answerCheck(id, k, v, shown = String(v)) {
   const field = (currentTutorial.value?.steps ?? []).find(s => s.id === id)?.numericFields?.[k]
   const label = field?.label ? ` (${rt(field.label)})` : ''
   const target = field ? tutorialNumber(field.value, simState) : null
-  if (target === null) return `<b>${v}${label}</b>`
+  if (target === null) return `<b>${shown}${label}</b>`
   const ok = Math.abs(Number(v) - target) <= Number(field.tolerance ?? 0.01) + 1e-9
-  return `<b style="color:${ok ? '#2e7d32' : '#c62828'}">${v}${label}</b>`
+  return `<b style="color:${ok ? '#2e7d32' : '#c62828'}">${shown}${label}</b>`
 }
 // {{choice.ID}}: the label of the choice made in the card ID (e.g. a one-click prediction)
 const choiceValue = (id) => {
@@ -711,7 +711,9 @@ const answerValues = (text) => typeof text !== 'string' ? text : text.replace(/\
   const answer = taskStates.value[id]?.answer
   const v = Array.isArray(answer) ? answer[k] : undefined
   if (v === undefined || v === null) return '…'
-  return kind === 'answerCheck' ? answerCheck(id, Number(k), v) : String(v)
+  // the number as the student would write it in the language of the page (0,5 in es and ca)
+  const shown = fmtNum(v) ?? String(v)
+  return kind === 'answerCheck' ? answerCheck(id, Number(k), v, shown) : shown
 })
 const rt = (text) => renderTutorialText(answerValues(localized(text)), simState)
 // a text without its HTML (tooltips and other plain texts: names of programs and processors are marked with spans)

@@ -1,5 +1,7 @@
 # L0C "What if an instruction does several operations?": teaching strategy
 
+> Since 2026-12-30 this is Lesson 5 (L5-simd, before L0C-simd), with the processor L5-CPU (before L3-CPU). See split-strategy.md. Below, "Lesson 2" means the present Lessons 3 and 4.
+
 The method and the meaning of the four questions: `.claude/skills/rvcat-lessons/strategy.md`.
 **Status**: version 1 of `L0C-simd.json` (25 cards, 11 tasks), written on 2026-12-28, pending the review of the author.
 On 2026-12-28 the author asked for EVEN (from f2, part 3) and AXPY-AVX (from f0-AVX, end of part 4).

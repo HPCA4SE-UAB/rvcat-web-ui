@@ -688,29 +688,67 @@
         "en": [
           "auto-vectorization",
           "auto-vectorisation",
-          "vectorization",
-          "vectorized",
-          "vectorizing"
+          "automatic vectorization"
         ],
         "es": [
-          "vectorización automática",
-          "vectorización",
-          "vectorizado",
-          "vectorizada",
-          "vectorizar"
+          "vectorización automática"
         ],
         "ca": [
-          "vectorització automàtica",
-          "vectorització",
-          "vectoritzat",
-          "vectoritzada",
-          "vectoritzar"
+          "vectorització automàtica"
         ]
       },
       "def": {
         "en": "<p>The compiler turns a scalar loop into one with SIMD instructions, without the programmer asking for it. It only does it when it is safe: no aliasing between pointers, and no dependences that prevent it. In sums of real numbers it must also be allowed to reorder them (-Ofast).</p>",
         "es": "<p>El compilador convierte un bucle escalar en uno con instrucciones SIMD sin que el programador lo pida. Solo lo hace si es seguro: sin alias entre punteros ni dependencias que lo impidan. En sumas de reales, además, tiene que poder reordenar (-Ofast).</p>",
         "ca": "<p>El compilador converteix un bucle escalar en un amb instruccions SIMD sense que el programador ho demani. Només ho fa si és segur: sense àlies entre punters ni dependències que ho impedeixin. En sumes de reals, a més, ha de poder reordenar (-Ofast).</p>"
+      }
+    },
+    "vectorize": {
+      "term": {
+        "en": "Vectorize, vectorization",
+        "es": "Vectorizar, vectorización",
+        "ca": "Vectoritzar, vectorització"
+      },
+      "forms": {
+        "en": [
+          "vectorization",
+          "vectorizations",
+          "vectorized",
+          "vectorizing",
+          "vectorize",
+          "vectorizes"
+        ],
+        "es": [
+          "vectorizaciones",
+          "vectorización",
+          "vectorizado",
+          "vectorizada",
+          "vectorizados",
+          "vectorizadas",
+          "vectorizarlo",
+          "vectorizarla",
+          "vectorizar",
+          "vectoriza",
+          "vectorizan"
+        ],
+        "ca": [
+          "vectoritzacions",
+          "vectorització",
+          "vectoritzat",
+          "vectoritzada",
+          "vectoritzats",
+          "vectoritzades",
+          "vectoritzar-lo",
+          "vectoritzar-la",
+          "vectoritzar",
+          "vectoritza",
+          "vectoritzen"
+        ]
+      },
+      "def": {
+        "en": "<p>To rewrite a loop with SIMD instructions: each instruction does the work of several iterations, one per lane, and the loop runs fewer iterations (N/4 with 4 lanes). It can be done only if those iterations are independent (a Map pattern), or if the loop is a reduction that may be reordered. The compiler can do it (auto-vectorization), or the programmer, with intrinsics.</p>",
+        "es": "<p>Reescribir un bucle con instrucciones SIMD: cada instrucción hace el trabajo de varias iteraciones, una por carril, y el bucle da menos iteraciones (N/4 con 4 carriles). Solo se puede si esas iteraciones son independientes (un patrón Map), o si el bucle es una reducción que se puede reordenar. Lo hace el compilador (vectorización automática) o el programador, con <i>intrinsics</i>.</p>",
+        "ca": "<p>Reescriure un bucle amb instruccions SIMD: cada instrucció fa la feina de diverses iteracions, una per carril, i el bucle fa menys iteracions (N/4 amb 4 carrils). Només es pot si aquestes iteracions són independents (un patró Map), o si el bucle és una reducció que es pot reordenar. Ho fa el compilador (vectorització automàtica) o el programador, amb <i>intrinsics</i>.</p>"
       }
     },
     "simd": {

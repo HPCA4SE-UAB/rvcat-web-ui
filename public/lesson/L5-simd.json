@@ -1,14 +1,14 @@
 {
-  "lesson": "L0C-simd",
+  "lesson": "L5-simd",
   "title": {
-    "en": "Lesson 3. What if an instruction does several operations?",
-    "es": "Lección 3. ¿Y si una instrucción hace varias operaciones?",
-    "ca": "Lliçó 3. I si una instrucció fa diverses operacions?"
+    "en": "Lesson 5. What if an instruction does several operations?",
+    "es": "Lección 5. ¿Y si una instrucción hace varias operaciones?",
+    "ca": "Lliçó 5. I si una instrucció fa diverses operacions?"
   },
   "description": {
-    "en": "<p>What if one instruction does the same operation on several pieces of data? The <b>SIMD</b> instructions: how much they gain, which loops can use them, and how to check that the result is the same.</p><p>Four short parts, about 50 minutes in all. Do Lessons 1 and 2 first.</p>",
-    "es": "<p>¿Y si una instrucción hace la misma operación sobre varios datos? Las instrucciones <b>SIMD</b>: cuánto se gana, qué bucles las pueden usar, y cómo comprobar que el resultado es el mismo.</p><p>Cuatro partes cortas, unos 50 minutos en total. Haz antes las lecciones 1 y 2.</p>",
-    "ca": "<p>I si una instrucció fa la mateixa operació sobre diverses dades? Les instruccions <b>SIMD</b>: quant es guanya, quins bucles les poden fer servir, i com comprovar que el resultat és el mateix.</p><p>Quatre parts curtes, uns 50 minuts en total. Fes abans les lliçons 1 i 2.</p>"
+    "en": "<p>What if one instruction does the same operation on several pieces of data? The <b>SIMD</b> instructions: how much they gain, which loops can use them, and how to check that the result is the same.</p><p>Four short parts, about 50 minutes in all. Do Lessons 1 to 4 first.</p>",
+    "es": "<p>¿Y si una instrucción hace la misma operación sobre varios datos? Las instrucciones <b>SIMD</b>: cuánto se gana, qué bucles las pueden usar, y cómo comprobar que el resultado es el mismo.</p><p>Cuatro partes cortas, unos 50 minutos en total. Haz antes las lecciones 1 a 4.</p>",
+    "ca": "<p>I si una instrucció fa la mateixa operació sobre diverses dades? Les instruccions <b>SIMD</b>: quant es guanya, quins bucles les poden fer servir, i com comprovar que el resultat és el mateix.</p><p>Quatre parts curtes, uns 50 minuts en total. Fes abans les lliçons 1 a 4.</p>"
   },
   "version": 1,
   "programs": [
@@ -2520,7 +2520,7 @@
   ],
   "processors": [
     {
-      "name": "L3-CPU",
+      "name": "L5-CPU",
       "dispatch": 4,
       "retire": 4,
       "ROBsize": 100,
@@ -2570,7 +2570,7 @@
   ],
   "start": {
     "program": "SCALE",
-    "processor": "L3-CPU",
+    "processor": "L5-CPU",
     "N": 1000
   },
   "hidden": [
@@ -2608,8 +2608,8 @@
     }
   },
   "tutorial": {
-    "id": "L0C-simd-tutorial",
-    "name": "L0C-simd",
+    "id": "L5-simd-tutorial",
+    "name": "L5-simd",
     "flowVersion": 2,
     "steps": [
       {
@@ -2672,14 +2672,14 @@
           }
         },
         "title": {
-          "en": "Lesson 3. What if an instruction does several operations?",
-          "es": "Lección 3. ¿Y si una instrucción hace varias operaciones?",
-          "ca": "Lliçó 3. I si una instrucció fa diverses operacions?"
+          "en": "Lesson 5. What if an instruction does several operations?",
+          "es": "Lección 5. ¿Y si una instrucción hace varias operaciones?",
+          "ca": "Lliçó 5. I si una instrucció fa diverses operacions?"
         },
         "description": {
-          "en": "<p>In Lessons 1 and 2 each instruction did one operation, on one piece of data. <b>SIMD</b> instructions do the same operation on several pieces of data at once. In this lesson you predict, with the method of Lesson 2, how much they gain, and you find out when a loop cannot use them.</p><p>Do the <b>four parts</b> in order: at the end of each one you come back here.</p>",
-          "es": "<p>En las lecciones 1 y 2 cada instrucción hacía una operación, sobre un dato. Las instrucciones <b>SIMD</b> hacen la misma operación sobre varios datos a la vez. En esta lección predices, con el método de la Lección 2, cuánto se gana, y descubres cuándo un bucle no las puede usar.</p><p>Haz las <b>cuatro partes</b> en orden: al final de cada una vuelves aquí.</p>",
-          "ca": "<p>A les lliçons 1 i 2 cada instrucció feia una operació, sobre una dada. Les instruccions <b>SIMD</b> fan la mateixa operació sobre diverses dades alhora. En aquesta lliçó predius, amb el mètode de la Lliçó 2, quant es guanya, i descobreixes quan un bucle no les pot fer servir.</p><p>Fes les <b>quatre parts</b> en ordre: al final de cadascuna tornes aquí.</p>"
+          "en": "<p>In Lessons 1 to 4 each instruction computed a single result. <b>SIMD</b> instructions (<i>Single Instruction, Multiple Data</i>) do the same operation on several pieces of data at once; using them in a loop is <b>vectorizing</b> it. In this lesson you predict, with the method of Lesson 3, how much they gain, when a loop cannot be vectorized, and what it costs.</p><p>Do the <b>four parts</b> in order: at the end of each one you come back here.</p>",
+          "es": "<p>En las lecciones 1 a 4 cada instrucción calculaba un solo resultado. Las instrucciones <b>SIMD</b> (<i>Single Instruction, Multiple Data</i>: una instrucción, varios datos) hacen la misma operación sobre varios datos a la vez; usarlas en un bucle es <b>vectorizarlo</b>. En esta lección predices, con el método de la Lección 3, cuánto se gana, cuándo un bucle no se puede vectorizar, y qué cuesta hacerlo.</p><p>Haz las <b>cuatro partes</b> en orden: al final de cada una vuelves aquí.</p>",
+          "ca": "<p>A les lliçons 1 a 4 cada instrucció calculava un sol resultat. Les instruccions <b>SIMD</b> (<i>Single Instruction, Multiple Data</i>: una instrucció, diverses dades) fan la mateixa operació sobre diverses dades alhora; fer-les servir en un bucle és <b>vectoritzar-lo</b>. En aquesta lliçó predius, amb el mètode de la Lliçó 3, quant es guanya, quan un bucle no es pot vectoritzar, i què costa fer-ho.</p><p>Fes les <b>quatre parts</b> en ordre: al final de cadascuna tornes aquí.</p>"
         }
       },
       {
@@ -2705,9 +2705,9 @@
                 "selectProgram:SCALE"
               ],
               "text": {
-                "en": "<p><span class=\"prog\">SCALE</span>, from Lesson 2: <code>Y[i] = a * X[i]</code>. On <span class=\"cpu\">L3-CPU</span>, the same as <span class=\"cpu\">L2-CPU</span>, it takes 2 cycles per operation, limited by P1: a load and a store per iteration.</p>",
-                "es": "<p><span class=\"prog\">SCALE</span>, de la Lección 2: <code>Y[i] = a * X[i]</code>. En <span class=\"cpu\">L3-CPU</span>, igual que <span class=\"cpu\">L2-CPU</span>, tarda 2 ciclos por operación, limitado por P1: una carga (load) y un almacenamiento por iteración.</p>",
-                "ca": "<p><span class=\"prog\">SCALE</span>, de la Lliçó 2: <code>Y[i] = a * X[i]</code>. A <span class=\"cpu\">L3-CPU</span>, igual que <span class=\"cpu\">L2-CPU</span>, triga 2 cicles per operació, limitat per P1: una càrrega (load) i un emmagatzematge per iteració.</p>"
+                "en": "<p><span class=\"prog\">SCALE</span>, from Lesson 4: <code>Y[i] = a * X[i]</code>. On <span class=\"cpu\">L5-CPU</span>, the same as <span class=\"cpu\">L3-CPU</span>, it takes 2 cycles per operation, limited by P1: a load and a store per iteration.</p>",
+                "es": "<p><span class=\"prog\">SCALE</span>, de la Lección 4: <code>Y[i] = a * X[i]</code>. En <span class=\"cpu\">L5-CPU</span>, igual que <span class=\"cpu\">L3-CPU</span>, tarda 2 ciclos por operación, limitado por P1: una carga (load) y un almacenamiento (store) por iteración.</p>",
+                "ca": "<p><span class=\"prog\">SCALE</span>, de la Lliçó 4: <code>Y[i] = a * X[i]</code>. A <span class=\"cpu\">L5-CPU</span>, igual que <span class=\"cpu\">L3-CPU</span>, triga 2 cicles per operació, limitat per P1: una càrrega (load) i un emmagatzematge (store) per iteració.</p>"
               }
             },
             {
@@ -2718,9 +2718,9 @@
                 "selectProgram:SCALE-SIMD"
               ],
               "text": {
-                "en": "<p><span class=\"prog\">SCALE-SIMD</span> is the same loop with <b>SIMD instructions</b>: each one does the same operation on 4 pieces of data.</p>",
-                "es": "<p><span class=\"prog\">SCALE-SIMD</span> es el mismo bucle con <b>instrucciones SIMD</b>: cada una hace la misma operación sobre 4 datos.</p>",
-                "ca": "<p><span class=\"prog\">SCALE-SIMD</span> és el mateix bucle amb <b>instruccions SIMD</b>: cadascuna fa la mateixa operació sobre 4 dades.</p>"
+                "en": "<p><span class=\"prog\">SCALE-SIMD</span> is the same loop with <b>SIMD instructions</b>: each one does the same operation on 4 pieces of data. It is possible because <span class=\"prog\">SCALE</span> follows the <b>Map pattern</b>: each Y[i] depends only on its X[i].</p>",
+                "es": "<p><span class=\"prog\">SCALE-SIMD</span> es el mismo bucle con <b>instrucciones SIMD</b>: cada una hace la misma operación sobre 4 datos. Se puede porque <span class=\"prog\">SCALE</span> sigue el <b>patrón Map</b>: cada Y[i] depende solo de su X[i].</p>",
+                "ca": "<p><span class=\"prog\">SCALE-SIMD</span> és el mateix bucle amb <b>instruccions SIMD</b>: cadascuna fa la mateixa operació sobre 4 dades. Es pot perquè <span class=\"prog\">SCALE</span> segueix el <b>patró Map</b>: cada Y[i] depèn només del seu X[i].</p>"
               }
             },
             {
@@ -2729,8 +2729,8 @@
               ],
               "text": {
                 "en": "<p><code>x[0:3] = X[i:i+3]</code> loads 4 consecutive elements of X into the <b>SIMD register</b> x, of 16 bytes. Each element goes in a <b>lane</b>: x[0], x[1], x[2] and x[3].</p>",
-                "es": "<p><code>x[0:3] = X[i:i+3]</code> carga 4 elementos seguidos de X en el <b>registro SIMD</b> x, de 16 bytes. Cada elemento va en un <b>carril</b>: x[0], x[1], x[2] y x[3].</p>",
-                "ca": "<p><code>x[0:3] = X[i:i+3]</code> carrega 4 elements seguits de X al <b>registre SIMD</b> x, de 16 bytes. Cada element va en un <b>carril</b>: x[0], x[1], x[2] i x[3].</p>"
+                "es": "<p><code>x[0:3] = X[i:i+3]</code> carga (load) 4 elementos seguidos de X en el <b>registro SIMD</b> x, de 16 bytes. Cada elemento va en un <b>carril</b>: x[0], x[1], x[2] y x[3].</p>",
+                "ca": "<p><code>x[0:3] = X[i:i+3]</code> carrega (load) 4 elements seguits de X al <b>registre SIMD</b> x, de 16 bytes. Cada element va en un <b>carril</b>: x[0], x[1], x[2] i x[3].</p>"
               }
             },
             {
@@ -2740,8 +2740,8 @@
               ],
               "text": {
                 "en": "<p>The multiplication and the store also work on the 4 lanes at once. The instruction <code>i = i + 4</code> advances 4 at a time, because each iteration does <b>4 algorithmic operations</b>.</p>",
-                "es": "<p>La multiplicación y el almacenamiento también trabajan con los 4 carriles a la vez. La instrucción <code>i = i + 4</code> avanza de 4 en 4, porque cada iteración hace <b>4 operaciones algorítmicas</b>.</p>",
-                "ca": "<p>La multiplicació i l'emmagatzematge també treballen amb els 4 carrils alhora. La instrucció <code>i = i + 4</code> avança de 4 en 4, perquè cada iteració fa <b>4 operacions algorísmiques</b>.</p>"
+                "es": "<p>La multiplicación y el almacenamiento (store) también trabajan con los 4 carriles a la vez. La instrucción <code>i = i + 4</code> avanza de 4 en 4, porque cada iteración hace <b>4 operaciones algorítmicas</b>.</p>",
+                "ca": "<p>La multiplicació i l'emmagatzematge (store) també treballen amb els 4 carrils alhora. La instrucció <code>i = i + 4</code> avança de 4 en 4, perquè cada iteració fa <b>4 operacions algorísmiques</b>.</p>"
               }
             },
             {
@@ -2751,9 +2751,9 @@
               ],
               "next": true,
               "text": {
-                "en": "<p>The SIMD instructions use the same ports as the scalar instructions (not SIMD): VMEM goes to P1, and VFLOAT to P3.</p>",
-                "es": "<p>Las instrucciones SIMD usan los mismos puertos que las instrucciones escalares (no SIMD): VMEM va a P1, y VFLOAT a P3.</p>",
-                "ca": "<p>Les instruccions SIMD fan servir els mateixos ports que les instruccions escalars (no SIMD): VMEM va a P1, i VFLOAT a P3.</p>"
+                "en": "<p>The SIMD instructions use the same ports as the scalar ones (not SIMD): VMEM goes to P1, like MEM; VFP goes to P3, like FP.</p>",
+                "es": "<p>Las instrucciones SIMD usan los mismos puertos que las escalares (no SIMD): VMEM va a P1, como MEM; VFP va a P3, como FP.</p>",
+                "ca": "<p>Les instruccions SIMD fan servir els mateixos ports que les escalars (no SIMD): VMEM va a P1, com MEM; VFP va a P3, com FP.</p>"
               }
             }
           ],
@@ -2771,7 +2771,7 @@
         "actions": [
           "autorun:off",
           "revertProcessor",
-          "selectProcessor:L3-CPU",
+          "selectProcessor:L5-CPU",
           "sidePanel:show",
           "programView:perf",
           "switchTo:simulationComponent",
@@ -2797,9 +2797,9 @@
           "ca": "<span class=\"prog\">SCALE-SIMD</span>: prediu-ne el temps"
         },
         "questionText": {
-          "en": "<p>Apply the method of Lesson 2 to <span class=\"prog\">SCALE-SIMD</span>. Careful: each iteration does 4 algorithmic operations.</p><p><b>How long will it take?</b></p>",
-          "es": "<p>Aplica el método de la Lección 2 a <span class=\"prog\">SCALE-SIMD</span>. Cuidado: cada iteración hace 4 operaciones algorítmicas.</p><p><b>¿Cuánto tardará?</b></p>",
-          "ca": "<p>Aplica el mètode de la Lliçó 2 a <span class=\"prog\">SCALE-SIMD</span>. Compte: cada iteració fa 4 operacions algorísmiques.</p><p><b>Quant trigarà?</b></p>"
+          "en": "<p>Apply the method of Lesson 3 to <span class=\"prog\">SCALE-SIMD</span>.</p><p><b>How long will it take?</b></p>",
+          "es": "<p>Aplica el método de la Lección 3 a <span class=\"prog\">SCALE-SIMD</span>.</p><p><b>¿Cuánto tardará?</b></p>",
+          "ca": "<p>Aplica el mètode de la Lliçó 3 a <span class=\"prog\">SCALE-SIMD</span>.</p><p><b>Quant trigarà?</b></p>"
         },
         "answerMode": "numbers",
         "answers": [],
@@ -2819,8 +2819,8 @@
             },
             "correct": {
               "en": "Yes: P1, with a vector load and a vector store, 2 ÷ 1.",
-              "es": "Sí: P1, con una carga (load) y un almacenamiento vectoriales, 2 ÷ 1.",
-              "ca": "Sí: P1, amb una càrrega (load) i un emmagatzematge vectorials, 2 ÷ 1."
+              "es": "Sí: P1, con una carga (load) y un almacenamiento (store) vectoriales, 2 ÷ 1.",
+              "ca": "Sí: P1, amb una càrrega (load) i un emmagatzematge (store) vectorials, 2 ÷ 1."
             },
             "wrong": {
               "en": "How many VMEM instructions are there per iteration? P1 starts one per cycle.",
@@ -2871,11 +2871,11 @@
           },
           "show": {
             "text": {
-              "en": "<p>In the table: 2 VMEM rows (P1), 1 VFLOAT row (P3) and 3 rows of control.</p>",
-              "es": "<p>En la tabla: 2 filas VMEM (P1), 1 fila VFLOAT (P3) y 3 filas de control.</p>",
-              "ca": "<p>A la taula: 2 files VMEM (P1), 1 fila VFLOAT (P3) i 3 files de control.</p>"
+              "en": "<p>In the Ports column: 2 rows on P1, 1 on P3 and 3 of control.</p>",
+              "es": "<p>En la columna Puertos: 2 filas en P1, 1 en P3 y 3 de control.</p>",
+              "ca": "<p>A la columna Ports: 2 files a P1, 1 a P3 i 3 de control.</p>"
             },
-            "selector": ".instructions-table"
+            "selector": "#process-panel .ports-col"
           }
         },
         "position": "right",
@@ -2883,7 +2883,7 @@
         "actions": [
           "autorun:off",
           "revertProcessor",
-          "selectProcessor:L3-CPU",
+          "selectProcessor:L5-CPU",
           "sidePanel:show",
           "programView:perf",
           "switchTo:simulationComponent",
@@ -2966,9 +2966,9 @@
                 "#execution-arrays"
               ],
               "text": {
-                "en": "<p>The first elements of the arrays in memory. <b>Y</b> holds the results: Y[0] = a × X[0] = 3 × 0.853063.</p>",
-                "es": "<p>Los primeros elementos de los arrays en memoria. <b>Y</b> guarda los resultados: Y[0] = a × X[0] = 3 × 0,853063.</p>",
-                "ca": "<p>Els primers elements dels arrays a memòria. <b>Y</b> guarda els resultats: Y[0] = a × X[0] = 3 × 0,853063.</p>"
+                "en": "<p>The first elements of the arrays in memory. <b>Y</b> holds the results: Y[0] = 3 × 0.853063 = 2.55919.</p>",
+                "es": "<p>Los primeros elementos de los arrays en memoria. <b>Y</b> guarda los resultados: Y[0] = 3 × 0.853063 = 2.55919.</p>",
+                "ca": "<p>Els primers elements dels arrays a memòria. <b>Y</b> guarda els resultats: Y[0] = 3 × 0.853063 = 2.55919.</p>"
               }
             },
             {
@@ -3005,9 +3005,9 @@
           ]
         },
         "description": {
-          "en": "<p class=\"card-point\"><b>Four times faster</b>: P1 still limits, with 2 cycles per iteration, but each iteration does 4 operations.</p><p class=\"card-point\"><b>The same result</b>: each lane computes a different element of Y.</p>",
-          "es": "<p class=\"card-point\"><b>Cuatro veces más rápido</b>: P1 sigue limitando, con 2 ciclos por iteración, pero cada iteración hace 4 operaciones.</p><p class=\"card-point\"><b>El mismo resultado</b>: cada carril calcula un elemento distinto de Y.</p>",
-          "ca": "<p class=\"card-point\"><b>Quatre vegades més ràpid</b>: P1 continua limitant, amb 2 cicles per iteració, però cada iteració fa 4 operacions.</p><p class=\"card-point\"><b>El mateix resultat</b>: cada carril calcula un element diferent de Y.</p>"
+          "en": "<p class=\"card-point\"><b>The same result</b>: each lane computes a different element of Y.</p>",
+          "es": "<p class=\"card-point\"><b>El mismo resultado</b>: cada carril calcula un elemento distinto de Y.</p>",
+          "ca": "<p class=\"card-point\"><b>El mateix resultat</b>: cada carril calcula un element diferent de Y.</p>"
         },
         "anchor": "#right-panel",
         "position": "inside-top-left",
@@ -3015,7 +3015,7 @@
         "actions": [
           "autorun:off",
           "revertProcessor",
-          "selectProcessor:L3-CPU",
+          "selectProcessor:L5-CPU",
           "sidePanel:show",
           "programView:perf",
           "switchTo:simulationComponent",
@@ -3056,9 +3056,9 @@
             },
             "isCorrect": true,
             "explanation": {
-              "en": "Yes: the same 6 instructions per iteration, and P1 limits in the same way, 2 cycles per iteration. But each iteration does 4 operations, not 1.",
-              "es": "Sí: las mismas 6 instrucciones por iteración, y P1 limita igual, 2 ciclos por iteración. Pero cada iteración hace 4 operaciones, no 1.",
-              "ca": "Sí: les mateixes 6 instruccions per iteració, i P1 limita igual, 2 cicles per iteració. Però cada iteració fa 4 operacions, no 1."
+              "en": "Yes: the same 6 instructions per iteration, and P1 limits in the same way, 2 cycles per iteration. But each iteration does 4 operations, not 1: 1,501 instructions instead of 6,001.",
+              "es": "Sí: las mismas 6 instrucciones por iteración, y P1 limita igual, 2 ciclos por iteración. Pero cada iteración hace 4 operaciones, no 1: 1.501 instrucciones en vez de 6.001.",
+              "ca": "Sí: les mateixes 6 instruccions per iteració, i P1 limita igual, 2 cicles per iteració. Però cada iteració fa 4 operacions, no 1: 1.501 instruccions en lloc de 6.001."
             }
           },
           {
@@ -3121,7 +3121,7 @@
         "actions": [
           "autorun:off",
           "revertProcessor",
-          "selectProcessor:L3-CPU",
+          "selectProcessor:L5-CPU",
           "sidePanel:show",
           "programView:perf",
           "switchTo:simulationComponent",
@@ -3161,9 +3161,9 @@
               "ca": "<p><b>1. Una instrucció SIMD.</b> Què fa una instrucció SIMD, i què és un carril?</p>"
             },
             {
-              "en": "<p><b>2. The time.</b> How is the time of <span class=\"prog\">SCALE-SIMD</span> predicted with the method of Lesson 2?</p>",
-              "es": "<p><b>2. El tiempo.</b> ¿Cómo se predice el tiempo de <span class=\"prog\">SCALE-SIMD</span> con el método de la Lección 2?</p>",
-              "ca": "<p><b>2. El temps.</b> Com es prediu el temps de <span class=\"prog\">SCALE-SIMD</span> amb el mètode de la Lliçó 2?</p>"
+              "en": "<p><b>2. The time.</b> How is the time of <span class=\"prog\">SCALE-SIMD</span> predicted with the method of Lesson 3?</p>",
+              "es": "<p><b>2. El tiempo.</b> ¿Cómo se predice el tiempo de <span class=\"prog\">SCALE-SIMD</span> con el método de la Lección 3?</p>",
+              "ca": "<p><b>2. El temps.</b> Com es prediu el temps de <span class=\"prog\">SCALE-SIMD</span> amb el mètode de la Lliçó 3?</p>"
             },
             {
               "en": "<p><b>3. The result.</b> How do you know that <span class=\"prog\">SCALE-SIMD</span> computes the same as <span class=\"prog\">SCALE</span>?</p>",
@@ -3207,7 +3207,7 @@
         "actions": [
           "autorun:off",
           "revertProcessor",
-          "selectProcessor:L3-CPU",
+          "selectProcessor:L5-CPU",
           "sidePanel:show",
           "programView:perf",
           "switchTo:simulationComponent",
@@ -3281,7 +3281,7 @@
         "actions": [
           "autorun:off",
           "revertProcessor",
-          "selectProcessor:L3-CPU",
+          "selectProcessor:L5-CPU",
           "sidePanel:show",
           "programView:perf",
           "switchTo:simulationComponent",
@@ -3373,7 +3373,7 @@
         "actions": [
           "autorun:off",
           "revertProcessor",
-          "selectProcessor:L3-CPU",
+          "selectProcessor:L5-CPU",
           "sidePanel:show",
           "programView:perf",
           "switchTo:simulationComponent",
@@ -3485,7 +3485,7 @@
         "actions": [
           "autorun:off",
           "revertProcessor",
-          "selectProcessor:L3-CPU",
+          "selectProcessor:L5-CPU",
           "sidePanel:show",
           "programView:perf",
           "switchTo:simulationComponent",
@@ -3587,7 +3587,7 @@
         "actions": [
           "autorun:off",
           "revertProcessor",
-          "selectProcessor:L3-CPU",
+          "selectProcessor:L5-CPU",
           "sidePanel:show",
           "programView:perf",
           "switchTo:simulationComponent",
@@ -3688,7 +3688,7 @@
         "actions": [
           "autorun:off",
           "revertProcessor",
-          "selectProcessor:L3-CPU",
+          "selectProcessor:L5-CPU",
           "sidePanel:show",
           "programView:perf",
           "switchTo:simulationComponent",
@@ -3760,7 +3760,7 @@
         "actions": [
           "autorun:off",
           "revertProcessor",
-          "selectProcessor:L3-CPU",
+          "selectProcessor:L5-CPU",
           "sidePanel:show",
           "programView:perf",
           "switchTo:simulationComponent",
@@ -3832,7 +3832,7 @@
         "actions": [
           "autorun:off",
           "revertProcessor",
-          "selectProcessor:L3-CPU",
+          "selectProcessor:L5-CPU",
           "sidePanel:show",
           "programView:perf",
           "switchTo:simulationComponent",
@@ -3920,7 +3920,7 @@
         "actions": [
           "autorun:off",
           "revertProcessor",
-          "selectProcessor:L3-CPU",
+          "selectProcessor:L5-CPU",
           "sidePanel:show",
           "programView:perf",
           "switchTo:simulationComponent",
@@ -3937,9 +3937,9 @@
           "ca": "<span class=\"prog\">PREFIX</span> amb SIMD?"
         },
         "questionText": {
-          "en": "<p><span class=\"prog\">PREFIX</span>, from Lesson 2: Y[i] = k * (X[0] + … + X[i]). Its s also goes from one iteration to the next.</p><p><b>Can it be vectorized like <span class=\"prog\">Base</span>?</b></p>",
-          "es": "<p><span class=\"prog\">PREFIX</span>, de la Lección 2: Y[i] = k * (X[0] + … + X[i]). Su s también pasa de una iteración a la siguiente.</p><p><b>¿Se puede vectorizar como <span class=\"prog\">Base</span>?</b></p>",
-          "ca": "<p><span class=\"prog\">PREFIX</span>, de la Lliçó 2: Y[i] = k * (X[0] + … + X[i]). La seva s també passa d'una iteració a la següent.</p><p><b>Es pot vectoritzar com <span class=\"prog\">Base</span>?</b></p>"
+          "en": "<p><span class=\"prog\">PREFIX</span>, from Lesson 4: Y[i] = k * (X[0] + … + X[i]). Its s also goes from one iteration to the next.</p><p><b>Can it be vectorized like <span class=\"prog\">Base</span>?</b></p>",
+          "es": "<p><span class=\"prog\">PREFIX</span>, de la Lección 4: Y[i] = k * (X[0] + … + X[i]). Su s también pasa de una iteración a la siguiente.</p><p><b>¿Se puede vectorizar como <span class=\"prog\">Base</span>?</b></p>",
+          "ca": "<p><span class=\"prog\">PREFIX</span>, de la Lliçó 4: Y[i] = k * (X[0] + … + X[i]). La seva s també passa d'una iteració a la següent.</p><p><b>Es pot vectoritzar com <span class=\"prog\">Base</span>?</b></p>"
         },
         "answerMode": "single",
         "answers": [
@@ -3995,7 +3995,7 @@
         "actions": [
           "autorun:off",
           "revertProcessor",
-          "selectProcessor:L3-CPU",
+          "selectProcessor:L5-CPU",
           "sidePanel:show",
           "programView:perf",
           "switchTo:simulationComponent",
@@ -4077,7 +4077,7 @@
         "actions": [
           "autorun:off",
           "revertProcessor",
-          "selectProcessor:L3-CPU",
+          "selectProcessor:L5-CPU",
           "sidePanel:show",
           "programView:perf",
           "switchTo:simulationComponent",
@@ -4185,7 +4185,7 @@
         "actions": [
           "autorun:off",
           "revertProcessor",
-          "selectProcessor:L3-CPU",
+          "selectProcessor:L5-CPU",
           "sidePanel:show",
           "programView:perf",
           "switchTo:simulationComponent",
@@ -4293,7 +4293,7 @@
         "actions": [
           "autorun:off",
           "revertProcessor",
-          "selectProcessor:L3-CPU",
+          "selectProcessor:L5-CPU",
           "sidePanel:show",
           "programView:perf",
           "switchTo:simulationComponent",
@@ -4426,7 +4426,7 @@
         "actions": [
           "autorun:off",
           "revertProcessor",
-          "selectProcessor:L3-CPU",
+          "selectProcessor:L5-CPU",
           "sidePanel:show",
           "programView:perf",
           "switchTo:simulationComponent",
@@ -4524,7 +4524,7 @@
         "actions": [
           "autorun:off",
           "revertProcessor",
-          "selectProcessor:L3-CPU",
+          "selectProcessor:L5-CPU",
           "sidePanel:show",
           "programView:perf",
           "switchTo:simulationComponent",
@@ -4612,7 +4612,7 @@
         "actions": [
           "autorun:off",
           "revertProcessor",
-          "selectProcessor:L3-CPU",
+          "selectProcessor:L5-CPU",
           "sidePanel:show",
           "programView:perf",
           "switchTo:simulationComponent",
@@ -4668,7 +4668,7 @@
         "actions": [
           "autorun:off",
           "revertProcessor",
-          "selectProcessor:L3-CPU",
+          "selectProcessor:L5-CPU",
           "sidePanel:show",
           "programView:perf",
           "switchTo:simulationComponent",
@@ -4798,7 +4798,7 @@
         "actions": [
           "autorun:off",
           "revertProcessor",
-          "selectProcessor:L3-CPU",
+          "selectProcessor:L5-CPU",
           "sidePanel:show",
           "programView:perf",
           "switchTo:simulationComponent",
@@ -4854,7 +4854,7 @@
         "actions": [
           "autorun:off",
           "revertProcessor",
-          "selectProcessor:L3-CPU",
+          "selectProcessor:L5-CPU",
           "sidePanel:show",
           "programView:perf",
           "switchTo:simulationComponent",
@@ -4927,7 +4927,7 @@
         "actions": [
           "autorun:off",
           "revertProcessor",
-          "selectProcessor:L3-CPU",
+          "selectProcessor:L5-CPU",
           "sidePanel:show",
           "programView:perf",
           "switchTo:simulationComponent",
@@ -4964,7 +4964,7 @@
         "actions": [
           "autorun:off",
           "revertProcessor",
-          "selectProcessor:L3-CPU",
+          "selectProcessor:L5-CPU",
           "sidePanel:show",
           "programView:perf",
           "switchTo:simulationComponent",
@@ -4985,9 +4985,9 @@
               "ca": "<b>Una instrucció SIMD fa la mateixa operació sobre diverses dades, una a cada carril</b>: amb les mateixes instruccions i cicles per iteració, cada iteració fa 4 operacions. <span class=\"prog\">SCALE-SIMD</span> i <span class=\"prog\">Base-SIMD</span> van 4 vegades més ràpid."
             },
             {
-              "en": "<b>The method of Lesson 2 still works</b>: the largest limit per iteration (chains and resources), ÷ the operations of one iteration. <span class=\"prog\">V1-SIMD</span>: 2 ÷ 4 = 0.5 cycles per operation.",
-              "es": "<b>El método de la Lección 2 sigue valiendo</b>: el mayor límite por iteración (cadenas y recursos), ÷ las operaciones de una iteración. <span class=\"prog\">V1-SIMD</span>: 2 ÷ 4 = 0,5 ciclos por operación.",
-              "ca": "<b>El mètode de la Lliçó 2 continua valent</b>: el límit més gran per iteració (cadenes i recursos), ÷ les operacions d'una iteració. <span class=\"prog\">V1-SIMD</span>: 2 ÷ 4 = 0,5 cicles per operació."
+              "en": "<b>The method of Lesson 3 still works</b>: the largest limit per iteration (chains and resources), ÷ the operations of one iteration. <span class=\"prog\">V1-SIMD</span>: 2 ÷ 4 = 0.5 cycles per operation.",
+              "es": "<b>El método de la Lección 3 sigue valiendo</b>: el mayor límite por iteración (cadenas y recursos), ÷ las operaciones de una iteración. <span class=\"prog\">V1-SIMD</span>: 2 ÷ 4 = 0,5 ciclos por operación.",
+              "ca": "<b>El mètode de la Lliçó 3 continua valent</b>: el límit més gran per iteració (cadenes i recursos), ÷ les operacions d'una iteració. <span class=\"prog\">V1-SIMD</span>: 2 ÷ 4 = 0,5 cicles per operació."
             },
             {
               "en": "<b>A loop can be vectorized if its iterations are independent (a map pattern), or if it is a reduction</b> (4 partial sums, with another rounding). Not if each iteration needs a value of the one before and every value is kept, as in <span class=\"prog\">PREFIX</span>. Data that are not consecutive cost more instructions.",

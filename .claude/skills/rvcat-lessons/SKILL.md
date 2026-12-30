@@ -145,7 +145,7 @@ Parts 2 and 3 of L4 and the older lessons do not follow all of them yet; part 1 
 6. **Every piece of information has a use.** For each sentence, name the card where the student uses it
    (this one or one of the next few). If there is none, remove it or move it to an optional card. If it
    is the answer of a later question, remove it: the student must find it. Keep the table *what is
-   told, when, and why* in the strategy (example: `docs/lessons/L0A-strategy.md`). Cards copied from an
+   told, when, and why* in the strategy (example: `docs/lessons/L1-L2-strategy.md`). Cards copied from an
    older lesson are the first ones to check.
 
 7. **Little to read before thinking.** Before an action that makes the student think for an open time (a
@@ -292,7 +292,7 @@ A good sequence: model (program, rule) -> question that applies it to a small ca
 | Teaching strategy of the lessons (L0: the model) | `docs/lessons/ID-strategy.md` |
 | Lesson format, every card field, locks, completion code, records | `docs/lessons.md` |
 | Program format and coherence rules (strides, lanes, offsets, texts of instructions) | `docs/program-editor-rules.md` |
-| The published lessons (models of style; L4: programs with labels) | `public/lesson/L0-tour.json`, `L0A-ooo.json` … `L0D-branches.json`, `L1-locality.json` … `L4-branches.json` |
+| The published lessons (models of style; L4: programs with labels) | `public/lesson/L0-tour.json`, `L1-ooo.json` … `L6-branches.json`; the old series `L1-locality.json` … `L4-branches.json`, out of the menu |
 | Actions of the cards | `src/tutorialActions.js` (`TUTORIAL_ACTIONS`) |
 | Live values | `src/tutorialValues.js` |
 | Hideable parts, lesson validation | `src/lessons.js` (`LESSON_PARTS`, `validateLesson`) |

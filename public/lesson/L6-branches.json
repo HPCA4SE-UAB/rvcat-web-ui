@@ -1,14 +1,14 @@
 {
-  "lesson": "L0D-branches",
+  "lesson": "L6-branches",
   "title": {
-    "en": "Lesson 4. What if the path depends on the data?",
-    "es": "Lección 4. ¿Y si el camino depende de los datos?",
-    "ca": "Lliçó 4. I si el camí depèn de les dades?"
+    "en": "Lesson 6. What if the path depends on the data?",
+    "es": "Lección 6. ¿Y si el camino depende de los datos?",
+    "ca": "Lliçó 6. I si el camí depèn de les dades?"
   },
   "description": {
-    "en": "<p>A loop with an if: how the processor guesses the branches, what a wrong guess costs, and how a SIMD mask removes the branch.</p><p>Four short parts, about 50 minutes in all. Do Lessons 1 to 3 first.</p>",
-    "es": "<p>Un bucle con un if: cómo adivina el procesador los saltos, cuánto cuesta equivocarse, y cómo una máscara SIMD quita el salto.</p><p>Cuatro partes cortas, unos 50 minutos en total. Haz antes las lecciones 1 a 3.</p>",
-    "ca": "<p>Un bucle amb un if: com endevina el processador els salts, quant costa equivocar-se, i com una màscara SIMD treu el salt.</p><p>Quatre parts curtes, uns 50 minuts en total. Fes abans les lliçons 1 a 3.</p>"
+    "en": "<p>A loop with an if: how the processor guesses the branches, what a wrong guess costs, and how a SIMD mask removes the branch.</p><p>Four short parts, about 50 minutes in all. Do Lessons 1 to 5 first.</p>",
+    "es": "<p>Un bucle con un if: cómo adivina el procesador los saltos, cuánto cuesta equivocarse, y cómo una máscara SIMD quita el salto.</p><p>Cuatro partes cortas, unos 50 minutos en total. Haz antes las lecciones 1 a 5.</p>",
+    "ca": "<p>Un bucle amb un if: com endevina el processador els salts, quant costa equivocar-se, i com una màscara SIMD treu el salt.</p><p>Quatre parts curtes, uns 50 minuts en total. Fes abans les lliçons 1 a 5.</p>"
   },
   "version": 1,
   "programs": [
@@ -1673,7 +1673,7 @@
   ],
   "processors": [
     {
-      "name": "L4-CPU",
+      "name": "L6-CPU",
       "dispatch": 4,
       "retire": 4,
       "ROBsize": 100,
@@ -1723,7 +1723,7 @@
   ],
   "start": {
     "program": "CondMove-sorted",
-    "processor": "L4-CPU",
+    "processor": "L6-CPU",
     "N": 16
   },
   "hidden": [
@@ -1758,8 +1758,8 @@
     }
   },
   "tutorial": {
-    "id": "L0D-branches-tutorial",
-    "name": "L0D-branches",
+    "id": "L6-branches-tutorial",
+    "name": "L6-branches",
     "flowVersion": 2,
     "steps": [
       {
@@ -1822,14 +1822,14 @@
           }
         },
         "title": {
-          "en": "Lesson 4. What if the path depends on the data?",
-          "es": "Lección 4. ¿Y si el camino depende de los datos?",
-          "ca": "Lliçó 4. I si el camí depèn de les dades?"
+          "en": "Lesson 6. What if the path depends on the data?",
+          "es": "Lección 6. ¿Y si el camino depende de los datos?",
+          "ca": "Lliçó 6. I si el camí depèn de les dades?"
         },
         "description": {
-          "en": "<p>In Lessons 1 to 3 every iteration ran the same instructions. With an <b>if</b>, the path depends on the data, and the processor must guess the path of the execution before it knows the result of the if. In this lesson you find out what a wrong guess costs, and how to avoid it.</p><p>Do the <b>four parts</b> in order: at the end of each one you come back here.</p>",
-          "es": "<p>En las lecciones 1 a 3 cada iteración ejecutaba las mismas instrucciones. Con un <b>if</b>, el camino depende de los datos, y el procesador tiene que adivinar el camino de la ejecución antes de conocer el resultado del if. En esta lección descubres cuánto cuesta equivocarse, y cómo evitarlo.</p><p>Haz las <b>cuatro partes</b> en orden: al final de cada una vuelves aquí.</p>",
-          "ca": "<p>A les lliçons 1 a 3 cada iteració executava les mateixes instruccions. Amb un <b>if</b>, el camí depèn de les dades, i el processador ha d'endevinar el camí de l'execució abans de conèixer el resultat de l'if. En aquesta lliçó descobreixes quant costa equivocar-se, i com evitar-ho.</p><p>Fes les <b>quatre parts</b> en ordre: al final de cadascuna tornes aquí.</p>"
+          "en": "<p>In Lessons 1 to 5 every iteration ran the same instructions. With an <b>if</b>, the path depends on the data, and the processor must guess the path of the execution before it knows the result of the if. In this lesson you find out what a wrong guess costs, and how to avoid it.</p><p>Do the <b>four parts</b> in order: at the end of each one you come back here.</p>",
+          "es": "<p>En las lecciones 1 a 5 cada iteración ejecutaba las mismas instrucciones. Con un <b>if</b>, el camino depende de los datos, y el procesador tiene que adivinar el camino de la ejecución antes de conocer el resultado del if. En esta lección descubres cuánto cuesta equivocarse, y cómo evitarlo.</p><p>Haz las <b>cuatro partes</b> en orden: al final de cada una vuelves aquí.</p>",
+          "ca": "<p>A les lliçons 1 a 5 cada iteració executava les mateixes instruccions. Amb un <b>if</b>, el camí depèn de les dades, i el processador ha d'endevinar el camí de l'execució abans de conèixer el resultat de l'if. En aquesta lliçó descobreixes quant costa equivocar-se, i com evitar-ho.</p><p>Fes les <b>quatre parts</b> en ordre: al final de cadascuna tornes aquí.</p>"
         }
       },
       {
@@ -1914,7 +1914,7 @@
         "actions": [
           "autorun:off",
           "revertProcessor",
-          "selectProcessor:L4-CPU",
+          "selectProcessor:L6-CPU",
           "sidePanel:show",
           "programView:perf",
           "switchTo:simulationComponent",
@@ -1998,7 +1998,7 @@
         "actions": [
           "autorun:off",
           "revertProcessor",
-          "selectProcessor:L4-CPU",
+          "selectProcessor:L6-CPU",
           "sidePanel:show",
           "programView:perf",
           "switchTo:simulationComponent",
@@ -2097,7 +2097,7 @@
         "actions": [
           "autorun:off",
           "revertProcessor",
-          "selectProcessor:L4-CPU",
+          "selectProcessor:L6-CPU",
           "sidePanel:show",
           "programView:perf",
           "switchTo:simulationComponent",
@@ -2185,7 +2185,7 @@
         "actions": [
           "autorun:off",
           "revertProcessor",
-          "selectProcessor:L4-CPU",
+          "selectProcessor:L6-CPU",
           "sidePanel:show",
           "programView:perf",
           "switchTo:simulationComponent",
@@ -2311,7 +2311,7 @@
         "actions": [
           "autorun:off",
           "revertProcessor",
-          "selectProcessor:L4-CPU",
+          "selectProcessor:L6-CPU",
           "sidePanel:show",
           "programView:perf",
           "switchTo:simulationComponent",
@@ -2439,7 +2439,7 @@
         "actions": [
           "autorun:off",
           "revertProcessor",
-          "selectProcessor:L4-CPU",
+          "selectProcessor:L6-CPU",
           "sidePanel:show",
           "programView:perf",
           "switchTo:simulationComponent",
@@ -2548,7 +2548,7 @@
         "actions": [
           "autorun:off",
           "revertProcessor",
-          "selectProcessor:L4-CPU",
+          "selectProcessor:L6-CPU",
           "sidePanel:show",
           "programView:perf",
           "switchTo:simulationComponent",
@@ -2631,7 +2631,7 @@
           "reveal:branchPrediction",
           "autorun:off",
           "revertProcessor",
-          "selectProcessor:L4-CPU",
+          "selectProcessor:L6-CPU",
           "sidePanel:show",
           "programView:perf",
           "switchTo:simulationComponent",
@@ -2718,7 +2718,7 @@
         "actions": [
           "autorun:off",
           "revertProcessor",
-          "selectProcessor:L4-CPU",
+          "selectProcessor:L6-CPU",
           "sidePanel:show",
           "programView:perf",
           "switchTo:simulationComponent",
@@ -2833,7 +2833,7 @@
         "actions": [
           "autorun:off",
           "revertProcessor",
-          "selectProcessor:L4-CPU",
+          "selectProcessor:L6-CPU",
           "sidePanel:show",
           "programView:perf",
           "switchTo:simulationComponent",
@@ -2870,7 +2870,7 @@
         "actions": [
           "autorun:off",
           "revertProcessor",
-          "selectProcessor:L4-CPU",
+          "selectProcessor:L6-CPU",
           "sidePanel:show",
           "programView:perf",
           "switchTo:simulationComponent",
@@ -2953,7 +2953,7 @@
         "actions": [
           "autorun:off",
           "revertProcessor",
-          "selectProcessor:L4-CPU",
+          "selectProcessor:L6-CPU",
           "sidePanel:show",
           "programView:perf",
           "switchTo:simulationComponent",
@@ -2982,16 +2982,16 @@
           "ca": "El temps d'un bucle amb un if"
         },
         "description": {
-          "en": "<p class=\"card-key\">time ≈ minimum + mispredictions per operation × cost of one</p><p class=\"card-point\"><b>The minimum</b>, with the method of Lesson 2: P1, 2 loads and half a store per iteration (the if skips it half of the times), 2.5 cycles.</p><p class=\"card-point\"><b>The cost</b>: about 11 cycles, measured. It depends on how long the branch waits for its data (the resolution), plus the penalty, 5 in <span class=\"cpu\">L4-CPU</span>.</p><p><span class=\"prog\">CondMove-random</span>: 2.5 + 0.489 × 11.4 = 8.1 cycles per operation.<br><span class=\"prog\">CondMove-sorted</span>: 2.5 + 0.003 × 11.4 = 2.54.</p>",
-          "es": "<p class=\"card-key\">tiempo ≈ mínimo + predicciones erróneas por operación × coste de una</p><p class=\"card-point\"><b>El mínimo</b>, con el método de la Lección 2: P1, 2 cargas (load) y medio almacenamiento (store) por iteración (el if lo salta la mitad de las veces), 2,5 ciclos.</p><p class=\"card-point\"><b>El coste</b>: unos 11 ciclos, medidos. Depende de cuánto espera el salto a sus datos (la resolución), más la penalización, 5 en <span class=\"cpu\">L4-CPU</span>.</p><p><span class=\"prog\">CondMove-random</span>: 2,5 + 0,489 × 11,4 = 8,1 ciclos por operación.<br><span class=\"prog\">CondMove-sorted</span>: 2,5 + 0,003 × 11,4 = 2,54.</p>",
-          "ca": "<p class=\"card-key\">temps ≈ mínim + prediccions errònies per operació × cost d'una</p><p class=\"card-point\"><b>El mínim</b>, amb el mètode de la Lliçó 2: P1, 2 càrregues (load) i mig emmagatzematge (store) per iteració (l'if el salta la meitat de les vegades), 2,5 cicles.</p><p class=\"card-point\"><b>El cost</b>: uns 11 cicles, mesurats. Depèn de quant espera el salt les seves dades (la resolució), més la penalització, 5 a <span class=\"cpu\">L4-CPU</span>.</p><p><span class=\"prog\">CondMove-random</span>: 2,5 + 0,489 × 11,4 = 8,1 cicles per operació.<br><span class=\"prog\">CondMove-sorted</span>: 2,5 + 0,003 × 11,4 = 2,54.</p>"
+          "en": "<p class=\"card-key\">time ≈ minimum + mispredictions per operation × cost of one</p><p class=\"card-point\"><b>The minimum</b>, with the method of Lesson 3: P1, 2 loads and half a store per iteration (the if skips it half of the times), 2.5 cycles.</p><p class=\"card-point\"><b>The cost</b>: about 11 cycles, measured. It depends on how long the branch waits for its data (the resolution), plus the penalty, 5 in <span class=\"cpu\">L6-CPU</span>.</p><p><span class=\"prog\">CondMove-random</span>: 2.5 + 0.489 × 11.4 = 8.1 cycles per operation.<br><span class=\"prog\">CondMove-sorted</span>: 2.5 + 0.003 × 11.4 = 2.54.</p>",
+          "es": "<p class=\"card-key\">tiempo ≈ mínimo + predicciones erróneas por operación × coste de una</p><p class=\"card-point\"><b>El mínimo</b>, con el método de la Lección 3: P1, 2 cargas (load) y medio almacenamiento (store) por iteración (el if lo salta la mitad de las veces), 2,5 ciclos.</p><p class=\"card-point\"><b>El coste</b>: unos 11 ciclos, medidos. Depende de cuánto espera el salto a sus datos (la resolución), más la penalización, 5 en <span class=\"cpu\">L6-CPU</span>.</p><p><span class=\"prog\">CondMove-random</span>: 2,5 + 0,489 × 11,4 = 8,1 ciclos por operación.<br><span class=\"prog\">CondMove-sorted</span>: 2,5 + 0,003 × 11,4 = 2,54.</p>",
+          "ca": "<p class=\"card-key\">temps ≈ mínim + prediccions errònies per operació × cost d'una</p><p class=\"card-point\"><b>El mínim</b>, amb el mètode de la Lliçó 3: P1, 2 càrregues (load) i mig emmagatzematge (store) per iteració (l'if el salta la meitat de les vegades), 2,5 cicles.</p><p class=\"card-point\"><b>El cost</b>: uns 11 cicles, mesurats. Depèn de quant espera el salt les seves dades (la resolució), més la penalització, 5 a <span class=\"cpu\">L6-CPU</span>.</p><p><span class=\"prog\">CondMove-random</span>: 2,5 + 0,489 × 11,4 = 8,1 cicles per operació.<br><span class=\"prog\">CondMove-sorted</span>: 2,5 + 0,003 × 11,4 = 2,54.</p>"
         },
         "position": "center",
         "wWidth": 640,
         "actions": [
           "autorun:off",
           "revertProcessor",
-          "selectProcessor:L4-CPU",
+          "selectProcessor:L6-CPU",
           "sidePanel:show",
           "programView:perf",
           "switchTo:simulationComponent",
@@ -3086,7 +3086,7 @@
         "actions": [
           "autorun:off",
           "revertProcessor",
-          "selectProcessor:L4-CPU",
+          "selectProcessor:L6-CPU",
           "sidePanel:show",
           "programView:perf",
           "switchTo:simulationComponent",
@@ -3174,7 +3174,7 @@
         "actions": [
           "autorun:off",
           "revertProcessor",
-          "selectProcessor:L4-CPU",
+          "selectProcessor:L6-CPU",
           "sidePanel:show",
           "programView:perf",
           "switchTo:simulationComponent",
@@ -3234,9 +3234,9 @@
               "ca": "<b>Uns 11 cicles a <span class=\"prog\">CondMove-random</span></b>. Mentre el salt espera les càrregues (load) i la comparació (la resolució), i durant la penalització, 5 cicles, <b>no entra cap instrucció</b>."
             },
             {
-              "en": "<b>The minimum</b>, with the method of Lesson 2, <b>plus the mispredictions per operation × the cost of one</b>: 2.9 + 0.096 × 11.4 = 4.0 for <span class=\"prog\">CondMove-90</span>.",
-              "es": "<b>El mínimo</b>, con el método de la Lección 2, <b>más las predicciones erróneas por operación × el coste de una</b>: 2,9 + 0,096 × 11,4 = 4,0 para <span class=\"prog\">CondMove-90</span>.",
-              "ca": "<b>El mínim</b>, amb el mètode de la Lliçó 2, <b>més les prediccions errònies per operació × el cost d'una</b>: 2,9 + 0,096 × 11,4 = 4,0 per a <span class=\"prog\">CondMove-90</span>."
+              "en": "<b>The minimum</b>, with the method of Lesson 3, <b>plus the mispredictions per operation × the cost of one</b>: 2.9 + 0.096 × 11.4 = 4.0 for <span class=\"prog\">CondMove-90</span>.",
+              "es": "<b>El mínimo</b>, con el método de la Lección 3, <b>más las predicciones erróneas por operación × el coste de una</b>: 2,9 + 0,096 × 11,4 = 4,0 para <span class=\"prog\">CondMove-90</span>.",
+              "ca": "<b>El mínim</b>, amb el mètode de la Lliçó 3, <b>més les prediccions errònies per operació × el cost d'una</b>: 2,9 + 0,096 × 11,4 = 4,0 per a <span class=\"prog\">CondMove-90</span>."
             },
             {
               "en": "<b>Its result changes more times</b>: 489 mispredictions against 96, and each one costs the same.",
@@ -3253,7 +3253,7 @@
         "actions": [
           "autorun:off",
           "revertProcessor",
-          "selectProcessor:L4-CPU",
+          "selectProcessor:L6-CPU",
           "sidePanel:show",
           "programView:perf",
           "switchTo:simulationComponent",
@@ -3295,9 +3295,9 @@
                 "selectProgram:CondMove-SIMD"
               ],
               "text": {
-                "en": "<p><span class=\"prog\">CondMove-SIMD</span>: the same loop, 4 elements at a time, as in Lesson 3. And without the branch of the if.</p>",
-                "es": "<p><span class=\"prog\">CondMove-SIMD</span>: el mismo bucle, de 4 en 4, como en la Lección 3. Y sin el salto del if.</p>",
-                "ca": "<p><span class=\"prog\">CondMove-SIMD</span>: el mateix bucle, de 4 en 4, com a la Lliçó 3. I sense el salt de l'if.</p>"
+                "en": "<p><span class=\"prog\">CondMove-SIMD</span>: the same loop, 4 elements at a time, as in Lesson 5. And without the branch of the if.</p>",
+                "es": "<p><span class=\"prog\">CondMove-SIMD</span>: el mismo bucle, de 4 en 4, como en la Lección 5. Y sin el salto del if.</p>",
+                "ca": "<p><span class=\"prog\">CondMove-SIMD</span>: el mateix bucle, de 4 en 4, com a la Lliçó 5. I sense el salt de l'if.</p>"
               }
             },
             {
@@ -3346,7 +3346,7 @@
         "actions": [
           "autorun:off",
           "revertProcessor",
-          "selectProcessor:L4-CPU",
+          "selectProcessor:L6-CPU",
           "sidePanel:show",
           "programView:perf",
           "switchTo:simulationComponent",
@@ -3375,9 +3375,9 @@
           "ca": "<span class=\"prog\">CondMove-SIMD</span>: prediu-ne el temps"
         },
         "questionText": {
-          "en": "<p>Apply the method of Lesson 3. <b>How many cycles per operation will <span class=\"prog\">CondMove-SIMD</span> take?</b></p>",
-          "es": "<p>Aplica el método de la Lección 3. <b>¿Cuántos ciclos por operación tardará <span class=\"prog\">CondMove-SIMD</span>?</b></p>",
-          "ca": "<p>Aplica el mètode de la Lliçó 3. <b>Quants cicles per operació trigarà <span class=\"prog\">CondMove-SIMD</span>?</b></p>"
+          "en": "<p>Apply the method of Lesson 5. <b>How many cycles per operation will <span class=\"prog\">CondMove-SIMD</span> take?</b></p>",
+          "es": "<p>Aplica el método de la Lección 5. <b>¿Cuántos ciclos por operación tardará <span class=\"prog\">CondMove-SIMD</span>?</b></p>",
+          "ca": "<p>Aplica el mètode de la Lliçó 5. <b>Quants cicles per operació trigarà <span class=\"prog\">CondMove-SIMD</span>?</b></p>"
         },
         "answerMode": "numbers",
         "answers": [],
@@ -3420,7 +3420,7 @@
         "actions": [
           "autorun:off",
           "revertProcessor",
-          "selectProcessor:L4-CPU",
+          "selectProcessor:L6-CPU",
           "sidePanel:show",
           "programView:perf",
           "switchTo:simulationComponent",
@@ -3532,7 +3532,7 @@
         "actions": [
           "autorun:off",
           "revertProcessor",
-          "selectProcessor:L4-CPU",
+          "selectProcessor:L6-CPU",
           "sidePanel:show",
           "programView:perf",
           "switchTo:simulationComponent",
@@ -3604,15 +3604,15 @@
           ]
         },
         "description": {
-          "en": "<p class=\"card-key\">Now you can remove the branch of an if with a mask.</p><p class=\"card-point\"><b>The mask</b> chooses the lanes: the path does not depend on the data.</p><p class=\"card-point\"><b>The time</b>: the method of Lesson 3, whatever the order of the data.</p>",
-          "es": "<p class=\"card-key\">Ahora sabes quitar el salto de un if con una máscara.</p><p class=\"card-point\"><b>La máscara</b> elige los carriles: el camino no depende de los datos.</p><p class=\"card-point\"><b>El tiempo</b>: el método de la Lección 3, sea cual sea el orden de los datos.</p>",
-          "ca": "<p class=\"card-key\">Ara saps treure el salt d'un if amb una màscara.</p><p class=\"card-point\"><b>La màscara</b> tria els carrils: el camí no depèn de les dades.</p><p class=\"card-point\"><b>El temps</b>: el mètode de la Lliçó 3, sigui quin sigui l'ordre de les dades.</p>"
+          "en": "<p class=\"card-key\">Now you can remove the branch of an if with a mask.</p><p class=\"card-point\"><b>The mask</b> chooses the lanes: the path does not depend on the data.</p><p class=\"card-point\"><b>The time</b>: the method of Lesson 5, whatever the order of the data.</p>",
+          "es": "<p class=\"card-key\">Ahora sabes quitar el salto de un if con una máscara.</p><p class=\"card-point\"><b>La máscara</b> elige los carriles: el camino no depende de los datos.</p><p class=\"card-point\"><b>El tiempo</b>: el método de la Lección 5, sea cual sea el orden de los datos.</p>",
+          "ca": "<p class=\"card-key\">Ara saps treure el salt d'un if amb una màscara.</p><p class=\"card-point\"><b>La màscara</b> tria els carrils: el camí no depèn de les dades.</p><p class=\"card-point\"><b>El temps</b>: el mètode de la Lliçó 5, sigui quin sigui l'ordre de les dades.</p>"
         },
         "actions": [
           "reveal:compareVersions",
           "autorun:off",
           "revertProcessor",
-          "selectProcessor:L4-CPU",
+          "selectProcessor:L6-CPU",
           "sidePanel:show",
           "programView:perf",
           "switchTo:simulationComponent",
@@ -3687,7 +3687,7 @@
         "actions": [
           "autorun:off",
           "revertProcessor",
-          "selectProcessor:L4-CPU",
+          "selectProcessor:L6-CPU",
           "sidePanel:show",
           "programView:perf",
           "switchTo:simulationComponent",
@@ -3818,7 +3818,7 @@
         "actions": [
           "autorun:off",
           "revertProcessor",
-          "selectProcessor:L4-CPU",
+          "selectProcessor:L6-CPU",
           "sidePanel:show",
           "programView:perf",
           "switchTo:simulationComponent",
@@ -3858,7 +3858,7 @@
           "reveal:compareVersions",
           "autorun:off",
           "revertProcessor",
-          "selectProcessor:L4-CPU",
+          "selectProcessor:L6-CPU",
           "sidePanel:show",
           "programView:perf",
           "switchTo:simulationComponent",

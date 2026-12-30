@@ -1,5 +1,7 @@
 # L0A "Who waits for whom?": teaching strategy
 
+> Since 2026-12-30 this lesson (L0A-ooo) is split in two: Lesson 1 (L1-ooo, parts 1-3) and Lesson 2 (L2-critical, parts 4-5). See split-strategy.md. Below, "Lesson 1" means both, and "Lesson 2" the present Lessons 3 and 4.
+
 The method and the meaning of the four questions: `.claude/skills/rvcat-lessons/strategy.md`.
 Describes version 1 of `public/lesson/L0A-ooo.json`. L0A and L0B will replace L0-intro (`L0-strategy.md`).
 
