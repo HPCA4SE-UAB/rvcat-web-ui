@@ -1,7 +1,7 @@
 # L0-intro: teaching strategy
 
 The method and the meaning of the four questions: `.claude/skills/rvcat-lessons/strategy.md`.
-Describes version 22 of `public/lesson/L0-intro.json`. The gaps are proposals, not done yet.
+Described version 22 of `public/lesson/L0-intro.json`, removed on 2026-12-28: it became Lessons 1 and 2 (`L0A-ooo`, `L0B-bounds`). Kept as history; the lesson is in the git history.
 
 **Prerequisites**: to read a short loop in C; what a memory, a register and a clock cycle are. Nothing
 about out-of-order execution. L0-tour (3 minutes) is optional: whoever did it has seen that V1 takes

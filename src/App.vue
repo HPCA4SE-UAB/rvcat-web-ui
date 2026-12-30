@@ -14,9 +14,10 @@ provide('worker', useWorker())
 
 <style>
   /* Names in the texts of lessons: a program (<span class="prog">Base</span>) and a processor (<span class="cpu">L1-CPU</span>),
-     each with its own font and a quiet colour: different from the text, without catching the eye */
-  .prog { font-family: ui-monospace, Consolas, 'Courier New', monospace; font-size: 0.95em; color: #2f5d50; }
-  .cpu  { font-family: Georgia, 'Times New Roman', serif; font-variant-numeric: lining-nums; color: #5b4a6e; }
+     each with its own font and a quiet colour: different from the text, without catching the eye; never broken
+     at its hyphen (CondMove-random) */
+  .prog { font-family: ui-monospace, Consolas, 'Courier New', monospace; font-size: 0.95em; color: #2f5d50; white-space: nowrap; }
+  .cpu  { font-family: Georgia, 'Times New Roman', serif; font-variant-numeric: lining-nums; color: #5b4a6e; white-space: nowrap; }
   button .prog, button .cpu { color: inherit; }   /* (on a coloured button: its colour) */
   /* a table in a card of a lesson (or in a stop of its animation) goes centred */
   .tutorial-tooltip table, .guide-box table { margin-left: auto; margin-right: auto; }

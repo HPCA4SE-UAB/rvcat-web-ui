@@ -2739,20 +2739,21 @@
                 "tr[data-instr=\"4\"]"
               ],
               "text": {
-                "en": "<p>The multiplication and the store also work on the 4 lanes at once. And <code>i = i + 4</code>: each iteration does <b>4 algorithmic operations</b>.</p>",
-                "es": "<p>La multiplicación y el almacenamiento también trabajan con los 4 carriles a la vez. Y <code>i = i + 4</code>: cada iteración hace <b>4 operaciones algorítmicas</b>.</p>",
-                "ca": "<p>La multiplicació i l'emmagatzematge també treballen amb els 4 carrils alhora. I <code>i = i + 4</code>: cada iteració fa <b>4 operacions algorísmiques</b>.</p>"
+                "en": "<p>The multiplication and the store also work on the 4 lanes at once. The instruction <code>i = i + 4</code> advances 4 at a time, because each iteration does <b>4 algorithmic operations</b>.</p>",
+                "es": "<p>La multiplicación y el almacenamiento también trabajan con los 4 carriles a la vez. La instrucción <code>i = i + 4</code> avanza de 4 en 4, porque cada iteración hace <b>4 operaciones algorítmicas</b>.</p>",
+                "ca": "<p>La multiplicació i l'emmagatzematge també treballen amb els 4 carrils alhora. La instrucció <code>i = i + 4</code> avança de 4 en 4, perquè cada iteració fa <b>4 operacions algorísmiques</b>.</p>"
               }
             },
             {
               "targets": [
-                ".pd-port"
+                ".pd-port",
+                "#process-panel .ports-col"
               ],
               "next": true,
               "text": {
-                "en": "<p>The SIMD instructions use the same ports: VMEM goes to P1, and VFLOAT to P3.</p>",
-                "es": "<p>Las instrucciones SIMD usan los mismos puertos: VMEM va a P1, y VFLOAT a P3.</p>",
-                "ca": "<p>Les instruccions SIMD fan servir els mateixos ports: VMEM va a P1, i VFLOAT a P3.</p>"
+                "en": "<p>The SIMD instructions use the same ports as the scalar instructions (not SIMD): VMEM goes to P1, and VFLOAT to P3.</p>",
+                "es": "<p>Las instrucciones SIMD usan los mismos puertos que las instrucciones escalares (no SIMD): VMEM va a P1, y VFLOAT a P3.</p>",
+                "ca": "<p>Les instruccions SIMD fan servir els mateixos ports que les instruccions escalars (no SIMD): VMEM va a P1, i VFLOAT a P3.</p>"
               }
             }
           ],
@@ -2761,9 +2762,9 @@
           ]
         },
         "description": {
-          "en": "<p><span class=\"prog\">SCALE-SIMD</span>: the same 6 instructions per iteration as <span class=\"prog\">SCALE</span>, and each iteration does 4 operations.</p>",
-          "es": "<p><span class=\"prog\">SCALE-SIMD</span>: las mismas 6 instrucciones por iteración que <span class=\"prog\">SCALE</span>, y cada iteración hace 4 operaciones.</p>",
-          "ca": "<p><span class=\"prog\">SCALE-SIMD</span>: les mateixes 6 instruccions per iteració que <span class=\"prog\">SCALE</span>, i cada iteració fa 4 operacions.</p>"
+          "en": "<p><span class=\"prog\">SCALE-SIMD</span>: the same 6 instructions per iteration as <span class=\"prog\">SCALE</span>, and each iteration does 4 operations.</p><p><span class=\"prog\">SCALE</span> follows the <b>map pattern</b>: each element of Y is computed only from its element of X, independently of the others.</p>",
+          "es": "<p><span class=\"prog\">SCALE-SIMD</span>: las mismas 6 instrucciones por iteración que <span class=\"prog\">SCALE</span>, y cada iteración hace 4 operaciones.</p><p><span class=\"prog\">SCALE</span> sigue el <b>patrón Map</b>: cada elemento de Y se calcula solo con su elemento de X, con independencia de los demás.</p>",
+          "ca": "<p><span class=\"prog\">SCALE-SIMD</span>: les mateixes 6 instruccions per iteració que <span class=\"prog\">SCALE</span>, i cada iteració fa 4 operacions.</p><p><span class=\"prog\">SCALE</span> segueix el <b>patró Map</b>: cada element de Y es calcula només amb el seu element de X, amb independència dels altres.</p>"
         },
         "position": "right",
         "wWidth": 520,
@@ -3182,9 +3183,9 @@
               "ca": "<b>El mateix mètode, dividint per les operacions d'una iteració</b>: P1 limita amb 2 cicles per iteració, i cada iteració fa 4 operacions: 0,5 cicles per operació, 4 vegades menys que <span class=\"prog\">SCALE</span>."
             },
             {
-              "en": "<b>The functional execution compares the results of the two versions</b>: the 1,000 elements of Y are equal. Each lane computes a different element of Y, independent of the others.",
-              "es": "<b>La ejecución funcional compara los resultados de las dos versiones</b>: los 1.000 elementos de Y son iguales. Cada carril calcula un elemento distinto de Y, independiente de los otros.",
-              "ca": "<b>L'execució funcional compara els resultats de les dues versions</b>: els 1.000 elements de Y són iguals. Cada carril calcula un element diferent de Y, independent dels altres."
+              "en": "<b>The functional execution compares the results of the two versions</b>: the 1,000 elements of Y are equal. Each lane computes a different element of Y, independent of the others: a map pattern.",
+              "es": "<b>La ejecución funcional compara los resultados de las dos versiones</b>: los 1.000 elementos de Y son iguales. Cada carril calcula un elemento distinto de Y, independiente de los otros: un patrón Map.",
+              "ca": "<b>L'execució funcional compara els resultats de les dues versions</b>: els 1.000 elements de Y són iguals. Cada carril calcula un element diferent de Y, independent dels altres: un patró Map."
             }
           ]
         },
@@ -3236,9 +3237,9 @@
             },
             "isCorrect": true,
             "explanation": {
-              "en": "Yes: each lane adds one element of every 4. Only the final sum matters, and the additions can be done in another order: it is a reduction.",
-              "es": "Sí: cada carril suma un elemento de cada 4. Solo importa el sum final, y las sumas se pueden hacer en otro orden: es una reducción.",
-              "ca": "Sí: cada carril suma un element de cada 4. Només importa el sum final, i les sumes es poden fer en un altre ordre: és una reducció."
+              "en": "Yes: each lane adds one element of every 4. Only the final sum matters, and the additions can be done in another order: it is a reduction, not a map pattern like <span class=\"prog\">SCALE</span>.",
+              "es": "Sí: cada carril suma un elemento de cada 4. Solo importa el sum final, y las sumas se pueden hacer en otro orden: es una reducción, no un patrón Map como <span class=\"prog\">SCALE</span>.",
+              "ca": "Sí: cada carril suma un element de cada 4. Només importa el sum final, i les sumes es poden fer en un altre ordre: és una reducció, no un patró Map com <span class=\"prog\">SCALE</span>."
             }
           },
           {
@@ -3492,6 +3493,109 @@
           "processorPanel:fold",
           "hide:execution,compareVersions",
           "clearStoredResults"
+        ],
+        "lock": [
+          "program",
+          "N",
+          "Rep"
+        ],
+        "next": [
+          "base-check",
+          "shuffle"
+        ],
+        "nextLabels": [
+          {
+            "en": "Continue",
+            "es": "Continuar",
+            "ca": "Continua"
+          },
+          {
+            "en": "In depth: the shuffle instruction",
+            "es": "En profundidad: la instrucción shuffle",
+            "ca": "En profunditat: la instrucció shuffle"
+          }
+        ]
+      },
+      {
+        "id": "shuffle",
+        "type": "step",
+        "title": {
+          "en": "In depth: the shuffle instruction",
+          "es": "En profundidad: la instrucción shuffle",
+          "ca": "En profunditat: la instrucció shuffle"
+        },
+        "guide": {
+          "again": {
+            "en": "See the animation again",
+            "es": "Ver otra vez la animación",
+            "ca": "Tornar a veure l'animació"
+          },
+          "stops": [
+            {
+              "targets": [
+                "tr[data-instr=\"9\"]"
+              ],
+              "text": {
+                "en": "<p><code>h[0:3] = shuffle(vs[0:3], [2, 3, 0, 1])</code>: the <b>pattern</b> says, for each lane of the result, from which lane of the source it comes. h[0] = vs[2], h[1] = vs[3], h[2] = vs[0] and h[3] = vs[1].</p>",
+                "es": "<p><code>h[0:3] = shuffle(vs[0:3], [2, 3, 0, 1])</code>: el <b>patrón</b> dice, para cada carril del resultado, de qué carril de la fuente viene. h[0] = vs[2], h[1] = vs[3], h[2] = vs[0] y h[3] = vs[1].</p>",
+                "ca": "<p><code>h[0:3] = shuffle(vs[0:3], [2, 3, 0, 1])</code>: el <b>patró</b> diu, per a cada carril del resultat, de quin carril de la font ve. h[0] = vs[2], h[1] = vs[3], h[2] = vs[0] i h[3] = vs[1].</p>"
+              }
+            },
+            {
+              "targets": [
+                "tr[data-instr=\"10\"]"
+              ],
+              "text": {
+                "en": "<p><code>l[0:3] = vs[0:3] + h[0:3]</code> adds each lane with the one in front: l[0] = vs[0] + vs[2] and l[1] = vs[1] + vs[3]. The lanes 2 and 3 repeat the same sums, and are not used.</p>",
+                "es": "<p><code>l[0:3] = vs[0:3] + h[0:3]</code> suma cada carril con el de enfrente: l[0] = vs[0] + vs[2] y l[1] = vs[1] + vs[3]. Los carriles 2 y 3 repiten las mismas sumas, y no se usan.</p>",
+                "ca": "<p><code>l[0:3] = vs[0:3] + h[0:3]</code> suma cada carril amb el del davant: l[0] = vs[0] + vs[2] i l[1] = vs[1] + vs[3]. Els carrils 2 i 3 repeteixen les mateixes sumes, i no es fan servir.</p>"
+              }
+            },
+            {
+              "targets": [
+                "tr[data-instr=\"11\"], tr[data-instr=\"12\"]"
+              ],
+              "text": {
+                "en": "<p><code>shuffle(l[0:3], [1, 0, 3, 2])</code> swaps the lanes two by two: h[0] = l[1]. And <code>sum = l[0] + h[0]</code> = (vs[0] + vs[2]) + (vs[1] + vs[3]): the 4 partial sums.</p>",
+                "es": "<p><code>shuffle(l[0:3], [1, 0, 3, 2])</code> intercambia los carriles de dos en dos: h[0] = l[1]. Y <code>sum = l[0] + h[0]</code> = (vs[0] + vs[2]) + (vs[1] + vs[3]): las 4 sumas parciales.</p>",
+                "ca": "<p><code>shuffle(l[0:3], [1, 0, 3, 2])</code> intercanvia els carrils de dos en dos: h[0] = l[1]. I <code>sum = l[0] + h[0]</code> = (vs[0] + vs[2]) + (vs[1] + vs[3]): les 4 sumes parcials.</p>"
+              }
+            },
+            {
+              "targets": [
+                "tr[data-instr=\"9\"]"
+              ],
+              "next": true,
+              "text": {
+                "en": "<p>Point at a shuffle in the table: its help shows, lane by lane, where each lane of the result comes from.</p>",
+                "es": "<p>Señala un shuffle en la tabla: su ayuda muestra, carril a carril, de dónde viene cada carril del resultado.</p>",
+                "ca": "<p>Assenyala un shuffle a la taula: la seva ajuda mostra, carril a carril, d'on ve cada carril del resultat.</p>"
+              }
+            }
+          ],
+          "end": [
+            "selectProgram:Base-SIMD"
+          ]
+        },
+        "description": {
+          "en": "<p>A shuffle moves lanes: its pattern gives, for each lane of the result, the lane of the source.</p><p class=\"card-point\">With two sources, <code>shuffle(x[0:3], y[0:3], [0, 2, 4, 6])</code>, the lanes 0 to 3 are those of x, and 4 to 7 those of y: the result is x[0], x[2], y[0] and y[2].</p><p class=\"card-note\">A shuffle is a VFLOAT instruction, and goes to P3 like the additions. The real ISAs have several of them (shufps, vpermps in x86; zip, uzp, tbl in ARM).</p>",
+          "es": "<p>Un shuffle mueve carriles: su patrón da, para cada carril del resultado, el carril de la fuente.</p><p class=\"card-point\">Con dos fuentes, <code>shuffle(x[0:3], y[0:3], [0, 2, 4, 6])</code>, los carriles 0 a 3 son los de x, y del 4 al 7 los de y: el resultado es x[0], x[2], y[0] e y[2].</p><p class=\"card-note\">Un shuffle es una instrucción VFLOAT, y va a P3 como las sumas. Las ISA reales tienen varios (shufps, vpermps en x86; zip, uzp, tbl en ARM).</p>",
+          "ca": "<p>Un shuffle mou carrils: el seu patró dona, per a cada carril del resultat, el carril de la font.</p><p class=\"card-point\">Amb dues fonts, <code>shuffle(x[0:3], y[0:3], [0, 2, 4, 6])</code>, els carrils 0 a 3 són els de x, i del 4 al 7 els de y: el resultat és x[0], x[2], y[0] i y[2].</p><p class=\"card-note\">Un shuffle és una instrucció VFLOAT, i va a P3 com les sumes. Les ISA reals en tenen diversos (shufps, vpermps a x86; zip, uzp, tbl a ARM).</p>"
+        },
+        "position": "right",
+        "wWidth": 560,
+        "actions": [
+          "autorun:off",
+          "revertProcessor",
+          "selectProcessor:L3-CPU",
+          "sidePanel:show",
+          "programView:perf",
+          "switchTo:simulationComponent",
+          "selectProgram:Base-SIMD",
+          "processorPanel:fold",
+          "hide:execution,compareVersions",
+          "clearStoredResults",
+          "sidePanel:fit"
         ],
         "lock": [
           "program",
@@ -4886,9 +4990,9 @@
               "ca": "<b>El mètode de la Lliçó 2 continua valent</b>: el límit més gran per iteració (cadenes i recursos), ÷ les operacions d'una iteració. <span class=\"prog\">V1-SIMD</span>: 2 ÷ 4 = 0,5 cicles per operació."
             },
             {
-              "en": "<b>A loop can be vectorized if its iterations are independent, or if it is a reduction</b> (4 partial sums, with another rounding). Not if each iteration needs a value of the one before and every value is kept, as in <span class=\"prog\">PREFIX</span>. Data that are not consecutive cost more instructions.",
-              "es": "<b>Un bucle se puede vectorizar si sus iteraciones son independientes, o si es una reducción</b> (4 sumas parciales, con otro redondeo). No si cada iteración necesita un valor de la anterior y se guardan todos, como en <span class=\"prog\">PREFIX</span>. Los datos que no están seguidos cuestan más instrucciones.",
-              "ca": "<b>Un bucle es pot vectoritzar si les seves iteracions són independents, o si és una reducció</b> (4 sumes parcials, amb un altre arrodoniment). No si cada iteració necessita un valor de l'anterior i es guarden tots, com a <span class=\"prog\">PREFIX</span>. Les dades que no són seguides costen més instruccions."
+              "en": "<b>A loop can be vectorized if its iterations are independent (a map pattern), or if it is a reduction</b> (4 partial sums, with another rounding). Not if each iteration needs a value of the one before and every value is kept, as in <span class=\"prog\">PREFIX</span>. Data that are not consecutive cost more instructions.",
+              "es": "<b>Un bucle se puede vectorizar si sus iteraciones son independientes (un patrón Map), o si es una reducción</b> (4 sumas parciales, con otro redondeo). No si cada iteración necesita un valor de la anterior y se guardan todos, como en <span class=\"prog\">PREFIX</span>. Los datos que no están seguidos cuestan más instrucciones.",
+              "ca": "<b>Un bucle es pot vectoritzar si les seves iteracions són independents (un patró Map), o si és una reducció</b> (4 sumes parcials, amb un altre arrodoniment). No si cada iteració necessita un valor de l'anterior i es guarden tots, com a <span class=\"prog\">PREFIX</span>. Les dades que no són seguides costen més instruccions."
             }
           ]
         }

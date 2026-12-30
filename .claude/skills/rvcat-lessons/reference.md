@@ -18,7 +18,7 @@ Tables for [SKILL.md](SKILL.md). The source of truth is the code: `src/lessons.j
 | `hidden` | Parts hidden at the start (§4). |
 | `locks` | §2. |
 | `completion` | Optional: `{ secret, idLabel, idPattern }`: a code per student ID when every task is done. |
-| `intro` | `true`: offered when RVCAT starts for the first time (only L0-intro). |
+| `intro` | `true`: offered when RVCAT starts for the first time (only L0-tour). |
 
 ## 2. Locks
 

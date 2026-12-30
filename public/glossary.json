@@ -1105,6 +1105,34 @@
         "ca": "<p>Substituir la crida a una funció pel seu cos. Elimina el cost de la crida i permet optimitzar aquest codi juntament amb el de qui la crida.</p>"
       }
     },
+    "map": {
+      "term": {
+        "en": "MAP (computational pattern)",
+        "es": "Map, MAP (patrón de cálculo)",
+        "ca": "Map, MAP (patró de càlcul)"
+      },
+      "forms": {
+        "en": [
+          "map pattern",
+          "MAP"
+        ],
+        "es": [
+          "patrón Map",
+          "patrones Map",
+          "MAP"
+        ],
+        "ca": [
+          "patró Map",
+          "patrons Map",
+          "MAP"
+        ]
+      },
+      "def": {
+        "en": "<p>A pattern that applies the same operation to each element, independently of the others: Y[i] = a × X[i]. Its iterations do not depend on one another, so they can be done in any order, or at the same time: it is the ideal case for SIMD, with one element in each lane. A reduction, instead, combines all the elements into one value.</p>",
+        "es": "<p>Patrón que aplica la misma operación a cada elemento, con independencia de los demás: Y[i] = a × X[i]. Sus iteraciones no dependen unas de otras, así que se pueden hacer en cualquier orden, o a la vez: es el caso ideal para SIMD, con un elemento en cada carril. Una reducción, en cambio, combina todos los elementos en un solo valor.</p>",
+        "ca": "<p>Patró que aplica la mateixa operació a cada element, amb independència dels altres: Y[i] = a × X[i]. Les seves iteracions no depenen les unes de les altres, així que es poden fer en qualsevol ordre, o alhora: és el cas ideal per a SIMD, amb un element a cada carril. Una reducció, en canvi, combina tots els elements en un sol valor.</p>"
+      }
+    },
     "reduce": {
       "term": {
         "en": "REDUCE (computational pattern)",
@@ -1121,11 +1149,13 @@
         "es": [
           "patrón de reducción",
           "reducciones",
+          "reducción",
           "REDUCE"
         ],
         "ca": [
           "patró de reducció",
           "reduccions",
+          "reducció",
           "REDUCE"
         ]
       },
