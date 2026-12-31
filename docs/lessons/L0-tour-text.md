@@ -242,7 +242,7 @@ You can analyse the dependences in a graph like the one shown.
 
 V1 twice as fast, V2 not: you will understand it in **Lessons 1 and 2**.
 
-Rows or columns, and many other questions: in lessons that will come later.
+The matrix by rows or by columns, how to make the binary search faster, and many other questions: in lessons that will come later.
 
 Click **Finish**, and start Lesson 1 in the menu **📘 Lessons**.
 
@@ -490,7 +490,7 @@ Puedes analizar las dependencias en un grafo como el que se muestra.
 
 V1 el doble de rápido, V2 no: lo entenderás en las **lecciones 1 y 2**.
 
-Filas o columnas, y muchas otras preguntas: en lecciones que llegarán más adelante.
+La matriz por filas o por columnas, cómo hacer más rápida la búsqueda binaria, y muchas otras preguntas: en lecciones que llegarán más adelante.
 
 Pulsa **Terminar** y empieza la Lección 1 en el menú **📘 Lecciones**.
 
@@ -738,7 +738,7 @@ Pots analitzar les dependències en un graf com el que es mostra.
 
 V1 el doble de ràpid, V2 no: ho entendràs a les **lliçons 1 i 2**.
 
-Files o columnes, i moltes altres preguntes: en lliçons que arribaran més endavant.
+La matriu per files o per columnes, com fer més ràpida la cerca binària, i moltes altres preguntes: en lliçons que arribaran més endavant.
 
 Fes clic a **Acaba** i comença la Lliçó 1 al menú **📘 Lliçons**.
 
