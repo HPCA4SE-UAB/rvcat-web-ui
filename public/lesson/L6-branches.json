@@ -2589,27 +2589,17 @@
           },
           "questions": [
             {
-              "en": "<p><b>1. The trace.</b> Where does the trace of the branch of an if come from?</p>",
-              "es": "<p><b>1. La traza.</b> ¿De dónde sale la traza del salto de un if?</p>",
-              "ca": "<p><b>1. La traça.</b> D'on surt la traça del salt d'un if?</p>"
+              "en": "<p><b>1. The prediction.</b> Why does the processor predict a branch, and how does the counter do it?</p>",
+              "es": "<p><b>1. La predicción.</b> ¿Por qué predice el procesador un salto, y cómo lo hace el contador?</p>",
+              "ca": "<p><b>1. La predicció.</b> Per què prediu el processador un salt, i com ho fa el comptador?</p>"
             },
             {
-              "en": "<p><b>2. The prediction.</b> Why does the processor predict a branch, and how does the counter do it?</p>",
-              "es": "<p><b>2. La predicción.</b> ¿Por qué predice el procesador un salto, y cómo lo hace el contador?</p>",
-              "ca": "<p><b>2. La predicció.</b> Per què prediu el processador un salt, i com ho fa el comptador?</p>"
-            },
-            {
-              "en": "<p><b>3. The order.</b> Why does the counter fail more with the data in random order?</p>",
-              "es": "<p><b>3. El orden.</b> ¿Por qué falla más el contador con los datos desordenados?</p>",
-              "ca": "<p><b>3. L'ordre.</b> Per què falla més el comptador amb les dades desordenades?</p>"
+              "en": "<p><b>2. The order.</b> Why does the counter fail more with the data in random order?</p>",
+              "es": "<p><b>2. El orden.</b> ¿Por qué falla más el contador con los datos desordenados?</p>",
+              "ca": "<p><b>2. L'ordre.</b> Per què falla més el comptador amb les dades desordenades?</p>"
             }
           ],
           "ideas": [
-            {
-              "en": "<b>From the data</b>: each element gives a result, T or N, and the trace keeps them in the order of the executions.",
-              "es": "<b>De los datos</b>: cada elemento da un resultado, T o N, y la traza los guarda en el orden de las ejecuciones.",
-              "ca": "<b>De les dades</b>: cada element dona un resultat, T o N, i la traça els guarda en l'ordre de les execucions."
-            },
             {
               "en": "<b>So as not to wait</b> for the loads and the comparison: it goes on by the predicted path. The counter predicts T with 2 or 3, and moves toward each result, between 0 and 3.",
               "es": "<b>Para no esperar</b> a las cargas (load) y la comparación: sigue por el camino predicho. El contador predice T con 2 o 3, y se mueve hacia cada resultado, entre 0 y 3.",
@@ -2861,9 +2851,9 @@
           "ca": "Una predicció errònia al timeline"
         },
         "description": {
-          "en": "<p>The first two iterations of <span class=\"prog\">CondMove-random</span>. In the second iteration, instruction 4 is mispredicted: it is the 2nd execution of the trace.</p><p class=\"card-point\"><b>Resolution</b>, first red cells: the branch waits for the loads and the comparison, and executes in cycle 10.</p><p class=\"card-point\"><b>Penalty</b>, the red cells below: 5 cycles more, until the right instructions enter, in cycle 16.</p><p class=\"card-key\">Between cycle 3 and cycle 16 no instruction enters: that is the loss.</p>",
-          "es": "<p>Las dos primeras iteraciones de <span class=\"prog\">CondMove-random</span>. En la segunda iteración, la instrucción 4 se predice mal: es la 2.ª ejecución de la traza.</p><p class=\"card-point\"><b>Resolución</b>, las primeras celdas rojas: el salto espera a las cargas (load) y a la comparación, y se ejecuta en el ciclo 10.</p><p class=\"card-point\"><b>Penalización</b>, las celdas rojas de debajo: 5 ciclos más, hasta que entran las instrucciones buenas, en el ciclo 16.</p><p class=\"card-key\">Entre el ciclo 3 y el 16 no entra ninguna instrucción: esa es la pérdida.</p>",
-          "ca": "<p>Les dues primeres iteracions de <span class=\"prog\">CondMove-random</span>. A la segona iteració, la instrucció 4 es prediu malament: és la 2a execució de la traça.</p><p class=\"card-point\"><b>Resolució</b>, les primeres cel·les vermelles: el salt espera les càrregues (load) i la comparació, i s'executa al cicle 10.</p><p class=\"card-point\"><b>Penalització</b>, les cel·les vermelles de sota: 5 cicles més, fins que entren les instruccions bones, al cicle 16.</p><p class=\"card-key\">Entre el cicle 3 i el 16 no entra cap instrucció: aquesta és la pèrdua.</p>"
+          "en": "<p class=\"card-key\">Between cycle 3 and cycle 16 no instruction enters: that is the loss.</p>",
+          "es": "<p class=\"card-key\">Entre el ciclo 3 y el 16 no entra ninguna instrucción: esa es la pérdida.</p>",
+          "ca": "<p class=\"card-key\">Entre el cicle 3 i el 16 no entra cap instrucció: aquesta és la pèrdua.</p>"
         },
         "position": "right",
         "wWidth": 480,
@@ -2898,7 +2888,61 @@
         ],
         "next": [
           "q-cost"
-        ]
+        ],
+        "guide": {
+          "again": {
+            "en": "See the animation again",
+            "es": "Ver otra vez la animación",
+            "ca": "Tornar a veure l'animació"
+          },
+          "stops": [
+            {
+              "targets": [
+                {
+                  "timeline": {
+                    "cells": [
+                      12,
+                      4,
+                      10
+                    ]
+                  }
+                }
+              ],
+              "text": {
+                "en": "<p>The first two iterations of <span class=\"prog\">CondMove-random</span>. In the second iteration, instruction 4 is mispredicted: it is the 2nd execution of the trace.</p><p><b>Resolution</b>: the branch waits for the loads and the comparison, and executes in cycle 10. Only then is the misprediction known.</p>",
+                "es": "<p>Las dos primeras iteraciones de <span class=\"prog\">CondMove-random</span>. En la segunda iteración, la instrucción 4 se predice mal: es la 2.ª ejecución de la traza.</p><p><b>Resolución</b>: el salto espera a las cargas (load) y a la comparación, y se ejecuta en el ciclo 10. Solo entonces se sabe que la predicción era errónea.</p>",
+                "ca": "<p>Les dues primeres iteracions de <span class=\"prog\">CondMove-random</span>. A la segona iteració, la instrucció 4 es prediu malament: és la 2a execució de la traça.</p><p><b>Resolució</b>: el salt espera les càrregues (load) i la comparació, i s'executa al cicle 10. Només llavors se sap que la predicció era errònia.</p>"
+              }
+            },
+            {
+              "targets": [
+                {
+                  "timeline": {
+                    "cells": [
+                      12,
+                      10,
+                      10
+                    ]
+                  }
+                },
+                {
+                  "timeline": {
+                    "cells": [
+                      13,
+                      16,
+                      16
+                    ]
+                  }
+                }
+              ],
+              "text": {
+                "en": "<p><b>Penalty</b>: 5 cycles more, until the right instructions enter, in cycle 16.</p>",
+                "es": "<p><b>Penalización</b>: 5 ciclos más, hasta que entran las instrucciones buenas, en el ciclo 16.</p>",
+                "ca": "<p><b>Penalització</b>: 5 cicles més, fins que entren les instruccions bones, al cicle 16.</p>"
+              }
+            }
+          ]
+        }
       },
       {
         "id": "q-cost",
@@ -2930,9 +2974,9 @@
               "ca": "cicles"
             },
             "correct": {
-              "en": "Yes: (8,076 − 2,540) ÷ (489 − 3) = 11.4 cycles. In the timeline, 13 cycles without instructions entering, minus the 2.5 that the iteration would take anyway.",
-              "es": "Sí: (8.076 − 2.540) ÷ (489 − 3) = 11,4 ciclos. En el timeline, 13 ciclos sin entrar instrucciones, menos los 2,5 que la iteración tardaría de todos modos.",
-              "ca": "Sí: (8.076 − 2.540) ÷ (489 − 3) = 11,4 cicles. Al timeline, 13 cicles sense entrar instruccions, menys els 2,5 que la iteració trigaria igualment."
+              "en": "Yes: (8,076 − 2,540) ÷ (489 − 3) = 11.4 cycles: the resolution and the penalty that you have seen in the timeline.",
+              "es": "Sí: (8.076 − 2.540) ÷ (489 − 3) = 11,4 ciclos: la resolución y la penalización que has visto en el timeline.",
+              "ca": "Sí: (8.076 − 2.540) ÷ (489 − 3) = 11,4 cicles: la resolució i la penalització que has vist al timeline."
             },
             "wrong": {
               "en": "The cycles that <span class=\"prog\">CondMove-random</span> takes more come from its mispredictions more.",
@@ -3217,14 +3261,9 @@
               "ca": "<p><b>1. El cost.</b> Quant costa una predicció errònia, i d'on surten aquests cicles?</p>"
             },
             {
-              "en": "<p><b>2. The time.</b> How do you estimate the time of a loop with an if?</p>",
-              "es": "<p><b>2. El tiempo.</b> ¿Cómo estimas el tiempo de un bucle con un if?</p>",
-              "ca": "<p><b>2. El temps.</b> Com estimes el temps d'un bucle amb un if?</p>"
-            },
-            {
-              "en": "<p><b>3. The data.</b> Why does <span class=\"prog\">CondMove-random</span> take longer than <span class=\"prog\">CondMove-90</span>, if they do the same work?</p>",
-              "es": "<p><b>3. Los datos.</b> ¿Por qué tarda más <span class=\"prog\">CondMove-random</span> que <span class=\"prog\">CondMove-90</span>, si hacen el mismo trabajo?</p>",
-              "ca": "<p><b>3. Les dades.</b> Per què triga més <span class=\"prog\">CondMove-random</span> que <span class=\"prog\">CondMove-90</span>, si fan la mateixa feina?</p>"
+              "en": "<p><b>2. The data.</b> Why does <span class=\"prog\">CondMove-random</span> take longer than <span class=\"prog\">CondMove-90</span>, if they do the same work?</p>",
+              "es": "<p><b>2. Los datos.</b> ¿Por qué tarda más <span class=\"prog\">CondMove-random</span> que <span class=\"prog\">CondMove-90</span>, si hacen el mismo trabajo?</p>",
+              "ca": "<p><b>2. Les dades.</b> Per què triga més <span class=\"prog\">CondMove-random</span> que <span class=\"prog\">CondMove-90</span>, si fan la mateixa feina?</p>"
             }
           ],
           "ideas": [
@@ -3232,11 +3271,6 @@
               "en": "<b>About 11 cycles in <span class=\"prog\">CondMove-random</span></b>. While the branch waits for the loads and the comparison (the resolution), and during the penalty, 5 cycles, <b>no instruction enters</b>.",
               "es": "<b>Unos 11 ciclos en <span class=\"prog\">CondMove-random</span></b>. Mientras el salto espera a las cargas (load) y a la comparación (la resolución), y durante la penalización, 5 ciclos, <b>no entra ninguna instrucción</b>.",
               "ca": "<b>Uns 11 cicles a <span class=\"prog\">CondMove-random</span></b>. Mentre el salt espera les càrregues (load) i la comparació (la resolució), i durant la penalització, 5 cicles, <b>no entra cap instrucció</b>."
-            },
-            {
-              "en": "<b>The minimum</b>, with the method of Lesson 3, <b>plus the mispredictions per operation × the cost of one</b>: 2.9 + 0.096 × 11.4 = 4.0 for <span class=\"prog\">CondMove-90</span>.",
-              "es": "<b>El mínimo</b>, con el método de la Lección 3, <b>más las predicciones erróneas por operación × el coste de una</b>: 2,9 + 0,096 × 11,4 = 4,0 para <span class=\"prog\">CondMove-90</span>.",
-              "ca": "<b>El mínim</b>, amb el mètode de la Lliçó 3, <b>més les prediccions errònies per operació × el cost d'una</b>: 2,9 + 0,096 × 11,4 = 4,0 per a <span class=\"prog\">CondMove-90</span>."
             },
             {
               "en": "<b>Its result changes more times</b>: 489 mispredictions against 96, and each one costs the same.",
@@ -3575,14 +3609,9 @@
               "ca": "<p><b>1. La màscara.</b> Com fa <span class=\"prog\">CondMove-SIMD</span> l'if sense un salt?</p>"
             },
             {
-              "en": "<p><b>2. The time.</b> Why does <span class=\"prog\">CondMove-SIMD</span> take 0.76 cycles per operation, with the data in any order?</p>",
-              "es": "<p><b>2. El tiempo.</b> ¿Por qué tarda <span class=\"prog\">CondMove-SIMD</span> 0,76 ciclos por operación, con los datos en cualquier orden?</p>",
-              "ca": "<p><b>2. El temps.</b> Per què triga <span class=\"prog\">CondMove-SIMD</span> 0,76 cicles per operació, amb les dades en qualsevol ordre?</p>"
-            },
-            {
-              "en": "<p><b>3. The price.</b> What does <span class=\"prog\">CondMove-SIMD</span> do that the scalar program did not do?</p>",
-              "es": "<p><b>3. El precio.</b> ¿Qué hace <span class=\"prog\">CondMove-SIMD</span> que el programa escalar no hacía?</p>",
-              "ca": "<p><b>3. El preu.</b> Què fa <span class=\"prog\">CondMove-SIMD</span> que el programa escalar no feia?</p>"
+              "en": "<p><b>2. The price.</b> What does <span class=\"prog\">CondMove-SIMD</span> do that the scalar program did not do?</p>",
+              "es": "<p><b>2. El precio.</b> ¿Qué hace <span class=\"prog\">CondMove-SIMD</span> que el programa escalar no hacía?</p>",
+              "ca": "<p><b>2. El preu.</b> Què fa <span class=\"prog\">CondMove-SIMD</span> que el programa escalar no feia?</p>"
             }
           ],
           "ideas": [
@@ -3590,11 +3619,6 @@
               "en": "<b>A comparison gives a mask</b>, true or false in each lane, and <b>the masked store</b> writes only the lanes with the mask true. Both run in every iteration.",
               "es": "<b>Una comparación da una máscara</b>, cierta o falsa en cada carril, y <b>el almacenamiento con máscara</b> (masked store) escribe solo los carriles con la máscara cierta. Los dos se ejecutan en todas las iteraciones.",
               "ca": "<b>Una comparació dona una màscara</b>, certa o falsa a cada carril, i <b>l'emmagatzematge amb màscara</b> (masked store) escriu només els carrils amb la màscara certa. Tots dos s'executen a totes les iteracions."
-            },
-            {
-              "en": "<b>P1 limits</b>, with 3 VMEM instructions per iteration, and each one does 4 operations: 3 ÷ 4 = 0.75. <b>No branch depends on the data</b>, so there are no mispredictions to pay.",
-              "es": "<b>Limita P1</b>, con 3 instrucciones VMEM por iteración, y cada una hace 4 operaciones: 3 ÷ 4 = 0,75. <b>Ningún salto depende de los datos</b>, así que no hay predicciones erróneas que pagar.",
-              "ca": "<b>Limita P1</b>, amb 3 instruccions VMEM per iteració, i cadascuna fa 4 operacions: 3 ÷ 4 = 0,75. <b>Cap salt no depèn de les dades</b>, així que no hi ha prediccions errònies per pagar."
             },
             {
               "en": "<b>It always runs the store</b>, also when no lane is copied: that is why it is not 4 times faster than <span class=\"prog\">CondMove-sorted</span>, but 3.",
@@ -3641,9 +3665,9 @@
           "ca": "Un if amb else"
         },
         "questionText": {
-          "en": "<p><span class=\"prog\">IF-else</span> adds each element of A to lo or to hi; A is in random order. Minimum: 2.5 cycles per operation; its branches are mispredicted 473 times in 1,000 operations; each one costs about 10 cycles (the branch waits for only one load).</p><p><span class=\"prog\">IF-simd</span>: 8 lanes, no branch of the if.</p><p><b>How many cycles per operation will each one take?</b></p>",
-          "es": "<p><span class=\"prog\">IF-else</span> suma cada elemento de A a lo o a hi; A está desordenado. Mínimo: 2,5 ciclos por operación; sus saltos se predicen mal 473 veces en 1.000 operaciones; cada una cuesta unos 10 ciclos (el salto espera a una sola carga (load)).</p><p><span class=\"prog\">IF-simd</span>: 8 carriles, sin salto del if.</p><p><b>¿Cuántos ciclos por operación tardará cada uno?</b></p>",
-          "ca": "<p><span class=\"prog\">IF-else</span> suma cada element de A a lo o a hi; A està desordenat. Mínim: 2,5 cicles per operació; els seus salts es prediuen malament 473 vegades en 1.000 operacions; cadascuna costa uns 10 cicles (el salt espera una sola càrrega (load)).</p><p><span class=\"prog\">IF-simd</span>: 8 carrils, sense salt de l'if.</p><p><b>Quants cicles per operació trigarà cadascun?</b></p>"
+          "en": "<p><span class=\"prog\">IF-else</span> adds each element of A to lo or to hi; A is in random order.</p><p style=\"padding-left:1.2em\">minimum: 2.5 cycles per operation;<br>473 mispredictions in 1,000 operations;<br>about 10 cycles each (the branch waits for only one load).</p><p><span class=\"prog\">IF-simd</span>: 8 lanes, no branch of the if.</p><p><b>How many cycles per operation will each one take?</b></p>",
+          "es": "<p><span class=\"prog\">IF-else</span> suma cada elemento de A a lo o a hi; A está desordenado.</p><p style=\"padding-left:1.2em\">mínimo: 2,5 ciclos por operación;<br>473 predicciones erróneas en 1.000 operaciones;<br>unos 10 ciclos cada una (el salto espera a una sola carga (load)).</p><p><span class=\"prog\">IF-simd</span>: 8 carriles, sin salto del if.</p><p><b>¿Cuántos ciclos por operación tardará cada uno?</b></p>",
+          "ca": "<p><span class=\"prog\">IF-else</span> suma cada element de A a lo o a hi; A està desordenat.</p><p style=\"padding-left:1.2em\">mínim: 2,5 cicles per operació;<br>473 prediccions errònies en 1.000 operacions;<br>uns 10 cicles cadascuna (el salt espera una sola càrrega (load)).</p><p><span class=\"prog\">IF-simd</span>: 8 carrils, sense salt de l'if.</p><p><b>Quants cicles per operació trigarà cadascun?</b></p>"
         },
         "answerMode": "numbers",
         "answers": [],
@@ -3850,9 +3874,9 @@
           "ca": "El que ja saps fer"
         },
         "description": {
-          "en": "<p class=\"card-point\"><b>Write the trace of a branch</b> from the data, and count its mispredictions with a counter from 0 to 3 (of 2 bits).</p><p class=\"card-point\"><b>Estimate the time</b>: the minimum + mispredictions per operation × the cost of one.</p><p class=\"card-point\"><b>Remove the branch of an if</b> with a mask, and predict its time.</p><p>For <span class=\"prog\">IF-else</span> and <span class=\"prog\">IF-simd</span> you said {{answerCheck.q-ifelse.0}} and {{answerCheck.q-ifelse.1}}; the simulator, 7.23 and 0.65.</p><p>Real processors use the history of the branches to predict them, but no predictor guesses random data.</p>",
-          "es": "<p class=\"card-point\"><b>Escribir la traza de un salto</b> a partir de los datos, y contar sus predicciones erróneas con un contador de 0 a 3 (de 2 bits).</p><p class=\"card-point\"><b>Estimar el tiempo</b>: el mínimo + predicciones erróneas por operación × el coste de una.</p><p class=\"card-point\"><b>Quitar el salto de un if</b> con una máscara, y predecir su tiempo.</p><p>Para <span class=\"prog\">IF-else</span> e <span class=\"prog\">IF-simd</span> dijiste {{answerCheck.q-ifelse.0}} y {{answerCheck.q-ifelse.1}}; el simulador, 7,23 y 0,65.</p><p>Los procesadores reales usan la historia de los saltos para predecirlos, pero ningún predictor adivina datos aleatorios.</p>",
-          "ca": "<p class=\"card-point\"><b>Escriure la traça d'un salt</b> a partir de les dades, i comptar-ne les prediccions errònies amb un comptador de 0 a 3 (de 2 bits).</p><p class=\"card-point\"><b>Estimar el temps</b>: el mínim + prediccions errònies per operació × el cost d'una.</p><p class=\"card-point\"><b>Treure el salt d'un if</b> amb una màscara, i predir-ne el temps.</p><p>Per a <span class=\"prog\">IF-else</span> i <span class=\"prog\">IF-simd</span> vas dir {{answerCheck.q-ifelse.0}} i {{answerCheck.q-ifelse.1}}; el simulador, 7,23 i 0,65.</p><p>Els processadors reals fan servir la història dels salts per predir-los, però cap predictor no endevina dades aleatòries.</p>"
+          "en": "<p class=\"card-point\"><b>Write the trace of a branch</b> from the data, and count its mispredictions with a counter from 0 to 3 (of 2 bits).</p><p class=\"card-point\"><b>Estimate the time</b>: the minimum + mispredictions per operation × the cost of one.</p><p class=\"card-point\"><b>Remove the branch of an if</b> with a mask, and predict its time.</p><p>Real processors use the history of the branches to predict them, but no predictor guesses random data.</p>",
+          "es": "<p class=\"card-point\"><b>Escribir la traza de un salto</b> a partir de los datos, y contar sus predicciones erróneas con un contador de 0 a 3 (de 2 bits).</p><p class=\"card-point\"><b>Estimar el tiempo</b>: el mínimo + predicciones erróneas por operación × el coste de una.</p><p class=\"card-point\"><b>Quitar el salto de un if</b> con una máscara, y predecir su tiempo.</p><p>Los procesadores reales usan la historia de los saltos para predecirlos, pero ningún predictor adivina datos aleatorios.</p>",
+          "ca": "<p class=\"card-point\"><b>Escriure la traça d'un salt</b> a partir de les dades, i comptar-ne les prediccions errònies amb un comptador de 0 a 3 (de 2 bits).</p><p class=\"card-point\"><b>Estimar el temps</b>: el mínim + prediccions errònies per operació × el cost d'una.</p><p class=\"card-point\"><b>Treure el salt d'un if</b> amb una màscara, i predir-ne el temps.</p><p>Els processadors reals fan servir la història dels salts per predir-los, però cap predictor no endevina dades aleatòries.</p>"
         },
         "actions": [
           "reveal:compareVersions",
@@ -3866,31 +3890,7 @@
           "setN:1000",
           "hide:compareVersions"
         ],
-        "next": [],
-        "selfCheck": {
-          "prompt": {
-            "en": "<p>Before you read the conclusions of the lesson, <b>write your own</b>: the <b>3 most important ideas</b> that you think you have learned in the whole lesson, one sentence for each one.</p>",
-            "es": "<p>Antes de leer las conclusiones de la lección, <b>escribe las tuyas</b>: las <b>3 ideas más importantes</b> que crees haber aprendido en toda la lección, una frase para cada una.</p>",
-            "ca": "<p>Abans de llegir les conclusions de la lliçó, <b>escriu les teves</b>: les <b>3 idees més importants</b> que creus haver après en tota la lliçó, una frase per a cadascuna.</p>"
-          },
-          "ideas": [
-            {
-              "en": "<b>The processor predicts each branch so as not to wait</b>, and a counter from 0 to 3 (of 2 bits) fails when the result changes: often with data in random order, almost never with data in order.",
-              "es": "<b>El procesador predice cada salto para no esperar</b>, y un contador de 0 a 3 (de 2 bits) falla cuando el resultado cambia: a menudo con los datos desordenados, casi nunca con los datos en orden.",
-              "ca": "<b>El processador prediu cada salt per no esperar</b>, i un comptador de 0 a 3 (de 2 bits) falla quan el resultat canvia: sovint amb les dades desordenades, gairebé mai amb les dades en ordre."
-            },
-            {
-              "en": "<b>Each misprediction costs the resolution plus the penalty</b>, about 11 cycles in <span class=\"prog\">CondMove-random</span>: the same instructions take 2.54 or 8.08 cycles per operation.",
-              "es": "<b>Cada predicción errónea cuesta la resolución más la penalización</b>, unos 11 ciclos en <span class=\"prog\">CondMove-random</span>: las mismas instrucciones tardan 2,54 u 8,08 ciclos por operación.",
-              "ca": "<b>Cada predicció errònia costa la resolució més la penalització</b>, uns 11 cicles a <span class=\"prog\">CondMove-random</span>: les mateixes instruccions triguen 2,54 o 8,08 cicles per operació."
-            },
-            {
-              "en": "<b>A mask removes the branch of an if</b>: SIMD comparisons and masked stores, without mispredictions. <span class=\"prog\">CondMove-SIMD</span>: 0.76 cycles per operation, with the data in any order.",
-              "es": "<b>Una máscara quita el salto de un if</b>: comparaciones SIMD y almacenamientos con máscara (masked store), sin predicciones erróneas. <span class=\"prog\">CondMove-SIMD</span>: 0,76 ciclos por operación, con los datos en cualquier orden.",
-              "ca": "<b>Una màscara treu el salt d'un if</b>: comparacions SIMD i emmagatzematges amb màscara (masked store), sense prediccions errònies. <span class=\"prog\">CondMove-SIMD</span>: 0,76 cicles per operació, amb les dades en qualsevol ordre."
-            }
-          ]
-        }
+        "next": []
       }
     ]
   }

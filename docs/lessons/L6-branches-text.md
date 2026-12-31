@@ -223,19 +223,15 @@ And the branch of the loop, only at the end. What matters is **how often the res
 
 Before you read the conclusions of this part, **answer briefly**, in your own words, these questions:
 
-**1. The trace.** Where does the trace of the branch of an if come from?
+**1. The prediction.** Why does the processor predict a branch, and how does the counter do it?
 
-**2. The prediction.** Why does the processor predict a branch, and how does the counter do it?
-
-**3. The order.** Why does the counter fail more with the data in random order?
+**2. The order.** Why does the counter fail more with the data in random order?
 
 **Conclusions:**
 
-1. **From the data**: each element gives a result, T or N, and the trace keeps them in the order of the executions.
+1. **So as not to wait** for the loads and the comparison: it goes on by the predicted path. The counter predicts T with 2 or 3, and moves toward each result, between 0 and 3.
 
-2. **So as not to wait** for the loads and the comparison: it goes on by the predicted path. The counter predicts T with 2 or 3, and moves toward each result, between 0 and 3.
-
-3. **The result changes often**, and at each change the counter still predicts the result before: 8 of 16, against 2 when the data are in order.
+2. **The result changes often**, and at each change the counter still predicts the result before: 8 of 16, against 2 when the data are in order.
 
 ---
 
@@ -290,13 +286,17 @@ New in the results: the **mispredicted branches**. 488 of instruction 4, and 1 w
 
 *id: `timeline` · step*
 
+> Between cycle 3 and cycle 16 no instruction enters: that is the loss.
+
+**C12.1** (Box 1/2)
+
 The first two iterations of CondMove-random. In the second iteration, instruction 4 is mispredicted: it is the 2nd execution of the trace.
 
-**Resolution**, first red cells: the branch waits for the loads and the comparison, and executes in cycle 10.
+**Resolution**: the branch waits for the loads and the comparison, and executes in cycle 10. Only then is the misprediction known.
 
-**Penalty**, the red cells below: 5 cycles more, until the right instructions enter, in cycle 16.
+**C12.2** (Box 2/2)
 
-> Between cycle 3 and cycle 16 no instruction enters: that is the loss.
+**Penalty**: 5 cycles more, until the right instructions enter, in cycle 16.
 
 ---
 
@@ -309,7 +309,7 @@ CondMove-sorted: 2,540 cycles, 3 mispredictions. CondMove-random: 8,076 cycles, 
 **How many cycles does each misprediction cost?**
 
 **1. Cost** — Right answer: 11.4 cycles (tolerance 0.4)
-- *If right:* Yes: (8,076 − 2,540) ÷ (489 − 3) = 11.4 cycles. In the timeline, 13 cycles without instructions entering, minus the 2.5 that the iteration would take anyway.
+- *If right:* Yes: (8,076 − 2,540) ÷ (489 − 3) = 11.4 cycles: the resolution and the penalty that you have seen in the timeline.
 - *If wrong:* The cycles that CondMove-random takes more come from its mispredictions more.
 
 **Hint:** Divide the difference of cycles by the difference of mispredictions.
@@ -385,17 +385,13 @@ Before you read the conclusions of this part, **answer briefly**, in your own wo
 
 **1. The cost.** What does a misprediction cost, and where do those cycles come from?
 
-**2. The time.** How do you estimate the time of a loop with an if?
-
-**3. The data.** Why does CondMove-random take longer than CondMove-90, if they do the same work?
+**2. The data.** Why does CondMove-random take longer than CondMove-90, if they do the same work?
 
 **Conclusions:**
 
 1. **About 11 cycles in CondMove-random**. While the branch waits for the loads and the comparison (the resolution), and during the penalty, 5 cycles, **no instruction enters**.
 
-2. **The minimum**, with the method of Lesson 3, **plus the mispredictions per operation × the cost of one**: 2.9 + 0.096 × 11.4 = 4.0 for CondMove-90.
-
-3. **Its result changes more times**: 489 mispredictions against 96, and each one costs the same.
+2. **Its result changes more times**: 489 mispredictions against 96, and each one costs the same.
 
 ---
 
@@ -484,17 +480,13 @@ Before you read the conclusions of this part, **answer briefly**, in your own wo
 
 **1. The mask.** How does CondMove-SIMD do the if without a branch?
 
-**2. The time.** Why does CondMove-SIMD take 0.76 cycles per operation, with the data in any order?
-
-**3. The price.** What does CondMove-SIMD do that the scalar program did not do?
+**2. The price.** What does CondMove-SIMD do that the scalar program did not do?
 
 **Conclusions:**
 
 1. **A comparison gives a mask**, true or false in each lane, and **the masked store** writes only the lanes with the mask true. Both run in every iteration.
 
-2. **P1 limits**, with 3 VMEM instructions per iteration, and each one does 4 operations: 3 ÷ 4 = 0.75. **No branch depends on the data**, so there are no mispredictions to pay.
-
-3. **It always runs the store**, also when no lane is copied: that is why it is not 4 times faster than CondMove-sorted, but 3.
+2. **It always runs the store**, also when no lane is copied: that is why it is not 4 times faster than CondMove-sorted, but 3.
 
 ---
 
@@ -502,7 +494,11 @@ Before you read the conclusions of this part, **answer briefly**, in your own wo
 
 *id: `q-ifelse` · question · numbers*
 
-IF-else adds each element of A to lo or to hi; A is in random order. Minimum: 2.5 cycles per operation; its branches are mispredicted 473 times in 1,000 operations; each one costs about 10 cycles (the branch waits for only one load).
+IF-else adds each element of A to lo or to hi; A is in random order.
+
+minimum: 2.5 cycles per operation;  
+473 mispredictions in 1,000 operations;  
+about 10 cycles each (the branch waits for only one load).
 
 IF-simd: 8 lanes, no branch of the if.
 
@@ -566,19 +562,7 @@ Does it compute the same? We compare its results with those of IF-else.
 
 **Remove the branch of an if** with a mask, and predict its time.
 
-For IF-else and IF-simd you said `{{answerCheck.q-ifelse.0}}` and `{{answerCheck.q-ifelse.1}}`; the simulator, 7.23 and 0.65.
-
 Real processors use the history of the branches to predict them, but no predictor guesses random data.
-
-Before you read the conclusions of the lesson, **write your own**: the **3 most important ideas** that you think you have learned in the whole lesson, one sentence for each one.
-
-**Conclusions:**
-
-1. **The processor predicts each branch so as not to wait**, and a counter from 0 to 3 (of 2 bits) fails when the result changes: often with data in random order, almost never with data in order.
-
-2. **Each misprediction costs the resolution plus the penalty**, about 11 cycles in CondMove-random: the same instructions take 2.54 or 8.08 cycles per operation.
-
-3. **A mask removes the branch of an if**: SIMD comparisons and masked stores, without mispredictions. CondMove-SIMD: 0.76 cycles per operation, with the data in any order.
 
 # Castellano: Lección 6. ¿Y si el camino depende de los datos?
 
@@ -805,19 +789,15 @@ Y el salto del bucle, solo al final. Lo que importa es **cuántas veces cambia e
 
 Antes de leer las conclusiones de esta parte, **responde brevemente**, con tus palabras, a estas preguntas:
 
-**1. La traza.** ¿De dónde sale la traza del salto de un if?
+**1. La predicción.** ¿Por qué predice el procesador un salto, y cómo lo hace el contador?
 
-**2. La predicción.** ¿Por qué predice el procesador un salto, y cómo lo hace el contador?
-
-**3. El orden.** ¿Por qué falla más el contador con los datos desordenados?
+**2. El orden.** ¿Por qué falla más el contador con los datos desordenados?
 
 **Conclusiones:**
 
-1. **De los datos**: cada elemento da un resultado, T o N, y la traza los guarda en el orden de las ejecuciones.
+1. **Para no esperar** a las cargas (load) y la comparación: sigue por el camino predicho. El contador predice T con 2 o 3, y se mueve hacia cada resultado, entre 0 y 3.
 
-2. **Para no esperar** a las cargas (load) y la comparación: sigue por el camino predicho. El contador predice T con 2 o 3, y se mueve hacia cada resultado, entre 0 y 3.
-
-3. **El resultado cambia a menudo**, y en cada cambio el contador todavía predice el anterior: 8 de 16, frente a 2 con los datos en orden.
+2. **El resultado cambia a menudo**, y en cada cambio el contador todavía predice el anterior: 8 de 16, frente a 2 con los datos en orden.
 
 ---
 
@@ -872,13 +852,17 @@ Nuevo en los resultados: los **saltos mal predichos**. 488 de la instrucción 4,
 
 *id: `timeline` · step*
 
+> Entre el ciclo 3 y el 16 no entra ninguna instrucción: esa es la pérdida.
+
+**C12.1** (Recuadro 1/2)
+
 Las dos primeras iteraciones de CondMove-random. En la segunda iteración, la instrucción 4 se predice mal: es la 2.ª ejecución de la traza.
 
-**Resolución**, las primeras celdas rojas: el salto espera a las cargas (load) y a la comparación, y se ejecuta en el ciclo 10.
+**Resolución**: el salto espera a las cargas (load) y a la comparación, y se ejecuta en el ciclo 10. Solo entonces se sabe que la predicción era errónea.
 
-**Penalización**, las celdas rojas de debajo: 5 ciclos más, hasta que entran las instrucciones buenas, en el ciclo 16.
+**C12.2** (Recuadro 2/2)
 
-> Entre el ciclo 3 y el 16 no entra ninguna instrucción: esa es la pérdida.
+**Penalización**: 5 ciclos más, hasta que entran las instrucciones buenas, en el ciclo 16.
 
 ---
 
@@ -891,7 +875,7 @@ CondMove-sorted: 2.540 ciclos, 3 predicciones erróneas. CondMove-random: 8.076 
 **¿Cuántos ciclos cuesta cada predicción errónea?**
 
 **1. Coste** — Respuesta correcta: 11.4 ciclos (tolerancia 0.4)
-- *Si acierta:* Sí: (8.076 − 2.540) ÷ (489 − 3) = 11,4 ciclos. En el timeline, 13 ciclos sin entrar instrucciones, menos los 2,5 que la iteración tardaría de todos modos.
+- *Si acierta:* Sí: (8.076 − 2.540) ÷ (489 − 3) = 11,4 ciclos: la resolución y la penalización que has visto en el timeline.
 - *Si falla:* Los ciclos de más de CondMove-random vienen de sus predicciones erróneas de más.
 
 **Pista:** Divide la diferencia de ciclos por la diferencia de predicciones erróneas.
@@ -967,17 +951,13 @@ Antes de leer las conclusiones de esta parte, **responde brevemente**, con tus p
 
 **1. El coste.** ¿Cuánto cuesta una predicción errónea, y de dónde salen esos ciclos?
 
-**2. El tiempo.** ¿Cómo estimas el tiempo de un bucle con un if?
-
-**3. Los datos.** ¿Por qué tarda más CondMove-random que CondMove-90, si hacen el mismo trabajo?
+**2. Los datos.** ¿Por qué tarda más CondMove-random que CondMove-90, si hacen el mismo trabajo?
 
 **Conclusiones:**
 
 1. **Unos 11 ciclos en CondMove-random**. Mientras el salto espera a las cargas (load) y a la comparación (la resolución), y durante la penalización, 5 ciclos, **no entra ninguna instrucción**.
 
-2. **El mínimo**, con el método de la Lección 3, **más las predicciones erróneas por operación × el coste de una**: 2,9 + 0,096 × 11,4 = 4,0 para CondMove-90.
-
-3. **Su resultado cambia más veces**: 489 predicciones erróneas frente a 96, y cada una cuesta lo mismo.
+2. **Su resultado cambia más veces**: 489 predicciones erróneas frente a 96, y cada una cuesta lo mismo.
 
 ---
 
@@ -1066,17 +1046,13 @@ Antes de leer las conclusiones de esta parte, **responde brevemente**, con tus p
 
 **1. La máscara.** ¿Cómo hace CondMove-SIMD el if sin un salto?
 
-**2. El tiempo.** ¿Por qué tarda CondMove-SIMD 0,76 ciclos por operación, con los datos en cualquier orden?
-
-**3. El precio.** ¿Qué hace CondMove-SIMD que el programa escalar no hacía?
+**2. El precio.** ¿Qué hace CondMove-SIMD que el programa escalar no hacía?
 
 **Conclusiones:**
 
 1. **Una comparación da una máscara**, cierta o falsa en cada carril, y **el almacenamiento con máscara** (masked store) escribe solo los carriles con la máscara cierta. Los dos se ejecutan en todas las iteraciones.
 
-2. **Limita P1**, con 3 instrucciones VMEM por iteración, y cada una hace 4 operaciones: 3 ÷ 4 = 0,75. **Ningún salto depende de los datos**, así que no hay predicciones erróneas que pagar.
-
-3. **Ejecuta siempre el almacenamiento (store)**, también cuando ningún carril se copia: por eso no es 4 veces más rápido que CondMove-sorted, sino 3.
+2. **Ejecuta siempre el almacenamiento (store)**, también cuando ningún carril se copia: por eso no es 4 veces más rápido que CondMove-sorted, sino 3.
 
 ---
 
@@ -1084,7 +1060,11 @@ Antes de leer las conclusiones de esta parte, **responde brevemente**, con tus p
 
 *id: `q-ifelse` · question · numbers*
 
-IF-else suma cada elemento de A a lo o a hi; A está desordenado. Mínimo: 2,5 ciclos por operación; sus saltos se predicen mal 473 veces en 1.000 operaciones; cada una cuesta unos 10 ciclos (el salto espera a una sola carga (load)).
+IF-else suma cada elemento de A a lo o a hi; A está desordenado.
+
+mínimo: 2,5 ciclos por operación;  
+473 predicciones erróneas en 1.000 operaciones;  
+unos 10 ciclos cada una (el salto espera a una sola carga (load)).
 
 IF-simd: 8 carriles, sin salto del if.
 
@@ -1148,19 +1128,7 @@ Simulamos IF-simd (N = 1.000).
 
 **Quitar el salto de un if** con una máscara, y predecir su tiempo.
 
-Para IF-else e IF-simd dijiste `{{answerCheck.q-ifelse.0}}` y `{{answerCheck.q-ifelse.1}}`; el simulador, 7,23 y 0,65.
-
 Los procesadores reales usan la historia de los saltos para predecirlos, pero ningún predictor adivina datos aleatorios.
-
-Antes de leer las conclusiones de la lección, **escribe las tuyas**: las **3 ideas más importantes** que crees haber aprendido en toda la lección, una frase para cada una.
-
-**Conclusiones:**
-
-1. **El procesador predice cada salto para no esperar**, y un contador de 0 a 3 (de 2 bits) falla cuando el resultado cambia: a menudo con los datos desordenados, casi nunca con los datos en orden.
-
-2. **Cada predicción errónea cuesta la resolución más la penalización**, unos 11 ciclos en CondMove-random: las mismas instrucciones tardan 2,54 u 8,08 ciclos por operación.
-
-3. **Una máscara quita el salto de un if**: comparaciones SIMD y almacenamientos con máscara (masked store), sin predicciones erróneas. CondMove-SIMD: 0,76 ciclos por operación, con los datos en cualquier orden.
 
 # Català: Lliçó 6. I si el camí depèn de les dades?
 
@@ -1387,19 +1355,15 @@ I el salt del bucle, només al final. El que importa és **quantes vegades canvi
 
 Abans de llegir les conclusions d'aquesta part, **respon breument**, amb les teves paraules, aquestes preguntes:
 
-**1. La traça.** D'on surt la traça del salt d'un if?
+**1. La predicció.** Per què prediu el processador un salt, i com ho fa el comptador?
 
-**2. La predicció.** Per què prediu el processador un salt, i com ho fa el comptador?
-
-**3. L'ordre.** Per què falla més el comptador amb les dades desordenades?
+**2. L'ordre.** Per què falla més el comptador amb les dades desordenades?
 
 **Conclusions:**
 
-1. **De les dades**: cada element dona un resultat, T o N, i la traça els guarda en l'ordre de les execucions.
+1. **Per no esperar** les càrregues (load) i la comparació: continua pel camí predit. El comptador prediu T amb 2 o 3, i es mou cap a cada resultat, entre 0 i 3.
 
-2. **Per no esperar** les càrregues (load) i la comparació: continua pel camí predit. El comptador prediu T amb 2 o 3, i es mou cap a cada resultat, entre 0 i 3.
-
-3. **El resultat canvia sovint**, i a cada canvi el comptador encara prediu l'anterior: 8 de 16, davant de 2 amb les dades en ordre.
+2. **El resultat canvia sovint**, i a cada canvi el comptador encara prediu l'anterior: 8 de 16, davant de 2 amb les dades en ordre.
 
 ---
 
@@ -1454,13 +1418,17 @@ Nou als resultats: els **salts mal predits**. 488 de la instrucció 4, i 1 en so
 
 *id: `timeline` · step*
 
+> Entre el cicle 3 i el 16 no entra cap instrucció: aquesta és la pèrdua.
+
+**C12.1** (Requadre 1/2)
+
 Les dues primeres iteracions de CondMove-random. A la segona iteració, la instrucció 4 es prediu malament: és la 2a execució de la traça.
 
-**Resolució**, les primeres cel·les vermelles: el salt espera les càrregues (load) i la comparació, i s'executa al cicle 10.
+**Resolució**: el salt espera les càrregues (load) i la comparació, i s'executa al cicle 10. Només llavors se sap que la predicció era errònia.
 
-**Penalització**, les cel·les vermelles de sota: 5 cicles més, fins que entren les instruccions bones, al cicle 16.
+**C12.2** (Requadre 2/2)
 
-> Entre el cicle 3 i el 16 no entra cap instrucció: aquesta és la pèrdua.
+**Penalització**: 5 cicles més, fins que entren les instruccions bones, al cicle 16.
 
 ---
 
@@ -1473,7 +1441,7 @@ CondMove-sorted: 2.540 cicles, 3 prediccions errònies. CondMove-random: 8.076 c
 **Quants cicles costa cada predicció errònia?**
 
 **1. Cost** — Resposta correcta: 11.4 cicles (tolerància 0.4)
-- *Si encerta:* Sí: (8.076 − 2.540) ÷ (489 − 3) = 11,4 cicles. Al timeline, 13 cicles sense entrar instruccions, menys els 2,5 que la iteració trigaria igualment.
+- *Si encerta:* Sí: (8.076 − 2.540) ÷ (489 − 3) = 11,4 cicles: la resolució i la penalització que has vist al timeline.
 - *Si falla:* Els cicles de més de CondMove-random vénen de les seves prediccions errònies de més.
 
 **Pista:** Divideix la diferència de cicles per la diferència de prediccions errònies.
@@ -1549,17 +1517,13 @@ Abans de llegir les conclusions d'aquesta part, **respon breument**, amb les tev
 
 **1. El cost.** Quant costa una predicció errònia, i d'on surten aquests cicles?
 
-**2. El temps.** Com estimes el temps d'un bucle amb un if?
-
-**3. Les dades.** Per què triga més CondMove-random que CondMove-90, si fan la mateixa feina?
+**2. Les dades.** Per què triga més CondMove-random que CondMove-90, si fan la mateixa feina?
 
 **Conclusions:**
 
 1. **Uns 11 cicles a CondMove-random**. Mentre el salt espera les càrregues (load) i la comparació (la resolució), i durant la penalització, 5 cicles, **no entra cap instrucció**.
 
-2. **El mínim**, amb el mètode de la Lliçó 3, **més les prediccions errònies per operació × el cost d'una**: 2,9 + 0,096 × 11,4 = 4,0 per a CondMove-90.
-
-3. **El seu resultat canvia més vegades**: 489 prediccions errònies davant de 96, i cadascuna costa el mateix.
+2. **El seu resultat canvia més vegades**: 489 prediccions errònies davant de 96, i cadascuna costa el mateix.
 
 ---
 
@@ -1648,17 +1612,13 @@ Abans de llegir les conclusions d'aquesta part, **respon breument**, amb les tev
 
 **1. La màscara.** Com fa CondMove-SIMD l'if sense un salt?
 
-**2. El temps.** Per què triga CondMove-SIMD 0,76 cicles per operació, amb les dades en qualsevol ordre?
-
-**3. El preu.** Què fa CondMove-SIMD que el programa escalar no feia?
+**2. El preu.** Què fa CondMove-SIMD que el programa escalar no feia?
 
 **Conclusions:**
 
 1. **Una comparació dona una màscara**, certa o falsa a cada carril, i **l'emmagatzematge amb màscara** (masked store) escriu només els carrils amb la màscara certa. Tots dos s'executen a totes les iteracions.
 
-2. **Limita P1**, amb 3 instruccions VMEM per iteració, i cadascuna fa 4 operacions: 3 ÷ 4 = 0,75. **Cap salt no depèn de les dades**, així que no hi ha prediccions errònies per pagar.
-
-3. **Executa sempre l'emmagatzematge (store)**, també quan cap carril no es copia: per això no és 4 vegades més ràpid que CondMove-sorted, sinó 3.
+2. **Executa sempre l'emmagatzematge (store)**, també quan cap carril no es copia: per això no és 4 vegades més ràpid que CondMove-sorted, sinó 3.
 
 ---
 
@@ -1666,7 +1626,11 @@ Abans de llegir les conclusions d'aquesta part, **respon breument**, amb les tev
 
 *id: `q-ifelse` · question · numbers*
 
-IF-else suma cada element de A a lo o a hi; A està desordenat. Mínim: 2,5 cicles per operació; els seus salts es prediuen malament 473 vegades en 1.000 operacions; cadascuna costa uns 10 cicles (el salt espera una sola càrrega (load)).
+IF-else suma cada element de A a lo o a hi; A està desordenat.
+
+mínim: 2,5 cicles per operació;  
+473 prediccions errònies en 1.000 operacions;  
+uns 10 cicles cadascuna (el salt espera una sola càrrega (load)).
 
 IF-simd: 8 carrils, sense salt de l'if.
 
@@ -1730,17 +1694,5 @@ Calcula el mateix? Comparem els seus resultats amb els de IF-else.
 
 **Treure el salt d'un if** amb una màscara, i predir-ne el temps.
 
-Per a IF-else i IF-simd vas dir `{{answerCheck.q-ifelse.0}}` i `{{answerCheck.q-ifelse.1}}`; el simulador, 7,23 i 0,65.
-
 Els processadors reals fan servir la història dels salts per predir-los, però cap predictor no endevina dades aleatòries.
-
-Abans de llegir les conclusions de la lliçó, **escriu les teves**: les **3 idees més importants** que creus haver après en tota la lliçó, una frase per a cadascuna.
-
-**Conclusions:**
-
-1. **El processador prediu cada salt per no esperar**, i un comptador de 0 a 3 (de 2 bits) falla quan el resultat canvia: sovint amb les dades desordenades, gairebé mai amb les dades en ordre.
-
-2. **Cada predicció errònia costa la resolució més la penalització**, uns 11 cicles a CondMove-random: les mateixes instruccions triguen 2,54 o 8,08 cicles per operació.
-
-3. **Una màscara treu el salt d'un if**: comparacions SIMD i emmagatzematges amb màscara (masked store), sense prediccions errònies. CondMove-SIMD: 0,76 cicles per operació, amb les dades en qualsevol ordre.
 
