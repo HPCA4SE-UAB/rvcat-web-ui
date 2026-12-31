@@ -247,14 +247,14 @@ Before you read the conclusions of this part, **answer briefly**, in your own wo
 
 *id: `buy` · step*
 
-V3 (cycles per iteration):
+When V3 runs on L3-CPU (cycles per iteration):
 
 longest chain of dependences: 2 cycles;  
-loads: 4 cycles;  
-FLOAT additions: 4 cycles;  
+P1, loads: 4 cycles;  
+P3, FLOAT additions: 4 cycles;  
 dispatch: 2.75 cycles.
 
-**What is the least you have to buy to make it faster?**
+**What is the least you must buy to speed it up?**
 
 **Choices:**
 
@@ -264,15 +264,15 @@ dispatch: 2.75 cycles.
 
 **After answering:**
 
-With your purchase V3 takes **`{{cyclesPerAlgOp}}`** cycles per operation. The three options:
+With your purchase V3 takes **`{{cyclesPerAlgOp}}`** cycles per operation (2 operations per iteration).
 
-1. another port for loads: the additions still need 4: **2.01**;
+**Another port for loads**: the additions still need 4 cycles per iteration: **2.01** per operation, as before.
 
-1. another port for floats: the loads still need 4: **2.01**;
+**Another port for floats**: the loads still need 4 cycles per iteration: **2.01**, as before.
 
-1. both: **1.39**.
+**Both ports**: **1.39** per operation, 2.78 per iteration.
 
-When two resources limit equally, improving only one is wasted money.
+The Processor panel shows it: the resource that limits is at 100%. When two resources limit equally, improving only one is a waste of money.
 
 ---
 
@@ -280,7 +280,7 @@ When two resources limit equally, improving only one is wasted money.
 
 *id: `q-next` · question · single*
 
-With 2 ports for loads and 2 for floats, V3 takes 1.39 cycles per operation: 2.78 per iteration. The longest chain of dependences would give 2 per iteration.
+With 2 ports for loads and 2 for floats, V3 takes 1.39 cycles per operation: 2.78 per iteration.
 
 **Who limits now?**
 
@@ -295,7 +295,7 @@ With 2 ports for loads and 2 for floats, V3 takes 1.39 cycles per operation: 2.7
 
 **Hint:** Repeat step 2 of the method with the new capacities, and look for the one that gives about 2.78.
 
-**Show me:** Longest chain of dependences: 2. Loads: 4 ÷ 2. Additions: 4 ÷ 2. All: 11 ÷ 4.
+**Show me:** Longest chain of dependences: 2. Loads: 4 ÷ 2. Additions: 4 ÷ 2. Dispatch: 11 ÷ 4.
 
 ---
 
@@ -324,9 +324,22 @@ Your prediction: `{{answerCheck.scale-predict.0}}`. The simulator: **`{{cyclesPe
 longest chain of dependences: that of i, 1 cycle;  
 port P1: the load **and the store**, 2 cycles: **it decides**;  
 port P3: the multiplication, 1 cycle;  
+ports P0+P2+P3: the multiplication, the 2 INT instructions and the branch, 4 ÷ 3 = 1.33 cycles;  
 dispatch: 6 ÷ 4 = 1.5 cycles.
 
 If you said 1, you counted only the chain. If you said 1.5, you forgot that the store also uses P1: without it, dispatch would rule.
+
+**C13.1** (Box 1/3)
+
+We simulate SCALE on L3-CPU.
+
+**C13.2** (Box 2/3)
+
+**SCALE: `{{cyclesPerAlgOp}}`** cycles per operation.
+
+**C13.3** (Box 3/3)
+
+**P1**, at 100%, is the limit. P0 is near 100% only because it takes INT instructions that could also go to P2.
 
 ---
 
@@ -355,7 +368,7 @@ You can buy **only one thing** to make SCALE faster. **Which one?**
 
 *id: `scale-new` · question · numbers*
 
-L3-MEM, on the left, is L3-CPU with **two ports** for loads and stores. **How many cycles per operation will SCALE take?**
+L4-MEM, on the left, is L3-CPU with **two ports** for loads and stores. **How many cycles per operation will SCALE take?**
 
 *Prediction only (checked in the next card)*
 
@@ -369,13 +382,25 @@ L3-MEM, on the left, is L3-CPU with **two ports** for loads and stores. **How ma
 
 *id: `scale-check` · step*
 
-Your prediction: `{{answerCheck.scale-new.0}}`. The simulator: **`{{cyclesPerAlgOp}}`** cycles per operation.
-
 The loads and stores need now 2 ÷ 2 = 1 cycle, like the chain of dependences of i. But **dispatch** still needs 6 ÷ 4 = **1.5**, and takes over. If you expected 1, half, you forgot the limit that came behind.
 
-Check it in the **Static Analysis** panel: now the mark max is on Dispatch.
+> Improve only what limits, and look at the limit that comes behind.
 
-You have analysed a loop and a processor that you had not seen: its time, what limits it, what to buy and what you gain.
+**C16.1** (Box 1/4)
+
+We simulate SCALE on L4-MEM.
+
+**C16.2** (Box 2/4)
+
+**SCALE: `{{cyclesPerAlgOp}}`** cycles per operation; on L3-CPU, 2.01. You said `{{answerCheck.scale-new.0}}`.
+
+**C16.3** (Box 3/4)
+
+In the Static Analysis panel, the mark max is now on Dispatch and Retire: 6 ÷ 4 = 1.5. The two memory ports, P1+P4, need 1.
+
+**C16.4** (Box 4/4)
+
+And in the Processor panel, **dispatch** is at 99%. P0 and P2 too, but their INT instructions could also go to P3, which has free cycles.
 
 ---
 
@@ -638,11 +663,11 @@ Antes de leer las conclusiones de esta parte, **responde brevemente**, con tus p
 
 *id: `buy` · step*
 
-V3 (ciclos por iteración):
+Al ejecutar V3 en L3-CPU (ciclos por iteración):
 
 cadena de dependencias más larga: 2 ciclos;  
-cargas (loads): 4 ciclos;  
-sumas FLOAT: 4 ciclos;  
+P1, cargas (loads): 4 ciclos;  
+P3, sumas FLOAT: 4 ciclos;  
 dispatch: 2,75 ciclos.
 
 **¿Qué es lo mínimo que hay que comprar para acelerarlo?**
@@ -655,15 +680,15 @@ dispatch: 2,75 ciclos.
 
 **Después de responder:**
 
-Con tu compra V3 tarda **`{{cyclesPerAlgOp}}`** ciclos por operación. Las tres opciones:
+Con tu compra V3 tarda **`{{cyclesPerAlgOp}}`** ciclos por operación (2 operaciones por iteración).
 
-1. otro puerto para cargas (loads): las sumas siguen necesitando 4: **2,01**;
+**Otro puerto para cargas (loads)**: las sumas siguen necesitando 4 ciclos por iteración: **2,01** por operación, como antes.
 
-1. otro puerto para floats: las cargas siguen necesitando 4: **2,01**;
+**Otro puerto para floats**: las cargas siguen necesitando 4 ciclos por iteración: **2,01**, como antes.
 
-1. los dos: **1,39**.
+**Los dos puertos**: **1,39** por operación, 2,78 por iteración.
 
-Cuando dos recursos limitan por igual, mejorar solo uno es tirar el dinero.
+El panel del procesador lo muestra: el recurso que limita está al 100%. Cuando dos recursos limitan por igual, mejorar solo uno es tirar el dinero.
 
 ---
 
@@ -671,7 +696,7 @@ Cuando dos recursos limitan por igual, mejorar solo uno es tirar el dinero.
 
 *id: `q-next` · question · single*
 
-Con 2 puertos para cargas (loads) y 2 para floats, V3 tarda 1,39 ciclos por operación: 2,78 por iteración. La cadena de dependencias más larga daría 2 por iteración.
+Con 2 puertos para cargas (loads) y 2 para floats, V3 tarda 1,39 ciclos por operación: 2,78 por iteración.
 
 **¿Quién limita ahora?**
 
@@ -686,7 +711,7 @@ Con 2 puertos para cargas (loads) y 2 para floats, V3 tarda 1,39 ciclos por oper
 
 **Pista:** Repite el paso 2 del método con las capacidades nuevas, y busca el que da alrededor de 2,78.
 
-**Muéstrame:** Cadena de dependencias más larga: 2. Cargas (loads): 4 ÷ 2. Sumas: 4 ÷ 2. Todas: 11 ÷ 4.
+**Muéstrame:** Cadena de dependencias más larga: 2. Cargas (loads): 4 ÷ 2. Sumas: 4 ÷ 2. Dispatch: 11 ÷ 4.
 
 ---
 
@@ -715,9 +740,22 @@ Tu predicción: `{{answerCheck.scale-predict.0}}`. El simulador: **`{{cyclesPerA
 cadena de dependencias más larga: la de i, 1 ciclo;  
 puerto P1: la carga (load) **y el almacenamiento**, 2 ciclos: **es el que decide**;  
 puerto P3: la multiplicación, 1 ciclo;  
+puertos P0+P2+P3: la multiplicación, las 2 instrucciones INT y el salto, 4 ÷ 3 = 1,33 ciclos;  
 dispatch: 6 ÷ 4 = 1,5 ciclos.
 
 Si dijiste 1, contaste solo la cadena. Si dijiste 1,5, olvidaste que el almacenamiento también usa P1: sin él, mandaría el dispatch.
+
+**C13.1** (Recuadro 1/3)
+
+Simulamos SCALE en L3-CPU.
+
+**C13.2** (Recuadro 2/3)
+
+**SCALE: `{{cyclesPerAlgOp}}`** ciclos por operación.
+
+**C13.3** (Recuadro 3/3)
+
+**P1**, al 100%, es el límite. P0 está cerca del 100% solo porque recibe instrucciones INT que también podrían ir a P2.
 
 ---
 
@@ -746,7 +784,7 @@ Puedes comprar **una sola cosa** para que SCALE sea más rápido. **¿Cuál?**
 
 *id: `scale-new` · question · numbers*
 
-L3-MEM, a la izquierda, es L3-CPU con **dos puertos** para cargas (loads) y almacenamientos. **¿Cuántos ciclos por operación tardará SCALE?**
+L4-MEM, a la izquierda, es L3-CPU con **dos puertos** para cargas (loads) y almacenamientos. **¿Cuántos ciclos por operación tardará SCALE?**
 
 *Solo predicción (se comprueba en la tarjeta siguiente)*
 
@@ -760,13 +798,25 @@ L3-MEM, a la izquierda, es L3-CPU con **dos puertos** para cargas (loads) y alma
 
 *id: `scale-check` · step*
 
-Tu predicción: `{{answerCheck.scale-new.0}}`. El simulador: **`{{cyclesPerAlgOp}}`** ciclos por operación.
-
 Las cargas (loads) y los almacenamientos necesitan ahora 2 ÷ 2 = 1 ciclo, como la cadena de dependencias de i. Pero el **dispatch** sigue necesitando 6 ÷ 4 = **1,5**, y pasa a mandar. Si esperabas 1, la mitad, olvidaste el límite que venía detrás.
 
-Compruébalo en el panel de **Análisis estático**: ahora la marca max está en Dispatch.
+> Mejora solo lo que limita, y mira qué límite viene detrás.
 
-Has analizado un bucle y un procesador que no habías visto: cuánto tarda, qué lo limita, qué comprar y cuánto se gana.
+**C16.1** (Recuadro 1/4)
+
+Simulamos SCALE en L4-MEM.
+
+**C16.2** (Recuadro 2/4)
+
+**SCALE: `{{cyclesPerAlgOp}}`** ciclos por operación; en L3-CPU, 2,01. Dijiste `{{answerCheck.scale-new.0}}`.
+
+**C16.3** (Recuadro 3/4)
+
+En el panel de análisis estático, la marca max está ahora en Dispatch y Retire: 6 ÷ 4 = 1,5. Los dos puertos de memoria, P1+P4, necesitan 1.
+
+**C16.4** (Recuadro 4/4)
+
+Y en el panel del procesador, **dispatch** está al 99%. P0 y P2 también, pero sus instrucciones INT también podrían ir a P3, que tiene ciclos libres.
 
 ---
 
@@ -1029,11 +1079,11 @@ Abans de llegir les conclusions d'aquesta part, **respon breument**, amb les tev
 
 *id: `buy` · step*
 
-V3 (cicles per iteració):
+En executar V3 a L3-CPU (cicles per iteració):
 
 cadena de dependències més llarga: 2 cicles;  
-càrregues (loads): 4 cicles;  
-sumes FLOAT: 4 cicles;  
+P1, càrregues (loads): 4 cicles;  
+P3, sumes FLOAT: 4 cicles;  
 dispatch: 2,75 cicles.
 
 **Què és el mínim que cal comprar per accelerar-lo?**
@@ -1046,15 +1096,15 @@ dispatch: 2,75 cicles.
 
 **Després de respondre:**
 
-Amb la teva compra V3 triga **`{{cyclesPerAlgOp}}`** cicles per operació. Les tres opcions:
+Amb la teva compra V3 triga **`{{cyclesPerAlgOp}}`** cicles per operació (2 operacions per iteració).
 
-1. un altre port per a càrregues (loads): les sumes continuen necessitant 4: **2,01**;
+**Un altre port per a càrregues (loads)**: les sumes continuen necessitant 4 cicles per iteració: **2,01** per operació, com abans.
 
-1. un altre port per a floats: les càrregues continuen necessitant 4: **2,01**;
+**Un altre port per a floats**: les càrregues continuen necessitant 4 cicles per iteració: **2,01**, com abans.
 
-1. tots dos: **1,39**.
+**Els dos ports**: **1,39** per operació, 2,78 per iteració.
 
-Quan dos recursos limiten per igual, millorar-ne només un és llençar els diners.
+El panell del processador ho mostra: el recurs que limita és al 100%. Quan dos recursos limiten per igual, millorar-ne només un és llençar els diners.
 
 ---
 
@@ -1062,7 +1112,7 @@ Quan dos recursos limiten per igual, millorar-ne només un és llençar els dine
 
 *id: `q-next` · question · single*
 
-Amb 2 ports per a càrregues (loads) i 2 per a floats, V3 triga 1,39 cicles per operació: 2,78 per iteració. La cadena de dependències més llarga donaria 2 per iteració.
+Amb 2 ports per a càrregues (loads) i 2 per a floats, V3 triga 1,39 cicles per operació: 2,78 per iteració.
 
 **Qui limita ara?**
 
@@ -1077,7 +1127,7 @@ Amb 2 ports per a càrregues (loads) i 2 per a floats, V3 triga 1,39 cicles per 
 
 **Pista:** Repeteix el pas 2 del mètode amb les capacitats noves, i busca el que dona al voltant de 2,78.
 
-**Mostra-m'ho:** Cadena de dependències més llarga: 2. Càrregues (loads): 4 ÷ 2. Sumes: 4 ÷ 2. Totes: 11 ÷ 4.
+**Mostra-m'ho:** Cadena de dependències més llarga: 2. Càrregues (loads): 4 ÷ 2. Sumes: 4 ÷ 2. Dispatch: 11 ÷ 4.
 
 ---
 
@@ -1106,9 +1156,22 @@ La teva predicció: `{{answerCheck.scale-predict.0}}`. El simulador: **`{{cycles
 cadena de dependències més llarga: la de i, 1 cicle;  
 port P1: la càrrega (load) **i l'emmagatzematge**, 2 cicles: **és el que decideix**;  
 port P3: la multiplicació, 1 cicle;  
+ports P0+P2+P3: la multiplicació, les 2 instruccions INT i el salt, 4 ÷ 3 = 1,33 cicles;  
 dispatch: 6 ÷ 4 = 1,5 cicles.
 
-Si vas dir 1, només vas comptar la cadena. Si vas dir 1,5, vas oblidar que l'emmagatzematge també fa servir P1: sense ell, manaria el dispatch.
+Si vas dir 1, vas comptar només la cadena. Si vas dir 1,5, vas oblidar que l'emmagatzematge també fa servir P1: sense ell, manaria el dispatch.
+
+**C13.1** (Requadre 1/3)
+
+Simulem SCALE a L3-CPU.
+
+**C13.2** (Requadre 2/3)
+
+**SCALE: `{{cyclesPerAlgOp}}`** cicles per operació.
+
+**C13.3** (Requadre 3/3)
+
+**P1**, al 100%, és el límit. P0 és a prop del 100% només perquè rep instruccions INT que també podrien anar a P2.
 
 ---
 
@@ -1137,7 +1200,7 @@ Pots comprar **una sola cosa** perquè SCALE sigui més ràpid. **Quina?**
 
 *id: `scale-new` · question · numbers*
 
-L3-MEM, a l'esquerra, és L3-CPU amb **dos ports** per a càrregues (loads) i emmagatzematges. **Quants cicles per operació trigarà SCALE?**
+L4-MEM, a l'esquerra, és L3-CPU amb **dos ports** per a càrregues (loads) i emmagatzematges. **Quants cicles per operació trigarà SCALE?**
 
 *Només predicció (es comprova a la targeta següent)*
 
@@ -1151,13 +1214,25 @@ L3-MEM, a l'esquerra, és L3-CPU amb **dos ports** per a càrregues (loads) i em
 
 *id: `scale-check` · step*
 
-La teva predicció: `{{answerCheck.scale-new.0}}`. El simulador: **`{{cyclesPerAlgOp}}`** cicles per operació.
-
 Les càrregues (loads) i els emmagatzematges necessiten ara 2 ÷ 2 = 1 cicle, com la cadena de dependències de i. Però el **dispatch** continua necessitant 6 ÷ 4 = **1,5**, i passa a manar. Si esperaves 1, la meitat, vas oblidar el límit que venia darrere.
 
-Comprova-ho al panell d'**Anàlisi estàtica**: ara la marca max és a Dispatch.
+> Millora només el que limita, i mira quin límit ve darrere.
 
-Has analitzat un bucle i un processador que no havies vist: quant triga, què el limita, què comprar i quant s'hi guanya.
+**C16.1** (Requadre 1/4)
+
+Simulem SCALE a L4-MEM.
+
+**C16.2** (Requadre 2/4)
+
+**SCALE: `{{cyclesPerAlgOp}}`** cicles per operació; a L3-CPU, 2,01. Vas dir `{{answerCheck.scale-new.0}}`.
+
+**C16.3** (Requadre 3/4)
+
+Al panell d'anàlisi estàtica, la marca max és ara a Dispatch i Retire: 6 ÷ 4 = 1,5. Els dos ports de memòria, P1+P4, necessiten 1.
+
+**C16.4** (Requadre 4/4)
+
+I al panell del processador, **dispatch** és al 99%. P0 i P2 també, però les seves instruccions INT també podrien anar a P3, que té cicles lliures.
 
 ---
 

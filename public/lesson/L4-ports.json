@@ -843,7 +843,7 @@
       }
     },
     {
-      "name": "L3-MEM",
+      "name": "L4-MEM",
       "dispatch": 4,
       "retire": 4,
       "ROBsize": 100,
@@ -947,7 +947,7 @@
       }
     },
     {
-      "name": "L3-both",
+      "name": "L4-BOTH",
       "dispatch": 4,
       "retire": 4,
       "ROBsize": 100,
@@ -2044,9 +2044,9 @@
           "ca": "Prediu: un processador millor per a <span class=\"prog\">V3</span>"
         },
         "description": {
-          "en": "<p><span class=\"prog\">V3</span> (cycles per iteration):</p><p style=\"padding-left:1.2em\">longest chain of dependences: 2 cycles;<br>loads: 4 cycles;<br>FLOAT additions: 4 cycles;<br>dispatch: 2.75 cycles.</p><p><b>What is the least you have to buy to make it faster?</b></p>",
-          "es": "<p><span class=\"prog\">V3</span> (ciclos por iteración):</p><p style=\"padding-left:1.2em\">cadena de dependencias más larga: 2 ciclos;<br>cargas (loads): 4 ciclos;<br>sumas FLOAT: 4 ciclos;<br>dispatch: 2,75 ciclos.</p><p><b>¿Qué es lo mínimo que hay que comprar para acelerarlo?</b></p>",
-          "ca": "<p><span class=\"prog\">V3</span> (cicles per iteració):</p><p style=\"padding-left:1.2em\">cadena de dependències més llarga: 2 cicles;<br>càrregues (loads): 4 cicles;<br>sumes FLOAT: 4 cicles;<br>dispatch: 2,75 cicles.</p><p><b>Què és el mínim que cal comprar per accelerar-lo?</b></p>"
+          "en": "<p>When <span class=\"prog\">V3</span> runs on <span class=\"cpu\">L3-CPU</span> (cycles per iteration):</p><p style=\"padding-left:1.2em\">longest chain of dependences: 2 cycles;<br>P1, loads: 4 cycles;<br>P3, FLOAT additions: 4 cycles;<br>dispatch: 2.75 cycles.</p><p><b>What is the least you must buy to speed it up?</b></p>",
+          "es": "<p>Al ejecutar <span class=\"prog\">V3</span> en <span class=\"cpu\">L3-CPU</span> (ciclos por iteración):</p><p style=\"padding-left:1.2em\">cadena de dependencias más larga: 2 ciclos;<br>P1, cargas (loads): 4 ciclos;<br>P3, sumas FLOAT: 4 ciclos;<br>dispatch: 2,75 ciclos.</p><p><b>¿Qué es lo mínimo que hay que comprar para acelerarlo?</b></p>",
+          "ca": "<p>En executar <span class=\"prog\">V3</span> a <span class=\"cpu\">L3-CPU</span> (cicles per iteració):</p><p style=\"padding-left:1.2em\">cadena de dependències més llarga: 2 cicles;<br>P1, càrregues (loads): 4 cicles;<br>P3, sumes FLOAT: 4 cicles;<br>dispatch: 2,75 cicles.</p><p><b>Què és el mínim que cal comprar per accelerar-lo?</b></p>"
         },
         "anchor": "#right-panel",
         "position": "inside-top-left",
@@ -2056,7 +2056,7 @@
           "selectProcessor:L3-CPU",
           "autorun:off",
           "hide:analysis",
-          "reveal:processor,programPorts",
+          "reveal:processor,programPorts,usage",
           "sidePanel:show",
           "selectProgram:V3",
           "programView:perf",
@@ -2071,7 +2071,7 @@
             },
             "actions": [
               "revertProcessor",
-              "selectProcessor:L3-MEM",
+              "selectProcessor:L4-MEM",
               "runSimulation"
             ],
             "reply": {
@@ -2105,7 +2105,7 @@
             },
             "actions": [
               "revertProcessor",
-              "selectProcessor:L3-both",
+              "selectProcessor:L4-BOTH",
               "runSimulation"
             ],
             "reply": {
@@ -2116,9 +2116,9 @@
           }
         ],
         "doneDescription": {
-          "en": "<p>With your purchase <span class=\"prog\">V3</span> takes <b>{{cyclesPerAlgOp}}</b> cycles per operation. The three options:</p><ul><li>another port for loads: the additions still need 4: <b>2.01</b>;</li><li>another port for floats: the loads still need 4: <b>2.01</b>;</li><li>both: <b>1.39</b>.</li></ul><p>When two resources limit equally, improving only one is wasted money.</p>",
-          "es": "<p>Con tu compra <span class=\"prog\">V3</span> tarda <b>{{cyclesPerAlgOp}}</b> ciclos por operación. Las tres opciones:</p><ul><li>otro puerto para cargas (loads): las sumas siguen necesitando 4: <b>2,01</b>;</li><li>otro puerto para floats: las cargas siguen necesitando 4: <b>2,01</b>;</li><li>los dos: <b>1,39</b>.</li></ul><p>Cuando dos recursos limitan por igual, mejorar solo uno es tirar el dinero.</p>",
-          "ca": "<p>Amb la teva compra <span class=\"prog\">V3</span> triga <b>{{cyclesPerAlgOp}}</b> cicles per operació. Les tres opcions:</p><ul><li>un altre port per a càrregues (loads): les sumes continuen necessitant 4: <b>2,01</b>;</li><li>un altre port per a floats: les càrregues continuen necessitant 4: <b>2,01</b>;</li><li>tots dos: <b>1,39</b>.</li></ul><p>Quan dos recursos limiten per igual, millorar-ne només un és llençar els diners.</p>"
+          "en": "<p>With your purchase <span class=\"prog\">V3</span> takes <b>{{cyclesPerAlgOp}}</b> cycles per operation (2 operations per iteration).</p><p class=\"card-point\"><b>Another port for loads</b>: the additions still need 4 cycles per iteration: <b>2.01</b> per operation, as before.</p><p class=\"card-point\"><b>Another port for floats</b>: the loads still need 4 cycles per iteration: <b>2.01</b>, as before.</p><p class=\"card-point\"><b>Both ports</b>: <b>1.39</b> per operation, 2.78 per iteration.</p><p>The Processor panel shows it: the resource that limits is at 100%. When two resources limit equally, improving only one is a waste of money.</p>",
+          "es": "<p>Con tu compra <span class=\"prog\">V3</span> tarda <b>{{cyclesPerAlgOp}}</b> ciclos por operación (2 operaciones por iteración).</p><p class=\"card-point\"><b>Otro puerto para cargas (loads)</b>: las sumas siguen necesitando 4 ciclos por iteración: <b>2,01</b> por operación, como antes.</p><p class=\"card-point\"><b>Otro puerto para floats</b>: las cargas siguen necesitando 4 ciclos por iteración: <b>2,01</b>, como antes.</p><p class=\"card-point\"><b>Los dos puertos</b>: <b>1,39</b> por operación, 2,78 por iteración.</p><p>El panel del procesador lo muestra: el recurso que limita está al 100%. Cuando dos recursos limitan por igual, mejorar solo uno es tirar el dinero.</p>",
+          "ca": "<p>Amb la teva compra <span class=\"prog\">V3</span> triga <b>{{cyclesPerAlgOp}}</b> cicles per operació (2 operacions per iteració).</p><p class=\"card-point\"><b>Un altre port per a càrregues (loads)</b>: les sumes continuen necessitant 4 cicles per iteració: <b>2,01</b> per operació, com abans.</p><p class=\"card-point\"><b>Un altre port per a floats</b>: les càrregues continuen necessitant 4 cicles per iteració: <b>2,01</b>, com abans.</p><p class=\"card-point\"><b>Els dos ports</b>: <b>1,39</b> per operació, 2,78 per iteració.</p><p>El panell del processador ho mostra: el recurs que limita és al 100%. Quan dos recursos limiten per igual, millorar-ne només un és llençar els diners.</p>"
         },
         "next": [
           "q-next"
@@ -2133,9 +2133,9 @@
           "ca": "Per què 1,39 i no 1?"
         },
         "questionText": {
-          "en": "<p>With 2 ports for loads and 2 for floats, <span class=\"prog\">V3</span> takes 1.39 cycles per operation: 2.78 per iteration. The longest chain of dependences would give 2 per iteration.</p><p><b>Who limits now?</b></p>",
-          "es": "<p>Con 2 puertos para cargas (loads) y 2 para floats, <span class=\"prog\">V3</span> tarda 1,39 ciclos por operación: 2,78 por iteración. La cadena de dependencias más larga daría 2 por iteración.</p><p><b>¿Quién limita ahora?</b></p>",
-          "ca": "<p>Amb 2 ports per a càrregues (loads) i 2 per a floats, <span class=\"prog\">V3</span> triga 1,39 cicles per operació: 2,78 per iteració. La cadena de dependències més llarga donaria 2 per iteració.</p><p><b>Qui limita ara?</b></p>"
+          "en": "<p>With 2 ports for loads and 2 for floats, <span class=\"prog\">V3</span> takes 1.39 cycles per operation: 2.78 per iteration.</p><p><b>Who limits now?</b></p>",
+          "es": "<p>Con 2 puertos para cargas (loads) y 2 para floats, <span class=\"prog\">V3</span> tarda 1,39 ciclos por operación: 2,78 por iteración.</p><p><b>¿Quién limita ahora?</b></p>",
+          "ca": "<p>Amb 2 ports per a càrregues (loads) i 2 per a floats, <span class=\"prog\">V3</span> triga 1,39 cicles per operació: 2,78 per iteració.</p><p><b>Qui limita ara?</b></p>"
         },
         "answerMode": "single",
         "answers": [
@@ -2200,9 +2200,9 @@
           },
           "show": {
             "text": {
-              "en": "<p>Longest chain of dependences: 2. Loads: 4 ÷ 2. Additions: 4 ÷ 2. All: 11 ÷ 4.</p>",
-              "es": "<p>Cadena de dependencias más larga: 2. Cargas (loads): 4 ÷ 2. Sumas: 4 ÷ 2. Todas: 11 ÷ 4.</p>",
-              "ca": "<p>Cadena de dependències més llarga: 2. Càrregues (loads): 4 ÷ 2. Sumes: 4 ÷ 2. Totes: 11 ÷ 4.</p>"
+              "en": "<p>Longest chain of dependences: 2. Loads: 4 ÷ 2. Additions: 4 ÷ 2. Dispatch: 11 ÷ 4.</p>",
+              "es": "<p>Cadena de dependencias más larga: 2. Cargas (loads): 4 ÷ 2. Sumas: 4 ÷ 2. Dispatch: 11 ÷ 4.</p>",
+              "ca": "<p>Cadena de dependències més llarga: 2. Càrregues (loads): 4 ÷ 2. Sumes: 4 ÷ 2. Dispatch: 11 ÷ 4.</p>"
             }
           }
         },
@@ -2210,7 +2210,7 @@
         "wWidth": 440,
         "actions": [
           "revertProcessor",
-          "selectProcessor:L3-both",
+          "selectProcessor:L4-BOTH",
           "sidePanel:show",
           "selectProgram:V3",
           "programView:perf",
@@ -2277,9 +2277,9 @@
           "ca": "<span class=\"prog\">SCALE</span>, simulat"
         },
         "description": {
-          "en": "<p>Your prediction: {{answerCheck.scale-predict.0}}. The simulator: <b>{{cyclesPerAlgOp}}</b> cycles per operation.</p><p style=\"padding-left:1.2em\">longest chain of dependences: that of i, 1 cycle;<br>port P1: the load <b>and the store</b>, 2 cycles: <b>it decides</b>;<br>port P3: the multiplication, 1 cycle;<br>dispatch: 6 ÷ 4 = 1.5 cycles.</p><p>If you said 1, you counted only the chain. If you said 1.5, you forgot that the store also uses P1: without it, dispatch would rule.</p>",
-          "es": "<p>Tu predicción: {{answerCheck.scale-predict.0}}. El simulador: <b>{{cyclesPerAlgOp}}</b> ciclos por operación.</p><p style=\"padding-left:1.2em\">cadena de dependencias más larga: la de i, 1 ciclo;<br>puerto P1: la carga (load) <b>y el almacenamiento</b>, 2 ciclos: <b>es el que decide</b>;<br>puerto P3: la multiplicación, 1 ciclo;<br>dispatch: 6 ÷ 4 = 1,5 ciclos.</p><p>Si dijiste 1, contaste solo la cadena. Si dijiste 1,5, olvidaste que el almacenamiento también usa P1: sin él, mandaría el dispatch.</p>",
-          "ca": "<p>La teva predicció: {{answerCheck.scale-predict.0}}. El simulador: <b>{{cyclesPerAlgOp}}</b> cicles per operació.</p><p style=\"padding-left:1.2em\">cadena de dependències més llarga: la de i, 1 cicle;<br>port P1: la càrrega (load) <b>i l'emmagatzematge</b>, 2 cicles: <b>és el que decideix</b>;<br>port P3: la multiplicació, 1 cicle;<br>dispatch: 6 ÷ 4 = 1,5 cicles.</p><p>Si vas dir 1, només vas comptar la cadena. Si vas dir 1,5, vas oblidar que l'emmagatzematge també fa servir P1: sense ell, manaria el dispatch.</p>"
+          "en": "<p>Your prediction: {{answerCheck.scale-predict.0}}. The simulator: <b>{{cyclesPerAlgOp}}</b> cycles per operation.</p><p style=\"padding-left:1.2em\">longest chain of dependences: that of i, 1 cycle;<br>port P1: the load <b>and the store</b>, 2 cycles: <b>it decides</b>;<br>port P3: the multiplication, 1 cycle;<br>ports P0+P2+P3: the multiplication, the 2 INT instructions and the branch, 4 ÷ 3 = 1.33 cycles;<br>dispatch: 6 ÷ 4 = 1.5 cycles.</p><p>If you said 1, you counted only the chain. If you said 1.5, you forgot that the store also uses P1: without it, dispatch would rule.</p>",
+          "es": "<p>Tu predicción: {{answerCheck.scale-predict.0}}. El simulador: <b>{{cyclesPerAlgOp}}</b> ciclos por operación.</p><p style=\"padding-left:1.2em\">cadena de dependencias más larga: la de i, 1 ciclo;<br>puerto P1: la carga (load) <b>y el almacenamiento</b>, 2 ciclos: <b>es el que decide</b>;<br>puerto P3: la multiplicación, 1 ciclo;<br>puertos P0+P2+P3: la multiplicación, las 2 instrucciones INT y el salto, 4 ÷ 3 = 1,33 ciclos;<br>dispatch: 6 ÷ 4 = 1,5 ciclos.</p><p>Si dijiste 1, contaste solo la cadena. Si dijiste 1,5, olvidaste que el almacenamiento también usa P1: sin él, mandaría el dispatch.</p>",
+          "ca": "<p>La teva predicció: {{answerCheck.scale-predict.0}}. El simulador: <b>{{cyclesPerAlgOp}}</b> cicles per operació.</p><p style=\"padding-left:1.2em\">cadena de dependències més llarga: la de i, 1 cicle;<br>port P1: la càrrega (load) <b>i l'emmagatzematge</b>, 2 cicles: <b>és el que decideix</b>;<br>port P3: la multiplicació, 1 cicle;<br>ports P0+P2+P3: la multiplicació, les 2 instruccions INT i el salt, 4 ÷ 3 = 1,33 cicles;<br>dispatch: 6 ÷ 4 = 1,5 cicles.</p><p>Si vas dir 1, vas comptar només la cadena. Si vas dir 1,5, vas oblidar que l'emmagatzematge també fa servir P1: sense ell, manaria el dispatch.</p>"
         },
         "anchor": "#right-panel",
         "position": "inside-top-left",
@@ -2290,11 +2290,56 @@
           "sidePanel:show",
           "selectProgram:SCALE",
           "switchTo:simulationComponent",
-          "runSimulation"
+          "programView:perf"
         ],
         "next": [
           "scale-buy"
-        ]
+        ],
+        "guide": {
+          "again": {
+            "en": "See the animation again",
+            "es": "Ver otra vez la animación",
+            "ca": "Tornar a veure l'animació"
+          },
+          "stops": [
+            {
+              "targets": [
+                "#run-simulation-button"
+              ],
+              "press": [
+                "runSimulation"
+              ],
+              "text": {
+                "en": "<p>We simulate <span class=\"prog\">SCALE</span> on <span class=\"cpu\">L3-CPU</span>.</p>",
+                "es": "<p>Simulamos <span class=\"prog\">SCALE</span> en <span class=\"cpu\">L3-CPU</span>.</p>",
+                "ca": "<p>Simulem <span class=\"prog\">SCALE</span> a <span class=\"cpu\">L3-CPU</span>.</p>"
+              }
+            },
+            {
+              "targets": [
+                "#cycles-per-alg-op-item"
+              ],
+              "text": {
+                "en": "<p><b><span class=\"prog\">SCALE</span>: {{cyclesPerAlgOp}}</b> cycles per operation.</p>",
+                "es": "<p><b><span class=\"prog\">SCALE</span>: {{cyclesPerAlgOp}}</b> ciclos por operación.</p>",
+                "ca": "<p><b><span class=\"prog\">SCALE</span>: {{cyclesPerAlgOp}}</b> cicles per operació.</p>"
+              }
+            },
+            {
+              "targets": [
+                "#pd-port-1"
+              ],
+              "text": {
+                "en": "<p><b>P1</b>, at 100%, is the limit. P0 is near 100% only because it takes INT instructions that could also go to P2.</p>",
+                "es": "<p><b>P1</b>, al 100%, es el límite. P0 está cerca del 100% solo porque recibe instrucciones INT que también podrían ir a P2.</p>",
+                "ca": "<p><b>P1</b>, al 100%, és el límit. P0 és a prop del 100% només perquè rep instruccions INT que també podrien anar a P2.</p>"
+              }
+            }
+          ],
+          "end": [
+            "runSimulation"
+          ]
+        }
       },
       {
         "id": "scale-buy",
@@ -2401,9 +2446,9 @@
           "ca": "Prediu: quant hi guanyaràs?"
         },
         "questionText": {
-          "en": "<p><span class=\"cpu\">L3-MEM</span>, on the left, is <span class=\"cpu\">L3-CPU</span> with <b>two ports</b> for loads and stores. <b>How many cycles per operation will <span class=\"prog\">SCALE</span> take?</b></p>",
-          "es": "<p><span class=\"cpu\">L3-MEM</span>, a la izquierda, es <span class=\"cpu\">L3-CPU</span> con <b>dos puertos</b> para cargas (loads) y almacenamientos. <b>¿Cuántos ciclos por operación tardará <span class=\"prog\">SCALE</span>?</b></p>",
-          "ca": "<p><span class=\"cpu\">L3-MEM</span>, a l'esquerra, és <span class=\"cpu\">L3-CPU</span> amb <b>dos ports</b> per a càrregues (loads) i emmagatzematges. <b>Quants cicles per operació trigarà <span class=\"prog\">SCALE</span>?</b></p>"
+          "en": "<p><span class=\"cpu\">L4-MEM</span>, on the left, is <span class=\"cpu\">L3-CPU</span> with <b>two ports</b> for loads and stores. <b>How many cycles per operation will <span class=\"prog\">SCALE</span> take?</b></p>",
+          "es": "<p><span class=\"cpu\">L4-MEM</span>, a la izquierda, es <span class=\"cpu\">L3-CPU</span> con <b>dos puertos</b> para cargas (loads) y almacenamientos. <b>¿Cuántos ciclos por operación tardará <span class=\"prog\">SCALE</span>?</b></p>",
+          "ca": "<p><span class=\"cpu\">L4-MEM</span>, a l'esquerra, és <span class=\"cpu\">L3-CPU</span> amb <b>dos ports</b> per a càrregues (loads) i emmagatzematges. <b>Quants cicles per operació trigarà <span class=\"prog\">SCALE</span>?</b></p>"
         },
         "answerMode": "numbers",
         "answers": [],
@@ -2429,7 +2474,7 @@
         "wWidth": 440,
         "actions": [
           "revertProcessor",
-          "selectProcessor:L3-MEM",
+          "selectProcessor:L4-MEM",
           "sidePanel:show",
           "selectProgram:SCALE",
           "programView:perf",
@@ -2448,21 +2493,20 @@
           "ca": "El nou coll d'ampolla"
         },
         "description": {
-          "en": "<p>Your prediction: {{answerCheck.scale-new.0}}. The simulator: <b>{{cyclesPerAlgOp}}</b> cycles per operation.</p><p>The loads and stores need now 2 ÷ 2 = 1 cycle, like the chain of dependences of i. But <b>dispatch</b> still needs 6 ÷ 4 = <b>1.5</b>, and takes over. If you expected 1, half, you forgot the limit that came behind.</p><p>Check it in the <b>Static Analysis</b> panel: now the mark max is on Dispatch.</p><p>You have analysed a loop and a processor that you had not seen: its time, what limits it, what to buy and what you gain.</p>",
-          "es": "<p>Tu predicción: {{answerCheck.scale-new.0}}. El simulador: <b>{{cyclesPerAlgOp}}</b> ciclos por operación.</p><p>Las cargas (loads) y los almacenamientos necesitan ahora 2 ÷ 2 = 1 ciclo, como la cadena de dependencias de i. Pero el <b>dispatch</b> sigue necesitando 6 ÷ 4 = <b>1,5</b>, y pasa a mandar. Si esperabas 1, la mitad, olvidaste el límite que venía detrás.</p><p>Compruébalo en el panel de <b>Análisis estático</b>: ahora la marca max está en Dispatch.</p><p>Has analizado un bucle y un procesador que no habías visto: cuánto tarda, qué lo limita, qué comprar y cuánto se gana.</p>",
-          "ca": "<p>La teva predicció: {{answerCheck.scale-new.0}}. El simulador: <b>{{cyclesPerAlgOp}}</b> cicles per operació.</p><p>Les càrregues (loads) i els emmagatzematges necessiten ara 2 ÷ 2 = 1 cicle, com la cadena de dependències de i. Però el <b>dispatch</b> continua necessitant 6 ÷ 4 = <b>1,5</b>, i passa a manar. Si esperaves 1, la meitat, vas oblidar el límit que venia darrere.</p><p>Comprova-ho al panell d'<b>Anàlisi estàtica</b>: ara la marca max és a Dispatch.</p><p>Has analitzat un bucle i un processador que no havies vist: quant triga, què el limita, què comprar i quant s'hi guanya.</p>"
+          "en": "<p>The loads and stores need now 2 ÷ 2 = 1 cycle, like the chain of dependences of i. But <b>dispatch</b> still needs 6 ÷ 4 = <b>1.5</b>, and takes over. If you expected 1, half, you forgot the limit that came behind.</p><p class=\"card-key\">Improve only what limits, and look at the limit that comes behind.</p>",
+          "es": "<p>Las cargas (loads) y los almacenamientos necesitan ahora 2 ÷ 2 = 1 ciclo, como la cadena de dependencias de i. Pero el <b>dispatch</b> sigue necesitando 6 ÷ 4 = <b>1,5</b>, y pasa a mandar. Si esperabas 1, la mitad, olvidaste el límite que venía detrás.</p><p class=\"card-key\">Mejora solo lo que limita, y mira qué límite viene detrás.</p>",
+          "ca": "<p>Les càrregues (loads) i els emmagatzematges necessiten ara 2 ÷ 2 = 1 cicle, com la cadena de dependències de i. Però el <b>dispatch</b> continua necessitant 6 ÷ 4 = <b>1,5</b>, i passa a manar. Si esperaves 1, la meitat, vas oblidar el límit que venia darrere.</p><p class=\"card-key\">Millora només el que limita, i mira quin límit ve darrere.</p>"
         },
         "anchor": "#right-panel",
         "position": "inside-top-left",
         "wWidth": 620,
         "actions": [
           "revertProcessor",
-          "selectProcessor:L3-MEM",
+          "selectProcessor:L4-MEM",
           "reveal:analysis,timeline",
           "sidePanel:show",
           "selectProgram:SCALE",
-          "switchTo:simulationComponent",
-          "runSimulation"
+          "switchTo:simulationComponent"
         ],
         "next": [
           "welcome"
@@ -2473,7 +2517,70 @@
             "es": "Volver al contenido",
             "ca": "Torna al contingut"
           }
-        ]
+        ],
+        "guide": {
+          "again": {
+            "en": "See the animation again",
+            "es": "Ver otra vez la animación",
+            "ca": "Tornar a veure l'animació"
+          },
+          "stops": [
+            {
+              "targets": [
+                "#run-simulation-button"
+              ],
+              "press": [
+                "runSimulation"
+              ],
+              "text": {
+                "en": "<p>We simulate <span class=\"prog\">SCALE</span> on <span class=\"cpu\">L4-MEM</span>.</p>",
+                "es": "<p>Simulamos <span class=\"prog\">SCALE</span> en <span class=\"cpu\">L4-MEM</span>.</p>",
+                "ca": "<p>Simulem <span class=\"prog\">SCALE</span> a <span class=\"cpu\">L4-MEM</span>.</p>"
+              }
+            },
+            {
+              "targets": [
+                "#cycles-per-alg-op-item"
+              ],
+              "text": {
+                "en": "<p><b><span class=\"prog\">SCALE</span>: {{cyclesPerAlgOp}}</b> cycles per operation; on <span class=\"cpu\">L3-CPU</span>, 2.01. You said {{answerCheck.scale-new.0}}.</p>",
+                "es": "<p><b><span class=\"prog\">SCALE</span>: {{cyclesPerAlgOp}}</b> ciclos por operación; en <span class=\"cpu\">L3-CPU</span>, 2,01. Dijiste {{answerCheck.scale-new.0}}.</p>",
+                "ca": "<p><b><span class=\"prog\">SCALE</span>: {{cyclesPerAlgOp}}</b> cicles per operació; a <span class=\"cpu\">L3-CPU</span>, 2,01. Vas dir {{answerCheck.scale-new.0}}.</p>"
+              }
+            },
+            {
+              "targets": [
+                "#throughput-bounds tr[data-resource=\"Dispatch\"], #throughput-bounds tr[data-resource=\"Retire\"]",
+                "#throughput-bounds tr[data-resource=\"P1+P4\"]"
+              ],
+              "actions": [
+                "switchTo:staticAnalysisComponent",
+                "waitFor:#latency-bounds [data-chain]"
+              ],
+              "text": {
+                "en": "<p>In the Static Analysis panel, the mark max is now on Dispatch and Retire: 6 ÷ 4 = 1.5. The two memory ports, P1+P4, need 1.</p>",
+                "es": "<p>En el panel de análisis estático, la marca max está ahora en Dispatch y Retire: 6 ÷ 4 = 1,5. Los dos puertos de memoria, P1+P4, necesitan 1.</p>",
+                "ca": "<p>Al panell d'anàlisi estàtica, la marca max és ara a Dispatch i Retire: 6 ÷ 4 = 1,5. Els dos ports de memòria, P1+P4, necessiten 1.</p>"
+              }
+            },
+            {
+              "targets": [
+                "#pd-dispatch, #pd-retire"
+              ],
+              "actions": [
+                "switchTo:simulationComponent"
+              ],
+              "text": {
+                "en": "<p>And in the Processor panel, <b>dispatch</b> is at 99%. P0 and P2 too, but their INT instructions could also go to P3, which has free cycles.</p>",
+                "es": "<p>Y en el panel del procesador, <b>dispatch</b> está al 99%. P0 y P2 también, pero sus instrucciones INT también podrían ir a P3, que tiene ciclos libres.</p>",
+                "ca": "<p>I al panell del processador, <b>dispatch</b> és al 99%. P0 i P2 també, però les seves instruccions INT també podrien anar a P3, que té cicles lliures.</p>"
+              }
+            }
+          ],
+          "end": [
+            "runSimulation"
+          ]
+        }
       },
       {
         "id": "summary",
