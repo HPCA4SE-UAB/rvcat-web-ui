@@ -218,15 +218,17 @@ Each step needs the data of the previous one: **`{{cycles}}` cycles**, mostly wa
 
 **C8.1** (Box 1/2)
 
-Searching **key** in a sorted table.
+Searching `key` in a sorted table.
 
 Each step looks at the element in the middle, and discards half of the table.
 
 **C8.2** (Box 2/2)
 
-The first instruction reads **t**; the following instructions use **t** to provide the **b** of the next step.
+The first instruction reads `t`; the following instructions use `t` to provide the `b` of the next step.
 
 The next read cannot start before: it does not know where to look.
+
+You can analyse the dependences in a graph like the one shown.
 
 **After answering:**
 
@@ -464,15 +466,17 @@ Cada paso necesita el dato del anterior: **`{{cycles}}` ciclos**, casi siempre e
 
 **C8.1** (Recuadro 1/2)
 
-Buscar **key** en una tabla ordenada.
+Buscar `key` en una tabla ordenada.
 
 Cada paso mira el elemento del medio y descarta la mitad de la tabla.
 
 **C8.2** (Recuadro 2/2)
 
-La primera instrucción lee **t**; las instrucciones siguientes usan **t** para dar la **b** del paso siguiente.
+La primera instrucción lee `t`; las instrucciones siguientes usan `t` para dar la `b` del paso siguiente.
 
 La lectura siguiente no puede empezar antes: no sabe dónde mirar.
+
+Puedes analizar las dependencias en un grafo como el que se muestra.
 
 **Después de responder:**
 
@@ -710,15 +714,17 @@ Cada pas necessita la dada de l'anterior: **`{{cycles}}` cicles**, gairebé semp
 
 **C8.1** (Requadre 1/2)
 
-Cercar **key** en una taula ordenada.
+Cercar `key` en una taula ordenada.
 
 Cada pas mira l'element del mig i descarta la meitat de la taula.
 
 **C8.2** (Requadre 2/2)
 
-La primera instrucció llegeix **t**; les instruccions següents fan servir **t** per donar la **b** del pas següent.
+La primera instrucció llegeix `t`; les instruccions següents fan servir `t` per donar la `b` del pas següent.
 
 La lectura següent no pot començar abans: no sap on mirar.
+
+Pots analitzar les dependències en un graf com el que es mostra.
 
 **Després de respondre:**
 

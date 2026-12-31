@@ -538,6 +538,8 @@
     padding: 8px 10px; background: #f3f6fb; border-radius: 6px; font-size: 1.1rem;
   }
   .guide-box :deep(code) { font-family: Consolas, monospace; white-space: nowrap; }
+  /* a variable of the program in a text: <code class="var">b</code> */
+  .guide-box :deep(code.var) { background: #e3eaf5; padding: 0 4px; border-radius: 3px; font-weight: 600; }
   .guide-reply { margin-top: 8px; padding: 6px 10px; border-radius: 6px; font-size: 1.1rem; }
   .guide-reply.right { background: #e6f4e7; color: #1b5e20; }
   .guide-reply.wrong { background: #fdecea; color: #8e1b1b; }

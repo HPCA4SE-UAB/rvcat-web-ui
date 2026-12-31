@@ -174,6 +174,7 @@ Parts 2 and 3 of L4 and the older lessons do not follow all of them yet; part 1 
    without bullets: `<p class="card-point"><b>(A)</b> …</p>`. A detail that only some students will ask
    about goes in `<p class="card-note">…</p>` (small and grey).
    A symbol of the timeline in a text goes in a square, as in the timeline: `<span class="cell-sym">·</span>`;
+   a variable of the program, in the stop of a guide, in code print with a soft background: `<code class="var">b</code>`;
    the question the student must think about, `<b class="card-ask">what do they mean?</b>` (bold, a little larger).
 10. **Precise quantities.** Say "N = 500", not "500 elements" (of which vector?); "4 cycles per
    operation", not "4"; "11 instructions inside the loop", not "11 instructions".

@@ -1270,25 +1270,43 @@
                                 "#program-source .ps-line:nth-child(5), #program-source .ps-line:nth-child(6)"
                             ],
                             "text": {
-                                "en": "<p>Searching <b>key</b> in a sorted table.</p><p>Each step looks at the element in the middle, and discards half of the table.</p>",
-                                "es": "<p>Buscar <b>key</b> en una tabla ordenada.</p><p>Cada paso mira el elemento del medio y descarta la mitad de la tabla.</p>",
-                                "ca": "<p>Cercar <b>key</b> en una taula ordenada.</p><p>Cada pas mira l'element del mig i descarta la meitat de la taula.</p>"
+                                "en": "<p>Searching <code class=\"var\">key</code> in a sorted table.</p><p>Each step looks at the element in the middle, and discards half of the table.</p>",
+                                "es": "<p>Buscar <code class=\"var\">key</code> en una tabla ordenada.</p><p>Cada paso mira el elemento del medio y descarta la mitad de la tabla.</p>",
+                                "ca": "<p>Cercar <code class=\"var\">key</code> en una taula ordenada.</p><p>Cada pas mira l'element del mig i descarta la meitat de la taula.</p>"
                             }
                         },
                         {
                             "targets": [
-                                "tr[data-instr=\"2\"], tr[data-instr=\"3\"], tr[data-instr=\"4\"], tr[data-instr=\"5\"]"
+                                "tr[data-instr=\"2\"], tr[data-instr=\"3\"], tr[data-instr=\"4\"], tr[data-instr=\"5\"]",
+                                "#latency-bounds tr.bottleneck",
+                                "#dependence-graph-window"
                             ],
                             "text": {
-                                "en": "<p>The first instruction reads <b>t</b>; the following instructions use <b>t</b> to provide the <b>b</b> of the next step.</p><p>The next read cannot start before: it does not know where to look.</p>",
-                                "es": "<p>La primera instrucción lee <b>t</b>; las instrucciones siguientes usan <b>t</b> para dar la <b>b</b> del paso siguiente.</p><p>La lectura siguiente no puede empezar antes: no sabe dónde mirar.</p>",
-                                "ca": "<p>La primera instrucció llegeix <b>t</b>; les instruccions següents fan servir <b>t</b> per donar la <b>b</b> del pas següent.</p><p>La lectura següent no pot començar abans: no sap on mirar.</p>"
+                                "en": "<p>The first instruction reads <code class=\"var\">t</code>; the following instructions use <code class=\"var\">t</code> to provide the <code class=\"var\">b</code> of the next step.</p><p>The next read cannot start before: it does not know where to look.</p><p>You can analyse the dependences in a graph like the one shown.</p>",
+                                "es": "<p>La primera instrucción lee <code class=\"var\">t</code>; las instrucciones siguientes usan <code class=\"var\">t</code> para dar la <code class=\"var\">b</code> del paso siguiente.</p><p>La lectura siguiente no puede empezar antes: no sabe dónde mirar.</p><p>Puedes analizar las dependencias en un grafo como el que se muestra.</p>",
+                                "ca": "<p>La primera instrucció llegeix <code class=\"var\">t</code>; les instruccions següents fan servir <code class=\"var\">t</code> per donar la <code class=\"var\">b</code> del pas següent.</p><p>La lectura següent no pot començar abans: no sap on mirar.</p><p>Pots analitzar les dependències en un graf com el que es mostra.</p>"
                             },
                             "mark": [
                                 "tr[data-instr=\"2\"]",
                                 "tr[data-instr=\"5\"]"
+                            ],
+                            "actions": [
+                                "reveal:analysis",
+                                "hide:analysisThroughput",
+                                "switchTo:staticAnalysisComponent",
+                                "waitFor:#latency-bounds [data-chain]",
+                                "clickChain:b",
+                                "graphOption:iters=1",
+                                "graphOption:latencies=on",
+                                "graphOption:nonCyclic=off",
+                                "graphOption:text=on",
+                                "graphOption:inputs=off"
                             ]
                         }
+                    ],
+                    "end": [
+                        "closeGraph",
+                        "switchTo:simulationComponent"
                     ]
                 },
                 "doneGuide": {
@@ -1304,7 +1322,11 @@
                                 "en": "<p><b>{{cycles}} cycles</b> for 16 steps: {{cyclesPerAlgOp|0}} cycles per step, nearly always waiting for the memory. <b class=\"card-ask\">How can we improve performance?</b></p>",
                                 "es": "<p><b>{{cycles}} ciclos</b> para 16 pasos: {{cyclesPerAlgOp|0}} ciclos por paso, casi siempre esperando a la memoria. <b class=\"card-ask\">¿Cómo podemos mejorar el rendimiento?</b></p>",
                                 "ca": "<p><b>{{cycles}} cicles</b> per a 16 passos: {{cyclesPerAlgOp|0}} cicles per pas, gairebé sempre esperant la memòria. <b class=\"card-ask\">Com podem millorar el rendiment?</b></p>"
-                            }
+                            },
+                            "actions": [
+                                "closeGraph",
+                                "switchTo:simulationComponent"
+                            ]
                         }
                     ]
                 },
@@ -1333,7 +1355,7 @@
                     "selectProgram:Base",
                     "setN:1000",
                     "setRep:1",
-                    "hide:timeline,cacheTrace",
+                    "hide:timeline,cacheTrace,analysis",
                     "sidePanel:show",
                     "switchTo:simulationComponent"
                 ],
