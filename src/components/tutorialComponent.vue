@@ -236,6 +236,7 @@
           <div v-if="!(isMultiNumeric && currentStep.prefillFrom)" class="question-mode-info">
             <span v-if="currentStep?.answerMode === 'single'">{{ t('Select ONE correct answer') }}</span>
             <span v-else-if="isNumericQuestion">{{ t('Write a number') }}</span>
+            <span v-else-if="isMultiNumeric && currentStep.numericFields?.every(f => f.choices?.length)">{{ t('Choose an answer in each part') }}</span>
             <span v-else-if="isMultiNumeric">{{ t('Write the numbers') }}</span>
             <span v-else>{{ t('Select ALL correct answers') }}</span>
           </div>

@@ -22,7 +22,7 @@ Do the **three parts** in order: at the end of each one you come back here.
 2. Count instead of simulating
 3. A method that gives the minimum time
 
-End: What you can do now
+End: A new loop, and what you can do now
 
 ---
 
@@ -41,7 +41,7 @@ The four programs of Lessons 1 and 2 do the same: add two vectors. With resource
 
 V3, shown on the left, unrolls the loop like V2 and places the parentheses like V1: `sum + ((V[i] + W[i]) + (V[i+1] + W[i+1]))`.
 
-We will analyse what happens when the processor changes: the same latencies, but **fewer resources**, like a real one.
+We will analyze what happens when the processor changes: the same latencies, but **fewer resources**, like a real one.
 
 ---
 
@@ -59,7 +59,7 @@ On a new processor, with fewer resources and the same latencies, if one of the f
 
 **After answering:**
 
-**V3 takes `{{cyclesPerAlgOp}}` cycles per operation, twice as long as before** (1). The others do not change: 4, 2 and 4 cycles per operation. You can check it: choose each program on the left and simulate it.
+**V3 takes `{{cyclesPerAlgOp}}` cycles per operation, twice as long as before** (1). Base, V1 and V2 do not change: 4, 2 and 4 cycles per operation. You can check it: choose each program on the left and simulate it.
 
 The chain of dependences of V3 is the same, and the rule studied in Lesson 2 predicts a time of 1 cycle per operation. The rule is not wrong: something is missing.
 
@@ -165,10 +165,10 @@ The addition **[1,6] a = a + b** has many cells with a dot (·), and then one wi
 **What happened?**
 
 - **It waited for its inputs; then for the port, taken by [0,8]** — *✅ Right*
-  - Yes: its last load, [1,3], finished in cycle 10. In cycle 11 port P3 started [0,8] a = a + d, which is older, and [1,6], which can only use P3, had to leave its turn. You can already tell the two causes of any wait.
+  - Yes: it waited for [1,3] (·), and then gave P3 up to [0,8], which is older (*).
 - **In cycle 11 it was still waiting for its load [1,3] b = W[i]** — *❌ Wrong*
   - In which cycle is the last E cell of [1,3]?
-- **The dot symbols (·) represent waits for the inputs of the instruction; the * is because the load [1,5] took the port** — *❌ Wrong*
+- **The dots, for its inputs; the * because the load [1,5] took its port** — *❌ Wrong*
   - The loads use P1. Which port executes the float additions?
 - **It waited for [0,9] sum = sum + a, because the chain of dependences of sum goes first** — *❌ Wrong*
   - [1,6] adds two loaded values: does it need sum?
@@ -330,7 +330,7 @@ Now **V2**: 11 instructions in each iteration, which does 2 operations.
 - *If too high:* Each resource on its own: do not add loads and additions. And the INT instructions can go to P0 or P2: they do not need P3.
 
 **3. Time per operation** — Right answer: 4 cycles/alg oper (tolerance 0.01)
-- *If right:* Yes: the largest, 8, for 2 operations: 4 cycles per operation, at least. The simulator gives just that: **you have computed the time of a loop on a processor without simulating it**.
+- *If right:* Yes: the largest, 8, for 2 operations: 4 cycles per operation, at least. It is what the simulator measured in card 3: **you have computed the time of a loop on a processor without simulating it**.
 - *If wrong:* The largest of the two limits is the time of an **iteration**, which does 2 operations.
 
 **Hint:** The same steps as with Base: the longest chain of dependences, the busiest resource, the largest of both, and divide by the operations.
@@ -371,16 +371,15 @@ Before you read the conclusions of this part, **answer briefly**, in your own wo
 
 *id: `method` · step*
 
-You have already done it, in pieces. In order, with V3 as the example:
+You have already done it, in pieces. In order:
 
-1. **The chains of dependences**: find those that go from an iteration to the next one, and add the latencies of each dependence; the longest chain gives the limit. *V3: 2 cycles.*
+1. **The chains of dependences**: find those that go from an iteration to the next one, and add the latencies of their instructions; the longest chain gives the limit.
 
-1. **The resources**: count the instructions that must use each resource, and divide by how many instructions it can start per cycle. *V3: 4, 4 and 2.75.*
+1. **The resources**: count the instructions that must use each resource, and divide by how many instructions it can start per cycle.
 
-1. **The largest** of all is the minimum time of an iteration, and what sets it is the only thing worth improving. *V3: 4 cycles per iteration, which does 2 operations; the ports P1 and P3, not the chain.*
+1. **The largest** of all is the minimum time of an iteration, and what sets it is the only thing worth improving.
 
-1. **Simulate** to check. *V3: 2.01 cycles per operation.*  
-The method gives a minimum.
+1. **Simulate** to check: the method gives a minimum.
 
 ---
 
@@ -391,15 +390,15 @@ The method gives a minimum.
 The panel gets the same numbers as you.  
 Use it to check your analysis, or for complex loops.
 
-As a general rule, certain **groups of ports**, such as P0+P2+P3, must also be considered, but in the programs of this lesson they never set a limit. We will analyze them in the next lesson.
+As a general rule, certain **groups of ports**, such as P0+P2+P3, must also be considered, but in the programs of this lesson they never set a limit. We will analyze them in Lesson 4.
 
 **C16.1** (Box 1/3)
 
-This panel does steps 1 to 3, without simulating. Step 1 you know from Lesson 2: a row for each chain of dependences between iterations. Its name: **latency bound**, the minimum that the dependences set. That of sum in V3: **2 cycles**.
+This panel does steps 1 to 3, without simulating. Step 1 you know from Lesson 2: a row for each chain of dependences between iterations. Its name: **latency bound**, the minimum that the dependences set. The chain sum → sum: **2 cycles per iteration**.
 
 **C16.2** (Box 2/3)
 
-Step 2. **Throughput bound**: each row is a resource. They are your numbers: **4** for P1 and for P3, **2.75** for dispatch (and retire, which has the same width).
+Step 2. **Throughput bound**: each row is a resource. They are your numbers: **4 cycles** for P1 and for P3, **2.75 cycles** for dispatch (and retire, which has the same width).
 
 **C16.3** (Box 3/3)
 
@@ -507,7 +506,33 @@ Before you read the conclusions of this part, **answer briefly**, in your own wo
 
 ---
 
-## Card 20 — What you can do now
+## Question 20 — A new loop
+
+*id: `final-check` · question · numbers*
+
+A loop on L3-CPU, per iteration: chain of dependences of sum of 3 cycles, 5 loads, 2 float additions and 11 instructions.
+
+**Answer these three questions about the loop.**
+
+**1. The timeline. A load has cells with an asterisk (*) before its first E. What does it wait for?** — Right answer: Port P1 (buttons: Its inputs / Port P1 / To retire in order)
+- *If right:* Yes: an asterisk (*) is a busy port; a dot (·), an input that is not ready. The 5 loads can only use P1.
+- *If wrong:* Which symbol does the timeline use for the inputs, and which one for a port?
+
+**2. The minimum time. How many cycles per iteration, at least?** — Right answer: 5 (buttons: 3 / 5 / 12.75)
+- *If right:* Yes: the largest of the limits, the loads (5 ÷ 1). The chain gives 3, the additions 2, dispatch 2.75: all of them work at the same time.
+- *If wrong:* Compute each limit on its own: the time must satisfy all of them at once.
+
+**3. What to improve. Would an addition of 1 cycle make it faster?** — Right answer: No (buttons: Yes / No)
+- *If right:* No: the loads limit it (5), not the chain (3). An improvement helps only if it acts on what limits.
+- *If wrong:* Which limit sets the 5 cycles? Does it change with a faster addition?
+
+**Hint:** For each resource: its instructions ÷ how many it can start per cycle. The chain counts too.
+
+**Show me:** Limits per iteration: chain 3; loads 5 ÷ 1 = 5; additions 2 ÷ 1 = 2; dispatch 11 ÷ 4 = 2.75.
+
+---
+
+## Card 21 — What you can do now
 
 *id: `summary` · step*
 
@@ -520,16 +545,6 @@ Before you read the conclusions of this part, **answer briefly**, in your own wo
 Before the method you said that the program to take longer would be: "**`{{choice.predict-real}}`**".
 
 The method gives a **minimum**. **In Lesson 4**: when a loop takes longer, and which processor you would buy.
-
-Before you read the conclusions of the lesson, **write your own**: the **3 most important ideas** that you think you have learned in the whole lesson, one sentence for each one.
-
-**Conclusions:**
-
-1. **With few resources, the longest chain of dependences is only a minimum**: the critical path of the execution also goes through waits for a busy port (cells with an asterisk, *), not only for inputs (with a dot, ·). That is why V3 goes from 1 to 2 cycles per operation with the same chain.
-
-2. **The minimum time of a loop is the largest of its bounds, and it is computed without simulating**: one for each chain (the sum of its latencies) and one for each resource (its instructions ÷ its capacity). Latency does not count here: the ports are pipelined.
-
-3. **An improvement helps only if it acts on what limits, and only until another limit takes over.** Base was limited by the chain of dependences of sum: it goes from 4 to 2. V3 was already limited by the ports: it stays at 2.
 
 # Castellano: Lección 3. ¿Y si no hay sitio para todas?
 
@@ -555,7 +570,7 @@ Haz las **tres partes** en orden: al final de cada una vuelves aquí.
 2. Contar en vez de simular
 3. Un método que da el tiempo mínimo
 
-Final: Lo que ya sabes hacer
+Final: Un bucle nuevo, y lo que ya sabes hacer
 
 ---
 
@@ -572,7 +587,7 @@ Los cuatro programas de las lecciones 1 y 2 hacen lo mismo: sumar dos vectores. 
 | **V2** | 2 | 2 + 2 + 2 + 2 | 4 |
 | **V3** | 2 | 2 | **1** |
 
-V3, mostrado a la izquierda, desenrolla el bucle como V2 y tiene los paréntesis usados como V1: `sum + ((V[i] + W[i]) + (V[i+1] + W[i+1]))`.
+V3, mostrado a la izquierda, desenrolla el bucle como V2 y coloca los paréntesis como V1: `sum + ((V[i] + W[i]) + (V[i+1] + W[i+1]))`.
 
 Analizaremos qué ocurre al cambiar el procesador: las mismas latencias, pero **menos recursos**, como uno real.
 
@@ -592,7 +607,7 @@ En un procesador nuevo, con menos recursos y las mismas latencias, si uno de los
 
 **Después de responder:**
 
-**V3 tarda `{{cyclesPerAlgOp}}` ciclos por operación, el doble que antes** (1). Los demás no cambian: 4, 2 y 4 ciclos por operación. Puedes comprobarlo: elige cada programa a la izquierda y simúlalo.
+**V3 tarda `{{cyclesPerAlgOp}}` ciclos por operación, el doble que antes** (1). Base, V1 y V2 no cambian: 4, 2 y 4 ciclos por operación. Puedes comprobarlo: elige cada programa a la izquierda y simúlalo.
 
 La cadena de dependencias de V3 es la misma, y la regla estudiada en la Lección 2 predice un tiempo de 1 ciclo por operación. La regla no está mal: le falta algo.
 
@@ -642,7 +657,7 @@ En el ciclo 5 se están ejecutando (celdas **E**) cuatro cargas (loads), todas e
 - **Es una aproximación del timeline, que dibuja las cuatro a la vez** — *❌ Incorrecta*
   - No: el procesador funciona realmente así.
 
-**Pista:** Un load tarda 4 ciclos en su puerto, pero el puerto puede empezar una instrucción nueva cada ciclo. Piensa en una cadena de montaje.
+**Pista:** Una carga tarda 4 ciclos en su puerto, pero el puerto puede empezar una instrucción nueva cada ciclo. Piensa en una cadena de montaje.
 
 **Muéstrame:** Compara la primera celda E de [0,2], [0,3], [0,4] y [0,5]: ciclos 2, 3, 4 y 5. Cada carga (load) avanza por las etapas de la unidad un ciclo detrás de la anterior.
 
@@ -698,10 +713,10 @@ La suma **[1,6] a = a + b** tiene muchas celdas con un punto (·), y después un
 **¿Qué ha pasado?**
 
 - **Esperó a sus entradas; luego, al puerto, que ocupó [0,8]** — *✅ Correcta*
-  - Sí: su última carga (load), [1,3], acabó en el ciclo 10. En el ciclo 11 el puerto P3 empezó [0,8] a = a + d, más antigua, y [1,6], que solo puede usar P3, tuvo que ceder el turno. Ya sabes distinguir las dos causas de cualquier espera.
+  - Sí: esperó a [1,3] (·), y luego cedió P3 a [0,8], más antigua (*).
 - **En el ciclo 11 todavía esperaba a su carga (load) [1,3] b = W[i]** — *❌ Incorrecta*
   - ¿En qué ciclo está la última celda E de [1,3]?
-- **Los símbolos de punto (·) representan esperas a las entradas de la instrucción; el * es porque la carga [1,5] le ocupó el puerto** — *❌ Incorrecta*
+- **Los puntos, por sus entradas; el * porque la carga [1,5] le ocupó el puerto** — *❌ Incorrecta*
   - Las cargas (loads) usan P1. ¿Qué puerto ejecuta las sumas de floats?
 - **Esperaba a [0,9] sum = sum + a, porque la cadena de dependencias de sum va primero** — *❌ Incorrecta*
   - [1,6] suma dos valores cargados: ¿necesita sum?
@@ -863,7 +878,7 @@ Ahora **V2**: 11 instrucciones en cada iteración, que hace 2 operaciones.
 - *Si se pasa:* Cada recurso por separado: no sumes cargas (loads) y sumas. Y las instrucciones INT pueden ir a P0 o P2: no necesitan P3.
 
 **3. Tiempo por operación** — Respuesta correcta: 4 ciclos/oper. alg. (tolerancia 0.01)
-- *Si acierta:* Sí: el mayor, 8, para 2 operaciones: 4 ciclos por operación, como mínimo. El simulador da justo eso: **has calculado el tiempo de un bucle en un procesador sin simularlo**.
+- *Si acierta:* Sí: el mayor, 8, para 2 operaciones: 4 ciclos por operación, como mínimo. Es lo que medía el simulador en la tarjeta 3: **has calculado el tiempo de un bucle en un procesador sin simularlo**.
 - *Si falla:* El mayor de los dos límites es el tiempo de una **iteración**, que hace 2 operaciones.
 
 **Pista:** Los mismos pasos que con Base: la cadena de dependencias más larga, el recurso más ocupado, el mayor de los dos, y dividir por las operaciones.
@@ -904,16 +919,15 @@ Antes de leer las conclusiones de esta parte, **responde brevemente**, con tus p
 
 *id: `method` · step*
 
-Ya lo has hecho, por partes. En orden, con V3 como ejemplo:
+Ya lo has hecho, por partes. En orden:
 
-1. **Las cadenas de dependencias**: busca las que pasan de una iteración a la siguiente, y suma las latencias de cada dependencia; la cadena más larga da el límite. *V3: 2 ciclos.*
+1. **Las cadenas de dependencias**: busca las que pasan de una iteración a la siguiente, y suma las latencias de sus instrucciones; la cadena más larga da el límite.
 
-1. **Los recursos**: cuenta las instrucciones que tienen que usar cada recurso, y divide por cuántas instrucciones puede empezar por ciclo. *V3: 4, 4 y 2,75.*
+1. **Los recursos**: cuenta las instrucciones que tienen que usar cada recurso, y divide por cuántas instrucciones puede empezar por ciclo.
 
-1. **El mayor** de todos es el tiempo mínimo de una iteración, y su responsable es lo único que tiene sentido mejorar. *V3: 4 ciclos por iteración, que hace 2 operaciones; los puertos P1 y P3, no la cadena.*
+1. **El mayor** de todos es el tiempo mínimo de una iteración, y su responsable es lo único que tiene sentido mejorar.
 
-1. **Simula** para comprobarlo. *V3: 2,01 ciclos por operación.*  
-El método da un mínimo.
+1. **Simula** para comprobarlo: el método da un mínimo.
 
 ---
 
@@ -924,15 +938,15 @@ El método da un mínimo.
 El panel obtiene los mismos números que tú.  
 Sirve para comprobar tu análisis, o para bucles complejos.
 
-Como regla general, se deben considerar también ciertos **grupos de puertos**, como P0+P2+P3, pero en los programas de esta lección nunca suponen un límite. Lo analizaremos en la próxima lección.
+Como regla general, se deben considerar también ciertos **grupos de puertos**, como P0+P2+P3, pero en los programas de esta lección nunca suponen un límite. Los analizaremos en la Lección 4.
 
 **C16.1** (Recuadro 1/3)
 
-Este panel hace los pasos 1 a 3, sin simular. El paso 1 ya lo conoces de la Lección 2: una fila por cadena de dependencias entre iteraciones. Su nombre: **cota de latencia**, el mínimo que fijan las dependencias. La de sum en V3: **2 ciclos**.
+Este panel hace los pasos 1 a 3, sin simular. El paso 1 ya lo conoces de la Lección 2: una fila por cadena de dependencias entre iteraciones. Su nombre: **cota de latencia**, el mínimo que fijan las dependencias. La cadena sum → sum: **2 ciclos por iteración**.
 
 **C16.2** (Recuadro 2/3)
 
-Paso 2. **Cota de throughput**: cada fila es un recurso. Son tus números: **4** para P1 y para P3, **2,75** para dispatch (y retire, que tiene el mismo ancho).
+Paso 2. **Cota de throughput**: cada fila es un recurso. Son tus números: **4 ciclos** para P1 y para P3, **2,75 ciclos** para dispatch (y retire, que tiene el mismo ancho).
 
 **C16.3** (Recuadro 3/3)
 
@@ -1040,7 +1054,33 @@ Antes de leer las conclusiones de esta parte, **responde brevemente**, con tus p
 
 ---
 
-## Tarjeta 20 — Lo que ya sabes hacer
+## Pregunta 20 — Un bucle nuevo
+
+*id: `final-check` · question · numbers*
+
+Un bucle en L3-CPU, por iteración: cadena de dependencias de sum de 3 ciclos, 5 cargas (loads), 2 sumas de floats y 11 instrucciones.
+
+**Responde a estas tres preguntas sobre el bucle.**
+
+**1. El timeline. Una carga tiene celdas con un asterisco (*) antes de su primera E. ¿A qué espera?** — Respuesta correcta: Al puerto P1 (botones: A sus entradas / Al puerto P1 / A retirarse en orden)
+- *Si acierta:* Sí: un asterisco (*) es un puerto ocupado; un punto (·), una entrada que no está lista. Las 5 cargas solo pueden usar P1.
+- *Si falla:* ¿Qué símbolo usa el timeline para las entradas, y cuál para un puerto?
+
+**2. El tiempo mínimo. ¿Cuántos ciclos por iteración, como mínimo?** — Respuesta correcta: 5 (botones: 3 / 5 / 12,75)
+- *Si acierta:* Sí: el mayor de los límites, las cargas (5 ÷ 1). La cadena da 3, las sumas 2, el dispatch 2,75: todos trabajan a la vez.
+- *Si falla:* Calcula cada límite por separado: el tiempo tiene que cumplirlos todos a la vez.
+
+**3. Qué mejorar. ¿Lo haría más rápido una suma de 1 ciclo?** — Respuesta correcta: No (botones: Sí / No)
+- *Si acierta:* No: lo limitan las cargas (5), no la cadena (3). Una mejora solo ayuda si actúa sobre lo que limita.
+- *Si falla:* ¿Qué límite marca los 5 ciclos? ¿Cambia con una suma más rápida?
+
+**Pista:** Para cada recurso: sus instrucciones ÷ cuántas puede empezar por ciclo. La cadena también cuenta.
+
+**Muéstrame:** Límites por iteración: cadena 3; cargas 5 ÷ 1 = 5; sumas 2 ÷ 1 = 2; dispatch 11 ÷ 4 = 2,75.
+
+---
+
+## Tarjeta 21 — Lo que ya sabes hacer
 
 *id: `summary` · step*
 
@@ -1053,16 +1093,6 @@ Antes de leer las conclusiones de esta parte, **responde brevemente**, con tus p
 Antes del método dijiste que el programa que tardaría más sería: «**`{{choice.predict-real}}`**».
 
 El método da un **mínimo**. **En la Lección 4**: cuándo un bucle tarda más, y qué procesador comprarías.
-
-Antes de leer las conclusiones de la lección, **escribe las tuyas**: las **3 ideas más importantes** que crees haber aprendido en toda la lección, una frase para cada una.
-
-**Conclusiones:**
-
-1. **Con pocos recursos, la cadena de dependencias más larga es solo un mínimo**: el camino crítico de la ejecución también pasa por esperas a un puerto ocupado (celdas con un asterisco, *), no solo a entradas (con un punto, ·). Por eso V3 pasa de 1 a 2 ciclos por operación con la misma cadena.
-
-2. **El tiempo mínimo de un bucle es el mayor de sus límites, y se calcula sin simular**: uno por cada cadena (la suma de sus latencias) y uno por cada recurso (sus instrucciones ÷ su capacidad). En los recursos la latencia no cuenta, porque los puertos están segmentados.
-
-3. **Una mejora solo ayuda si actúa sobre lo que limita, y solo hasta que otro límite pasa a mandar.** A Base la limitaba la cadena de dependencias de sum: pasa de 4 a 2. A V3 ya la limitaban los puertos: se queda en 2.
 
 # Català: Lliçó 3. I si no hi ha lloc per a totes?
 
@@ -1088,7 +1118,7 @@ Fes les **tres parts** en ordre: al final de cadascuna tornes aquí.
 2. Comptar en lloc de simular
 3. Un mètode que dona el temps mínim
 
-Final: El que ja saps fer
+Final: Un bucle nou, i el que ja saps fer
 
 ---
 
@@ -1105,7 +1135,7 @@ Els quatre programes de les lliçons 1 i 2 fan el mateix: sumar dos vectors. Amb
 | **V2** | 2 | 2 + 2 + 2 + 2 | 4 |
 | **V3** | 2 | 2 | **1** |
 
-V3, mostrat a l'esquerra, desenrotlla el bucle com V2 i té els parèntesis posats com V1: `sum + ((V[i] + W[i]) + (V[i+1] + W[i+1]))`.
+V3, mostrat a l'esquerra, desenrotlla el bucle com V2 i col·loca els parèntesis com V1: `sum + ((V[i] + W[i]) + (V[i+1] + W[i+1]))`.
 
 Analitzarem què passa en canviar el processador: les mateixes latències, però **menys recursos**, com un de real.
 
@@ -1125,7 +1155,7 @@ En un processador nou, amb menys recursos i les mateixes latències, si un dels 
 
 **Després de respondre:**
 
-**V3 triga `{{cyclesPerAlgOp}}` cicles per operació, el doble que abans** (1). Els altres no canvien: 4, 2 i 4 cicles per operació. Pots comprovar-ho: tria cada programa a l'esquerra i simula'l.
+**V3 triga `{{cyclesPerAlgOp}}` cicles per operació, el doble que abans** (1). Base, V1 i V2 no canvien: 4, 2 i 4 cicles per operació. Pots comprovar-ho: tria cada programa a l'esquerra i simula'l.
 
 La cadena de dependències de V3 és la mateixa, i la regla estudiada a la Lliçó 2 prediu un temps d'1 cicle per operació. La regla no està malament: li falta alguna cosa.
 
@@ -1175,7 +1205,7 @@ Al cicle 5 s'estan executant (cel·les **E**) quatre càrregues (loads), totes a
 - **És una aproximació del timeline, que dibuixa les quatre alhora** — *❌ Incorrecta*
   - No: el processador funciona realment així.
 
-**Pista:** Un load triga 4 cicles al seu port, però el port pot començar una instrucció nova cada cicle. Pensa en una cadena de muntatge.
+**Pista:** Una càrrega triga 4 cicles al seu port, però el port pot començar una instrucció nova cada cicle. Pensa en una cadena de muntatge.
 
 **Mostra-m'ho:** Compara la primera cel·la E de [0,2], [0,3], [0,4] i [0,5]: cicles 2, 3, 4 i 5. Cada càrrega (load) avança per les etapes de la unitat un cicle darrere de l'anterior.
 
@@ -1231,10 +1261,10 @@ La suma **[1,6] a = a + b** té moltes cel·les amb un punt (·), i després una
 **Què ha passat?**
 
 - **Va esperar les seves entrades; després, el port, que va ocupar [0,8]** — *✅ Correcta*
-  - Sí: la seva última càrrega (load), [1,3], va acabar al cicle 10. Al cicle 11 el port P3 va començar [0,8] a = a + d, més antiga, i [1,6], que només pot fer servir P3, va haver de cedir el torn. Ja saps distingir les dues causes de qualsevol espera.
+  - Sí: va esperar [1,3] (·), i després va cedir P3 a [0,8], més antiga (*).
 - **Al cicle 11 encara esperava la seva càrrega (load) [1,3] b = W[i]** — *❌ Incorrecta*
   - En quin cicle hi ha l'última cel·la E de [1,3]?
-- **Els símbols de punt (·) representen esperes a les entrades de la instrucció; el * és perquè la càrrega [1,5] li va ocupar el port** — *❌ Incorrecta*
+- **Els punts, per les seves entrades; el * perquè la càrrega [1,5] li va ocupar el port** — *❌ Incorrecta*
   - Les càrregues (loads) fan servir P1. Quin port executa les sumes de floats?
 - **Esperava [0,9] sum = sum + a, perquè la cadena de dependències de sum va primer** — *❌ Incorrecta*
   - [1,6] suma dos valors carregats: necessita sum?
@@ -1396,7 +1426,7 @@ Ara **V2**: 11 instruccions a cada iteració, que fa 2 operacions.
 - *Si es passa:* Cada recurs per separat: no sumis càrregues (loads) i sumes. I les instruccions INT poden anar a P0 o P2: no necessiten P3.
 
 **3. Temps per operació** — Resposta correcta: 4 cicles/oper. alg. (tolerància 0.01)
-- *Si encerta:* Sí: el més gran, 8, per a 2 operacions: 4 cicles per operació, com a mínim. El simulador dona just això: **has calculat el temps d'un bucle en un processador sense simular-lo**.
+- *Si encerta:* Sí: el més gran, 8, per a 2 operacions: 4 cicles per operació, com a mínim. És el que mesurava el simulador a la targeta 3: **has calculat el temps d'un bucle en un processador sense simular-lo**.
 - *Si falla:* El més gran dels dos límits és el temps d'una **iteració**, que fa 2 operacions.
 
 **Pista:** Els mateixos passos que amb Base: la cadena de dependències més llarga, el recurs més ocupat, el més gran dels dos, i dividir per les operacions.
@@ -1437,16 +1467,15 @@ Abans de llegir les conclusions d'aquesta part, **respon breument**, amb les tev
 
 *id: `method` · step*
 
-Ja ho has fet, per parts. En ordre, amb V3 com a exemple:
+Ja ho has fet, per parts. En ordre:
 
-1. **Les cadenes de dependències**: busca les que passen d'una iteració a la següent, i suma les latències de cada dependència; la cadena més llarga dona el límit. *V3: 2 cicles.*
+1. **Les cadenes de dependències**: busca les que passen d'una iteració a la següent, i suma les latències de les seves instruccions; la cadena més llarga dona el límit.
 
-1. **Els recursos**: compta les instruccions que han de fer servir cada recurs, i divideix per quantes instruccions pot començar per cicle. *V3: 4, 4 i 2,75.*
+1. **Els recursos**: compta les instruccions que han de fer servir cada recurs, i divideix per quantes instruccions pot començar per cicle.
 
-1. **El més gran** de tots és el temps mínim d'una iteració, i el seu responsable és l'únic que té sentit millorar. *V3: 4 cicles per iteració, que fa 2 operacions; els ports P1 i P3, no la cadena.*
+1. **El més gran** de tots és el temps mínim d'una iteració, i el seu responsable és l'únic que té sentit millorar.
 
-1. **Simula** per comprovar-ho. *V3: 2,01 cicles per operació.*  
-El mètode dona un mínim.
+1. **Simula** per comprovar-ho: el mètode dona un mínim.
 
 ---
 
@@ -1457,15 +1486,15 @@ El mètode dona un mínim.
 El panell obté els mateixos números que tu.  
 Serveix per comprovar la teva anàlisi, o per a bucles complexos.
 
-Com a regla general, també s'han de considerar certs **grups de ports**, com P0+P2+P3, però en els programes d'aquesta lliçó mai no suposen un límit. Ho analitzarem a la propera lliçó.
+Com a regla general, també s'han de considerar certs **grups de ports**, com P0+P2+P3, però en els programes d'aquesta lliçó mai no suposen un límit. Els analitzarem a la Lliçó 4.
 
 **C16.1** (Requadre 1/3)
 
-Aquest panell fa els passos 1 a 3, sense simular. El pas 1 ja el coneixes de la Lliçó 2: una fila per cadena de dependències entre iteracions. El seu nom: **cota de latència**, el mínim que fixen les dependències. La de sum a V3: **2 cicles**.
+Aquest panell fa els passos 1 a 3, sense simular. El pas 1 ja el coneixes de la Lliçó 2: una fila per cadena de dependències entre iteracions. El seu nom: **cota de latència**, el mínim que fixen les dependències. La cadena sum → sum: **2 cicles per iteració**.
 
 **C16.2** (Requadre 2/3)
 
-Pas 2. **Cota de throughput**: cada fila és un recurs. Són els teus números: **4** per a P1 i per a P3, **2,75** per a dispatch (i retire, que té la mateixa amplada).
+Pas 2. **Cota de throughput**: cada fila és un recurs. Són els teus números: **4 cicles** per a P1 i per a P3, **2,75 cicles** per a dispatch (i retire, que té la mateixa amplada).
 
 **C16.3** (Requadre 3/3)
 
@@ -1573,7 +1602,33 @@ Abans de llegir les conclusions d'aquesta part, **respon breument**, amb les tev
 
 ---
 
-## Targeta 20 — El que ja saps fer
+## Pregunta 20 — Un bucle nou
+
+*id: `final-check` · question · numbers*
+
+Un bucle a L3-CPU, per iteració: cadena de dependències de sum de 3 cicles, 5 càrregues (loads), 2 sumes de floats i 11 instruccions.
+
+**Respon aquestes tres preguntes sobre el bucle.**
+
+**1. El timeline. Una càrrega té cel·les amb un asterisc (*) abans de la seva primera E. Què espera?** — Resposta correcta: El port P1 (botons: Les seves entrades / El port P1 / Retirar-se en ordre)
+- *Si encerta:* Sí: un asterisc (*) és un port ocupat; un punt (·), una entrada que no està a punt. Les 5 càrregues només poden fer servir P1.
+- *Si falla:* Quin símbol fa servir el timeline per a les entrades, i quin per a un port?
+
+**2. El temps mínim. Quants cicles per iteració, com a mínim?** — Resposta correcta: 5 (botons: 3 / 5 / 12,75)
+- *Si encerta:* Sí: el més gran dels límits, les càrregues (5 ÷ 1). La cadena dona 3, les sumes 2, el dispatch 2,75: tots treballen alhora.
+- *Si falla:* Calcula cada límit per separat: el temps els ha de complir tots alhora.
+
+**3. Què millorar. El faria més ràpid una suma d'1 cicle?** — Resposta correcta: No (botons: Sí / No)
+- *Si encerta:* No: el limiten les càrregues (5), no la cadena (3). Una millora només ajuda si actua sobre el que limita.
+- *Si falla:* Quin límit marca els 5 cicles? Canvia amb una suma més ràpida?
+
+**Pista:** Per a cada recurs: les seves instruccions ÷ quantes en pot començar per cicle. La cadena també compta.
+
+**Mostra-m'ho:** Límits per iteració: cadena 3; càrregues 5 ÷ 1 = 5; sumes 2 ÷ 1 = 2; dispatch 11 ÷ 4 = 2,75.
+
+---
+
+## Targeta 21 — El que ja saps fer
 
 *id: `summary` · step*
 
@@ -1586,14 +1641,4 @@ Abans de llegir les conclusions d'aquesta part, **respon breument**, amb les tev
 Abans del mètode vas dir que el programa que trigaria més seria: «**`{{choice.predict-real}}`**».
 
 El mètode dona un **mínim**. **A la Lliçó 4**: quan un bucle triga més, i quin processador compraries.
-
-Abans de llegir les conclusions de la lliçó, **escriu les teves**: les **3 idees més importants** que creus haver après en tota la lliçó, una frase per a cadascuna.
-
-**Conclusions:**
-
-1. **Amb pocs recursos, la cadena de dependències més llarga és només un mínim**: el camí crític de l'execució també passa per esperes a un port ocupat (cel·les amb un asterisc, *), no només a entrades (amb un punt, ·). Per això V3 passa d'1 a 2 cicles per operació amb la mateixa cadena.
-
-2. **El temps mínim d'un bucle és el més gran dels seus límits, i es calcula sense simular**: un per cada cadena (la suma de les seves latències) i un per cada recurs (les seves instruccions ÷ la seva capacitat). En els recursos la latència no compta, perquè els ports són segmentats.
-
-3. **Una millora només ajuda si actua sobre el que limita, i només fins que un altre límit passa a manar.** Base estava limitat per la cadena de dependències de sum: passa de 4 a 2. V3 ja estava limitat pels ports: es queda en 2.
 
