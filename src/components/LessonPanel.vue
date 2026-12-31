@@ -284,9 +284,26 @@
     } catch (e) { console.warn('📘⚠️ Cannot update the tutorial of the lesson', e) }
   }
 
+  // A lesson that the distribution no longer lists leaves the menu (the browser keeps the lessons it
+  // has seen): those of the last visit that are gone, and the lessons replaced before this was kept
+  // (L0A-ooo and L0B-bounds, split into L1-ooo to L4-ports). The lesson in progress stays; the
+  // progress of the students is kept. A lesson loaded from a file is not touched.
+  const DIST_KEY = 'distributionLessons'
+  const RETIRED  = ['L0A-ooo', 'L0B-bounds']
+  function removeRetiredLessons(names) {
+    const gone = new Set([...(read(DIST_KEY) ?? []), ...RETIRED].filter(id => !names.includes(id) && id !== simState.lesson?.id))
+    if (lessons.value.some(l => gone.has(l.id))) {
+      for (const id of gone) localStorage.removeItem(lessonKey(id))
+      lessons.value = lessons.value.filter(l => !gone.has(l.id))
+      write(INDEX_KEY, lessons.value)
+    }
+    write(DIST_KEY, names)
+  }
+
   async function loadDistributionLessons() {
     let names = []
     try { names = (await (await fetch('./index.json')).json()).lesson ?? [] } catch { return }
+    removeRetiredLessons(names)
     for (const name of names) {
       try {
         const lesson = await (await fetch(`./lesson/${name}.json`)).json()

@@ -31,7 +31,7 @@ export const KEPT_KEYS = {
   selfCheckSkipDecided: 'reader (refused the warnings to write the own conclusions: how many, in which lesson and version)',
   simulationSpeed: 'measure of this computer (estimated time of a simulation)',
   rvcatOptions: 'version', introLessonOffered: 'version', tutorialDistributionSeen: 'version', tipsSeen: 'version (FirstTimeTip.vue)',
-  lessonIndex: 'lessons', lessonSession: 'lessons', tutorialSnapshot: 'tutorials', tutorialOptions: 'tutorials',
+  lessonIndex: 'lessons', distributionLessons: 'lessons', lessonSession: 'lessons', tutorialSnapshot: 'tutorials', tutorialOptions: 'tutorials',
   programOptions: 'the lesson selects the program, N, Rep and the columns',
   processorOptions: 'the lesson selects the processor',
   SimulationState: 'copy of simState, never read',
