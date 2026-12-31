@@ -193,29 +193,29 @@ The addition **[1,6] a = a + b** has many cells with a dot (·), and then one wi
 
 > Now you know that instructions do not only wait for the data of the instructions they depend on: they can also wait for an execution port to be available. And you know how much work each resource can do. Next, we will count how much work each iteration generates, to predict the time without simulating.
 
-**A minimum**: the longest chain of dependences sets a minimum, reached only with resources to spare; if they are short, the critical path of the execution also goes through waits for resources.
-
 **Two types of wait**: a cell with a dot (·) is a wait for input data; with an asterisk (*), for a busy execution port.
 
 **Port conflict**: if several ready instructions can only use the same port, the oldest one starts, and the others wait for their turn.
 
 **Pipelined**: each port starts one instruction per cycle, whatever its latency; in L3-CPU, per cycle, 1 load or store, 1 float operation, 3 integer operations, and 4 instructions in all.
 
+**A minimum**: the longest chain of dependences sets a minimum, reached only with resources to spare; if they are short, the critical path of the execution also goes through waits for resources.
+
 Before you read the conclusions of this part, **answer briefly**, in your own words, these questions:
 
-**1. The rule of Lesson 2.** The longest chain of dependences of V3 is the same, but now it takes twice as long: why does the rule fail?
+**1. The ports.** If each instruction takes 4 cycles to execute, how many instructions can a port start in each cycle?
 
-**2. The waits.** What can the instructions of V3 wait for before they execute, and how do you see it in the timeline?
+**2. The waits.** What can an instruction wait for before it executes, and how do you see it in the timeline?
 
-**3. The ports.** How many instructions can a port start in each cycle, if each one takes several cycles?
+**3. The rule.** The longest chain of dependences of V3 is the same, but now it takes twice as long: why does the rule fail?
 
 **Conclusions:**
 
-1. **The longest chain of dependences gives a minimum, reached only with resources to spare.** With few resources a loop can take longer: V3, with the same chain, goes from 1 to 2 cycles per operation. The rule is not wrong: something is missing.
+1. **A pipelined port starts one instruction per cycle.** The latency says how long one instruction takes to provide a result; the throughput, how many start per cycle. Since loads have a latency of 4 cycles, P1 executes four loads at the same time, each one in a stage. The execution capacities of each processor are read in its configuration: in L3-CPU, per cycle, 1 load or store, 1 float operation, 3 integer operations and 4 instructions in all.
 
-2. **An instruction waits for one of two causes: its inputs (in the cell, a dot ·) or a busy port (an asterisk *).** Ready instructions compete for the ports: if several can only use the same port, there is a port conflict, and the oldest one starts. So [1,6] waits first for its inputs (·), and then gives P3 up to [0,8], which is older (*).
+2. **An instruction waits for one of two causes: its inputs or a busy port.** The timeline uses a dot (·) to indicate that at least one input is unavailable, and an asterisk (*) to signal a **port conflict** among ready instructions.
 
-3. **A pipelined port starts one instruction per cycle, although each one takes several.** The latency says how long one instruction takes; the throughput, how many start per cycle: P1 executes four loads at the same time, each one in a stage. The limits of each processor are read in its configuration: in L3-CPU, per cycle, 1 load or store, 1 float operation, 3 integer operations and 4 instructions in all.
+3. **The longest chain of dependences gives a minimum, reached only with resources to spare.** With few resources, a loop can take longer due to port conflicts. The rule is not wrong: something is missing.
 
 ---
 
@@ -730,29 +730,29 @@ La suma **[1,6] a = a + b** tiene muchas celdas con un punto (·), y después un
 
 > Ya sabes que las instrucciones no solo esperan los datos de las instrucciones de las que dependen: también pueden esperar a que haya un puerto de ejecución disponible. Y sabes cuánto trabajo puede hacer cada recurso. A continuación, contaremos cuánto trabajo genera cada iteración, para predecir el tiempo sin simular.
 
-**Un mínimo**: la cadena de dependencias más larga determina un mínimo, que solo se alcanza con recursos de sobra; si faltan, el camino crítico de la ejecución también pasa por esperas a recursos.
-
 **Dos tipos de espera**: una celda con un punto (·) es una espera por datos de entrada; con un asterisco (*), por un puerto de ejecución ocupado.
 
 **Conflicto de puerto**: si varias instrucciones listas solo pueden usar el mismo puerto, empieza la más antigua, y las demás esperan su turno.
 
 **Segmentado**: cada puerto empieza una instrucción por ciclo, sea cual sea su latencia; en L3-CPU, por ciclo, 1 carga o almacenamiento, 1 operación de floats, 3 de enteros, y 4 instrucciones en total.
 
+**Un mínimo**: la cadena de dependencias más larga determina un mínimo, que solo se alcanza con recursos de sobra; si faltan, el camino crítico de la ejecución también pasa por esperas a recursos.
+
 Antes de leer las conclusiones de esta parte, **responde brevemente**, con tus palabras, a estas preguntas:
 
-**1. La regla de la Lección 2.** La cadena de dependencias más larga de V3 es la misma, pero ahora tarda el doble: ¿por qué falla la regla?
+**1. Los puertos.** Si cada instrucción tarda 4 ciclos, ¿cuántas puede empezar un puerto en cada ciclo?
 
-**2. Las esperas.** ¿A qué pueden esperar las instrucciones de V3 antes de ejecutarse, y cómo lo ves en el timeline?
+**2. Las esperas.** ¿A qué puede esperar una instrucción antes de ejecutarse, y cómo lo ves en el timeline?
 
-**3. Los puertos.** ¿Cuántas instrucciones puede empezar un puerto en cada ciclo, si cada una tarda varios ciclos?
+**3. La regla.** La cadena de dependencias más larga de V3 es la misma, pero ahora tarda el doble: ¿por qué falla la regla?
 
 **Conclusiones:**
 
-1. **La cadena de dependencias más larga da un mínimo, que solo se alcanza con recursos de sobra.** Con pocos recursos, un bucle puede tardar más: V3, con la misma cadena, pasa de 1 a 2 ciclos por operación. La regla no está mal: le falta algo.
+1. **Un puerto segmentado empieza una instrucción por ciclo.** La latencia dice cuánto tarda una instrucción en dar su resultado; el throughput, cuántas empiezan por ciclo. Como las cargas (loads) tienen una latencia de 4 ciclos, P1 ejecuta cuatro cargas a la vez, cada una en una etapa. Las capacidades de ejecución de cada procesador se leen en su configuración: en L3-CPU, por ciclo, 1 carga o almacenamiento, 1 operación de floats, 3 de enteros y 4 instrucciones en total.
 
-2. **Una instrucción espera por una de dos causas: sus entradas (en la celda, un punto ·) o un puerto ocupado (un asterisco *).** Las instrucciones listas compiten por los puertos: si varias solo pueden usar el mismo puerto, hay un conflicto de puerto, y empieza la más antigua. Así, [1,6] espera primero a sus entradas (·), y después cede P3 a [0,8], más antigua (*).
+2. **Una instrucción espera por una de dos causas: sus entradas o un puerto ocupado.** El timeline usa un punto (·) para indicar que al menos una entrada no está disponible, y un asterisco (*) para señalar un **conflicto de puerto** entre instrucciones listas.
 
-3. **Un puerto segmentado empieza una instrucción por ciclo, aunque cada una tarde varios.** La latencia dice cuánto tarda una instrucción; el throughput, cuántas empiezan por ciclo: P1 ejecuta cuatro cargas (loads) a la vez, cada una en una etapa. Los límites de cada procesador se leen en su configuración: en L3-CPU, por ciclo, 1 carga o almacenamiento, 1 operación de floats, 3 de enteros y 4 instrucciones en total.
+3. **La cadena de dependencias más larga da un mínimo, que solo se alcanza con recursos de sobra.** Con pocos recursos, un bucle puede tardar más por los conflictos de puerto. La regla no está mal: le falta algo.
 
 ---
 
@@ -1267,29 +1267,29 @@ La suma **[1,6] a = a + b** té moltes cel·les amb un punt (·), i després una
 
 > Ja saps que les instruccions no només esperen les dades de les instruccions de les quals depenen: també poden esperar que hi hagi un port d'execució disponible. I saps quanta feina pot fer cada recurs. A continuació, comptarem quanta feina genera cada iteració, per predir el temps sense simular.
 
-**Un mínim**: la cadena de dependències més llarga determina un mínim, que només s'assoleix amb recursos de sobres; si en falten, el camí crític de l'execució també passa per esperes a recursos.
-
 **Dos tipus d'espera**: una cel·la amb un punt (·) és una espera per dades d'entrada; amb un asterisc (*), per un port d'execució ocupat.
 
 **Conflicte de port**: si diverses instruccions a punt només poden fer servir el mateix port, comença la més antiga, i les altres esperen el seu torn.
 
 **Segmentat**: cada port comença una instrucció per cicle, amb qualsevol latència; a L3-CPU, per cicle, 1 càrrega o emmagatzematge, 1 operació de floats, 3 d'enters, i 4 instruccions en total.
 
+**Un mínim**: la cadena de dependències més llarga determina un mínim, que només s'assoleix amb recursos de sobres; si en falten, el camí crític de l'execució també passa per esperes a recursos.
+
 Abans de llegir les conclusions d'aquesta part, **respon breument**, amb les teves paraules, aquestes preguntes:
 
-**1. La regla de la Lliçó 2.** La cadena de dependències més llarga de V3 és la mateixa, però ara triga el doble: per què falla la regla?
+**1. Els ports.** Si cada instrucció triga 4 cicles, quantes en pot començar un port a cada cicle?
 
-**2. Les esperes.** A què poden esperar les instruccions de V3 abans d'executar-se, i com ho veus al timeline?
+**2. Les esperes.** A què pot esperar una instrucció abans d'executar-se, i com ho veus al timeline?
 
-**3. Els ports.** Quantes instruccions pot començar un port a cada cicle, si cadascuna triga uns quants cicles?
+**3. La regla.** La cadena de dependències més llarga de V3 és la mateixa, però ara triga el doble: per què falla la regla?
 
 **Conclusions:**
 
-1. **La cadena de dependències més llarga dona un mínim, que només s'assoleix amb recursos de sobres.** Amb pocs recursos, un bucle pot trigar més que la seva cadena: V3, amb la mateixa cadena, passa d'1 a 2 cicles per operació. La regla no està malament: li falta alguna cosa.
+1. **Un port segmentat comença una instrucció per cicle.** La latència diu quant triga una instrucció a donar el seu resultat; el throughput, quantes en comencen per cicle. Com que les càrregues (loads) tenen una latència de 4 cicles, P1 executa quatre càrregues alhora, cadascuna en una etapa. Les capacitats d'execució de cada processador es llegeixen a la seva configuració: a L3-CPU, per cicle, 1 càrrega o emmagatzematge, 1 operació de floats, 3 d'enters i 4 instruccions en total.
 
-2. **Una instrucció espera per una de dues causes: les seves entrades (a la cel·la, un punt ·) o un port ocupat (un asterisc *).** Les instruccions a punt competeixen pels ports: si diverses només poden fer servir el mateix port, hi ha un conflicte de port, i comença la més antiga. Així, [1,6] espera primer les seves entrades (·), i després cedeix P3 a [0,8], més antiga (*).
+2. **Una instrucció espera per una de dues causes: les seves entrades o un port ocupat.** El timeline fa servir un punt (·) per indicar que almenys una entrada no està disponible, i un asterisc (*) per assenyalar un **conflicte de port** entre instruccions a punt.
 
-3. **Un port segmentat comença una instrucció per cicle, encara que cadascuna en trigui uns quants.** La latència diu quant triga una instrucció; el throughput, quantes en comencen per cicle: P1 executa quatre càrregues (loads) alhora, cadascuna en una etapa. Els límits de cada processador es llegeixen a la seva configuració: a L3-CPU, per cicle, 1 càrrega o emmagatzematge, 1 operació de floats, 3 d'enters i 4 instruccions en total.
+3. **La cadena de dependències més llarga dona un mínim, que només s'assoleix amb recursos de sobres.** Amb pocs recursos, un bucle pot trigar més pels conflictes de port. La regla no està malament: li falta alguna cosa.
 
 ---
 
