@@ -38,13 +38,15 @@
     "L1-ooo",
     "L2-critical",
     "L3-bounds",
-    "L4-ports"
+    "L4-ports",
+    "L5-simd"
   ],
   "studentRecords": [
     "L1-ooo",
     "L2-critical",
     "L3-bounds",
-    "L4-ports"
+    "L4-ports",
+    "L5-simd"
   ],
   "defaults": {
     "processor": "B4",
