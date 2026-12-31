@@ -256,7 +256,13 @@
             <div v-for="(field, k) in currentStep.numericFields" :key="k" class="numeric-field">
               <div class="numeric-field-row">
                 <label :for="`tutorial-numeric-answer-${k}`" class="numeric-label" v-html="rt(field.label)"></label>
-                <input v-model="numericAnswers[k]" type="text" inputmode="decimal" :id="`tutorial-numeric-answer-${k}`"
+                <!-- a field with choices (e.g. Yes / No): its answer is the index of the choice -->
+                <span v-if="field.choices" class="field-choices" :id="`tutorial-numeric-answer-${k}`">
+                  <button v-for="(c, i) in field.choices" :key="i" type="button" class="field-choice"
+                          :class="{ selected: String(numericAnswers[k]) === String(i) }" :disabled="questionAnswered"
+                          @click="numericAnswers[k] = String(i)" v-html="rt(c)"></button>
+                </span>
+                <input v-else v-model="numericAnswers[k]" type="text" inputmode="decimal" :id="`tutorial-numeric-answer-${k}`"
                        :disabled="questionAnswered" @keyup.enter="submitAnswer" :placeholder="t('your answer')" />
                 <span v-if="field.unit" class="numeric-unit">{{ localized(field.unit) }}</span>
                 <span v-if="questionAnswered && !currentStep.predictOnly" class="answer-indicator"
@@ -697,6 +703,7 @@ const isBranchingTutorial = computed(() =>
 function answerCheck(id, k, v, shown = String(v)) {
   const field = (currentTutorial.value?.steps ?? []).find(s => s.id === id)?.numericFields?.[k]
   const label = field?.label ? ` (${rt(field.label)})` : ''
+  if (field?.choices?.[Number(v)]) shown = rt(field.choices[Number(v)])   // a field with choices: the label of the choice
   const target = field ? tutorialNumber(field.value, simState) : null
   if (target === null) return `<b>${shown}${label}</b>`
   const ok = Math.abs(Number(v) - target) <= Number(field.tolerance ?? 0.01) + 1e-9
@@ -4241,6 +4248,10 @@ onUnmounted(() => {
   .numeric-label { min-width: 7em; font-weight: 600; color: #333; }
   .numeric-field-row .numeric-unit { margin-left: 0; white-space: nowrap; }
   .numeric-field-row input { width: 6em; }
+  .field-choices { display: inline-flex; gap: 0.4em; }
+  .field-choice { padding: 0.25em 1em; border: 1px solid #b0b8c4; border-radius: 6px; background: #fff; color: #333; cursor: pointer; font: inherit; }
+  .field-choice.selected { background: #e3edfb; border-color: #3b6fb6; color: #1d4f91; font-weight: 600; }
+  .field-choice:disabled { cursor: default; }
   .numeric-field-row .answer-indicator { position: static; font-weight: bold; }
   .numeric-field-row .answer-indicator.correct { color: #2e7d32; }
   .numeric-field-row .answer-indicator.wrong { color: #c62828; }

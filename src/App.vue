@@ -19,6 +19,7 @@ provide('worker', useWorker())
   .prog { font-family: ui-monospace, Consolas, 'Courier New', monospace; font-size: 0.95em; color: #2f5d50; white-space: nowrap; }
   .cpu  { font-family: Georgia, 'Times New Roman', serif; font-variant-numeric: lining-nums; color: #5b4a6e; white-space: nowrap; }
   button .prog, button .cpu { color: inherit; }   /* (on a coloured button: its colour) */
+  .question-header .prog, .question-header .cpu { color: inherit; }   /* (on the coloured header of a question: white) */
   /* a table in a card of a lesson (or in a stop of its animation) goes centred */
   .tutorial-tooltip table, .guide-box table { margin-left: auto; margin-right: auto; }
   /* no last line of a few letters in a paragraph of a card, when the card cannot be wider (src/cardFit.js) */

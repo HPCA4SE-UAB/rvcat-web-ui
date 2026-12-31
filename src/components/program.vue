@@ -927,7 +927,7 @@
     background: linear-gradient(to top, color-mix(in srgb, var(--usage) 36%, white), color-mix(in srgb, var(--usage) 11%, white));
   }
   .instructions-table.with-labels td.flow-cell, .instructions-table.with-labels td.label-cell { border-left: none; border-right: none; }
-  .instructions-table.with-labels td.text-cell { text-align: left; border-left: none; white-space: nowrap; padding-right: 8px; width: 45%; }
+  .instructions-table.with-labels td.text-cell { text-align: left; border-left: none; white-space: nowrap; padding-right: 20px; width: 45%; }
   .instructions-table.with-labels td.label-cell { text-align: left; font-weight: 700; color: #1a4fb3; padding: 0 6px; white-space: nowrap; }
   .instructions-table.with-labels tbody td { padding-top: 2px; padding-bottom: 2px; }
   .instructions-table.with-labels th.type-col { width: auto !important; }

@@ -3056,9 +3056,9 @@
             },
             "isCorrect": true,
             "explanation": {
-              "en": "Yes: the same 6 instructions per iteration, and P1 limits in the same way, 2 cycles per iteration. But each iteration does 4 operations, not 1: 1,501 instructions instead of 6,001.",
-              "es": "Sí: las mismas 6 instrucciones por iteración, y P1 limita igual, 2 ciclos por iteración. Pero cada iteración hace 4 operaciones, no 1: 1.501 instrucciones en vez de 6.001.",
-              "ca": "Sí: les mateixes 6 instruccions per iteració, i P1 limita igual, 2 cicles per iteració. Però cada iteració fa 4 operacions, no 1: 1.501 instruccions en lloc de 6.001."
+              "en": "Yes: P1 limits in the same way, 2 cycles per iteration, but each iteration does 4 operations. So there are 4 times fewer iterations: 1,501 instructions instead of 6,001.",
+              "es": "Sí: P1 limita igual, 2 ciclos por iteración, pero cada iteración hace 4 operaciones. Por eso son 4 veces menos iteraciones: 1.501 instrucciones en vez de 6.001.",
+              "ca": "Sí: P1 limita igual, 2 cicles per iteració, però cada iteració fa 4 operacions. Per això són 4 vegades menys iteracions: 1.501 instruccions en lloc de 6.001."
             }
           },
           {
@@ -3126,7 +3126,9 @@
           "programView:perf",
           "switchTo:simulationComponent",
           "selectProgram:SCALE-SIMD",
-          "processorPanel:fold"
+          "processorPanel:fold",
+          "runSimulation",
+          "compareWith:SCALE"
         ],
         "lock": [
           "program",
@@ -3173,9 +3175,9 @@
           ],
           "ideas": [
             {
-              "en": "<b>A SIMD instruction does the same operation on several pieces of data at once</b>, one in each lane of a SIMD register. With registers of 16 bytes, 4 floats: <code>x[0:3] = X[i:i+3]</code> loads 4 consecutive elements.",
-              "es": "<b>Una instrucción SIMD hace la misma operación sobre varios datos a la vez</b>, uno en cada carril de un registro SIMD. Con registros de 16 bytes, 4 floats: <code>x[0:3] = X[i:i+3]</code> carga 4 elementos seguidos.",
-              "ca": "<b>Una instrucció SIMD fa la mateixa operació sobre diverses dades alhora</b>, una a cada carril d'un registre SIMD. Amb registres de 16 bytes, 4 floats: <code>x[0:3] = X[i:i+3]</code> carrega 4 elements seguits."
+              "en": "<b>A SIMD instruction does the same operation on several pieces of data at once</b>, one in each lane of a SIMD register. Registers of 16 bytes hold 4 floats: <code style=\"white-space:nowrap\">x[0:3] = X[i:i+3]</code> loads 4 consecutive elements.",
+              "es": "<b>Una instrucción SIMD hace la misma operación sobre varios datos a la vez</b>, uno en cada carril de un registro SIMD. Con registros de 16 bytes caben 4 floats: <code style=\"white-space:nowrap\">x[0:3] = X[i:i+3]</code> carga (load) 4 elementos seguidos.",
+              "ca": "<b>Una instrucció SIMD fa la mateixa operació sobre diverses dades alhora</b>, una a cada carril d'un registre SIMD. Amb registres de 16 bytes hi caben 4 floats: <code style=\"white-space:nowrap\">x[0:3] = X[i:i+3]</code> carrega (load) 4 elements seguits."
             },
             {
               "en": "<b>The same method, dividing by the operations of one iteration</b>: P1 limits with 2 cycles per iteration, and each iteration does 4 operations: 0.5 cycles per operation, 4 times less than <span class=\"prog\">SCALE</span>.",
@@ -3183,9 +3185,9 @@
               "ca": "<b>El mateix mètode, dividint per les operacions d'una iteració</b>: P1 limita amb 2 cicles per iteració, i cada iteració fa 4 operacions: 0,5 cicles per operació, 4 vegades menys que <span class=\"prog\">SCALE</span>."
             },
             {
-              "en": "<b>The functional execution compares the results of the two versions</b>: the 1,000 elements of Y are equal. Each lane computes a different element of Y, independent of the others: a map pattern.",
-              "es": "<b>La ejecución funcional compara los resultados de las dos versiones</b>: los 1.000 elementos de Y son iguales. Cada carril calcula un elemento distinto de Y, independiente de los otros: un patrón Map.",
-              "ca": "<b>L'execució funcional compara els resultats de les dues versions</b>: els 1.000 elements de Y són iguals. Cada carril calcula un element diferent de Y, independent dels altres: un patró Map."
+              "en": "<b>The functional execution compares the results of the two versions</b>: the 1,000 elements of Y are equal. Each lane computes a different element of Y, independent of the others: a Map pattern, so <span class=\"prog\">SCALE</span> can be vectorized.",
+              "es": "<b>La ejecución funcional compara los resultados de las dos versiones</b>: los 1.000 elementos de Y son iguales. Cada carril calcula un elemento distinto de Y, independiente de los otros: un patrón Map, por eso <span class=\"prog\">SCALE</span> se puede vectorizar.",
+              "ca": "<b>L'execució funcional compara els resultats de les dues versions</b>: els 1.000 elements de Y són iguals. Cada carril calcula un element diferent de Y, independent dels altres: un patró Map, per això <span class=\"prog\">SCALE</span> es pot vectoritzar."
             }
           ]
         },
@@ -3223,9 +3225,9 @@
           "ca": "<span class=\"prog\">Base</span> amb SIMD?"
         },
         "questionText": {
-          "en": "<p><span class=\"prog\">Base</span> adds all the elements of V and W in sum: each addition needs the sum of the one before.</p><p><b>Can it be done with SIMD instructions, 4 elements at a time?</b></p>",
-          "es": "<p><span class=\"prog\">Base</span> suma todos los elementos de V y W en sum: cada suma necesita el sum de la anterior.</p><p><b>¿Se puede hacer con instrucciones SIMD, 4 elementos a la vez?</b></p>",
-          "ca": "<p><span class=\"prog\">Base</span> suma tots els elements de V i W a sum: cada suma necessita el sum de l'anterior.</p><p><b>Es pot fer amb instruccions SIMD, 4 elements alhora?</b></p>"
+          "en": "<p><span class=\"prog\">Base</span> adds all the elements of V and W in sum: each addition needs the value of sum left by the one before.</p><p><b>Can it be done with SIMD instructions, 4 elements at a time?</b></p>",
+          "es": "<p><span class=\"prog\">Base</span> suma todos los elementos de V y W en sum: cada suma necesita el valor de sum que deja la anterior.</p><p><b>¿Se puede hacer con instrucciones SIMD, 4 elementos a la vez?</b></p>",
+          "ca": "<p><span class=\"prog\">Base</span> suma tots els elements de V i W a sum: cada suma necessita el valor de sum que deixa l'anterior.</p><p><b>Es pot fer amb instruccions SIMD, 4 elements alhora?</b></p>"
         },
         "answerMode": "single",
         "answers": [
@@ -3330,6 +3332,9 @@
               "targets": [
                 "tr[data-instr=\"0\"]"
               ],
+              "actions": [
+                "sidePanel:fit"
+              ],
               "text": {
                 "en": "<p><code>vs[0:3] = 0.0</code>: 4 partial sums, one in each lane of vs.</p>",
                 "es": "<p><code>vs[0:3] = 0.0</code>: 4 sumas parciales, una en cada carril de vs.</p>",
@@ -3360,7 +3365,8 @@
             }
           ],
           "end": [
-            "selectProgram:Base-SIMD"
+            "selectProgram:Base-SIMD",
+            "sidePanel:fit"
           ]
         },
         "description": {
@@ -3420,9 +3426,9 @@
               "ca": "cicles/iter"
             },
             "correct": {
-              "en": "Yes: 2 additions of 2 cycles, as in <span class=\"prog\">Base</span>. Each lane has its chain, and they go at the same time.",
-              "es": "Sí: 2 sumas de 2 ciclos, como en <span class=\"prog\">Base</span>. Cada carril tiene su cadena, y van a la vez.",
-              "ca": "Sí: 2 sumes de 2 cicles, com a <span class=\"prog\">Base</span>. Cada carril té la seva cadena, i van alhora."
+              "en": "Yes: 2 additions of 2 cycles, as in <span class=\"prog\">Base</span>; the 4 lanes go at the same time.",
+              "es": "Sí: 2 sumas de 2 ciclos, como en <span class=\"prog\">Base</span>; los 4 carriles van a la vez.",
+              "ca": "Sí: 2 sumes de 2 cicles, com a <span class=\"prog\">Base</span>; els 4 carrils van alhora."
             },
             "wrong": {
               "en": "How many instructions read vs and write vs? Add up their latencies.",
@@ -3492,7 +3498,8 @@
           "selectProgram:Base-SIMD",
           "processorPanel:fold",
           "hide:execution,compareVersions",
-          "clearStoredResults"
+          "clearStoredResults",
+          "sidePanel:fit"
         ],
         "lock": [
           "program",
@@ -3560,17 +3567,6 @@
                 "es": "<p><code>shuffle(l[0:3], [1, 0, 3, 2])</code> intercambia los carriles de dos en dos: h[0] = l[1]. Y <code>sum = l[0] + h[0]</code> = (vs[0] + vs[2]) + (vs[1] + vs[3]): las 4 sumas parciales.</p>",
                 "ca": "<p><code>shuffle(l[0:3], [1, 0, 3, 2])</code> intercanvia els carrils de dos en dos: h[0] = l[1]. I <code>sum = l[0] + h[0]</code> = (vs[0] + vs[2]) + (vs[1] + vs[3]): les 4 sumes parcials.</p>"
               }
-            },
-            {
-              "targets": [
-                "tr[data-instr=\"9\"]"
-              ],
-              "next": true,
-              "text": {
-                "en": "<p>Point at a shuffle in the table: its help shows, lane by lane, where each lane of the result comes from.</p>",
-                "es": "<p>Señala un shuffle en la tabla: su ayuda muestra, carril a carril, de dónde viene cada carril del resultado.</p>",
-                "ca": "<p>Assenyala un shuffle a la taula: la seva ajuda mostra, carril a carril, d'on ve cada carril del resultat.</p>"
-              }
             }
           ],
           "end": [
@@ -3578,9 +3574,9 @@
           ]
         },
         "description": {
-          "en": "<p>A shuffle moves lanes: its pattern gives, for each lane of the result, the lane of the source.</p><p class=\"card-point\">With two sources, <code>shuffle(x[0:3], y[0:3], [0, 2, 4, 6])</code>, the lanes 0 to 3 are those of x, and 4 to 7 those of y: the result is x[0], x[2], y[0] and y[2].</p><p class=\"card-note\">A shuffle is a VFLOAT instruction, and goes to P3 like the additions. The real ISAs have several of them (shufps, vpermps in x86; zip, uzp, tbl in ARM).</p>",
-          "es": "<p>Un shuffle mueve carriles: su patrón da, para cada carril del resultado, el carril de la fuente.</p><p class=\"card-point\">Con dos fuentes, <code>shuffle(x[0:3], y[0:3], [0, 2, 4, 6])</code>, los carriles 0 a 3 son los de x, y del 4 al 7 los de y: el resultado es x[0], x[2], y[0] e y[2].</p><p class=\"card-note\">Un shuffle es una instrucción VFLOAT, y va a P3 como las sumas. Las ISA reales tienen varios (shufps, vpermps en x86; zip, uzp, tbl en ARM).</p>",
-          "ca": "<p>Un shuffle mou carrils: el seu patró dona, per a cada carril del resultat, el carril de la font.</p><p class=\"card-point\">Amb dues fonts, <code>shuffle(x[0:3], y[0:3], [0, 2, 4, 6])</code>, els carrils 0 a 3 són els de x, i del 4 al 7 els de y: el resultat és x[0], x[2], y[0] i y[2].</p><p class=\"card-note\">Un shuffle és una instrucció VFLOAT, i va a P3 com les sumes. Les ISA reals en tenen diversos (shufps, vpermps a x86; zip, uzp, tbl a ARM).</p>"
+          "en": "<p>A shuffle moves lanes: its pattern gives, for each lane of the result, the lane of the source. Point at a shuffle in the table: its help shows it lane by lane.</p><p class=\"card-note\">A shuffle is a VFLOAT instruction and goes to P3, like the additions. The real ISAs have several of them (shufps and vpermps in x86; zip, uzp and tbl in ARM).</p>",
+          "es": "<p>Un shuffle mueve carriles: su patrón da, para cada carril del resultado, el carril de la fuente. Señala un shuffle en la tabla: su ayuda lo muestra carril a carril.</p><p class=\"card-note\">Un shuffle es una instrucción VFLOAT y va a P3, como las sumas. Las ISA reales tienen varios (shufps y vpermps en x86; zip, uzp y tbl en ARM).</p>",
+          "ca": "<p>Un shuffle mou carrils: el seu patró dona, per a cada carril del resultat, el carril de la font. Assenyala un shuffle a la taula: la seva ajuda ho mostra carril a carril.</p><p class=\"card-note\">Un shuffle és una instrucció VFLOAT i va a P3, com les sumes. Les ISA reals en tenen diversos (shufps i vpermps a x86; zip, uzp i tbl a ARM).</p>"
         },
         "position": "right",
         "wWidth": 560,
@@ -3665,9 +3661,9 @@
                 "#compare-versions-result"
               ],
               "text": {
-                "en": "<p><b>Almost the same</b>: sum differs from the fourth decimal on. With floats, (a + b) + c is not always a + (b + c), because each addition rounds, and <span class=\"prog\">Base-SIMD</span> adds in another order. That is why a compiler does it only if it is allowed (-ffast-math).</p>",
-                "es": "<p><b>Casi lo mismo</b>: sum difiere a partir del cuarto decimal. Con floats, (a + b) + c no siempre es a + (b + c), porque cada suma redondea, y <span class=\"prog\">Base-SIMD</span> suma en otro orden. Por eso un compilador solo lo hace si se le permite (-ffast-math).</p>",
-                "ca": "<p><b>Gairebé el mateix</b>: sum difereix a partir del quart decimal. Amb floats, (a + b) + c no sempre és a + (b + c), perquè cada suma arrodoneix, i <span class=\"prog\">Base-SIMD</span> suma en un altre ordre. Per això un compilador només ho fa si se li permet (-ffast-math).</p>"
+                "en": "<p><b>Almost the same</b>: sum differs from the fourth decimal on. With floats, <span style=white-space:nowrap>(a + b) + c</span> is not always <span style=white-space:nowrap>a + (b + c)</span>, because each addition rounds, and <span class=\"prog\">Base-SIMD</span> adds in another order. That is why a compiler does it only if it is allowed <span style=white-space:nowrap>(-ffast-math)</span>.</p>",
+                "es": "<p><b>Casi lo mismo</b>: sum difiere a partir del cuarto decimal. Con floats, <span style=white-space:nowrap>(a + b) + c</span> no siempre es <span style=white-space:nowrap>a + (b + c)</span>, porque cada suma redondea, y <span class=\"prog\">Base-SIMD</span> suma en otro orden. Por eso un compilador solo lo hace si se le permite <span style=white-space:nowrap>(-ffast-math)</span>.</p>",
+                "ca": "<p><b>Gairebé el mateix</b>: sum difereix a partir del quart decimal. Amb floats, <span style=white-space:nowrap>(a + b) + c</span> no sempre és <span style=white-space:nowrap>a + (b + c)</span>, perquè cada suma arrodoneix, i <span class=\"prog\">Base-SIMD</span> suma en un altre ordre. Per això un compilador només ho fa si se li permet <span style=white-space:nowrap>(-ffast-math)</span>.</p>"
               }
             }
           ],
@@ -3695,7 +3691,8 @@
           "selectProgram:Base-SIMD",
           "processorPanel:fold",
           "clearStoredResults",
-          "reveal:execution,compareVersions"
+          "reveal:execution,compareVersions",
+          "sidePanel:fit"
         ],
         "lock": [
           "program",
@@ -3732,14 +3729,14 @@
               "ca": "cicles/oper. alg."
             },
             "correct": {
-              "en": "Yes: the chain of vs, 2 cycles; P1 and P3, 2 instructions each: 2 cycles per iteration ÷ 4 = 0.5.",
-              "es": "Sí: la cadena de vs, 2 ciclos; P1 y P3, 2 instrucciones cada uno: 2 ciclos por iteración ÷ 4 = 0,5.",
-              "ca": "Sí: la cadena de vs, 2 cicles; P1 i P3, 2 instruccions cadascun: 2 cicles per iteració ÷ 4 = 0,5."
+              "en": "Yes: the chain of vs, 2 cycles; P1 and P3, 2 instructions each; the dispatch, 8 ÷ 4: 2 cycles per iteration ÷ 4 = 0.5.",
+              "es": "Sí: la cadena de vs, 2 ciclos; P1 y P3, 2 instrucciones cada uno; el dispatch, 8 ÷ 4: 2 ciclos por iteración ÷ 4 = 0,5.",
+              "ca": "Sí: la cadena de vs, 2 cicles; P1 i P3, 2 instruccions cadascun; el dispatch, 8 ÷ 4: 2 cicles per iteració ÷ 4 = 0,5."
             },
             "wrong": {
-              "en": "Look at every limit per iteration, not only the chain: P1 and P3 too.",
-              "es": "Mira todos los límites por iteración, no solo la cadena: también P1 y P3.",
-              "ca": "Mira tots els límits per iteració, no només la cadena: també P1 i P3."
+              "en": "Count the latency of the addition of the chain of vs, and the instructions of P1 and of P3.",
+              "es": "Cuenta la latencia de la suma de la cadena de vs, y las instrucciones de P1 y de P3.",
+              "ca": "Compta la latència de la suma de la cadena de vs, i les instruccions de P1 i de P3."
             },
             "wrongHigh": {
               "en": "The chain of vs has only one addition: how long does it take?",
@@ -3767,7 +3764,8 @@
           "selectProgram:V1-SIMD",
           "processorPanel:fold",
           "hide:execution,compareVersions",
-          "clearStoredResults"
+          "clearStoredResults",
+          "sidePanel:fit"
         ],
         "lock": [
           "program",
@@ -3822,9 +3820,9 @@
           ]
         },
         "description": {
-          "en": "<p class=\"card-point\"><b>The two ideas add up</b>: the parentheses of <span class=\"prog\">V1</span> shorten the chain, from 4 to 2 cycles per iteration; SIMD does 4 operations per iteration.</p><p class=\"card-point\"><b>Now P1 and P3 limit too</b>: 2 instructions per iteration each. <span class=\"prog\">Base</span> took 4 cycles per operation; <span class=\"prog\">V1-SIMD</span>, 0.52: almost 8 times less.</p>",
-          "es": "<p class=\"card-point\"><b>Las dos ideas se suman</b>: los paréntesis de <span class=\"prog\">V1</span> acortan la cadena, de 4 a 2 ciclos por iteración; SIMD hace 4 operaciones por iteración.</p><p class=\"card-point\"><b>Ahora limitan también P1 y P3</b>: 2 instrucciones por iteración cada uno. <span class=\"prog\">Base</span> tardaba 4 ciclos por operación; <span class=\"prog\">V1-SIMD</span>, 0,52: casi 8 veces menos.</p>",
-          "ca": "<p class=\"card-point\"><b>Les dues idees se sumen</b>: els parèntesis de <span class=\"prog\">V1</span> escurcen la cadena, de 4 a 2 cicles per iteració; SIMD fa 4 operacions per iteració.</p><p class=\"card-point\"><b>Ara limiten també P1 i P3</b>: 2 instruccions per iteració cadascun. <span class=\"prog\">Base</span> trigava 4 cicles per operació; <span class=\"prog\">V1-SIMD</span>, 0,52: gairebé 8 vegades menys.</p>"
+          "en": "<p class=\"card-point\"><b>The two ideas add up</b>: the parentheses of <span class=\"prog\">V1</span> shorten the chain, from 4 to 2 cycles per iteration; SIMD does 4 operations per iteration.</p><p class=\"card-point\"><b>Now P1, P3 and the dispatch limit too</b>: 2 cycles per iteration each. <span class=\"prog\">Base</span> took 4 cycles per operation; <span class=\"prog\">V1-SIMD</span>, 0.52: almost 8 times less.</p>",
+          "es": "<p class=\"card-point\"><b>Las dos ideas se suman</b>: los paréntesis de <span class=\"prog\">V1</span> acortan la cadena, de 4 a 2 ciclos por iteración; SIMD hace 4 operaciones por iteración.</p><p class=\"card-point\"><b>Ahora limitan también P1, P3 y el dispatch</b>: 2 ciclos por iteración cada uno. <span class=\"prog\">Base</span> tardaba 4 ciclos por operación; <span class=\"prog\">V1-SIMD</span>, 0,52: casi 8 veces menos.</p>",
+          "ca": "<p class=\"card-point\"><b>Les dues idees se sumen</b>: els parèntesis de <span class=\"prog\">V1</span> escurcen la cadena, de 4 a 2 cicles per iteració; SIMD fa 4 operacions per iteració.</p><p class=\"card-point\"><b>Ara limiten també P1, P3 i el dispatch</b>: 2 cicles per iteració cadascun. <span class=\"prog\">Base</span> trigava 4 cicles per operació; <span class=\"prog\">V1-SIMD</span>, 0,52: gairebé 8 vegades menys.</p>"
         },
         "anchor": "#right-panel",
         "position": "inside-top-left",
@@ -3839,7 +3837,8 @@
           "selectProgram:V1-SIMD",
           "processorPanel:fold",
           "hide:execution,compareVersions",
-          "clearStoredResults"
+          "clearStoredResults",
+          "sidePanel:fit"
         ],
         "lock": [
           "program",
@@ -3886,26 +3885,26 @@
           ],
           "ideas": [
             {
-              "en": "<b>With a partial sum in each lane</b>: the lane 0 adds the elements 0, 4, 8…, and so the others. At the end, a few instructions join the 4 lanes. It can be done because only the final value matters: it is a reduction.",
-              "es": "<b>Con una suma parcial en cada carril</b>: el carril 0 suma los elementos 0, 4, 8…, y así los demás. Al final, unas pocas instrucciones juntan los 4 carriles. Se puede porque solo importa el valor final: es una reducción.",
-              "ca": "<b>Amb una suma parcial a cada carril</b>: el carril 0 suma els elements 0, 4, 8…, i així els altres. Al final, unes poques instruccions ajunten els 4 carrils. Es pot perquè només importa el valor final: és una reducció."
+              "en": "<b>With a partial sum in each lane</b>: the lane 0 adds the elements 0, 4, 8…, and so the others. At the end, 4 instructions (2 shuffles and 2 additions) join the 4 lanes. It can be done because only the final value matters: it is a reduction.",
+              "es": "<b>Con una suma parcial en cada carril</b>: el carril 0 suma los elementos 0, 4, 8…, y así los demás. Al final, 4 instrucciones (2 shuffles y 2 sumas) juntan los 4 carriles. Se puede porque solo importa el valor final: es una reducción.",
+              "ca": "<b>Amb una suma parcial a cada carril</b>: el carril 0 suma els elements 0, 4, 8…, i així els altres. Al final, 4 instruccions (2 shuffles i 2 sumes) ajunten els 4 carrils. Es pot perquè només importa el valor final: és una reducció."
             },
             {
-              "en": "<b>The additions are done in another order</b>, and with floats each addition rounds: the result changes in the last decimals. A compiler does it only if it is allowed.",
-              "es": "<b>Las sumas se hacen en otro orden</b>, y con floats cada suma redondea: el resultado cambia en los últimos decimales. Un compilador solo lo hace si se le permite.",
-              "ca": "<b>Les sumes es fan en un altre ordre</b>, i amb floats cada suma arrodoneix: el resultat canvia en els últims decimals. Un compilador només ho fa si se li permet."
+              "en": "<b>The additions are done in another order</b>, and with floats each addition rounds: the result changes in the last decimals. A compiler does it only if it is allowed (<span style=white-space:nowrap>-ffast-math</span>).",
+              "es": "<b>Las sumas se hacen en otro orden</b>, y con floats cada suma redondea: el resultado cambia en los últimos decimales. Un compilador solo lo hace si se le permite (<span style=white-space:nowrap>-ffast-math</span>).",
+              "ca": "<b>Les sumes es fan en un altre ordre</b>, i amb floats cada suma arrodoneix: el resultat canvia en els últims decimals. Un compilador només ho fa si se li permet (<span style=white-space:nowrap>-ffast-math</span>)."
             },
             {
-              "en": "<b><span class=\"prog\">Base-SIMD</span>, 1</b>: the chain of vs takes 4 cycles per iteration, like that of sum in <span class=\"prog\">Base</span>, but each iteration does 4 operations. <b><span class=\"prog\">V1-SIMD</span>, 0.5</b>: its chain takes 2, and P1 and P3 also limit with 2.",
-              "es": "<b><span class=\"prog\">Base-SIMD</span>, 1</b>: la cadena de vs tarda 4 ciclos por iteración, como la de sum en <span class=\"prog\">Base</span>, pero cada iteración hace 4 operaciones. <b><span class=\"prog\">V1-SIMD</span>, 0,5</b>: su cadena tarda 2, y P1 y P3 también limitan con 2.",
-              "ca": "<b><span class=\"prog\">Base-SIMD</span>, 1</b>: la cadena de vs triga 4 cicles per iteració, com la de sum a <span class=\"prog\">Base</span>, però cada iteració fa 4 operacions. <b><span class=\"prog\">V1-SIMD</span>, 0,5</b>: la seva cadena triga 2, i P1 i P3 també limiten amb 2."
+              "en": "<b><span class=\"prog\">Base-SIMD</span>, 1</b>: the chain of vs takes 4 cycles per iteration, like that of sum in <span class=\"prog\">Base</span>, but each iteration does 4 operations. <b><span class=\"prog\">V1-SIMD</span>, 0.5</b>: its chain takes 2, and P1, P3 and the dispatch also limit with 2.",
+              "es": "<b><span class=\"prog\">Base-SIMD</span>, 1</b>: la cadena de vs tarda 4 ciclos por iteración, como la de sum en <span class=\"prog\">Base</span>, pero cada iteración hace 4 operaciones. <b><span class=\"prog\">V1-SIMD</span>, 0,5</b>: su cadena tarda 2, y P1, P3 y el dispatch también limitan con 2.",
+              "ca": "<b><span class=\"prog\">Base-SIMD</span>, 1</b>: la cadena de vs triga 4 cicles per iteració, com la de sum a <span class=\"prog\">Base</span>, però cada iteració fa 4 operacions. <b><span class=\"prog\">V1-SIMD</span>, 0,5</b>: la seva cadena triga 2, i P1, P3 i el dispatch també limiten amb 2."
             }
           ]
         },
         "description": {
-          "en": "<p class=\"card-key\">Now you can vectorize a reduction, and predict its time.</p><p class=\"card-point\"><b>A reduction</b>: a partial sum in each lane, joined at the end.</p><p class=\"card-point\"><b>The rounding</b>: another order of the additions, other last decimals.</p><p class=\"card-point\"><b>The time</b>: the limits per iteration ÷ 4 operations.</p>",
-          "es": "<p class=\"card-key\">Ahora sabes vectorizar una reducción, y predecir su tiempo.</p><p class=\"card-point\"><b>Una reducción</b>: una suma parcial en cada carril, y se juntan al final.</p><p class=\"card-point\"><b>El redondeo</b>: otro orden de las sumas, otros últimos decimales.</p><p class=\"card-point\"><b>El tiempo</b>: los límites por iteración ÷ 4 operaciones.</p>",
-          "ca": "<p class=\"card-key\">Ara saps vectoritzar una reducció, i predir-ne el temps.</p><p class=\"card-point\"><b>Una reducció</b>: una suma parcial a cada carril, i s'ajunten al final.</p><p class=\"card-point\"><b>L'arrodoniment</b>: un altre ordre de les sumes, uns altres últims decimals.</p><p class=\"card-point\"><b>El temps</b>: els límits per iteració ÷ 4 operacions.</p>"
+          "en": "<p class=\"card-key\">Now you can vectorize a reduction, and predict its time.</p><p class=\"card-point\"><b>A reduction</b>: a partial sum in each lane, joined at the end.</p><p class=\"card-point\"><b>The rounding</b>: another order of the additions, other last decimals.</p><p class=\"card-point\"><b>The time</b>: the largest limit per iteration ÷ 4 operations.</p>",
+          "es": "<p class=\"card-key\">Ahora sabes vectorizar una reducción, y predecir su tiempo.</p><p class=\"card-point\"><b>Una reducción</b>: una suma parcial en cada carril, y se juntan al final.</p><p class=\"card-point\"><b>El redondeo</b>: otro orden de las sumas, otros últimos decimales.</p><p class=\"card-point\"><b>El tiempo</b>: el mayor límite por iteración ÷ 4 operaciones.</p>",
+          "ca": "<p class=\"card-key\">Ara saps vectoritzar una reducció, i predir-ne el temps.</p><p class=\"card-point\"><b>Una reducció</b>: una suma parcial a cada carril, i s'ajunten al final.</p><p class=\"card-point\"><b>L'arrodoniment</b>: un altre ordre de les sumes, uns altres últims decimals.</p><p class=\"card-point\"><b>El temps</b>: el límit més gran per iteració ÷ 4 operacions.</p>"
         },
         "next": [
           "welcome"
@@ -3945,19 +3944,6 @@
         "answers": [
           {
             "text": {
-              "en": "No: each Y[i] needs the whole sum up to i",
-              "es": "No: cada Y[i] necesita la suma completa hasta i",
-              "ca": "No: cada Y[i] necessita la suma completa fins a i"
-            },
-            "isCorrect": true,
-            "explanation": {
-              "en": "Yes: <span class=\"prog\">Base</span> keeps only the final sum. <span class=\"prog\">PREFIX</span> writes every sum in Y, and the sum up to i needs that of i−1: 4 lanes cannot compute 4 of them at once.",
-              "es": "Sí: <span class=\"prog\">Base</span> solo guarda el sum final. <span class=\"prog\">PREFIX</span> escribe cada suma en Y, y la suma hasta i necesita la de i−1: 4 carriles no pueden calcular 4 a la vez.",
-              "ca": "Sí: <span class=\"prog\">Base</span> només guarda el sum final. <span class=\"prog\">PREFIX</span> escriu cada suma a Y, i la suma fins a i necessita la d'i−1: 4 carrils no en poden calcular 4 alhora."
-            }
-          },
-          {
-            "text": {
               "en": "Yes: with 4 partial sums, one in each lane, as in <span class=\"prog\">Base</span>",
               "es": "Sí: con 4 sumas parciales, una en cada carril, como en <span class=\"prog\">Base</span>",
               "ca": "Sí: amb 4 sumes parcials, una a cada carril, com a <span class=\"prog\">Base</span>"
@@ -3967,6 +3953,19 @@
               "en": "Then the lane 1 would add X[1], X[5]… Is that what Y[5] needs?",
               "es": "Entonces el carril 1 sumaría X[1], X[5]… ¿Es eso lo que necesita Y[5]?",
               "ca": "Aleshores el carril 1 sumaria X[1], X[5]… És això el que necessita Y[5]?"
+            }
+          },
+          {
+            "text": {
+              "en": "No: each Y[i] needs the whole sum up to i",
+              "es": "No: cada Y[i] necesita la suma completa hasta i",
+              "ca": "No: cada Y[i] necessita la suma completa fins a i"
+            },
+            "isCorrect": true,
+            "explanation": {
+              "en": "Exactly: <span class=\"prog\">Base</span> keeps only the final sum; <span class=\"prog\">PREFIX</span> writes every sum in Y, and each one needs the one before.",
+              "es": "Exacto: <span class=\"prog\">Base</span> solo guarda el sum final; <span class=\"prog\">PREFIX</span> escribe cada suma en Y, y cada una necesita la anterior.",
+              "ca": "Exacte: <span class=\"prog\">Base</span> només guarda el sum final; <span class=\"prog\">PREFIX</span> escriu cada suma a Y, i cadascuna necessita l'anterior."
             }
           },
           {
@@ -4041,9 +4040,9 @@
             "text": "<code>C[i] = C[i-1] * A[i]</code>",
             "isCorrect": false,
             "explanation": {
-              "en": "C[i] needs the C[i-1] of the iteration before, and each one is written in C: as in <span class=\"prog\">PREFIX</span>.",
-              "es": "C[i] necesita el C[i-1] de la iteración anterior, y cada uno se escribe en C: como en <span class=\"prog\">PREFIX</span>.",
-              "ca": "C[i] necessita el C[i-1] de la iteració anterior, i cadascun s'escriu a C: com a <span class=\"prog\">PREFIX</span>."
+              "en": "Each C[i] needs the C[i-1] before it, and all of them are kept: as in <span class=\"prog\">PREFIX</span>.",
+              "es": "Cada C[i] necesita el C[i-1] anterior, y todos se guardan: como en <span class=\"prog\">PREFIX</span>.",
+              "ca": "Cada C[i] necessita el C[i-1] anterior, i tots es guarden: com a <span class=\"prog\">PREFIX</span>."
             }
           },
           {
@@ -4130,9 +4129,9 @@
                 "selectProgram:EVEN-SIMD"
               ],
               "text": {
-                "en": "<p>Its iterations are independent, as in <span class=\"prog\">SCALE</span>. <span class=\"prog\">EVEN-SIMD</span> is <span class=\"prog\">EVEN</span> with SIMD instructions.</p>",
-                "es": "<p>Sus iteraciones son independientes, como en <span class=\"prog\">SCALE</span>. <span class=\"prog\">EVEN-SIMD</span> es <span class=\"prog\">EVEN</span> con instrucciones SIMD.</p>",
-                "ca": "<p>Les seves iteracions són independents, com a <span class=\"prog\">SCALE</span>. <span class=\"prog\">EVEN-SIMD</span> és <span class=\"prog\">EVEN</span> amb instruccions SIMD.</p>"
+                "en": "<p>The iterations of <span class=\"prog\">EVEN</span> are independent, as in <span class=\"prog\">SCALE</span>. <span class=\"prog\">EVEN-SIMD</span> is <span class=\"prog\">EVEN</span> with SIMD instructions.</p>",
+                "es": "<p>Las iteraciones de <span class=\"prog\">EVEN</span> son independientes, como en <span class=\"prog\">SCALE</span>. <span class=\"prog\">EVEN-SIMD</span> es <span class=\"prog\">EVEN</span> con instrucciones SIMD.</p>",
+                "ca": "<p>Les iteracions de <span class=\"prog\">EVEN</span> són independents, com a <span class=\"prog\">SCALE</span>. <span class=\"prog\">EVEN-SIMD</span> és <span class=\"prog\">EVEN</span> amb instruccions SIMD.</p>"
               }
             },
             {
@@ -4153,9 +4152,9 @@
                 "tr[data-instr=\"3\"]"
               ],
               "text": {
-                "en": "<p>The <b>shuffle</b> joins the even ones in a: the lanes 0 and 2 of x, and the lanes 0 and 2 of y (4 and 6 in its list).</p>",
-                "es": "<p>El <b>shuffle</b> junta los pares en a: los carriles 0 y 2 de x, y los carriles 0 y 2 de y (4 y 6 en su lista).</p>",
-                "ca": "<p>El <b>shuffle</b> ajunta els parells a a: els carrils 0 i 2 de x, i els carrils 0 i 2 de y (4 i 6 a la seva llista).</p>"
+                "en": "<p>The <b>shuffle</b> joins the even ones in a. With two sources, its pattern numbers the lanes of x from 0 to 3 and those of y from 4 to 7: [0,2,4,6] are the lanes 0 and 2 of x, and 0 and 2 of y.</p>",
+                "es": "<p>El <b>shuffle</b> junta los pares en a. Con dos fuentes, su patrón numera los carriles de x de 0 a 3 y los de y de 4 a 7: [0,2,4,6] son los carriles 0 y 2 de x, y 0 y 2 de y.</p>",
+                "ca": "<p>El <b>shuffle</b> ajunta els parells a a. Amb dues fonts, el seu patró numera els carrils de x de 0 a 3 i els de y de 4 a 7: [0,2,4,6] són els carrils 0 i 2 de x, i 0 i 2 de y.</p>"
               }
             },
             {
@@ -4165,8 +4164,8 @@
               "next": true,
               "text": {
                 "en": "<p>Then, as in <span class=\"prog\">SCALE-SIMD</span>: B, the addition and the store of C, 4 elements at a time.</p>",
-                "es": "<p>Después, como en <span class=\"prog\">SCALE-SIMD</span>: B, la suma y el almacenamiento de C, de 4 en 4.</p>",
-                "ca": "<p>Després, com a <span class=\"prog\">SCALE-SIMD</span>: B, la suma i l'emmagatzematge de C, de 4 en 4.</p>"
+                "es": "<p>Después, como en <span class=\"prog\">SCALE-SIMD</span>: B, la suma y el almacenamiento (store) de C, de 4 en 4.</p>",
+                "ca": "<p>Després, com a <span class=\"prog\">SCALE-SIMD</span>: B, la suma i l'emmagatzematge (store) de C, de 4 en 4.</p>"
               }
             }
           ],
@@ -4229,9 +4228,9 @@
               "ca": "cicles/oper. alg."
             },
             "correct": {
-              "en": "Yes: P1, with 3 MEM instructions per iteration (2 loads and a store), and 1 operation.",
-              "es": "Sí: P1, con 3 instrucciones MEM por iteración (2 cargas y un almacenamiento), y 1 operación.",
-              "ca": "Sí: P1, amb 3 instruccions MEM per iteració (2 càrregues i un emmagatzematge), i 1 operació."
+              "en": "Yes: 3 MEM instructions in P1: 2 loads and 1 store.",
+              "es": "Sí: 3 instrucciones MEM en P1: 2 cargas (load) y 1 almacenamiento (store).",
+              "ca": "Sí: 3 instruccions MEM a P1: 2 càrregues (load) i 1 emmagatzematge (store)."
             },
             "wrong": {
               "en": "Count the MEM instructions of <span class=\"prog\">EVEN</span>: P1 starts one per cycle.",
@@ -4254,9 +4253,9 @@
               "ca": "cicles/oper. alg."
             },
             "correct": {
-              "en": "Yes: P1, with 4 VMEM instructions (3 loads and a store): 4 cycles per iteration ÷ 4 operations = 1.",
-              "es": "Sí: P1, con 4 instrucciones VMEM (3 cargas y un almacenamiento): 4 ciclos por iteración ÷ 4 operaciones = 1.",
-              "ca": "Sí: P1, amb 4 instruccions VMEM (3 càrregues i un emmagatzematge): 4 cicles per iteració ÷ 4 operacions = 1."
+              "en": "Yes: 4 VMEM instructions in P1.",
+              "es": "Sí: 4 instrucciones VMEM en P1.",
+              "ca": "Sí: 4 instruccions VMEM a P1."
             },
             "wrong": {
               "en": "Count the VMEM rows of <span class=\"prog\">EVEN-SIMD</span>, and divide by the operations of one iteration.",
@@ -4401,9 +4400,9 @@
                 "#compare-versions-result"
               ],
               "text": {
-                "en": "<p><b>The same results</b>: the 1,000 elements of C.</p>",
-                "es": "<p><b>Los mismos resultados</b>: los 1.000 elementos de C.</p>",
-                "ca": "<p><b>Els mateixos resultats</b>: els 1.000 elements de C.</p>"
+                "en": "<p><b>The same 1,000 elements of C.</b></p>",
+                "es": "<p><b>Los mismos 1.000 elementos de C.</b></p>",
+                "ca": "<p><b>Els mateixos 1.000 elements de C.</b></p>"
               }
             }
           ],
@@ -4467,9 +4466,9 @@
             },
             "isCorrect": true,
             "explanation": {
-              "en": "Yes: the even elements of A are not consecutive, and 2 loads bring 8 to use 4. 4 cycles per iteration ÷ 4 = 1; <span class=\"prog\">EVEN</span>, 3 ÷ 1 = 3.",
-              "es": "Sí: los elementos pares de A no están seguidos, y 2 cargas traen 8 para usar 4. 4 ciclos por iteración ÷ 4 = 1; <span class=\"prog\">EVEN</span>, 3 ÷ 1 = 3.",
-              "ca": "Sí: els elements parells de A no són seguits, i 2 càrregues en porten 8 per fer-ne servir 4. 4 cicles per iteració ÷ 4 = 1; <span class=\"prog\">EVEN</span>, 3 ÷ 1 = 3."
+              "en": "Yes: 2 loads bring 8 elements to use 4. <span class=\"prog\">EVEN-SIMD</span>: 4 ÷ 4 = 1; <span class=\"prog\">EVEN</span>: 3 ÷ 1 = 3.",
+              "es": "Sí: 2 cargas traen 8 elementos para usar 4. <span class=\"prog\">EVEN-SIMD</span>: 4 ÷ 4 = 1; <span class=\"prog\">EVEN</span>: 3 ÷ 1 = 3.",
+              "ca": "Sí: 2 càrregues porten 8 elements per fer-ne servir 4. <span class=\"prog\">EVEN-SIMD</span>: 4 ÷ 4 = 1; <span class=\"prog\">EVEN</span>: 3 ÷ 1 = 3."
             }
           },
           {
@@ -4571,9 +4570,9 @@
               "ca": "<p><b>2. Quan es pot.</b> Què ha de complir un bucle per vectoritzar-lo com <span class=\"prog\">SCALE</span> o <span class=\"prog\">Base</span>?</p>"
             },
             {
-              "en": "<p><b>3. The cost.</b> Why is <span class=\"prog\">EVEN-SIMD</span> 3 times faster than <span class=\"prog\">EVEN</span>, and not 4?</p>",
-              "es": "<p><b>3. El coste.</b> ¿Por qué <span class=\"prog\">EVEN-SIMD</span> es 3 veces más rápido que <span class=\"prog\">EVEN</span>, y no 4?</p>",
-              "ca": "<p><b>3. El cost.</b> Per què <span class=\"prog\">EVEN-SIMD</span> és 3 vegades més ràpid que <span class=\"prog\">EVEN</span>, i no 4?</p>"
+              "en": "<p><b>3. The cost.</b> Why can a vectorized loop be less than 4 times faster, as <span class=\"prog\">EVEN-SIMD</span>?</p>",
+              "es": "<p><b>3. El coste.</b> ¿Por qué un bucle vectorizado puede ser menos de 4 veces más rápido, como <span class=\"prog\">EVEN-SIMD</span>?</p>",
+              "ca": "<p><b>3. El cost.</b> Per què un bucle vectoritzat pot ser menys de 4 vegades més ràpid, com <span class=\"prog\">EVEN-SIMD</span>?</p>"
             }
           ],
           "ideas": [
@@ -4588,9 +4587,9 @@
               "ca": "<b>Iteracions independents</b> (<span class=\"prog\">SCALE</span>, <code>C[i] = A[i] * B[i]</code>), <b>o una reducció</b>: un valor que passa d'una iteració a la següent, però del qual només importa el valor final (<span class=\"prog\">Base</span>, <code>m = m + A[i] * A[i]</code>)."
             },
             {
-              "en": "<b>The even elements of A are not consecutive</b>: 2 loads bring 8 elements to use 4, and a shuffle joins them. P1 has 4 instructions per iteration, instead of 3: 4 ÷ 4 = 1 cycle per operation, against 3.",
-              "es": "<b>Los elementos pares de A no están seguidos</b>: 2 cargas (load) traen 8 elementos para usar 4, y un shuffle los junta. P1 tiene 4 instrucciones por iteración, en vez de 3: 4 ÷ 4 = 1 ciclo por operación, frente a 3.",
-              "ca": "<b>Els elements parells de A no són seguits</b>: 2 càrregues (load) porten 8 elements per fer-ne servir 4, i un shuffle els ajunta. P1 té 4 instruccions per iteració, en lloc de 3: 4 ÷ 4 = 1 cicle per operació, davant de 3."
+              "en": "<b>When the data are not consecutive, extra instructions are needed</b>: in <span class=\"prog\">EVEN-SIMD</span>, 2 loads bring 8 elements to use 4, and a shuffle joins them. P1 goes from 3 to 4 instructions per iteration: 4 ÷ 4 = 1 cycle per operation, against 3.",
+              "es": "<b>Cuando los datos no están seguidos, hacen falta instrucciones de más</b>: en <span class=\"prog\">EVEN-SIMD</span>, 2 cargas (load) traen 8 elementos para usar 4, y un shuffle los junta. P1 pasa de 3 a 4 instrucciones por iteración: 4 ÷ 4 = 1 ciclo por operación, frente a 3.",
+              "ca": "<b>Quan les dades no són seguides, calen instruccions de més</b>: a <span class=\"prog\">EVEN-SIMD</span>, 2 càrregues (load) porten 8 elements per fer-ne servir 4, i un shuffle els ajunta. P1 passa de 3 a 4 instruccions per iteració: 4 ÷ 4 = 1 cicle per operació, davant de 3."
             }
           ]
         },
@@ -4629,9 +4628,9 @@
           "ca": "Un bucle que no has vist"
         },
         "questionText": {
-          "en": "<p><span class=\"prog\">DOT</span>: the dot product of X and Y, <code>sum = sum + X[i] * Y[i]</code>. <span class=\"prog\">DOT-SIMD</span>: the same, with 4 partial sums.</p><p><b>How many cycles per operation will each one take?</b></p>",
-          "es": "<p><span class=\"prog\">DOT</span>: el producto escalar de X e Y, <code>sum = sum + X[i] * Y[i]</code>. <span class=\"prog\">DOT-SIMD</span>: lo mismo, con 4 sumas parciales.</p><p><b>¿Cuántos ciclos por operación tardará cada uno?</b></p>",
-          "ca": "<p><span class=\"prog\">DOT</span>: el producte escalar de X i Y, <code>sum = sum + X[i] * Y[i]</code>. <span class=\"prog\">DOT-SIMD</span>: el mateix, amb 4 sumes parcials.</p><p><b>Quants cicles per operació trigarà cadascun?</b></p>"
+          "en": "<p><span class=\"prog\">DOT</span>: the dot product of X and Y, <code>sum = sum + X[i] * Y[i]</code>. <span class=\"prog\">DOT-SIMD</span>: the same, with 4 partial sums. You can choose each one in the list.</p><p><b>How many cycles per operation will each one take?</b></p>",
+          "es": "<p><span class=\"prog\">DOT</span>: el producto escalar de X e Y, <code>sum = sum + X[i] * Y[i]</code>. <span class=\"prog\">DOT-SIMD</span>: lo mismo, con 4 sumas parciales. Puedes elegir cada uno en la lista.</p><p><b>¿Cuántos ciclos por operación tardará cada uno?</b></p>",
+          "ca": "<p><span class=\"prog\">DOT</span>: el producte escalar de X i Y, <code>sum = sum + X[i] * Y[i]</code>. <span class=\"prog\">DOT-SIMD</span>: el mateix, amb 4 sumes parcials. Pots triar cadascun a la llista.</p><p><b>Quants cicles per operació trigarà cadascun?</b></p>"
         },
         "answerMode": "numbers",
         "answers": [],
@@ -4740,7 +4739,8 @@
               },
               "actions": [
                 "selectProgram:DOT-SIMD",
-                "clearStoredResults"
+                "clearStoredResults",
+                "sidePanel:fit"
               ]
             },
             {
@@ -4774,23 +4774,24 @@
                 "#compare-versions-result"
               ],
               "text": {
-                "en": "<p>The same, except for the rounding: again, the additions in another order.</p>",
-                "es": "<p>Lo mismo, salvo el redondeo: otra vez, las sumas en otro orden.</p>",
-                "ca": "<p>El mateix, llevat de l'arrodoniment: un altre cop, les sumes en un altre ordre.</p>"
+                "en": "<p>The same, except for the rounding: the additions, in another order.</p>",
+                "es": "<p>Lo mismo, salvo el redondeo: las sumas, en otro orden.</p>",
+                "ca": "<p>El mateix, llevat de l'arrodoniment: les sumes, en un altre ordre.</p>"
               }
             }
           ],
           "end": [
             "selectProgram:DOT-SIMD",
+            "sidePanel:fit",
             "reveal:execution,compareVersions",
             "runSimulation",
             "compareWith:DOT"
           ]
         },
         "description": {
-          "en": "<p>Your predictions: {{answerCheck.dot-predict.0}} and {{answerCheck.dot-predict.1}}.</p><p class=\"card-point\"><b><span class=\"prog\">DOT</span></b>: the chain of sum, 2 cycles, and P1 and P3, 2 instructions each: 2 cycles per operation.</p><p class=\"card-point\"><b><span class=\"prog\">DOT-SIMD</span></b>: the same limits per iteration, ÷ 4 operations: 0.5. It is a reduction, like <span class=\"prog\">Base</span>.</p>",
-          "es": "<p>Tus predicciones: {{answerCheck.dot-predict.0}} y {{answerCheck.dot-predict.1}}.</p><p class=\"card-point\"><b><span class=\"prog\">DOT</span></b>: la cadena de sum, 2 ciclos, y P1 y P3, 2 instrucciones cada uno: 2 ciclos por operación.</p><p class=\"card-point\"><b><span class=\"prog\">DOT-SIMD</span></b>: los mismos límites por iteración, ÷ 4 operaciones: 0,5. Es una reducción, como <span class=\"prog\">Base</span>.</p>",
-          "ca": "<p>Les teves prediccions: {{answerCheck.dot-predict.0}} i {{answerCheck.dot-predict.1}}.</p><p class=\"card-point\"><b><span class=\"prog\">DOT</span></b>: la cadena de sum, 2 cicles, i P1 i P3, 2 instruccions cadascun: 2 cicles per operació.</p><p class=\"card-point\"><b><span class=\"prog\">DOT-SIMD</span></b>: els mateixos límits per iteració, ÷ 4 operacions: 0,5. És una reducció, com <span class=\"prog\">Base</span>.</p>"
+          "en": "<p>Your predictions: {{answerCheck.dot-predict.0}} and {{answerCheck.dot-predict.1}}.</p><p class=\"card-point\"><b><span class=\"prog\">DOT</span></b>: the chain of sum, 2 cycles, and P1 and P3, 2 instructions each: 2 cycles per operation.</p><p class=\"card-point\"><b><span class=\"prog\">DOT-SIMD</span></b>: the same limits ÷ 4 operations: 0.5. It is a reduction, like <span class=\"prog\">Base</span>.</p>",
+          "es": "<p>Tus predicciones: {{answerCheck.dot-predict.0}} y {{answerCheck.dot-predict.1}}.</p><p class=\"card-point\"><b><span class=\"prog\">DOT</span></b>: la cadena de sum, 2 ciclos, y P1 y P3, 2 instrucciones cada uno: 2 ciclos por operación.</p><p class=\"card-point\"><b><span class=\"prog\">DOT-SIMD</span></b>: los mismos límites ÷ 4 operaciones: 0,5. Es una reducción, como <span class=\"prog\">Base</span>.</p>",
+          "ca": "<p>Les teves prediccions: {{answerCheck.dot-predict.0}} i {{answerCheck.dot-predict.1}}.</p><p class=\"card-point\"><b><span class=\"prog\">DOT</span></b>: la cadena de sum, 2 cicles, i P1 i P3, 2 instruccions cadascun: 2 cicles per operació.</p><p class=\"card-point\"><b><span class=\"prog\">DOT-SIMD</span></b>: els mateixos límits ÷ 4 operacions: 0,5. És una reducció, com <span class=\"prog\">Base</span>.</p>"
         },
         "anchor": "#right-panel",
         "position": "inside-top-left",
@@ -4825,9 +4826,9 @@
           "ca": "I amb 8 carrils?"
         },
         "questionText": {
-          "en": "<p><span class=\"prog\">AXPY-AVX</span>: <code>C[i] = A[i] + a * B[i]</code>, with registers of 32 bytes, <b>8 lanes</b>. An <b>FMA</b> multiplies and adds in one instruction.</p><p><b>How many cycles per operation will it take?</b></p>",
-          "es": "<p><span class=\"prog\">AXPY-AVX</span>: <code>C[i] = A[i] + a * B[i]</code>, con registros de 32 bytes, <b>8 carriles</b>. Una <b>FMA</b> multiplica y suma en una instrucción.</p><p><b>¿Cuántos ciclos por operación tardará?</b></p>",
-          "ca": "<p><span class=\"prog\">AXPY-AVX</span>: <code>C[i] = A[i] + a * B[i]</code>, amb registres de 32 bytes, <b>8 carrils</b>. Una <b>FMA</b> multiplica i suma en una instrucció.</p><p><b>Quants cicles per operació trigarà?</b></p>"
+          "en": "<p><span class=\"prog\">AXPY-AVX</span>: <code>C[i] = A[i] + a * B[i]</code>, with <b style=white-space:nowrap>8 lanes</b> (registers of 32 bytes). An <b>FMA</b> (fused multiply-add) multiplies and adds in a single instruction.</p><p><b>How many cycles per operation will it take?</b></p>",
+          "es": "<p><span class=\"prog\">AXPY-AVX</span>: <code>C[i] = A[i] + a * B[i]</code>, con <b style=white-space:nowrap>8 carriles</b> (registros de 32 bytes). Una <b>FMA</b> (fused multiply-add) multiplica y suma en una sola instrucción.</p><p><b>¿Cuántos ciclos por operación tardará?</b></p>",
+          "ca": "<p><span class=\"prog\">AXPY-AVX</span>: <code>C[i] = A[i] + a * B[i]</code>, amb <b style=white-space:nowrap>8 carrils</b> (registres de 32 bytes). Una <b>FMA</b> (fused multiply-add) multiplica i suma en una sola instrucció.</p><p><b>Quants cicles per operació trigarà?</b></p>"
         },
         "answerMode": "numbers",
         "answers": [],
@@ -4917,9 +4918,9 @@
           ]
         },
         "description": {
-          "en": "<p>Your prediction: {{answerCheck.q-avx.0}}.</p><p class=\"card-point\"><b>8 lanes</b>: P1 limits, with 3 VMEM instructions per iteration, and each iteration does 8 operations: 3 ÷ 8 = 0.375.</p><p class=\"card-point\"><b>The FMA</b> saves an instruction of P3, which did not limit: it does not change the time.</p>",
-          "es": "<p>Tu predicción: {{answerCheck.q-avx.0}}.</p><p class=\"card-point\"><b>8 carriles</b>: limita P1, con 3 instrucciones VMEM por iteración, y cada iteración hace 8 operaciones: 3 ÷ 8 = 0,375.</p><p class=\"card-point\"><b>La FMA</b> ahorra una instrucción de P3, que no limitaba: no cambia el tiempo.</p>",
-          "ca": "<p>La teva predicció: {{answerCheck.q-avx.0}}.</p><p class=\"card-point\"><b>8 carrils</b>: limita P1, amb 3 instruccions VMEM per iteració, i cada iteració fa 8 operacions: 3 ÷ 8 = 0,375.</p><p class=\"card-point\"><b>La FMA</b> estalvia una instrucció de P3, que no limitava: no canvia el temps.</p>"
+          "en": "<p>Your prediction: {{answerCheck.q-avx.0}}.</p><p class=\"card-point\"><b>8 lanes</b>: P1 limits, with 3 VMEM instructions per iteration: 3 ÷ 8 = 0.375.</p><p class=\"card-point\"><b>The FMA</b> saves an instruction of P3, which did not limit: it does not change the time.</p>",
+          "es": "<p>Tu predicción: {{answerCheck.q-avx.0}}.</p><p class=\"card-point\"><b>8 carriles</b>: limita P1, con 3 instrucciones VMEM por iteración: 3 ÷ 8 = 0,375.</p><p class=\"card-point\"><b>La FMA</b> ahorra una instrucción de P3, que no limitaba: no cambia el tiempo.</p>",
+          "ca": "<p>La teva predicció: {{answerCheck.q-avx.0}}.</p><p class=\"card-point\"><b>8 carrils</b>: limita P1, amb 3 instruccions VMEM per iteració: 3 ÷ 8 = 0,375.</p><p class=\"card-point\"><b>La FMA</b> estalvia una instrucció de P3, que no limitava: no canvia el temps.</p>"
         },
         "anchor": "#right-panel",
         "position": "inside-top-left",
@@ -4957,9 +4958,9 @@
           "ca": "El que ja saps fer"
         },
         "description": {
-          "en": "<p class=\"card-point\"><b>Say whether a loop can be vectorized</b>: independent iterations, or a reduction.</p><p class=\"card-point\"><b>Predict the time of its SIMD version</b>: the limits per iteration ÷ the operations of one iteration, 4 or 8.</p><p class=\"card-point\"><b>Check that it computes the same</b>, except for the rounding of the floats.</p><p>For <span class=\"prog\">DOT</span> you said {{answerCheck.dot-predict.0}} and {{answerCheck.dot-predict.1}}; the simulator, 2.01 and 0.52. For <span class=\"prog\">AXPY-AVX</span>, {{answerCheck.q-avx.0}}; the simulator, 0.38.</p><p>Real processors have SIMD registers of 16, 32 or 64 bytes: 4, 8 or 16 floats in each instruction.</p>",
-          "es": "<p class=\"card-point\"><b>Decir si un bucle se puede vectorizar</b>: iteraciones independientes, o una reducción.</p><p class=\"card-point\"><b>Predecir el tiempo de su versión SIMD</b>: los límites por iteración ÷ las operaciones de una iteración, 4 u 8.</p><p class=\"card-point\"><b>Comprobar que calcula lo mismo</b>, salvo el redondeo de los floats.</p><p>Para <span class=\"prog\">DOT</span> dijiste {{answerCheck.dot-predict.0}} y {{answerCheck.dot-predict.1}}; el simulador, 2,01 y 0,52. Para <span class=\"prog\">AXPY-AVX</span>, {{answerCheck.q-avx.0}}; el simulador, 0,38.</p><p>Los procesadores reales tienen registros SIMD de 16, 32 o 64 bytes: 4, 8 o 16 floats en cada instrucción.</p>",
-          "ca": "<p class=\"card-point\"><b>Dir si un bucle es pot vectoritzar</b>: iteracions independents, o una reducció.</p><p class=\"card-point\"><b>Predir el temps de la seva versió SIMD</b>: els límits per iteració ÷ les operacions d'una iteració, 4 o 8.</p><p class=\"card-point\"><b>Comprovar que calcula el mateix</b>, llevat de l'arrodoniment dels floats.</p><p>Per a <span class=\"prog\">DOT</span> vas dir {{answerCheck.dot-predict.0}} i {{answerCheck.dot-predict.1}}; el simulador, 2,01 i 0,52. Per a <span class=\"prog\">AXPY-AVX</span>, {{answerCheck.q-avx.0}}; el simulador, 0,38.</p><p>Els processadors reals tenen registres SIMD de 16, 32 o 64 bytes: 4, 8 o 16 floats a cada instrucció.</p>"
+          "en": "<p class=\"card-point\"><b>Say whether a loop can be vectorized</b>: independent iterations, or a reduction.</p><p class=\"card-point\"><b>Predict the time of its SIMD version</b>: the largest limit per iteration ÷ 4 or 8 operations.</p><p class=\"card-point\"><b>Check that it computes the same</b>, except for the rounding of the floats.</p><p>Your predictions: {{answerCheck.dot-predict.0}}, {{answerCheck.dot-predict.1}} and {{answerCheck.q-avx.0}}; the simulator, 2.01, 0.52 and 0.38.</p><p class=\"card-note\">Real processors have SIMD registers of 16, 32 or 64 bytes: 4, 8 or 16 floats.</p>",
+          "es": "<p class=\"card-point\"><b>Decir si un bucle se puede vectorizar</b>: iteraciones independientes, o una reducción.</p><p class=\"card-point\"><b>Predecir el tiempo de su versión SIMD</b>: el mayor límite por iteración ÷ 4 u 8 operaciones.</p><p class=\"card-point\"><b>Comprobar que calcula lo mismo</b>, salvo el redondeo de los floats.</p><p>Tus predicciones: {{answerCheck.dot-predict.0}}, {{answerCheck.dot-predict.1}} y {{answerCheck.q-avx.0}}; el simulador, 2,01, 0,52 y 0,38.</p><p class=\"card-note\">Los procesadores reales tienen registros SIMD de 16, 32 o 64 bytes: 4, 8 o 16 floats.</p>",
+          "ca": "<p class=\"card-point\"><b>Dir si un bucle es pot vectoritzar</b>: iteracions independents, o una reducció.</p><p class=\"card-point\"><b>Predir el temps de la seva versió SIMD</b>: el límit més gran per iteració ÷ 4 o 8 operacions.</p><p class=\"card-point\"><b>Comprovar que calcula el mateix</b>, llevat de l'arrodoniment dels floats.</p><p>Les teves prediccions: {{answerCheck.dot-predict.0}}, {{answerCheck.dot-predict.1}} i {{answerCheck.q-avx.0}}; el simulador, 2,01, 0,52 i 0,38.</p><p class=\"card-note\">Els processadors reals tenen registres SIMD de 16, 32 o 64 bytes: 4, 8 o 16 floats.</p>"
         },
         "actions": [
           "autorun:off",
