@@ -709,15 +709,25 @@ function answerCheck(id, k, v, shown = String(v)) {
   const ok = Math.abs(Number(v) - target) <= Number(field.tolerance ?? 0.01) + 1e-9
   return `<b style="color:${ok ? '#2e7d32' : '#c62828'}">${shown}${label}</b>`
 }
+// {{answerMark.ID.K}}: only a mark, large, after the answer is shown: a green ✓ if the K-th answer of the
+// question ID is right (the value of its field, with its tolerance), a red ✗ if it is wrong
+function answerMark(id, k, v) {
+  const field = (currentTutorial.value?.steps ?? []).find(s => s.id === id)?.numericFields?.[k]
+  const target = field ? tutorialNumber(field.value, simState) : null
+  if (target === null) return ''
+  const ok = Math.abs(Number(v) - target) <= Number(field.tolerance ?? 0.01) + 1e-9
+  return `<b style="color:${ok ? '#2e7d32' : '#c62828'};font-size:1.4em;line-height:1">${ok ? '✓' : '✗'}</b>`
+}
 // {{choice.ID}}: the label of the choice made in the card ID (e.g. a one-click prediction)
 const choiceValue = (id) => {
   const label = (currentTutorial.value?.steps ?? []).find(s => s.id === id)?.choices?.[taskStates.value[id]?.choice]?.label
   return label ? rt(label) : '…'
 }
-const answerValues = (text) => typeof text !== 'string' ? text : text.replace(/\{\{choice\.([\w-]+)\}\}/g, (_, id) => choiceValue(id)).replace(/\{\{(answer|answerCheck)\.([\w-]+)\.(\d+)\}\}/g, (_, kind, id, k) => {
+const answerValues = (text) => typeof text !== 'string' ? text : text.replace(/\{\{choice\.([\w-]+)\}\}/g, (_, id) => choiceValue(id)).replace(/\{\{(answer|answerCheck|answerMark)\.([\w-]+)\.(\d+)\}\}/g, (_, kind, id, k) => {
   const answer = taskStates.value[id]?.answer
   const v = Array.isArray(answer) ? answer[k] : undefined
   if (v === undefined || v === null) return '…'
+  if (kind === 'answerMark') return answerMark(id, Number(k), v)
   // the number as the student would write it in the language of the page (0,5 in es and ca)
   const shown = fmtNum(v) ?? String(v)
   return kind === 'answerCheck' ? answerCheck(id, Number(k), v, shown) : shown

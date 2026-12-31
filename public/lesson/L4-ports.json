@@ -2231,9 +2231,9 @@
         ],
         "help": {
           "hint": {
-            "en": "Step 4 of the method: whose is the largest number?",
-            "es": "Paso 4 del método: ¿de quién es el número mayor?",
-            "ca": "Pas 4 del mètode: de qui és el número més gran?"
+            "en": "Step 3 of the method: whose is the largest number?",
+            "es": "Paso 3 del método: ¿de quién es el número mayor?",
+            "ca": "Pas 3 del mètode: de qui és el número més gran?"
           },
           "show": {
             "text": {

@@ -105,15 +105,15 @@ instructions in one port take about N cycles, the base of counting. Parts 4 and 
 
 ## Part 3. A method: static analysis (10–12 min)
 
-Objective: the student can apply the five steps of the method, and say whether a given improvement will
+Objective: the student can apply the four steps of the method, and say whether a given improvement will
 make a loop faster.
 
-### 4.1 The five steps (`method`)
+### 4.1 The four steps (`method`)
 - **Before**: everything has been done already, in pieces.
 - **To learn**: the order: (1) find the chains between iterations and add their latencies; (2) count the
-  uses of each resource and divide by its capacity; (3) take the largest; (4) see who it belongs to:
-  only improving that helps; (5) simulate to check.
-- **How**: reads the five steps, each one with the numbers of V3 that the student computed.
+  uses of each resource and divide by its capacity; (3) take the largest, which says who limits:
+  only improving that helps; (4) simulate to check.
+- **How**: reads the four steps, each one with the numbers of V3 that the student computed.
 - **Awareness**: recognizes in the method what they have just done.
 
 ### 4.2 The panel that does the sums (`bounds`)
@@ -123,7 +123,7 @@ make a loop faster.
 - **Awareness**: the panel agrees with the student, and not the other way round.
 
 ### 4.3 Is a faster addition worth it? (`q-fast`, `fast-check`)
-- **Before**: step 4 of the method. Wrong idea: a faster instruction always helps.
+- **Before**: step 3 of the method. Wrong idea: a faster instruction always helps.
 - **To learn**: an improvement helps only until the other limit takes over.
 - **How**: predicts the cycles per operation of the four versions with FLOAT.ADD = 1 (without a mark);
   an animation changes the latency and simulates Base, that improves, and V3, that does not.

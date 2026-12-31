@@ -139,6 +139,7 @@ the student correct them later. With `"prefillFrom": "ID"` the inputs of a quest
 (e.g. a prediction checked in the next card); the student can change them before submitting. The texts of any card can show the K-th number answered in a question with
 `{{answer.ID.K}}`, and with `{{answerCheck.ID.K}}` the number and the label of its field, e.g. "2 (Base)", in bold,
 green when it is right and red when it is wrong (e.g. the predictions, next to the right answers).
+`{{answerMark.ID.K}}` is only a large mark: a green ✓ if that answer is right, a red ✗ if it is wrong (e.g. after "You said {{answer.ID.K}}.").
 `{{choice.ID}}` is the label of the choice made in the card ID (a one-click prediction).
 
 ```json
