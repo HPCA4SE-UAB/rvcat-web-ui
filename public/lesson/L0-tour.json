@@ -6,9 +6,9 @@
         "ca": "Un primer cop d'ull: RVCAT en 3 minuts"
     },
     "description": {
-        "en": "<p>Five quick experiments: you predict with one click, the simulator answers. The questions that the lessons answer.</p>",
-        "es": "<p>Cinco experimentos rápidos: tú predices con un clic, el simulador responde. Las preguntas que responden las lecciones.</p>",
-        "ca": "<p>Cinc experiments ràpids: tu predius amb un clic, el simulador respon. Les preguntes que responen les lliçons.</p>"
+        "en": "<p>Six quick experiments: in some you predict with one click, and the simulator answers. The questions that the lessons answer.</p>",
+        "es": "<p>Seis experimentos rápidos: en algunos predices con un clic, y el simulador responde. Las preguntas que responden las lecciones.</p>",
+        "ca": "<p>Sis experiments ràpids: en alguns predius amb un clic, i el simulador respon. Les preguntes que responen les lliçons.</p>"
     },
     "version": 6,
     "intro": true,
@@ -498,9 +498,9 @@
                     "ca": "RVCAT en 3 minuts"
                 },
                 "description": {
-                    "en": "<p>The same computation can take <b>twice the time</b>… or half.</p><p>5 experiments: you predict with one click, the simulator answers.</p>",
-                    "es": "<p>El mismo cálculo puede tardar <b>el doble</b>… o la mitad.</p><p>5 experimentos: tú predices con un clic, el simulador responde.</p>",
-                    "ca": "<p>El mateix càlcul pot trigar <b>el doble</b>… o la meitat.</p><p>5 experiments: tu predius amb un clic, el simulador respon.</p>"
+                    "en": "<p>The same computation can take <b>twice the time</b>…&nbsp;or&nbsp;half.</p><p>6 experiments: in some you predict with one click, and the simulator answers.</p>",
+                    "es": "<p>El mismo cálculo puede tardar <b>el&nbsp;doble</b>…&nbsp;o&nbsp;la&nbsp;mitad.</p><p>6 experimentos: en algunos predices con un clic, y el simulador responde.</p>",
+                    "ca": "<p>El mateix càlcul pot trigar <b>el&nbsp;doble</b>…&nbsp;o&nbsp;la&nbsp;meitat.</p><p>6 experiments: en alguns predius amb un clic, i el simulador respon.</p>"
                 },
                 "actions": [
                     "selectProcessor:L0-CPU",
@@ -532,9 +532,9 @@
                     "ca": "1. Un bucle que suma dos vectors"
                 },
                 "description": {
-                    "en": "<p>1,000 elements of V and W, with a loop of 7 instructions: <b>4 cycles per iteration</b>.</p>",
-                    "es": "<p>1.000 elementos de V y W, con un bucle de 7 instrucciones: <b>4 ciclos por iteración</b>.</p>",
-                    "ca": "<p>1.000 elements de V i W, amb un bucle de 7 instruccions: <b>4 cicles per iteració</b>.</p>"
+                    "en": "<p>1,000 elements of V and W, with a loop of 7 instructions: <b>4 cycles per element</b>.</p>",
+                    "es": "<p>1.000 elementos de V y W, con un bucle de 7 instrucciones: <b>4 ciclos por elemento</b>.</p>",
+                    "ca": "<p>1.000 elements de V i W, amb un bucle de 7 instruccions: <b>4 cicles per element</b>.</p>"
                 },
                 "actions": [
                     "selectProcessor:L0-CPU",
@@ -677,9 +677,9 @@
                             ],
                             "next": true,
                             "text": {
-                                "en": "<p><b>{{cycles}} cycles</b> for 1,000 iterations:</p><p><b>{{cyclesPerAlgOp|0}} cycles per iteration</b> (on the screen, <b>Cycles/Alg Oper</b>).</p><p>With this number we will compare versions of the loop.</p>",
-                                "es": "<p><b>{{cycles}} ciclos</b> para 1.000 iteraciones:</p><p><b>{{cyclesPerAlgOp|0}} ciclos por iteración</b> (en pantalla, <b>Cycles/Alg Oper</b>).</p><p>Con este número compararemos versiones del bucle.</p>",
-                                "ca": "<p><b>{{cycles}} cicles</b> per a 1.000 iteracions:</p><p><b>{{cyclesPerAlgOp|0}} cicles per iteració</b> (a la pantalla, <b>Cycles/Alg Oper</b>).</p><p>Amb aquest número compararem versions del bucle.</p>"
+                                "en": "<p><b>{{cycles}} cycles</b> for 1,000 iterations:</p><p><b>{{cyclesPerAlgOp|0}} cycles per element</b> (on the screen, <b>Cycles/Alg Oper</b>: cycles per operation).</p><p>With this number we will compare versions of the loop.</p>",
+                                "es": "<p><b>{{cycles}} ciclos</b> para 1.000 iteraciones:</p><p><b>{{cyclesPerAlgOp|0}} ciclos por elemento</b> (en pantalla, <b>Cycles/Alg Oper</b>: ciclos por operación).</p><p>Con este número compararemos versiones del bucle.</p>",
+                                "ca": "<p><b>{{cycles}} cicles</b> per a 1.000 iteracions:</p><p><b>{{cyclesPerAlgOp|0}} cicles per element</b> (a la pantalla, <b>Cycles/Alg Oper</b>: cicles per operació).</p><p>Amb aquest número compararem versions del bucle.</p>"
                             }
                         }
                     ]
@@ -781,9 +781,9 @@
                             ],
                             "next": true,
                             "text": {
-                                "en": "<p><b><span class=\"prog\">V1</span>: {{cyclesPerAlgOp|0}} cycles per iteration</b>, half of <span class=\"prog\">Base</span>.</p><p>The same instructions, in another order… Why? 🤔</p>",
-                                "es": "<p><b><span class=\"prog\">V1</span>: {{cyclesPerAlgOp|0}} ciclos por iteración</b>, la mitad que <span class=\"prog\">Base</span>.</p><p>Las mismas instrucciones, en otro orden… ¿Por qué? 🤔</p>",
-                                "ca": "<p><b><span class=\"prog\">V1</span>: {{cyclesPerAlgOp|0}} cicles per iteració</b>, la meitat que <span class=\"prog\">Base</span>.</p><p>Les mateixes instruccions, en un altre ordre… Per què? 🤔</p>"
+                                "en": "<p><b><span class=\"prog\">V1</span>: {{cyclesPerAlgOp|0}} cycles per element</b>, half of <span class=\"prog\">Base</span>.</p><p>The same instructions, in another order… Why? 🤔</p>",
+                                "es": "<p><b><span class=\"prog\">V1</span>: {{cyclesPerAlgOp|0}} ciclos por elemento</b>, la mitad que <span class=\"prog\">Base</span>.</p><p>Las mismas instrucciones, en otro orden… ¿Por qué? 🤔</p>",
+                                "ca": "<p><b><span class=\"prog\">V1</span>: {{cyclesPerAlgOp|0}} cicles per element</b>, la meitat que <span class=\"prog\">Base</span>.</p><p>Les mateixes instruccions, en un altre ordre… Per què? 🤔</p>"
                             }
                         }
                     ]
@@ -805,9 +805,9 @@
                     "ca": "3. La versió <span class=\"prog\">V2</span>"
                 },
                 "description": {
-                    "en": "<p>But the 3 instructions that control the loop are not repeated.</p><p>For 2 elements of V and of W: <b>11 instructions</b> instead of 14, 20% fewer.</p><p><b>And the time, compared with <span class=\"prog\">Base</span>?</b></p>",
-                    "es": "<p>Pero las 3 instrucciones que controlan el bucle no se repiten.</p><p>Para 2 elementos de V y de W: <b>11 instrucciones</b> en vez de 14, un 20% menos.</p><p><b>¿Y el tiempo, comparado con <span class=\"prog\">Base</span>?</b></p>",
-                    "ca": "<p>Però les 3 instruccions que controlen el bucle no es repeteixen.</p><p>Per a 2 elements de V i de W: <b>11 instruccions</b> en comptes de 14, un 20% menys.</p><p><b>I el temps, comparat amb <span class=\"prog\">Base</span>?</b></p>"
+                    "en": "<p>But the 3 instructions that control the loop are not repeated.</p><p>For 2 elements of V and of W: <b>11 instructions</b> instead of 14, 21% fewer.</p><p><b>And the time, compared with <span class=\"prog\">Base</span>?</b></p>",
+                    "es": "<p>Pero las 3 instrucciones que controlan el bucle no se repiten.</p><p>Para 2 elementos de V y de W: <b>11 instrucciones</b> en vez de 14, un 21% menos.</p><p><b>¿Y el tiempo, comparado con <span class=\"prog\">Base</span>?</b></p>",
+                    "ca": "<p>Però les 3 instruccions que controlen el bucle no es repeteixen.</p><p>Per a 2 elements de V i de W: <b>11 instruccions</b> en comptes de 14, un 21% menys.</p><p><b>I el temps, comparat amb <span class=\"prog\">Base</span>?</b></p>"
                 },
                 "actions": [
                     "selectProcessor:L0-CPU",
@@ -906,9 +906,9 @@
                             ],
                             "next": true,
                             "text": {
-                                "en": "<p>Half the iterations (500) to do the same operations (1,000), but each iteration takes twice as long, and the final time is the same.</p><p><b><span class=\"prog\">V2</span>: {{cycles}} cycles in total ({{cyclesPerAlgOp|2}} per operation)</b>, the same as <span class=\"prog\">Base</span>.</p><p>Fewer instructions (<b>{{instructions}}</b> vs 7,002)… and no faster.</p>",
-                                "es": "<p>La mitad de iteraciones (500) para hacer las mismas operaciones (1.000), pero cada iteración tarda el doble, y el tiempo final es el mismo.</p><p><b><span class=\"prog\">V2</span>: {{cycles}} ciclos en total ({{cyclesPerAlgOp|2}} por operación)</b>, igual que <span class=\"prog\">Base</span>.</p><p>Menos instrucciones (<b>{{instructions}}</b> frente a 7.002)… y no va más rápido.</p>",
-                                "ca": "<p>La meitat d'iteracions (500) per fer les mateixes operacions (1.000), però cada iteració triga el doble, i el temps final és el mateix.</p><p><b><span class=\"prog\">V2</span>: {{cycles}} cicles en total ({{cyclesPerAlgOp|2}} per operació)</b>, igual que <span class=\"prog\">Base</span>.</p><p>Menys instruccions (<b>{{instructions}}</b> davant de 7.002)… i no va més ràpid.</p>"
+                                "en": "<p>Half the iterations (500) to do the same operations (1,000), but each iteration takes twice as long, and the final time is the same.</p><p><b><span class=\"prog\">V2</span>: {{cycles}} cycles in total ({{cyclesPerAlgOp|2}} per element)</b>, the same as <span class=\"prog\">Base</span>.</p><p>Fewer instructions (<b>{{instructions}}</b> vs 7,002)… and no faster.</p>",
+                                "es": "<p>La mitad de iteraciones (500) para hacer las mismas operaciones (1.000), pero cada iteración tarda el doble, y el tiempo final es el mismo.</p><p><b><span class=\"prog\">V2</span>: {{cycles}} ciclos en total ({{cyclesPerAlgOp|2}} por elemento)</b>, igual que <span class=\"prog\">Base</span>.</p><p>Menos instrucciones (<b>{{instructions}}</b> frente a 7.002)… y no va más rápido.</p>",
+                                "ca": "<p>La meitat d'iteracions (500) per fer les mateixes operacions (1.000), però cada iteració triga el doble, i el temps final és el mateix.</p><p><b><span class=\"prog\">V2</span>: {{cycles}} cicles en total ({{cyclesPerAlgOp|2}} per element)</b>, igual que <span class=\"prog\">Base</span>.</p><p>Menys instruccions (<b>{{instructions}}</b> davant de 7.002)… i no va més ràpid.</p>"
                             }
                         }
                     ]
@@ -942,7 +942,8 @@
                     "timeline:view=detailed",
                     "timeline:details=off",
                     "timeline:critical=on",
-                    "timeline:cycles=all"
+                    "timeline:cycles=all",
+                    "timeline:scale=1.2"
                 ],
                 "next": [
                     "rows"
@@ -1074,9 +1075,9 @@
                             ],
                             "next": true,
                             "text": {
-                                "en": "<p>The whole program: almost all the accesses (136) <b style=\"color:#2e7d32\">hit</b>, and few <b style=\"color:#c62828\">miss</b> (7.4%).</p><p>It is not on screen now, but the program takes <b>{{cycles}} cycles</b>.</p>",
-                                "es": "<p>El programa entero: casi todos los accesos (136) <b style=\"color:#2e7d32\">aciertan</b>, y pocos <b style=\"color:#c62828\">fallan</b> (7,4%).</p><p>No se ve ahora, pero el programa tarda <b>{{cycles}} ciclos</b>.</p>",
-                                "ca": "<p>El programa sencer: gairebé tots els accessos (136) <b style=\"color:#2e7d32\">encerten</b>, i pocs <b style=\"color:#c62828\">fallen</b> (7,4%).</p><p>Ara no es veu, però el programa triga <b>{{cycles}} cicles</b>.</p>"
+                                "en": "<p>The whole program: of the 136 accesses, almost all <b style=\"color:#2e7d32\">hit</b>; few <b style=\"color:#c62828\">miss</b> (7.4%).</p><p>It is not on screen now, but the program takes <b>{{cycles}} cycles</b>.</p>",
+                                "es": "<p>El programa entero: de los 136 accesos, casi todos <b style=\"color:#2e7d32\">aciertan</b>; pocos <b style=\"color:#c62828\">fallan</b> (7,4%).</p><p>No se ve ahora, pero el programa tarda <b>{{cycles}} ciclos</b>.</p>",
+                                "ca": "<p>El programa sencer: dels 136 accessos, gairebé tots <b style=\"color:#2e7d32\">encerten</b>; pocs <b style=\"color:#c62828\">fallen</b> (7,4%).</p><p>Ara no es veu, però el programa triga <b>{{cycles}} cicles</b>.</p>"
                             }
                         }
                     ]
@@ -1211,9 +1212,9 @@
                             ],
                             "next": true,
                             "text": {
-                                "en": "<p>The whole program: the same accesses (136), but <b>many more misses</b> (53.7%).</p><p>Same computation: only the order of the data changes.</p>",
-                                "es": "<p>El programa entero: los mismos accesos (136), pero <b>muchos más fallos</b> (53,7%).</p><p>El mismo cálculo: solo cambia el orden de los datos.</p>",
-                                "ca": "<p>El programa sencer: els mateixos accessos (136), però <b>moltes més fallades</b> (53,7%).</p><p>El mateix càlcul: només canvia l'ordre de les dades.</p>"
+                                "en": "<p>The whole program: the same accesses (136), but <b style=\"color:#c62828\">many more misses</b> (53.7%).</p><p>Same computation: only the order of the data changes.</p>",
+                                "es": "<p>El programa entero: los mismos accesos (136), pero <b style=\"color:#c62828\">muchos más fallos</b> (53,7%).</p><p>El mismo cálculo: solo cambia el orden de los datos.</p>",
+                                "ca": "<p>El programa sencer: els mateixos accessos (136), però <b style=\"color:#c62828\">moltes més fallades</b> (53,7%).</p><p>El mateix càlcul: només canvia l'ordre de les dades.</p>"
                             }
                         }
                     ]
@@ -1235,9 +1236,9 @@
                     "ca": "6. Una cerca binària"
                 },
                 "description": {
-                    "en": "<p>Each step needs the data of the previous one: <b>{{cycles}} cycles</b>, mostly waiting for the memory. <b class=\"card-ask\">How can we improve performance?</b></p>",
-                    "es": "<p>Cada paso necesita el dato del anterior: <b>{{cycles}} ciclos</b>, casi siempre esperando a la memoria. <b class=\"card-ask\">¿Cómo podemos mejorar el rendimiento?</b></p>",
-                    "ca": "<p>Cada pas necessita la dada de l'anterior: <b>{{cycles}} cicles</b>, gairebé sempre esperant la memòria. <b class=\"card-ask\">Com podem millorar el rendiment?</b></p>"
+                    "en": "<p>Each step needs the data of the previous one. <b class=\"card-ask\">How can we improve performance?</b></p>",
+                    "es": "<p>Cada paso necesita el dato del anterior. <b class=\"card-ask\">¿Cómo podemos mejorar el rendimiento?</b></p>",
+                    "ca": "<p>Cada pas necessita la dada de l'anterior. <b class=\"card-ask\">Com podem millorar el rendiment?</b></p>"
                 },
                 "actions": [
                     "selectProcessor:GC-search",

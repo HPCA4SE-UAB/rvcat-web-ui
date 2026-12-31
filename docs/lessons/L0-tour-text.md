@@ -1,6 +1,6 @@
 # English: A first look: RVCAT in 3 minutes
 
-Five quick experiments: you predict with one click, the simulator answers. The questions that the lessons answer.
+Six quick experiments: in some you predict with one click, and the simulator answers. The questions that the lessons answer.
 
 *Text of the lesson `L0-tour` (v6). The values in `{{…}}` are computed by RVCAT when shown (results of the simulation or answers of the student).*
 
@@ -12,7 +12,7 @@ Five quick experiments: you predict with one click, the simulator answers. The q
 
 The same computation can take **twice the time**… or half.
 
-5 experiments: you predict with one click, the simulator answers.
+6 experiments: in some you predict with one click, and the simulator answers.
 
 ---
 
@@ -20,7 +20,7 @@ The same computation can take **twice the time**… or half.
 
 *id: `base` · step*
 
-1,000 elements of V and W, with a loop of 7 instructions: **4 cycles per iteration**.
+1,000 elements of V and W, with a loop of 7 instructions: **4 cycles per element**.
 
 **C2.1** (Box 1/4)
 
@@ -64,7 +64,7 @@ Click **Run Simulation**.
 
 *Box 1/1:* **`{{cycles}}` cycles** for 1,000 iterations:
 
-**`{{cyclesPerAlgOp|0}}` cycles per iteration** (on the screen, **Cycles/Alg Oper**).
+**`{{cyclesPerAlgOp|0}}` cycles per element** (on the screen, **Cycles/Alg Oper**: cycles per operation).
 
 With this number we will compare versions of the loop.
 
@@ -92,7 +92,7 @@ The V1 loop also has **7 instructions**.
 
 **After answering:**
 
-*Box 1/1:* **V1: `{{cyclesPerAlgOp|0}}` cycles per iteration**, half of Base.
+*Box 1/1:* **V1: `{{cyclesPerAlgOp|0}}` cycles per element**, half of Base.
 
 The same instructions, in another order… Why? 🤔
 
@@ -104,7 +104,7 @@ The same instructions, in another order… Why? 🤔
 
 But the 3 instructions that control the loop are not repeated.
 
-For 2 elements of V and of W: **11 instructions** instead of 14, 20% fewer.
+For 2 elements of V and of W: **11 instructions** instead of 14, 21% fewer.
 
 **And the time, compared with Base?**
 
@@ -126,7 +126,7 @@ For 2 elements of V and of W: **11 instructions** instead of 14, 20% fewer.
 
 *Box 1/1:* Half the iterations (500) to do the same operations (1,000), but each iteration takes twice as long, and the final time is the same.
 
-**V2: `{{cycles}}` cycles in total (`{{cyclesPerAlgOp|2}}` per operation)**, the same as Base.
+**V2: `{{cycles}}` cycles in total (`{{cyclesPerAlgOp|2}}` per element)**, the same as Base.
 
 Fewer instructions (**`{{instructions}}`** vs 7,002)… and no faster.
 
@@ -174,7 +174,7 @@ A **miss** brings a whole block: the next 7 elements of A **hit**.
 
 **C6.2** (Box 2/2)
 
-The whole program: almost all the accesses (136) **hit**, and few **miss** (7.4%).
+The whole program: of the 136 accesses, almost all **hit**; few **miss** (7.4%).
 
 It is not on screen now, but the program takes **`{{cycles}}` cycles**.
 
@@ -214,7 +214,7 @@ Same computation: only the order of the data changes.
 
 *id: `search` · step*
 
-Each step needs the data of the previous one: **`{{cycles}}` cycles**, mostly waiting for the memory. **How can we improve performance?**
+Each step needs the data of the previous one. **How can we improve performance?**
 
 **C8.1** (Box 1/2)
 
@@ -248,7 +248,7 @@ Click **Finish**, and start Lesson 1 in the menu **📘 Lessons**.
 
 # Castellano: Un primer vistazo: RVCAT en 3 minutos
 
-Cinco experimentos rápidos: tú predices con un clic, el simulador responde. Las preguntas que responden las lecciones.
+Seis experimentos rápidos: en algunos predices con un clic, y el simulador responde. Las preguntas que responden las lecciones.
 
 *Texto de la lección `L0-tour` (v6). Los valores entre `{{…}}` los calcula RVCAT al mostrarlos (resultados de la simulación o respuestas del estudiante).*
 
@@ -260,7 +260,7 @@ Cinco experimentos rápidos: tú predices con un clic, el simulador responde. La
 
 El mismo cálculo puede tardar **el doble**… o la mitad.
 
-5 experimentos: tú predices con un clic, el simulador responde.
+6 experimentos: en algunos predices con un clic, y el simulador responde.
 
 ---
 
@@ -268,7 +268,7 @@ El mismo cálculo puede tardar **el doble**… o la mitad.
 
 *id: `base` · step*
 
-1.000 elementos de V y W, con un bucle de 7 instrucciones: **4 ciclos por iteración**.
+1.000 elementos de V y W, con un bucle de 7 instrucciones: **4 ciclos por elemento**.
 
 **C2.1** (Recuadro 1/4)
 
@@ -312,7 +312,7 @@ Pulsa **Simular**.
 
 *Recuadro 1/1:* **`{{cycles}}` ciclos** para 1.000 iteraciones:
 
-**`{{cyclesPerAlgOp|0}}` ciclos por iteración** (en pantalla, **Cycles/Alg Oper**).
+**`{{cyclesPerAlgOp|0}}` ciclos por elemento** (en pantalla, **Cycles/Alg Oper**: ciclos por operación).
 
 Con este número compararemos versiones del bucle.
 
@@ -340,7 +340,7 @@ El bucle de V1 también tiene **7 instrucciones**.
 
 **Después de responder:**
 
-*Recuadro 1/1:* **V1: `{{cyclesPerAlgOp|0}}` ciclos por iteración**, la mitad que Base.
+*Recuadro 1/1:* **V1: `{{cyclesPerAlgOp|0}}` ciclos por elemento**, la mitad que Base.
 
 Las mismas instrucciones, en otro orden… ¿Por qué? 🤔
 
@@ -352,7 +352,7 @@ Las mismas instrucciones, en otro orden… ¿Por qué? 🤔
 
 Pero las 3 instrucciones que controlan el bucle no se repiten.
 
-Para 2 elementos de V y de W: **11 instrucciones** en vez de 14, un 20% menos.
+Para 2 elementos de V y de W: **11 instrucciones** en vez de 14, un 21% menos.
 
 **¿Y el tiempo, comparado con Base?**
 
@@ -374,7 +374,7 @@ Para 2 elementos de V y de W: **11 instrucciones** en vez de 14, un 20% menos.
 
 *Recuadro 1/1:* La mitad de iteraciones (500) para hacer las mismas operaciones (1.000), pero cada iteración tarda el doble, y el tiempo final es el mismo.
 
-**V2: `{{cycles}}` ciclos en total (`{{cyclesPerAlgOp|2}}` por operación)**, igual que Base.
+**V2: `{{cycles}}` ciclos en total (`{{cyclesPerAlgOp|2}}` por elemento)**, igual que Base.
 
 Menos instrucciones (**`{{instructions}}`** frente a 7.002)… y no va más rápido.
 
@@ -422,7 +422,7 @@ Un **fallo** trae un bloque entero: los 7 elementos siguientes de A **aciertan**
 
 **C6.2** (Recuadro 2/2)
 
-El programa entero: casi todos los accesos (136) **aciertan**, y pocos **fallan** (7,4%).
+El programa entero: de los 136 accesos, casi todos **aciertan**; pocos **fallan** (7,4%).
 
 No se ve ahora, pero el programa tarda **`{{cycles}}` ciclos**.
 
@@ -462,7 +462,7 @@ El mismo cálculo: solo cambia el orden de los datos.
 
 *id: `search` · step*
 
-Cada paso necesita el dato del anterior: **`{{cycles}}` ciclos**, casi siempre esperando a la memoria. **¿Cómo podemos mejorar el rendimiento?**
+Cada paso necesita el dato del anterior. **¿Cómo podemos mejorar el rendimiento?**
 
 **C8.1** (Recuadro 1/2)
 
@@ -496,7 +496,7 @@ Pulsa **Terminar** y empieza la Lección 1 en el menú **📘 Lecciones**.
 
 # Català: Un primer cop d'ull: RVCAT en 3 minuts
 
-Cinc experiments ràpids: tu predius amb un clic, el simulador respon. Les preguntes que responen les lliçons.
+Sis experiments ràpids: en alguns predius amb un clic, i el simulador respon. Les preguntes que responen les lliçons.
 
 *Text de la lliçó `L0-tour` (v6). Els valors entre `{{…}}` els calcula RVCAT en mostrar-los (resultats de la simulació o respostes de l'estudiant).*
 
@@ -508,7 +508,7 @@ Cinc experiments ràpids: tu predius amb un clic, el simulador respon. Les pregu
 
 El mateix càlcul pot trigar **el doble**… o la meitat.
 
-5 experiments: tu predius amb un clic, el simulador respon.
+6 experiments: en alguns predius amb un clic, i el simulador respon.
 
 ---
 
@@ -516,7 +516,7 @@ El mateix càlcul pot trigar **el doble**… o la meitat.
 
 *id: `base` · step*
 
-1.000 elements de V i W, amb un bucle de 7 instruccions: **4 cicles per iteració**.
+1.000 elements de V i W, amb un bucle de 7 instruccions: **4 cicles per element**.
 
 **C2.1** (Requadre 1/4)
 
@@ -560,7 +560,7 @@ Fes clic a **Simula**.
 
 *Requadre 1/1:* **`{{cycles}}` cicles** per a 1.000 iteracions:
 
-**`{{cyclesPerAlgOp|0}}` cicles per iteració** (a la pantalla, **Cycles/Alg Oper**).
+**`{{cyclesPerAlgOp|0}}` cicles per element** (a la pantalla, **Cycles/Alg Oper**: cicles per operació).
 
 Amb aquest número compararem versions del bucle.
 
@@ -588,7 +588,7 @@ El bucle de V1 també té **7 instruccions**.
 
 **Després de respondre:**
 
-*Requadre 1/1:* **V1: `{{cyclesPerAlgOp|0}}` cicles per iteració**, la meitat que Base.
+*Requadre 1/1:* **V1: `{{cyclesPerAlgOp|0}}` cicles per element**, la meitat que Base.
 
 Les mateixes instruccions, en un altre ordre… Per què? 🤔
 
@@ -600,7 +600,7 @@ Les mateixes instruccions, en un altre ordre… Per què? 🤔
 
 Però les 3 instruccions que controlen el bucle no es repeteixen.
 
-Per a 2 elements de V i de W: **11 instruccions** en comptes de 14, un 20% menys.
+Per a 2 elements de V i de W: **11 instruccions** en comptes de 14, un 21% menys.
 
 **I el temps, comparat amb Base?**
 
@@ -622,7 +622,7 @@ Per a 2 elements de V i de W: **11 instruccions** en comptes de 14, un 20% menys
 
 *Requadre 1/1:* La meitat d'iteracions (500) per fer les mateixes operacions (1.000), però cada iteració triga el doble, i el temps final és el mateix.
 
-**V2: `{{cycles}}` cicles en total (`{{cyclesPerAlgOp|2}}` per operació)**, igual que Base.
+**V2: `{{cycles}}` cicles en total (`{{cyclesPerAlgOp|2}}` per element)**, igual que Base.
 
 Menys instruccions (**`{{instructions}}`** davant de 7.002)… i no va més ràpid.
 
@@ -670,7 +670,7 @@ Una **fallada** porta un bloc sencer: els 7 elements següents d'A **encerten**.
 
 **C6.2** (Requadre 2/2)
 
-El programa sencer: gairebé tots els accessos (136) **encerten**, i pocs **fallen** (7,4%).
+El programa sencer: dels 136 accessos, gairebé tots **encerten**; pocs **fallen** (7,4%).
 
 Ara no es veu, però el programa triga **`{{cycles}}` cicles**.
 
@@ -710,7 +710,7 @@ El mateix càlcul: només canvia l'ordre de les dades.
 
 *id: `search` · step*
 
-Cada pas necessita la dada de l'anterior: **`{{cycles}}` cicles**, gairebé sempre esperant la memòria. **Com podem millorar el rendiment?**
+Cada pas necessita la dada de l'anterior. **Com podem millorar el rendiment?**
 
 **C8.1** (Requadre 1/2)
 
