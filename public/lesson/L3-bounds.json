@@ -1783,19 +1783,14 @@
           },
           "questions": [
             {
-              "en": "<p><b>1. Each resource.</b> How do you compute the minimum time that a resource sets on each iteration? Does the latency count?</p>",
-              "es": "<p><b>1. Cada recurso.</b> ¿Cómo se calcula el tiempo mínimo que impone un recurso a cada iteración? ¿Cuenta la latencia?</p>",
-              "ca": "<p><b>1. Cada recurs.</b> Com es calcula el temps mínim que imposa un recurs a cada iteració? Compta la latència?</p>"
+              "en": "<p><b>1. Each resource.</b> How do you compute the minimum time that a resource sets? Does the latency count?</p>",
+              "es": "<p><b>1. Cada recurso.</b> ¿Cómo se calcula el tiempo mínimo que impone un recurso? ¿Cuenta la latencia?</p>",
+              "ca": "<p><b>1. Cada recurs.</b> Com es calcula el temps mínim que imposa un recurs? Compta la latència?</p>"
             },
             {
-              "en": "<p><b>2. The largest limit.</b> With several limits (the longest chain of dependences and each resource), what is the minimum time of an iteration, and why?</p>",
-              "es": "<p><b>2. El límite mayor.</b> Con varios límites (la cadena de dependencias más larga y cada recurso), ¿cuál es el tiempo mínimo de una iteración, y por qué?</p>",
-              "ca": "<p><b>2. El límit més gran.</b> Amb diversos límits (la cadena de dependències més llarga i cada recurs), quin és el temps mínim d'una iteració, i per què?</p>"
-            },
-            {
-              "en": "<p><b>3. Who rules.</b> Why does the same processor slow down <span class=\"prog\">V3</span>, and not <span class=\"prog\">Base</span> or <span class=\"prog\">V2</span>?</p>",
-              "es": "<p><b>3. Quién manda.</b> ¿Por qué el mismo procesador frena a <span class=\"prog\">V3</span>, y no a <span class=\"prog\">Base</span> ni a <span class=\"prog\">V2</span>?</p>",
-              "ca": "<p><b>3. Qui mana.</b> Per què el mateix processador frena <span class=\"prog\">V3</span>, i no <span class=\"prog\">Base</span> ni <span class=\"prog\">V2</span>?</p>"
+              "en": "<p><b>2. Who rules.</b> Which limit sets the minimum time of an iteration of <span class=\"prog\">V3</span>, and which one of <span class=\"prog\">Base</span>?</p>",
+              "es": "<p><b>2. Quién manda.</b> ¿Qué límite marca el tiempo mínimo de una iteración de <span class=\"prog\">V3</span>, y cuál el de <span class=\"prog\">Base</span>?</p>",
+              "ca": "<p><b>2. Qui mana.</b> Quin límit marca el temps mínim d'una iteració de <span class=\"prog\">V3</span>, i quin el de <span class=\"prog\">Base</span>?</p>"
             }
           ],
           "ideas": [
@@ -1805,14 +1800,9 @@
               "ca": "<b>Cada recurs imposa un temps mínim per iteració: les instruccions que han de fer servir el recurs dividit per quantes instruccions pot començar per cicle.</b> A <span class=\"prog\">V3</span>: càrregues (loads) 4 ÷ 1 = 4, sumes 4 ÷ 1 = 4, dispatch 11 ÷ 4 = 2,75. La latència no compta: 100 càrregues en un port triguen uns 100 cicles, no 400."
             },
             {
-              "es": "El tiempo mínimo de una iteración es el <b>mayor</b> de todos los límites (la cadena de dependencias más larga y el límite de cada recurso), no su suma ni su media, porque todos los recursos pueden trabajar a la vez. En <span class=\"prog\">V3</span>, 4 ciclos por iteración: 2 por operación.",
-              "en": "The minimum time of an iteration is the <b>largest</b> of all the limits (the longest chain of dependences and the limit of each resource), not their sum or their mean, because all the resources can work at the same time. In <span class=\"prog\">V3</span>, 4 cycles per iteration: 2 per operation.",
-              "ca": "El temps mínim d'una iteració és el <b>més gran</b> de tots els límits (la cadena de dependències més llarga i el límit de cada recurs), no la seva suma ni la seva mitjana, perquè tots els recursos poden treballar alhora. A <span class=\"prog\">V3</span>, 4 cicles per iteració: 2 per operació."
-            },
-            {
-              "es": "<b>El límite mayor dice quién manda, y por eso el mismo procesador frena unos programas y otros no.</b> A <span class=\"prog\">Base</span> (cadena 4, recursos 2) y a <span class=\"prog\">V2</span> (8 y 4) los limita la cadena de dependencias; a <span class=\"prog\">V3</span> (2 y 4), los recursos; en <span class=\"prog\">V1</span> (2 y 2) coinciden. Con estas cuentas, el tiempo mínimo se obtiene sin simular.",
-              "en": "<b>The largest limit says who rules, and so the same processor slows down some programs and not others.</b> <span class=\"prog\">Base</span> (chain 4, resources 2) and <span class=\"prog\">V2</span> (8 and 4) are limited by the chain of dependences; <span class=\"prog\">V3</span> (2 and 4), by the resources; in <span class=\"prog\">V1</span> (2 and 2) they are equal. With these counts, the minimum time is found without simulating.",
-              "ca": "<b>El límit més gran diu qui mana, i per això el mateix processador frena uns programes i uns altres no.</b> <span class=\"prog\">Base</span> (cadena 4, recursos 2) i <span class=\"prog\">V2</span> (8 i 4) els limita la cadena de dependències; <span class=\"prog\">V3</span> (2 i 4), els recursos; a <span class=\"prog\">V1</span> (2 i 2) coincideixen. Amb aquests comptes, el temps mínim s'obté sense simular."
+              "en": "<b>The minimum time of an iteration is the largest of all the limits</b>, not their sum or their mean, because all the resources work at the same time. In <span class=\"prog\">V3</span> the resources rule (4 against 2: 2 cycles per operation); in <span class=\"prog\">Base</span> and <span class=\"prog\">V2</span>, the chain of dependences (4 against 2, 8 against 4). That is why the same processor slows down only <span class=\"prog\">V3</span>.",
+              "es": "<b>El tiempo mínimo de una iteración es el mayor de todos los límites</b>, no su suma ni su media, porque todos los recursos trabajan a la vez. En <span class=\"prog\">V3</span> mandan los recursos (4 frente a 2: 2 ciclos por operación); en <span class=\"prog\">Base</span> y <span class=\"prog\">V2</span>, la cadena de dependencias (4 frente a 2, 8 frente a 4). Por eso el mismo procesador solo frena a <span class=\"prog\">V3</span>.",
+              "ca": "<b>El temps mínim d'una iteració és el més gran de tots els límits</b>, no la seva suma ni la seva mitjana, perquè tots els recursos treballen alhora. A <span class=\"prog\">V3</span> manen els recursos (4 davant de 2: 2 cicles per operació); a <span class=\"prog\">Base</span> i <span class=\"prog\">V2</span>, la cadena de dependències (4 davant de 2, 8 davant de 4). Per això el mateix processador només frena <span class=\"prog\">V3</span>."
             }
           ]
         },

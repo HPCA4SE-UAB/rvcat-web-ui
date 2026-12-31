@@ -355,19 +355,15 @@ Now **V2**: 11 instructions in each iteration, which does 2 operations.
 
 Before you read the conclusions of this part, **answer briefly**, in your own words, these questions:
 
-**1. Each resource.** How do you compute the minimum time that a resource sets on each iteration? Does the latency count?
+**1. Each resource.** How do you compute the minimum time that a resource sets? Does the latency count?
 
-**2. The largest limit.** With several limits (the longest chain of dependences and each resource), what is the minimum time of an iteration, and why?
-
-**3. Who rules.** Why does the same processor slow down V3, and not Base or V2?
+**2. Who rules.** Which limit sets the minimum time of an iteration of V3, and which one of Base?
 
 **Conclusions:**
 
 1. **Each resource sets a minimum time per iteration: the instructions that must use the resource divided by how many instructions it can start per cycle.** In V3: loads 4 ÷ 1 = 4, additions 4 ÷ 1 = 4, dispatch 11 ÷ 4 = 2.75. The latency does not count: 100 loads in one port take about 100 cycles, not 400.
 
-2. The minimum time of an iteration is the **largest** of all the limits (the longest chain of dependences and the limit of each resource), not their sum or their mean, because all the resources can work at the same time. In V3, 4 cycles per iteration: 2 per operation.
-
-3. **The largest limit says who rules, and so the same processor slows down some programs and not others.** Base (chain 4, resources 2) and V2 (8 and 4) are limited by the chain of dependences; V3 (2 and 4), by the resources; in V1 (2 and 2) they are equal. With these counts, the minimum time is found without simulating.
+2. **The minimum time of an iteration is the largest of all the limits**, not their sum or their mean, because all the resources work at the same time. In V3 the resources rule (4 against 2: 2 cycles per operation); in Base and V2, the chain of dependences (4 against 2, 8 against 4). That is why the same processor slows down only V3.
 
 ---
 
@@ -892,19 +888,15 @@ Ahora **V2**: 11 instrucciones en cada iteración, que hace 2 operaciones.
 
 Antes de leer las conclusiones de esta parte, **responde brevemente**, con tus palabras, a estas preguntas:
 
-**1. Cada recurso.** ¿Cómo se calcula el tiempo mínimo que impone un recurso a cada iteración? ¿Cuenta la latencia?
+**1. Cada recurso.** ¿Cómo se calcula el tiempo mínimo que impone un recurso? ¿Cuenta la latencia?
 
-**2. El límite mayor.** Con varios límites (la cadena de dependencias más larga y cada recurso), ¿cuál es el tiempo mínimo de una iteración, y por qué?
-
-**3. Quién manda.** ¿Por qué el mismo procesador frena a V3, y no a Base ni a V2?
+**2. Quién manda.** ¿Qué límite marca el tiempo mínimo de una iteración de V3, y cuál el de Base?
 
 **Conclusiones:**
 
 1. **Cada recurso impone un tiempo mínimo por iteración: las instrucciones que tienen que usar el recurso dividido por cuántas instrucciones puede empezar por ciclo.** En V3: cargas (loads) 4 ÷ 1 = 4, sumas 4 ÷ 1 = 4, dispatch 11 ÷ 4 = 2,75. La latencia no cuenta: 100 cargas en un puerto tardan unos 100 ciclos, no 400.
 
-2. El tiempo mínimo de una iteración es el **mayor** de todos los límites (la cadena de dependencias más larga y el límite de cada recurso), no su suma ni su media, porque todos los recursos pueden trabajar a la vez. En V3, 4 ciclos por iteración: 2 por operación.
-
-3. **El límite mayor dice quién manda, y por eso el mismo procesador frena unos programas y otros no.** A Base (cadena 4, recursos 2) y a V2 (8 y 4) los limita la cadena de dependencias; a V3 (2 y 4), los recursos; en V1 (2 y 2) coinciden. Con estas cuentas, el tiempo mínimo se obtiene sin simular.
+2. **El tiempo mínimo de una iteración es el mayor de todos los límites**, no su suma ni su media, porque todos los recursos trabajan a la vez. En V3 mandan los recursos (4 frente a 2: 2 ciclos por operación); en Base y V2, la cadena de dependencias (4 frente a 2, 8 frente a 4). Por eso el mismo procesador solo frena a V3.
 
 ---
 
@@ -1429,19 +1421,15 @@ Ara **V2**: 11 instruccions a cada iteració, que fa 2 operacions.
 
 Abans de llegir les conclusions d'aquesta part, **respon breument**, amb les teves paraules, aquestes preguntes:
 
-**1. Cada recurs.** Com es calcula el temps mínim que imposa un recurs a cada iteració? Compta la latència?
+**1. Cada recurs.** Com es calcula el temps mínim que imposa un recurs? Compta la latència?
 
-**2. El límit més gran.** Amb diversos límits (la cadena de dependències més llarga i cada recurs), quin és el temps mínim d'una iteració, i per què?
-
-**3. Qui mana.** Per què el mateix processador frena V3, i no Base ni V2?
+**2. Qui mana.** Quin límit marca el temps mínim d'una iteració de V3, i quin el de Base?
 
 **Conclusions:**
 
 1. **Cada recurs imposa un temps mínim per iteració: les instruccions que han de fer servir el recurs dividit per quantes instruccions pot començar per cicle.** A V3: càrregues (loads) 4 ÷ 1 = 4, sumes 4 ÷ 1 = 4, dispatch 11 ÷ 4 = 2,75. La latència no compta: 100 càrregues en un port triguen uns 100 cicles, no 400.
 
-2. El temps mínim d'una iteració és el **més gran** de tots els límits (la cadena de dependències més llarga i el límit de cada recurs), no la seva suma ni la seva mitjana, perquè tots els recursos poden treballar alhora. A V3, 4 cicles per iteració: 2 per operació.
-
-3. **El límit més gran diu qui mana, i per això el mateix processador frena uns programes i uns altres no.** Base (cadena 4, recursos 2) i V2 (8 i 4) els limita la cadena de dependències; V3 (2 i 4), els recursos; a V1 (2 i 2) coincideixen. Amb aquests comptes, el temps mínim s'obté sense simular.
+2. **El temps mínim d'una iteració és el més gran de tots els límits**, no la seva suma ni la seva mitjana, perquè tots els recursos treballen alhora. A V3 manen els recursos (4 davant de 2: 2 cicles per operació); a Base i V2, la cadena de dependències (4 davant de 2, 8 davant de 4). Per això el mateix processador només frena V3.
 
 ---
 
