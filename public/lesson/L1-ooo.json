@@ -789,9 +789,9 @@
           }
         ],
         "doneDescription": {
-          "en": "<p>Half of the 4 cycles per op. of <span class=\"prog\">Base</span>, executing the same number of instructions.</p><p>Why? You will know in part 4.</p>",
-          "es": "<p>La mitad de los 4 ciclos por op. de <span class=\"prog\">Base</span>, ejecutando el mismo número de instrucciones.</p><p>¿Por qué? Lo sabrás en la parte 4.</p>",
-          "ca": "<p>La meitat dels 4 cicles per op. de <span class=\"prog\">Base</span>, executant el mateix nombre d'instruccions.</p><p>Per què? Ho sabràs a la part 4.</p>"
+          "en": "<p>Half of <span class=\"prog\">Base</span> (4 cycles per operation), with the same number of instructions.</p><p>Why? You will know in Lesson 2.</p>",
+          "es": "<p>La mitad que <span class=\"prog\">Base</span> (4 ciclos por operación), con el mismo número de instrucciones.</p><p>¿Por qué? Lo sabrás en la Lección 2.</p>",
+          "ca": "<p>La meitat que <span class=\"prog\">Base</span> (4 cicles per operació), amb el mateix nombre d'instruccions.</p><p>Per què? Ho sabràs a la Lliçó 2.</p>"
         },
         "actions": [
           "setN:1000",
@@ -925,9 +925,9 @@
           }
         ],
         "doneDescription": {
-          "en": "<p>The same as the 4 cycles per op. of <span class=\"prog\">Base</span>, executing fewer instructions: {{instrPerAlgOp}} per operation, instead of 7.</p>",
-          "es": "<p>Los mismos que los 4 ciclos por op. de <span class=\"prog\">Base</span>, ejecutando menos instrucciones: {{instrPerAlgOp}} por operación, en lugar de 7.</p>",
-          "ca": "<p>Els mateixos que els 4 cicles per op. de <span class=\"prog\">Base</span>, executant menys instruccions: {{instrPerAlgOp}} per operació, en lloc de 7.</p>"
+          "en": "<p>The same as <span class=\"prog\">Base</span>, 4 cycles per operation, with fewer instructions: {{instrPerAlgOp}} per operation, instead of 7.</p>",
+          "es": "<p>Lo mismo que <span class=\"prog\">Base</span>, 4 ciclos por operación, con menos instrucciones: {{instrPerAlgOp}} por operación, en lugar de 7.</p>",
+          "ca": "<p>El mateix que <span class=\"prog\">Base</span>, 4 cicles per operació, amb menys instruccions: {{instrPerAlgOp}} per operació, en lloc de 7.</p>"
         },
         "actions": [
           "setN:1000",
@@ -1327,7 +1327,7 @@
               ],
               "text": {
                 "en": "<p>A load, <b>tmp = V[i]</b>:</p><p data-from=\"7\"><b class=\"stage\">D</b> Dispatch</p><p data-from=\"8\"><b class=\"stage\">E</b> Execute: 4 cycles, its latency</p><p data-from=\"12\"><b class=\"stage\">W</b> Write the result: tmp gets V[0] (<b>program state</b>, on the right)</p><p data-from=\"13\"><b class=\"stage\">R</b> Retire</p>",
-                "es": "<p>Una carga (load), <b>tmp = V[i]</b>:</p><p data-from=\"7\"><b class=\"stage\">D</b> Dispatch (despacho)</p><p data-from=\"8\"><b class=\"stage\">E</b> Execute (ejecución): 4 ciclos, su latencia</p><p data-from=\"12\"><b class=\"stage\">W</b> Write (escribe el resultado): tmp recibe V[0] (<b>estado del programa</b>, a la derecha)</p><p data-from=\"13\"><b class=\"stage\">R</b> Retire (retiro)</p>",
+                "es": "<p>Una carga (load), <b>tmp = V[i]</b>:</p><p data-from=\"7\"><b class=\"stage\">D</b> Dispatch (despacho)</p><p data-from=\"8\"><b class=\"stage\">E</b> Execute (ejecución): 4 ciclos, su latencia</p><p data-from=\"12\"><b class=\"stage\">W</b> Write (escribe el resultado): tmp recibe V[0] (<b>estado del programa</b>, a la derecha)</p><p data-from=\"13\"><b class=\"stage\">R</b> Retire (retirada)</p>",
                 "ca": "<p>Una càrrega (load), <b>tmp = V[i]</b>:</p><p data-from=\"7\"><b class=\"stage\">D</b> Dispatch (despatx)</p><p data-from=\"8\"><b class=\"stage\">E</b> Execute (execució): 4 cicles, la seva latència</p><p data-from=\"12\"><b class=\"stage\">W</b> Write (escriu el resultat): tmp rep V[0] (<b>estat del programa</b>, a la dreta)</p><p data-from=\"13\"><b class=\"stage\">R</b> Retire (retirada)</p>"
               },
               "walk": [
@@ -1435,9 +1435,9 @@
         "answers": [
           {
             "text": {
-              "en": "It also gives 29: it explains neither the 4 cycles nor why <span class=\"prog\">V1</span> takes half",
-              "es": "También da 29: no explica ni los 4 ciclos ni por qué <span class=\"prog\">V1</span> tarda la mitad",
-              "ca": "També dona 29: no explica ni els 4 cicles ni per què <span class=\"prog\">V1</span> triga la meitat"
+              "en": "It also gives 29: it does not explain the measured times",
+              "es": "También da 29: no explica los tiempos medidos",
+              "ca": "També dona 29: no explica els temps mesurats"
             },
             "isCorrect": true,
             "explanation": {
@@ -1611,9 +1611,9 @@
           ]
         },
         "description": {
-          "en": "<p class=\"card-key\">Now you know what an instruction costs, and how long a loop would take one instruction at a time; and you know that the processor does not work like that.</p><p class=\"card-point\"><b>Stages and latency</b>: <b class=\"stage\">D</b> <b class=\"stage\">E</b> <b class=\"stage\">W</b> <b class=\"stage\">R</b>; only <b class=\"stage\">E</b> depends on the instruction, and it lasts its latency.</p><p class=\"card-point\"><b>One at a time</b> (sequential model): the sum of <b class=\"stage\">D</b> + <b class=\"stage\">E</b> + <b class=\"stage\">W</b> of each instruction, 29 cycles per iteration; <b class=\"stage\">R</b> overlaps with the next <b class=\"stage\">D</b>.</p><p class=\"card-point\"><b>The theoretical model disagrees with the measured reality</b>: 29 cycles for <span class=\"prog\">Base</span> and for <span class=\"prog\">V1</span>, but 4 and 2 cycles are measured; the processor executes several instructions at the same time. How, the next part shows.</p>",
-          "es": "<p class=\"card-key\">Ahora sabes qué cuesta una instrucción y cuánto tardaría un bucle si se ejecutara de una en una; y sabes que el procesador no lo hace así.</p><p class=\"card-point\"><b>Etapas y latencia</b>: <b class=\"stage\">D</b> <b class=\"stage\">E</b> <b class=\"stage\">W</b> <b class=\"stage\">R</b>; solo <b class=\"stage\">E</b> depende de la instrucción, y dura su latencia.</p><p class=\"card-point\"><b>De una en una</b> (modelo secuencial): la suma de <b class=\"stage\">D</b> + <b class=\"stage\">E</b> + <b class=\"stage\">W</b> de cada instrucción, 29 ciclos por iteración; <b class=\"stage\">R</b> se solapa con el <b class=\"stage\">D</b> siguiente.</p><p class=\"card-point\"><b>Modelo teórico discrepa de realidad medida</b>: 29 ciclos para <span class=\"prog\">Base</span> y para <span class=\"prog\">V1</span>, pero se miden 4 y 2 ciclos; el procesador ejecuta varias instrucciones a la vez. Cómo, lo muestra la parte siguiente.</p>",
-          "ca": "<p class=\"card-key\">Ara saps què costa una instrucció i quant trigaria un bucle si s'executés d'una en una; i saps que el processador no ho fa així.</p><p class=\"card-point\"><b>Etapes i latència</b>: <b class=\"stage\">D</b> <b class=\"stage\">E</b> <b class=\"stage\">W</b> <b class=\"stage\">R</b>; només <b class=\"stage\">E</b> depèn de la instrucció, i dura la seva latència.</p><p class=\"card-point\"><b>D'una en una</b> (model seqüencial): la suma de <b class=\"stage\">D</b> + <b class=\"stage\">E</b> + <b class=\"stage\">W</b> de cada instrucció, 29 cicles per iteració; <b class=\"stage\">R</b> se solapa amb el <b class=\"stage\">D</b> següent.</p><p class=\"card-point\"><b>El model teòric discrepa de la realitat mesurada</b>: 29 cicles per a <span class=\"prog\">Base</span> i per a <span class=\"prog\">V1</span>, però se'n mesuren 4 i 2 cicles; el processador executa diverses instruccions alhora. Com, ho mostra la part següent.</p>"
+          "en": "<p class=\"card-key\">Now you know what an instruction costs, and how long a loop would take one instruction at a time; and you know that the processor does not work like that.</p><p class=\"card-point\"><b>Stages and latency</b>: <b class=\"stage\">D</b> <b class=\"stage\">E</b> <b class=\"stage\">W</b> <b class=\"stage\">R</b>; only <b class=\"stage\">E</b> depends on the instruction, and it lasts its latency.</p><p class=\"card-point\"><b>One at a time</b> (sequential model): the sum of <b class=\"stage\">D</b> + <b class=\"stage\">E</b> + <b class=\"stage\">W</b> of each instruction, 29 cycles per iteration; <b class=\"stage\">R</b> overlaps with the next <b class=\"stage\">D</b>.</p><p class=\"card-point\"><b>The theoretical model does not match the measurements</b>: 29 cycles for <span class=\"prog\">Base</span> and for <span class=\"prog\">V1</span>, but 4 and 2 cycles are measured; the processor executes several instructions at the same time. How, the next part shows.</p>",
+          "es": "<p class=\"card-key\">Ahora sabes qué cuesta una instrucción y cuánto tardaría un bucle si se ejecutara de una en una; y sabes que el procesador no lo hace así.</p><p class=\"card-point\"><b>Etapas y latencia</b>: <b class=\"stage\">D</b> <b class=\"stage\">E</b> <b class=\"stage\">W</b> <b class=\"stage\">R</b>; solo <b class=\"stage\">E</b> depende de la instrucción, y dura su latencia.</p><p class=\"card-point\"><b>De una en una</b> (modelo secuencial): la suma de <b class=\"stage\">D</b> + <b class=\"stage\">E</b> + <b class=\"stage\">W</b> de cada instrucción, 29 ciclos por iteración; <b class=\"stage\">R</b> se solapa con el <b class=\"stage\">D</b> siguiente.</p><p class=\"card-point\"><b>El modelo teórico no coincide con lo medido</b>: 29 ciclos para <span class=\"prog\">Base</span> y para <span class=\"prog\">V1</span>, pero se miden 4 y 2 ciclos; el procesador ejecuta varias instrucciones a la vez. Cómo, lo muestra la parte siguiente.</p>",
+          "ca": "<p class=\"card-key\">Ara saps què costa una instrucció i quant trigaria un bucle si s'executés d'una en una; i saps que el processador no ho fa així.</p><p class=\"card-point\"><b>Etapes i latència</b>: <b class=\"stage\">D</b> <b class=\"stage\">E</b> <b class=\"stage\">W</b> <b class=\"stage\">R</b>; només <b class=\"stage\">E</b> depèn de la instrucció, i dura la seva latència.</p><p class=\"card-point\"><b>D'una en una</b> (model seqüencial): la suma de <b class=\"stage\">D</b> + <b class=\"stage\">E</b> + <b class=\"stage\">W</b> de cada instrucció, 29 cicles per iteració; <b class=\"stage\">R</b> se solapa amb el <b class=\"stage\">D</b> següent.</p><p class=\"card-point\"><b>El model teòric no coincideix amb el que es mesura</b>: 29 cicles per a <span class=\"prog\">Base</span> i per a <span class=\"prog\">V1</span>, però se'n mesuren 4 i 2 cicles; el processador executa diverses instruccions alhora. Com, ho mostra la part següent.</p>"
         },
         "next": [
           "welcome"
@@ -1635,9 +1635,9 @@
           "ca": "Moltes instruccions alhora"
         },
         "description": {
-          "en": "<p>The program <b><span class=\"prog\">Base</span></b> on our processor, with resources to spare: up to {{dispatch}} instructions enter each cycle (<b class=\"stage\">D</b>), <b>in program order</b>, and there is room to execute them all (<b class=\"stage\">E</b>); a coming lesson will remove this assumption. One colour for each iteration.</p>",
-          "es": "<p>El programa <b><span class=\"prog\">Base</span></b> en nuestro procesador, con recursos de sobra: cada ciclo entran hasta {{dispatch}} instrucciones (<b class=\"stage\">D</b>), <b>en el orden del programa</b>, y hay sitio para ejecutarlas todas (<b class=\"stage\">E</b>); una próxima lección quitará esta suposición. Un color por iteración.</p>",
-          "ca": "<p>El programa <b><span class=\"prog\">Base</span></b> al nostre processador, amb recursos de sobres: cada cicle entren fins a {{dispatch}} instruccions (<b class=\"stage\">D</b>), <b>en l'ordre del programa</b>, i hi ha lloc per executar-les totes (<b class=\"stage\">E</b>); una propera lliçó traurà aquesta suposició. Un color per iteració.</p>"
+          "en": "<p>The program <b><span class=\"prog\">Base</span></b> on our processor, with resources to spare: up to {{dispatch}} instructions enter each cycle (<b class=\"stage\">D</b>), <b>in program order</b>, and there is room to execute them all (<b class=\"stage\">E</b>); Lesson 3 will remove this assumption. One colour for each iteration.</p>",
+          "es": "<p>El programa <b><span class=\"prog\">Base</span></b> en nuestro procesador, con recursos de sobra: cada ciclo entran hasta {{dispatch}} instrucciones (<b class=\"stage\">D</b>), <b>en el orden del programa</b>, y hay sitio para ejecutarlas todas (<b class=\"stage\">E</b>); la Lección 3 quitará esta suposición. Un color por iteración.</p>",
+          "ca": "<p>El programa <b><span class=\"prog\">Base</span></b> al nostre processador, amb recursos de sobres: cada cicle entren fins a {{dispatch}} instruccions (<b class=\"stage\">D</b>), <b>en l'ordre del programa</b>, i hi ha lloc per executar-les totes (<b class=\"stage\">E</b>); la Lliçó 3 traurà aquesta suposició. Un color per iteració.</p>"
         },
         "anchor": "#right-panel",
         "position": "inside-right",
@@ -2356,9 +2356,9 @@
             },
             "isCorrect": true,
             "explanation": {
-              "en": "Yes: their result has been available since their last E cell; they only wait to retire in program order. Out of order inside the execution engine (<b class=\"stage\">E</b>), in order outside the engine (<b class=\"stage\">D</b> and <b class=\"stage\">R</b>). From now on, the waits that matter are the cells with a dot (·).",
-              "es": "Sí: está disponible desde su última celda E; solo esperan para retirarse en el orden del programa. Fuera de orden dentro del motor de ejecución (<b class=\"stage\">E</b>), en orden fuera del motor (<b class=\"stage\">D</b> y <b class=\"stage\">R</b>). A partir de ahora, las esperas que importan son las celdas con un punto (·).",
-              "ca": "Sí: està disponible des de la seva última cel·la E; només esperen per retirar-se en l'ordre del programa. Fora d'ordre dins del motor d'execució (<b class=\"stage\">E</b>), en ordre fora del motor (<b class=\"stage\">D</b> i <b class=\"stage\">R</b>). A partir d'ara, les esperes que importen són les cel·les amb un punt (·)."
+              "en": "Right: their result has been available since their last E cell; they only wait to retire in program order. Out of order inside the execution engine (<b class=\"stage\">E</b>), in order outside the engine (<b class=\"stage\">D</b> and <b class=\"stage\">R</b>). From now on, the waits that matter are the cells with a dot (·).",
+              "es": "Correcto: está disponible desde su última celda E; solo esperan para retirarse en el orden del programa. Fuera de orden dentro del motor de ejecución (<b class=\"stage\">E</b>), en orden fuera del motor (<b class=\"stage\">D</b> y <b class=\"stage\">R</b>). A partir de ahora, las esperas que importan son las celdas con un punto (·).",
+              "ca": "Correcte: està disponible des de la seva última cel·la E; només esperen per retirar-se en l'ordre del programa. Fora d'ordre dins del motor d'execució (<b class=\"stage\">E</b>), en ordre fora del motor (<b class=\"stage\">D</b> i <b class=\"stage\">R</b>). A partir d'ara, les esperes que importen són les cel·les amb un punt (·)."
             }
           },
           {

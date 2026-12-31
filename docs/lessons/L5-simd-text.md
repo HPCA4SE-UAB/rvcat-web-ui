@@ -235,7 +235,7 @@ After the loop, 2 shuffles and 2 additions join the 4 lanes in sum: first the la
 
 ---
 
-## Card 10 — In depth: the shuffle instruction
+## Card 9a — In depth: the shuffle instruction
 
 *id: `shuffle` · step*
 
@@ -243,21 +243,21 @@ A shuffle moves lanes: its pattern gives, for each lane of the result, the lane 
 
 *(Nota)* A shuffle is a VFLOAT instruction and goes to P3, like the additions. The real ISAs have several of them (shufps and vpermps in x86; zip, uzp and tbl in ARM).
 
-**C10.1** (Box 1/3)
+**C9a.1** (Box 1/3)
 
 `h[0:3] = shuffle(vs[0:3], [2, 3, 0, 1])`: the **pattern** says, for each lane of the result, from which lane of the source it comes. h[0] = vs[2], h[1] = vs[3], h[2] = vs[0] and h[3] = vs[1].
 
-**C10.2** (Box 2/3)
+**C9a.2** (Box 2/3)
 
 `l[0:3] = vs[0:3] + h[0:3]` adds each lane with the one in front: l[0] = vs[0] + vs[2] and l[1] = vs[1] + vs[3]. The lanes 2 and 3 repeat the same sums, and are not used.
 
-**C10.3** (Box 3/3)
+**C9a.3** (Box 3/3)
 
 `shuffle(l[0:3], [1, 0, 3, 2])` swaps the lanes two by two: h[0] = l[1]. And `sum = l[0] + h[0]` = (vs[0] + vs[2]) + (vs[1] + vs[3]): the 4 partial sums.
 
 ---
 
-## Card 11 — Four times faster, and the same sum?
+## Card 10 — Four times faster, and the same sum?
 
 *id: `base-check` · step*
 
@@ -265,25 +265,25 @@ A shuffle moves lanes: its pattern gives, for each lane of the result, the lane 
 
 **Another rounding**: the additions in another order give other last decimals.
 
-**C11.1** (Box 1/4)
+**C10.1** (Box 1/4)
 
 We simulate Base-SIMD.
 
-**C11.2** (Box 2/4)
+**C10.2** (Box 2/4)
 
 **Base-SIMD: `{{cyclesPerAlgOp}}`** cycles per operation; Base, 4.01. You said `{{answer.q-base-simd.1}}`.
 
-**C11.3** (Box 3/4)
+**C10.3** (Box 3/4)
 
 Does it compute the same? We compare its results with those of Base.
 
-**C11.4** (Box 4/4)
+**C10.4** (Box 4/4)
 
 **Almost the same**: sum differs from the fourth decimal on. With floats, (a + b) + c is not always a + (b + c), because each addition rounds, and Base-SIMD adds in another order. That is why a compiler does it only if it is allowed (-ffast-math).
 
 ---
 
-## Question 12 — And V1-SIMD?
+## Question 11 — And V1-SIMD?
 
 *id: `q-v1-simd` · question · numbers*
 
@@ -300,7 +300,7 @@ V1-SIMD is V1 with SIMD instructions: V and W are added first, lane by lane, and
 
 ---
 
-## Card 13 — Two ideas together
+## Card 12 — Two ideas together
 
 *id: `v1-check` · step*
 
@@ -308,17 +308,17 @@ V1-SIMD is V1 with SIMD instructions: V and W are added first, lane by lane, and
 
 **Now P1, P3 and the dispatch limit too**: 2 cycles per iteration each. Base took 4 cycles per operation; V1-SIMD, 0.52: almost 8 times less.
 
-**C13.1** (Box 1/2)
+**C12.1** (Box 1/2)
 
 We simulate V1-SIMD.
 
-**C13.2** (Box 2/2)
+**C12.2** (Box 2/2)
 
 **V1-SIMD: `{{cyclesPerAlgOp}}`** cycles per operation; V1, 2.01. You said `{{answer.q-v1-simd.0}}`.
 
 ---
 
-## Card 14 — What you have learned
+## Card 13 — What you have learned
 
 *id: `recap-2` · step*
 
@@ -348,7 +348,7 @@ Before you read the conclusions of this part, **answer briefly**, in your own wo
 
 ---
 
-## Question 15 — PREFIX with SIMD?
+## Question 14 — PREFIX with SIMD?
 
 *id: `q-prefix-simd` · question · single*
 
@@ -367,7 +367,7 @@ PREFIX, from Lesson 4: Y[i] = k * (X[0] + … + X[i]). Its s also goes from one 
 
 ---
 
-## Question 16 — Which loops?
+## Question 15 — Which loops?
 
 *id: `q-which` · question · multiple*
 
@@ -386,35 +386,35 @@ PREFIX, from Lesson 4: Y[i] = k * (X[0] + … + X[i]). Its s also goes from one 
 
 ---
 
-## Card 17 — Elements that are not consecutive
+## Card 16 — Elements that are not consecutive
 
 *id: `even-simd` · step*
 
 EVEN-SIMD: two loads and a shuffle for the 4 even elements of A; B and C as in SCALE-SIMD.
 
-**C17.1** (Box 1/5)
+**C16.1** (Box 1/5)
 
 EVEN: `C[i] = A[2*i] + B[i]`. It uses only the even elements of A: A[0], A[2], A[4]…
 
-**C17.2** (Box 2/5)
+**C16.2** (Box 2/5)
 
 The iterations of EVEN are independent, as in SCALE. EVEN-SIMD is EVEN with SIMD instructions.
 
-**C17.3** (Box 3/5)
+**C16.3** (Box 3/5)
 
 A vector load brings 4 consecutive elements. To have A[0], A[2], A[4] and A[6], two loads bring A[0] to A[7].
 
-**C17.4** (Box 4/5)
+**C16.4** (Box 4/5)
 
 The **shuffle** joins the even ones in a. With two sources, its pattern numbers the lanes of x from 0 to 3 and those of y from 4 to 7: [0,2,4,6] are the lanes 0 and 2 of x, and 0 and 2 of y.
 
-**C17.5** (Box 5/5)
+**C16.5** (Box 5/5)
 
 Then, as in SCALE-SIMD: B, the addition and the store of C, 4 elements at a time.
 
 ---
 
-## Question 18 — EVEN and EVEN-SIMD: predict their time
+## Question 17 — EVEN and EVEN-SIMD: predict their time
 
 *id: `q-even` · question · numbers*
 
@@ -438,39 +438,39 @@ Apply the method to both programs: you can choose each one in the list.
 
 ---
 
-## Card 19 — Four times faster?
+## Card 18 — Four times faster?
 
 *id: `even-check` · step*
 
 EVEN, 3.01 cycles per operation; EVEN-SIMD, 1.01, with the same results. **3 times faster, not 4.**
 
-**C19.1** (Box 1/6)
+**C18.1** (Box 1/6)
 
 We simulate EVEN.
 
-**C19.2** (Box 2/6)
+**C18.2** (Box 2/6)
 
 **EVEN: `{{cyclesPerAlgOp}}`** cycles per operation. You said `{{answer.q-even.0}}`.
 
-**C19.3** (Box 3/6)
+**C18.3** (Box 3/6)
 
 We simulate EVEN-SIMD.
 
-**C19.4** (Box 4/6)
+**C18.4** (Box 4/6)
 
 **EVEN-SIMD: `{{cyclesPerAlgOp}}`** cycles per operation. You said `{{answer.q-even.1}}`.
 
-**C19.5** (Box 5/6)
+**C18.5** (Box 5/6)
 
 Does it compute the same? We compare its results with those of EVEN.
 
-**C19.6** (Box 6/6)
+**C18.6** (Box 6/6)
 
 **The same 1,000 elements of C.**
 
 ---
 
-## Question 20 — Why not four times?
+## Question 19 — Why not four times?
 
 *id: `q-even-why` · question · single*
 
@@ -489,7 +489,7 @@ Does it compute the same? We compare its results with those of EVEN.
 
 ---
 
-## Card 21 — What you have learned
+## Card 20 — What you have learned
 
 *id: `recap-3` · step*
 
@@ -521,7 +521,7 @@ Before you read the conclusions of this part, **answer briefly**, in your own wo
 
 ---
 
-## Question 22 — A loop that you have not seen
+## Question 21 — A loop that you have not seen
 
 *id: `dot-predict` · question · numbers*
 
@@ -539,7 +539,7 @@ DOT: the dot product of X and Y, `sum = sum + X[i] * Y[i]`. DOT-SIMD: the same, 
 
 ---
 
-## Card 23 — The simulator checks it
+## Card 22 — The simulator checks it
 
 *id: `dot-check` · step*
 
@@ -549,33 +549,33 @@ Your predictions: `{{answerCheck.dot-predict.0}}` and `{{answerCheck.dot-predict
 
 **DOT-SIMD**: the same limits ÷ 4 operations: 0.5. It is a reduction, like Base.
 
-**C23.1** (Box 1/6)
+**C22.1** (Box 1/6)
 
 We simulate DOT.
 
-**C23.2** (Box 2/6)
+**C22.2** (Box 2/6)
 
 **DOT: `{{cyclesPerAlgOp}}`** cycles per operation. You said `{{answer.dot-predict.0}}`.
 
-**C23.3** (Box 3/6)
+**C22.3** (Box 3/6)
 
 We simulate DOT-SIMD.
 
-**C23.4** (Box 4/6)
+**C22.4** (Box 4/6)
 
 **DOT-SIMD: `{{cyclesPerAlgOp}}`** cycles per operation. You said `{{answer.dot-predict.1}}`.
 
-**C23.5** (Box 5/6)
+**C22.5** (Box 5/6)
 
 Does it compute the same? We compare its results with those of DOT.
 
-**C23.6** (Box 6/6)
+**C22.6** (Box 6/6)
 
 The same, except for the rounding: the additions, in another order.
 
 ---
 
-## Question 24 — And with 8 lanes?
+## Question 23 — And with 8 lanes?
 
 *id: `q-avx` · question · numbers*
 
@@ -591,7 +591,7 @@ AXPY-AVX: `C[i] = A[i] + a * B[i]`, with **8 lanes** (registers of 32 bytes). An
 
 ---
 
-## Card 25 — Eight operations per iteration
+## Card 24 — Eight operations per iteration
 
 *id: `avx-check` · step*
 
@@ -601,17 +601,17 @@ Your prediction: `{{answerCheck.q-avx.0}}`.
 
 **The FMA** saves an instruction of P3, which did not limit: it does not change the time.
 
-**C25.1** (Box 1/2)
+**C24.1** (Box 1/2)
 
 We simulate AXPY-AVX.
 
-**C25.2** (Box 2/2)
+**C24.2** (Box 2/2)
 
 **AXPY-AVX: `{{cyclesPerAlgOp}}`** cycles per operation. You said `{{answer.q-avx.0}}`.
 
 ---
 
-## Card 26 — What you can do now
+## Card 25 — What you can do now
 
 *id: `summary` · step*
 
@@ -872,7 +872,7 @@ Después del bucle, 2 shuffles y 2 sumas juntan los 4 carriles en sum: primero e
 
 ---
 
-## Tarjeta 10 — En profundidad: la instrucción shuffle
+## Tarjeta 9a — En profundidad: la instrucción shuffle
 
 *id: `shuffle` · step*
 
@@ -880,21 +880,21 @@ Un shuffle mueve carriles: su patrón da, para cada carril del resultado, el car
 
 *(Nota)* Un shuffle es una instrucción VFLOAT y va a P3, como las sumas. Las ISA reales tienen varios (shufps y vpermps en x86; zip, uzp y tbl en ARM).
 
-**C10.1** (Recuadro 1/3)
+**C9a.1** (Recuadro 1/3)
 
 `h[0:3] = shuffle(vs[0:3], [2, 3, 0, 1])`: el **patrón** dice, para cada carril del resultado, de qué carril de la fuente viene. h[0] = vs[2], h[1] = vs[3], h[2] = vs[0] y h[3] = vs[1].
 
-**C10.2** (Recuadro 2/3)
+**C9a.2** (Recuadro 2/3)
 
 `l[0:3] = vs[0:3] + h[0:3]` suma cada carril con el de enfrente: l[0] = vs[0] + vs[2] y l[1] = vs[1] + vs[3]. Los carriles 2 y 3 repiten las mismas sumas, y no se usan.
 
-**C10.3** (Recuadro 3/3)
+**C9a.3** (Recuadro 3/3)
 
 `shuffle(l[0:3], [1, 0, 3, 2])` intercambia los carriles de dos en dos: h[0] = l[1]. Y `sum = l[0] + h[0]` = (vs[0] + vs[2]) + (vs[1] + vs[3]): las 4 sumas parciales.
 
 ---
 
-## Tarjeta 11 — ¿Cuatro veces más rápido, y la misma suma?
+## Tarjeta 10 — ¿Cuatro veces más rápido, y la misma suma?
 
 *id: `base-check` · step*
 
@@ -902,25 +902,25 @@ Un shuffle mueve carriles: su patrón da, para cada carril del resultado, el car
 
 **Otro redondeo**: las sumas en otro orden dan otros últimos decimales.
 
-**C11.1** (Recuadro 1/4)
+**C10.1** (Recuadro 1/4)
 
 Simulamos Base-SIMD.
 
-**C11.2** (Recuadro 2/4)
+**C10.2** (Recuadro 2/4)
 
 **Base-SIMD: `{{cyclesPerAlgOp}}`** ciclos por operación; Base, 4,01. Dijiste `{{answer.q-base-simd.1}}`.
 
-**C11.3** (Recuadro 3/4)
+**C10.3** (Recuadro 3/4)
 
 ¿Calcula lo mismo? Comparamos sus resultados con los de Base.
 
-**C11.4** (Recuadro 4/4)
+**C10.4** (Recuadro 4/4)
 
 **Casi lo mismo**: sum difiere a partir del cuarto decimal. Con floats, (a + b) + c no siempre es a + (b + c), porque cada suma redondea, y Base-SIMD suma en otro orden. Por eso un compilador solo lo hace si se le permite (-ffast-math).
 
 ---
 
-## Pregunta 12 — ¿Y V1-SIMD?
+## Pregunta 11 — ¿Y V1-SIMD?
 
 *id: `q-v1-simd` · question · numbers*
 
@@ -937,7 +937,7 @@ V1-SIMD es V1 con instrucciones SIMD: primero se suman V y W, carril a carril, y
 
 ---
 
-## Tarjeta 13 — Dos ideas juntas
+## Tarjeta 12 — Dos ideas juntas
 
 *id: `v1-check` · step*
 
@@ -945,17 +945,17 @@ V1-SIMD es V1 con instrucciones SIMD: primero se suman V y W, carril a carril, y
 
 **Ahora limitan también P1, P3 y el dispatch**: 2 ciclos por iteración cada uno. Base tardaba 4 ciclos por operación; V1-SIMD, 0,52: casi 8 veces menos.
 
-**C13.1** (Recuadro 1/2)
+**C12.1** (Recuadro 1/2)
 
 Simulamos V1-SIMD.
 
-**C13.2** (Recuadro 2/2)
+**C12.2** (Recuadro 2/2)
 
 **V1-SIMD: `{{cyclesPerAlgOp}}`** ciclos por operación; V1, 2,01. Dijiste `{{answer.q-v1-simd.0}}`.
 
 ---
 
-## Tarjeta 14 — Lo que has aprendido
+## Tarjeta 13 — Lo que has aprendido
 
 *id: `recap-2` · step*
 
@@ -985,7 +985,7 @@ Antes de leer las conclusiones de esta parte, **responde brevemente**, con tus p
 
 ---
 
-## Pregunta 15 — ¿PREFIX con SIMD?
+## Pregunta 14 — ¿PREFIX con SIMD?
 
 *id: `q-prefix-simd` · question · single*
 
@@ -1004,7 +1004,7 @@ PREFIX, de la Lección 4: Y[i] = k * (X[0] + … + X[i]). Su s también pasa de 
 
 ---
 
-## Pregunta 16 — ¿Qué bucles?
+## Pregunta 15 — ¿Qué bucles?
 
 *id: `q-which` · question · multiple*
 
@@ -1023,35 +1023,35 @@ PREFIX, de la Lección 4: Y[i] = k * (X[0] + … + X[i]). Su s también pasa de 
 
 ---
 
-## Tarjeta 17 — Elementos que no están seguidos
+## Tarjeta 16 — Elementos que no están seguidos
 
 *id: `even-simd` · step*
 
 EVEN-SIMD: dos cargas (load) y un shuffle para los 4 elementos pares de A; B y C como en SCALE-SIMD.
 
-**C17.1** (Recuadro 1/5)
+**C16.1** (Recuadro 1/5)
 
 EVEN: `C[i] = A[2*i] + B[i]`. Usa solo los elementos pares de A: A[0], A[2], A[4]…
 
-**C17.2** (Recuadro 2/5)
+**C16.2** (Recuadro 2/5)
 
 Las iteraciones de EVEN son independientes, como en SCALE. EVEN-SIMD es EVEN con instrucciones SIMD.
 
-**C17.3** (Recuadro 3/5)
+**C16.3** (Recuadro 3/5)
 
 Una carga (load) vectorial trae 4 elementos seguidos. Para tener A[0], A[2], A[4] y A[6], dos cargas traen de A[0] a A[7].
 
-**C17.4** (Recuadro 4/5)
+**C16.4** (Recuadro 4/5)
 
 El **shuffle** junta los pares en a. Con dos fuentes, su patrón numera los carriles de x de 0 a 3 y los de y de 4 a 7: [0,2,4,6] son los carriles 0 y 2 de x, y 0 y 2 de y.
 
-**C17.5** (Recuadro 5/5)
+**C16.5** (Recuadro 5/5)
 
 Después, como en SCALE-SIMD: B, la suma y el almacenamiento (store) de C, de 4 en 4.
 
 ---
 
-## Pregunta 18 — EVEN y EVEN-SIMD: predice su tiempo
+## Pregunta 17 — EVEN y EVEN-SIMD: predice su tiempo
 
 *id: `q-even` · question · numbers*
 
@@ -1075,39 +1075,39 @@ Aplica el método a los dos programas: puedes elegir cada uno en la lista.
 
 ---
 
-## Tarjeta 19 — ¿Cuatro veces más rápido?
+## Tarjeta 18 — ¿Cuatro veces más rápido?
 
 *id: `even-check` · step*
 
 EVEN, 3,01 ciclos por operación; EVEN-SIMD, 1,01, con los mismos resultados. **3 veces más rápido, no 4.**
 
-**C19.1** (Recuadro 1/6)
+**C18.1** (Recuadro 1/6)
 
 Simulamos EVEN.
 
-**C19.2** (Recuadro 2/6)
+**C18.2** (Recuadro 2/6)
 
 **EVEN: `{{cyclesPerAlgOp}}`** ciclos por operación. Dijiste `{{answer.q-even.0}}`.
 
-**C19.3** (Recuadro 3/6)
+**C18.3** (Recuadro 3/6)
 
 Simulamos EVEN-SIMD.
 
-**C19.4** (Recuadro 4/6)
+**C18.4** (Recuadro 4/6)
 
 **EVEN-SIMD: `{{cyclesPerAlgOp}}`** ciclos por operación. Dijiste `{{answer.q-even.1}}`.
 
-**C19.5** (Recuadro 5/6)
+**C18.5** (Recuadro 5/6)
 
 ¿Calcula lo mismo? Comparamos sus resultados con los de EVEN.
 
-**C19.6** (Recuadro 6/6)
+**C18.6** (Recuadro 6/6)
 
 **Los mismos 1.000 elementos de C.**
 
 ---
 
-## Pregunta 20 — ¿Por qué no cuatro veces?
+## Pregunta 19 — ¿Por qué no cuatro veces?
 
 *id: `q-even-why` · question · single*
 
@@ -1126,7 +1126,7 @@ Simulamos EVEN-SIMD.
 
 ---
 
-## Tarjeta 21 — Lo que has aprendido
+## Tarjeta 20 — Lo que has aprendido
 
 *id: `recap-3` · step*
 
@@ -1158,7 +1158,7 @@ Antes de leer las conclusiones de esta parte, **responde brevemente**, con tus p
 
 ---
 
-## Pregunta 22 — Un bucle que no has visto
+## Pregunta 21 — Un bucle que no has visto
 
 *id: `dot-predict` · question · numbers*
 
@@ -1176,7 +1176,7 @@ DOT: el producto escalar de X e Y, `sum = sum + X[i] * Y[i]`. DOT-SIMD: lo mismo
 
 ---
 
-## Tarjeta 23 — El simulador lo comprueba
+## Tarjeta 22 — El simulador lo comprueba
 
 *id: `dot-check` · step*
 
@@ -1186,33 +1186,33 @@ Tus predicciones: `{{answerCheck.dot-predict.0}}` y `{{answerCheck.dot-predict.1
 
 **DOT-SIMD**: los mismos límites ÷ 4 operaciones: 0,5. Es una reducción, como Base.
 
-**C23.1** (Recuadro 1/6)
+**C22.1** (Recuadro 1/6)
 
 Simulamos DOT.
 
-**C23.2** (Recuadro 2/6)
+**C22.2** (Recuadro 2/6)
 
 **DOT: `{{cyclesPerAlgOp}}`** ciclos por operación. Dijiste `{{answer.dot-predict.0}}`.
 
-**C23.3** (Recuadro 3/6)
+**C22.3** (Recuadro 3/6)
 
 Simulamos DOT-SIMD.
 
-**C23.4** (Recuadro 4/6)
+**C22.4** (Recuadro 4/6)
 
 **DOT-SIMD: `{{cyclesPerAlgOp}}`** ciclos por operación. Dijiste `{{answer.dot-predict.1}}`.
 
-**C23.5** (Recuadro 5/6)
+**C22.5** (Recuadro 5/6)
 
 ¿Calcula lo mismo? Comparamos sus resultados con los de DOT.
 
-**C23.6** (Recuadro 6/6)
+**C22.6** (Recuadro 6/6)
 
 Lo mismo, salvo el redondeo: las sumas, en otro orden.
 
 ---
 
-## Pregunta 24 — ¿Y con 8 carriles?
+## Pregunta 23 — ¿Y con 8 carriles?
 
 *id: `q-avx` · question · numbers*
 
@@ -1228,7 +1228,7 @@ AXPY-AVX: `C[i] = A[i] + a * B[i]`, con **8 carriles** (registros de 32 bytes). 
 
 ---
 
-## Tarjeta 25 — Ocho operaciones por iteración
+## Tarjeta 24 — Ocho operaciones por iteración
 
 *id: `avx-check` · step*
 
@@ -1238,17 +1238,17 @@ Tu predicción: `{{answerCheck.q-avx.0}}`.
 
 **La FMA** ahorra una instrucción de P3, que no limitaba: no cambia el tiempo.
 
-**C25.1** (Recuadro 1/2)
+**C24.1** (Recuadro 1/2)
 
 Simulamos AXPY-AVX.
 
-**C25.2** (Recuadro 2/2)
+**C24.2** (Recuadro 2/2)
 
 **AXPY-AVX: `{{cyclesPerAlgOp}}`** ciclos por operación. Dijiste `{{answer.q-avx.0}}`.
 
 ---
 
-## Tarjeta 26 — Lo que ya sabes hacer
+## Tarjeta 25 — Lo que ya sabes hacer
 
 *id: `summary` · step*
 
@@ -1509,7 +1509,7 @@ Després del bucle, 2 shuffles i 2 sumes ajunten els 4 carrils a sum: primer el 
 
 ---
 
-## Targeta 10 — En profunditat: la instrucció shuffle
+## Targeta 9a — En profunditat: la instrucció shuffle
 
 *id: `shuffle` · step*
 
@@ -1517,21 +1517,21 @@ Un shuffle mou carrils: el seu patró dona, per a cada carril del resultat, el c
 
 *(Nota)* Un shuffle és una instrucció VFLOAT i va a P3, com les sumes. Les ISA reals en tenen diversos (shufps i vpermps a x86; zip, uzp i tbl a ARM).
 
-**C10.1** (Requadre 1/3)
+**C9a.1** (Requadre 1/3)
 
 `h[0:3] = shuffle(vs[0:3], [2, 3, 0, 1])`: el **patró** diu, per a cada carril del resultat, de quin carril de la font ve. h[0] = vs[2], h[1] = vs[3], h[2] = vs[0] i h[3] = vs[1].
 
-**C10.2** (Requadre 2/3)
+**C9a.2** (Requadre 2/3)
 
 `l[0:3] = vs[0:3] + h[0:3]` suma cada carril amb el del davant: l[0] = vs[0] + vs[2] i l[1] = vs[1] + vs[3]. Els carrils 2 i 3 repeteixen les mateixes sumes, i no es fan servir.
 
-**C10.3** (Requadre 3/3)
+**C9a.3** (Requadre 3/3)
 
 `shuffle(l[0:3], [1, 0, 3, 2])` intercanvia els carrils de dos en dos: h[0] = l[1]. I `sum = l[0] + h[0]` = (vs[0] + vs[2]) + (vs[1] + vs[3]): les 4 sumes parcials.
 
 ---
 
-## Targeta 11 — Quatre vegades més ràpid, i la mateixa suma?
+## Targeta 10 — Quatre vegades més ràpid, i la mateixa suma?
 
 *id: `base-check` · step*
 
@@ -1539,25 +1539,25 @@ Un shuffle mou carrils: el seu patró dona, per a cada carril del resultat, el c
 
 **Un altre arrodoniment**: les sumes en un altre ordre donen uns altres últims decimals.
 
-**C11.1** (Requadre 1/4)
+**C10.1** (Requadre 1/4)
 
 Simulem Base-SIMD.
 
-**C11.2** (Requadre 2/4)
+**C10.2** (Requadre 2/4)
 
 **Base-SIMD: `{{cyclesPerAlgOp}}`** cicles per operació; Base, 4,01. Vas dir `{{answer.q-base-simd.1}}`.
 
-**C11.3** (Requadre 3/4)
+**C10.3** (Requadre 3/4)
 
 Calcula el mateix? Comparem els seus resultats amb els de Base.
 
-**C11.4** (Requadre 4/4)
+**C10.4** (Requadre 4/4)
 
 **Gairebé el mateix**: sum difereix a partir del quart decimal. Amb floats, (a + b) + c no sempre és a + (b + c), perquè cada suma arrodoneix, i Base-SIMD suma en un altre ordre. Per això un compilador només ho fa si se li permet (-ffast-math).
 
 ---
 
-## Pregunta 12 — I V1-SIMD?
+## Pregunta 11 — I V1-SIMD?
 
 *id: `q-v1-simd` · question · numbers*
 
@@ -1574,7 +1574,7 @@ V1-SIMD és V1 amb instruccions SIMD: primer se sumen V i W, carril a carril, i 
 
 ---
 
-## Targeta 13 — Dues idees juntes
+## Targeta 12 — Dues idees juntes
 
 *id: `v1-check` · step*
 
@@ -1582,17 +1582,17 @@ V1-SIMD és V1 amb instruccions SIMD: primer se sumen V i W, carril a carril, i 
 
 **Ara limiten també P1, P3 i el dispatch**: 2 cicles per iteració cadascun. Base trigava 4 cicles per operació; V1-SIMD, 0,52: gairebé 8 vegades menys.
 
-**C13.1** (Requadre 1/2)
+**C12.1** (Requadre 1/2)
 
 Simulem V1-SIMD.
 
-**C13.2** (Requadre 2/2)
+**C12.2** (Requadre 2/2)
 
 **V1-SIMD: `{{cyclesPerAlgOp}}`** cicles per operació; V1, 2,01. Vas dir `{{answer.q-v1-simd.0}}`.
 
 ---
 
-## Targeta 14 — El que has après
+## Targeta 13 — El que has après
 
 *id: `recap-2` · step*
 
@@ -1622,7 +1622,7 @@ Abans de llegir les conclusions d'aquesta part, **respon breument**, amb les tev
 
 ---
 
-## Pregunta 15 — PREFIX amb SIMD?
+## Pregunta 14 — PREFIX amb SIMD?
 
 *id: `q-prefix-simd` · question · single*
 
@@ -1641,7 +1641,7 @@ PREFIX, de la Lliçó 4: Y[i] = k * (X[0] + … + X[i]). La seva s també passa 
 
 ---
 
-## Pregunta 16 — Quins bucles?
+## Pregunta 15 — Quins bucles?
 
 *id: `q-which` · question · multiple*
 
@@ -1660,35 +1660,35 @@ PREFIX, de la Lliçó 4: Y[i] = k * (X[0] + … + X[i]). La seva s també passa 
 
 ---
 
-## Targeta 17 — Elements que no són seguits
+## Targeta 16 — Elements que no són seguits
 
 *id: `even-simd` · step*
 
 EVEN-SIMD: dues càrregues (load) i un shuffle per als 4 elements parells de A; B i C com a SCALE-SIMD.
 
-**C17.1** (Requadre 1/5)
+**C16.1** (Requadre 1/5)
 
 EVEN: `C[i] = A[2*i] + B[i]`. Fa servir només els elements parells de A: A[0], A[2], A[4]…
 
-**C17.2** (Requadre 2/5)
+**C16.2** (Requadre 2/5)
 
 Les iteracions de EVEN són independents, com a SCALE. EVEN-SIMD és EVEN amb instruccions SIMD.
 
-**C17.3** (Requadre 3/5)
+**C16.3** (Requadre 3/5)
 
 Una càrrega (load) vectorial porta 4 elements seguits. Per tenir A[0], A[2], A[4] i A[6], dues càrregues porten d'A[0] a A[7].
 
-**C17.4** (Requadre 4/5)
+**C16.4** (Requadre 4/5)
 
 El **shuffle** ajunta els parells a a. Amb dues fonts, el seu patró numera els carrils de x de 0 a 3 i els de y de 4 a 7: [0,2,4,6] són els carrils 0 i 2 de x, i 0 i 2 de y.
 
-**C17.5** (Requadre 5/5)
+**C16.5** (Requadre 5/5)
 
 Després, com a SCALE-SIMD: B, la suma i l'emmagatzematge (store) de C, de 4 en 4.
 
 ---
 
-## Pregunta 18 — EVEN i EVEN-SIMD: prediu-ne el temps
+## Pregunta 17 — EVEN i EVEN-SIMD: prediu-ne el temps
 
 *id: `q-even` · question · numbers*
 
@@ -1712,39 +1712,39 @@ Aplica el mètode als dos programes: pots triar cadascun a la llista.
 
 ---
 
-## Targeta 19 — Quatre vegades més ràpid?
+## Targeta 18 — Quatre vegades més ràpid?
 
 *id: `even-check` · step*
 
 EVEN, 3,01 cicles per operació; EVEN-SIMD, 1,01, amb els mateixos resultats. **3 vegades més ràpid, no 4.**
 
-**C19.1** (Requadre 1/6)
+**C18.1** (Requadre 1/6)
 
 Simulem EVEN.
 
-**C19.2** (Requadre 2/6)
+**C18.2** (Requadre 2/6)
 
 **EVEN: `{{cyclesPerAlgOp}}`** cicles per operació. Vas dir `{{answer.q-even.0}}`.
 
-**C19.3** (Requadre 3/6)
+**C18.3** (Requadre 3/6)
 
 Simulem EVEN-SIMD.
 
-**C19.4** (Requadre 4/6)
+**C18.4** (Requadre 4/6)
 
 **EVEN-SIMD: `{{cyclesPerAlgOp}}`** cicles per operació. Vas dir `{{answer.q-even.1}}`.
 
-**C19.5** (Requadre 5/6)
+**C18.5** (Requadre 5/6)
 
 Calcula el mateix? Comparem els seus resultats amb els de EVEN.
 
-**C19.6** (Requadre 6/6)
+**C18.6** (Requadre 6/6)
 
 **Els mateixos 1.000 elements de C.**
 
 ---
 
-## Pregunta 20 — Per què no quatre vegades?
+## Pregunta 19 — Per què no quatre vegades?
 
 *id: `q-even-why` · question · single*
 
@@ -1763,7 +1763,7 @@ Calcula el mateix? Comparem els seus resultats amb els de EVEN.
 
 ---
 
-## Targeta 21 — El que has après
+## Targeta 20 — El que has après
 
 *id: `recap-3` · step*
 
@@ -1795,7 +1795,7 @@ Abans de llegir les conclusions d'aquesta part, **respon breument**, amb les tev
 
 ---
 
-## Pregunta 22 — Un bucle que no has vist
+## Pregunta 21 — Un bucle que no has vist
 
 *id: `dot-predict` · question · numbers*
 
@@ -1813,7 +1813,7 @@ DOT: el producte escalar de X i Y, `sum = sum + X[i] * Y[i]`. DOT-SIMD: el matei
 
 ---
 
-## Targeta 23 — El simulador ho comprova
+## Targeta 22 — El simulador ho comprova
 
 *id: `dot-check` · step*
 
@@ -1823,33 +1823,33 @@ Les teves prediccions: `{{answerCheck.dot-predict.0}}` i `{{answerCheck.dot-pred
 
 **DOT-SIMD**: els mateixos límits ÷ 4 operacions: 0,5. És una reducció, com Base.
 
-**C23.1** (Requadre 1/6)
+**C22.1** (Requadre 1/6)
 
 Simulem DOT.
 
-**C23.2** (Requadre 2/6)
+**C22.2** (Requadre 2/6)
 
 **DOT: `{{cyclesPerAlgOp}}`** cicles per operació. Vas dir `{{answer.dot-predict.0}}`.
 
-**C23.3** (Requadre 3/6)
+**C22.3** (Requadre 3/6)
 
 Simulem DOT-SIMD.
 
-**C23.4** (Requadre 4/6)
+**C22.4** (Requadre 4/6)
 
 **DOT-SIMD: `{{cyclesPerAlgOp}}`** cicles per operació. Vas dir `{{answer.dot-predict.1}}`.
 
-**C23.5** (Requadre 5/6)
+**C22.5** (Requadre 5/6)
 
 Calcula el mateix? Comparem els seus resultats amb els de DOT.
 
-**C23.6** (Requadre 6/6)
+**C22.6** (Requadre 6/6)
 
 El mateix, llevat de l'arrodoniment: les sumes, en un altre ordre.
 
 ---
 
-## Pregunta 24 — I amb 8 carrils?
+## Pregunta 23 — I amb 8 carrils?
 
 *id: `q-avx` · question · numbers*
 
@@ -1865,7 +1865,7 @@ AXPY-AVX: `C[i] = A[i] + a * B[i]`, amb **8 carrils** (registres de 32 bytes). U
 
 ---
 
-## Targeta 25 — Vuit operacions per iteració
+## Targeta 24 — Vuit operacions per iteració
 
 *id: `avx-check` · step*
 
@@ -1875,17 +1875,17 @@ La teva predicció: `{{answerCheck.q-avx.0}}`.
 
 **La FMA** estalvia una instrucció de P3, que no limitava: no canvia el temps.
 
-**C25.1** (Requadre 1/2)
+**C24.1** (Requadre 1/2)
 
 Simulem AXPY-AVX.
 
-**C25.2** (Requadre 2/2)
+**C24.2** (Requadre 2/2)
 
 **AXPY-AVX: `{{cyclesPerAlgOp}}`** cicles per operació. Vas dir `{{answer.q-avx.0}}`.
 
 ---
 
-## Targeta 26 — El que ja saps fer
+## Targeta 25 — El que ja saps fer
 
 *id: `summary` · step*
 

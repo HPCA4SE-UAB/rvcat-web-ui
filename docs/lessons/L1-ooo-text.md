@@ -157,23 +157,7 @@ Three common ISAs:
 
 ---
 
-## Card 4 — What the compiler can do
-
-*id: `isa-more` · step*
-
-The **compiler** can transform the code to run faster, and the programmer controls it in two ways:
-
-**(A) enabling or disabling strategies** with options (flags) added to the compilation command,  
-e.g. *-O2* in the one of Base (highlighted, above its C code), or *clang -O3 -ffast-math sum.c*;
-
-**(B) rewriting the source code by hand**  
-to make the compiler's task easier.
-
-The versions **V1** and **V2** that you will see are examples of (B).
-
----
-
-## Card 5 — In depth: the loop of the program Base in x86-64
+## Card 3a — In depth: the loop of the program Base in x86-64
 
 *id: `asm-x86` · step*
 
@@ -196,7 +180,7 @@ in bytes, so it adds 4 (the size of a float) to go to the next element, and %rdx
 
 ---
 
-## Card 6 — In depth: the loop of the program Base in ARM (AArch64)
+## Card 3b — In depth: the loop of the program Base in ARM (AArch64)
 
 *id: `asm-arm` · step*
 
@@ -217,7 +201,7 @@ ARM loads and computes in separate instructions: 7 instructions, one for each ro
 
 ---
 
-## Card 7 — In depth: the loop of the program Base in RISC-V
+## Card 3c — In depth: the loop of the program Base in RISC-V
 
 *id: `asm-riscv` · step*
 
@@ -237,7 +221,23 @@ and one branch instruction (bne) compares and jumps.
 
 ---
 
-## Question 8 — The work and the control
+## Card 4 — What the compiler can do
+
+*id: `isa-more` · step*
+
+The **compiler** can transform the code to run faster, and the programmer controls it in two ways:
+
+**(A) enabling or disabling strategies** with options (flags) added to the compilation command,  
+e.g. *-O2* in the one of Base (highlighted, above its C code), or *clang -O3 -ffast-math sum.c*;
+
+**(B) rewriting the source code by hand**  
+to make the compiler's task easier.
+
+The versions **V1** and **V2** that you will see are examples of (B).
+
+---
+
+## Question 5 — The work and the control
 
 *id: `q-control` · question · single*
 
@@ -258,21 +258,21 @@ If the body of the loop were empty, **for (…) { }**, which instructions of the
 
 ---
 
-## Card 9 — Predict: version V1
+## Card 6 — Predict: version V1
 
 *id: `predict-v1` · step*
 
 **How long will V1 take, compared with Base?**
 
-**C9.1** (Box 1/3)
+**C6.1** (Box 1/3)
 
 **Base** adds V[i] to sum, and then W[i] to sum.
 
-**C9.2** (Box 2/3)
+**C6.2** (Box 2/3)
 
 Another program: **V1**.
 
-**C9.3** (Box 3/3)
+**C6.3** (Box 3/3)
 
 **V1** adds V[i] + W[i] first, and then the result to sum.
 
@@ -286,27 +286,27 @@ The same instructions, in another order.
 
 **After answering:**
 
-Half of the 4 cycles per op. of Base, executing the same number of instructions.
+Half of Base (4 cycles per operation), with the same number of instructions.
 
-Why? You will know in part 4.
+Why? You will know in Lesson 2.
 
 ---
 
-## Card 10 — Predict: version V2
+## Card 7 — Predict: version V2
 
 *id: `predict-v2` · step*
 
 **How long will V2 take per operation, compared with Base?**
 
-**C10.1** (Box 1/3)
+**C7.1** (Box 1/3)
 
 And another one: **V2**.
 
-**C10.2** (Box 2/3)
+**C7.2** (Box 2/3)
 
 V2 is Base **unrolled**: each iteration adds **two** elements of each vector. It does **2 algorithmic operations**.
 
-**C10.3** (Box 3/3)
+**C7.3** (Box 3/3)
 
 The control of the loop is done only **once every 2 operations**: 11 instructions inside the loop, not 14. It is the saving announced before: some of the 3 of the control.
 
@@ -318,11 +318,11 @@ The control of the loop is done only **once every 2 operations**: 11 instruction
 
 **After answering:**
 
-The same as the 4 cycles per op. of Base, executing fewer instructions: `{{instrPerAlgOp}}` per operation, instead of 7.
+The same as Base, 4 cycles per operation, with fewer instructions: `{{instrPerAlgOp}}` per operation, instead of 7.
 
 ---
 
-## Question 11 — A paradox?
+## Question 8 — A paradox?
 
 *id: `paradox` · question · multiple*
 
@@ -352,7 +352,7 @@ So: does the number of instructions decide the time? Can the order of the additi
 
 ---
 
-## Card 12 — What you have learned
+## Card 9 — What you have learned
 
 *id: `recap-1` · step*
 
@@ -384,7 +384,7 @@ Before you read the conclusions of this part, **answer briefly**, in your own wo
 
 ---
 
-## Card 13 — What an instruction costs
+## Card 10 — What an instruction costs
 
 *id: `latency` · step*
 
@@ -400,7 +400,7 @@ latency: cycles in Execute
 
 The other stages take **1 cycle each**. With this you can compute what an iteration costs.
 
-**C13.1** (Box 1/1)
+**C10.1** (Box 1/1)
 
 How many cycles each instruction takes to execute: its **latency**.
 
@@ -408,7 +408,7 @@ In this processor, a load from memory takes **4**; a float addition, **2**; the 
 
 ---
 
-## Question 14 — One instruction at a time
+## Question 11 — One instruction at a time
 
 *id: `sequential` · question · numbers*
 
@@ -430,7 +430,7 @@ In this processor, a load from memory takes **4**; a float addition, **2**; the 
 
 ---
 
-## Card 15 — Check it: the timeline
+## Card 12 — Check it: the timeline
 
 *id: `seq-sim` · step*
 
@@ -438,11 +438,11 @@ Your prediction: `{{answerCheck.sequential.0}}`. The timeline: **29 cycles**.
 
 > 6 + 4 + 6 + 4 + 3 + 3 + 3 = **29 cycles**: each instruction takes 1 + its latency + 1, and they do not overlap. Seven times more than the 4 measured!
 
-**C15.1** (Box 1/5)
+**C12.1** (Box 1/5)
 
 The **Timeline** shows each instruction (rows) cycle by cycle (columns).
 
-**C15.2** (Box 2/5)
+**C12.2** (Box 2/5)
 
 On the right, the **program state**: the value of each variable of the program, in the registers (sum, i, tmp…) and in memory (the vectors V and W, with N = 4 elements).
 
@@ -450,7 +450,7 @@ An instruction changes the program state when it writes its result (**W**): the 
 
 Press **Enter** to go from cycle to cycle, or hold it down. **Shift + Enter** goes back.
 
-**C15.3** (Box 3/5)
+**C12.3** (Box 3/5)
 
 A load, **tmp = V[i]**:
 
@@ -462,13 +462,13 @@ A load, **tmp = V[i]**:
 
 **R** Retire
 
-**C15.4** (Box 4/5)
+**C12.4** (Box 4/5)
 
 The next instruction starts (**D**) while the previous one retires (**R**): **R** adds no time.
 
 It is a float addition: **E** lasts 2 cycles.
 
-**C15.5** (Box 5/5)
+**C12.5** (Box 5/5)
 
 Only **E** changes: 4, 2 or 1 cycles.
 
@@ -478,7 +478,7 @@ Cycles of each instruction, without **R**:
 
 ---
 
-## Question 16 — And the program V1?
+## Question 13 — And the program V1?
 
 *id: `q-seq-v1` · question · single*
 
@@ -486,7 +486,7 @@ One at a time, Base takes 29 cycles. Measured: 4 for Base and 2 for V1.
 
 **What does this model give for V1?**
 
-- **It also gives 29: it explains neither the 4 cycles nor why V1 takes half** — *✅ Right*
+- **It also gives 29: it does not explain the measured times** — *✅ Right*
   - Yes. The processor must be executing several instructions at the same time, and the way it does so must be different in Base and in V1. That is what part 3 looks at.
 - **It gives half: V1 is faster also in this model** — *❌ Wrong*
   - Add it up: which instructions does V1 have, and how many cycles does each one take?
@@ -501,7 +501,7 @@ One at a time, Base takes 29 cycles. Measured: 4 for Base and 2 for V1.
 
 ---
 
-## Card 17 — V1, one at a time
+## Card 14 — V1, one at a time
 
 *id: `seq-v1` · step*
 
@@ -511,7 +511,7 @@ Go over the timeline with **Enter** (one cycle) or **Page Down** (one instructio
 
 ---
 
-## Card 18 — What you have learned
+## Card 15 — What you have learned
 
 *id: `recap-2` · step*
 
@@ -521,7 +521,7 @@ Go over the timeline with **Enter** (one cycle) or **Page Down** (one instructio
 
 **One at a time** (sequential model): the sum of **D** + **E** + **W** of each instruction, 29 cycles per iteration; **R** overlaps with the next **D**.
 
-**The theoretical model disagrees with the measured reality**: 29 cycles for Base and for V1, but 4 and 2 cycles are measured; the processor executes several instructions at the same time. How, the next part shows.
+**The theoretical model does not match the measurements**: 29 cycles for Base and for V1, but 4 and 2 cycles are measured; the processor executes several instructions at the same time. How, the next part shows.
 
 Before you read the conclusions of this part, **answer briefly**, in your own words, these questions:
 
@@ -541,15 +541,15 @@ Before you read the conclusions of this part, **answer briefly**, in your own wo
 
 ---
 
-## Card 19 — Many instructions at a time
+## Card 16 — Many instructions at a time
 
 *id: `overlap` · step*
 
-The program **Base** on our processor, with resources to spare: up to `{{dispatch}}` instructions enter each cycle (**D**), **in program order**, and there is room to execute them all (**E**); a coming lesson will remove this assumption. One colour for each iteration.
+The program **Base** on our processor, with resources to spare: up to `{{dispatch}}` instructions enter each cycle (**D**), **in program order**, and there is room to execute them all (**E**); Lesson 3 will remove this assumption. One colour for each iteration.
 
 ---
 
-## Card 20 — Explore the timeline
+## Card 17 — Explore the timeline
 
 *id: `explore-tl` · step*
 
@@ -559,15 +559,15 @@ Two new symbols appear, `·` and `-`: **what do they mean?**
 
 Click **🔍 Explore** to give the timeline more room.
 
-**C20.1** (Box 1/3)
+**C17.1** (Box 1/3)
 
 **Point** at a cell: the line above the timeline says what it means, and the instructions related to it are marked.
 
-**C20.2** (Box 2/3)
+**C17.2** (Box 2/3)
 
 **Click** it to pin it: the line keeps its explanation while you move the mouse. **Esc** releases it.
 
-**C20.3** (Box 3/3)
+**C17.3** (Box 3/3)
 
 Experiment with **Enter**, **Space**, the **arrows** and **Page Up / Page Down**.
 
@@ -575,7 +575,7 @@ Experiment with **Enter**, **Space**, the **arrows** and **Page Up / Page Down**
 
 ---
 
-## Question 21 — Does the program run in its order?
+## Question 18 — Does the program run in its order?
 
 *id: `q-overtake` · question · single*
 
@@ -596,7 +596,7 @@ Which instruction of iteration 0 starts executing (its first **E** cell) **befor
 
 ---
 
-## Question 22 — Why does an addition wait?
+## Question 19 — Why does an addition wait?
 
 *id: `q-dot` · question · single*
 
@@ -617,7 +617,7 @@ The row [0,3] sum = sum + tmp has several cells with a dot (**·**) before its f
 
 ---
 
-## Question 23 — Data dependences
+## Question 20 — Data dependences
 
 *id: `q-dep` · question · multiple*
 
@@ -642,7 +642,7 @@ Which of these statements about the **data dependences** of the program Base are
 
 ---
 
-## Card 24 — Without waiting for W: the bypass
+## Card 21 — Without waiting for W: the bypass
 
 *id: `bypass` · step*
 
@@ -650,15 +650,15 @@ Which of these statements about the **data dependences** of the program Base are
 
 The **W** stage writes the result for the instructions that come later.
 
-**C24.1** (Box 1/3)
+**C21.1** (Box 1/3)
 
 Cycle 5: the last **E** cell of [0,2] *tmp = V[i]*. At the end of this cycle, its result, tmp, is ready.
 
-**C24.2** (Box 2/3)
+**C21.2** (Box 2/3)
 
 Cycle 6: [0,2] writes tmp (**W**) and, **in the same cycle**, [0,3] *sum = sum + tmp* already executes with that tmp.
 
-**C24.3** (Box 3/3)
+**C21.3** (Box 3/3)
 
 How? The result goes from the output of the execution **directly** to the input of the instruction that waits for it, while it is being written. This shortcut is the **bypass**:
 
@@ -675,15 +675,15 @@ bypass
 
 ---
 
-## Question 25 — Two values of tmp at the same time?
+## Question 22 — Two values of tmp at the same time?
 
 *id: `q-tmp` · question · single*
 
-**C25.1** (Box 1/2)
+**C22.1** (Box 1/2)
 
 Cycle 7: [1,2] *tmp = V[i]*, of iteration 1, writes a **new** tmp (**W**).
 
-**C25.2** (Box 2/2)
+**C22.2** (Box 2/2)
 
 Cycle 8: [0,5] *sum = sum + tmp*, of iteration 0, starts executing: it reads tmp **after** the new one has been written.
 
@@ -706,7 +706,7 @@ Cycle 8: [0,5] *sum = sum + tmp*, of iteration 0, starts executing: it reads tmp
 
 ---
 
-## Question 26 — Finished, but still there
+## Question 23 — Finished, but still there
 
 *id: `q-dash` · question · single*
 
@@ -715,7 +715,7 @@ Cycle 8: [0,5] *sum = sum + tmp*, of iteration 0, starts executing: it reads tmp
 **Does that wait delay any other instruction?**
 
 - **No: their result is already available** — *✅ Right*
-  - Yes: their result has been available since their last E cell; they only wait to retire in program order. Out of order inside the execution engine (**E**), in order outside the engine (**D** and **R**). From now on, the waits that matter are the cells with a dot (·).
+  - Right: their result has been available since their last E cell; they only wait to retire in program order. Out of order inside the execution engine (**E**), in order outside the engine (**D** and **R**). From now on, the waits that matter are the cells with a dot (·).
 - **Yes: the next iteration cannot use i until this instruction retires** — *❌ Wrong*
   - Look for the instructions that use the new i, [0,7] and [1,2]: in which cycle do they start? And [0,6], when does it retire?
 - **Yes: they are waiting for their inputs, like the cells with a dot (·)** — *❌ Wrong*
@@ -729,7 +729,7 @@ Cycle 8: [0,5] *sum = sum + tmp*, of iteration 0, starts executing: it reads tmp
 
 ---
 
-## Card 27 — Why dispatch and retire in order?
+## Card 24 — Why dispatch and retire in order?
 
 *id: `in-order` · step*
 
@@ -737,11 +737,11 @@ Cycle 8: [0,5] *sum = sum + tmp*, of iteration 0, starts executing: it reads tmp
 
 This way of working, invisible in the ISA, is part of the microarchitecture of the processor: two processors with the same ISA can take different times for the same program.
 
-**C27.1** (Box 1/5)
+**C24.1** (Box 1/5)
 
 The execution engine **dispatches** and **retires** the instructions **in program order**, but **executes** them **out of order**. Why?
 
-**C27.2** (Box 2/5)
+**C24.2** (Box 2/5)
 
 **Dispatch in order.** When it dispatches an instruction, the processor connects it with the instructions that produce its input data (**register renaming**). So it builds the **graph of the dependences** of the program; for an iteration of Base:
 
@@ -753,7 +753,7 @@ The execution engine **dispatches** and **retires** the instructions **in progra
 1. i
 1. c
 
-**C27.3** (Box 3/5)
+**C24.3** (Box 3/5)
 
 Order of execution in iteration 0: **2 | 4 | 6, 7, 8, 3, 5**
 
@@ -761,13 +761,13 @@ Order of execution in iteration 0: **2 | 4 | 6, 7, 8, 3, 5**
 
 Each instruction executes as soon as its inputs are ready: in the order that the graph allows, not in the order of the program.
 
-**C27.4** (Box 4/5)
+**C24.4** (Box 4/5)
 
 **Retire in order**: **2, 3 | 4, 5 | 6 | 7 | 8**
 
 Why? An instruction executed early may have to be **undone** (for instance after a mispredicted branch, or an exception). Its result becomes final only when it retires, in program order: if something goes wrong, the instructions after it are discarded, and the program behaves as if it were executed sequentially.
 
-**C27.5** (Box 5/5)
+**C24.5** (Box 5/5)
 
 To keep the program order from **D** to **R**, the processor keeps the instructions in a queue, the **ROB** (ReOrder Buffer): each instruction gets its place in the ROB when it is dispatched, and leaves the ROB when it retires, the oldest first. The ROB will be explained later.
 
@@ -780,7 +780,7 @@ Dispatch
 
 ---
 
-## Question 28 — You are the processor
+## Question 25 — You are the processor
 
 *id: `by-hand` · question · numbers*
 
@@ -808,7 +808,7 @@ Draw on paper the rows of the loads and of the FLOAT additions, cycle by cycle: 
 
 ---
 
-## Card 29 — Compare it with the timeline
+## Card 26 — Compare it with the timeline
 
 *id: `by-hand-check` · step*
 
@@ -818,25 +818,25 @@ You have done the work of the processor, for a program whose timeline you had no
 
 With this rule you can say, for any row of any timeline, when it starts and who it was waiting for.
 
-**C29.1** (Box 1/4)
+**C26.1** (Box 1/4)
 
 [0,4] needs the two loads of iteration 0. Their last **E** cell is in cycle 5: it executes in 6 and **7**.
 
-**C29.2** (Box 2/4)
+**C26.2** (Box 2/4)
 
 [0,5] needs the tmp of [0,4], ready after cycle 7: it executes in 8 and **9**.
 
-**C29.3** (Box 3/4)
+**C26.3** (Box 3/4)
 
 In iteration 1 the loads end in cycle 6: [1,4] executes in 7 and 8.
 
-**C29.4** (Box 4/4)
+**C26.4** (Box 4/4)
 
 [1,5] needs two data: the tmp of [1,4], ready after cycle 8, and the sum of [0,5], ready after cycle 9. It waits for the **last** one: 10 and **11**.
 
 ---
 
-## Question 30 — Recap: when does it start?
+## Question 27 — Recap: when does it start?
 
 *id: `recap-start` · question · number*
 
@@ -853,7 +853,7 @@ An instruction needs the results of two instructions. The last **E** cell of one
 
 ---
 
-## Question 31 — Recap: which tmp?
+## Question 28 — Recap: which tmp?
 
 *id: `recap-rename` · question · single*
 
@@ -874,7 +874,7 @@ In Base, [0,2] *tmp = V[i]* and [0,4] *tmp = W[i]* both write tmp, and [1,2] wri
 
 ---
 
-## Question 32 — Recap: what goes in order?
+## Question 29 — Recap: what goes in order?
 
 *id: `recap-order` · question · multiple*
 
@@ -893,7 +893,7 @@ In Base, [0,2] *tmp = V[i]* and [0,4] *tmp = W[i]* both write tmp, and [1,2] wri
 
 ---
 
-## Card 33 — What you have learned
+## Card 30 — What you have learned
 
 *id: `recap-3` · step*
 
@@ -925,7 +925,7 @@ Before you read the conclusions of this part, **answer briefly**, in your own wo
 
 ---
 
-## Card 34 — What you can do now
+## Card 31 — What you can do now
 
 *id: `summary` · step*
 
@@ -1106,23 +1106,7 @@ Tres ISA habituales:
 
 ---
 
-## Tarjeta 4 — Qué puede hacer el compilador
-
-*id: `isa-more` · step*
-
-El **compilador** puede transformar el código para que se ejecute más rápido, y el programador lo controla de dos maneras:
-
-**(A) activando o desactivando estrategias** con opciones (flags) añadidas a la orden de compilación,  
-p. ej. *-O2* en la de Base (resaltada, encima de su código C), o *clang -O3 -ffast-math sum.c*;
-
-**(B) reescribiendo a mano el código fuente**  
-para facilitar la tarea del compilador.
-
-Las versiones **V1** y **V2** que verás son ejemplos de (B).
-
----
-
-## Tarjeta 5 — En profundidad: el bucle del programa Base en x86-64
+## Tarjeta 3a — En profundidad: el bucle del programa Base en x86-64
 
 *id: `asm-x86` · step*
 
@@ -1145,7 +1129,7 @@ en bytes, por eso suma 4 (el tamaño de un float) para pasar al elemento siguien
 
 ---
 
-## Tarjeta 6 — En profundidad: el bucle del programa Base en ARM (AArch64)
+## Tarjeta 3b — En profundidad: el bucle del programa Base en ARM (AArch64)
 
 *id: `asm-arm` · step*
 
@@ -1166,7 +1150,7 @@ ARM carga y calcula en instrucciones separadas: 7 instrucciones, una por cada fi
 
 ---
 
-## Tarjeta 7 — En profundidad: el bucle del programa Base en RISC-V
+## Tarjeta 3c — En profundidad: el bucle del programa Base en RISC-V
 
 *id: `asm-riscv` · step*
 
@@ -1186,7 +1170,23 @@ y una sola instrucción de salto (bne) compara y salta.
 
 ---
 
-## Pregunta 8 — El trabajo y el control
+## Tarjeta 4 — Qué puede hacer el compilador
+
+*id: `isa-more` · step*
+
+El **compilador** puede transformar el código para que se ejecute más rápido, y el programador lo controla de dos maneras:
+
+**(A) activando o desactivando estrategias** con opciones (flags) añadidas a la orden de compilación,  
+p. ej. *-O2* en la de Base (resaltada, encima de su código C), o *clang -O3 -ffast-math sum.c*;
+
+**(B) reescribiendo a mano el código fuente**  
+para facilitar la tarea del compilador.
+
+Las versiones **V1** y **V2** que verás son ejemplos de (B).
+
+---
+
+## Pregunta 5 — El trabajo y el control
 
 *id: `q-control` · question · single*
 
@@ -1207,21 +1207,21 @@ Si el cuerpo del bucle estuviera vacío, **for (…) { }**, ¿qué instrucciones
 
 ---
 
-## Tarjeta 9 — Predice: la versión V1
+## Tarjeta 6 — Predice: la versión V1
 
 *id: `predict-v1` · step*
 
 **¿Cuánto tardará V1, comparado con Base?**
 
-**C9.1** (Recuadro 1/3)
+**C6.1** (Recuadro 1/3)
 
 **Base** suma V[i] a sum, y después W[i] a sum.
 
-**C9.2** (Recuadro 2/3)
+**C6.2** (Recuadro 2/3)
 
 Otro programa: **V1**.
 
-**C9.3** (Recuadro 3/3)
+**C6.3** (Recuadro 3/3)
 
 **V1** suma primero V[i] + W[i], y después el resultado a sum.
 
@@ -1235,27 +1235,27 @@ Las mismas instrucciones, en otro orden.
 
 **Después de responder:**
 
-La mitad de los 4 ciclos por op. de Base, ejecutando el mismo número de instrucciones.
+La mitad que Base (4 ciclos por operación), con el mismo número de instrucciones.
 
-¿Por qué? Lo sabrás en la parte 4.
+¿Por qué? Lo sabrás en la Lección 2.
 
 ---
 
-## Tarjeta 10 — Predice: la versión V2
+## Tarjeta 7 — Predice: la versión V2
 
 *id: `predict-v2` · step*
 
 **¿Cuánto tardará V2 por operación, comparado con Base?**
 
-**C10.1** (Recuadro 1/3)
+**C7.1** (Recuadro 1/3)
 
 Y otro más: **V2**.
 
-**C10.2** (Recuadro 2/3)
+**C7.2** (Recuadro 2/3)
 
 V2 es Base **desenrollado**: cada iteración suma **dos** elementos de cada vector. Hace **2 operaciones algorítmicas**.
 
-**C10.3** (Recuadro 3/3)
+**C7.3** (Recuadro 3/3)
 
 El control del bucle se hace solo **una vez cada 2 operaciones**: 11 instrucciones dentro del bucle, y no 14. Es el ahorro anunciado antes: parte de las 3 del control.
 
@@ -1267,11 +1267,11 @@ El control del bucle se hace solo **una vez cada 2 operaciones**: 11 instruccion
 
 **Después de responder:**
 
-Los mismos que los 4 ciclos por op. de Base, ejecutando menos instrucciones: `{{instrPerAlgOp}}` por operación, en lugar de 7.
+Lo mismo que Base, 4 ciclos por operación, con menos instrucciones: `{{instrPerAlgOp}}` por operación, en lugar de 7.
 
 ---
 
-## Pregunta 11 — ¿Una paradoja?
+## Pregunta 8 — ¿Una paradoja?
 
 *id: `paradox` · question · multiple*
 
@@ -1301,7 +1301,7 @@ Entonces: ¿decide el tiempo el número de instrucciones? ¿Puede cambiarlo el o
 
 ---
 
-## Tarjeta 12 — Lo que has aprendido
+## Tarjeta 9 — Lo que has aprendido
 
 *id: `recap-1` · step*
 
@@ -1333,7 +1333,7 @@ Antes de leer las conclusiones de esta parte, **responde brevemente**, con tus p
 
 ---
 
-## Tarjeta 13 — Lo que cuesta una instrucción
+## Tarjeta 10 — Lo que cuesta una instrucción
 
 *id: `latency` · step*
 
@@ -1349,7 +1349,7 @@ latencia: ciclos en Execute
 
 Las demás etapas tardan **1 ciclo cada una**. Con esto ya puedes calcular cuánto cuesta una iteración.
 
-**C13.1** (Recuadro 1/1)
+**C10.1** (Recuadro 1/1)
 
 Cuántos ciclos tarda en ejecutarse cada instrucción: su **latencia**.
 
@@ -1357,7 +1357,7 @@ En este procesador, una carga (load) de memoria tarda **4**; una suma de floats,
 
 ---
 
-## Pregunta 14 — Una instrucción cada vez
+## Pregunta 11 — Una instrucción cada vez
 
 *id: `sequential` · question · numbers*
 
@@ -1379,7 +1379,7 @@ En este procesador, una carga (load) de memoria tarda **4**; una suma de floats,
 
 ---
 
-## Tarjeta 15 — Compruébalo: el timeline
+## Tarjeta 12 — Compruébalo: el timeline
 
 *id: `seq-sim` · step*
 
@@ -1387,11 +1387,11 @@ Tu predicción: `{{answerCheck.sequential.0}}`. El timeline: **29 ciclos**.
 
 > 6 + 4 + 6 + 4 + 3 + 3 + 3 = **29 ciclos**: cada instrucción tarda 1 + su latencia + 1, y no se solapan. ¡Siete veces más que los 4 medidos!
 
-**C15.1** (Recuadro 1/5)
+**C12.1** (Recuadro 1/5)
 
 El **Timeline** muestra cada instrucción (filas) ciclo a ciclo (columnas).
 
-**C15.2** (Recuadro 2/5)
+**C12.2** (Recuadro 2/5)
 
 A la derecha, el **estado del programa**: el valor de cada variable del programa, en los registros (sum, i, tmp…) y en la memoria (los vectores V y W, con N = 4 elementos).
 
@@ -1399,7 +1399,7 @@ Una instrucción cambia el estado del programa cuando escribe su resultado (**W*
 
 Pulsa **Intro** para ir de ciclo en ciclo, o mantenlo pulsado. **Mayús + Intro** retrocede.
 
-**C15.3** (Recuadro 3/5)
+**C12.3** (Recuadro 3/5)
 
 Una carga (load), **tmp = V[i]**:
 
@@ -1409,15 +1409,15 @@ Una carga (load), **tmp = V[i]**:
 
 **W** Write (escribe el resultado): tmp recibe V[0] (**estado del programa**, a la derecha)
 
-**R** Retire (retiro)
+**R** Retire (retirada)
 
-**C15.4** (Recuadro 4/5)
+**C12.4** (Recuadro 4/5)
 
 La instrucción siguiente empieza (**D**) mientras la anterior se retira (**R**): **R** no añade tiempo.
 
 Es una suma de floats: **E** dura 2 ciclos.
 
-**C15.5** (Recuadro 5/5)
+**C12.5** (Recuadro 5/5)
 
 Solo cambia **E**: 4, 2 o 1 ciclos.
 
@@ -1427,7 +1427,7 @@ Ciclos de cada instrucción, sin **R**:
 
 ---
 
-## Pregunta 16 — ¿Y el programa V1?
+## Pregunta 13 — ¿Y el programa V1?
 
 *id: `q-seq-v1` · question · single*
 
@@ -1435,7 +1435,7 @@ De una en una, Base tarda 29 ciclos. Medidos: 4 en Base y 2 en V1.
 
 **¿Qué da este modelo para V1?**
 
-- **También da 29: no explica ni los 4 ciclos ni por qué V1 tarda la mitad** — *✅ Correcta*
+- **También da 29: no explica los tiempos medidos** — *✅ Correcta*
   - Sí. El procesador tiene que estar ejecutando varias instrucciones a la vez, y de manera distinta en Base y en V1. Eso es lo que mira la parte 3.
 - **Da la mitad: V1 es más rápido también en este modelo** — *❌ Incorrecta*
   - Haz la suma: ¿qué instrucciones tiene V1, y cuántos ciclos tarda cada una?
@@ -1450,7 +1450,7 @@ De una en una, Base tarda 29 ciclos. Medidos: 4 en Base y 2 en V1.
 
 ---
 
-## Tarjeta 17 — V1, de una en una
+## Tarjeta 14 — V1, de una en una
 
 *id: `seq-v1` · step*
 
@@ -1460,7 +1460,7 @@ Recorre el timeline con **Intro** (un ciclo) o **Av Pág** (una instrucción), y
 
 ---
 
-## Tarjeta 18 — Lo que has aprendido
+## Tarjeta 15 — Lo que has aprendido
 
 *id: `recap-2` · step*
 
@@ -1470,7 +1470,7 @@ Recorre el timeline con **Intro** (un ciclo) o **Av Pág** (una instrucción), y
 
 **De una en una** (modelo secuencial): la suma de **D** + **E** + **W** de cada instrucción, 29 ciclos por iteración; **R** se solapa con el **D** siguiente.
 
-**Modelo teórico discrepa de realidad medida**: 29 ciclos para Base y para V1, pero se miden 4 y 2 ciclos; el procesador ejecuta varias instrucciones a la vez. Cómo, lo muestra la parte siguiente.
+**El modelo teórico no coincide con lo medido**: 29 ciclos para Base y para V1, pero se miden 4 y 2 ciclos; el procesador ejecuta varias instrucciones a la vez. Cómo, lo muestra la parte siguiente.
 
 Antes de leer las conclusiones de esta parte, **responde brevemente**, con tus palabras, a estas preguntas:
 
@@ -1490,15 +1490,15 @@ Antes de leer las conclusiones de esta parte, **responde brevemente**, con tus p
 
 ---
 
-## Tarjeta 19 — Muchas instrucciones a la vez
+## Tarjeta 16 — Muchas instrucciones a la vez
 
 *id: `overlap` · step*
 
-El programa **Base** en nuestro procesador, con recursos de sobra: cada ciclo entran hasta `{{dispatch}}` instrucciones (**D**), **en el orden del programa**, y hay sitio para ejecutarlas todas (**E**); una próxima lección quitará esta suposición. Un color por iteración.
+El programa **Base** en nuestro procesador, con recursos de sobra: cada ciclo entran hasta `{{dispatch}}` instrucciones (**D**), **en el orden del programa**, y hay sitio para ejecutarlas todas (**E**); la Lección 3 quitará esta suposición. Un color por iteración.
 
 ---
 
-## Tarjeta 20 — Explora el timeline
+## Tarjeta 17 — Explora el timeline
 
 *id: `explore-tl` · step*
 
@@ -1508,15 +1508,15 @@ Aparecen dos símbolos nuevos, `·` y `-`: **¿qué significan?**
 
 Pulsa **🔍 Explorar** para dar más espacio al timeline.
 
-**C20.1** (Recuadro 1/3)
+**C17.1** (Recuadro 1/3)
 
 **Señala** una celda: la línea de encima del timeline dice qué significa, y se marcan las instrucciones relacionadas con ella.
 
-**C20.2** (Recuadro 2/3)
+**C17.2** (Recuadro 2/3)
 
 **Haz clic** para fijarla: la línea conserva su explicación mientras mueves el ratón. **Esc** la suelta.
 
-**C20.3** (Recuadro 3/3)
+**C17.3** (Recuadro 3/3)
 
 Experimenta con **Intro**, la **barra espaciadora**, las **flechas** y **Re Pág / Av Pág**.
 
@@ -1524,7 +1524,7 @@ Experimenta con **Intro**, la **barra espaciadora**, las **flechas** y **Re Pág
 
 ---
 
-## Pregunta 21 — ¿Se ejecuta el programa en su orden?
+## Pregunta 18 — ¿Se ejecuta el programa en su orden?
 
 *id: `q-overtake` · question · single*
 
@@ -1545,7 +1545,7 @@ Experimenta con **Intro**, la **barra espaciadora**, las **flechas** y **Re Pág
 
 ---
 
-## Pregunta 22 — ¿Por qué espera una suma?
+## Pregunta 19 — ¿Por qué espera una suma?
 
 *id: `q-dot` · question · single*
 
@@ -1566,7 +1566,7 @@ La fila [0,3] sum = sum + tmp tiene varias celdas con un punto (**·**) antes de
 
 ---
 
-## Pregunta 23 — Dependencias de datos
+## Pregunta 20 — Dependencias de datos
 
 *id: `q-dep` · question · multiple*
 
@@ -1591,7 +1591,7 @@ La fila [0,3] sum = sum + tmp tiene varias celdas con un punto (**·**) antes de
 
 ---
 
-## Tarjeta 24 — Sin esperar a W: el bypass
+## Tarjeta 21 — Sin esperar a W: el bypass
 
 *id: `bypass` · step*
 
@@ -1599,15 +1599,15 @@ La fila [0,3] sum = sum + tmp tiene varias celdas con un punto (**·**) antes de
 
 La etapa **W** escribe el resultado para las instrucciones que llegan más tarde.
 
-**C24.1** (Recuadro 1/3)
+**C21.1** (Recuadro 1/3)
 
 Ciclo 5: la última celda **E** de [0,2] *tmp = V[i]*. Al final de este ciclo, su resultado, tmp, está listo.
 
-**C24.2** (Recuadro 2/3)
+**C21.2** (Recuadro 2/3)
 
 Ciclo 6: [0,2] escribe tmp (**W**) y, **en el mismo ciclo**, [0,3] *sum = sum + tmp* ya se ejecuta con ese tmp.
 
-**C24.3** (Recuadro 3/3)
+**C21.3** (Recuadro 3/3)
 
 ¿Cómo? El resultado va de la salida de la ejecución **directamente** a la entrada de la instrucción que lo espera, mientras se escribe. Este atajo es el **bypass**:
 
@@ -1624,15 +1624,15 @@ bypass
 
 ---
 
-## Pregunta 25 — ¿Dos valores de tmp a la vez?
+## Pregunta 22 — ¿Dos valores de tmp a la vez?
 
 *id: `q-tmp` · question · single*
 
-**C25.1** (Recuadro 1/2)
+**C22.1** (Recuadro 1/2)
 
 Ciclo 7: [1,2] *tmp = V[i]*, de la iteración 1, escribe un tmp **nuevo** (**W**).
 
-**C25.2** (Recuadro 2/2)
+**C22.2** (Recuadro 2/2)
 
 Ciclo 8: [0,5] *sum = sum + tmp*, de la iteración 0, empieza a ejecutarse: lee tmp **después** de que se haya escrito el nuevo.
 
@@ -1655,7 +1655,7 @@ Ciclo 8: [0,5] *sum = sum + tmp*, de la iteración 0, empieza a ejecutarse: lee 
 
 ---
 
-## Pregunta 26 — Terminadas, pero todavía ahí
+## Pregunta 23 — Terminadas, pero todavía ahí
 
 *id: `q-dash` · question · single*
 
@@ -1664,7 +1664,7 @@ Ciclo 8: [0,5] *sum = sum + tmp*, de la iteración 0, empieza a ejecutarse: lee 
 **¿Retrasa esa espera a alguna otra instrucción?**
 
 - **No: su resultado ya está disponible** — *✅ Correcta*
-  - Sí: está disponible desde su última celda E; solo esperan para retirarse en el orden del programa. Fuera de orden dentro del motor de ejecución (**E**), en orden fuera del motor (**D** y **R**). A partir de ahora, las esperas que importan son las celdas con un punto (·).
+  - Correcto: está disponible desde su última celda E; solo esperan para retirarse en el orden del programa. Fuera de orden dentro del motor de ejecución (**E**), en orden fuera del motor (**D** y **R**). A partir de ahora, las esperas que importan son las celdas con un punto (·).
 - **Sí: la iteración siguiente no puede usar i hasta que esta instrucción se retira** — *❌ Incorrecta*
   - Busca las instrucciones que usan el nuevo i, [0,7] y [1,2]: ¿en qué ciclo empiezan? ¿Y cuándo se retira [0,6]?
 - **Sí: están esperando sus entradas, como las celdas con un punto (·)** — *❌ Incorrecta*
@@ -1678,7 +1678,7 @@ Ciclo 8: [0,5] *sum = sum + tmp*, de la iteración 0, empieza a ejecutarse: lee 
 
 ---
 
-## Tarjeta 27 — ¿Por qué despachar y retirar en orden?
+## Tarjeta 24 — ¿Por qué despachar y retirar en orden?
 
 *id: `in-order` · step*
 
@@ -1686,11 +1686,11 @@ Ciclo 8: [0,5] *sum = sum + tmp*, de la iteración 0, empieza a ejecutarse: lee 
 
 Esta forma de trabajar, invisible en la ISA, forma parte de la microarquitectura del procesador: dos procesadores con la misma ISA pueden tardar tiempos distintos en el mismo programa.
 
-**C27.1** (Recuadro 1/5)
+**C24.1** (Recuadro 1/5)
 
 El motor de ejecución **despacha** y **retira** las instrucciones **en orden de programa**, pero las **ejecuta** **fuera de orden**. ¿Por qué?
 
-**C27.2** (Recuadro 2/5)
+**C24.2** (Recuadro 2/5)
 
 **Despacho en orden.** Al despachar una instrucción, el procesador la conecta con las instrucciones que producen sus datos de entrada (**renombrado de registros**). Así construye el **grafo de las dependencias** del programa; para una iteración de Base:
 
@@ -1702,7 +1702,7 @@ El motor de ejecución **despacha** y **retira** las instrucciones **en orden de
 1. i
 1. c
 
-**C27.3** (Recuadro 3/5)
+**C24.3** (Recuadro 3/5)
 
 Orden de ejecución en la iteración 0: **2 | 4 | 6, 7, 8, 3, 5**
 
@@ -1710,13 +1710,13 @@ Orden de ejecución en la iteración 0: **2 | 4 | 6, 7, 8, 3, 5**
 
 Cada instrucción se ejecuta en cuanto sus entradas están listas: en el orden que permite el grafo, no en el orden del programa.
 
-**C27.4** (Recuadro 4/5)
+**C24.4** (Recuadro 4/5)
 
 **Retirada en orden**: **2, 3 | 4, 5 | 6 | 7 | 8**
 
 ¿Por qué? Una instrucción ejecutada antes de tiempo puede tener que **deshacerse** (por ejemplo, tras un salto mal predicho o una excepción). Su resultado es definitivo solo cuando se retira, en orden de programa: si algo va mal, se descartan las instrucciones posteriores, y el programa se comporta como si se ejecutara secuencialmente.
 
-**C27.5** (Recuadro 5/5)
+**C24.5** (Recuadro 5/5)
 
 Para mantener el orden del programa de **D** a **R**, el procesador guarda las instrucciones en una cola, el **ROB** (ReOrder Buffer): cada instrucción ocupa su lugar en el ROB cuando se despacha, y sale del ROB cuando se retira, la más antigua primero. El ROB se explicará más adelante.
 
@@ -1729,7 +1729,7 @@ Dispatch
 
 ---
 
-## Pregunta 28 — Tú eres el procesador
+## Pregunta 25 — Tú eres el procesador
 
 *id: `by-hand` · question · numbers*
 
@@ -1757,7 +1757,7 @@ Dibuja en papel las filas de las cargas y de las sumas FLOAT, ciclo a ciclo: ayu
 
 ---
 
-## Tarjeta 29 — Compáralo con el timeline
+## Tarjeta 26 — Compáralo con el timeline
 
 *id: `by-hand-check` · step*
 
@@ -1767,25 +1767,25 @@ Has hecho el trabajo del procesador, para un programa cuyo timeline no habías v
 
 Con esta regla puedes decir, para cualquier fila de cualquier timeline, cuándo empieza y a quién esperaba.
 
-**C29.1** (Recuadro 1/4)
+**C26.1** (Recuadro 1/4)
 
 [0,4] necesita las dos cargas (loads) de la iteración 0. Su última celda **E** está en el ciclo 5: se ejecuta en el 6 y el **7**.
 
-**C29.2** (Recuadro 2/4)
+**C26.2** (Recuadro 2/4)
 
 [0,5] necesita el tmp de [0,4], listo tras el ciclo 7: se ejecuta en el 8 y el **9**.
 
-**C29.3** (Recuadro 3/4)
+**C26.3** (Recuadro 3/4)
 
 En la iteración 1 las cargas (loads) acaban en el ciclo 6: [1,4] se ejecuta en el 7 y el 8.
 
-**C29.4** (Recuadro 4/4)
+**C26.4** (Recuadro 4/4)
 
 [1,5] necesita dos datos: el tmp de [1,4], listo tras el ciclo 8, y la sum de [0,5], lista tras el ciclo 9. Espera al **último**: 10 y **11**.
 
 ---
 
-## Pregunta 30 — Repaso: ¿cuándo empieza?
+## Pregunta 27 — Repaso: ¿cuándo empieza?
 
 *id: `recap-start` · question · number*
 
@@ -1802,7 +1802,7 @@ Una instrucción necesita los resultados de dos instrucciones. La última celda 
 
 ---
 
-## Pregunta 31 — Repaso: ¿qué tmp?
+## Pregunta 28 — Repaso: ¿qué tmp?
 
 *id: `recap-rename` · question · single*
 
@@ -1823,7 +1823,7 @@ En Base, [0,2] *tmp = V[i]* y [0,4] *tmp = W[i]* escriben tmp, y [1,2] lo vuelve
 
 ---
 
-## Pregunta 32 — Repaso: ¿qué va en orden?
+## Pregunta 29 — Repaso: ¿qué va en orden?
 
 *id: `recap-order` · question · multiple*
 
@@ -1842,7 +1842,7 @@ En Base, [0,2] *tmp = V[i]* y [0,4] *tmp = W[i]* escriben tmp, y [1,2] lo vuelve
 
 ---
 
-## Tarjeta 33 — Lo que has aprendido
+## Tarjeta 30 — Lo que has aprendido
 
 *id: `recap-3` · step*
 
@@ -1874,7 +1874,7 @@ Antes de leer las conclusiones de esta parte, **responde brevemente**, con tus p
 
 ---
 
-## Tarjeta 34 — Lo que ya sabes hacer
+## Tarjeta 31 — Lo que ya sabes hacer
 
 *id: `summary` · step*
 
@@ -2055,23 +2055,7 @@ Tres ISA habituals:
 
 ---
 
-## Targeta 4 — Què pot fer el compilador
-
-*id: `isa-more` · step*
-
-El **compilador** pot transformar el codi perquè s'executi més de pressa, i el programador el controla de dues maneres:
-
-**(A) activant o desactivant estratègies** amb opcions (flags) afegides a l'ordre de compilació,  
-p. ex. *-O2* a la de Base (ressaltada, damunt del seu codi C), o *clang -O3 -ffast-math sum.c*;
-
-**(B) reescrivint a mà el codi font**  
-per facilitar la feina del compilador.
-
-Les versions **V1** i **V2** que veuràs són exemples de (B).
-
----
-
-## Targeta 5 — En profunditat: el bucle del programa Base en x86-64
+## Targeta 3a — En profunditat: el bucle del programa Base en x86-64
 
 *id: `asm-x86` · step*
 
@@ -2094,7 +2078,7 @@ en bytes, per això suma 4 (la mida d'un float) per passar a l'element següent,
 
 ---
 
-## Targeta 6 — En profunditat: el bucle del programa Base en ARM (AArch64)
+## Targeta 3b — En profunditat: el bucle del programa Base en ARM (AArch64)
 
 *id: `asm-arm` · step*
 
@@ -2115,7 +2099,7 @@ ARM carrega i calcula en instruccions separades: 7 instruccions, una per cada fi
 
 ---
 
-## Targeta 7 — En profunditat: el bucle del programa Base en RISC-V
+## Targeta 3c — En profunditat: el bucle del programa Base en RISC-V
 
 *id: `asm-riscv` · step*
 
@@ -2135,7 +2119,23 @@ i una sola instrucció de salt (bne) compara i salta.
 
 ---
 
-## Pregunta 8 — La feina i el control
+## Targeta 4 — Què pot fer el compilador
+
+*id: `isa-more` · step*
+
+El **compilador** pot transformar el codi perquè s'executi més de pressa, i el programador el controla de dues maneres:
+
+**(A) activant o desactivant estratègies** amb opcions (flags) afegides a l'ordre de compilació,  
+p. ex. *-O2* a la de Base (ressaltada, damunt del seu codi C), o *clang -O3 -ffast-math sum.c*;
+
+**(B) reescrivint a mà el codi font**  
+per facilitar la feina del compilador.
+
+Les versions **V1** i **V2** que veuràs són exemples de (B).
+
+---
+
+## Pregunta 5 — La feina i el control
 
 *id: `q-control` · question · single*
 
@@ -2156,21 +2156,21 @@ Si el cos del bucle fos buit, **for (…) { }**, quines instruccions de la itera
 
 ---
 
-## Targeta 9 — Prediu: la versió V1
+## Targeta 6 — Prediu: la versió V1
 
 *id: `predict-v1` · step*
 
 **Quant trigarà V1, comparat amb Base?**
 
-**C9.1** (Requadre 1/3)
+**C6.1** (Requadre 1/3)
 
 **Base** suma V[i] a sum, i després W[i] a sum.
 
-**C9.2** (Requadre 2/3)
+**C6.2** (Requadre 2/3)
 
 Un altre programa: **V1**.
 
-**C9.3** (Requadre 3/3)
+**C6.3** (Requadre 3/3)
 
 **V1** suma primer V[i] + W[i], i després el resultat a sum.
 
@@ -2184,27 +2184,27 @@ Les mateixes instruccions, en un altre ordre.
 
 **Després de respondre:**
 
-La meitat dels 4 cicles per op. de Base, executant el mateix nombre d'instruccions.
+La meitat que Base (4 cicles per operació), amb el mateix nombre d'instruccions.
 
-Per què? Ho sabràs a la part 4.
+Per què? Ho sabràs a la Lliçó 2.
 
 ---
 
-## Targeta 10 — Prediu: la versió V2
+## Targeta 7 — Prediu: la versió V2
 
 *id: `predict-v2` · step*
 
 **Quant trigarà V2 per operació, comparat amb Base?**
 
-**C10.1** (Requadre 1/3)
+**C7.1** (Requadre 1/3)
 
 I un altre més: **V2**.
 
-**C10.2** (Requadre 2/3)
+**C7.2** (Requadre 2/3)
 
 V2 és Base **desenrotllat**: cada iteració suma **dos** elements de cada vector. Fa **2 operacions algorítmiques**.
 
-**C10.3** (Requadre 3/3)
+**C7.3** (Requadre 3/3)
 
 El control del bucle es fa només **una vegada cada 2 operacions**: 11 instruccions dins del bucle, i no 14. És l'estalvi anunciat abans: part de les 3 del control.
 
@@ -2216,11 +2216,11 @@ El control del bucle es fa només **una vegada cada 2 operacions**: 11 instrucci
 
 **Després de respondre:**
 
-Els mateixos que els 4 cicles per op. de Base, executant menys instruccions: `{{instrPerAlgOp}}` per operació, en lloc de 7.
+El mateix que Base, 4 cicles per operació, amb menys instruccions: `{{instrPerAlgOp}}` per operació, en lloc de 7.
 
 ---
 
-## Pregunta 11 — Una paradoxa?
+## Pregunta 8 — Una paradoxa?
 
 *id: `paradox` · question · multiple*
 
@@ -2250,7 +2250,7 @@ Aleshores: decideix el temps el nombre d'instruccions? Pot canviar-lo l'ordre de
 
 ---
 
-## Targeta 12 — El que has après
+## Targeta 9 — El que has après
 
 *id: `recap-1` · step*
 
@@ -2282,7 +2282,7 @@ Abans de llegir les conclusions d'aquesta part, **respon breument**, amb les tev
 
 ---
 
-## Targeta 13 — El que costa una instrucció
+## Targeta 10 — El que costa una instrucció
 
 *id: `latency` · step*
 
@@ -2298,7 +2298,7 @@ latència: cicles a Execute
 
 Les altres etapes triguen **1 cicle cadascuna**. Amb això ja pots calcular quant costa una iteració.
 
-**C13.1** (Requadre 1/1)
+**C10.1** (Requadre 1/1)
 
 Quants cicles triga a executar-se cada instrucció: la seva **latència**.
 
@@ -2306,7 +2306,7 @@ En aquest processador, una càrrega (load) de memòria en triga **4**; una suma 
 
 ---
 
-## Pregunta 14 — Una instrucció cada vegada
+## Pregunta 11 — Una instrucció cada vegada
 
 *id: `sequential` · question · numbers*
 
@@ -2328,7 +2328,7 @@ En aquest processador, una càrrega (load) de memòria en triga **4**; una suma 
 
 ---
 
-## Targeta 15 — Comprova-ho: el timeline
+## Targeta 12 — Comprova-ho: el timeline
 
 *id: `seq-sim` · step*
 
@@ -2336,11 +2336,11 @@ La teva predicció: `{{answerCheck.sequential.0}}`. El timeline: **29 cicles**.
 
 > 6 + 4 + 6 + 4 + 3 + 3 + 3 = **29 cicles**: cada instrucció triga 1 + la seva latència + 1, i no se solapen. Set vegades més que els 4 mesurats!
 
-**C15.1** (Requadre 1/5)
+**C12.1** (Requadre 1/5)
 
 El **Timeline** mostra cada instrucció (files) cicle a cicle (columnes).
 
-**C15.2** (Requadre 2/5)
+**C12.2** (Requadre 2/5)
 
 A la dreta, l'**estat del programa**: el valor de cada variable del programa, als registres (sum, i, tmp…) i a la memòria (els vectors V i W, amb N = 4 elements).
 
@@ -2348,7 +2348,7 @@ Una instrucció canvia l'estat del programa quan escriu el seu resultat (**W**):
 
 Prem **Retorn** per anar de cicle en cicle, o mantén-lo premut. **Maj + Retorn** torna enrere.
 
-**C15.3** (Requadre 3/5)
+**C12.3** (Requadre 3/5)
 
 Una càrrega (load), **tmp = V[i]**:
 
@@ -2360,13 +2360,13 @@ Una càrrega (load), **tmp = V[i]**:
 
 **R** Retire (retirada)
 
-**C15.4** (Requadre 4/5)
+**C12.4** (Requadre 4/5)
 
 La instrucció següent comença (**D**) mentre l'anterior es retira (**R**): **R** no afegeix temps.
 
 És una suma de floats: **E** dura 2 cicles.
 
-**C15.5** (Requadre 5/5)
+**C12.5** (Requadre 5/5)
 
 Només canvia **E**: 4, 2 o 1 cicles.
 
@@ -2376,7 +2376,7 @@ Cicles de cada instrucció, sense **R**:
 
 ---
 
-## Pregunta 16 — I el programa V1?
+## Pregunta 13 — I el programa V1?
 
 *id: `q-seq-v1` · question · single*
 
@@ -2384,7 +2384,7 @@ D'una en una, Base triga 29 cicles. Mesurats: 4 a Base i 2 a V1.
 
 **Què dona aquest model per a V1?**
 
-- **També dona 29: no explica ni els 4 cicles ni per què V1 triga la meitat** — *✅ Correcta*
+- **També dona 29: no explica els temps mesurats** — *✅ Correcta*
   - Sí. El processador ha d'estar executant diverses instruccions alhora, i de manera diferent a Base i a V1. Això és el que mira la part 3.
 - **Dona la meitat: V1 és més ràpid també en aquest model** — *❌ Incorrecta*
   - Fes la suma: quines instruccions té V1, i quants cicles triga cadascuna?
@@ -2399,7 +2399,7 @@ D'una en una, Base triga 29 cicles. Mesurats: 4 a Base i 2 a V1.
 
 ---
 
-## Targeta 17 — V1, d'una en una
+## Targeta 14 — V1, d'una en una
 
 *id: `seq-v1` · step*
 
@@ -2409,7 +2409,7 @@ Recorre el timeline amb **Retorn** (un cicle) o **Av Pàg** (una instrucció), i
 
 ---
 
-## Targeta 18 — El que has après
+## Targeta 15 — El que has après
 
 *id: `recap-2` · step*
 
@@ -2419,7 +2419,7 @@ Recorre el timeline amb **Retorn** (un cicle) o **Av Pàg** (una instrucció), i
 
 **D'una en una** (model seqüencial): la suma de **D** + **E** + **W** de cada instrucció, 29 cicles per iteració; **R** se solapa amb el **D** següent.
 
-**El model teòric discrepa de la realitat mesurada**: 29 cicles per a Base i per a V1, però se'n mesuren 4 i 2 cicles; el processador executa diverses instruccions alhora. Com, ho mostra la part següent.
+**El model teòric no coincideix amb el que es mesura**: 29 cicles per a Base i per a V1, però se'n mesuren 4 i 2 cicles; el processador executa diverses instruccions alhora. Com, ho mostra la part següent.
 
 Abans de llegir les conclusions d'aquesta part, **respon breument**, amb les teves paraules, aquestes preguntes:
 
@@ -2439,15 +2439,15 @@ Abans de llegir les conclusions d'aquesta part, **respon breument**, amb les tev
 
 ---
 
-## Targeta 19 — Moltes instruccions alhora
+## Targeta 16 — Moltes instruccions alhora
 
 *id: `overlap` · step*
 
-El programa **Base** al nostre processador, amb recursos de sobres: cada cicle entren fins a `{{dispatch}}` instruccions (**D**), **en l'ordre del programa**, i hi ha lloc per executar-les totes (**E**); una propera lliçó traurà aquesta suposició. Un color per iteració.
+El programa **Base** al nostre processador, amb recursos de sobres: cada cicle entren fins a `{{dispatch}}` instruccions (**D**), **en l'ordre del programa**, i hi ha lloc per executar-les totes (**E**); la Lliçó 3 traurà aquesta suposició. Un color per iteració.
 
 ---
 
-## Targeta 20 — Explora el timeline
+## Targeta 17 — Explora el timeline
 
 *id: `explore-tl` · step*
 
@@ -2457,15 +2457,15 @@ Apareixen dos símbols nous, `·` i `-`: **què signifiquen?**
 
 Prem **🔍 Explora** per donar més espai al timeline.
 
-**C20.1** (Requadre 1/3)
+**C17.1** (Requadre 1/3)
 
 **Assenyala** una cel·la: la línia de damunt del timeline diu què significa, i es marquen les instruccions relacionades amb ella.
 
-**C20.2** (Requadre 2/3)
+**C17.2** (Requadre 2/3)
 
 **Fes clic** per fixar-la: la línia conserva la seva explicació mentre mous el ratolí. **Esc** la deixa anar.
 
-**C20.3** (Requadre 3/3)
+**C17.3** (Requadre 3/3)
 
 Experimenta amb **Retorn**, la **barra d'espai**, les **fletxes** i **Re Pàg / Av Pàg**.
 
@@ -2473,7 +2473,7 @@ Experimenta amb **Retorn**, la **barra d'espai**, les **fletxes** i **Re Pàg / 
 
 ---
 
-## Pregunta 21 — S'executa el programa en el seu ordre?
+## Pregunta 18 — S'executa el programa en el seu ordre?
 
 *id: `q-overtake` · question · single*
 
@@ -2494,7 +2494,7 @@ Quina instrucció de la iteració 0 comença a executar-se (la seva primera cel�
 
 ---
 
-## Pregunta 22 — Per què espera una suma?
+## Pregunta 19 — Per què espera una suma?
 
 *id: `q-dot` · question · single*
 
@@ -2515,7 +2515,7 @@ La fila [0,3] sum = sum + tmp té diverses cel·les amb un punt (**·**) abans d
 
 ---
 
-## Pregunta 23 — Dependències de dades
+## Pregunta 20 — Dependències de dades
 
 *id: `q-dep` · question · multiple*
 
@@ -2540,7 +2540,7 @@ Quines d'aquestes afirmacions sobre les **dependències de dades** del programa 
 
 ---
 
-## Targeta 24 — Sense esperar W: el bypass
+## Targeta 21 — Sense esperar W: el bypass
 
 *id: `bypass` · step*
 
@@ -2548,15 +2548,15 @@ Quines d'aquestes afirmacions sobre les **dependències de dades** del programa 
 
 L'etapa **W** escriu el resultat per a les instruccions que arriben més tard.
 
-**C24.1** (Requadre 1/3)
+**C21.1** (Requadre 1/3)
 
 Cicle 5: l'última cel·la **E** de [0,2] *tmp = V[i]*. Al final d'aquest cicle, el seu resultat, tmp, és a punt.
 
-**C24.2** (Requadre 2/3)
+**C21.2** (Requadre 2/3)
 
 Cicle 6: [0,2] escriu tmp (**W**) i, **en el mateix cicle**, [0,3] *sum = sum + tmp* ja s'executa amb aquest tmp.
 
-**C24.3** (Requadre 3/3)
+**C21.3** (Requadre 3/3)
 
 Com? El resultat va de la sortida de l'execució **directament** a l'entrada de la instrucció que l'espera, mentre s'escriu. Aquesta drecera és el **bypass**:
 
@@ -2573,15 +2573,15 @@ bypass
 
 ---
 
-## Pregunta 25 — Dos valors de tmp alhora?
+## Pregunta 22 — Dos valors de tmp alhora?
 
 *id: `q-tmp` · question · single*
 
-**C25.1** (Requadre 1/2)
+**C22.1** (Requadre 1/2)
 
 Cicle 7: [1,2] *tmp = V[i]*, de la iteració 1, escriu un tmp **nou** (**W**).
 
-**C25.2** (Requadre 2/2)
+**C22.2** (Requadre 2/2)
 
 Cicle 8: [0,5] *sum = sum + tmp*, de la iteració 0, comença a executar-se: llegeix tmp **després** que s'hagi escrit el nou.
 
@@ -2604,7 +2604,7 @@ Cicle 8: [0,5] *sum = sum + tmp*, de la iteració 0, comença a executar-se: lle
 
 ---
 
-## Pregunta 26 — Acabades, però encara hi són
+## Pregunta 23 — Acabades, però encara hi són
 
 *id: `q-dash` · question · single*
 
@@ -2613,7 +2613,7 @@ Cicle 8: [0,5] *sum = sum + tmp*, de la iteració 0, comença a executar-se: lle
 **Endarrereix aquesta espera cap altra instrucció?**
 
 - **No: el seu resultat ja està disponible** — *✅ Correcta*
-  - Sí: està disponible des de la seva última cel·la E; només esperen per retirar-se en l'ordre del programa. Fora d'ordre dins del motor d'execució (**E**), en ordre fora del motor (**D** i **R**). A partir d'ara, les esperes que importen són les cel·les amb un punt (·).
+  - Correcte: està disponible des de la seva última cel·la E; només esperen per retirar-se en l'ordre del programa. Fora d'ordre dins del motor d'execució (**E**), en ordre fora del motor (**D** i **R**). A partir d'ara, les esperes que importen són les cel·les amb un punt (·).
 - **Sí: la iteració següent no pot fer servir i fins que aquesta instrucció es retira** — *❌ Incorrecta*
   - Busca les instruccions que fan servir el nou i, [0,7] i [1,2]: en quin cicle comencen? I quan es retira [0,6]?
 - **Sí: estan esperant les seves entrades, com les cel·les amb un punt (·)** — *❌ Incorrecta*
@@ -2627,7 +2627,7 @@ Cicle 8: [0,5] *sum = sum + tmp*, de la iteració 0, comença a executar-se: lle
 
 ---
 
-## Targeta 27 — Per què despatxar i retirar en ordre?
+## Targeta 24 — Per què despatxar i retirar en ordre?
 
 *id: `in-order` · step*
 
@@ -2635,11 +2635,11 @@ Cicle 8: [0,5] *sum = sum + tmp*, de la iteració 0, comença a executar-se: lle
 
 Aquesta manera de treballar, invisible a la ISA, forma part de la microarquitectura del processador: dos processadors amb la mateixa ISA poden trigar temps diferents en el mateix programa.
 
-**C27.1** (Requadre 1/5)
+**C24.1** (Requadre 1/5)
 
 El motor d'execució **despatxa** i **retira** les instruccions **en ordre de programa**, però les **executa** **fora d'ordre**. Per què?
 
-**C27.2** (Requadre 2/5)
+**C24.2** (Requadre 2/5)
 
 **Despatx en ordre.** En despatxar una instrucció, el processador la connecta amb les instruccions que produeixen les seves dades d'entrada (**reanomenament de registres**). Així construeix el **graf de les dependències** del programa; per a una iteració de Base:
 
@@ -2651,7 +2651,7 @@ El motor d'execució **despatxa** i **retira** les instruccions **en ordre de pr
 1. i
 1. c
 
-**C27.3** (Requadre 3/5)
+**C24.3** (Requadre 3/5)
 
 Ordre d'execució a la iteració 0: **2 | 4 | 6, 7, 8, 3, 5**
 
@@ -2659,13 +2659,13 @@ Ordre d'execució a la iteració 0: **2 | 4 | 6, 7, 8, 3, 5**
 
 Cada instrucció s'executa tan bon punt les seves entrades són a punt: en l'ordre que permet el graf, no en l'ordre del programa.
 
-**C27.4** (Requadre 4/5)
+**C24.4** (Requadre 4/5)
 
 **Retirada en ordre**: **2, 3 | 4, 5 | 6 | 7 | 8**
 
 Per què? Una instrucció executada abans d'hora pot haver de **desfer-se** (per exemple, després d'un salt mal predit o una excepció). El seu resultat és definitiu només quan es retira, en ordre de programa: si alguna cosa va malament, es descarten les instruccions posteriors, i el programa es comporta com si s'executés seqüencialment.
 
-**C27.5** (Requadre 5/5)
+**C24.5** (Requadre 5/5)
 
 Per mantenir l'ordre del programa de **D** a **R**, el processador guarda les instruccions en una cua, el **ROB** (ReOrder Buffer): cada instrucció ocupa el seu lloc al ROB quan es despatxa, i surt del ROB quan es retira, la més antiga primer. El ROB s'explicarà més endavant.
 
@@ -2678,7 +2678,7 @@ Dispatch
 
 ---
 
-## Pregunta 28 — Tu ets el processador
+## Pregunta 25 — Tu ets el processador
 
 *id: `by-hand` · question · numbers*
 
@@ -2706,7 +2706,7 @@ Dibuixa en paper les files de les càrregues i de les sumes FLOAT, cicle a cicle
 
 ---
 
-## Targeta 29 — Compara-ho amb el timeline
+## Targeta 26 — Compara-ho amb el timeline
 
 *id: `by-hand-check` · step*
 
@@ -2716,25 +2716,25 @@ Has fet la feina del processador, per a un programa el timeline del qual no havi
 
 Amb aquesta regla pots dir, per a qualsevol fila de qualsevol timeline, quan comença i qui esperava.
 
-**C29.1** (Requadre 1/4)
+**C26.1** (Requadre 1/4)
 
 [0,4] necessita les dues càrregues (loads) de la iteració 0. La seva última cel·la **E** és al cicle 5: s'executa al 6 i al **7**.
 
-**C29.2** (Requadre 2/4)
+**C26.2** (Requadre 2/4)
 
 [0,5] necessita el tmp de [0,4], a punt després del cicle 7: s'executa al 8 i al **9**.
 
-**C29.3** (Requadre 3/4)
+**C26.3** (Requadre 3/4)
 
 A la iteració 1 les càrregues (loads) acaben al cicle 6: [1,4] s'executa al 7 i al 8.
 
-**C29.4** (Requadre 4/4)
+**C26.4** (Requadre 4/4)
 
 [1,5] necessita dues dades: el tmp de [1,4], a punt després del cicle 8, i la sum de [0,5], a punt després del cicle 9. Espera l'**última**: 10 i **11**.
 
 ---
 
-## Pregunta 30 — Repàs: quan comença?
+## Pregunta 27 — Repàs: quan comença?
 
 *id: `recap-start` · question · number*
 
@@ -2751,7 +2751,7 @@ Una instrucció necessita els resultats de dues instruccions. L'última cel·la 
 
 ---
 
-## Pregunta 31 — Repàs: quin tmp?
+## Pregunta 28 — Repàs: quin tmp?
 
 *id: `recap-rename` · question · single*
 
@@ -2772,7 +2772,7 @@ A Base, [0,2] *tmp = V[i]* i [0,4] *tmp = W[i]* escriuen tmp, i [1,2] el torna a
 
 ---
 
-## Pregunta 32 — Repàs: què va en ordre?
+## Pregunta 29 — Repàs: què va en ordre?
 
 *id: `recap-order` · question · multiple*
 
@@ -2791,7 +2791,7 @@ A Base, [0,2] *tmp = V[i]* i [0,4] *tmp = W[i]* escriuen tmp, i [1,2] el torna a
 
 ---
 
-## Targeta 33 — El que has après
+## Targeta 30 — El que has après
 
 *id: `recap-3` · step*
 
@@ -2823,7 +2823,7 @@ Abans de llegir les conclusions d'aquesta part, **respon breument**, amb les tev
 
 ---
 
-## Targeta 34 — El que ja saps fer
+## Targeta 31 — El que ja saps fer
 
 *id: `summary` · step*
 
