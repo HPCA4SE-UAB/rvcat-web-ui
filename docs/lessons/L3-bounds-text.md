@@ -22,7 +22,7 @@ Do the **three parts** in order: at the end of each one you come back here.
 2. Count instead of simulating
 3. A method that gives the minimum time
 
-End: A new loop, and what you can do now
+End: What you can do now
 
 ---
 
@@ -484,55 +484,25 @@ Why does one improve and the other not?
 
 **The two bounds**: latency bound (circular dependences) and throughput bound (use of resources).
 
-**The method**: chains of dependences, resources, the largest of the minimums, and simulate.
+**The method**: chains of dependences, resources, the largest of the minimums.
 
 **Improve what limits**, and only until another limit takes over.
 
 Before you read the conclusions of this part, **answer briefly**, in your own words, these questions:
 
-**1. The method.** Which steps give the minimum time of a loop without simulating it?
+**1. The limits.** Which two limits set the minimum time of a loop, and what does each one depend on?
 
-**2. The two bounds.** What do the latency bound and the throughput bound give, and which of the two is the minimum time?
-
-**3. Improve what limits.** Why does an addition of 1 cycle make Base faster, and not V3?
+**2. What to change.** For each kind of limit, what change in the program would make the loop faster?
 
 **Conclusions:**
 
-1. **Four steps**: add up the latencies of each chain of dependences between iterations; divide the instructions of each resource by its capacity; take the largest, which says what limits; and simulate to check it.
+1. **Two kinds of limits set the minimum time of a loop: the latency bound and the throughput bound.** The latency bound comes from the longest chain of dependences between iterations (the sum of its latencies); the throughput bound, from the busiest resource (its instructions ÷ its capacity). The minimum time is the larger of the two, and it says what limits.
 
-2. **The latency bound is the minimum set by the chains of dependences; the throughput bound, the one set by the busiest resource.** The minimum time is the larger of the two, and it says what limits: in V3, the throughput, because of P1 and P3 (4 cycles per iteration). The Static Analysis panel does these sums.
-
-3. **An improvement helps only if it acts on what limits, and only until another limit takes over.** Base was limited by the chain of dependences of sum: it goes from 4 to 2. V3 was already limited by the ports: it stays at 2.
+2. **Each limit asks for a different change in the program.** If the latency bound limits, shorten the chain: reorder the operations so that fewer of them need the result of the previous iteration, like the parentheses of V1 and V3. If the throughput bound limits, reduce the instructions per operation that use the busiest resource. Each change helps only until the other limit takes over.
 
 ---
 
-## Question 20 — A new loop
-
-*id: `final-check` · question · numbers*
-
-A loop on L3-CPU, per iteration: chain of dependences of sum of 3 cycles, 5 loads, 2 float additions and 11 instructions.
-
-**Answer these three questions about the loop.**
-
-**1. The timeline. A load has cells with an asterisk (*) before its first E. What does it wait for?** — Right answer: Port P1 (buttons: Its inputs / Port P1 / To retire in order)
-- *If right:* Yes: an asterisk (*) is a busy port; a dot (·), an input that is not ready. The 5 loads can only use P1.
-- *If wrong:* Which symbol does the timeline use for the inputs, and which one for a port?
-
-**2. The minimum time. How many cycles per iteration, at least?** — Right answer: 5 (buttons: 3 / 5 / 12.75)
-- *If right:* Yes: the largest of the limits, the loads (5 ÷ 1). The chain gives 3, the additions 2, dispatch 2.75: all of them work at the same time.
-- *If wrong:* Compute each limit on its own: the time must satisfy all of them at once.
-
-**3. What to improve. Would an addition of 1 cycle make it faster?** — Right answer: No (buttons: Yes / No)
-- *If right:* No: the loads limit it (5), not the chain (3). An improvement helps only if it acts on what limits.
-- *If wrong:* Which limit sets the 5 cycles? Does it change with a faster addition?
-
-**Hint:** For each resource: its instructions ÷ how many it can start per cycle. The chain counts too.
-
-**Show me:** Limits per iteration: chain 3; loads 5 ÷ 1 = 5; additions 2 ÷ 1 = 2; dispatch 11 ÷ 4 = 2.75.
-
----
-
-## Card 21 — What you can do now
+## Card 20 — What you can do now
 
 *id: `summary` · step*
 
@@ -542,9 +512,7 @@ A loop on L3-CPU, per iteration: chain of dependences of sum of 3 cycles, 5 load
 
 **Choose what is worth improving, and predict how much you gain.**
 
-Before the method you said that the program to take longer would be: "**`{{choice.predict-real}}`**".
-
-The method gives a **minimum**. **In Lesson 4**: when a loop takes longer, and which processor you would buy.
+The method gives a **minimum**. **In Lesson 4** you will simulate to check whether a loop reaches it, see when it takes longer, and which processor you would buy.
 
 # Castellano: Lección 3. ¿Y si no hay sitio para todas?
 
@@ -570,7 +538,7 @@ Haz las **tres partes** en orden: al final de cada una vuelves aquí.
 2. Contar en vez de simular
 3. Un método que da el tiempo mínimo
 
-Final: Un bucle nuevo, y lo que ya sabes hacer
+Final: Lo que ya sabes hacer
 
 ---
 
@@ -1032,55 +1000,25 @@ Y ahora V3.
 
 **Las dos cotas**: cota de latencia (dependencias circulares) y cota de throughput (uso de recursos).
 
-**El método**: cadenas de dependencias, recursos, el mayor de los mínimos, y simular.
+**El método**: cadenas de dependencias, recursos, el mayor de los mínimos.
 
 **Mejora aquello que limita**, y solo hasta que otro límite pase a mandar.
 
 Antes de leer las conclusiones de esta parte, **responde brevemente**, con tus palabras, a estas preguntas:
 
-**1. El método.** ¿Qué pasos dan el tiempo mínimo de un bucle sin simularlo?
+**1. Los límites.** ¿Qué dos límites marcan el tiempo mínimo de un bucle, y de qué depende cada uno?
 
-**2. Las dos cotas.** ¿Qué dan la cota de latencia y la cota de throughput, y cuál de las dos es el tiempo mínimo?
-
-**3. Mejorar lo que limita.** ¿Por qué una suma de 1 ciclo hace más rápido Base, y no V3?
+**2. Qué cambiar.** Para cada tipo de límite, ¿qué cambio en el programa haría más rápido el bucle?
 
 **Conclusiones:**
 
-1. **Cuatro pasos**: suma las latencias de cada cadena de dependencias entre iteraciones; divide las instrucciones de cada recurso por su capacidad; quédate con el mayor, que dice qué limita; y simula para comprobarlo.
+1. **Dos tipos de límites marcan el tiempo mínimo de un bucle: la cota de latencia y la cota de throughput.** La cota de latencia sale de la cadena de dependencias más larga entre iteraciones (la suma de sus latencias); la de throughput, del recurso más ocupado (sus instrucciones ÷ su capacidad). El tiempo mínimo es la mayor de las dos, y dice qué limita.
 
-2. **La cota de latencia es el mínimo que fijan las cadenas de dependencias; la de throughput, el que fija el recurso más ocupado.** El tiempo mínimo es la mayor de las dos, y dice qué limita: en V3, el throughput, por P1 y P3 (4 ciclos por iteración). El panel de análisis estático hace estas cuentas.
-
-3. **Una mejora solo ayuda si actúa sobre lo que limita, y solo hasta que otro límite pasa a mandar.** A Base la limitaba la cadena de dependencias de sum: pasa de 4 a 2. A V3 ya la limitaban los puertos: se queda en 2.
+2. **Cada límite pide un cambio distinto en el programa.** Si limita la cota de latencia, acorta la cadena: reordena las operaciones para que menos de ellas necesiten el resultado de la iteración anterior, como los paréntesis de V1 y V3. Si limita la cota de throughput, reduce las instrucciones por operación que usan el recurso más ocupado. Cada cambio solo ayuda hasta que el otro límite pasa a mandar.
 
 ---
 
-## Pregunta 20 — Un bucle nuevo
-
-*id: `final-check` · question · numbers*
-
-Un bucle en L3-CPU, por iteración: cadena de dependencias de sum de 3 ciclos, 5 cargas (loads), 2 sumas de floats y 11 instrucciones.
-
-**Responde a estas tres preguntas sobre el bucle.**
-
-**1. El timeline. Una carga tiene celdas con un asterisco (*) antes de su primera E. ¿A qué espera?** — Respuesta correcta: Al puerto P1 (botones: A sus entradas / Al puerto P1 / A retirarse en orden)
-- *Si acierta:* Sí: un asterisco (*) es un puerto ocupado; un punto (·), una entrada que no está lista. Las 5 cargas solo pueden usar P1.
-- *Si falla:* ¿Qué símbolo usa el timeline para las entradas, y cuál para un puerto?
-
-**2. El tiempo mínimo. ¿Cuántos ciclos por iteración, como mínimo?** — Respuesta correcta: 5 (botones: 3 / 5 / 12,75)
-- *Si acierta:* Sí: el mayor de los límites, las cargas (5 ÷ 1). La cadena da 3, las sumas 2, el dispatch 2,75: todos trabajan a la vez.
-- *Si falla:* Calcula cada límite por separado: el tiempo tiene que cumplirlos todos a la vez.
-
-**3. Qué mejorar. ¿Lo haría más rápido una suma de 1 ciclo?** — Respuesta correcta: No (botones: Sí / No)
-- *Si acierta:* No: lo limitan las cargas (5), no la cadena (3). Una mejora solo ayuda si actúa sobre lo que limita.
-- *Si falla:* ¿Qué límite marca los 5 ciclos? ¿Cambia con una suma más rápida?
-
-**Pista:** Para cada recurso: sus instrucciones ÷ cuántas puede empezar por ciclo. La cadena también cuenta.
-
-**Muéstrame:** Límites por iteración: cadena 3; cargas 5 ÷ 1 = 5; sumas 2 ÷ 1 = 2; dispatch 11 ÷ 4 = 2,75.
-
----
-
-## Tarjeta 21 — Lo que ya sabes hacer
+## Tarjeta 20 — Lo que ya sabes hacer
 
 *id: `summary` · step*
 
@@ -1090,9 +1028,7 @@ Un bucle en L3-CPU, por iteración: cadena de dependencias de sum de 3 ciclos, 5
 
 **Elegir qué vale la pena mejorar, y predecir cuánto se gana.**
 
-Antes del método dijiste que el programa que tardaría más sería: «**`{{choice.predict-real}}`**».
-
-El método da un **mínimo**. **En la Lección 4**: cuándo un bucle tarda más, y qué procesador comprarías.
+El método da un **mínimo**. **En la Lección 4** simularás para comprobar si un bucle lo alcanza, verás cuándo tarda más, y qué procesador comprarías.
 
 # Català: Lliçó 3. I si no hi ha lloc per a totes?
 
@@ -1118,7 +1054,7 @@ Fes les **tres parts** en ordre: al final de cadascuna tornes aquí.
 2. Comptar en lloc de simular
 3. Un mètode que dona el temps mínim
 
-Final: Un bucle nou, i el que ja saps fer
+Final: El que ja saps fer
 
 ---
 
@@ -1580,55 +1516,25 @@ Per què un millora i l'altre no?
 
 **Les dues cotes**: cota de latència (dependències circulars) i cota de throughput (ús de recursos).
 
-**El mètode**: cadenes de dependències, recursos, el més gran dels mínims, i simular.
+**El mètode**: cadenes de dependències, recursos, el més gran dels mínims.
 
 **Millora allò que limita**, i només fins que un altre límit passi a manar.
 
 Abans de llegir les conclusions d'aquesta part, **respon breument**, amb les teves paraules, aquestes preguntes:
 
-**1. El mètode.** Quins passos donen el temps mínim d'un bucle sense simular-lo?
+**1. Els límits.** Quins dos límits marquen el temps mínim d'un bucle, i de què depèn cadascun?
 
-**2. Les dues cotes.** Què donen la cota de latència i la cota de throughput, i quina de les dues és el temps mínim?
-
-**3. Millorar el que limita.** Per què una suma d'1 cicle fa més ràpid Base, i no V3?
+**2. Què canviar.** Per a cada tipus de límit, quin canvi en el programa faria més ràpid el bucle?
 
 **Conclusions:**
 
-1. **Quatre passos**: suma les latències de cada cadena de dependències entre iteracions; divideix les instruccions de cada recurs per la seva capacitat; queda't amb el més gran, que diu què limita; i simula per comprovar-ho.
+1. **Dos tipus de límits marquen el temps mínim d'un bucle: la cota de latència i la cota de throughput.** La cota de latència surt de la cadena de dependències més llarga entre iteracions (la suma de les seves latències); la de throughput, del recurs més ocupat (les seves instruccions ÷ la seva capacitat). El temps mínim és la més gran de les dues, i diu què limita.
 
-2. **La cota de latència és el mínim que fixen les cadenes de dependències; la de throughput, el que fixa el recurs més ocupat.** El temps mínim és la més gran de les dues, i diu què limita: a V3, el throughput, per P1 i P3 (4 cicles per iteració). El panell d'anàlisi estàtica fa aquests comptes.
-
-3. **Una millora només ajuda si actua sobre el que limita, i només fins que un altre límit passa a manar.** Base estava limitat per la cadena de dependències de sum: passa de 4 a 2. V3 ja estava limitat pels ports: es queda en 2.
+2. **Cada límit demana un canvi diferent en el programa.** Si limita la cota de latència, escurça la cadena: reordena les operacions perquè menys d'elles necessitin el resultat de la iteració anterior, com els parèntesis de V1 i V3. Si limita la cota de throughput, redueix les instruccions per operació que fan servir el recurs més ocupat. Cada canvi només ajuda fins que l'altre límit passa a manar.
 
 ---
 
-## Pregunta 20 — Un bucle nou
-
-*id: `final-check` · question · numbers*
-
-Un bucle a L3-CPU, per iteració: cadena de dependències de sum de 3 cicles, 5 càrregues (loads), 2 sumes de floats i 11 instruccions.
-
-**Respon aquestes tres preguntes sobre el bucle.**
-
-**1. El timeline. Una càrrega té cel·les amb un asterisc (*) abans de la seva primera E. Què espera?** — Resposta correcta: El port P1 (botons: Les seves entrades / El port P1 / Retirar-se en ordre)
-- *Si encerta:* Sí: un asterisc (*) és un port ocupat; un punt (·), una entrada que no està a punt. Les 5 càrregues només poden fer servir P1.
-- *Si falla:* Quin símbol fa servir el timeline per a les entrades, i quin per a un port?
-
-**2. El temps mínim. Quants cicles per iteració, com a mínim?** — Resposta correcta: 5 (botons: 3 / 5 / 12,75)
-- *Si encerta:* Sí: el més gran dels límits, les càrregues (5 ÷ 1). La cadena dona 3, les sumes 2, el dispatch 2,75: tots treballen alhora.
-- *Si falla:* Calcula cada límit per separat: el temps els ha de complir tots alhora.
-
-**3. Què millorar. El faria més ràpid una suma d'1 cicle?** — Resposta correcta: No (botons: Sí / No)
-- *Si encerta:* No: el limiten les càrregues (5), no la cadena (3). Una millora només ajuda si actua sobre el que limita.
-- *Si falla:* Quin límit marca els 5 cicles? Canvia amb una suma més ràpida?
-
-**Pista:** Per a cada recurs: les seves instruccions ÷ quantes en pot començar per cicle. La cadena també compta.
-
-**Mostra-m'ho:** Límits per iteració: cadena 3; càrregues 5 ÷ 1 = 5; sumes 2 ÷ 1 = 2; dispatch 11 ÷ 4 = 2,75.
-
----
-
-## Targeta 21 — El que ja saps fer
+## Targeta 20 — El que ja saps fer
 
 *id: `summary` · step*
 
@@ -1638,7 +1544,5 @@ Un bucle a L3-CPU, per iteració: cadena de dependències de sum de 3 cicles, 5 
 
 **Triar què val la pena millorar, i predir quant s'hi guanya.**
 
-Abans del mètode vas dir que el programa que trigaria més seria: «**`{{choice.predict-real}}`**».
-
-El mètode dona un **mínim**. **A la Lliçó 4**: quan un bucle triga més, i quin processador compraries.
+El mètode dona un **mínim**. **A la Lliçó 4** simularàs per comprovar si un bucle l'assoleix, veuràs quan triga més, i quin processador compraries.
 

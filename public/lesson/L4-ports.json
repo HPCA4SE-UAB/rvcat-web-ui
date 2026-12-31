@@ -1453,9 +1453,9 @@
                 "#cycles-per-alg-op-item"
               ],
               "text": {
-                "en": "<p><b><span class=\"prog\">PREFIX</span>: {{cyclesPerAlgOp}}</b> cycles per operation, not the 2.33 cycles per operation of the minimum.</p><p>Something prevents reaching the minimum. Let us look at the timeline.</p>",
-                "es": "<p><b><span class=\"prog\">PREFIX</span>: {{cyclesPerAlgOp}}</b> ciclos por operación, no los 2,33 ciclos por operación del mínimo.</p><p>Algo impide alcanzar el mínimo. Veamos el timeline.</p>",
-                "ca": "<p><b><span class=\"prog\">PREFIX</span>: {{cyclesPerAlgOp}}</b> cicles per operació, no els 2,33 cicles per operació del mínim.</p><p>Alguna cosa impedeix arribar al mínim. Mirem el timeline.</p>"
+                "en": "<p><b><span class=\"prog\">PREFIX</span>: {{cyclesPerAlgOp}}</b> cycles per operation, not the 2.33 of the minimum.</p><p>Something prevents reaching the minimum. Let us look at the timeline.</p>",
+                "es": "<p><b><span class=\"prog\">PREFIX</span>: {{cyclesPerAlgOp}}</b> ciclos por operación, no los 2,33 del mínimo.</p><p>Algo impide alcanzar el mínimo. Veamos el timeline.</p>",
+                "ca": "<p><b><span class=\"prog\">PREFIX</span>: {{cyclesPerAlgOp}}</b> cicles per operació, no els 2,33 del mínim.</p><p>Alguna cosa impedeix arribar al mínim. Mirem el timeline.</p>"
               },
               "actions": []
             },
@@ -1502,9 +1502,9 @@
           ]
         },
         "questionText": {
-          "en": "<p>The addition <b>[1,5] s = s + x</b>, of the chain of dependences of s, has a cell with an asterisk (<b>*</b>) in cycle 8.</p><p><b>What has happened?</b></p>",
-          "es": "<p>La suma <b>[1,5] s = s + x</b>, de la cadena de dependencias de s, tiene una celda con un asterisco (<b>*</b>) en el ciclo 8.</p><p><b>¿Qué ha pasado?</b></p>",
-          "ca": "<p>La suma <b>[1,5] s = s + x</b>, de la cadena de dependències de s, té una cel·la amb un asterisc (<b>*</b>) al cicle 8.</p><p><b>Què ha passat?</b></p>"
+          "en": "<p>The addition <b>[1,5]</b> has a cell with an asterisk (<b>*</b>) in cycle 8.</p><p><b>What has happened?</b></p>",
+          "es": "<p>La suma <b>[1,5]</b> tiene una celda con un asterisco (<b>*</b>) en el ciclo 8.</p><p><b>¿Qué ha pasado?</b></p>",
+          "ca": "<p>La suma <b>[1,5]</b> té una cel·la amb un asterisc (<b>*</b>) al cicle 8.</p><p><b>Què ha passat?</b></p>"
         },
         "answers": [
           {
@@ -1848,14 +1848,9 @@
               "ca": "<p><b>1. Grups de ports.</b> Quan limita un grup de ports, i com es calcula la seva cota?</p>"
             },
             {
-              "en": "<p><b>2. Port conflicts.</b> Why does <span class=\"prog\">PREFIX</span> take 3 cycles per operation, and not the 2.33 of the minimum?</p>",
-              "es": "<p><b>2. Conflictos de puerto.</b> ¿Por qué <span class=\"prog\">PREFIX</span> tarda 3 ciclos por operación, y no los 2,33 del mínimo?</p>",
-              "ca": "<p><b>2. Conflictes de port.</b> Per què <span class=\"prog\">PREFIX</span> triga 3 cicles per operació, i no els 2,33 del mínim?</p>"
-            },
-            {
-              "en": "<p><b>3. More than the minimum.</b> If the simulator gives more than the minimum, where do you look for the cause, and how was it removed in <span class=\"prog\">PREFIX</span>?</p>",
-              "es": "<p><b>3. Más que el mínimo.</b> Si el simulador da más que el mínimo, ¿dónde buscas la causa, y cómo se quitó en <span class=\"prog\">PREFIX</span>?</p>",
-              "ca": "<p><b>3. Més que el mínim.</b> Si el simulador dona més que el mínim, on busques la causa, i com es va treure a <span class=\"prog\">PREFIX</span>?</p>"
+              "en": "<p><b>2. More than the minimum.</b> Why does <span class=\"prog\">PREFIX</span> take 3 cycles and not 2.33, and which change of the processor fixes it?</p>",
+              "es": "<p><b>2. Más que el mínimo.</b> ¿Por qué <span class=\"prog\">PREFIX</span> tarda 3 ciclos y no 2,33, y qué cambio del procesador lo arregla?</p>",
+              "ca": "<p><b>2. Més que el mínim.</b> Per què <span class=\"prog\">PREFIX</span> triga 3 cicles i no 2,33, i quin canvi del processador ho arregla?</p>"
             }
           ],
           "ideas": [
@@ -1865,14 +1860,9 @@
               "ca": "<b>Un grup de ports limita quan diversos tipus d'instruccions comparteixen els seus ports.</b> La seva cota: les instruccions que només poden fer servir aquests ports ÷ el nombre de ports. A <span class=\"prog\">PREFIX</span>, 7 instruccions a P0, P2 i P3: 2,33 cicles per iteració, més que qualsevol port per separat (2) i que dispatch (2,25)."
             },
             {
-              "en": "<b>A port conflict can make the longest chain of dependences longer.</b> The multiplication, older, takes P3 in the cycle in which the next addition of the chain of s is already ready. The addition waits 1 cycle in every iteration: 3 cycles, not 2. The critical path goes through that wait.",
-              "es": "<b>Un conflicto de puerto puede alargar la cadena de dependencias más larga.</b> La multiplicación, más antigua, ocupa P3 en el ciclo en que la suma siguiente de la cadena de s ya está lista. La suma espera 1 ciclo en cada iteración: 3 ciclos, no 2. El camino crítico pasa por esa espera.",
-              "ca": "<b>Un conflicte de port pot allargar la cadena de dependències més llarga.</b> La multiplicació, més antiga, ocupa P3 al cicle en què la suma següent de la cadena de s ja és a punt. La suma espera 1 cicle a cada iteració: 3 cicles, no 2. El camí crític passa per aquesta espera."
-            },
-            {
-              "en": "<b>The bounds give a minimum, and they do not see in which order the instructions get ready.</b> In the timeline, look for the cells with an asterisk (*) in the longest chain of dependences, and who takes the port. With a second port for floats (<span class=\"cpu\">L3-FLOAT</span>), the conflict disappears, and <span class=\"prog\">PREFIX</span> goes down to 2.26, limited by dispatch.",
-              "es": "<b>Las cotas dan un mínimo, y no ven en qué orden quedan listas las instrucciones.</b> En el timeline, busca las celdas con un asterisco (*) en la cadena de dependencias más larga, y quién ocupa el puerto. Con un segundo puerto de floats (<span class=\"cpu\">L3-FLOAT</span>), el conflicto desaparece, y <span class=\"prog\">PREFIX</span> baja a 2,26, limitado por dispatch.",
-              "ca": "<b>Les cotes donen un mínim, i no veuen en quin ordre queden a punt les instruccions.</b> Al timeline, busca les cel·les amb un asterisc (*) a la cadena de dependències més llarga, i qui ocupa el port. Amb un segon port de floats (<span class=\"cpu\">L3-FLOAT</span>), el conflicte desapareix, i <span class=\"prog\">PREFIX</span> baixa a 2,26, limitat per dispatch."
+              "en": "<b>A port conflict can make the longest chain of dependences longer, and the bounds do not see it.</b> The multiplication, older, takes P3 in the cycle in which the next addition of the chain of s is ready: the addition waits 1 cycle in every iteration, 3 cycles and not 2. In the timeline, look for the asterisks (*) in the chain, and who takes the port. With a second port for floats (<span class=\"cpu\">L3-FLOAT</span>), the conflict disappears, and <span class=\"prog\">PREFIX</span> goes down to 2.26, limited by dispatch.",
+              "es": "<b>Un conflicto de puerto puede alargar la cadena de dependencias más larga, y las cotas no lo ven.</b> La multiplicación, más antigua, ocupa P3 en el ciclo en que la suma siguiente de la cadena de s está lista: la suma espera 1 ciclo en cada iteración, 3 ciclos y no 2. En el timeline, busca los asteriscos (*) en la cadena, y quién ocupa el puerto. Con un segundo puerto de floats (<span class=\"cpu\">L3-FLOAT</span>), el conflicto desaparece, y <span class=\"prog\">PREFIX</span> baja a 2,26, limitado por dispatch.",
+              "ca": "<b>Un conflicte de port pot allargar la cadena de dependències més llarga, i les cotes no ho veuen.</b> La multiplicació, més antiga, ocupa P3 al cicle en què la suma següent de la cadena de s és a punt: la suma espera 1 cicle a cada iteració, 3 cicles i no 2. Al timeline, busca els asteriscs (*) a la cadena, i qui ocupa el port. Amb un segon port de floats (<span class=\"cpu\">L3-FLOAT</span>), el conflicte desapareix, i <span class=\"prog\">PREFIX</span> baixa a 2,26, limitat per dispatch."
             }
           ]
         },
@@ -1909,9 +1899,9 @@
           "ca": "Prediu: un processador millor per a <span class=\"prog\">V3</span>"
         },
         "description": {
-          "en": "<p><span class=\"prog\">V3</span> (cycles per iteration):</p><p style=\"padding-left:1.2em\">longest chain of dependences: 2 cycles;<br>memory loads: 4 cycles;<br>FLOAT additions: 4 cycles;<br>dispatch: 2.75 cycles.</p><p><b>What is the least you have to buy to make it faster?</b></p>",
-          "es": "<p><span class=\"prog\">V3</span> (ciclos por iteración):</p><p style=\"padding-left:1.2em\">cadena de dependencias más larga: 2 ciclos;<br>cargas de memoria: 4 ciclos;<br>sumas FLOAT: 4 ciclos;<br>dispatch: 2,75 ciclos.</p><p><b>¿Qué es lo mínimo que hay que comprar para acelerarlo?</b></p>",
-          "ca": "<p><span class=\"prog\">V3</span> (cicles per iteració):</p><p style=\"padding-left:1.2em\">cadena de dependències més llarga: 2 cicles;<br>càrregues de memòria: 4 cicles;<br>sumes FLOAT: 4 cicles;<br>dispatch: 2,75 cicles.</p><p><b>Què és el mínim que cal comprar per accelerar-lo?</b></p>"
+          "en": "<p><span class=\"prog\">V3</span> (cycles per iteration):</p><p style=\"padding-left:1.2em\">longest chain of dependences: 2 cycles;<br>loads: 4 cycles;<br>FLOAT additions: 4 cycles;<br>dispatch: 2.75 cycles.</p><p><b>What is the least you have to buy to make it faster?</b></p>",
+          "es": "<p><span class=\"prog\">V3</span> (ciclos por iteración):</p><p style=\"padding-left:1.2em\">cadena de dependencias más larga: 2 ciclos;<br>cargas (loads): 4 ciclos;<br>sumas FLOAT: 4 ciclos;<br>dispatch: 2,75 ciclos.</p><p><b>¿Qué es lo mínimo que hay que comprar para acelerarlo?</b></p>",
+          "ca": "<p><span class=\"prog\">V3</span> (cicles per iteració):</p><p style=\"padding-left:1.2em\">cadena de dependències més llarga: 2 cicles;<br>càrregues (loads): 4 cicles;<br>sumes FLOAT: 4 cicles;<br>dispatch: 2,75 cicles.</p><p><b>Què és el mínim que cal comprar per accelerar-lo?</b></p>"
         },
         "anchor": "#right-panel",
         "position": "inside-top-left",
@@ -2142,9 +2132,9 @@
           "ca": "<span class=\"prog\">SCALE</span>, simulat"
         },
         "description": {
-          "en": "<p>Your prediction: {{answerCheck.scale-predict.0}}. The simulator: <b>{{cyclesPerAlgOp}}</b> cycles per operation.</p><p style=\"padding-left:1.2em\">longest chain of dependences: that of i, 1 cycle;<br>port P1: the load <b>and the store</b>, 2 cycles: <b>it decides</b>;<br>port P3: the multiplication, 1 cycle;<br>dispatch: 6 ÷ 4 = 1.5 cycles.</p><p>If you said 1, you counted only the chain. If you said 1.5, you forgot that the store also uses P1: then dispatch rules.</p>",
-          "es": "<p>Tu predicción: {{answerCheck.scale-predict.0}}. El simulador: <b>{{cyclesPerAlgOp}}</b> ciclos por operación.</p><p style=\"padding-left:1.2em\">cadena de dependencias más larga: la de i, 1 ciclo;<br>puerto P1: la carga (load) <b>y el almacenamiento</b>, 2 ciclos: <b>es el que decide</b>;<br>puerto P3: la multiplicación, 1 ciclo;<br>dispatch: 6 ÷ 4 = 1,5 ciclos.</p><p>Si dijiste 1, contaste solo la cadena. Si dijiste 1,5, olvidaste que el almacenamiento también usa P1: entonces manda el dispatch.</p>",
-          "ca": "<p>La teva predicció: {{answerCheck.scale-predict.0}}. El simulador: <b>{{cyclesPerAlgOp}}</b> cicles per operació.</p><p style=\"padding-left:1.2em\">cadena de dependències més llarga: la de i, 1 cicle;<br>port P1: la càrrega (load) <b>i l'emmagatzematge</b>, 2 cicles: <b>és el que decideix</b>;<br>port P3: la multiplicació, 1 cicle;<br>dispatch: 6 ÷ 4 = 1,5 cicles.</p><p>Si vas dir 1, només vas comptar la cadena. Si vas dir 1,5, vas oblidar que l'emmagatzematge també fa servir P1: aleshores mana el dispatch.</p>"
+          "en": "<p>Your prediction: {{answerCheck.scale-predict.0}}. The simulator: <b>{{cyclesPerAlgOp}}</b> cycles per operation.</p><p style=\"padding-left:1.2em\">longest chain of dependences: that of i, 1 cycle;<br>port P1: the load <b>and the store</b>, 2 cycles: <b>it decides</b>;<br>port P3: the multiplication, 1 cycle;<br>dispatch: 6 ÷ 4 = 1.5 cycles.</p><p>If you said 1, you counted only the chain. If you said 1.5, you forgot that the store also uses P1: without it, dispatch would rule.</p>",
+          "es": "<p>Tu predicción: {{answerCheck.scale-predict.0}}. El simulador: <b>{{cyclesPerAlgOp}}</b> ciclos por operación.</p><p style=\"padding-left:1.2em\">cadena de dependencias más larga: la de i, 1 ciclo;<br>puerto P1: la carga (load) <b>y el almacenamiento</b>, 2 ciclos: <b>es el que decide</b>;<br>puerto P3: la multiplicación, 1 ciclo;<br>dispatch: 6 ÷ 4 = 1,5 ciclos.</p><p>Si dijiste 1, contaste solo la cadena. Si dijiste 1,5, olvidaste que el almacenamiento también usa P1: sin él, mandaría el dispatch.</p>",
+          "ca": "<p>La teva predicció: {{answerCheck.scale-predict.0}}. El simulador: <b>{{cyclesPerAlgOp}}</b> cicles per operació.</p><p style=\"padding-left:1.2em\">cadena de dependències més llarga: la de i, 1 cicle;<br>port P1: la càrrega (load) <b>i l'emmagatzematge</b>, 2 cicles: <b>és el que decideix</b>;<br>port P3: la multiplicació, 1 cicle;<br>dispatch: 6 ÷ 4 = 1,5 cicles.</p><p>Si vas dir 1, només vas comptar la cadena. Si vas dir 1,5, vas oblidar que l'emmagatzematge també fa servir P1: sense ell, manaria el dispatch.</p>"
         },
         "anchor": "#right-panel",
         "position": "inside-top-left",
@@ -2266,9 +2256,9 @@
           "ca": "Prediu: quant hi guanyaràs?"
         },
         "questionText": {
-          "en": "<p>The processor on the left, <span class=\"cpu\">L3-MEM</span>, has now <b>two ports</b> for loads and stores. <b>How many cycles per operation will <span class=\"prog\">SCALE</span> take?</b></p>",
-          "es": "<p>El procesador de la izquierda, <span class=\"cpu\">L3-MEM</span>, tiene ahora <b>dos puertos</b> para cargas (loads) y almacenamientos. <b>¿Cuántos ciclos por operación tardará <span class=\"prog\">SCALE</span>?</b></p>",
-          "ca": "<p>El processador de l'esquerra, <span class=\"cpu\">L3-MEM</span>, té ara <b>dos ports</b> per a càrregues (loads) i emmagatzematges. <b>Quants cicles per operació trigarà <span class=\"prog\">SCALE</span>?</b></p>"
+          "en": "<p><span class=\"cpu\">L3-MEM</span>, on the left, is <span class=\"cpu\">L3-CPU</span> with <b>two ports</b> for loads and stores. <b>How many cycles per operation will <span class=\"prog\">SCALE</span> take?</b></p>",
+          "es": "<p><span class=\"cpu\">L3-MEM</span>, a la izquierda, es <span class=\"cpu\">L3-CPU</span> con <b>dos puertos</b> para cargas (loads) y almacenamientos. <b>¿Cuántos ciclos por operación tardará <span class=\"prog\">SCALE</span>?</b></p>",
+          "ca": "<p><span class=\"cpu\">L3-MEM</span>, a l'esquerra, és <span class=\"cpu\">L3-CPU</span> amb <b>dos ports</b> per a càrregues (loads) i emmagatzematges. <b>Quants cicles per operació trigarà <span class=\"prog\">SCALE</span>?</b></p>"
         },
         "answerMode": "numbers",
         "answers": [],
@@ -2349,9 +2339,9 @@
           "ca": "El que ja saps fer"
         },
         "description": {
-          "en": "<p class=\"card-point\"><b>Count the shared ports, and tell why a loop takes longer than its minimum</b> (<span class=\"prog\">PREFIX</span>: a port conflict on its chain).</p><p class=\"card-point\"><b>Choose what is worth improving, and predict how much you gain.</b></p><p>For <span class=\"prog\">SCALE</span>, you said {{answerCheck.scale-predict.0}} and {{answerCheck.scale-new.0}}; the simulator, 2.01 and 1.51.</p><p>The method gives a <b>minimum</b>. If a loop takes longer, something prevents reaching it: port conflicts that make the chain of dependences longer, data that are not in the cache, mispredicted branches, a full ROB. That is the subject of the next lessons.</p>",
-          "es": "<p class=\"card-point\"><b>Contar los puertos compartidos, y explicar por qué un bucle tarda más que su mínimo</b> (<span class=\"prog\">PREFIX</span>: un conflicto de puerto en su cadena).</p><p class=\"card-point\"><b>Elegir qué vale la pena mejorar, y predecir cuánto se gana.</b></p><p>Para <span class=\"prog\">SCALE</span>, dijiste {{answerCheck.scale-predict.0}} y {{answerCheck.scale-new.0}}; el simulador, 2,01 y 1,51.</p><p>El método da un <b>mínimo</b>. Si un bucle tarda más, algo impide alcanzarlo: conflictos de puerto que alargan la cadena de dependencias, datos que no están en la cache, saltos mal predichos, un ROB lleno. Es el tema de las lecciones siguientes.</p>",
-          "ca": "<p class=\"card-point\"><b>Comptar els ports compartits, i explicar per què un bucle triga més que el seu mínim</b> (<span class=\"prog\">PREFIX</span>: un conflicte de port a la seva cadena).</p><p class=\"card-point\"><b>Triar què val la pena millorar, i predir quant s'hi guanya.</b></p><p>Per a <span class=\"prog\">SCALE</span>, vas dir {{answerCheck.scale-predict.0}} i {{answerCheck.scale-new.0}}; el simulador, 2,01 i 1,51.</p><p>El mètode dona un <b>mínim</b>. Si un bucle triga més, alguna cosa impedeix arribar-hi: conflictes de port que allarguen la cadena de dependències, dades que no són a la cache, salts mal predits, un ROB ple. És el tema de les lliçons següents.</p>"
+          "en": "<p class=\"card-point\"><b>Count the shared ports, and tell why a loop takes longer than its minimum</b> (<span class=\"prog\">PREFIX</span>: a port conflict on its chain).</p><p class=\"card-point\"><b>Choose what is worth improving, and predict how much you gain.</b></p><p>The method gives a <b>minimum</b>. If a loop takes longer, something prevents reaching it: port conflicts, data that are not in the cache, mispredicted branches. <b>In Lesson 5</b>: instructions that do several operations at once.</p>",
+          "es": "<p class=\"card-point\"><b>Contar los puertos compartidos, y explicar por qué un bucle tarda más que su mínimo</b> (<span class=\"prog\">PREFIX</span>: un conflicto de puerto en su cadena).</p><p class=\"card-point\"><b>Elegir qué vale la pena mejorar, y predecir cuánto se gana.</b></p><p>El método da un <b>mínimo</b>. Si un bucle tarda más, algo impide alcanzarlo: conflictos de puerto, datos que no están en la cache, saltos mal predichos. <b>En la Lección 5</b>: instrucciones que hacen varias operaciones a la vez.</p>",
+          "ca": "<p class=\"card-point\"><b>Comptar els ports compartits, i explicar per què un bucle triga més que el seu mínim</b> (<span class=\"prog\">PREFIX</span>: un conflicte de port a la seva cadena).</p><p class=\"card-point\"><b>Triar què val la pena millorar, i predir quant s'hi guanya.</b></p><p>El mètode dona un <b>mínim</b>. Si un bucle triga més, alguna cosa impedeix arribar-hi: conflictes de port, dades que no són a la cache, salts mal predits. <b>A la Lliçó 5</b>: instruccions que fan diverses operacions alhora.</p>"
         },
         "style": "takeaway",
         "position": "center",
@@ -2363,31 +2353,7 @@
           "selectProgram:Base",
           "switchTo:simulationComponent"
         ],
-        "next": [],
-        "selfCheck": {
-          "prompt": {
-            "en": "<p>Before you read the conclusions of the lesson, <b>write your own</b>: the <b>3 most important ideas</b> that you think you have learned in the whole lesson, one sentence for each one.</p>",
-            "es": "<p>Antes de leer las conclusiones de la lección, <b>escribe las tuyas</b>: las <b>3 ideas más importantes</b> que crees haber aprendido en toda la lección, una frase para cada una.</p>",
-            "ca": "<p>Abans de llegir les conclusions de la lliçó, <b>escriu les teves</b>: les <b>3 idees més importants</b> que creus haver après en tota la lliçó, una frase per a cadascuna.</p>"
-          },
-          "ideas": [
-            {
-              "en": "<b>A group of ports limits when several types of instructions share its ports.</b> Its bound: the instructions that can only use those ports ÷ the number of ports. In <span class=\"prog\">PREFIX</span>, 7 instructions in P0, P2 and P3: 2.33 cycles per iteration, more than any port alone (2) and than dispatch (2.25).",
-              "es": "<b>Un grupo de puertos limita cuando varios tipos de instrucciones comparten sus puertos.</b> Su cota: las instrucciones que solo pueden usar esos puertos ÷ el número de puertos. En <span class=\"prog\">PREFIX</span>, 7 instrucciones en P0, P2 y P3: 2,33 ciclos por iteración, más que cualquier puerto por separado (2) y que dispatch (2,25).",
-              "ca": "<b>Un grup de ports limita quan diversos tipus d'instruccions comparteixen els seus ports.</b> La seva cota: les instruccions que només poden fer servir aquests ports ÷ el nombre de ports. A <span class=\"prog\">PREFIX</span>, 7 instruccions a P0, P2 i P3: 2,33 cicles per iteració, més que qualsevol port per separat (2) i que dispatch (2,25)."
-            },
-            {
-              "en": "<b>A port conflict can make the longest chain of dependences longer.</b> The multiplication, older, takes P3 in the cycle in which the next addition of the chain of s is already ready. The addition waits 1 cycle in every iteration: 3 cycles, not 2. The critical path goes through that wait.",
-              "es": "<b>Un conflicto de puerto puede alargar la cadena de dependencias más larga.</b> La multiplicación, más antigua, ocupa P3 en el ciclo en que la suma siguiente de la cadena de s ya está lista. La suma espera 1 ciclo en cada iteración: 3 ciclos, no 2. El camino crítico pasa por esa espera.",
-              "ca": "<b>Un conflicte de port pot allargar la cadena de dependències més llarga.</b> La multiplicació, més antiga, ocupa P3 al cicle en què la suma següent de la cadena de s ja és a punt. La suma espera 1 cicle a cada iteració: 3 cicles, no 2. El camí crític passa per aquesta espera."
-            },
-            {
-              "en": "<b>It is only worth improving what limits, and only until another limit takes over</b>: <span class=\"prog\">V3</span> needs both ports at once, and then the dispatch rules; <span class=\"prog\">SCALE</span>, with another memory port, goes from 2 to 1.5, not to 1.",
-              "es": "<b>Solo vale la pena mejorar lo que limita, y solo hasta que otro límite pasa a mandar</b>: <span class=\"prog\">V3</span> necesita los dos puertos a la vez, y después manda el dispatch; <span class=\"prog\">SCALE</span>, con otro puerto de memoria, pasa de 2 a 1,5, no a 1.",
-              "ca": "<b>Només val la pena millorar el que limita, i només fins que un altre límit passa a manar</b>: <span class=\"prog\">V3</span> necessita els dos ports alhora, i després mana el dispatch; <span class=\"prog\">SCALE</span>, amb un altre port de memòria, passa de 2 a 1,5, no a 1."
-            }
-          ]
-        }
+        "next": []
       }
     ]
   }

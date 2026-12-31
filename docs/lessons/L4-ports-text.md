@@ -107,7 +107,7 @@ We simulate PREFIX on L3-CPU.
 
 **C5.2** (Box 2/3)
 
-**PREFIX: `{{cyclesPerAlgOp}}`** cycles per operation, not the 2.33 cycles per operation of the minimum.
+**PREFIX: `{{cyclesPerAlgOp}}`** cycles per operation, not the 2.33 of the minimum.
 
 Something prevents reaching the minimum. Let us look at the timeline.
 
@@ -115,7 +115,7 @@ Something prevents reaching the minimum. Let us look at the timeline.
 
 Look at two rows: [0,6] y = k * s, which reads s, and [1,5] s = s + x, the next addition of the chain of dependences of s.
 
-The addition **[1,5] s = s + x**, of the chain of dependences of s, has a cell with an asterisk (*) in cycle 8.
+The addition **[1,5]** has a cell with an asterisk (*) in cycle 8.
 
 **What has happened?**
 
@@ -205,17 +205,13 @@ Before you read the conclusions of this part, **answer briefly**, in your own wo
 
 **1. Groups of ports.** When does a group of ports limit, and how is its bound computed?
 
-**2. Port conflicts.** Why does PREFIX take 3 cycles per operation, and not the 2.33 of the minimum?
-
-**3. More than the minimum.** If the simulator gives more than the minimum, where do you look for the cause, and how was it removed in PREFIX?
+**2. More than the minimum.** Why does PREFIX take 3 cycles and not 2.33, and which change of the processor fixes it?
 
 **Conclusions:**
 
 1. **A group of ports limits when several types of instructions share its ports.** Its bound: the instructions that can only use those ports ÷ the number of ports. In PREFIX, 7 instructions in P0, P2 and P3: 2.33 cycles per iteration, more than any port alone (2) and than dispatch (2.25).
 
-2. **A port conflict can make the longest chain of dependences longer.** The multiplication, older, takes P3 in the cycle in which the next addition of the chain of s is already ready. The addition waits 1 cycle in every iteration: 3 cycles, not 2. The critical path goes through that wait.
-
-3. **The bounds give a minimum, and they do not see in which order the instructions get ready.** In the timeline, look for the cells with an asterisk (*) in the longest chain of dependences, and who takes the port. With a second port for floats (L3-FLOAT), the conflict disappears, and PREFIX goes down to 2.26, limited by dispatch.
+2. **A port conflict can make the longest chain of dependences longer, and the bounds do not see it.** The multiplication, older, takes P3 in the cycle in which the next addition of the chain of s is ready: the addition waits 1 cycle in every iteration, 3 cycles and not 2. In the timeline, look for the asterisks (*) in the chain, and who takes the port. With a second port for floats (L3-FLOAT), the conflict disappears, and PREFIX goes down to 2.26, limited by dispatch.
 
 ---
 
@@ -226,7 +222,7 @@ Before you read the conclusions of this part, **answer briefly**, in your own wo
 V3 (cycles per iteration):
 
 longest chain of dependences: 2 cycles;  
-memory loads: 4 cycles;  
+loads: 4 cycles;  
 FLOAT additions: 4 cycles;  
 dispatch: 2.75 cycles.
 
@@ -302,7 +298,7 @@ port P1: the load **and the store**, 2 cycles: **it decides**;
 port P3: the multiplication, 1 cycle;  
 dispatch: 6 ÷ 4 = 1.5 cycles.
 
-If you said 1, you counted only the chain. If you said 1.5, you forgot that the store also uses P1: then dispatch rules.
+If you said 1, you counted only the chain. If you said 1.5, you forgot that the store also uses P1: without it, dispatch would rule.
 
 ---
 
@@ -331,7 +327,7 @@ You can buy **only one thing** to make SCALE faster. **Which one?**
 
 *id: `scale-new` · question · numbers*
 
-The processor on the left, L3-MEM, has now **two ports** for loads and stores. **How many cycles per operation will SCALE take?**
+L3-MEM, on the left, is L3-CPU with **two ports** for loads and stores. **How many cycles per operation will SCALE take?**
 
 *Prediction only (checked in the next card)*
 
@@ -363,19 +359,7 @@ You have analysed a loop and a processor that you had not seen: its time, what l
 
 **Choose what is worth improving, and predict how much you gain.**
 
-For SCALE, you said `{{answerCheck.scale-predict.0}}` and `{{answerCheck.scale-new.0}}`; the simulator, 2.01 and 1.51.
-
-The method gives a **minimum**. If a loop takes longer, something prevents reaching it: port conflicts that make the chain of dependences longer, data that are not in the cache, mispredicted branches, a full ROB. That is the subject of the next lessons.
-
-Before you read the conclusions of the lesson, **write your own**: the **3 most important ideas** that you think you have learned in the whole lesson, one sentence for each one.
-
-**Conclusions:**
-
-1. **A group of ports limits when several types of instructions share its ports.** Its bound: the instructions that can only use those ports ÷ the number of ports. In PREFIX, 7 instructions in P0, P2 and P3: 2.33 cycles per iteration, more than any port alone (2) and than dispatch (2.25).
-
-2. **A port conflict can make the longest chain of dependences longer.** The multiplication, older, takes P3 in the cycle in which the next addition of the chain of s is already ready. The addition waits 1 cycle in every iteration: 3 cycles, not 2. The critical path goes through that wait.
-
-3. **It is only worth improving what limits, and only until another limit takes over**: V3 needs both ports at once, and then the dispatch rules; SCALE, with another memory port, goes from 2 to 1.5, not to 1.
+The method gives a **minimum**. If a loop takes longer, something prevents reaching it: port conflicts, data that are not in the cache, mispredicted branches. **In Lesson 5**: instructions that do several operations at once.
 
 # Castellano: Lección 4. Puertos compartidos, y qué procesador comprarías
 
@@ -486,7 +470,7 @@ Simulamos PREFIX en L3-CPU.
 
 **C5.2** (Recuadro 2/3)
 
-**PREFIX: `{{cyclesPerAlgOp}}`** ciclos por operación, no los 2,33 ciclos por operación del mínimo.
+**PREFIX: `{{cyclesPerAlgOp}}`** ciclos por operación, no los 2,33 del mínimo.
 
 Algo impide alcanzar el mínimo. Veamos el timeline.
 
@@ -494,7 +478,7 @@ Algo impide alcanzar el mínimo. Veamos el timeline.
 
 Fíjate en dos filas: [0,6] y = k * s, que lee s, y [1,5] s = s + x, la suma siguiente de la cadena de dependencias de s.
 
-La suma **[1,5] s = s + x**, de la cadena de dependencias de s, tiene una celda con un asterisco (*) en el ciclo 8.
+La suma **[1,5]** tiene una celda con un asterisco (*) en el ciclo 8.
 
 **¿Qué ha pasado?**
 
@@ -584,17 +568,13 @@ Antes de leer las conclusiones de esta parte, **responde brevemente**, con tus p
 
 **1. Grupos de puertos.** ¿Cuándo limita un grupo de puertos, y cómo se calcula su cota?
 
-**2. Conflictos de puerto.** ¿Por qué PREFIX tarda 3 ciclos por operación, y no los 2,33 del mínimo?
-
-**3. Más que el mínimo.** Si el simulador da más que el mínimo, ¿dónde buscas la causa, y cómo se quitó en PREFIX?
+**2. Más que el mínimo.** ¿Por qué PREFIX tarda 3 ciclos y no 2,33, y qué cambio del procesador lo arregla?
 
 **Conclusiones:**
 
 1. **Un grupo de puertos limita cuando varios tipos de instrucciones comparten sus puertos.** Su cota: las instrucciones que solo pueden usar esos puertos ÷ el número de puertos. En PREFIX, 7 instrucciones en P0, P2 y P3: 2,33 ciclos por iteración, más que cualquier puerto por separado (2) y que dispatch (2,25).
 
-2. **Un conflicto de puerto puede alargar la cadena de dependencias más larga.** La multiplicación, más antigua, ocupa P3 en el ciclo en que la suma siguiente de la cadena de s ya está lista. La suma espera 1 ciclo en cada iteración: 3 ciclos, no 2. El camino crítico pasa por esa espera.
-
-3. **Las cotas dan un mínimo, y no ven en qué orden quedan listas las instrucciones.** En el timeline, busca las celdas con un asterisco (*) en la cadena de dependencias más larga, y quién ocupa el puerto. Con un segundo puerto de floats (L3-FLOAT), el conflicto desaparece, y PREFIX baja a 2,26, limitado por dispatch.
+2. **Un conflicto de puerto puede alargar la cadena de dependencias más larga, y las cotas no lo ven.** La multiplicación, más antigua, ocupa P3 en el ciclo en que la suma siguiente de la cadena de s está lista: la suma espera 1 ciclo en cada iteración, 3 ciclos y no 2. En el timeline, busca los asteriscos (*) en la cadena, y quién ocupa el puerto. Con un segundo puerto de floats (L3-FLOAT), el conflicto desaparece, y PREFIX baja a 2,26, limitado por dispatch.
 
 ---
 
@@ -605,7 +585,7 @@ Antes de leer las conclusiones de esta parte, **responde brevemente**, con tus p
 V3 (ciclos por iteración):
 
 cadena de dependencias más larga: 2 ciclos;  
-cargas de memoria: 4 ciclos;  
+cargas (loads): 4 ciclos;  
 sumas FLOAT: 4 ciclos;  
 dispatch: 2,75 ciclos.
 
@@ -681,7 +661,7 @@ puerto P1: la carga (load) **y el almacenamiento**, 2 ciclos: **es el que decide
 puerto P3: la multiplicación, 1 ciclo;  
 dispatch: 6 ÷ 4 = 1,5 ciclos.
 
-Si dijiste 1, contaste solo la cadena. Si dijiste 1,5, olvidaste que el almacenamiento también usa P1: entonces manda el dispatch.
+Si dijiste 1, contaste solo la cadena. Si dijiste 1,5, olvidaste que el almacenamiento también usa P1: sin él, mandaría el dispatch.
 
 ---
 
@@ -710,7 +690,7 @@ Puedes comprar **una sola cosa** para que SCALE sea más rápido. **¿Cuál?**
 
 *id: `scale-new` · question · numbers*
 
-El procesador de la izquierda, L3-MEM, tiene ahora **dos puertos** para cargas (loads) y almacenamientos. **¿Cuántos ciclos por operación tardará SCALE?**
+L3-MEM, a la izquierda, es L3-CPU con **dos puertos** para cargas (loads) y almacenamientos. **¿Cuántos ciclos por operación tardará SCALE?**
 
 *Solo predicción (se comprueba en la tarjeta siguiente)*
 
@@ -742,19 +722,7 @@ Has analizado un bucle y un procesador que no habías visto: cuánto tarda, qué
 
 **Elegir qué vale la pena mejorar, y predecir cuánto se gana.**
 
-Para SCALE, dijiste `{{answerCheck.scale-predict.0}}` y `{{answerCheck.scale-new.0}}`; el simulador, 2,01 y 1,51.
-
-El método da un **mínimo**. Si un bucle tarda más, algo impide alcanzarlo: conflictos de puerto que alargan la cadena de dependencias, datos que no están en la cache, saltos mal predichos, un ROB lleno. Es el tema de las lecciones siguientes.
-
-Antes de leer las conclusiones de la lección, **escribe las tuyas**: las **3 ideas más importantes** que crees haber aprendido en toda la lección, una frase para cada una.
-
-**Conclusiones:**
-
-1. **Un grupo de puertos limita cuando varios tipos de instrucciones comparten sus puertos.** Su cota: las instrucciones que solo pueden usar esos puertos ÷ el número de puertos. En PREFIX, 7 instrucciones en P0, P2 y P3: 2,33 ciclos por iteración, más que cualquier puerto por separado (2) y que dispatch (2,25).
-
-2. **Un conflicto de puerto puede alargar la cadena de dependencias más larga.** La multiplicación, más antigua, ocupa P3 en el ciclo en que la suma siguiente de la cadena de s ya está lista. La suma espera 1 ciclo en cada iteración: 3 ciclos, no 2. El camino crítico pasa por esa espera.
-
-3. **Solo vale la pena mejorar lo que limita, y solo hasta que otro límite pasa a mandar**: V3 necesita los dos puertos a la vez, y después manda el dispatch; SCALE, con otro puerto de memoria, pasa de 2 a 1,5, no a 1.
+El método da un **mínimo**. Si un bucle tarda más, algo impide alcanzarlo: conflictos de puerto, datos que no están en la cache, saltos mal predichos. **En la Lección 5**: instrucciones que hacen varias operaciones a la vez.
 
 # Català: Lliçó 4. Ports compartits, i quin processador compraries
 
@@ -865,7 +833,7 @@ Simulem PREFIX a L3-CPU.
 
 **C5.2** (Requadre 2/3)
 
-**PREFIX: `{{cyclesPerAlgOp}}`** cicles per operació, no els 2,33 cicles per operació del mínim.
+**PREFIX: `{{cyclesPerAlgOp}}`** cicles per operació, no els 2,33 del mínim.
 
 Alguna cosa impedeix arribar al mínim. Mirem el timeline.
 
@@ -873,7 +841,7 @@ Alguna cosa impedeix arribar al mínim. Mirem el timeline.
 
 Fixa't en dues files: [0,6] y = k * s, que llegeix s, i [1,5] s = s + x, la suma següent de la cadena de dependències de s.
 
-La suma **[1,5] s = s + x**, de la cadena de dependències de s, té una cel·la amb un asterisc (*) al cicle 8.
+La suma **[1,5]** té una cel·la amb un asterisc (*) al cicle 8.
 
 **Què ha passat?**
 
@@ -963,17 +931,13 @@ Abans de llegir les conclusions d'aquesta part, **respon breument**, amb les tev
 
 **1. Grups de ports.** Quan limita un grup de ports, i com es calcula la seva cota?
 
-**2. Conflictes de port.** Per què PREFIX triga 3 cicles per operació, i no els 2,33 del mínim?
-
-**3. Més que el mínim.** Si el simulador dona més que el mínim, on busques la causa, i com es va treure a PREFIX?
+**2. Més que el mínim.** Per què PREFIX triga 3 cicles i no 2,33, i quin canvi del processador ho arregla?
 
 **Conclusions:**
 
 1. **Un grup de ports limita quan diversos tipus d'instruccions comparteixen els seus ports.** La seva cota: les instruccions que només poden fer servir aquests ports ÷ el nombre de ports. A PREFIX, 7 instruccions a P0, P2 i P3: 2,33 cicles per iteració, més que qualsevol port per separat (2) i que dispatch (2,25).
 
-2. **Un conflicte de port pot allargar la cadena de dependències més llarga.** La multiplicació, més antiga, ocupa P3 al cicle en què la suma següent de la cadena de s ja és a punt. La suma espera 1 cicle a cada iteració: 3 cicles, no 2. El camí crític passa per aquesta espera.
-
-3. **Les cotes donen un mínim, i no veuen en quin ordre queden a punt les instruccions.** Al timeline, busca les cel·les amb un asterisc (*) a la cadena de dependències més llarga, i qui ocupa el port. Amb un segon port de floats (L3-FLOAT), el conflicte desapareix, i PREFIX baixa a 2,26, limitat per dispatch.
+2. **Un conflicte de port pot allargar la cadena de dependències més llarga, i les cotes no ho veuen.** La multiplicació, més antiga, ocupa P3 al cicle en què la suma següent de la cadena de s és a punt: la suma espera 1 cicle a cada iteració, 3 cicles i no 2. Al timeline, busca els asteriscs (*) a la cadena, i qui ocupa el port. Amb un segon port de floats (L3-FLOAT), el conflicte desapareix, i PREFIX baixa a 2,26, limitat per dispatch.
 
 ---
 
@@ -984,7 +948,7 @@ Abans de llegir les conclusions d'aquesta part, **respon breument**, amb les tev
 V3 (cicles per iteració):
 
 cadena de dependències més llarga: 2 cicles;  
-càrregues de memòria: 4 cicles;  
+càrregues (loads): 4 cicles;  
 sumes FLOAT: 4 cicles;  
 dispatch: 2,75 cicles.
 
@@ -1060,7 +1024,7 @@ port P1: la càrrega (load) **i l'emmagatzematge**, 2 cicles: **és el que decid
 port P3: la multiplicació, 1 cicle;  
 dispatch: 6 ÷ 4 = 1,5 cicles.
 
-Si vas dir 1, només vas comptar la cadena. Si vas dir 1,5, vas oblidar que l'emmagatzematge també fa servir P1: aleshores mana el dispatch.
+Si vas dir 1, només vas comptar la cadena. Si vas dir 1,5, vas oblidar que l'emmagatzematge també fa servir P1: sense ell, manaria el dispatch.
 
 ---
 
@@ -1089,7 +1053,7 @@ Pots comprar **una sola cosa** perquè SCALE sigui més ràpid. **Quina?**
 
 *id: `scale-new` · question · numbers*
 
-El processador de l'esquerra, L3-MEM, té ara **dos ports** per a càrregues (loads) i emmagatzematges. **Quants cicles per operació trigarà SCALE?**
+L3-MEM, a l'esquerra, és L3-CPU amb **dos ports** per a càrregues (loads) i emmagatzematges. **Quants cicles per operació trigarà SCALE?**
 
 *Només predicció (es comprova a la targeta següent)*
 
@@ -1121,17 +1085,5 @@ Has analitzat un bucle i un processador que no havies vist: quant triga, què el
 
 **Triar què val la pena millorar, i predir quant s'hi guanya.**
 
-Per a SCALE, vas dir `{{answerCheck.scale-predict.0}}` i `{{answerCheck.scale-new.0}}`; el simulador, 2,01 i 1,51.
-
-El mètode dona un **mínim**. Si un bucle triga més, alguna cosa impedeix arribar-hi: conflictes de port que allarguen la cadena de dependències, dades que no són a la cache, salts mal predits, un ROB ple. És el tema de les lliçons següents.
-
-Abans de llegir les conclusions de la lliçó, **escriu les teves**: les **3 idees més importants** que creus haver après en tota la lliçó, una frase per a cadascuna.
-
-**Conclusions:**
-
-1. **Un grup de ports limita quan diversos tipus d'instruccions comparteixen els seus ports.** La seva cota: les instruccions que només poden fer servir aquests ports ÷ el nombre de ports. A PREFIX, 7 instruccions a P0, P2 i P3: 2,33 cicles per iteració, més que qualsevol port per separat (2) i que dispatch (2,25).
-
-2. **Un conflicte de port pot allargar la cadena de dependències més llarga.** La multiplicació, més antiga, ocupa P3 al cicle en què la suma següent de la cadena de s ja és a punt. La suma espera 1 cicle a cada iteració: 3 cicles, no 2. El camí crític passa per aquesta espera.
-
-3. **Només val la pena millorar el que limita, i només fins que un altre límit passa a manar**: V3 necessita els dos ports alhora, i després mana el dispatch; SCALE, amb un altre port de memòria, passa de 2 a 1,5, no a 1.
+El mètode dona un **mínim**. Si un bucle triga més, alguna cosa impedeix arribar-hi: conflictes de port, dades que no són a la cache, salts mal predits. **A la Lliçó 5**: instruccions que fan diverses operacions alhora.
 

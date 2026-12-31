@@ -446,11 +446,11 @@
               "last": "recap-4"
             }
           ],
-          "end": "final-check",
+          "end": "summary",
           "endLabel": {
-            "en": "A new loop, and what you can do now",
-            "es": "Un bucle nuevo, y lo que ya sabes hacer",
-            "ca": "Un bucle nou, i el que ja saps fer"
+            "en": "What you can do now",
+            "es": "Lo que ya sabes hacer",
+            "ca": "El que ja saps fer"
           }
         },
         "title": {
@@ -2115,43 +2115,33 @@
           },
           "questions": [
             {
-              "en": "<p><b>1. The method.</b> Which steps give the minimum time of a loop without simulating it?</p>",
-              "es": "<p><b>1. El método.</b> ¿Qué pasos dan el tiempo mínimo de un bucle sin simularlo?</p>",
-              "ca": "<p><b>1. El mètode.</b> Quins passos donen el temps mínim d'un bucle sense simular-lo?</p>"
+              "en": "<p><b>1. The limits.</b> Which two limits set the minimum time of a loop, and what does each one depend on?</p>",
+              "es": "<p><b>1. Los límites.</b> ¿Qué dos límites marcan el tiempo mínimo de un bucle, y de qué depende cada uno?</p>",
+              "ca": "<p><b>1. Els límits.</b> Quins dos límits marquen el temps mínim d'un bucle, i de què depèn cadascun?</p>"
             },
             {
-              "en": "<p><b>2. The two bounds.</b> What do the latency bound and the throughput bound give, and which of the two is the minimum time?</p>",
-              "es": "<p><b>2. Las dos cotas.</b> ¿Qué dan la cota de latencia y la cota de throughput, y cuál de las dos es el tiempo mínimo?</p>",
-              "ca": "<p><b>2. Les dues cotes.</b> Què donen la cota de latència i la cota de throughput, i quina de les dues és el temps mínim?</p>"
-            },
-            {
-              "en": "<p><b>3. Improve what limits.</b> Why does an addition of 1 cycle make <span class=\"prog\">Base</span> faster, and not <span class=\"prog\">V3</span>?</p>",
-              "es": "<p><b>3. Mejorar lo que limita.</b> ¿Por qué una suma de 1 ciclo hace más rápido <span class=\"prog\">Base</span>, y no <span class=\"prog\">V3</span>?</p>",
-              "ca": "<p><b>3. Millorar el que limita.</b> Per què una suma d'1 cicle fa més ràpid <span class=\"prog\">Base</span>, i no <span class=\"prog\">V3</span>?</p>"
+              "en": "<p><b>2. What to change.</b> For each kind of limit, what change in the program would make the loop faster?</p>",
+              "es": "<p><b>2. Qué cambiar.</b> Para cada tipo de límite, ¿qué cambio en el programa haría más rápido el bucle?</p>",
+              "ca": "<p><b>2. Què canviar.</b> Per a cada tipus de límit, quin canvi en el programa faria més ràpid el bucle?</p>"
             }
           ],
           "ideas": [
             {
-              "en": "<b>Four steps</b>: add up the latencies of each chain of dependences between iterations; divide the instructions of each resource by its capacity; take the largest, which says what limits; and simulate to check it.",
-              "es": "<b>Cuatro pasos</b>: suma las latencias de cada cadena de dependencias entre iteraciones; divide las instrucciones de cada recurso por su capacidad; quédate con el mayor, que dice qué limita; y simula para comprobarlo.",
-              "ca": "<b>Quatre passos</b>: suma les latències de cada cadena de dependències entre iteracions; divideix les instruccions de cada recurs per la seva capacitat; queda't amb el més gran, que diu què limita; i simula per comprovar-ho."
+              "en": "<b>Two kinds of limits set the minimum time of a loop: the latency bound and the throughput bound.</b> The latency bound comes from the longest chain of dependences between iterations (the sum of its latencies); the throughput bound, from the busiest resource (its instructions ÷ its capacity). The minimum time is the larger of the two, and it says what limits.",
+              "es": "<b>Dos tipos de límites marcan el tiempo mínimo de un bucle: la cota de latencia y la cota de throughput.</b> La cota de latencia sale de la cadena de dependencias más larga entre iteraciones (la suma de sus latencias); la de throughput, del recurso más ocupado (sus instrucciones ÷ su capacidad). El tiempo mínimo es la mayor de las dos, y dice qué limita.",
+              "ca": "<b>Dos tipus de límits marquen el temps mínim d'un bucle: la cota de latència i la cota de throughput.</b> La cota de latència surt de la cadena de dependències més llarga entre iteracions (la suma de les seves latències); la de throughput, del recurs més ocupat (les seves instruccions ÷ la seva capacitat). El temps mínim és la més gran de les dues, i diu què limita."
             },
             {
-              "en": "<b>The latency bound is the minimum set by the chains of dependences; the throughput bound, the one set by the busiest resource.</b> The minimum time is the larger of the two, and it says what limits: in <span class=\"prog\">V3</span>, the throughput, because of P1 and P3 (4 cycles per iteration). The Static Analysis panel does these sums.",
-              "es": "<b>La cota de latencia es el mínimo que fijan las cadenas de dependencias; la de throughput, el que fija el recurso más ocupado.</b> El tiempo mínimo es la mayor de las dos, y dice qué limita: en <span class=\"prog\">V3</span>, el throughput, por P1 y P3 (4 ciclos por iteración). El panel de análisis estático hace estas cuentas.",
-              "ca": "<b>La cota de latència és el mínim que fixen les cadenes de dependències; la de throughput, el que fixa el recurs més ocupat.</b> El temps mínim és la més gran de les dues, i diu què limita: a <span class=\"prog\">V3</span>, el throughput, per P1 i P3 (4 cicles per iteració). El panell d'anàlisi estàtica fa aquests comptes."
-            },
-            {
-              "en": "<b>An improvement helps only if it acts on what limits, and only until another limit takes over.</b> <span class=\"prog\">Base</span> was limited by the chain of dependences of sum: it goes from 4 to 2. <span class=\"prog\">V3</span> was already limited by the ports: it stays at 2.",
-              "es": "<b>Una mejora solo ayuda si actúa sobre lo que limita, y solo hasta que otro límite pasa a mandar.</b> A <span class=\"prog\">Base</span> la limitaba la cadena de dependencias de sum: pasa de 4 a 2. A <span class=\"prog\">V3</span> ya la limitaban los puertos: se queda en 2.",
-              "ca": "<b>Una millora només ajuda si actua sobre el que limita, i només fins que un altre límit passa a manar.</b> <span class=\"prog\">Base</span> estava limitat per la cadena de dependències de sum: passa de 4 a 2. <span class=\"prog\">V3</span> ja estava limitat pels ports: es queda en 2."
+              "en": "<b>Each limit asks for a different change in the program.</b> If the latency bound limits, shorten the chain: reorder the operations so that fewer of them need the result of the previous iteration, like the parentheses of <span class=\"prog\">V1</span> and <span class=\"prog\">V3</span>. If the throughput bound limits, reduce the instructions per operation that use the busiest resource. Each change helps only until the other limit takes over.",
+              "es": "<b>Cada límite pide un cambio distinto en el programa.</b> Si limita la cota de latencia, acorta la cadena: reordena las operaciones para que menos de ellas necesiten el resultado de la iteración anterior, como los paréntesis de <span class=\"prog\">V1</span> y <span class=\"prog\">V3</span>. Si limita la cota de throughput, reduce las instrucciones por operación que usan el recurso más ocupado. Cada cambio solo ayuda hasta que el otro límite pasa a mandar.",
+              "ca": "<b>Cada límit demana un canvi diferent en el programa.</b> Si limita la cota de latència, escurça la cadena: reordena les operacions perquè menys d'elles necessitin el resultat de la iteració anterior, com els parèntesis de <span class=\"prog\">V1</span> i <span class=\"prog\">V3</span>. Si limita la cota de throughput, redueix les instruccions per operació que fan servir el recurs més ocupat. Cada canvi només ajuda fins que l'altre límit passa a manar."
             }
           ]
         },
         "description": {
-          "en": "<p class=\"card-key\">We have defined a method that gives the minimum time of a loop and identifies what is worth improving.</p><p class=\"card-point\"><b>The two bounds</b>: latency bound (circular dependences) and throughput bound (use of resources).</p><p class=\"card-point\"><b>The method</b>: chains of dependences, resources, the largest of the minimums, and simulate.</p><p class=\"card-point\"><b>Improve what limits</b>, and only until another limit takes over.</p>",
-          "es": "<p class=\"card-key\">Hemos definido un método que da el tiempo mínimo de un bucle e identifica qué tiene sentido mejorar.</p><p class=\"card-point\"><b>Las dos cotas</b>: cota de latencia (dependencias circulares) y cota de throughput (uso de recursos).</p><p class=\"card-point\"><b>El método</b>: cadenas de dependencias, recursos, el mayor de los mínimos, y simular.</p><p class=\"card-point\"><b>Mejora aquello que limita</b>, y solo hasta que otro límite pase a mandar.</p>",
-          "ca": "<p class=\"card-key\">Hem definit un mètode que dona el temps mínim d'un bucle i identifica què té sentit millorar.</p><p class=\"card-point\"><b>Les dues cotes</b>: cota de latència (dependències circulars) i cota de throughput (ús de recursos).</p><p class=\"card-point\"><b>El mètode</b>: cadenes de dependències, recursos, el més gran dels mínims, i simular.</p><p class=\"card-point\"><b>Millora allò que limita</b>, i només fins que un altre límit passi a manar.</p>"
+          "en": "<p class=\"card-key\">We have defined a method that gives the minimum time of a loop and identifies what is worth improving.</p><p class=\"card-point\"><b>The two bounds</b>: latency bound (circular dependences) and throughput bound (use of resources).</p><p class=\"card-point\"><b>The method</b>: chains of dependences, resources, the largest of the minimums.</p><p class=\"card-point\"><b>Improve what limits</b>, and only until another limit takes over.</p>",
+          "es": "<p class=\"card-key\">Hemos definido un método que da el tiempo mínimo de un bucle e identifica qué tiene sentido mejorar.</p><p class=\"card-point\"><b>Las dos cotas</b>: cota de latencia (dependencias circulares) y cota de throughput (uso de recursos).</p><p class=\"card-point\"><b>El método</b>: cadenas de dependencias, recursos, el mayor de los mínimos.</p><p class=\"card-point\"><b>Mejora aquello que limita</b>, y solo hasta que otro límite pase a mandar.</p>",
+          "ca": "<p class=\"card-key\">Hem definit un mètode que dona el temps mínim d'un bucle i identifica què té sentit millorar.</p><p class=\"card-point\"><b>Les dues cotes</b>: cota de latència (dependències circulars) i cota de throughput (ús de recursos).</p><p class=\"card-point\"><b>El mètode</b>: cadenes de dependències, recursos, el més gran dels mínims.</p><p class=\"card-point\"><b>Millora allò que limita</b>, i només fins que un altre límit passi a manar.</p>"
         },
         "actions": [
           "revertProcessor",
@@ -2173,154 +2163,6 @@
         ]
       },
       {
-        "id": "final-check",
-        "type": "question",
-        "title": {
-          "en": "A new loop",
-          "es": "Un bucle nuevo",
-          "ca": "Un bucle nou"
-        },
-        "questionText": {
-          "en": "<p>A loop on <span class=\"cpu\">L3-CPU</span>, per iteration: chain of dependences of sum of 3 cycles, 5 loads, 2 float additions and 11 instructions.</p><p><b>Answer these three questions about the loop.</b></p>",
-          "es": "<p>Un bucle en <span class=\"cpu\">L3-CPU</span>, por iteración: cadena de dependencias de sum de 3 ciclos, 5 cargas (loads), 2 sumas de floats y 11 instrucciones.</p><p><b>Responde a estas tres preguntas sobre el bucle.</b></p>",
-          "ca": "<p>Un bucle a <span class=\"cpu\">L3-CPU</span>, per iteració: cadena de dependències de sum de 3 cicles, 5 càrregues (loads), 2 sumes de floats i 11 instruccions.</p><p><b>Respon aquestes tres preguntes sobre el bucle.</b></p>"
-        },
-        "answerMode": "numbers",
-        "answers": [],
-        "numericFields": [
-          {
-            "label": {
-              "en": "The timeline. A load has cells with an asterisk (*) before its first E. What does it wait for?",
-              "es": "El timeline. Una carga tiene celdas con un asterisco (*) antes de su primera E. ¿A qué espera?",
-              "ca": "El timeline. Una càrrega té cel·les amb un asterisc (*) abans de la seva primera E. Què espera?"
-            },
-            "choices": [
-              {
-                "en": "Its inputs",
-                "es": "A sus entradas",
-                "ca": "Les seves entrades"
-              },
-              {
-                "en": "Port P1",
-                "es": "Al puerto P1",
-                "ca": "El port P1"
-              },
-              {
-                "en": "To retire in order",
-                "es": "A retirarse en orden",
-                "ca": "Retirar-se en ordre"
-              }
-            ],
-            "value": 1,
-            "tolerance": 0.01,
-            "correct": {
-              "en": "Yes: an asterisk (*) is a busy port; a dot (·), an input that is not ready. The 5 loads can only use P1.",
-              "es": "Sí: un asterisco (*) es un puerto ocupado; un punto (·), una entrada que no está lista. Las 5 cargas solo pueden usar P1.",
-              "ca": "Sí: un asterisc (*) és un port ocupat; un punt (·), una entrada que no està a punt. Les 5 càrregues només poden fer servir P1."
-            },
-            "wrong": {
-              "en": "Which symbol does the timeline use for the inputs, and which one for a port?",
-              "es": "¿Qué símbolo usa el timeline para las entradas, y cuál para un puerto?",
-              "ca": "Quin símbol fa servir el timeline per a les entrades, i quin per a un port?"
-            }
-          },
-          {
-            "label": {
-              "en": "The minimum time. How many cycles per iteration, at least?",
-              "es": "El tiempo mínimo. ¿Cuántos ciclos por iteración, como mínimo?",
-              "ca": "El temps mínim. Quants cicles per iteració, com a mínim?"
-            },
-            "choices": [
-              {
-                "en": "3",
-                "es": "3",
-                "ca": "3"
-              },
-              {
-                "en": "5",
-                "es": "5",
-                "ca": "5"
-              },
-              {
-                "en": "12.75",
-                "es": "12,75",
-                "ca": "12,75"
-              }
-            ],
-            "value": 1,
-            "tolerance": 0.01,
-            "correct": {
-              "en": "Yes: the largest of the limits, the loads (5 ÷ 1). The chain gives 3, the additions 2, dispatch 2.75: all of them work at the same time.",
-              "es": "Sí: el mayor de los límites, las cargas (5 ÷ 1). La cadena da 3, las sumas 2, el dispatch 2,75: todos trabajan a la vez.",
-              "ca": "Sí: el més gran dels límits, les càrregues (5 ÷ 1). La cadena dona 3, les sumes 2, el dispatch 2,75: tots treballen alhora."
-            },
-            "wrong": {
-              "en": "Compute each limit on its own: the time must satisfy all of them at once.",
-              "es": "Calcula cada límite por separado: el tiempo tiene que cumplirlos todos a la vez.",
-              "ca": "Calcula cada límit per separat: el temps els ha de complir tots alhora."
-            }
-          },
-          {
-            "label": {
-              "en": "What to improve. Would an addition of 1 cycle make it faster?",
-              "es": "Qué mejorar. ¿Lo haría más rápido una suma de 1 ciclo?",
-              "ca": "Què millorar. El faria més ràpid una suma d'1 cicle?"
-            },
-            "choices": [
-              {
-                "en": "Yes",
-                "es": "Sí",
-                "ca": "Sí"
-              },
-              {
-                "en": "No",
-                "es": "No",
-                "ca": "No"
-              }
-            ],
-            "value": 1,
-            "tolerance": 0.01,
-            "correct": {
-              "en": "No: the loads limit it (5), not the chain (3). An improvement helps only if it acts on what limits.",
-              "es": "No: lo limitan las cargas (5), no la cadena (3). Una mejora solo ayuda si actúa sobre lo que limita.",
-              "ca": "No: el limiten les càrregues (5), no la cadena (3). Una millora només ajuda si actua sobre el que limita."
-            },
-            "wrong": {
-              "en": "Which limit sets the 5 cycles? Does it change with a faster addition?",
-              "es": "¿Qué límite marca los 5 ciclos? ¿Cambia con una suma más rápida?",
-              "ca": "Quin límit marca els 5 cicles? Canvia amb una suma més ràpida?"
-            }
-          }
-        ],
-        "help": {
-          "hint": {
-            "en": "For each resource: its instructions ÷ how many it can start per cycle. The chain counts too.",
-            "es": "Para cada recurso: sus instrucciones ÷ cuántas puede empezar por ciclo. La cadena también cuenta.",
-            "ca": "Per a cada recurs: les seves instruccions ÷ quantes en pot començar per cicle. La cadena també compta."
-          },
-          "show": {
-            "text": {
-              "en": "<p>Limits per iteration: chain 3; loads 5 ÷ 1 = 5; additions 2 ÷ 1 = 2; dispatch 11 ÷ 4 = 2.75.</p>",
-              "es": "<p>Límites por iteración: cadena 3; cargas 5 ÷ 1 = 5; sumas 2 ÷ 1 = 2; dispatch 11 ÷ 4 = 2,75.</p>",
-              "ca": "<p>Límits per iteració: cadena 3; càrregues 5 ÷ 1 = 5; sumes 2 ÷ 1 = 2; dispatch 11 ÷ 4 = 2,75.</p>"
-            }
-          }
-        },
-        "position": "center",
-        "wWidth": 640,
-        "actions": [
-          "revertProcessor",
-          "selectProcessor:L3-CPU",
-          "sidePanel:hide",
-          "reveal:analysis,timeline",
-          "selectProgram:Base",
-          "switchTo:simulationComponent"
-        ],
-        "next": [
-          "summary"
-        ]
-      },
-      {
         "id": "summary",
         "type": "step",
         "title": {
@@ -2329,9 +2171,9 @@
           "ca": "El que ja saps fer"
         },
         "description": {
-          "en": "<p class=\"card-point\"><b>Say what an instruction waits for</b>: its inputs (cells with a dot, ·) or a port (with an asterisk, *).</p><p class=\"card-point\"><b>Compute by hand the minimum time of a loop</b>: the largest of its limits.</p><p class=\"card-point\"><b>Choose what is worth improving, and predict how much you gain.</b></p><p>Before the method you said that the program to take longer would be: \"<b>{{choice.predict-real}}</b>\".</p><p>The method gives a <b>minimum</b>. <b>In Lesson 4</b>: when a loop takes longer, and which processor you would buy.</p>",
-          "es": "<p class=\"card-point\"><b>Decir a qué espera una instrucción</b>: a sus entradas (celdas con un punto, ·) o a un puerto (con un asterisco, *).</p><p class=\"card-point\"><b>Calcular a mano el tiempo mínimo de un bucle</b>: el mayor de sus límites.</p><p class=\"card-point\"><b>Elegir qué vale la pena mejorar, y predecir cuánto se gana.</b></p><p>Antes del método dijiste que el programa que tardaría más sería: «<b>{{choice.predict-real}}</b>».</p><p>El método da un <b>mínimo</b>. <b>En la Lección 4</b>: cuándo un bucle tarda más, y qué procesador comprarías.</p>",
-          "ca": "<p class=\"card-point\"><b>Dir què espera una instrucció</b>: les seves entrades (cel·les amb un punt, ·) o un port (amb un asterisc, *).</p><p class=\"card-point\"><b>Calcular a mà el temps mínim d'un bucle</b>: el més gran dels seus límits.</p><p class=\"card-point\"><b>Triar què val la pena millorar, i predir quant s'hi guanya.</b></p><p>Abans del mètode vas dir que el programa que trigaria més seria: «<b>{{choice.predict-real}}</b>».</p><p>El mètode dona un <b>mínim</b>. <b>A la Lliçó 4</b>: quan un bucle triga més, i quin processador compraries.</p>"
+          "en": "<p class=\"card-point\"><b>Say what an instruction waits for</b>: its inputs (cells with a dot, ·) or a port (with an asterisk, *).</p><p class=\"card-point\"><b>Compute by hand the minimum time of a loop</b>: the largest of its limits.</p><p class=\"card-point\"><b>Choose what is worth improving, and predict how much you gain.</b></p><p>The method gives a <b>minimum</b>. <b>In Lesson 4</b> you will simulate to check whether a loop reaches it, see when it takes longer, and which processor you would buy.</p>",
+          "es": "<p class=\"card-point\"><b>Decir a qué espera una instrucción</b>: a sus entradas (celdas con un punto, ·) o a un puerto (con un asterisco, *).</p><p class=\"card-point\"><b>Calcular a mano el tiempo mínimo de un bucle</b>: el mayor de sus límites.</p><p class=\"card-point\"><b>Elegir qué vale la pena mejorar, y predecir cuánto se gana.</b></p><p>El método da un <b>mínimo</b>. <b>En la Lección 4</b> simularás para comprobar si un bucle lo alcanza, verás cuándo tarda más, y qué procesador comprarías.</p>",
+          "ca": "<p class=\"card-point\"><b>Dir què espera una instrucció</b>: les seves entrades (cel·les amb un punt, ·) o un port (amb un asterisc, *).</p><p class=\"card-point\"><b>Calcular a mà el temps mínim d'un bucle</b>: el més gran dels seus límits.</p><p class=\"card-point\"><b>Triar què val la pena millorar, i predir quant s'hi guanya.</b></p><p>El mètode dona un <b>mínim</b>. <b>A la Lliçó 4</b> simularàs per comprovar si un bucle l'assoleix, veuràs quan triga més, i quin processador compraries.</p>"
         },
         "style": "takeaway",
         "position": "center",
