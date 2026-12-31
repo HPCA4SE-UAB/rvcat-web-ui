@@ -50,7 +50,7 @@ npm run dev          # development server: http://localhost:5173/rvcat-web-ui/
 npx vitest run       # unit tests (npm run test:unit for watch mode)
 npm run lint         # ESLint (with --fix)
 npm run build        # production build in dist/
-npm run build:students   # build with only the lessons of "studentLessons" (public/index.json)
+npm run build:students   # only the lessons of "studentLessons"; records for "studentRecords" (public/index.json)
 ```
 
 `scripts/rvcat-sim.py` runs the same simulator from the command line (needs

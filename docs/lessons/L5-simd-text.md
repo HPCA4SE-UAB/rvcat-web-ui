@@ -33,8 +33,6 @@ End: What you can do now
 
 SCALE-SIMD: the same 6 instructions per iteration as SCALE, and each iteration does 4 operations.
 
-SCALE follows the **map pattern**: each element of Y is computed only from its element of X, independently of the others.
-
 **C2.1** (Box 1/5)
 
 SCALE, from Lesson 4: `Y[i] = a * X[i]`. On L5-CPU, the same as L3-CPU, it takes 2 cycles per operation, limited by P1: a load and a store per iteration.
@@ -152,19 +150,15 @@ Does it compute the same? We compare its results with those of SCALE.
 
 Before you read the conclusions of this part, **answer briefly**, in your own words, these questions:
 
-**1. A SIMD instruction.** What does a SIMD instruction do, and what is a lane?
+**1. The time.** How is the time of SCALE-SIMD predicted with the method of Lesson 3?
 
-**2. The time.** How is the time of SCALE-SIMD predicted with the method of Lesson 3?
-
-**3. The result.** How do you know that SCALE-SIMD computes the same as SCALE?
+**2. The result.** How do you know that SCALE-SIMD computes the same as SCALE?
 
 **Conclusions:**
 
-1. **A SIMD instruction does the same operation on several pieces of data at once**, one in each lane of a SIMD register. Registers of 16 bytes hold 4 floats: `x[0:3] = X[i:i+3]` loads 4 consecutive elements.
+1. **The same method, dividing by the operations of one iteration**: P1 limits with 2 cycles per iteration, and each iteration does 4 operations: 0.5 cycles per operation, 4 times less than SCALE.
 
-2. **The same method, dividing by the operations of one iteration**: P1 limits with 2 cycles per iteration, and each iteration does 4 operations: 0.5 cycles per operation, 4 times less than SCALE.
-
-3. **The functional execution compares the results of the two versions**: the 1,000 elements of Y are equal. Each lane computes a different element of Y, independent of the others: a Map pattern, so SCALE can be vectorized.
+2. **The functional execution compares the results of the two versions**: the 1,000 elements of Y are equal. Each lane computes a different element of Y, independent of the others: a Map pattern, so SCALE can be vectorized.
 
 ---
 
@@ -292,7 +286,7 @@ V1-SIMD is V1 with SIMD instructions: V and W are added first, lane by lane, and
 **How many cycles per operation will it take?**
 
 **1. V1-SIMD** — Right answer: 0.5 cycles/alg oper (tolerance 0.01)
-- *If right:* Yes: the chain of vs, 2 cycles; P1 and P3, 2 instructions each; the dispatch, 8 ÷ 4: 2 cycles per iteration ÷ 4 = 0.5.
+- *If right:* Yes: the chain of vs, 2 cycles; P1 and P3, 2 instructions each; the dispatch, 7 ÷ 4 = 1.75: 2 cycles per iteration ÷ 4 = 0.5.
 - *If wrong:* Count the latency of the addition of the chain of vs, and the instructions of P1 and of P3.
 - *If too high:* The chain of vs has only one addition: how long does it take?
 
@@ -306,7 +300,7 @@ V1-SIMD is V1 with SIMD instructions: V and W are added first, lane by lane, and
 
 **The two ideas add up**: the parentheses of V1 shorten the chain, from 4 to 2 cycles per iteration; SIMD does 4 operations per iteration.
 
-**Now P1, P3 and the dispatch limit too**: 2 cycles per iteration each. Base took 4 cycles per operation; V1-SIMD, 0.52: almost 8 times less.
+**Now P1 and P3 limit too**: 2 cycles per iteration each. Base took 4 cycles per operation; V1-SIMD, 0.52: almost 8 times less.
 
 **C12.1** (Box 1/2)
 
@@ -336,15 +330,11 @@ Before you read the conclusions of this part, **answer briefly**, in your own wo
 
 **2. The rounding.** Why does Base-SIMD not give exactly the same sum as Base?
 
-**3. The time.** How many cycles per operation do Base-SIMD and V1-SIMD take, and why?
-
 **Conclusions:**
 
 1. **With a partial sum in each lane**: the lane 0 adds the elements 0, 4, 8…, and so the others. At the end, 4 instructions (2 shuffles and 2 additions) join the 4 lanes. It can be done because only the final value matters: it is a reduction.
 
 2. **The additions are done in another order**, and with floats each addition rounds: the result changes in the last decimals. A compiler does it only if it is allowed (-ffast-math).
-
-3. **Base-SIMD, 1**: the chain of vs takes 4 cycles per iteration, like that of sum in Base, but each iteration does 4 operations. **V1-SIMD, 0.5**: its chain takes 2, and P1, P3 and the dispatch also limit with 2.
 
 ---
 
@@ -507,17 +497,13 @@ Before you read the conclusions of this part, **answer briefly**, in your own wo
 
 **1. Base and PREFIX.** Both have a sum that goes from one iteration to the next: why can one be vectorized, and the other not?
 
-**2. When it can be done.** What must a loop fulfil to be vectorized like SCALE or Base?
-
-**3. The cost.** Why can a vectorized loop be less than 4 times faster, as EVEN-SIMD?
+**2. The cost.** Why can a vectorized loop be less than 4 times faster, as EVEN-SIMD?
 
 **Conclusions:**
 
 1. **Base needs only the final sum**: it is a reduction, and its additions can be regrouped in 4 partial sums. **PREFIX needs every sum**, to write Y[i]: the sum up to i depends on that of i−1.
 
-2. **Independent iterations** (SCALE, `C[i] = A[i] * B[i]`), **or a reduction**: a value that goes from one iteration to the next, but of which only the final value matters (Base, `m = m + A[i] * A[i]`).
-
-3. **When the data are not consecutive, extra instructions are needed**: in EVEN-SIMD, 2 loads bring 8 elements to use 4, and a shuffle joins them. P1 goes from 3 to 4 instructions per iteration: 4 ÷ 4 = 1 cycle per operation, against 3.
+2. **When the data are not consecutive, extra instructions are needed**: in EVEN-SIMD, 2 loads bring 8 elements to use 4, and a shuffle joins them. P1 goes from 3 to 4 instructions per iteration: 4 ÷ 4 = 1 cycle per operation, against 3.
 
 ---
 
@@ -621,19 +607,7 @@ We simulate AXPY-AVX.
 
 **Check that it computes the same**, except for the rounding of the floats.
 
-Your predictions: `{{answerCheck.dot-predict.0}}`, `{{answerCheck.dot-predict.1}}` and `{{answerCheck.q-avx.0}}`; the simulator, 2.01, 0.52 and 0.38.
-
 *(Nota)* Real processors have SIMD registers of 16, 32 or 64 bytes: 4, 8 or 16 floats.
-
-Before you read the conclusions of the lesson, **write your own**: the **3 most important ideas** that you think you have learned in the whole lesson, one sentence for each one.
-
-**Conclusions:**
-
-1. **A SIMD instruction does the same operation on several pieces of data, one in each lane**: with the same instructions and cycles per iteration, each iteration does 4 operations. SCALE-SIMD and Base-SIMD go 4 times faster.
-
-2. **The method of Lesson 3 still works**: the largest limit per iteration (chains and resources), ÷ the operations of one iteration. V1-SIMD: 2 ÷ 4 = 0.5 cycles per operation.
-
-3. **A loop can be vectorized if its iterations are independent (a map pattern), or if it is a reduction** (4 partial sums, with another rounding). Not if each iteration needs a value of the one before and every value is kept, as in PREFIX. Data that are not consecutive cost more instructions.
 
 # Castellano: Lección 5. ¿Y si una instrucción hace varias operaciones?
 
@@ -669,8 +643,6 @@ Final: Lo que ya sabes hacer
 *id: `simd-scale` · step*
 
 SCALE-SIMD: las mismas 6 instrucciones por iteración que SCALE, y cada iteración hace 4 operaciones.
-
-SCALE sigue el **patrón Map**: cada elemento de Y se calcula solo con su elemento de X, con independencia de los demás.
 
 **C2.1** (Recuadro 1/5)
 
@@ -789,19 +761,15 @@ Los primeros elementos de los arrays en memoria. **Y** guarda los resultados: Y[
 
 Antes de leer las conclusiones de esta parte, **responde brevemente**, con tus palabras, a estas preguntas:
 
-**1. Una instrucción SIMD.** ¿Qué hace una instrucción SIMD, y qué es un carril?
+**1. El tiempo.** ¿Cómo se predice el tiempo de SCALE-SIMD con el método de la Lección 3?
 
-**2. El tiempo.** ¿Cómo se predice el tiempo de SCALE-SIMD con el método de la Lección 3?
-
-**3. El resultado.** ¿Cómo sabes que SCALE-SIMD calcula lo mismo que SCALE?
+**2. El resultado.** ¿Cómo sabes que SCALE-SIMD calcula lo mismo que SCALE?
 
 **Conclusiones:**
 
-1. **Una instrucción SIMD hace la misma operación sobre varios datos a la vez**, uno en cada carril de un registro SIMD. Con registros de 16 bytes caben 4 floats: `x[0:3] = X[i:i+3]` carga (load) 4 elementos seguidos.
+1. **El mismo método, dividiendo por las operaciones de una iteración**: P1 limita con 2 ciclos por iteración, y cada iteración hace 4 operaciones: 0,5 ciclos por operación, 4 veces menos que SCALE.
 
-2. **El mismo método, dividiendo por las operaciones de una iteración**: P1 limita con 2 ciclos por iteración, y cada iteración hace 4 operaciones: 0,5 ciclos por operación, 4 veces menos que SCALE.
-
-3. **La ejecución funcional compara los resultados de las dos versiones**: los 1.000 elementos de Y son iguales. Cada carril calcula un elemento distinto de Y, independiente de los otros: un patrón Map, por eso SCALE se puede vectorizar.
+2. **La ejecución funcional compara los resultados de las dos versiones**: los 1.000 elementos de Y son iguales. Cada carril calcula un elemento distinto de Y, independiente de los otros: un patrón Map, por eso SCALE se puede vectorizar.
 
 ---
 
@@ -929,7 +897,7 @@ V1-SIMD es V1 con instrucciones SIMD: primero se suman V y W, carril a carril, y
 **¿Cuántos ciclos por operación tardará?**
 
 **1. V1-SIMD** — Respuesta correcta: 0.5 ciclos/oper. alg. (tolerancia 0.01)
-- *Si acierta:* Sí: la cadena de vs, 2 ciclos; P1 y P3, 2 instrucciones cada uno; el dispatch, 8 ÷ 4: 2 ciclos por iteración ÷ 4 = 0,5.
+- *Si acierta:* Sí: la cadena de vs, 2 ciclos; P1 y P3, 2 instrucciones cada uno; el dispatch, 7 ÷ 4 = 1,75: 2 ciclos por iteración ÷ 4 = 0,5.
 - *Si falla:* Cuenta la latencia de la suma de la cadena de vs, y las instrucciones de P1 y de P3.
 - *Si se pasa:* La cadena de vs tiene una sola suma: ¿cuánto tarda?
 
@@ -943,7 +911,7 @@ V1-SIMD es V1 con instrucciones SIMD: primero se suman V y W, carril a carril, y
 
 **Las dos ideas se suman**: los paréntesis de V1 acortan la cadena, de 4 a 2 ciclos por iteración; SIMD hace 4 operaciones por iteración.
 
-**Ahora limitan también P1, P3 y el dispatch**: 2 ciclos por iteración cada uno. Base tardaba 4 ciclos por operación; V1-SIMD, 0,52: casi 8 veces menos.
+**Ahora limitan también P1 y P3**: 2 ciclos por iteración cada uno. Base tardaba 4 ciclos por operación; V1-SIMD, 0,52: casi 8 veces menos.
 
 **C12.1** (Recuadro 1/2)
 
@@ -973,15 +941,11 @@ Antes de leer las conclusiones de esta parte, **responde brevemente**, con tus p
 
 **2. El redondeo.** ¿Por qué Base-SIMD no da exactamente el mismo sum que Base?
 
-**3. El tiempo.** ¿Cuántos ciclos por operación tardan Base-SIMD y V1-SIMD, y por qué?
-
 **Conclusiones:**
 
 1. **Con una suma parcial en cada carril**: el carril 0 suma los elementos 0, 4, 8…, y así los demás. Al final, 4 instrucciones (2 shuffles y 2 sumas) juntan los 4 carriles. Se puede porque solo importa el valor final: es una reducción.
 
 2. **Las sumas se hacen en otro orden**, y con floats cada suma redondea: el resultado cambia en los últimos decimales. Un compilador solo lo hace si se le permite (-ffast-math).
-
-3. **Base-SIMD, 1**: la cadena de vs tarda 4 ciclos por iteración, como la de sum en Base, pero cada iteración hace 4 operaciones. **V1-SIMD, 0,5**: su cadena tarda 2, y P1, P3 y el dispatch también limitan con 2.
 
 ---
 
@@ -1144,17 +1108,13 @@ Antes de leer las conclusiones de esta parte, **responde brevemente**, con tus p
 
 **1. Base y PREFIX.** Las dos tienen una suma que pasa de una iteración a la siguiente: ¿por qué una se puede vectorizar y la otra no?
 
-**2. Cuándo se puede.** ¿Qué tiene que cumplir un bucle para vectorizarlo como SCALE o Base?
-
-**3. El coste.** ¿Por qué un bucle vectorizado puede ser menos de 4 veces más rápido, como EVEN-SIMD?
+**2. El coste.** ¿Por qué un bucle vectorizado puede ser menos de 4 veces más rápido, como EVEN-SIMD?
 
 **Conclusiones:**
 
 1. **Base solo necesita la suma final**: es una reducción, y sus sumas se pueden reagrupar en 4 sumas parciales. **PREFIX necesita cada suma**, para escribir Y[i]: la suma hasta i depende de la de i−1.
 
-2. **Iteraciones independientes** (SCALE, `C[i] = A[i] * B[i]`), **o una reducción**: un valor que pasa de una iteración a la siguiente, pero del que solo importa el valor final (Base, `m = m + A[i] * A[i]`).
-
-3. **Cuando los datos no están seguidos, hacen falta instrucciones de más**: en EVEN-SIMD, 2 cargas (load) traen 8 elementos para usar 4, y un shuffle los junta. P1 pasa de 3 a 4 instrucciones por iteración: 4 ÷ 4 = 1 ciclo por operación, frente a 3.
+2. **Cuando los datos no están seguidos, hacen falta instrucciones de más**: en EVEN-SIMD, 2 cargas (load) traen 8 elementos para usar 4, y un shuffle los junta. P1 pasa de 3 a 4 instrucciones por iteración: 4 ÷ 4 = 1 ciclo por operación, frente a 3.
 
 ---
 
@@ -1258,19 +1218,7 @@ Simulamos AXPY-AVX.
 
 **Comprobar que calcula lo mismo**, salvo el redondeo de los floats.
 
-Tus predicciones: `{{answerCheck.dot-predict.0}}`, `{{answerCheck.dot-predict.1}}` y `{{answerCheck.q-avx.0}}`; el simulador, 2,01, 0,52 y 0,38.
-
 *(Nota)* Los procesadores reales tienen registros SIMD de 16, 32 o 64 bytes: 4, 8 o 16 floats.
-
-Antes de leer las conclusiones de la lección, **escribe las tuyas**: las **3 ideas más importantes** que crees haber aprendido en toda la lección, una frase para cada una.
-
-**Conclusiones:**
-
-1. **Una instrucción SIMD hace la misma operación sobre varios datos, uno en cada carril**: con las mismas instrucciones y ciclos por iteración, cada iteración hace 4 operaciones. SCALE-SIMD y Base-SIMD van 4 veces más rápido.
-
-2. **El método de la Lección 3 sigue valiendo**: el mayor límite por iteración (cadenas y recursos), ÷ las operaciones de una iteración. V1-SIMD: 2 ÷ 4 = 0,5 ciclos por operación.
-
-3. **Un bucle se puede vectorizar si sus iteraciones son independientes (un patrón Map), o si es una reducción** (4 sumas parciales, con otro redondeo). No si cada iteración necesita un valor de la anterior y se guardan todos, como en PREFIX. Los datos que no están seguidos cuestan más instrucciones.
 
 # Català: Lliçó 5. I si una instrucció fa diverses operacions?
 
@@ -1306,8 +1254,6 @@ Final: El que ja saps fer
 *id: `simd-scale` · step*
 
 SCALE-SIMD: les mateixes 6 instruccions per iteració que SCALE, i cada iteració fa 4 operacions.
-
-SCALE segueix el **patró Map**: cada element de Y es calcula només amb el seu element de X, amb independència dels altres.
 
 **C2.1** (Requadre 1/5)
 
@@ -1426,19 +1372,15 @@ Calcula el mateix? Comparem els seus resultats amb els de SCALE.
 
 Abans de llegir les conclusions d'aquesta part, **respon breument**, amb les teves paraules, aquestes preguntes:
 
-**1. Una instrucció SIMD.** Què fa una instrucció SIMD, i què és un carril?
+**1. El temps.** Com es prediu el temps de SCALE-SIMD amb el mètode de la Lliçó 3?
 
-**2. El temps.** Com es prediu el temps de SCALE-SIMD amb el mètode de la Lliçó 3?
-
-**3. El resultat.** Com saps que SCALE-SIMD calcula el mateix que SCALE?
+**2. El resultat.** Com saps que SCALE-SIMD calcula el mateix que SCALE?
 
 **Conclusions:**
 
-1. **Una instrucció SIMD fa la mateixa operació sobre diverses dades alhora**, una a cada carril d'un registre SIMD. Amb registres de 16 bytes hi caben 4 floats: `x[0:3] = X[i:i+3]` carrega (load) 4 elements seguits.
+1. **El mateix mètode, dividint per les operacions d'una iteració**: P1 limita amb 2 cicles per iteració, i cada iteració fa 4 operacions: 0,5 cicles per operació, 4 vegades menys que SCALE.
 
-2. **El mateix mètode, dividint per les operacions d'una iteració**: P1 limita amb 2 cicles per iteració, i cada iteració fa 4 operacions: 0,5 cicles per operació, 4 vegades menys que SCALE.
-
-3. **L'execució funcional compara els resultats de les dues versions**: els 1.000 elements de Y són iguals. Cada carril calcula un element diferent de Y, independent dels altres: un patró Map, per això SCALE es pot vectoritzar.
+2. **L'execució funcional compara els resultats de les dues versions**: els 1.000 elements de Y són iguals. Cada carril calcula un element diferent de Y, independent dels altres: un patró Map, per això SCALE es pot vectoritzar.
 
 ---
 
@@ -1566,7 +1508,7 @@ V1-SIMD és V1 amb instruccions SIMD: primer se sumen V i W, carril a carril, i 
 **Quants cicles per operació trigarà?**
 
 **1. V1-SIMD** — Resposta correcta: 0.5 cicles/oper. alg. (tolerància 0.01)
-- *Si encerta:* Sí: la cadena de vs, 2 cicles; P1 i P3, 2 instruccions cadascun; el dispatch, 8 ÷ 4: 2 cicles per iteració ÷ 4 = 0,5.
+- *Si encerta:* Sí: la cadena de vs, 2 cicles; P1 i P3, 2 instruccions cadascun; el dispatch, 7 ÷ 4 = 1,75: 2 cicles per iteració ÷ 4 = 0,5.
 - *Si falla:* Compta la latència de la suma de la cadena de vs, i les instruccions de P1 i de P3.
 - *Si es passa:* La cadena de vs té una sola suma: quant triga?
 
@@ -1580,7 +1522,7 @@ V1-SIMD és V1 amb instruccions SIMD: primer se sumen V i W, carril a carril, i 
 
 **Les dues idees se sumen**: els parèntesis de V1 escurcen la cadena, de 4 a 2 cicles per iteració; SIMD fa 4 operacions per iteració.
 
-**Ara limiten també P1, P3 i el dispatch**: 2 cicles per iteració cadascun. Base trigava 4 cicles per operació; V1-SIMD, 0,52: gairebé 8 vegades menys.
+**Ara limiten també P1 i P3**: 2 cicles per iteració cadascun. Base trigava 4 cicles per operació; V1-SIMD, 0,52: gairebé 8 vegades menys.
 
 **C12.1** (Requadre 1/2)
 
@@ -1610,15 +1552,11 @@ Abans de llegir les conclusions d'aquesta part, **respon breument**, amb les tev
 
 **2. L'arrodoniment.** Per què Base-SIMD no dona exactament el mateix sum que Base?
 
-**3. El temps.** Quants cicles per operació triguen Base-SIMD i V1-SIMD, i per què?
-
 **Conclusions:**
 
 1. **Amb una suma parcial a cada carril**: el carril 0 suma els elements 0, 4, 8…, i així els altres. Al final, 4 instruccions (2 shuffles i 2 sumes) ajunten els 4 carrils. Es pot perquè només importa el valor final: és una reducció.
 
 2. **Les sumes es fan en un altre ordre**, i amb floats cada suma arrodoneix: el resultat canvia en els últims decimals. Un compilador només ho fa si se li permet (-ffast-math).
-
-3. **Base-SIMD, 1**: la cadena de vs triga 4 cicles per iteració, com la de sum a Base, però cada iteració fa 4 operacions. **V1-SIMD, 0,5**: la seva cadena triga 2, i P1, P3 i el dispatch també limiten amb 2.
 
 ---
 
@@ -1781,17 +1719,13 @@ Abans de llegir les conclusions d'aquesta part, **respon breument**, amb les tev
 
 **1. Base i PREFIX.** Les dues tenen una suma que passa d'una iteració a la següent: per què una es pot vectoritzar i l'altra no?
 
-**2. Quan es pot.** Què ha de complir un bucle per vectoritzar-lo com SCALE o Base?
-
-**3. El cost.** Per què un bucle vectoritzat pot ser menys de 4 vegades més ràpid, com EVEN-SIMD?
+**2. El cost.** Per què un bucle vectoritzat pot ser menys de 4 vegades més ràpid, com EVEN-SIMD?
 
 **Conclusions:**
 
 1. **Base només necessita la suma final**: és una reducció, i les seves sumes es poden reagrupar en 4 sumes parcials. **PREFIX necessita cada suma**, per escriure Y[i]: la suma fins a i depèn de la d'i−1.
 
-2. **Iteracions independents** (SCALE, `C[i] = A[i] * B[i]`), **o una reducció**: un valor que passa d'una iteració a la següent, però del qual només importa el valor final (Base, `m = m + A[i] * A[i]`).
-
-3. **Quan les dades no són seguides, calen instruccions de més**: a EVEN-SIMD, 2 càrregues (load) porten 8 elements per fer-ne servir 4, i un shuffle els ajunta. P1 passa de 3 a 4 instruccions per iteració: 4 ÷ 4 = 1 cicle per operació, davant de 3.
+2. **Quan les dades no són seguides, calen instruccions de més**: a EVEN-SIMD, 2 càrregues (load) porten 8 elements per fer-ne servir 4, i un shuffle els ajunta. P1 passa de 3 a 4 instruccions per iteració: 4 ÷ 4 = 1 cicle per operació, davant de 3.
 
 ---
 
@@ -1895,17 +1829,5 @@ Simulem AXPY-AVX.
 
 **Comprovar que calcula el mateix**, llevat de l'arrodoniment dels floats.
 
-Les teves prediccions: `{{answerCheck.dot-predict.0}}`, `{{answerCheck.dot-predict.1}}` i `{{answerCheck.q-avx.0}}`; el simulador, 2,01, 0,52 i 0,38.
-
 *(Nota)* Els processadors reals tenen registres SIMD de 16, 32 o 64 bytes: 4, 8 o 16 floats.
-
-Abans de llegir les conclusions de la lliçó, **escriu les teves**: les **3 idees més importants** que creus haver après en tota la lliçó, una frase per a cadascuna.
-
-**Conclusions:**
-
-1. **Una instrucció SIMD fa la mateixa operació sobre diverses dades, una a cada carril**: amb les mateixes instruccions i cicles per iteració, cada iteració fa 4 operacions. SCALE-SIMD i Base-SIMD van 4 vegades més ràpid.
-
-2. **El mètode de la Lliçó 3 continua valent**: el límit més gran per iteració (cadenes i recursos), ÷ les operacions d'una iteració. V1-SIMD: 2 ÷ 4 = 0,5 cicles per operació.
-
-3. **Un bucle es pot vectoritzar si les seves iteracions són independents (un patró Map), o si és una reducció** (4 sumes parcials, amb un altre arrodoniment). No si cada iteració necessita un valor de l'anterior i es guarden tots, com a PREFIX. Les dades que no són seguides costen més instruccions.
 

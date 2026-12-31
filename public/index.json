@@ -40,6 +40,12 @@
     "L3-bounds",
     "L4-ports"
   ],
+  "studentRecords": [
+    "L1-ooo",
+    "L2-critical",
+    "L3-bounds",
+    "L4-ports"
+  ],
   "defaults": {
     "processor": "B4",
     "program": "Base"

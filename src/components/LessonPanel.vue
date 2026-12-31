@@ -105,11 +105,14 @@
   }
   // the record of the use of the lesson: voluntary (two consents: to improve the lesson, and also for
   // research in teaching, anonymously)
+  // (in the students' distribution, only the lessons of "studentRecords" of index.json)
+  const recordable = ref([])
+  const canRecord = (id) => !STUDENTS || recordable.value.includes(id)
   const logImprove  = ref(false)
   const logResearch = ref(false)
   watch(logImprove, (on) => { if (!on) logResearch.value = false })
   function beginLog(lessonData, consent) {
-    if (!consent?.improve || STUDENTS) return      // no records in the students' distribution
+    if (!consent?.improve || !canRecord(lessonData.id ?? lessonData.lesson)) return
     startLog({ id: lessonData.id ?? lessonData.lesson, version: lessonData.version }, consent,
              { rvcat: RVCAT_VERSION, language: locale.value, textScale: textScale.value })
   }
@@ -122,7 +125,7 @@
     const lesson = read(lessonKey(id))
     if (!lesson) return
     await startLesson(id, lesson.completion ? studentId.value.trim() : '', label,
-                      logImprove.value && !STUDENTS ? { improve: true, research: !!logResearch.value } : null)
+                      logImprove.value && canRecord(id) ? { improve: true, research: !!logResearch.value } : null)
   }
   // start a lesson: for a student (with a record if consent is given), or for the replay of a record
   async function startLesson(id, student, label, consent, replayOf = null) {
@@ -302,7 +305,11 @@
 
   async function loadDistributionLessons() {
     let names = []
-    try { names = (await (await fetch('./index.json')).json()).lesson ?? [] } catch { return }
+    try {
+      const index = await (await fetch('./index.json')).json()
+      names = index.lesson ?? []
+      recordable.value = index.studentRecords ?? []
+    } catch { return }
     removeRetiredLessons(names)
     for (const name of names) {
       try {
@@ -538,7 +545,7 @@
           <div v-if="idError" class="lesson-error">{{ idError }}</div>
           <p class="lesson-note">{{ t('Write the identifier assigned by your teacher: when you complete the lesson you will get a code for it.') }}</p>
         </template>
-        <div v-if="!STUDENTS" class="lesson-consent" id="lesson-consent">
+        <div v-if="canRecord(startingId)" class="lesson-consent" id="lesson-consent">
           <label class="lesson-check"><input type="checkbox" id="lesson-log-improve" v-model="logImprove">
             {{ t('Record my use of the lesson, to help to improve it (voluntary).') }}</label>
           <label class="lesson-check" :class="{ off: !logImprove }"><input type="checkbox" id="lesson-log-research" v-model="logResearch" :disabled="!logImprove">
