@@ -29,9 +29,11 @@ End: What you can do now
 
 *id: `where` · step*
 
-The method of Lesson 3 gives, without simulating, the minimum time of a loop: the largest of its limits, one for each chain of dependences (the sum of its latencies) and one for each resource (its instructions ÷ its capacity).
+The method of Lesson 3 gives, without simulating, the minimum time of a loop: the largest of its bounds.
 
-With it, V3 on L3-CPU: 4 cycles per iteration, because of P1 and P3, so 2 cycles per operation.
+**Latency bound**: the longest chain of dependences (the sum of its latencies).
+
+**Throughput bound**: the busiest resource (its instructions ÷ its capacity).
 
 Does a loop always reach its minimum?
 
@@ -418,9 +420,11 @@ Final: Lo que ya sabes hacer
 
 *id: `where` · step*
 
-El método de la Lección 3 da, sin simular, el tiempo mínimo de un bucle: el mayor de sus límites, uno por cada cadena de dependencias (la suma de sus latencias) y uno por cada recurso (sus instrucciones ÷ su capacidad).
+El método de la Lección 3 da, sin simular, el tiempo mínimo de un bucle: la mayor de sus cotas.
 
-Con él, V3 en L3-CPU: 4 ciclos por iteración, por P1 y P3, es decir, 2 ciclos por operación.
+**Cota de latencia**: la cadena de dependencias más larga (la suma de sus latencias).
+
+**Cota de throughput**: el recurso más ocupado (sus instrucciones ÷ su capacidad).
 
 ¿Alcanza siempre un bucle su mínimo?
 
@@ -807,9 +811,11 @@ Final: El que ja saps fer
 
 *id: `where` · step*
 
-El mètode de la Lliçó 3 dona, sense simular, el temps mínim d'un bucle: el més gran dels seus límits, un per cada cadena de dependències (la suma de les seves latències) i un per cada recurs (les seves instruccions ÷ la seva capacitat).
+El mètode de la Lliçó 3 dona, sense simular, el temps mínim d'un bucle: la més gran de les seves cotes.
 
-Amb ell, V3 a L3-CPU: 4 cicles per iteració, per P1 i P3, és a dir, 2 cicles per operació.
+**Cota de latència**: la cadena de dependències més llarga (la suma de les seves latències).
+
+**Cota de throughput**: el recurs més ocupat (les seves instruccions ÷ la seva capacitat).
 
 Arriba sempre un bucle al seu mínim?
 

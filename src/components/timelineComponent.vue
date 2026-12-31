@@ -268,9 +268,20 @@
   }
   watch(() => [simState.lesson ? 1 : 0, (simState.lesson?.hidden ?? []).join(','), JSON.stringify(simState.timelineLesson ?? {})],
         () => applyShownParts())
-  // (the ink of the cells is set when they are drawn: a new "criticalFrom" draws them again)
-  watch(() => simState.timelineLesson?.criticalFrom, () => {
-    if (timeline.value && timelineCanvas.value) scheduleDraw(timelineOptions.cycles, timelineOptions.cycles)
+  // (the ink of the cells is set when they are drawn: a new "criticalFrom" draws them again). The rows follow
+  // the cells that turn red: the newest ones in the middle of the rows shown (at the start, the last rows)
+  watch(() => simState.timelineLesson?.criticalFrom, (from) => {
+    if (!timeline.value || !timelineCanvas.value) return
+    if (Number.isFinite(from)) {
+      const critical = interactiveCells.filter(c => !c.cellType && c.critical && c.rowIdx >= 0)
+      const newest = critical.filter(c => c.colIdx === from)
+      const lastCol = Math.max(-1, ...critical.map(c => c.colIdx))
+      if (newest.length) {
+        const slot = slotOfRow[Math.max(...newest.map(c => c.rowIdx))]
+        if (slot >= 0) scrollTo(slot - Math.floor(visibleRowCount() / 2))
+      } else if (from > lastCol) scrollTo(maxScrollRow())
+    }
+    scheduleDraw(timelineOptions.cycles, timelineOptions.cycles)
   })
 
   const loadOptions = () => {
@@ -900,7 +911,7 @@
         for (const [wx, ww, dx, dw] of xs) blit(wx, sg.wy, ww, sg.wh, dx, sg.sy, dw, sg.sh)
         if (!sg.compressed || target !== canvas) blit(0, sg.wy, leftW, sg.wh, 0, sg.sy, leftW, sg.sh)
       }
-      if (target === canvas) { drawReveal(c); drawRowMarks(c); drawColMarks(c); drawMarks(c); drawSpans(c); drawCursor(c); drawCompressedLabels(c) }
+      if (target === canvas) { drawReveal(c); drawCriticalBack(c); drawRowMarks(c); drawColMarks(c); drawMarks(c); drawSpans(c); drawCursor(c); drawCompressedLabels(c) }
       if (target === canvas) {         // the borders of the fixed parts
         c.strokeStyle = '#7a8aa3'
         c.lineWidth = 2
@@ -923,6 +934,29 @@
   const criticalShown = (col) => {
     const from = simState.lesson ? simState.timelineLesson?.criticalFrom : undefined
     return !Number.isFinite(from) || col >= from
+  }
+  // ...and while it is drawn, the rest of the cells fade, and the cells that have just turned red have a frame
+  function drawCriticalBack(c) {
+    const from = simState.lesson ? simState.timelineLesson?.criticalFrom : undefined
+    if (!Number.isFinite(from) || !timelineOptions.critical || isCompact()) return
+    const red = [], newest = []
+    for (const cell of interactiveCells) {
+      if (cell.cellType || cell.rowIdx < 0 || !cell.critical || cell.colIdx < from) continue
+      const r = screenRect(cell)
+      if (r.y + r.h < view.topH || r.y > view.h) continue
+      red.push(r)
+      if (cell.colIdx === from && from > 0) newest.push(r)        // (at the end, no frame)
+    }
+    c.save()
+    c.beginPath()
+    c.rect(0, view.topH, view.w, view.h - view.topH)
+    for (const r of red) c.rect(r.x + r.w, r.y, -r.w, r.h)        // (holes: the opposite direction)
+    c.fillStyle = 'rgba(255, 255, 255, 0.72)'
+    c.fill('nonzero')
+    c.strokeStyle = '#ff9800'
+    c.lineWidth = 3
+    for (const r of newest) c.strokeRect(r.x + 1.5, r.y + 1.5, r.w - 3, r.h - 3)
+    c.restore()
   }
   function hiddenByLesson(cell) {
     const { reveal, cursor } = (simState.lesson && simState.timelineLesson) || {}

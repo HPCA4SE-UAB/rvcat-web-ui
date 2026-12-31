@@ -215,6 +215,33 @@
         "ca": "<p>La implementació física i lògica concreta d'una ISA (Instruction Set Architecture) dins d'un xip: defineix com es descodifiquen, planifiquen, executen i retiren les instruccions, i com s'organitza la jerarquia de memòria interna.</p><p>Si la ISA és el què (el contracte), la microarquitectura és el com (l'enginyeria que determina latència, IPC, àrea i consum).</p><p><b>Blocs clau</b></p><p><b>Frontend</b>: captura (fetch), predicció de salts, descodificació, memòria cau de μops i traducció d'instruccions a micro-operacions.</p><p><b>Motor d'execució</b>: reanomenament de registres, cua de planificació out-of-order, ports i unitats funcionals (ALU, FMA, SIMD, càrrega/emmagatzematge).</p><p><b>Subsistema de memòria i coherència</b>: memòries cau L1/L2/L3, TLB, prefetchers, buffers d'escriptura, interconnexió (ring/mesh) i protocols de coherència.</p><p><b>Backend / retire</b>: reorder buffer (ROB), gestió especulativa d'excepcions i control d'energia/freqüència (DVFS, throttling).</p><p><b>Impacte directe en el rendiment</b></p><p>Dues CPU amb la mateixa ISA (p. ex., dues generacions de x86-64 o ARM64) poden diferir dràsticament en IPC, amplada de banda de memòria, latència de dependències o sensibilitat a branch mispredicts.</p>"
       }
     },
+    "lbound": {
+      "term": {
+        "en": "Latency bound",
+        "es": "Cota de latencia",
+        "ca": "Cota de latència"
+      },
+      "forms": {
+        "en": [
+          "latency bounds",
+          "latency bound",
+          "latency-bound"
+        ],
+        "es": [
+          "cotas de latencia",
+          "cota de latencia"
+        ],
+        "ca": [
+          "cotes de latència",
+          "cota de latència"
+        ]
+      },
+      "def": {
+        "en": "<p>The minimum time per iteration that the chain of dependences between iterations with the largest latency imposes. It does not go down even with more resources.</p>",
+        "es": "<p>El tiempo mínimo por iteración que impone la cadena de dependencias entre iteraciones de mayor latencia. No baja aunque haya más recursos.</p>",
+        "ca": "<p>El temps mínim per iteració que imposa la cadena de dependències entre iteracions de més latència. No baixa encara que hi hagi més recursos.</p>"
+      }
+    },
     "latency": {
       "term": {
         "en": "Latency",
@@ -1015,36 +1042,9 @@
         ]
       },
       "def": {
-        "en": "<p>The minimum time per iteration that a resource imposes (dispatch, retire or a port): the instructions of the iteration that use the resource ÷ the instructions that the resource serves per cycle.</p>",
-        "es": "<p>El tiempo mínimo por iteración que impone un recurso (despacho, retiro o un puerto): las instrucciones de la iteración que usan el recurso ÷ las instrucciones que el recurso atiende por ciclo.</p>",
-        "ca": "<p>El temps mínim per iteració que imposa un recurs (despatx, retir o un port): les instruccions de la iteració que fan servir el recurs ÷ les instruccions que atén el recurs per cicle.</p>"
-      }
-    },
-    "lbound": {
-      "term": {
-        "en": "Latency bound",
-        "es": "Cota de latencia",
-        "ca": "Cota de latència"
-      },
-      "forms": {
-        "en": [
-          "latency bounds",
-          "latency bound",
-          "latency-bound"
-        ],
-        "es": [
-          "cotas de latencia",
-          "cota de latencia"
-        ],
-        "ca": [
-          "cotes de latència",
-          "cota de latència"
-        ]
-      },
-      "def": {
-        "en": "<p>The minimum time per iteration that the chain of dependences between iterations with the largest latency imposes. It does not go down even with more resources.</p>",
-        "es": "<p>El tiempo mínimo por iteración que impone la cadena de dependencias entre iteraciones de mayor latencia. No baja aunque haya más recursos.</p>",
-        "ca": "<p>El temps mínim per iteració que imposa la cadena de dependències entre iteracions de més latència. No baixa encara que hi hagi més recursos.</p>"
+        "en": "<p>The minimum time per iteration that a resource imposes (dispatch, retire, a port or a group of ports that share instructions): the instructions of the iteration that use the resource ÷ the instructions that the resource serves per cycle.</p>",
+        "es": "<p>El tiempo mínimo por iteración que impone un recurso (despacho, retiro, un puerto o un grupo de puertos que comparten instrucciones): las instrucciones de la iteración que usan el recurso ÷ las instrucciones que el recurso atiende por ciclo.</p>",
+        "ca": "<p>El temps mínim per iteració que imposa un recurs (despatx, retir, un port o un grup de ports que comparteixen instruccions): les instruccions de la iteració que fan servir el recurs ÷ les instruccions que atén el recurs per cicle.</p>"
       }
     },
     "carried": {
