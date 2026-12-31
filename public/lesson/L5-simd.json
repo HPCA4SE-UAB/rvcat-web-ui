@@ -3882,9 +3882,9 @@
           ]
         },
         "description": {
-          "en": "<p class=\"card-key\">Now you can vectorize a reduction, and predict its time.</p><p class=\"card-point\"><b>A reduction</b>: a partial sum in each lane, joined at the end.</p><p class=\"card-point\"><b>The rounding</b>: another order of the additions, other last decimals.</p><p class=\"card-point\"><b>The time</b>: the largest limit per iteration ÷ 4 operations.</p>",
-          "es": "<p class=\"card-key\">Ahora sabes vectorizar una reducción, y predecir su tiempo.</p><p class=\"card-point\"><b>Una reducción</b>: una suma parcial en cada carril, y se juntan al final.</p><p class=\"card-point\"><b>El redondeo</b>: otro orden de las sumas, otros últimos decimales.</p><p class=\"card-point\"><b>El tiempo</b>: el mayor límite por iteración ÷ 4 operaciones.</p>",
-          "ca": "<p class=\"card-key\">Ara saps vectoritzar una reducció, i predir-ne el temps.</p><p class=\"card-point\"><b>Una reducció</b>: una suma parcial a cada carril, i s'ajunten al final.</p><p class=\"card-point\"><b>L'arrodoniment</b>: un altre ordre de les sumes, uns altres últims decimals.</p><p class=\"card-point\"><b>El temps</b>: el límit més gran per iteració ÷ 4 operacions.</p>"
+          "en": "<p class=\"card-key\">Now you can vectorize a reduction, and predict its time.</p><p class=\"card-point\"><b>A reduction</b>: a partial sum in each lane, joined at the end.</p><p class=\"card-point\"><b>The rounding</b>: another order of the additions, other last decimals.</p><p class=\"card-point\"><b>The time</b>: the largest limit per iteration ÷ number of lanes.</p>",
+          "es": "<p class=\"card-key\">Ahora sabes vectorizar una reducción, y predecir su tiempo.</p><p class=\"card-point\"><b>Una reducción</b>: una suma parcial en cada carril, y se juntan al final.</p><p class=\"card-point\"><b>El redondeo</b>: otro orden de las sumas, otros últimos decimales.</p><p class=\"card-point\"><b>El tiempo</b>: el mayor límite por iteración ÷ número de carriles.</p>",
+          "ca": "<p class=\"card-key\">Ara saps vectoritzar una reducció, i predir-ne el temps.</p><p class=\"card-point\"><b>Una reducció</b>: una suma parcial a cada carril, i s'ajunten al final.</p><p class=\"card-point\"><b>L'arrodoniment</b>: un altre ordre de les sumes, uns altres últims decimals.</p><p class=\"card-point\"><b>El temps</b>: el límit més gran per iteració ÷ nombre de carrils.</p>"
         },
         "next": [
           "welcome"
@@ -3916,9 +3916,9 @@
           "ca": "<span class=\"prog\">PREFIX</span> amb SIMD?"
         },
         "questionText": {
-          "en": "<p><span class=\"prog\">PREFIX</span>, from Lesson 4: Y[i] = k * (X[0] + … + X[i]). Its s also goes from one iteration to the next.</p><p><b>Can it be vectorized like <span class=\"prog\">Base</span>?</b></p>",
-          "es": "<p><span class=\"prog\">PREFIX</span>, de la Lección 4: Y[i] = k * (X[0] + … + X[i]). Su s también pasa de una iteración a la siguiente.</p><p><b>¿Se puede vectorizar como <span class=\"prog\">Base</span>?</b></p>",
-          "ca": "<p><span class=\"prog\">PREFIX</span>, de la Lliçó 4: Y[i] = k * (X[0] + … + X[i]). La seva s també passa d'una iteració a la següent.</p><p><b>Es pot vectoritzar com <span class=\"prog\">Base</span>?</b></p>"
+          "en": "<p><span class=\"prog\">PREFIX</span>, from Lesson 4: Y[i] = k * (X[0] + … + X[i]). There is a recurrent addition that goes from one iteration to the next.</p><p><b>Can it be vectorized like <span class=\"prog\">Base</span>?</b></p>",
+          "es": "<p><span class=\"prog\">PREFIX</span>, de la Lección 4: Y[i] = k * (X[0] + … + X[i]). Hay una suma recurrente que pasa de una iteración a la siguiente.</p><p><b>¿Se puede vectorizar como <span class=\"prog\">Base</span>?</b></p>",
+          "ca": "<p><span class=\"prog\">PREFIX</span>, de la Lliçó 4: Y[i] = k * (X[0] + … + X[i]). Hi ha una suma recurrent que passa d'una iteració a la següent.</p><p><b>Es pot vectoritzar com <span class=\"prog\">Base</span>?</b></p>"
         },
         "answerMode": "single",
         "answers": [
@@ -4094,6 +4094,17 @@
               ],
               "press": [
                 "selectProgram:EVEN"
+              ],
+              "text": {
+                "en": "<p>We choose <span class=\"prog\">EVEN</span>.</p>",
+                "es": "<p>Elegimos <span class=\"prog\">EVEN</span>.</p>",
+                "ca": "<p>Triem <span class=\"prog\">EVEN</span>.</p>"
+              }
+            },
+            {
+              "targets": [
+                "#program-source",
+                ".instructions-table"
               ],
               "text": {
                 "en": "<p><span class=\"prog\">EVEN</span>: <code>C[i] = A[2*i] + B[i]</code>. It uses only the even elements of A: A[0], A[2], A[4]…</p>",
@@ -4928,9 +4939,9 @@
           "ca": "El que ja saps fer"
         },
         "description": {
-          "en": "<p class=\"card-point\"><b>Say whether a loop can be vectorized</b>: independent iterations, or a reduction.</p><p class=\"card-point\"><b>Predict the time of its SIMD version</b>: the largest limit per iteration ÷ 4 or 8 operations.</p><p class=\"card-point\"><b>Check that it computes the same</b>, except for the rounding of the floats.</p><p class=\"card-note\">Real processors have SIMD registers of 16, 32 or 64 bytes: 4, 8 or 16 floats.</p>",
-          "es": "<p class=\"card-point\"><b>Decir si un bucle se puede vectorizar</b>: iteraciones independientes, o una reducción.</p><p class=\"card-point\"><b>Predecir el tiempo de su versión SIMD</b>: el mayor límite por iteración ÷ 4 u 8 operaciones.</p><p class=\"card-point\"><b>Comprobar que calcula lo mismo</b>, salvo el redondeo de los floats.</p><p class=\"card-note\">Los procesadores reales tienen registros SIMD de 16, 32 o 64 bytes: 4, 8 o 16 floats.</p>",
-          "ca": "<p class=\"card-point\"><b>Dir si un bucle es pot vectoritzar</b>: iteracions independents, o una reducció.</p><p class=\"card-point\"><b>Predir el temps de la seva versió SIMD</b>: el límit més gran per iteració ÷ 4 o 8 operacions.</p><p class=\"card-point\"><b>Comprovar que calcula el mateix</b>, llevat de l'arrodoniment dels floats.</p><p class=\"card-note\">Els processadors reals tenen registres SIMD de 16, 32 o 64 bytes: 4, 8 o 16 floats.</p>"
+          "en": "<p class=\"card-point\"><b>Say whether a loop can be vectorized</b>: independent iterations, or a reduction.</p><p class=\"card-point\"><b>Predict the time of its SIMD version</b>: the largest limit per iteration ÷ 4 or 8 lanes (operations).</p><p class=\"card-point\"><b>Check that it computes the same</b>, except for the rounding of the floats.</p><p class=\"card-note\">Real processors have SIMD registers of 16, 32 or 64 bytes: 4, 8 or 16 floats.</p>",
+          "es": "<p class=\"card-point\"><b>Decir si un bucle se puede vectorizar</b>: iteraciones independientes, o una reducción.</p><p class=\"card-point\"><b>Predecir el tiempo de su versión SIMD</b>: el mayor límite por iteración ÷ 4 u 8 carriles (operaciones).</p><p class=\"card-point\"><b>Comprobar que calcula lo mismo</b>, salvo el redondeo de los floats.</p><p class=\"card-note\">Los procesadores reales tienen registros SIMD de 16, 32 o 64 bytes: 4, 8 o 16 floats.</p>",
+          "ca": "<p class=\"card-point\"><b>Dir si un bucle es pot vectoritzar</b>: iteracions independents, o una reducció.</p><p class=\"card-point\"><b>Predir el temps de la seva versió SIMD</b>: el límit més gran per iteració ÷ 4 o 8 carrils (operacions).</p><p class=\"card-point\"><b>Comprovar que calcula el mateix</b>, llevat de l'arrodoniment dels floats.</p><p class=\"card-note\">Els processadors reals tenen registres SIMD de 16, 32 o 64 bytes: 4, 8 o 16 floats.</p>"
         },
         "actions": [
           "autorun:off",

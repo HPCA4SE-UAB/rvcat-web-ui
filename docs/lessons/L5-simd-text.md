@@ -322,7 +322,7 @@ We simulate V1-SIMD.
 
 **The rounding**: another order of the additions, other last decimals.
 
-**The time**: the largest limit per iteration ÷ 4 operations.
+**The time**: the largest limit per iteration ÷ number of lanes.
 
 Before you read the conclusions of this part, **answer briefly**, in your own words, these questions:
 
@@ -342,7 +342,7 @@ Before you read the conclusions of this part, **answer briefly**, in your own wo
 
 *id: `q-prefix-simd` · question · single*
 
-PREFIX, from Lesson 4: Y[i] = k * (X[0] + … + X[i]). Its s also goes from one iteration to the next.
+PREFIX, from Lesson 4: Y[i] = k * (X[0] + … + X[i]). There is a recurrent addition that goes from one iteration to the next.
 
 **Can it be vectorized like Base?**
 
@@ -382,23 +382,27 @@ PREFIX, from Lesson 4: Y[i] = k * (X[0] + … + X[i]). Its s also goes from one 
 
 EVEN-SIMD: two loads and a shuffle for the 4 even elements of A; B and C as in SCALE-SIMD.
 
-**C16.1** (Box 1/5)
+**C16.1** (Box 1/6)
+
+We choose EVEN.
+
+**C16.2** (Box 2/6)
 
 EVEN: `C[i] = A[2*i] + B[i]`. It uses only the even elements of A: A[0], A[2], A[4]…
 
-**C16.2** (Box 2/5)
+**C16.3** (Box 3/6)
 
 The iterations of EVEN are independent, as in SCALE. EVEN-SIMD is EVEN with SIMD instructions.
 
-**C16.3** (Box 3/5)
+**C16.4** (Box 4/6)
 
 A vector load brings 4 consecutive elements. To have A[0], A[2], A[4] and A[6], two loads bring A[0] to A[7].
 
-**C16.4** (Box 4/5)
+**C16.5** (Box 5/6)
 
 The **shuffle** joins the even ones in a. With two sources, its pattern numbers the lanes of x from 0 to 3 and those of y from 4 to 7: [0,2,4,6] are the lanes 0 and 2 of x, and 0 and 2 of y.
 
-**C16.5** (Box 5/5)
+**C16.6** (Box 6/6)
 
 Then, as in SCALE-SIMD: B, the addition and the store of C, 4 elements at a time.
 
@@ -603,7 +607,7 @@ We simulate AXPY-AVX.
 
 **Say whether a loop can be vectorized**: independent iterations, or a reduction.
 
-**Predict the time of its SIMD version**: the largest limit per iteration ÷ 4 or 8 operations.
+**Predict the time of its SIMD version**: the largest limit per iteration ÷ 4 or 8 lanes (operations).
 
 **Check that it computes the same**, except for the rounding of the floats.
 
@@ -933,7 +937,7 @@ Simulamos V1-SIMD.
 
 **El redondeo**: otro orden de las sumas, otros últimos decimales.
 
-**El tiempo**: el mayor límite por iteración ÷ 4 operaciones.
+**El tiempo**: el mayor límite por iteración ÷ número de carriles.
 
 Antes de leer las conclusiones de esta parte, **responde brevemente**, con tus palabras, a estas preguntas:
 
@@ -953,7 +957,7 @@ Antes de leer las conclusiones de esta parte, **responde brevemente**, con tus p
 
 *id: `q-prefix-simd` · question · single*
 
-PREFIX, de la Lección 4: Y[i] = k * (X[0] + … + X[i]). Su s también pasa de una iteración a la siguiente.
+PREFIX, de la Lección 4: Y[i] = k * (X[0] + … + X[i]). Hay una suma recurrente que pasa de una iteración a la siguiente.
 
 **¿Se puede vectorizar como Base?**
 
@@ -993,23 +997,27 @@ PREFIX, de la Lección 4: Y[i] = k * (X[0] + … + X[i]). Su s también pasa de 
 
 EVEN-SIMD: dos cargas (load) y un shuffle para los 4 elementos pares de A; B y C como en SCALE-SIMD.
 
-**C16.1** (Recuadro 1/5)
+**C16.1** (Recuadro 1/6)
+
+Elegimos EVEN.
+
+**C16.2** (Recuadro 2/6)
 
 EVEN: `C[i] = A[2*i] + B[i]`. Usa solo los elementos pares de A: A[0], A[2], A[4]…
 
-**C16.2** (Recuadro 2/5)
+**C16.3** (Recuadro 3/6)
 
 Las iteraciones de EVEN son independientes, como en SCALE. EVEN-SIMD es EVEN con instrucciones SIMD.
 
-**C16.3** (Recuadro 3/5)
+**C16.4** (Recuadro 4/6)
 
 Una carga (load) vectorial trae 4 elementos seguidos. Para tener A[0], A[2], A[4] y A[6], dos cargas traen de A[0] a A[7].
 
-**C16.4** (Recuadro 4/5)
+**C16.5** (Recuadro 5/6)
 
 El **shuffle** junta los pares en a. Con dos fuentes, su patrón numera los carriles de x de 0 a 3 y los de y de 4 a 7: [0,2,4,6] son los carriles 0 y 2 de x, y 0 y 2 de y.
 
-**C16.5** (Recuadro 5/5)
+**C16.6** (Recuadro 6/6)
 
 Después, como en SCALE-SIMD: B, la suma y el almacenamiento (store) de C, de 4 en 4.
 
@@ -1214,7 +1222,7 @@ Simulamos AXPY-AVX.
 
 **Decir si un bucle se puede vectorizar**: iteraciones independientes, o una reducción.
 
-**Predecir el tiempo de su versión SIMD**: el mayor límite por iteración ÷ 4 u 8 operaciones.
+**Predecir el tiempo de su versión SIMD**: el mayor límite por iteración ÷ 4 u 8 carriles (operaciones).
 
 **Comprobar que calcula lo mismo**, salvo el redondeo de los floats.
 
@@ -1544,7 +1552,7 @@ Simulem V1-SIMD.
 
 **L'arrodoniment**: un altre ordre de les sumes, uns altres últims decimals.
 
-**El temps**: el límit més gran per iteració ÷ 4 operacions.
+**El temps**: el límit més gran per iteració ÷ nombre de carrils.
 
 Abans de llegir les conclusions d'aquesta part, **respon breument**, amb les teves paraules, aquestes preguntes:
 
@@ -1564,7 +1572,7 @@ Abans de llegir les conclusions d'aquesta part, **respon breument**, amb les tev
 
 *id: `q-prefix-simd` · question · single*
 
-PREFIX, de la Lliçó 4: Y[i] = k * (X[0] + … + X[i]). La seva s també passa d'una iteració a la següent.
+PREFIX, de la Lliçó 4: Y[i] = k * (X[0] + … + X[i]). Hi ha una suma recurrent que passa d'una iteració a la següent.
 
 **Es pot vectoritzar com Base?**
 
@@ -1604,23 +1612,27 @@ PREFIX, de la Lliçó 4: Y[i] = k * (X[0] + … + X[i]). La seva s també passa 
 
 EVEN-SIMD: dues càrregues (load) i un shuffle per als 4 elements parells de A; B i C com a SCALE-SIMD.
 
-**C16.1** (Requadre 1/5)
+**C16.1** (Requadre 1/6)
+
+Triem EVEN.
+
+**C16.2** (Requadre 2/6)
 
 EVEN: `C[i] = A[2*i] + B[i]`. Fa servir només els elements parells de A: A[0], A[2], A[4]…
 
-**C16.2** (Requadre 2/5)
+**C16.3** (Requadre 3/6)
 
 Les iteracions de EVEN són independents, com a SCALE. EVEN-SIMD és EVEN amb instruccions SIMD.
 
-**C16.3** (Requadre 3/5)
+**C16.4** (Requadre 4/6)
 
 Una càrrega (load) vectorial porta 4 elements seguits. Per tenir A[0], A[2], A[4] i A[6], dues càrregues porten d'A[0] a A[7].
 
-**C16.4** (Requadre 4/5)
+**C16.5** (Requadre 5/6)
 
 El **shuffle** ajunta els parells a a. Amb dues fonts, el seu patró numera els carrils de x de 0 a 3 i els de y de 4 a 7: [0,2,4,6] són els carrils 0 i 2 de x, i 0 i 2 de y.
 
-**C16.5** (Requadre 5/5)
+**C16.6** (Requadre 6/6)
 
 Després, com a SCALE-SIMD: B, la suma i l'emmagatzematge (store) de C, de 4 en 4.
 
@@ -1825,7 +1837,7 @@ Simulem AXPY-AVX.
 
 **Dir si un bucle es pot vectoritzar**: iteracions independents, o una reducció.
 
-**Predir el temps de la seva versió SIMD**: el límit més gran per iteració ÷ 4 o 8 operacions.
+**Predir el temps de la seva versió SIMD**: el límit més gran per iteració ÷ 4 o 8 carrils (operacions).
 
 **Comprovar que calcula el mateix**, llevat de l'arrodoniment dels floats.
 
