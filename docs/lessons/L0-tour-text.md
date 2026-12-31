@@ -174,7 +174,7 @@ A **miss** brings a whole block: the next 7 elements of A **hit**.
 
 **C6.2** (Box 2/2)
 
-The whole program: almost all the accesses (136) **hit**, and few miss (7.4%).
+The whole program: almost all the accesses (136) **hit**, and few **miss** (7.4%).
 
 It is not on screen now, but the program takes **`{{cycles}}` cycles**.
 
@@ -214,7 +214,7 @@ Same computation: only the order of the data changes.
 
 *id: `search` · step*
 
-Each step needs the data of the previous one: **`{{cycles}}` cycles**, mostly waiting for the memory.
+Each step needs the data of the previous one: **`{{cycles}}` cycles**, mostly waiting for the memory. **How can we improve performance?**
 
 **C8.1** (Box 1/2)
 
@@ -224,45 +224,17 @@ Each step looks at the element in the middle, and discards half of the table.
 
 **C8.2** (Box 2/2)
 
-The first instruction reads the datum; with it, the last one gives the **b** of the next step.
+The first instruction reads **t**; the following instructions use **t** to provide the **b** of the next step.
 
 The next read cannot start before: it does not know where to look.
 
 **After answering:**
 
-*Box 1/1:* **`{{cycles}}` cycles** for 16 steps: `{{cyclesPerAlgOp|0}}` cycles per step, nearly always waiting for the memory.
+*Box 1/1:* **`{{cycles}}` cycles** for 16 steps: `{{cyclesPerAlgOp|0}}` cycles per step, nearly always waiting for the memory. **How can we improve performance?**
 
 ---
 
-## Card 9 — 7. Two more instructions
-
-*id: `prefetch` · step*
-
-Two new instructions, **PREFETCH**: “bring this datum now, I may need it”.
-
-They ask for the **two** elements that the next step could read. One of them will not be used.
-
-**2 more instructions per step. The time?**
-
-**Choices:**
-
-- More → ✗ Surprise!
-- The same → ✗ Surprise!
-- Less → ✓ Well spotted!
-
-**After answering:**
-
-**40% less.** More instructions… and faster.
-
-**After answering:**
-
-*Box 1/1:* **`{{cycles}}` cycles: 40% fewer.**
-
-More instructions… and faster.
-
----
-
-## Card 10 — What you have seen… and where you will understand it
+## Card 9 — What you have seen… and where you will understand it
 
 *id: `map` · step*
 
@@ -448,7 +420,7 @@ Un **fallo** trae un bloque entero: los 7 elementos siguientes de A **aciertan**
 
 **C6.2** (Recuadro 2/2)
 
-El programa entero: casi todos los accesos (136) **aciertan**, y pocos fallan (7,4%).
+El programa entero: casi todos los accesos (136) **aciertan**, y pocos **fallan** (7,4%).
 
 No se ve ahora, pero el programa tarda **`{{cycles}}` ciclos**.
 
@@ -488,7 +460,7 @@ El mismo cálculo: solo cambia el orden de los datos.
 
 *id: `search` · step*
 
-Cada paso necesita el dato del anterior: **`{{cycles}}` ciclos**, casi siempre esperando a la memoria.
+Cada paso necesita el dato del anterior: **`{{cycles}}` ciclos**, casi siempre esperando a la memoria. **¿Cómo podemos mejorar el rendimiento?**
 
 **C8.1** (Recuadro 1/2)
 
@@ -498,45 +470,17 @@ Cada paso mira el elemento del medio y descarta la mitad de la tabla.
 
 **C8.2** (Recuadro 2/2)
 
-La primera instrucción lee el dato; con él, la última da la **b** del paso siguiente.
+La primera instrucción lee **t**; las instrucciones siguientes usan **t** para dar la **b** del paso siguiente.
 
 La lectura siguiente no puede empezar antes: no sabe dónde mirar.
 
 **Después de responder:**
 
-*Recuadro 1/1:* **`{{cycles}}` ciclos** para 16 pasos: `{{cyclesPerAlgOp|0}}` ciclos por paso, casi siempre esperando a la memoria.
+*Recuadro 1/1:* **`{{cycles}}` ciclos** para 16 pasos: `{{cyclesPerAlgOp|0}}` ciclos por paso, casi siempre esperando a la memoria. **¿Cómo podemos mejorar el rendimiento?**
 
 ---
 
-## Tarjeta 9 — 7. Dos instrucciones más
-
-*id: `prefetch` · step*
-
-Dos instrucciones nuevas, **PREFETCH**: «trae ya este dato, que quizá lo necesite».
-
-Piden los **dos** elementos que podría leer el paso siguiente. Uno de ellos sobrará.
-
-**2 instrucciones más por paso. ¿El tiempo?**
-
-**Opciones:**
-
-- Más → ✗ ¡Sorpresa!
-- Igual → ✗ ¡Sorpresa!
-- Menos → ✓ ¡Bien visto!
-
-**Después de responder:**
-
-**Un 40% menos.** Más instrucciones… y más rápido.
-
-**Después de responder:**
-
-*Recuadro 1/1:* **`{{cycles}}` ciclos: un 40% menos.**
-
-Más instrucciones… y más rápido.
-
----
-
-## Tarjeta 10 — Lo que has visto… y dónde lo entenderás
+## Tarjeta 9 — Lo que has visto… y dónde lo entenderás
 
 *id: `map` · step*
 
@@ -722,7 +666,7 @@ Una **fallada** porta un bloc sencer: els 7 elements següents d'A **encerten**.
 
 **C6.2** (Requadre 2/2)
 
-El programa sencer: gairebé tots els accessos (136) **encerten**, i pocs fallen (7,4%).
+El programa sencer: gairebé tots els accessos (136) **encerten**, i pocs **fallen** (7,4%).
 
 Ara no es veu, però el programa triga **`{{cycles}}` cicles**.
 
@@ -762,7 +706,7 @@ El mateix càlcul: només canvia l'ordre de les dades.
 
 *id: `search` · step*
 
-Cada pas necessita la dada de l'anterior: **`{{cycles}}` cicles**, gairebé sempre esperant la memòria.
+Cada pas necessita la dada de l'anterior: **`{{cycles}}` cicles**, gairebé sempre esperant la memòria. **Com podem millorar el rendiment?**
 
 **C8.1** (Requadre 1/2)
 
@@ -772,45 +716,17 @@ Cada pas mira l'element del mig i descarta la meitat de la taula.
 
 **C8.2** (Requadre 2/2)
 
-La primera instrucció llegeix la dada; amb ella, l'última dona la **b** del pas següent.
+La primera instrucció llegeix **t**; les instruccions següents fan servir **t** per donar la **b** del pas següent.
 
 La lectura següent no pot començar abans: no sap on mirar.
 
 **Després de respondre:**
 
-*Requadre 1/1:* **`{{cycles}}` cicles** per a 16 passos: `{{cyclesPerAlgOp|0}}` cicles per pas, gairebé sempre esperant la memòria.
+*Requadre 1/1:* **`{{cycles}}` cicles** per a 16 passos: `{{cyclesPerAlgOp|0}}` cicles per pas, gairebé sempre esperant la memòria. **Com podem millorar el rendiment?**
 
 ---
 
-## Targeta 9 — 7. Dues instruccions més
-
-*id: `prefetch` · step*
-
-Dues instruccions noves, **PREFETCH**: «porta ja aquesta dada, que potser la necessitaré».
-
-Demanen els **dos** elements que podria llegir el pas següent. Un d'ells sobrarà.
-
-**2 instruccions més per pas. El temps?**
-
-**Opcions:**
-
-- Més → ✗ Sorpresa!
-- Igual → ✗ Sorpresa!
-- Menys → ✓ Ben vist!
-
-**Després de respondre:**
-
-**Un 40% menys.** Més instruccions… i més ràpid.
-
-**Després de respondre:**
-
-*Requadre 1/1:* **`{{cycles}}` cicles: un 40% menys.**
-
-Més instruccions… i més ràpid.
-
----
-
-## Targeta 10 — El que has vist… i on ho entendràs
+## Targeta 9 — El que has vist… i on ho entendràs
 
 *id: `map` · step*
 

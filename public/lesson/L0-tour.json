@@ -133,44 +133,6 @@
             {"text": "if c go to Loop", "type": "BRANCH", "oper": "", "size": "", "destin": "", "source1": "c", "source2": "", "source3": "", "constant": "", "stride": 1, "lanes": 1, "cLine": 3}
           ],
           "epilogue": []
-        },
-        {
-          "name": "BSEARCH-pf1",
-          "description": "int search ( int A[], int n, int key ) {\n  int b = 0;\n  while ( n > 1 ) {\n    int h = n / 2;\n    int t = A[b+h];\n    // next probe, if in the lower half:\n    __builtin_prefetch(&A[b + h/2]);\n    // next probe, if in the upper half:\n    __builtin_prefetch(&A[b + h + h/2]);\n    b = (t < key) ? b+h : b;\n    n = n - h;\n  }\n  return b;\n}",
-          "sourceNote": {"en": "2 software prefetches: the probes of the next iteration, one for each half (only one is right)", "es": "2 prefetches por software: las consultas de la iteración siguiente, una por cada mitad (solo una es la buena)", "ca": "2 prefetches per programari: les consultes de la iteració següent, una per cada meitat (només una és la bona)"},
-          "compile": "gcc -O3 -march=native SEARCH.c -o BSEARCH-pf1",
-          "N": 16,
-          "vlen": null,
-          "rep": 1,
-          "repIndependent": true,
-          "repStrides": {},
-          "mapWidth": {},
-          "declarations": [
-            {"name": "A", "role": "array", "type": "INT", "size": "word"},
-            {"name": "b", "role": "data", "type": "INT", "size": "word"},
-            {"name": "h", "role": "data", "type": "INT", "size": "word"},
-            {"name": "n", "role": "data", "type": "INT", "size": "word"},
-            {"name": "t", "role": "data", "type": "INT", "size": "word"},
-            {"name": "key", "role": "read-only", "type": "INT", "size": "word"},
-            {"name": "lt", "role": "condition", "type": "INT", "size": "word"},
-            {"name": "c", "role": "condition", "type": "INT", "size": "word"},
-            {"name": "b_new", "role": "data", "type": "INT", "size": "word"}
-          ],
-          "data": {"seed": 5, "arrays": {"A": {"length": "1 << N", "init": {"kind": "range", "start": 0, "step": 2}}}, "registers": {"n": "1 << N", "key": 37771}, "results": ["b"]},
-          "instruction_list": [
-            {"text": "b = 0", "type": "INT", "oper": "ARITH", "size": "word", "destin": "b", "source1": "", "source2": "", "source3": "", "constant": "0", "stride": 1, "lanes": 1, "cLine": 2},
-            {"label": "Loop", "text": "h = n >> 1", "type": "INT", "oper": "SHIFT", "size": "word", "destin": "h", "source1": "n", "source2": "", "source3": "", "constant": "1", "stride": 1, "lanes": 1, "cLine": 4},
-            {"text": "t = A[b+h]", "type": "MEM", "oper": "LOAD", "size": "word", "destin": "t", "source1": "b", "source2": "A", "source3": "h", "constant": "", "stride": 0, "lanes": 1, "cLine": 5},
-            {"text": "prefetch A[b+(h>>1)]", "type": "MEM", "oper": "PREFETCH", "size": "word", "destin": "", "source1": "b", "source2": "A", "source3": "h", "constant": "", "stride": 0, "lanes": 1, "cLine": 7},
-            {"text": "prefetch A[b+h+(h>>1)]", "type": "MEM", "oper": "PREFETCH", "size": "word", "destin": "", "source1": "b", "source2": "A", "source3": "h", "constant": "", "stride": 0, "lanes": 1, "cLine": 9},
-            {"text": "lt = t < key", "type": "INT", "oper": "ARITH", "size": "word", "destin": "lt", "source1": "t", "source2": "key", "source3": "", "constant": "", "stride": 1, "lanes": 1, "cLine": 10},
-            {"text": "b_new = b+h", "type": "INT", "oper": "ARITH", "size": "word", "destin": "b_new", "source1": "b", "source2": "h", "source3": "", "constant": "", "stride": 1, "lanes": 1, "cLine": 10},
-            {"text": "b = lt ? b_new : b", "type": "INT", "oper": "ARITH", "size": "word", "destin": "b", "source1": "lt", "source2": "b_new", "source3": "b", "constant": "", "stride": 1, "lanes": 1, "cLine": 10},
-            {"text": "n = n - h", "type": "INT", "oper": "ARITH", "size": "word", "destin": "n", "source1": "n", "source2": "h", "source3": "", "constant": "", "stride": 1, "lanes": 1, "cLine": 11},
-            {"text": "c = n > 1", "type": "INT", "oper": "ARITH", "size": "word", "destin": "c", "source1": "n", "source2": "", "source3": "", "constant": "1", "stride": 1, "lanes": 1, "cLine": 3},
-            {"text": "if c go to Loop", "type": "BRANCH", "oper": "", "size": "", "destin": "", "source1": "c", "source2": "", "source3": "", "constant": "", "stride": 1, "lanes": 1, "cLine": 3}
-          ],
-          "epilogue": []
         }
     ],
     "processors": [
@@ -1112,9 +1074,9 @@
                             ],
                             "next": true,
                             "text": {
-                                "en": "<p>The whole program: almost all the accesses (136) <b>hit</b>, and few miss (7.4%).</p><p>It is not on screen now, but the program takes <b>{{cycles}} cycles</b>.</p>",
-                                "es": "<p>El programa entero: casi todos los accesos (136) <b>aciertan</b>, y pocos fallan (7,4%).</p><p>No se ve ahora, pero el programa tarda <b>{{cycles}} ciclos</b>.</p>",
-                                "ca": "<p>El programa sencer: gairebé tots els accessos (136) <b>encerten</b>, i pocs fallen (7,4%).</p><p>Ara no es veu, però el programa triga <b>{{cycles}} cicles</b>.</p>"
+                                "en": "<p>The whole program: almost all the accesses (136) <b style=\"color:#2e7d32\">hit</b>, and few <b style=\"color:#c62828\">miss</b> (7.4%).</p><p>It is not on screen now, but the program takes <b>{{cycles}} cycles</b>.</p>",
+                                "es": "<p>El programa entero: casi todos los accesos (136) <b style=\"color:#2e7d32\">aciertan</b>, y pocos <b style=\"color:#c62828\">fallan</b> (7,4%).</p><p>No se ve ahora, pero el programa tarda <b>{{cycles}} ciclos</b>.</p>",
+                                "ca": "<p>El programa sencer: gairebé tots els accessos (136) <b style=\"color:#2e7d32\">encerten</b>, i pocs <b style=\"color:#c62828\">fallen</b> (7,4%).</p><p>Ara no es veu, però el programa triga <b>{{cycles}} cicles</b>.</p>"
                             }
                         }
                     ]
@@ -1208,7 +1170,7 @@
                     "ca": "<p><b>Un 40% més.</b> Cada accés salta a un altre bloc, i a la cache només n'hi caben 4.</p>"
                 },
                 "next": [
-                    "map"
+                    "search"
                 ],
                 "nextLabels": [
                     {
@@ -1273,9 +1235,9 @@
                     "ca": "6. Una cerca binària"
                 },
                 "description": {
-                    "en": "<p>Each step needs the data of the previous one: <b>{{cycles}} cycles</b>, mostly waiting for the memory.</p>",
-                    "es": "<p>Cada paso necesita el dato del anterior: <b>{{cycles}} ciclos</b>, casi siempre esperando a la memoria.</p>",
-                    "ca": "<p>Cada pas necessita la dada de l'anterior: <b>{{cycles}} cicles</b>, gairebé sempre esperant la memòria.</p>"
+                    "en": "<p>Each step needs the data of the previous one: <b>{{cycles}} cycles</b>, mostly waiting for the memory. <b class=\"card-ask\">How can we improve performance?</b></p>",
+                    "es": "<p>Cada paso necesita el dato del anterior: <b>{{cycles}} ciclos</b>, casi siempre esperando a la memoria. <b class=\"card-ask\">¿Cómo podemos mejorar el rendimiento?</b></p>",
+                    "ca": "<p>Cada pas necessita la dada de l'anterior: <b>{{cycles}} cicles</b>, gairebé sempre esperant la memòria. <b class=\"card-ask\">Com podem millorar el rendiment?</b></p>"
                 },
                 "actions": [
                     "selectProcessor:GC-search",
@@ -1289,7 +1251,7 @@
                     "runSimulation"
                 ],
                 "next": [
-                    "prefetch"
+                    "map"
                 ],
                 "nextLabels": [
                     {
@@ -1318,9 +1280,9 @@
                                 "tr[data-instr=\"2\"], tr[data-instr=\"3\"], tr[data-instr=\"4\"], tr[data-instr=\"5\"]"
                             ],
                             "text": {
-                                "en": "<p>The first instruction reads the datum; with it, the last one gives the <b>b</b> of the next step.</p><p>The next read cannot start before: it does not know where to look.</p>",
-                                "es": "<p>La primera instrucción lee el dato; con él, la última da la <b>b</b> del paso siguiente.</p><p>La lectura siguiente no puede empezar antes: no sabe dónde mirar.</p>",
-                                "ca": "<p>La primera instrucció llegeix la dada; amb ella, l'última dona la <b>b</b> del pas següent.</p><p>La lectura següent no pot començar abans: no sap on mirar.</p>"
+                                "en": "<p>The first instruction reads <b>t</b>; the following instructions use <b>t</b> to provide the <b>b</b> of the next step.</p><p>The next read cannot start before: it does not know where to look.</p>",
+                                "es": "<p>La primera instrucción lee <b>t</b>; las instrucciones siguientes usan <b>t</b> para dar la <b>b</b> del paso siguiente.</p><p>La lectura siguiente no puede empezar antes: no sabe dónde mirar.</p>",
+                                "ca": "<p>La primera instrucció llegeix <b>t</b>; les instruccions següents fan servir <b>t</b> per donar la <b>b</b> del pas següent.</p><p>La lectura següent no pot començar abans: no sap on mirar.</p>"
                             },
                             "mark": [
                                 "tr[data-instr=\"2\"]",
@@ -1339,9 +1301,9 @@
                             ],
                             "next": true,
                             "text": {
-                                "en": "<p><b>{{cycles}} cycles</b> for 16 steps: {{cyclesPerAlgOp|0}} cycles per step, nearly always waiting for the memory.</p>",
-                                "es": "<p><b>{{cycles}} ciclos</b> para 16 pasos: {{cyclesPerAlgOp|0}} ciclos por paso, casi siempre esperando a la memoria.</p>",
-                                "ca": "<p><b>{{cycles}} cicles</b> per a 16 passos: {{cyclesPerAlgOp|0}} cicles per pas, gairebé sempre esperant la memòria.</p>"
+                                "en": "<p><b>{{cycles}} cycles</b> for 16 steps: {{cyclesPerAlgOp|0}} cycles per step, nearly always waiting for the memory. <b class=\"card-ask\">How can we improve performance?</b></p>",
+                                "es": "<p><b>{{cycles}} ciclos</b> para 16 pasos: {{cyclesPerAlgOp|0}} ciclos por paso, casi siempre esperando a la memoria. <b class=\"card-ask\">¿Cómo podemos mejorar el rendimiento?</b></p>",
+                                "ca": "<p><b>{{cycles}} cicles</b> per a 16 passos: {{cyclesPerAlgOp|0}} cicles per pas, gairebé sempre esperant la memòria. <b class=\"card-ask\">Com podem millorar el rendiment?</b></p>"
                             }
                         }
                     ]
@@ -1351,112 +1313,6 @@
                     "#operations-item",
                     "#cycles-item"
                 ]
-            },
-            {
-                "id": "prefetch",
-                "type": "step",
-                "style": "guide",
-                "title": {
-                    "en": "7. Two more instructions",
-                    "es": "7. Dos instrucciones más",
-                    "ca": "7. Dues instruccions més"
-                },
-                "description": {
-                    "en": "<p>Two new instructions, <b>PREFETCH</b>: “bring this datum now, I may need it”.</p><p>They ask for the <b>two</b> elements that the next step could read. One of them will not be used.</p><p><b>2 more instructions per step. The time?</b></p>",
-                    "es": "<p>Dos instrucciones nuevas, <b>PREFETCH</b>: «trae ya este dato, que quizá lo necesite».</p><p>Piden los <b>dos</b> elementos que podría leer el paso siguiente. Uno de ellos sobrará.</p><p><b>2 instrucciones más por paso. ¿El tiempo?</b></p>",
-                    "ca": "<p>Dues instruccions noves, <b>PREFETCH</b>: «porta ja aquesta dada, que potser la necessitaré».</p><p>Demanen els <b>dos</b> elements que podria llegir el pas següent. Un d'ells sobrarà.</p><p><b>2 instruccions més per pas. El temps?</b></p>"
-                },
-                "actions": [
-                    "selectProcessor:GC-search",
-                    "selectProgram:BSEARCH-pf1",
-                    "setN:16",
-                    "switchTo:simulationComponent",
-                    "sourceCode:open"
-                ],
-                "choices": [
-                    {
-                        "label": {
-                            "en": "More",
-                            "es": "Más",
-                            "ca": "Més"
-                        },
-                        "actions": [
-                            "runSimulation"
-                        ],
-                        "reply": {
-                            "en": "✗ Surprise!",
-                            "es": "✗ ¡Sorpresa!",
-                            "ca": "✗ Sorpresa!"
-                        }
-                    },
-                    {
-                        "label": {
-                            "en": "The same",
-                            "es": "Igual",
-                            "ca": "Igual"
-                        },
-                        "actions": [
-                            "runSimulation"
-                        ],
-                        "reply": {
-                            "en": "✗ Surprise!",
-                            "es": "✗ ¡Sorpresa!",
-                            "ca": "✗ Sorpresa!"
-                        }
-                    },
-                    {
-                        "label": {
-                            "en": "Less",
-                            "es": "Menos",
-                            "ca": "Menys"
-                        },
-                        "actions": [
-                            "runSimulation"
-                        ],
-                        "reply": {
-                            "en": "✓ Well spotted!",
-                            "es": "✓ ¡Bien visto!",
-                            "ca": "✓ Ben vist!"
-                        }
-                    }
-                ],
-                "doneDescription": {
-                    "en": "<p><b>40% less.</b> More instructions… and faster.</p>",
-                    "es": "<p><b>Un 40% menos.</b> Más instrucciones… y más rápido.</p>",
-                    "ca": "<p><b>Un 40% menys.</b> Més instruccions… i més ràpid.</p>"
-                },
-                "next": [
-                    "map"
-                ],
-                "nextLabels": [
-                    {
-                        "en": "Continue ▶",
-                        "es": "Continuar ▶",
-                        "ca": "Continua ▶"
-                    }
-                ],
-                "doneGuide": {
-                    "stops": [
-                        {
-                            "targets": [
-                                "#cycles-per-alg-op-item",
-                                "#operations-item",
-                                "#cycles-item"
-                            ],
-                            "next": true,
-                            "text": {
-                                "en": "<p><b>{{cycles}} cycles: 40% fewer.</b></p><p>More instructions… and faster.</p>",
-                                "es": "<p><b>{{cycles}} ciclos: un 40% menos.</b></p><p>Más instrucciones… y más rápido.</p>",
-                                "ca": "<p><b>{{cycles}} cicles: un 40% menys.</b></p><p>Més instruccions… i més ràpid.</p>"
-                            }
-                        }
-                    ]
-                },
-                "targets": [
-                    "#program-source .ps-line:nth-child(6), #program-source .ps-line:nth-child(7), #program-source .ps-line:nth-child(8), #program-source .ps-line:nth-child(9)",
-                    "tr[data-instr=\"3\"], tr[data-instr=\"4\"]"
-                ],
-                "link": true
             },
             {
                 "id": "map",
