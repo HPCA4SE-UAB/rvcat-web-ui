@@ -31,7 +31,9 @@
     "L3-bounds",
     "L4-ports",
     "L5-simd",
-    "L6-branches"
+    "L6-locality",
+    "L7-cache",
+    "L8-branches"
   ],
   "studentLessons": [
     "L0-tour",

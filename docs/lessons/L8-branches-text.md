@@ -1,14 +1,14 @@
-# English: Lesson 6. What if the path depends on the data?
+# English: Lesson 8. What if the path depends on the data?
 
 A loop with an if: how the processor guesses the branches, what a wrong guess costs, and how a SIMD mask removes the branch.
 
 Four short parts, about 50 minutes in all. Do Lessons 1 to 5 first.
 
-*Text of the lesson `L6-branches` (v1). The values in `{{…}}` are computed by RVCAT when shown (results of the simulation or answers of the student).*
+*Text of the lesson `L8-branches` (v1). The values in `{{…}}` are computed by RVCAT when shown (results of the simulation or answers of the student).*
 
 ---
 
-## Card 1 — Lesson 6. What if the path depends on the data?
+## Card 1 — Lesson 8. What if the path depends on the data?
 
 *id: `welcome` · step*
 
@@ -324,7 +324,7 @@ CondMove-sorted: 2,540 cycles, 3 mispredictions. CondMove-random: 8,076 cycles, 
 
 **The minimum**, with the method of Lesson 3: P1, 2 loads and half a store per iteration (the if skips it half of the times), 2.5 cycles.
 
-**The cost**: about 11 cycles, measured. It depends on how long the branch waits for its data (the resolution), plus the penalty, 5 in L6-CPU.
+**The cost**: about 11 cycles, measured. It depends on how long the branch waits for its data (the resolution), plus the penalty, 5 in L8-CPU.
 
 CondMove-random: 2.5 + 0.489 × 11.4 = 8.1 cycles per operation.  
 CondMove-sorted: 2.5 + 0.003 × 11.4 = 2.54.
@@ -564,17 +564,17 @@ Does it compute the same? We compare its results with those of IF-else.
 
 Real processors use the history of the branches to predict them, but no predictor guesses random data.
 
-# Castellano: Lección 6. ¿Y si el camino depende de los datos?
+# Castellano: Lección 8. ¿Y si el camino depende de los datos?
 
 Un bucle con un if: cómo adivina el procesador los saltos, cuánto cuesta equivocarse, y cómo una máscara SIMD quita el salto.
 
 Cuatro partes cortas, unos 50 minutos en total. Haz antes las lecciones 1 a 5.
 
-*Texto de la lección `L6-branches` (v1). Los valores entre `{{…}}` los calcula RVCAT al mostrarlos (resultados de la simulación o respuestas del estudiante).*
+*Texto de la lección `L8-branches` (v1). Los valores entre `{{…}}` los calcula RVCAT al mostrarlos (resultados de la simulación o respuestas del estudiante).*
 
 ---
 
-## Tarjeta 1 — Lección 6. ¿Y si el camino depende de los datos?
+## Tarjeta 1 — Lección 8. ¿Y si el camino depende de los datos?
 
 *id: `welcome` · step*
 
@@ -890,7 +890,7 @@ CondMove-sorted: 2.540 ciclos, 3 predicciones erróneas. CondMove-random: 8.076 
 
 **El mínimo**, con el método de la Lección 3: P1, 2 cargas (load) y medio almacenamiento (store) por iteración (el if lo salta la mitad de las veces), 2,5 ciclos.
 
-**El coste**: unos 11 ciclos, medidos. Depende de cuánto espera el salto a sus datos (la resolución), más la penalización, 5 en L6-CPU.
+**El coste**: unos 11 ciclos, medidos. Depende de cuánto espera el salto a sus datos (la resolución), más la penalización, 5 en L8-CPU.
 
 CondMove-random: 2,5 + 0,489 × 11,4 = 8,1 ciclos por operación.  
 CondMove-sorted: 2,5 + 0,003 × 11,4 = 2,54.
@@ -1130,17 +1130,17 @@ Simulamos IF-simd (N = 1.000).
 
 Los procesadores reales usan la historia de los saltos para predecirlos, pero ningún predictor adivina datos aleatorios.
 
-# Català: Lliçó 6. I si el camí depèn de les dades?
+# Català: Lliçó 8. I si el camí depèn de les dades?
 
 Un bucle amb un if: com endevina el processador els salts, quant costa equivocar-se, i com una màscara SIMD treu el salt.
 
 Quatre parts curtes, uns 50 minuts en total. Fes abans les lliçons 1 a 5.
 
-*Text de la lliçó `L6-branches` (v1). Els valors entre `{{…}}` els calcula RVCAT en mostrar-los (resultats de la simulació o respostes de l'estudiant).*
+*Text de la lliçó `L8-branches` (v1). Els valors entre `{{…}}` els calcula RVCAT en mostrar-los (resultats de la simulació o respostes de l'estudiant).*
 
 ---
 
-## Targeta 1 — Lliçó 6. I si el camí depèn de les dades?
+## Targeta 1 — Lliçó 8. I si el camí depèn de les dades?
 
 *id: `welcome` · step*
 
@@ -1456,7 +1456,7 @@ CondMove-sorted: 2.540 cicles, 3 prediccions errònies. CondMove-random: 8.076 c
 
 **El mínim**, amb el mètode de la Lliçó 3: P1, 2 càrregues (load) i mig emmagatzematge (store) per iteració (l'if el salta la meitat de les vegades), 2,5 cicles.
 
-**El cost**: uns 11 cicles, mesurats. Depèn de quant espera el salt les seves dades (la resolució), més la penalització, 5 a L6-CPU.
+**El cost**: uns 11 cicles, mesurats. Depèn de quant espera el salt les seves dades (la resolució), més la penalització, 5 a L8-CPU.
 
 CondMove-random: 2,5 + 0,489 × 11,4 = 8,1 cicles per operació.  
 CondMove-sorted: 2,5 + 0,003 × 11,4 = 2,54.

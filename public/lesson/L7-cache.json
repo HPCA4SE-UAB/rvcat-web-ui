@@ -1,9 +1,9 @@
 {
-  "lesson": "L2-cache",
+  "lesson": "L7-cache",
   "title": {
-    "en": "Lesson 2: the cache and a sum of a vector",
-    "es": "Lección 2: la cache y la suma de un vector",
-    "ca": "Lliçó 2: la cache i la suma d'un vector"
+    "en": "Lesson 7. The cache and a sum of a vector",
+    "es": "Lección 7. La cache y la suma de un vector",
+    "ca": "Lliçó 7. La cache i la suma d'un vector"
   },
   "description": {
     "en": "<p>Four versions of a loop that adds the elements of a vector (scalar, SIMD, and unrolled with several accumulators) on a processor like the Golden Cove core: latency and throughput.</p>",
@@ -893,11 +893,11 @@
     }
   },
   "tutorial": {
-    "id": "L2-cache-tutorial",
+    "id": "L7-cache-tutorial",
     "name": {
-      "en": "Lesson 2: the cache and a sum of a vector",
-      "es": "Lección 2: la cache y la suma de un vector",
-      "ca": "Lliçó 2: la cache i la suma d'un vector"
+      "en": "Lesson 7. The cache and a sum of a vector",
+      "es": "Lección 7. La cache y la suma de un vector",
+      "ca": "Lliçó 7. La cache i la suma d'un vector"
     },
     "description": {
       "en": "Cache performance",
@@ -910,9 +910,9 @@
         "id": "welcome",
         "type": "step",
         "title": {
-          "en": "Lesson 2: the cache and a sum of a vector",
-          "es": "Lección 2: la cache y la suma de un vector",
-          "ca": "Lliçó 2: la cache i la suma d'un vector"
+          "en": "Lesson 7. The cache and a sum of a vector",
+          "es": "Lección 7. La cache y la suma de un vector",
+          "ca": "Lliçó 7. La cache i la suma d'un vector"
         },
         "selector": "#program-source",
         "anchor": "#right-panel",

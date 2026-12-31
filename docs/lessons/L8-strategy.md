@@ -1,6 +1,6 @@
 # L0D "What if the path depends on the data?": teaching strategy
 
-> Since 2026-12-30 this is Lesson 6 (L6-branches, before L0D-branches), with the processor L6-CPU (before L4-CPU). See split-strategy.md. Below, Lessons 1-3 are the present Lessons 1-5.
+> Since 2026-12-30 this is Lesson 6 (L6-branches, before L0D-branches), with the processor L6-CPU (before L4-CPU); since 2026-12-31, Lesson 8 (L8-branches, processor L8-CPU), after the two lessons of the cache. See split-strategy.md. Below, Lessons 1-3 are the present Lessons 1-5.
 
 The method and the meaning of the four questions: `.claude/skills/rvcat-lessons/strategy.md`.
 **Status**: agreed on 2026-12-28; version 1 of the cards in `public/lesson/L0D-branches.json` (24 cards), pending

@@ -16,7 +16,9 @@ a new notation: the number of the lesson in the id.
 | 3 | L3-bounds | L0B-bounds, parts 1-3 | L3-CPU (was L2-CPU) |
 | 4 | L4-ports | L0B-bounds, parts 4-5 | L3-CPU, L4-FLOAT, L4-MEM, L4-BOTH (were L2-*) |
 | 5 | L5-simd | L0C-simd | L5-CPU (was L3-CPU) |
-| 6 | L6-branches | L0D-branches | L6-CPU (was L4-CPU) |
+| 6 | L6-locality | L1-locality (old series) | GC-small |
+| 7 | L7-cache | L2-cache (old series) | GC-base |
+| 8 | L8-branches | L0D-branches (Lesson 6 until 2026-12-31) | L8-CPU (was L6-CPU, before L4-CPU) |
 
 The author proposed "L2-bounds" for Lesson 2 as an example; the new Lesson 2 is about the critical
 path and the latency bound, and the method with the bounds is in Lesson 3, so the proposal is
@@ -27,6 +29,8 @@ L2-* -> L3-*, so that no name is used twice.
 
 The old series (L1-locality, L2-cache, L3-prefetch, L4-branches, titled "Lección 1: …" to
 "Lección 4: …") collides with the new numbers in the ids and in the titles. Decided: out of the menu (public/index.json); the files stay in the repository until they are rewritten.
+On 2026-12-31 the two lessons of the cache come back as Lessons 6 and 7 (L6-locality, L7-cache), and the
+branches go to Lesson 8 (L8-branches, L8-CPU); L3-prefetch and L4-branches stay out of the menu.
 
 ## The parts of each lesson
 

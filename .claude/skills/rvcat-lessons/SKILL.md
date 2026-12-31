@@ -296,7 +296,7 @@ A good sequence: model (program, rule) -> question that applies it to a small ca
 | Teaching strategy of the lessons (L0: the model) | `docs/lessons/ID-strategy.md` |
 | Lesson format, every card field, locks, completion code, records | `docs/lessons.md` |
 | Program format and coherence rules (strides, lanes, offsets, texts of instructions) | `docs/program-editor-rules.md` |
-| The published lessons (models of style; L4: programs with labels) | `public/lesson/L0-tour.json`, `L1-ooo.json` … `L6-branches.json`; the old series `L1-locality.json` … `L4-branches.json`, out of the menu |
+| The published lessons (models of style; L4: programs with labels) | `public/lesson/L0-tour.json`, `L1-ooo.json` … `L8-branches.json` (L6-locality and L7-cache: the cache); the old `L3-prefetch.json` and `L4-branches.json`, out of the menu |
 | Actions of the cards | `src/tutorialActions.js` (`TUTORIAL_ACTIONS`) |
 | Live values | `src/tutorialValues.js` |
 | Hideable parts, lesson validation | `src/lessons.js` (`LESSON_PARTS`, `validateLesson`) |

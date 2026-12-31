@@ -229,7 +229,8 @@
 
   // Lessons renamed (old id -> new id): the progress of each student and the lesson in progress move
   // to the new id, and the old lesson leaves the list
-  const RENAMED = { 'L1-cache': 'L2-cache', 'L2-prefetch': 'L3-prefetch' }
+  const RENAMED = { 'L1-cache': 'L7-cache', 'L2-prefetch': 'L3-prefetch', 'L1-locality': 'L6-locality', 'L2-cache': 'L7-cache',
+                    'L6-branches': 'L8-branches' }
   function migrateRenamedLessons() {
     try {
       const keys = Array.from({ length: localStorage.length }, (_, i) => localStorage.key(i))

@@ -1,9 +1,9 @@
 {
-  "lesson": "L6-branches",
+  "lesson": "L8-branches",
   "title": {
-    "en": "Lesson 6. What if the path depends on the data?",
-    "es": "Lección 6. ¿Y si el camino depende de los datos?",
-    "ca": "Lliçó 6. I si el camí depèn de les dades?"
+    "en": "Lesson 8. What if the path depends on the data?",
+    "es": "Lección 8. ¿Y si el camino depende de los datos?",
+    "ca": "Lliçó 8. I si el camí depèn de les dades?"
   },
   "description": {
     "en": "<p>A loop with an if: how the processor guesses the branches, what a wrong guess costs, and how a SIMD mask removes the branch.</p><p>Four short parts, about 50 minutes in all. Do Lessons 1 to 5 first.</p>",
@@ -1673,7 +1673,7 @@
   ],
   "processors": [
     {
-      "name": "L6-CPU",
+      "name": "L8-CPU",
       "dispatch": 4,
       "retire": 4,
       "ROBsize": 100,
@@ -1723,7 +1723,7 @@
   ],
   "start": {
     "program": "CondMove-sorted",
-    "processor": "L6-CPU",
+    "processor": "L8-CPU",
     "N": 16
   },
   "hidden": [
@@ -1758,8 +1758,8 @@
     }
   },
   "tutorial": {
-    "id": "L6-branches-tutorial",
-    "name": "L6-branches",
+    "id": "L8-branches-tutorial",
+    "name": "L8-branches",
     "flowVersion": 2,
     "steps": [
       {
@@ -1822,9 +1822,9 @@
           }
         },
         "title": {
-          "en": "Lesson 6. What if the path depends on the data?",
-          "es": "Lección 6. ¿Y si el camino depende de los datos?",
-          "ca": "Lliçó 6. I si el camí depèn de les dades?"
+          "en": "Lesson 8. What if the path depends on the data?",
+          "es": "Lección 8. ¿Y si el camino depende de los datos?",
+          "ca": "Lliçó 8. I si el camí depèn de les dades?"
         },
         "description": {
           "en": "<p>In Lessons 1 to 5 every iteration ran the same instructions. With an <b>if</b>, the path depends on the data, and the processor must guess the path of the execution before it knows the result of the if. In this lesson you find out what a wrong guess costs, and how to avoid it.</p><p>Do the <b>four parts</b> in order: at the end of each one you come back here.</p>",
@@ -1914,7 +1914,7 @@
         "actions": [
           "autorun:off",
           "revertProcessor",
-          "selectProcessor:L6-CPU",
+          "selectProcessor:L8-CPU",
           "sidePanel:show",
           "programView:perf",
           "switchTo:simulationComponent",
@@ -1998,7 +1998,7 @@
         "actions": [
           "autorun:off",
           "revertProcessor",
-          "selectProcessor:L6-CPU",
+          "selectProcessor:L8-CPU",
           "sidePanel:show",
           "programView:perf",
           "switchTo:simulationComponent",
@@ -2097,7 +2097,7 @@
         "actions": [
           "autorun:off",
           "revertProcessor",
-          "selectProcessor:L6-CPU",
+          "selectProcessor:L8-CPU",
           "sidePanel:show",
           "programView:perf",
           "switchTo:simulationComponent",
@@ -2185,7 +2185,7 @@
         "actions": [
           "autorun:off",
           "revertProcessor",
-          "selectProcessor:L6-CPU",
+          "selectProcessor:L8-CPU",
           "sidePanel:show",
           "programView:perf",
           "switchTo:simulationComponent",
@@ -2311,7 +2311,7 @@
         "actions": [
           "autorun:off",
           "revertProcessor",
-          "selectProcessor:L6-CPU",
+          "selectProcessor:L8-CPU",
           "sidePanel:show",
           "programView:perf",
           "switchTo:simulationComponent",
@@ -2439,7 +2439,7 @@
         "actions": [
           "autorun:off",
           "revertProcessor",
-          "selectProcessor:L6-CPU",
+          "selectProcessor:L8-CPU",
           "sidePanel:show",
           "programView:perf",
           "switchTo:simulationComponent",
@@ -2548,7 +2548,7 @@
         "actions": [
           "autorun:off",
           "revertProcessor",
-          "selectProcessor:L6-CPU",
+          "selectProcessor:L8-CPU",
           "sidePanel:show",
           "programView:perf",
           "switchTo:simulationComponent",
@@ -2621,7 +2621,7 @@
           "reveal:branchPrediction",
           "autorun:off",
           "revertProcessor",
-          "selectProcessor:L6-CPU",
+          "selectProcessor:L8-CPU",
           "sidePanel:show",
           "programView:perf",
           "switchTo:simulationComponent",
@@ -2708,7 +2708,7 @@
         "actions": [
           "autorun:off",
           "revertProcessor",
-          "selectProcessor:L6-CPU",
+          "selectProcessor:L8-CPU",
           "sidePanel:show",
           "programView:perf",
           "switchTo:simulationComponent",
@@ -2823,7 +2823,7 @@
         "actions": [
           "autorun:off",
           "revertProcessor",
-          "selectProcessor:L6-CPU",
+          "selectProcessor:L8-CPU",
           "sidePanel:show",
           "programView:perf",
           "switchTo:simulationComponent",
@@ -2860,7 +2860,7 @@
         "actions": [
           "autorun:off",
           "revertProcessor",
-          "selectProcessor:L6-CPU",
+          "selectProcessor:L8-CPU",
           "sidePanel:show",
           "programView:perf",
           "switchTo:simulationComponent",
@@ -2997,7 +2997,7 @@
         "actions": [
           "autorun:off",
           "revertProcessor",
-          "selectProcessor:L6-CPU",
+          "selectProcessor:L8-CPU",
           "sidePanel:show",
           "programView:perf",
           "switchTo:simulationComponent",
@@ -3026,16 +3026,16 @@
           "ca": "El temps d'un bucle amb un if"
         },
         "description": {
-          "en": "<p class=\"card-key\">time ≈ minimum + mispredictions per operation × cost of one</p><p class=\"card-point\"><b>The minimum</b>, with the method of Lesson 3: P1, 2 loads and half a store per iteration (the if skips it half of the times), 2.5 cycles.</p><p class=\"card-point\"><b>The cost</b>: about 11 cycles, measured. It depends on how long the branch waits for its data (the resolution), plus the penalty, 5 in <span class=\"cpu\">L6-CPU</span>.</p><p><span class=\"prog\">CondMove-random</span>: 2.5 + 0.489 × 11.4 = 8.1 cycles per operation.<br><span class=\"prog\">CondMove-sorted</span>: 2.5 + 0.003 × 11.4 = 2.54.</p>",
-          "es": "<p class=\"card-key\">tiempo ≈ mínimo + predicciones erróneas por operación × coste de una</p><p class=\"card-point\"><b>El mínimo</b>, con el método de la Lección 3: P1, 2 cargas (load) y medio almacenamiento (store) por iteración (el if lo salta la mitad de las veces), 2,5 ciclos.</p><p class=\"card-point\"><b>El coste</b>: unos 11 ciclos, medidos. Depende de cuánto espera el salto a sus datos (la resolución), más la penalización, 5 en <span class=\"cpu\">L6-CPU</span>.</p><p><span class=\"prog\">CondMove-random</span>: 2,5 + 0,489 × 11,4 = 8,1 ciclos por operación.<br><span class=\"prog\">CondMove-sorted</span>: 2,5 + 0,003 × 11,4 = 2,54.</p>",
-          "ca": "<p class=\"card-key\">temps ≈ mínim + prediccions errònies per operació × cost d'una</p><p class=\"card-point\"><b>El mínim</b>, amb el mètode de la Lliçó 3: P1, 2 càrregues (load) i mig emmagatzematge (store) per iteració (l'if el salta la meitat de les vegades), 2,5 cicles.</p><p class=\"card-point\"><b>El cost</b>: uns 11 cicles, mesurats. Depèn de quant espera el salt les seves dades (la resolució), més la penalització, 5 a <span class=\"cpu\">L6-CPU</span>.</p><p><span class=\"prog\">CondMove-random</span>: 2,5 + 0,489 × 11,4 = 8,1 cicles per operació.<br><span class=\"prog\">CondMove-sorted</span>: 2,5 + 0,003 × 11,4 = 2,54.</p>"
+          "en": "<p class=\"card-key\">time ≈ minimum + mispredictions per operation × cost of one</p><p class=\"card-point\"><b>The minimum</b>, with the method of Lesson 3: P1, 2 loads and half a store per iteration (the if skips it half of the times), 2.5 cycles.</p><p class=\"card-point\"><b>The cost</b>: about 11 cycles, measured. It depends on how long the branch waits for its data (the resolution), plus the penalty, 5 in <span class=\"cpu\">L8-CPU</span>.</p><p><span class=\"prog\">CondMove-random</span>: 2.5 + 0.489 × 11.4 = 8.1 cycles per operation.<br><span class=\"prog\">CondMove-sorted</span>: 2.5 + 0.003 × 11.4 = 2.54.</p>",
+          "es": "<p class=\"card-key\">tiempo ≈ mínimo + predicciones erróneas por operación × coste de una</p><p class=\"card-point\"><b>El mínimo</b>, con el método de la Lección 3: P1, 2 cargas (load) y medio almacenamiento (store) por iteración (el if lo salta la mitad de las veces), 2,5 ciclos.</p><p class=\"card-point\"><b>El coste</b>: unos 11 ciclos, medidos. Depende de cuánto espera el salto a sus datos (la resolución), más la penalización, 5 en <span class=\"cpu\">L8-CPU</span>.</p><p><span class=\"prog\">CondMove-random</span>: 2,5 + 0,489 × 11,4 = 8,1 ciclos por operación.<br><span class=\"prog\">CondMove-sorted</span>: 2,5 + 0,003 × 11,4 = 2,54.</p>",
+          "ca": "<p class=\"card-key\">temps ≈ mínim + prediccions errònies per operació × cost d'una</p><p class=\"card-point\"><b>El mínim</b>, amb el mètode de la Lliçó 3: P1, 2 càrregues (load) i mig emmagatzematge (store) per iteració (l'if el salta la meitat de les vegades), 2,5 cicles.</p><p class=\"card-point\"><b>El cost</b>: uns 11 cicles, mesurats. Depèn de quant espera el salt les seves dades (la resolució), més la penalització, 5 a <span class=\"cpu\">L8-CPU</span>.</p><p><span class=\"prog\">CondMove-random</span>: 2,5 + 0,489 × 11,4 = 8,1 cicles per operació.<br><span class=\"prog\">CondMove-sorted</span>: 2,5 + 0,003 × 11,4 = 2,54.</p>"
         },
         "position": "center",
         "wWidth": 640,
         "actions": [
           "autorun:off",
           "revertProcessor",
-          "selectProcessor:L6-CPU",
+          "selectProcessor:L8-CPU",
           "sidePanel:show",
           "programView:perf",
           "switchTo:simulationComponent",
@@ -3130,7 +3130,7 @@
         "actions": [
           "autorun:off",
           "revertProcessor",
-          "selectProcessor:L6-CPU",
+          "selectProcessor:L8-CPU",
           "sidePanel:show",
           "programView:perf",
           "switchTo:simulationComponent",
@@ -3218,7 +3218,7 @@
         "actions": [
           "autorun:off",
           "revertProcessor",
-          "selectProcessor:L6-CPU",
+          "selectProcessor:L8-CPU",
           "sidePanel:show",
           "programView:perf",
           "switchTo:simulationComponent",
@@ -3287,7 +3287,7 @@
         "actions": [
           "autorun:off",
           "revertProcessor",
-          "selectProcessor:L6-CPU",
+          "selectProcessor:L8-CPU",
           "sidePanel:show",
           "programView:perf",
           "switchTo:simulationComponent",
@@ -3380,7 +3380,7 @@
         "actions": [
           "autorun:off",
           "revertProcessor",
-          "selectProcessor:L6-CPU",
+          "selectProcessor:L8-CPU",
           "sidePanel:show",
           "programView:perf",
           "switchTo:simulationComponent",
@@ -3454,7 +3454,7 @@
         "actions": [
           "autorun:off",
           "revertProcessor",
-          "selectProcessor:L6-CPU",
+          "selectProcessor:L8-CPU",
           "sidePanel:show",
           "programView:perf",
           "switchTo:simulationComponent",
@@ -3566,7 +3566,7 @@
         "actions": [
           "autorun:off",
           "revertProcessor",
-          "selectProcessor:L6-CPU",
+          "selectProcessor:L8-CPU",
           "sidePanel:show",
           "programView:perf",
           "switchTo:simulationComponent",
@@ -3636,7 +3636,7 @@
           "reveal:compareVersions",
           "autorun:off",
           "revertProcessor",
-          "selectProcessor:L6-CPU",
+          "selectProcessor:L8-CPU",
           "sidePanel:show",
           "programView:perf",
           "switchTo:simulationComponent",
@@ -3711,7 +3711,7 @@
         "actions": [
           "autorun:off",
           "revertProcessor",
-          "selectProcessor:L6-CPU",
+          "selectProcessor:L8-CPU",
           "sidePanel:show",
           "programView:perf",
           "switchTo:simulationComponent",
@@ -3842,7 +3842,7 @@
         "actions": [
           "autorun:off",
           "revertProcessor",
-          "selectProcessor:L6-CPU",
+          "selectProcessor:L8-CPU",
           "sidePanel:show",
           "programView:perf",
           "switchTo:simulationComponent",
@@ -3882,7 +3882,7 @@
           "reveal:compareVersions",
           "autorun:off",
           "revertProcessor",
-          "selectProcessor:L6-CPU",
+          "selectProcessor:L8-CPU",
           "sidePanel:show",
           "programView:perf",
           "switchTo:simulationComponent",
