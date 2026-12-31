@@ -32,7 +32,7 @@ End: What you can do now
 
 In Lesson 1 you saw that the processor runs each instruction as soon as it has its data, out of order (while it waits, cells with a dot, ·), and so it overlaps many instructions and iterations.
 
-A paradox is left: per operation, Base and V1 run 7 instructions, and V2 5.5; but V1 takes 2 cycles, and Base and V2 4.
+A paradox is left: per operation, Base and V1 run 7 instructions, and V2 5.5; but V1 takes 2 cycles per operation, and Base and V2, 4.
 
 This lesson solves it: what sets the time of a loop?
 
@@ -51,7 +51,7 @@ This lesson solves it: what sets the time of a loop?
 - *If wrong:* The loads start in cycle 2. In which cycle is the last E cell of [0,5]? Count both ends.
 
 **2. (b) Iteration 1 adds** — Right answer: 4 cycles (tolerance 0.01)
-- *If right:* Yes: iteration 1 executes during 11 cycles (the green line), but 7 of them are the same as those of iteration 0 (in orange): it only adds **4** (the red line), the 4 cycles measured in part 1. The time of the loop is the **distance** between iterations, not the length of one.
+- *If right:* Yes: iteration 1 executes during 11 cycles (the green line), but 7 of them are the same as those of iteration 0 (in orange): it only adds **4** (the red line), the 4 cycles measured in Lesson 1. The time of the loop is the **distance** between iterations, not the length of one.
 - *If wrong:* Iteration 1 ends with the last E cell of [1,5]. Compare it with that of [0,5].
 
 **Hint:** The header of the timeline gives the cycle of each column. Point at a cell to read it.
@@ -193,7 +193,7 @@ An iteration of Base takes 4 cycles. Now each **load** will take **20 cycles ins
 
 - Almost the same: 4 cycles → ✓ Right!
 - About 5 times more: 20 cycles → ✗ Surprise!
-- About 36 cycles: 2 × 16 more → ✗ Surprise!
+- About 36 cycles: 4 + 2 × 16 → ✗ Surprise!
 
 **After answering:**
 
@@ -413,7 +413,7 @@ Before you read the conclusions of this part, **answer briefly**, in your own wo
 
 **Conclusions:**
 
-1. **That pace is set by the critical path of the execution; with resources to spare, it follows the longest chain of dependences that goes from one iteration to the next.** It is found by going backwards from the end, to whoever gave the last data. With several chains, the longest decides (the one of sum, not the one of i). What is off it costs nothing, even if it is slow: with loads of 20 cycles, the loop still takes 4.
+1. **The pace of the iterations is set by the critical path of the execution; with resources to spare, it follows the longest chain of dependences that goes from one iteration to the next.** It is found by going backwards from the end, to whoever gave the last data. With several chains, the longest decides (the one of sum, not the one of i). What is off it costs nothing, even if it is slow: with loads of 20 cycles, the loop still takes 4.
 
 2. **To speed up a loop, the chain must be shortened**: cycles per operation = latency of the chain ÷ operations per iteration. This explains the paradox: V1 takes one addition out of the chain and takes half the time; V2 saves instructions, but all of them off the chain, and takes the same time.
 
@@ -449,7 +449,7 @@ Each iteration has four additions, but only the last one, sum = sum + a, needs t
 
 1. If you said 2, you forgot that each iteration does 2 operations.
 
-V2 alone gained nothing. V1 gained half. Both ideas together: **a quarter of the time of Base**.
+The unrolling of V2, alone, gained nothing; the brackets of V1 gained half. Both ideas together: **a quarter of the time of Base**.
 
 Check it in the **Static Analysis** panel: the chain of sum, 2 cycles.
 
@@ -464,7 +464,7 @@ With 100 operations per iteration, and 1 addition in the longest chain of depend
 **What would the processor need?**
 
 - **To start 100 loads every cycle** — *✅ Right*
-  - Yes: 200 loads every 2 cycles. No processor has so much execution capacity: our "resources to spare" was an assumption, and here it breaks. What happens then? It is the question of **a coming lesson**.
+  - Yes: 200 loads every 2 cycles. No processor has so much execution capacity: our "resources to spare" was an assumption, and here it breaks. What happens then? It is the question of **Lesson 3**.
 - **A faster float addition, of 1 cycle instead of 2** — *❌ Wrong*
   - The 0.02 is already with the addition of 2 cycles: the chain of dependences is not the problem.
 - **Faster loads, so that the addition does not wait** — *❌ Wrong*
@@ -532,7 +532,7 @@ Final: Lo que ya sabes hacer
 
 En la Lección 1 viste que el procesador ejecuta cada instrucción en cuanto tiene sus datos, fuera de orden (mientras espera, celdas con un punto, ·), y que así solapa muchas instrucciones e iteraciones.
 
-Queda una paradoja: por operación, Base y V1 ejecutan 7 instrucciones, y V2 5,5; pero V1 tarda 2 ciclos, y Base y V2 4.
+Queda una paradoja: por operación, Base y V1 ejecutan 7 instrucciones, y V2 5,5; pero V1 tarda 2 ciclos por operación, y Base y V2, 4.
 
 Esta lección la resuelve: ¿qué marca el tiempo de un bucle?
 
@@ -551,7 +551,7 @@ Esta lección la resuelve: ¿qué marca el tiempo de un bucle?
 - *Si falla:* Las cargas (loads) empiezan en el ciclo 2. ¿En qué ciclo está la última celda E de [0,5]? Cuenta los dos extremos.
 
 **2. (b) La iteración 1 añade** — Respuesta correcta: 4 ciclos (tolerancia 0.01)
-- *Si acierta:* Sí: la iteración 1 se ejecuta durante 11 ciclos (la línea verde), pero 7 de ellos son los mismos que los de la iteración 0 (en naranja): solo añade **4** (la línea roja), los 4 ciclos medidos en la parte 1. El tiempo del bucle es la **distancia** entre iteraciones, no la duración de una.
+- *Si acierta:* Sí: la iteración 1 se ejecuta durante 11 ciclos (la línea verde), pero 7 de ellos son los mismos que los de la iteración 0 (en naranja): solo añade **4** (la línea roja), los 4 ciclos medidos en la Lección 1. El tiempo del bucle es la **distancia** entre iteraciones, no la duración de una.
 - *Si falla:* La iteración 1 acaba con la última celda E de [1,5]. Compárala con la de [0,5].
 
 **Pista:** La cabecera del timeline da el ciclo de cada columna. Apunta a una celda para leerlo.
@@ -693,7 +693,7 @@ Una iteración de Base tarda 4 ciclos. Ahora cada **carga (load)** tardará **20
 
 - Casi lo mismo: 4 ciclos → ✓ ¡Bien visto!
 - Unas 5 veces más: 20 ciclos → ✗ ¡Sorpresa!
-- Unos 36 ciclos: 2 × 16 más → ✗ ¡Sorpresa!
+- Unos 36 ciclos: 4 + 2 × 16 → ✗ ¡Sorpresa!
 
 **Después de responder:**
 
@@ -913,7 +913,7 @@ Antes de leer las conclusiones de esta parte, **responde brevemente**, con tus p
 
 **Conclusiones:**
 
-1. **Ese ritmo lo marca el camino crítico de la ejecución; con recursos de sobra, sigue la cadena de dependencias más larga que pasa de una iteración a la siguiente.** Se encuentra yendo hacia atrás desde el final, a quien dio el último dato. Si hay varias cadenas, decide la más larga (la de sum, no la de i). Lo que está fuera no cuesta nada, aunque sea lento: con cargas (loads) de 20 ciclos, el bucle sigue en 4.
+1. **El ritmo de las iteraciones lo marca el camino crítico de la ejecución; con recursos de sobra, sigue la cadena de dependencias más larga que pasa de una iteración a la siguiente.** Se encuentra yendo hacia atrás desde el final, a quien dio el último dato. Si hay varias cadenas, decide la más larga (la de sum, no la de i). Lo que está fuera no cuesta nada, aunque sea lento: con cargas (loads) de 20 ciclos, el bucle sigue en 4.
 
 2. **Para acelerar un bucle hay que acortar la cadena**: ciclos por operación = latencia de la cadena ÷ operaciones por iteración. Esto explica la paradoja: V1 saca una suma de la cadena y tarda la mitad; V2 ahorra instrucciones, pero todas de fuera de la cadena, y tarda lo mismo.
 
@@ -949,7 +949,7 @@ Cada iteración tiene cuatro sumas, pero solo la última, sum = sum + a, necesit
 
 1. Si dijiste 2, olvidaste que cada iteración hace 2 operaciones.
 
-V2 solo no ganaba nada. V1 ganaba la mitad. Las dos ideas juntas: **la cuarta parte del tiempo de Base**.
+El desenrollado de V2, solo, no ganaba nada; los paréntesis de V1 ganaban la mitad. Las dos ideas juntas: **la cuarta parte del tiempo de Base**.
 
 Compruébalo en el panel de **Análisis estático**: la cadena de sum, 2 ciclos.
 
@@ -964,7 +964,7 @@ Con 100 operaciones por iteración, y 1 suma en la cadena de dependencias más l
 **¿Qué necesitaría el procesador?**
 
 - **Empezar 100 cargas (loads) en cada ciclo** — *✅ Correcta*
-  - Sí: 200 cargas (loads) cada 2 ciclos. Ningún procesador tiene tanta capacidad de ejecución: los «recursos de sobra» eran una suposición, y aquí se rompe. ¿Qué pasa entonces? Es la pregunta de **una próxima lección**.
+  - Sí: 200 cargas (loads) cada 2 ciclos. Ningún procesador tiene tanta capacidad de ejecución: los «recursos de sobra» eran una suposición, y aquí se rompe. ¿Qué pasa entonces? Es la pregunta de la **Lección 3**.
 - **Una suma de floats más rápida, de 1 ciclo en vez de 2** — *❌ Incorrecta*
   - El 0,02 ya es con la suma de 2 ciclos: la cadena de dependencias no es el problema.
 - **Unas cargas más rápidas, para que la suma no espere** — *❌ Incorrecta*
@@ -1032,7 +1032,7 @@ Final: El que ja saps fer
 
 A la Lliçó 1 vas veure que el processador executa cada instrucció tan bon punt té les seves dades, fora d'ordre (mentre espera, cel·les amb un punt, ·), i que així solapa moltes instruccions i iteracions.
 
-Queda una paradoxa: per operació, Base i V1 executen 7 instruccions, i V2 5,5; però V1 triga 2 cicles, i Base i V2 4.
+Queda una paradoxa: per operació, Base i V1 executen 7 instruccions, i V2 5,5; però V1 triga 2 cicles per operació, i Base i V2, 4.
 
 Aquesta lliçó la resol: què marca el temps d'un bucle?
 
@@ -1051,7 +1051,7 @@ Aquesta lliçó la resol: què marca el temps d'un bucle?
 - *Si falla:* Les càrregues (loads) comencen al cicle 2. En quin cicle hi ha l'última cel·la E de [0,5]? Compta tots dos extrems.
 
 **2. (b) La iteració 1 afegeix** — Resposta correcta: 4 cicles (tolerància 0.01)
-- *Si encerta:* Sí: la iteració 1 s'executa durant 11 cicles (la línia verda), però 7 d'ells són els mateixos que els de la iteració 0 (en taronja): només n'afegeix **4** (la línia vermella), els 4 cicles mesurats a la part 1. El temps del bucle és la **distància** entre iteracions, no la durada d'una.
+- *Si encerta:* Sí: la iteració 1 s'executa durant 11 cicles (la línia verda), però 7 d'ells són els mateixos que els de la iteració 0 (en taronja): només n'afegeix **4** (la línia vermella), els 4 cicles mesurats a la Lliçó 1. El temps del bucle és la **distància** entre iteracions, no la durada d'una.
 - *Si falla:* La iteració 1 acaba amb l'última cel·la E de [1,5]. Compara-la amb la de [0,5].
 
 **Pista:** La capçalera del timeline dona el cicle de cada columna. Apunta a una cel·la per llegir-lo.
@@ -1193,7 +1193,7 @@ Una iteració de Base triga 4 cicles. Ara cada **càrrega (load)** trigarà **20
 
 - Gairebé el mateix: 4 cicles → ✓ Ben vist!
 - Unes 5 vegades més: 20 cicles → ✗ Sorpresa!
-- Uns 36 cicles: 2 × 16 més → ✗ Sorpresa!
+- Uns 36 cicles: 4 + 2 × 16 → ✗ Sorpresa!
 
 **Després de respondre:**
 
@@ -1413,7 +1413,7 @@ Abans de llegir les conclusions d'aquesta part, **respon breument**, amb les tev
 
 **Conclusions:**
 
-1. **Aquest ritme el marca el camí crític de l'execució; amb recursos de sobres, segueix la cadena de dependències més llarga que passa d'una iteració a la següent.** Es troba anant cap enrere des del final, a qui va donar l'última dada. Si hi ha diverses cadenes, decideix la més llarga (la de sum, no la d'i). El que és fora no costa res, encara que sigui lent: amb càrregues (loads) de 20 cicles, el bucle continua en 4.
+1. **El ritme de les iteracions el marca el camí crític de l'execució; amb recursos de sobres, segueix la cadena de dependències més llarga que passa d'una iteració a la següent.** Es troba anant cap enrere des del final, a qui va donar l'última dada. Si hi ha diverses cadenes, decideix la més llarga (la de sum, no la d'i). El que és fora no costa res, encara que sigui lent: amb càrregues (loads) de 20 cicles, el bucle continua en 4.
 
 2. **Per accelerar un bucle cal escurçar la cadena**: cicles per operació = latència de la cadena ÷ operacions per iteració. Això explica la paradoxa: V1 treu una suma de la cadena i triga la meitat; V2 estalvia instruccions, però totes de fora de la cadena, i triga el mateix.
 
@@ -1449,7 +1449,7 @@ Cada iteració té quatre sumes, però només l'última, sum = sum + a, necessit
 
 1. Si vas dir 2, vas oblidar que cada iteració fa 2 operacions.
 
-V2 sol no guanyava res. V1 guanyava la meitat. Les dues idees juntes: **la quarta part del temps de Base**.
+El desenrotllament de V2, sol, no guanyava res; els parèntesis de V1 guanyaven la meitat. Les dues idees juntes: **la quarta part del temps de Base**.
 
 Comprova-ho al panell d'**Anàlisi estàtica**: la cadena de sum, 2 cicles.
 
@@ -1464,7 +1464,7 @@ Amb 100 operacions per iteració, i 1 suma a la cadena de dependències més lla
 **Què necessitaria el processador?**
 
 - **Començar 100 càrregues (loads) a cada cicle** — *✅ Correcta*
-  - Sí: 200 càrregues (loads) cada 2 cicles. Cap processador no té tanta capacitat d'execució: els «recursos de sobres» eren una suposició, i aquí es trenca. Què passa llavors? És la pregunta d'**una propera lliçó**.
+  - Sí: 200 càrregues (loads) cada 2 cicles. Cap processador no té tanta capacitat d'execució: els «recursos de sobres» eren una suposició, i aquí es trenca. Què passa llavors? És la pregunta de la **Lliçó 3**.
 - **Una suma de floats més ràpida, d'1 cicle en lloc de 2** — *❌ Incorrecta*
   - El 0,02 ja és amb la suma de 2 cicles: la cadena de dependències no és el problema.
 - **Unes càrregues més ràpides, perquè la suma no esperi** — *❌ Incorrecta*
