@@ -200,11 +200,13 @@ Another program, MV-cols. Same instructions, same computation: only the order of
 
 **After answering:**
 
-*Box 1/2:* **`{{cycles}}` cycles: 40% more.** By columns, each access to A jumps to **another block**.
+*Box 1/2:* By columns, each access to A jumps to **another block**.
 
 Only 4 blocks fit in the cache: when the loop accesses the same block again, it is gone, and the access **misses** again.
 
 *Box 2/2:* The whole program: the same accesses (136), but **many more misses** (53.7%).
+
+**`{{cycles}}` cycles: 40% more.**
 
 Same computation: only the order of the data changes.
 
@@ -448,11 +450,13 @@ Otro programa, MV-cols. Mismas instrucciones, mismo cálculo: solo cambia el ord
 
 **Después de responder:**
 
-*Recuadro 1/2:* **`{{cycles}}` ciclos: un 40% más.** Por columnas, cada acceso a A salta a **otro bloque**.
+*Recuadro 1/2:* Por columnas, cada acceso a A salta a **otro bloque**.
 
 Solo caben 4 bloques en la cache: cuando el bucle vuelve a acceder al mismo bloque, ya no está, y el acceso **falla** otra vez.
 
 *Recuadro 2/2:* El programa entero: los mismos accesos (136), pero **muchos más fallos** (53,7%).
+
+**`{{cycles}}` ciclos: un 40% más.**
 
 El mismo cálculo: solo cambia el orden de los datos.
 
@@ -696,11 +700,13 @@ Un altre programa, MV-cols. Mateixes instruccions, mateix càlcul: només canvia
 
 **Després de respondre:**
 
-*Requadre 1/2:* **`{{cycles}}` cicles: un 40% més.** Per columnes, cada accés a A salta a **un altre bloc**.
+*Requadre 1/2:* Per columnes, cada accés a A salta a **un altre bloc**.
 
 Només caben 4 blocs a la cache: quan el bucle torna a accedir al mateix bloc, ja no hi és, i l'accés **falla** una altra vegada.
 
 *Requadre 2/2:* El programa sencer: els mateixos accessos (136), però **moltes més fallades** (53,7%).
+
+**`{{cycles}}` cicles: un 40% més.**
 
 El mateix càlcul: només canvia l'ordre de les dades.
 

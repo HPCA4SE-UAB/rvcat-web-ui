@@ -1194,9 +1194,9 @@
                                 ".ct-head .ct-title"
                             ],
                             "text": {
-                                "en": "<p><b>{{cycles}} cycles: 40% more.</b> By columns, each access to A jumps to <b>another block</b>.</p><p>Only 4 blocks fit in the cache: when the loop accesses the same block again, it is gone, and the access <b style=\"color:#c62828\">misses</b> again.</p>",
-                                "es": "<p><b>{{cycles}} ciclos: un 40% más.</b> Por columnas, cada acceso a A salta a <b>otro bloque</b>.</p><p>Solo caben 4 bloques en la cache: cuando el bucle vuelve a acceder al mismo bloque, ya no está, y el acceso <b style=\"color:#c62828\">falla</b> otra vez.</p>",
-                                "ca": "<p><b>{{cycles}} cicles: un 40% més.</b> Per columnes, cada accés a A salta a <b>un altre bloc</b>.</p><p>Només caben 4 blocs a la cache: quan el bucle torna a accedir al mateix bloc, ja no hi és, i l'accés <b style=\"color:#c62828\">falla</b> una altra vegada.</p>"
+                                "en": "<p>By columns, each access to A jumps to <b>another block</b>.</p><p>Only 4 blocks fit in the cache: when the loop accesses the same block again, it is gone, and the access <b style=\"color:#c62828\">misses</b> again.</p>",
+                                "es": "<p>Por columnas, cada acceso a A salta a <b>otro bloque</b>.</p><p>Solo caben 4 bloques en la cache: cuando el bucle vuelve a acceder al mismo bloque, ya no está, y el acceso <b style=\"color:#c62828\">falla</b> otra vez.</p>",
+                                "ca": "<p>Per columnes, cada accés a A salta a <b>un altre bloc</b>.</p><p>Només caben 4 blocs a la cache: quan el bucle torna a accedir al mateix bloc, ja no hi és, i l'accés <b style=\"color:#c62828\">falla</b> una altra vegada.</p>"
                             },
                             "wide": true
                         },
@@ -1212,9 +1212,9 @@
                             ],
                             "next": true,
                             "text": {
-                                "en": "<p>The whole program: the same accesses (136), but <b style=\"color:#c62828\">many more misses</b> (53.7%).</p><p>Same computation: only the order of the data changes.</p>",
-                                "es": "<p>El programa entero: los mismos accesos (136), pero <b style=\"color:#c62828\">muchos más fallos</b> (53,7%).</p><p>El mismo cálculo: solo cambia el orden de los datos.</p>",
-                                "ca": "<p>El programa sencer: els mateixos accessos (136), però <b style=\"color:#c62828\">moltes més fallades</b> (53,7%).</p><p>El mateix càlcul: només canvia l'ordre de les dades.</p>"
+                                "en": "<p>The whole program: the same accesses (136), but <b style=\"color:#c62828\">many more misses</b> (53.7%).</p><p><b>{{cycles}} cycles: 40% more.</b></p><p>Same computation: only the order of the data changes.</p>",
+                                "es": "<p>El programa entero: los mismos accesos (136), pero <b style=\"color:#c62828\">muchos más fallos</b> (53,7%).</p><p><b>{{cycles}} ciclos: un 40% más.</b></p><p>El mismo cálculo: solo cambia el orden de los datos.</p>",
+                                "ca": "<p>El programa sencer: els mateixos accessos (136), però <b style=\"color:#c62828\">moltes més fallades</b> (53,7%).</p><p><b>{{cycles}} cicles: un 40% més.</b></p><p>El mateix càlcul: només canvia l'ordre de les dades.</p>"
                             }
                         }
                     ]
