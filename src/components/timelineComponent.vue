@@ -268,6 +268,10 @@
   }
   watch(() => [simState.lesson ? 1 : 0, (simState.lesson?.hidden ?? []).join(','), JSON.stringify(simState.timelineLesson ?? {})],
         () => applyShownParts())
+  // (the ink of the cells is set when they are drawn: a new "criticalFrom" draws them again)
+  watch(() => simState.timelineLesson?.criticalFrom, () => {
+    if (timeline.value && timelineCanvas.value) scheduleDraw(timelineOptions.cycles, timelineOptions.cycles)
+  })
 
   const loadOptions = () => {
     try {
@@ -914,6 +918,12 @@
   // after the cycle "reveal" are not there yet (nor, in that cycle, the ones of the rows under its "cursor"). "brace=7-35":
   // a brace under the rows, with the number of cycles that it embraces
   const BRACE_H = 2.2            // (in rows)
+  // A stop of a guide with "criticalBack" draws the critical path from the end back to the start: the cells
+  // before the cycle "criticalFrom" are not red yet
+  const criticalShown = (col) => {
+    const from = simState.lesson ? simState.timelineLesson?.criticalFrom : undefined
+    return !Number.isFinite(from) || col >= from
+  }
   function hiddenByLesson(cell) {
     const { reveal, cursor } = (simState.lesson && simState.timelineLesson) || {}
     return Number.isFinite(reveal) && (cell.colIdx > reveal || (cell.colIdx === reveal && !!cursor && cell.rowIdx > cursor.row))
@@ -2285,7 +2295,7 @@
         initRow: initRowList[i],
         lengthRow: lengthRowList[i],
         char: ch, bg: ch === 'W' && flags?.mispredicted ? '#ffd600' : rowBg,
-        ink: wrongPath ? '#777' : criticalCycles.includes(i - startCycle) && timelineOptions.critical ? 'red' : '#000',
+        ink: wrongPath ? '#777' : criticalCycles.includes(i - startCycle) && timelineOptions.critical && criticalShown(i) ? 'red' : '#000',
         // the character shown: the waits for the memory by what they wait for (f b m s c)
         shown: memoryLetter(ch, waitDetails.get(`${rowIdx}:${i}`)?.buffer_state),
         first_exec_stage: ch === 'E' && states[i - startCycle - 1] !== 'E',
@@ -2358,7 +2368,7 @@
           ch  = states[i-startCycle];
           const cell = cellOf(i, ch)
           shownCh = cell.shown
-          if (cell.critical && timelineOptions.critical) currColor = "red"
+          if (cell.critical && timelineOptions.critical && criticalShown(i)) currColor = "red"
           interactiveCells.push(cell)
         }
 
@@ -4413,7 +4423,8 @@
     if (!cell) return releasePin()
     const same = (a, b) => a.rowIdx === b.rowIdx && a.colIdx === b.colIdx && a.cellType === b.cellType &&
                            (a.resourceIndex ?? null) === (b.resourceIndex ?? null)
-    if (pinned.value && same(pinned.value.cell, cell)) return releasePin()
+    // (a click on the pinned cell releases it; the click of a card guide keeps it pinned)
+    if (pinned.value && same(pinned.value.cell, cell)) return e.guidePin ? undefined : releasePin()
     forgetWay()
     pinCell(cell)
   }

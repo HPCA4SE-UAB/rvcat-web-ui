@@ -1,12 +1,15 @@
 ---
 name: rvcat-lessons
-description: Write, extend, translate or check lessons, tutorials and programs for RVCAT, the teaching simulator of an out-of-order processor running small loops (repository rvcat-web-ui). Use it when asked to create an RVCAT lesson or tutorial (a JSON file with cards, questions, predictions and goals), to generate an RVCAT program (a JSON file with the instructions of a loop, with or without real data) from C code, assembly or a description, to design an activity with RVCAT, or to know what RVCAT can show to students.
+description: Write, extend, translate or check lessons, tutorials and programs for RVCAT, the teaching simulator of an out-of-order processor running small loops (repository rvcat-web-ui). Use it when asked to create an RVCAT lesson or tutorial (a JSON file with cards, questions, predictions and goals), to generate an RVCAT program (a JSON file with the instructions of a loop, with or without real data) from C code, assembly or a description, to generate an RVCAT processor (a JSON file with widths, ROB, ports, latencies and cache) from a description of a core, to design an activity with RVCAT, or to know what RVCAT can show to students.
 ---
 
 # Writing RVCAT lessons and programs
 
 **Only a program?** To generate a program file for RVCAT (from C, assembly or a description), read
 [programs.md](programs.md): it is enough on its own.
+
+**Only a processor?** To generate a processor file for RVCAT (from a description of a real or imagined
+core), read [processors.md](processors.md): it is enough on its own.
 
 **A lesson?** Its teaching strategy comes first: the parts, the objective of each one, and for each step
 what the student knows before, what is new, how it is learned and how the student notices it

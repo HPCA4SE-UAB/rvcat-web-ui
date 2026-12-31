@@ -43,7 +43,7 @@ Does a loop always reach its minimum?
 
 A new loop, **PREFIX**: it computes, for each i, Y[i] = k * (X[i] + X[i-1] + … + X[0]). It goes through X and Y with two pointers, p and q. Each iteration of the loop does one algorithmic operation (9 instructions).
 
-**Compute the limits per iteration that you know.**
+**Compute the limits per iteration: look at the processor and program characteristics.**
 
 **1. Chain of dependences (s)** — Right answer: 2 cycles/iter (tolerance 0.01)
 - *If right:* Yes: 1 addition of 2 cycles. The multiplication reads s, but does not write it: it is not in the chain.
@@ -150,24 +150,38 @@ The bound of PREFIX gives 2.33 cycles per iteration, and it takes 3. The bound i
 
 When the simulator gives more than the minimum, the timeline says why: look for the cells with an asterisk (*) in the longest chain of dependences.
 
+**C6.1** (Box 1/1)
+
+The **critical path** of the execution, from the end back to the start: it goes through the additions of s and through the multiplication, which takes P3 while the next addition waits (`*`).
+
 ---
 
 ## Question 7 — PREFIX with another port for floats
 
 *id: `q-prefix-float` · question · numbers*
 
-The processor L3-FLOAT is L3-CPU with one more port, P4, only for floats.
+The processor L4-FLOAT is L3-CPU with one more port, P4, only for floats.
 
-**How many cycles per operation will PREFIX take?**
+**What are the bounds of PREFIX on L4-FLOAT?**
 
-**1. PREFIX on L3-FLOAT** — Right answer: 2.25 cycles/alg oper (tolerance 0.05)
+**1. Latency bound** — Right answer: 2 cycles/iter (tolerance 0.05)
+- *If right:* Yes: the chain of s does not change, 2 cycles per iteration.
+- *If wrong:* When a port is added, does the chain of dependences change? Or the latencies?
+
+**2. Throughput bound** — Right answer: 2.25 cycles/iter (tolerance 0.05)
 - *If right:* Yes: the group becomes P0+P2+P3+P4, 7 ÷ 4 = 1.75; now dispatch limits, 9 ÷ 4 = 2.25.
 - *If wrong:* Count every resource, also dispatch and retire: 9 instructions.
 - *If too high:* With P4, how many ports has the group? And do the addition and the multiplication still compete for P3?
 
-**Hint:** The same steps: the chain, each resource (also the group of ports, which now has P4) and the largest. And the conflict: is it still there?
+**Hint:** Latency: when a port is added, does the chain of dependences change, or the latencies? Throughput: each resource, also the groups with P4.
 
 **Show me:** The diagram of the processor shows P4 and its types of instruction.
+
+**After answering:**
+
+*Box 1/2:* With P4, the Static Analysis panel has new rows: P4, P3+P4 and P0+P2+P3+P4. The largest group goes down to 7 ÷ 4 = 1.75.
+
+*Box 2/2:* Now dispatch and retire give the throughput bound: 9 ÷ 4 = **2.25** cycles per iteration, more than the chain of s (2).
 
 ---
 
@@ -179,13 +193,25 @@ The processor L3-FLOAT is L3-CPU with one more port, P4, only for floats.
 
 **Now dispatch limits**: 9 instructions ÷ 4 = 2.25 cycles per iteration. With P4, the group of ports goes down to 7 ÷ 4 = 1.75.
 
-**C8.1** (Box 1/2)
+**C8.1** (Box 1/5)
 
-We simulate PREFIX on L3-FLOAT.
+We simulate PREFIX on L4-FLOAT.
 
-**C8.2** (Box 2/2)
+**C8.2** (Box 2/5)
 
-**PREFIX: `{{cyclesPerAlgOp}}`** cycles per operation; on L3-CPU, 3.01. You said `{{answer.q-prefix-float.0}}`.
+**PREFIX: `{{cyclesPerAlgOp}}`** cycles per operation; on L3-CPU, 3.01. The bounds gave 2.25.
+
+**C8.3** (Box 3/5)
+
+The Processor panel shows the use of each resource: **dispatch**, at 100%, is the limit (and retire, of the same width).
+
+**C8.4** (Box 4/5)
+
+The ports do not limit: P0 is at 100% only because it takes INT instructions that could also go to P2 or P3, which have free cycles.
+
+**C8.5** (Box 5/5)
+
+The instructions of the loop have almost no bar: their percentages of the critical path add up to less than 1%, not 100%. The time does not come from a chain of dependences.
 
 ---
 
@@ -211,7 +237,7 @@ Before you read the conclusions of this part, **answer briefly**, in your own wo
 
 1. **A group of ports limits when several types of instructions share its ports.** Its bound: the instructions that can only use those ports ÷ the number of ports. In PREFIX, 7 instructions in P0, P2 and P3: 2.33 cycles per iteration, more than any port alone (2) and than dispatch (2.25).
 
-2. **A port conflict can make the longest chain of dependences longer, and the bounds do not see it.** The multiplication, older, takes P3 in the cycle in which the next addition of the chain of s is ready: the addition waits 1 cycle in every iteration, 3 cycles and not 2. In the timeline, look for the asterisks (*) in the chain, and who takes the port. With a second port for floats (L3-FLOAT), the conflict disappears, and PREFIX goes down to 2.26, limited by dispatch.
+2. **A port conflict can make the longest chain of dependences longer, and the bounds do not see it.** The multiplication, older, takes P3 in the cycle in which the next addition of the chain of s is ready: the addition waits 1 cycle in every iteration, 3 cycles and not 2. In the timeline, look for the asterisks (*) in the chain, and who takes the port. With a second port for floats (L4-FLOAT), the conflict disappears, and PREFIX goes down to 2.26, limited by dispatch.
 
 ---
 
@@ -406,7 +432,7 @@ Con él, V3 en L3-CPU: 4 ciclos por iteración, por P1 y P3, es decir, 2 ciclos 
 
 Un bucle nuevo, **PREFIX**: calcula, para cada i, Y[i] = k * (X[i] + X[i-1] + … + X[0]). Recorre X e Y con dos punteros, p y q. Cada iteración del bucle realiza una operación algorítmica (9 instrucciones).
 
-**Calcula los límites por iteración que conoces.**
+**Calcula los límites por iteración: fíjate en las características del procesador y del programa.**
 
 **1. Cadena de dependencias (s)** — Respuesta correcta: 2 ciclos/iter (tolerancia 0.01)
 - *Si acierta:* Sí: 1 suma de 2 ciclos. La multiplicación lee s, pero no la escribe: no está en la cadena.
@@ -513,24 +539,38 @@ La cota de PREFIX da 2,33 ciclos por iteración, y tarda 3. La cota no se equivo
 
 Cuando el simulador da más que el mínimo, el timeline dice por qué: busca las celdas con un asterisco (*) en la cadena de dependencias más larga.
 
+**C6.1** (Recuadro 1/1)
+
+El **camino crítico** de la ejecución, desde el final hacia el principio: pasa por las sumas de s y por la multiplicación, que ocupa P3 mientras la suma siguiente espera (`*`).
+
 ---
 
 ## Pregunta 7 — PREFIX con otro puerto de floats
 
 *id: `q-prefix-float` · question · numbers*
 
-El procesador L3-FLOAT es L3-CPU con un puerto más, P4, solo para floats.
+El procesador L4-FLOAT es L3-CPU con un puerto más, P4, solo para floats.
 
-**¿Cuántos ciclos por operación tardará PREFIX?**
+**¿Qué cotas tiene PREFIX en L4-FLOAT?**
 
-**1. PREFIX en L3-FLOAT** — Respuesta correcta: 2.25 ciclos/oper. alg. (tolerancia 0.05)
+**1. Cota de latencia** — Respuesta correcta: 2 ciclos/iter (tolerancia 0.05)
+- *Si acierta:* Sí: la cadena de s no cambia, 2 ciclos por iteración.
+- *Si falla:* Al añadir un puerto, ¿cambia la cadena de dependencias? ¿O las latencias?
+
+**2. Cota de throughput** — Respuesta correcta: 2.25 ciclos/iter (tolerancia 0.05)
 - *Si acierta:* Sí: el grupo pasa a P0+P2+P3+P4, 7 ÷ 4 = 1,75; ahora limita dispatch, 9 ÷ 4 = 2,25.
 - *Si falla:* Cuenta todos los recursos, también dispatch y retire: 9 instrucciones.
 - *Si se pasa:* Con P4, ¿cuántos puertos tiene el grupo? ¿Y aún compiten la suma y la multiplicación por P3?
 
-**Pista:** Los mismos pasos: la cadena, cada recurso (también el grupo de puertos, que ahora tiene P4) y el mayor. Y el conflicto: ¿sigue?
+**Pista:** Latencia: al añadir un puerto, ¿cambia la cadena de dependencias, o cambian las latencias? Throughput: cada recurso, también los grupos con P4.
 
 **Muéstrame:** El diagrama del procesador muestra P4 y sus tipos de instrucción.
+
+**Después de responder:**
+
+*Recuadro 1/2:* Con P4, el panel de análisis estático tiene filas nuevas: P4, P3+P4 y P0+P2+P3+P4. El grupo mayor baja a 7 ÷ 4 = 1,75.
+
+*Recuadro 2/2:* Ahora dispatch y retire dan la cota de throughput: 9 ÷ 4 = **2,25** ciclos por iteración, más que la cadena de s (2).
 
 ---
 
@@ -542,13 +582,25 @@ El procesador L3-FLOAT es L3-CPU con un puerto más, P4, solo para floats.
 
 **Ahora limita dispatch**: 9 instrucciones ÷ 4 = 2,25 ciclos por iteración. Con P4, el grupo de puertos baja a 7 ÷ 4 = 1,75.
 
-**C8.1** (Recuadro 1/2)
+**C8.1** (Recuadro 1/5)
 
-Simulamos PREFIX en L3-FLOAT.
+Simulamos PREFIX en L4-FLOAT.
 
-**C8.2** (Recuadro 2/2)
+**C8.2** (Recuadro 2/5)
 
-**PREFIX: `{{cyclesPerAlgOp}}`** ciclos por operación; en L3-CPU, 3,01. Dijiste `{{answer.q-prefix-float.0}}`.
+**PREFIX: `{{cyclesPerAlgOp}}`** ciclos por operación; en L3-CPU, 3,01. Las cotas daban 2,25.
+
+**C8.3** (Recuadro 3/5)
+
+El panel del procesador muestra el uso de cada recurso: **dispatch**, al 100%, es el límite (y retire, del mismo ancho).
+
+**C8.4** (Recuadro 4/5)
+
+Los puertos no limitan: P0 está al 100% solo porque recibe instrucciones INT que también podrían ir a P2 o P3, que tienen ciclos libres.
+
+**C8.5** (Recuadro 5/5)
+
+Las instrucciones del bucle casi no tienen barra: sus porcentajes del camino crítico suman menos del 1%, no el 100%. El tiempo no viene de una cadena de dependencias.
 
 ---
 
@@ -574,7 +626,7 @@ Antes de leer las conclusiones de esta parte, **responde brevemente**, con tus p
 
 1. **Un grupo de puertos limita cuando varios tipos de instrucciones comparten sus puertos.** Su cota: las instrucciones que solo pueden usar esos puertos ÷ el número de puertos. En PREFIX, 7 instrucciones en P0, P2 y P3: 2,33 ciclos por iteración, más que cualquier puerto por separado (2) y que dispatch (2,25).
 
-2. **Un conflicto de puerto puede alargar la cadena de dependencias más larga, y las cotas no lo ven.** La multiplicación, más antigua, ocupa P3 en el ciclo en que la suma siguiente de la cadena de s está lista: la suma espera 1 ciclo en cada iteración, 3 ciclos y no 2. En el timeline, busca los asteriscos (*) en la cadena, y quién ocupa el puerto. Con un segundo puerto de floats (L3-FLOAT), el conflicto desaparece, y PREFIX baja a 2,26, limitado por dispatch.
+2. **Un conflicto de puerto puede alargar la cadena de dependencias más larga, y las cotas no lo ven.** La multiplicación, más antigua, ocupa P3 en el ciclo en que la suma siguiente de la cadena de s está lista: la suma espera 1 ciclo en cada iteración, 3 ciclos y no 2. En el timeline, busca los asteriscos (*) en la cadena, y quién ocupa el puerto. Con un segundo puerto de floats (L4-FLOAT), el conflicto desaparece, y PREFIX baja a 2,26, limitado por dispatch.
 
 ---
 
@@ -769,7 +821,7 @@ Arriba sempre un bucle al seu mínim?
 
 Un bucle nou, **PREFIX**: calcula, per a cada i, Y[i] = k * (X[i] + X[i-1] + … + X[0]). Recorre X i Y amb dos punters, p i q. Cada iteració del bucle fa una operació algorísmica (9 instruccions).
 
-**Calcula els límits per iteració que coneixes.**
+**Calcula els límits per iteració: fixa't en les característiques del processador i del programa.**
 
 **1. Cadena de dependències (s)** — Resposta correcta: 2 cicles/iter (tolerància 0.01)
 - *Si encerta:* Sí: 1 suma de 2 cicles. La multiplicació llegeix s, però no l'escriu: no és a la cadena.
@@ -876,24 +928,38 @@ La cota de PREFIX dona 2,33 cicles per iteració, i triga 3. La cota no s'equivo
 
 Quan el simulador dona més que el mínim, el timeline diu per què: busca les cel·les amb un asterisc (*) a la cadena de dependències més llarga.
 
+**C6.1** (Requadre 1/1)
+
+El **camí crític** de l'execució, des del final cap al principi: passa per les sumes de s i per la multiplicació, que ocupa P3 mentre la suma següent espera (`*`).
+
 ---
 
 ## Pregunta 7 — PREFIX amb un altre port de floats
 
 *id: `q-prefix-float` · question · numbers*
 
-El processador L3-FLOAT és L3-CPU amb un port més, P4, només per a floats.
+El processador L4-FLOAT és L3-CPU amb un port més, P4, només per a floats.
 
-**Quants cicles per operació trigarà PREFIX?**
+**Quines cotes té PREFIX a L4-FLOAT?**
 
-**1. PREFIX a L3-FLOAT** — Resposta correcta: 2.25 cicles/oper. alg. (tolerància 0.05)
+**1. Cota de latència** — Resposta correcta: 2 cicles/iter (tolerància 0.05)
+- *Si encerta:* Sí: la cadena de s no canvia, 2 cicles per iteració.
+- *Si falla:* En afegir un port, canvia la cadena de dependències? O les latències?
+
+**2. Cota de throughput** — Resposta correcta: 2.25 cicles/iter (tolerància 0.05)
 - *Si encerta:* Sí: el grup passa a P0+P2+P3+P4, 7 ÷ 4 = 1,75; ara limita dispatch, 9 ÷ 4 = 2,25.
 - *Si falla:* Compta tots els recursos, també dispatch i retire: 9 instruccions.
 - *Si es passa:* Amb P4, quants ports té el grup? I encara competeixen la suma i la multiplicació per P3?
 
-**Pista:** Els mateixos passos: la cadena, cada recurs (també el grup de ports, que ara té P4) i el més gran. I el conflicte: hi continua?
+**Pista:** Latència: en afegir un port, canvia la cadena de dependències, o canvien les latències? Throughput: cada recurs, també els grups amb P4.
 
 **Mostra-m'ho:** El diagrama del processador mostra P4 i els seus tipus d'instrucció.
+
+**Després de respondre:**
+
+*Requadre 1/2:* Amb P4, el panell d'anàlisi estàtica té files noves: P4, P3+P4 i P0+P2+P3+P4. El grup més gran baixa a 7 ÷ 4 = 1,75.
+
+*Requadre 2/2:* Ara dispatch i retire donen la cota de throughput: 9 ÷ 4 = **2,25** cicles per iteració, més que la cadena de s (2).
 
 ---
 
@@ -905,13 +971,25 @@ El processador L3-FLOAT és L3-CPU amb un port més, P4, només per a floats.
 
 **Ara limita dispatch**: 9 instruccions ÷ 4 = 2,25 cicles per iteració. Amb P4, el grup de ports baixa a 7 ÷ 4 = 1,75.
 
-**C8.1** (Requadre 1/2)
+**C8.1** (Requadre 1/5)
 
-Simulem PREFIX a L3-FLOAT.
+Simulem PREFIX a L4-FLOAT.
 
-**C8.2** (Requadre 2/2)
+**C8.2** (Requadre 2/5)
 
-**PREFIX: `{{cyclesPerAlgOp}}`** cicles per operació; a L3-CPU, 3,01. Vas dir `{{answer.q-prefix-float.0}}`.
+**PREFIX: `{{cyclesPerAlgOp}}`** cicles per operació; a L3-CPU, 3,01. Les cotes donaven 2,25.
+
+**C8.3** (Requadre 3/5)
+
+El panell del processador mostra l'ús de cada recurs: **dispatch**, al 100%, és el límit (i retire, de la mateixa amplada).
+
+**C8.4** (Requadre 4/5)
+
+Els ports no limiten: P0 és al 100% només perquè rep instruccions INT que també podrien anar a P2 o P3, que tenen cicles lliures.
+
+**C8.5** (Requadre 5/5)
+
+Les instruccions del bucle gairebé no tenen barra: els seus percentatges del camí crític sumen menys de l'1%, no el 100%. El temps no ve d'una cadena de dependències.
 
 ---
 
@@ -937,7 +1015,7 @@ Abans de llegir les conclusions d'aquesta part, **respon breument**, amb les tev
 
 1. **Un grup de ports limita quan diversos tipus d'instruccions comparteixen els seus ports.** La seva cota: les instruccions que només poden fer servir aquests ports ÷ el nombre de ports. A PREFIX, 7 instruccions a P0, P2 i P3: 2,33 cicles per iteració, més que qualsevol port per separat (2) i que dispatch (2,25).
 
-2. **Un conflicte de port pot allargar la cadena de dependències més llarga, i les cotes no ho veuen.** La multiplicació, més antiga, ocupa P3 al cicle en què la suma següent de la cadena de s és a punt: la suma espera 1 cicle a cada iteració, 3 cicles i no 2. Al timeline, busca els asteriscs (*) a la cadena, i qui ocupa el port. Amb un segon port de floats (L3-FLOAT), el conflicte desapareix, i PREFIX baixa a 2,26, limitat per dispatch.
+2. **Un conflicte de port pot allargar la cadena de dependències més llarga, i les cotes no ho veuen.** La multiplicació, més antiga, ocupa P3 al cicle en què la suma següent de la cadena de s és a punt: la suma espera 1 cicle a cada iteració, 3 cicles i no 2. Al timeline, busca els asteriscs (*) a la cadena, i qui ocupa el port. Amb un segon port de floats (L4-FLOAT), el conflicte desapareix, i PREFIX baixa a 2,26, limitat per dispatch.
 
 ---
 

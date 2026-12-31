@@ -895,7 +895,7 @@
       }
     },
     {
-      "name": "L3-FLOAT",
+      "name": "L4-FLOAT",
       "dispatch": 4,
       "retire": 4,
       "ROBsize": 100,
@@ -1104,6 +1104,7 @@
         "type": "step",
         "position": "right",
         "wWidth": 600,
+        "focus": true,
         "title": {
           "en": "Where we were",
           "es": "Dónde estábamos",
@@ -1118,13 +1119,10 @@
           "revertProcessor",
           "selectProcessor:L3-CPU",
           "sidePanel:show",
-          "selectProgram:V3",
+          "processorPanel:fold",
+          "selectProgram:PREFIX",
           "programView:perf",
-          "switchTo:simulationComponent",
-          "timeline:critical=off",
-          "timeline:ports=on",
-          "timeline:portRows=on",
-          "timeline:cycles=30"
+          "switchTo:simulationComponent"
         ],
         "next": [
           "q-prefix"
@@ -1139,9 +1137,9 @@
           "ca": "<span class=\"prog\">PREFIX</span>: calcula'n el mínim"
         },
         "questionText": {
-          "en": "<p>A new loop, <b><span class=\"prog\">PREFIX</span></b>: it computes, for each i, Y[i] = k * (X[i] + X[i-1] + … + X[0]). It goes through X and Y with two pointers, p and q. Each iteration of the loop does one algorithmic operation (9 instructions).</p><p><b>Compute the limits per iteration that you know.</b></p>",
-          "es": "<p>Un bucle nuevo, <b><span class=\"prog\">PREFIX</span></b>: calcula, para cada i, Y[i] = k * (X[i] + X[i-1] + … + X[0]). Recorre X e Y con dos punteros, p y q. Cada iteración del bucle realiza una operación algorítmica (9 instrucciones).</p><p><b>Calcula los límites por iteración que conoces.</b></p>",
-          "ca": "<p>Un bucle nou, <b><span class=\"prog\">PREFIX</span></b>: calcula, per a cada i, Y[i] = k * (X[i] + X[i-1] + … + X[0]). Recorre X i Y amb dos punters, p i q. Cada iteració del bucle fa una operació algorísmica (9 instruccions).</p><p><b>Calcula els límits per iteració que coneixes.</b></p>"
+          "en": "<p>A new loop, <b><span class=\"prog\">PREFIX</span></b>: it computes, for each i, Y[i] = k * (X[i] + X[i-1] + … + X[0]). It goes through X and Y with two pointers, p and q. Each iteration of the loop does one algorithmic operation (9 instructions).</p><p><b>Compute the limits per iteration: look at the processor and program characteristics.</b></p>",
+          "es": "<p>Un bucle nuevo, <b><span class=\"prog\">PREFIX</span></b>: calcula, para cada i, Y[i] = k * (X[i] + X[i-1] + … + X[0]). Recorre X e Y con dos punteros, p y q. Cada iteración del bucle realiza una operación algorítmica (9 instrucciones).</p><p><b>Calcula los límites por iteración: fíjate en las características del procesador y del programa.</b></p>",
+          "ca": "<p>Un bucle nou, <b><span class=\"prog\">PREFIX</span></b>: calcula, per a cada i, Y[i] = k * (X[i] + X[i-1] + … + X[0]). Recorre X i Y amb dos punters, p i q. Cada iteració del bucle fa una operació algorísmica (9 instruccions).</p><p><b>Calcula els límits per iteració: fixa't en les característiques del processador i del programa.</b></p>"
         },
         "answerMode": "numbers",
         "answers": [],
@@ -1265,14 +1263,21 @@
         },
         "position": "right",
         "wWidth": 520,
+        "lock": [
+          "program",
+          "N",
+          "Rep",
+          "processorPanel"
+        ],
         "actions": [
           "revertProcessor",
           "selectProcessor:L3-CPU",
+          "hide:simulationPanel",
           "sidePanel:show",
           "processorPanel:fold",
+          "selectProgram:PREFIX",
           "programView:perf",
-          "switchTo:simulationComponent",
-          "selectProgram:PREFIX"
+          "switchTo:simulationComponent"
         ],
         "next": [
           "q-group"
@@ -1604,6 +1609,7 @@
         "actions": [
           "autorun:off",
           "revertProcessor",
+          "reveal:simulationPanel",
           "selectProcessor:L3-CPU",
           "sidePanel:hide",
           "programView:perf",
@@ -1659,11 +1665,48 @@
         "actions": [
           "revertProcessor",
           "selectProcessor:L3-CPU",
-          "sidePanel:show",
-          "programView:perf",
-          "switchTo:simulationComponent",
-          "selectProgram:PREFIX"
+          "reveal:simulationPanel",
+          "sidePanel:hide",
+          "selectProgram:PREFIX",
+          "runSimulation",
+          "reveal:timeline,timelineResources,timelineCritical",
+          "switchTo:timelineComponent",
+          "timeline:critical=on",
+          "timeline:ports=on",
+          "timeline:portRows=off",
+          "timeline:cycles=20",
+          "timeline:scale=1.2"
         ],
+        "guide": {
+          "stops": [
+            {
+              "targets": [
+                "#canvas-container"
+              ],
+              "place": "bottom-right",
+              "criticalBack": true,
+              "text": {
+                "en": "<p>The <b>critical path</b> of the execution, from the end back to the start: it goes through the additions of s and through the multiplication, which takes P3 while the next addition waits (<span class=\"cell-sym\">*</span>).</p>",
+                "es": "<p>El <b>camino crítico</b> de la ejecución, desde el final hacia el principio: pasa por las sumas de s y por la multiplicación, que ocupa P3 mientras la suma siguiente espera (<span class=\"cell-sym\">*</span>).</p>",
+                "ca": "<p>El <b>camí crític</b> de l'execució, des del final cap al principi: passa per les sumes de s i per la multiplicació, que ocupa P3 mentre la suma següent espera (<span class=\"cell-sym\">*</span>).</p>"
+              }
+            }
+          ],
+          "again": {
+            "en": "See the animation again",
+            "es": "Ver otra vez la animación",
+            "ca": "Tornar a veure l'animació"
+          },
+          "end": [
+            "reveal:timeline,timelineResources,timelineCritical",
+            "switchTo:timelineComponent",
+            "timeline:critical=on",
+            "timeline:ports=on",
+            "timeline:portRows=off",
+            "timeline:cycles=20",
+            "timeline:scale=1.2"
+          ]
+        },
         "next": [
           "q-prefix-float"
         ]
@@ -1677,25 +1720,49 @@
           "ca": "<span class=\"prog\">PREFIX</span> amb un altre port de floats"
         },
         "questionText": {
-          "en": "<p>The processor <span class=\"cpu\">L3-FLOAT</span> is <span class=\"cpu\">L3-CPU</span> with one more port, P4, only for floats.</p><p><b>How many cycles per operation will <span class=\"prog\">PREFIX</span> take?</b></p>",
-          "es": "<p>El procesador <span class=\"cpu\">L3-FLOAT</span> es <span class=\"cpu\">L3-CPU</span> con un puerto más, P4, solo para floats.</p><p><b>¿Cuántos ciclos por operación tardará <span class=\"prog\">PREFIX</span>?</b></p>",
-          "ca": "<p>El processador <span class=\"cpu\">L3-FLOAT</span> és <span class=\"cpu\">L3-CPU</span> amb un port més, P4, només per a floats.</p><p><b>Quants cicles per operació trigarà <span class=\"prog\">PREFIX</span>?</b></p>"
+          "en": "<p>The processor <span class=\"cpu\">L4-FLOAT</span> is <span class=\"cpu\">L3-CPU</span> with one more port, P4, only for floats.</p><p><b>What are the bounds of <span class=\"prog\">PREFIX</span> on <span class=\"cpu\">L4-FLOAT</span>?</b></p>",
+          "es": "<p>El procesador <span class=\"cpu\">L4-FLOAT</span> es <span class=\"cpu\">L3-CPU</span> con un puerto más, P4, solo para floats.</p><p><b>¿Qué cotas tiene <span class=\"prog\">PREFIX</span> en <span class=\"cpu\">L4-FLOAT</span>?</b></p>",
+          "ca": "<p>El processador <span class=\"cpu\">L4-FLOAT</span> és <span class=\"cpu\">L3-CPU</span> amb un port més, P4, només per a floats.</p><p><b>Quines cotes té <span class=\"prog\">PREFIX</span> a <span class=\"cpu\">L4-FLOAT</span>?</b></p>"
         },
         "answerMode": "numbers",
         "answers": [],
         "numericFields": [
           {
             "label": {
-              "en": "<span class=\"prog\">PREFIX</span> on <span class=\"cpu\">L3-FLOAT</span>",
-              "es": "<span class=\"prog\">PREFIX</span> en <span class=\"cpu\">L3-FLOAT</span>",
-              "ca": "<span class=\"prog\">PREFIX</span> a <span class=\"cpu\">L3-FLOAT</span>"
+              "en": "Latency bound",
+              "es": "Cota de latencia",
+              "ca": "Cota de latència"
+            },
+            "value": 2,
+            "tolerance": 0.05,
+            "unit": {
+              "en": "cycles/iter",
+              "es": "ciclos/iter",
+              "ca": "cicles/iter"
+            },
+            "correct": {
+              "en": "Yes: the chain of s does not change, 2 cycles per iteration.",
+              "es": "Sí: la cadena de s no cambia, 2 ciclos por iteración.",
+              "ca": "Sí: la cadena de s no canvia, 2 cicles per iteració."
+            },
+            "wrong": {
+              "en": "When a port is added, does the chain of dependences change? Or the latencies?",
+              "es": "Al añadir un puerto, ¿cambia la cadena de dependencias? ¿O las latencias?",
+              "ca": "En afegir un port, canvia la cadena de dependències? O les latències?"
+            }
+          },
+          {
+            "label": {
+              "en": "Throughput bound",
+              "es": "Cota de throughput",
+              "ca": "Cota de throughput"
             },
             "value": 2.25,
             "tolerance": 0.05,
             "unit": {
-              "en": "cycles/alg oper",
-              "es": "ciclos/oper. alg.",
-              "ca": "cicles/oper. alg."
+              "en": "cycles/iter",
+              "es": "ciclos/iter",
+              "ca": "cicles/iter"
             },
             "correct": {
               "en": "Yes: the group becomes P0+P2+P3+P4, 7 ÷ 4 = 1.75; now dispatch limits, 9 ÷ 4 = 2.25.",
@@ -1716,9 +1783,9 @@
         ],
         "help": {
           "hint": {
-            "en": "The same steps: the chain, each resource (also the group of ports, which now has P4) and the largest. And the conflict: is it still there?",
-            "es": "Los mismos pasos: la cadena, cada recurso (también el grupo de puertos, que ahora tiene P4) y el mayor. Y el conflicto: ¿sigue?",
-            "ca": "Els mateixos passos: la cadena, cada recurs (també el grup de ports, que ara té P4) i el més gran. I el conflicte: hi continua?"
+            "en": "Latency: when a port is added, does the chain of dependences change, or the latencies? Throughput: each resource, also the groups with P4.",
+            "es": "Latencia: al añadir un puerto, ¿cambia la cadena de dependencias, o cambian las latencias? Throughput: cada recurso, también los grupos con P4.",
+            "ca": "Latència: en afegir un port, canvia la cadena de dependències, o canvien les latències? Throughput: cada recurs, també els grups amb P4."
           },
           "show": {
             "text": {
@@ -1734,7 +1801,9 @@
         "actions": [
           "autorun:off",
           "revertProcessor",
-          "selectProcessor:L3-FLOAT",
+          "hide:simulationPanel",
+          "hide:timelineCritical",
+          "selectProcessor:L4-FLOAT",
           "closeGraph",
           "hide:analysis",
           "sidePanel:show",
@@ -1751,7 +1820,47 @@
         ],
         "next": [
           "prefix-float-check"
-        ]
+        ],
+        "doneGuide": {
+          "again": {
+            "en": "See the animation again",
+            "es": "Ver otra vez la animación",
+            "ca": "Tornar a veure l'animació"
+          },
+          "stops": [
+            {
+              "targets": [
+                "#throughput-bounds tr[data-resource=\"P4\"], #throughput-bounds tr[data-resource=\"P3+P4\"]",
+                "#throughput-bounds tr[data-resource=\"P0+P2+P3+P4\"]"
+              ],
+              "actions": [
+                "reveal:analysis",
+                "switchTo:staticAnalysisComponent",
+                "waitFor:#latency-bounds [data-chain]"
+              ],
+              "text": {
+                "en": "<p>With P4, the Static Analysis panel has new rows: P4, P3+P4 and P0+P2+P3+P4. The largest group goes down to 7 ÷ 4 = 1.75.</p>",
+                "es": "<p>Con P4, el panel de análisis estático tiene filas nuevas: P4, P3+P4 y P0+P2+P3+P4. El grupo mayor baja a 7 ÷ 4 = 1,75.</p>",
+                "ca": "<p>Amb P4, el panell d'anàlisi estàtica té files noves: P4, P3+P4 i P0+P2+P3+P4. El grup més gran baixa a 7 ÷ 4 = 1,75.</p>"
+              }
+            },
+            {
+              "targets": [
+                "#throughput-bounds tr[data-resource=\"Dispatch\"], #throughput-bounds tr[data-resource=\"Retire\"]",
+                "#best-limit"
+              ],
+              "text": {
+                "en": "<p>Now dispatch and retire give the throughput bound: 9 ÷ 4 = <b>2.25</b> cycles per iteration, more than the chain of s (2).</p>",
+                "es": "<p>Ahora dispatch y retire dan la cota de throughput: 9 ÷ 4 = <b>2,25</b> ciclos por iteración, más que la cadena de s (2).</p>",
+                "ca": "<p>Ara dispatch i retire donen la cota de throughput: 9 ÷ 4 = <b>2,25</b> cicles per iteració, més que la cadena de s (2).</p>"
+              }
+            }
+          ],
+          "end": [
+            "reveal:analysis",
+            "switchTo:staticAnalysisComponent"
+          ]
+        }
       },
       {
         "id": "prefix-float-check",
@@ -1776,9 +1885,9 @@
                 "runSimulation"
               ],
               "text": {
-                "en": "<p>We simulate <span class=\"prog\">PREFIX</span> on <span class=\"cpu\">L3-FLOAT</span>.</p>",
-                "es": "<p>Simulamos <span class=\"prog\">PREFIX</span> en <span class=\"cpu\">L3-FLOAT</span>.</p>",
-                "ca": "<p>Simulem <span class=\"prog\">PREFIX</span> a <span class=\"cpu\">L3-FLOAT</span>.</p>"
+                "en": "<p>We simulate <span class=\"prog\">PREFIX</span> on <span class=\"cpu\">L4-FLOAT</span>.</p>",
+                "es": "<p>Simulamos <span class=\"prog\">PREFIX</span> en <span class=\"cpu\">L4-FLOAT</span>.</p>",
+                "ca": "<p>Simulem <span class=\"prog\">PREFIX</span> a <span class=\"cpu\">L4-FLOAT</span>.</p>"
               }
             },
             {
@@ -1786,14 +1895,48 @@
                 "#cycles-per-alg-op-item"
               ],
               "text": {
-                "en": "<p><b><span class=\"prog\">PREFIX</span>: {{cyclesPerAlgOp}}</b> cycles per operation; on <span class=\"cpu\">L3-CPU</span>, 3.01. You said {{answer.q-prefix-float.0}}.</p>",
-                "es": "<p><b><span class=\"prog\">PREFIX</span>: {{cyclesPerAlgOp}}</b> ciclos por operación; en <span class=\"cpu\">L3-CPU</span>, 3,01. Dijiste {{answer.q-prefix-float.0}}.</p>",
-                "ca": "<p><b><span class=\"prog\">PREFIX</span>: {{cyclesPerAlgOp}}</b> cicles per operació; a <span class=\"cpu\">L3-CPU</span>, 3,01. Vas dir {{answer.q-prefix-float.0}}.</p>"
+                "en": "<p><b><span class=\"prog\">PREFIX</span>: {{cyclesPerAlgOp}}</b> cycles per operation; on <span class=\"cpu\">L3-CPU</span>, 3.01. The bounds gave 2.25.</p>",
+                "es": "<p><b><span class=\"prog\">PREFIX</span>: {{cyclesPerAlgOp}}</b> ciclos por operación; en <span class=\"cpu\">L3-CPU</span>, 3,01. Las cotas daban 2,25.</p>",
+                "ca": "<p><b><span class=\"prog\">PREFIX</span>: {{cyclesPerAlgOp}}</b> cicles per operació; a <span class=\"cpu\">L3-CPU</span>, 3,01. Les cotes donaven 2,25.</p>"
+              }
+            },
+            {
+              "targets": [
+                "#pd-dispatch, #pd-retire"
+              ],
+              "actions": [
+                "reveal:usage,programCritical"
+              ],
+              "text": {
+                "en": "<p>The Processor panel shows the use of each resource: <b>dispatch</b>, at 100%, is the limit (and retire, of the same width).</p>",
+                "es": "<p>El panel del procesador muestra el uso de cada recurso: <b>dispatch</b>, al 100%, es el límite (y retire, del mismo ancho).</p>",
+                "ca": "<p>El panell del processador mostra l'ús de cada recurs: <b>dispatch</b>, al 100%, és el límit (i retire, de la mateixa amplada).</p>"
+              }
+            },
+            {
+              "targets": [
+                ".pd-ports"
+              ],
+              "text": {
+                "en": "<p>The ports do not limit: P0 is at 100% only because it takes INT instructions that could also go to P2 or P3, which have free cycles.</p>",
+                "es": "<p>Los puertos no limitan: P0 está al 100% solo porque recibe instrucciones INT que también podrían ir a P2 o P3, que tienen ciclos libres.</p>",
+                "ca": "<p>Els ports no limiten: P0 és al 100% només perquè rep instruccions INT que també podrien anar a P2 o P3, que tenen cicles lliures.</p>"
+              }
+            },
+            {
+              "targets": [
+                ".instructions-table tr[data-instr=\"4\"] td.text-cell, .instructions-table tr[data-instr=\"5\"] td.text-cell, .instructions-table tr[data-instr=\"6\"] td.text-cell, .instructions-table tr[data-instr=\"7\"] td.text-cell, .instructions-table tr[data-instr=\"8\"] td.text-cell, .instructions-table tr[data-instr=\"9\"] td.text-cell, .instructions-table tr[data-instr=\"10\"] td.text-cell, .instructions-table tr[data-instr=\"11\"] td.text-cell, .instructions-table tr[data-instr=\"12\"] td.text-cell"
+              ],
+              "text": {
+                "en": "<p>The instructions of the loop have almost no bar: their percentages of the critical path add up to less than 1%, not 100%. The time does not come from a chain of dependences.</p>",
+                "es": "<p>Las instrucciones del bucle casi no tienen barra: sus porcentajes del camino crítico suman menos del 1%, no el 100%. El tiempo no viene de una cadena de dependencias.</p>",
+                "ca": "<p>Les instruccions del bucle gairebé no tenen barra: els seus percentatges del camí crític sumen menys de l'1%, no el 100%. El temps no ve d'una cadena de dependències.</p>"
               }
             }
           ],
           "end": [
-            "runSimulation"
+            "runSimulation",
+            "reveal:usage,programCritical"
           ]
         },
         "description": {
@@ -1807,7 +1950,8 @@
         "actions": [
           "autorun:off",
           "revertProcessor",
-          "selectProcessor:L3-FLOAT",
+          "reveal:simulationPanel",
+          "selectProcessor:L4-FLOAT",
           "sidePanel:show",
           "processorPanel:unfold",
           "programView:perf",
@@ -1860,9 +2004,9 @@
               "ca": "<b>Un grup de ports limita quan diversos tipus d'instruccions comparteixen els seus ports.</b> La seva cota: les instruccions que només poden fer servir aquests ports ÷ el nombre de ports. A <span class=\"prog\">PREFIX</span>, 7 instruccions a P0, P2 i P3: 2,33 cicles per iteració, més que qualsevol port per separat (2) i que dispatch (2,25)."
             },
             {
-              "en": "<b>A port conflict can make the longest chain of dependences longer, and the bounds do not see it.</b> The multiplication, older, takes P3 in the cycle in which the next addition of the chain of s is ready: the addition waits 1 cycle in every iteration, 3 cycles and not 2. In the timeline, look for the asterisks (*) in the chain, and who takes the port. With a second port for floats (<span class=\"cpu\">L3-FLOAT</span>), the conflict disappears, and <span class=\"prog\">PREFIX</span> goes down to 2.26, limited by dispatch.",
-              "es": "<b>Un conflicto de puerto puede alargar la cadena de dependencias más larga, y las cotas no lo ven.</b> La multiplicación, más antigua, ocupa P3 en el ciclo en que la suma siguiente de la cadena de s está lista: la suma espera 1 ciclo en cada iteración, 3 ciclos y no 2. En el timeline, busca los asteriscos (*) en la cadena, y quién ocupa el puerto. Con un segundo puerto de floats (<span class=\"cpu\">L3-FLOAT</span>), el conflicto desaparece, y <span class=\"prog\">PREFIX</span> baja a 2,26, limitado por dispatch.",
-              "ca": "<b>Un conflicte de port pot allargar la cadena de dependències més llarga, i les cotes no ho veuen.</b> La multiplicació, més antiga, ocupa P3 al cicle en què la suma següent de la cadena de s és a punt: la suma espera 1 cicle a cada iteració, 3 cicles i no 2. Al timeline, busca els asteriscs (*) a la cadena, i qui ocupa el port. Amb un segon port de floats (<span class=\"cpu\">L3-FLOAT</span>), el conflicte desapareix, i <span class=\"prog\">PREFIX</span> baixa a 2,26, limitat per dispatch."
+              "en": "<b>A port conflict can make the longest chain of dependences longer, and the bounds do not see it.</b> The multiplication, older, takes P3 in the cycle in which the next addition of the chain of s is ready: the addition waits 1 cycle in every iteration, 3 cycles and not 2. In the timeline, look for the asterisks (*) in the chain, and who takes the port. With a second port for floats (<span class=\"cpu\">L4-FLOAT</span>), the conflict disappears, and <span class=\"prog\">PREFIX</span> goes down to 2.26, limited by dispatch.",
+              "es": "<b>Un conflicto de puerto puede alargar la cadena de dependencias más larga, y las cotas no lo ven.</b> La multiplicación, más antigua, ocupa P3 en el ciclo en que la suma siguiente de la cadena de s está lista: la suma espera 1 ciclo en cada iteración, 3 ciclos y no 2. En el timeline, busca los asteriscos (*) en la cadena, y quién ocupa el puerto. Con un segundo puerto de floats (<span class=\"cpu\">L4-FLOAT</span>), el conflicto desaparece, y <span class=\"prog\">PREFIX</span> baja a 2,26, limitado por dispatch.",
+              "ca": "<b>Un conflicte de port pot allargar la cadena de dependències més llarga, i les cotes no ho veuen.</b> La multiplicació, més antiga, ocupa P3 al cicle en què la suma següent de la cadena de s és a punt: la suma espera 1 cicle a cada iteració, 3 cicles i no 2. Al timeline, busca els asteriscs (*) a la cadena, i qui ocupa el port. Amb un segon port de floats (<span class=\"cpu\">L4-FLOAT</span>), el conflicte desapareix, i <span class=\"prog\">PREFIX</span> baixa a 2,26, limitat per dispatch."
             }
           ]
         },
@@ -1873,6 +2017,7 @@
         },
         "actions": [
           "revertProcessor",
+          "hide:usage,programCritical",
           "selectProcessor:L3-CPU",
           "sidePanel:show",
           "selectProgram:PREFIX",
@@ -1943,7 +2088,7 @@
             },
             "actions": [
               "revertProcessor",
-              "selectProcessor:L3-FLOAT",
+              "selectProcessor:L4-FLOAT",
               "runSimulation"
             ],
             "reply": {

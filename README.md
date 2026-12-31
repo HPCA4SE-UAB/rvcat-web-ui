@@ -30,8 +30,9 @@ the user interface is built with Vue 3 and Vite.
   latencies, cache). Both can be saved as JSON files.
 - **With a description**: [programs.md](.claude/skills/rvcat-lessons/programs.md)
   is enough to write a program file from C code, assembly or a description of
-  a loop; give it to an AI together with the code. The processor format is in
-  [reference.md](.claude/skills/rvcat-lessons/reference.md) (§8).
+  a loop; give it to an AI together with the code.
+  [processors.md](.claude/skills/rvcat-lessons/processors.md) does the same for
+  a processor, from a description of a real or imagined core.
 - **Lessons**: their format is in [docs/lessons.md](docs/lessons.md), and the
   skill [rvcat-lessons](.claude/skills/rvcat-lessons/SKILL.md) explains how to
   write one.

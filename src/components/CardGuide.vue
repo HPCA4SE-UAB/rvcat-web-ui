@@ -101,6 +101,31 @@
     if (n + 1 < seqGroups.value.length) seqTimer = setTimeout(() => seqTo(n + 1), SEQ_MS)
     else nextTick(() => rootEl.value?.querySelector('#guide-next')?.focus({ preventScroll: true }))
   }
+  // "criticalBack": true, or { "from": 20, "ms": 250 }: the critical path of the Timeline appears in red from its
+  // last cycle back to the first one ("from": the last cycle; by default, the cycles shown), one cycle every
+  // "ms" (simState.timelineLesson.criticalFrom: the cycles before it are not red yet). The button skips to the end.
+  const backAt = ref(null)       // the first cycle drawn in red (null: no such stop)
+  const backing = computed(() => backAt.value !== null && backAt.value > 0)
+  let backTimer = null
+  function criticalFrom(cycle) {
+    const lesson = { ...(simState.timelineLesson ?? {}) }
+    if (cycle === null) delete lesson.criticalFrom
+    else lesson.criticalFrom = cycle
+    simState.timelineLesson = lesson
+  }
+  function backTo(cycle) {
+    clearTimeout(backTimer)
+    backAt.value = cycle
+    criticalFrom(cycle)
+    if (cycle > 0) backTimer = setTimeout(() => backTo(cycle - 1), stop.value.criticalBack?.ms ?? 250)
+    else nextTick(() => rootEl.value?.querySelector('#guide-next')?.focus({ preventScroll: true }))
+  }
+  function startBack(last) {
+    const opt = stop.value.criticalBack
+    const from = Number(opt?.from) || Number(simState.timelineLesson?.cycles) || 30
+    if (last) backTo(0)
+    else { criticalFrom(from + 1); backTimer = setTimeout(() => backTo(from), 600) }
+  }
   // "arrows": [[a, b], ...]: an arrow from the target a to the target b (indexes of "targets"), e.g. from the
   // last E of an instruction to the first E of the one that uses its result
   const zonesOf = ref([])        // the rectangle of each target
@@ -183,7 +208,13 @@
     await new Promise(res => setTimeout(res, 900))
     if (closed || now !== visit) return
     const canvases = document.elementsFromPoint(x, y).filter(e => e.tagName === 'CANVAS' && !rootEl.value?.contains(e))
-    const send = (type) => canvases.forEach(c => c.dispatchEvent(new MouseEvent(type, { clientX: x, clientY: y, bubbles: true })))
+    // (the click of a guide is marked: it pins the cell, also when the student had pinned it before; a real
+    //  click on the pinned cell releases it)
+    const send = (type) => canvases.forEach(c => {
+      const event = new MouseEvent(type, { clientX: x, clientY: y, bubbles: true })
+      event.guidePin = true
+      c.dispatchEvent(event)
+    })
     send('mousemove')
     if (!pin) return
     await new Promise(res => setTimeout(res, 700))
@@ -323,6 +354,8 @@
     placed = false
     clearTimeout(seqTimer)
     seqAt.value = -1
+    clearTimeout(backTimer)
+    if (backAt.value !== null) { backAt.value = null; criticalFrom(null) }
     clearTimeout(waitTimer)
     // (coming back: the wait has been done, and nothing is hidden)
     waitState.value = stops[n].wait && !last ? 'waiting' : null
@@ -347,6 +380,7 @@
     ;(main ?? boxEl.value)?.focus({ preventScroll: true })
     if (stop.value.press) pressTarget(stop.value.press)
     else if (stop.value.point || stop.value.pin) pointTarget()
+    if (stop.value.criticalBack) startBack(last)
     if (seqGroups.value.length) {             // (coming back: all of it at once)
       if (last) seqTo(seqGroups.value.length - 1)
       else seqTimer = setTimeout(() => seqTo(0), SEQ_MS)
@@ -361,6 +395,7 @@
     if (busy) return
     if (holding.value) return
     if (sequencing.value) return seqTo(seqGroups.value.length - 1)
+    if (backing.value) return backTo(0)
     if (at.value + 1 < steps.value.length) return upTo(at.value + 1, true)
     if (k.value + 1 < list.value.length) show(k.value + 1)
     else emit('done')
@@ -431,7 +466,7 @@
     opening = setTimeout(() => { started.value = true }, 80)
     await show(props.from)
   })
-  onUnmounted(() => { clearTimeout(holdTimer); clearTimeout(seqTimer); clearTimeout(waitTimer); unhide(); closed = true; pointAt(null); window.removeEventListener('keydown', keys, true); window.removeEventListener('keyup', keysUp, true); clearInterval(timer); clearTimeout(opening) })
+  onUnmounted(() => { clearTimeout(holdTimer); clearTimeout(seqTimer); clearTimeout(backTimer); if (backAt.value !== null) criticalFrom(null); clearTimeout(waitTimer); unhide(); closed = true; pointAt(null); window.removeEventListener('keydown', keys, true); window.removeEventListener('keyup', keysUp, true); clearInterval(timer); clearTimeout(opening) })
   watch([k, list], ([n]) => { if (!onCard.value) emit('event', { stop: n }) }, { immediate: true })
 </script>
 
@@ -483,7 +518,7 @@
         <button v-if="back || (stepping && !onCard && (k > 0 || at > 0))" class="guide-back" :id="onCard ? 'tutorial-previous' : 'guide-previous'" :data-track="onCard ? 'tutorial-previous' : 'guide-previous'" @click="previous">{{ t('Previous') }}</button>
         <span class="guide-count">{{ total > 1 && (!onCard || phase === 'card') ? `${onCard ? total : k + 1} / ${total}` : '' }}</span>
         <slot v-if="onCard" name="buttons"></slot>
-        <button v-else-if="!waiting" v-show="!waitState || byButton" class="guide-next" id="guide-next" data-track="guide-next" :disabled="holding && stepping" @click="next">{{ byButton && waitState ? t('Answer') : stop.wait?.answer ? t('Continue') + ' ▶' : playing || stop.press || sequencing ? t('Skip') + ' ⏭' : stepping ? t('Next') + ' ⏎' : stop.ask ? t('Next') + ' ▶' : stop.next ? t('Continue') + ' ▶' : t('Understood') }}</button>
+        <button v-else-if="!waiting" v-show="!waitState || byButton" class="guide-next" id="guide-next" data-track="guide-next" :disabled="holding && stepping" @click="next">{{ byButton && waitState ? t('Answer') : stop.wait?.answer ? t('Continue') + ' ▶' : playing || stop.press || sequencing || backing ? t('Skip') + ' ⏭' : stepping ? t('Next') + ' ⏎' : stop.ask ? t('Next') + ' ▶' : stop.next ? t('Continue') + ' ▶' : t('Understood') }}</button>
       </div>
     </div>
   </div>

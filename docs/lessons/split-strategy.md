@@ -14,7 +14,7 @@ a new notation: the number of the lesson in the id.
 | 1 | L1-ooo | L0A-ooo, parts 1-3 | L1-CPU |
 | 2 | L2-critical | L0A-ooo, parts 4-5 | L1-CPU |
 | 3 | L3-bounds | L0B-bounds, parts 1-3 | L3-CPU (was L2-CPU) |
-| 4 | L4-ports | L0B-bounds, parts 4-5 | L3-CPU, L3-FLOAT, L3-MEM, L3-both (were L2-*) |
+| 4 | L4-ports | L0B-bounds, parts 4-5 | L3-CPU, L4-FLOAT, L3-MEM, L3-both (were L2-*) |
 | 5 | L5-simd | L0C-simd | L5-CPU (was L3-CPU) |
 | 6 | L6-branches | L0D-branches | L6-CPU (was L4-CPU) |
 
