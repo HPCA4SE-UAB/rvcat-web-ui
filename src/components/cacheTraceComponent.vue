@@ -729,6 +729,8 @@
   .ct-main { display: flex; flex-direction: column; overflow: hidden; padding: 2px 6px 4px; gap: 4px; }
   /* 1 */
   .ct-head { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 0 0 auto; }
+  /* the first three lines (header, controls, explanation): a little apart */
+  .ct-head, .ct-controls, .ct-message, .ct-registers { margin-bottom: 0.3em; }
   .ct-title { white-space: nowrap; font-size: 1.05em; }
   .ct-model { flex: 1 1 0; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #555; font-size: 0.85em; }
   .ct-room { flex: 0 0 auto; border: 1px solid #1565c0; color: #1565c0; background: #fff; border-radius: 4px; padding: 0 0.4em; font-size: 0.8em; cursor: pointer; }
@@ -841,7 +843,7 @@
   .ct-cache table, .ct-table table, .ct-grid table { border-collapse: collapse; }
   .ct-cache th, .ct-cache td { border: 1px solid #ddd; padding: 1px 4px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .ct-cache thead th { background: #eceff1; position: sticky; top: 0; }
-  .ct-cache td.ct-victim-next { font-weight: 800; }
+  .ct-cache td.ct-victim-next { font-weight: 800; color: #b71c1c; background: #ffe0b2; }
   .ct-line-now.ct-line-hit td { background: #c8e6c9; }
   .ct-line-now.ct-line-cold td { background: #ffcdd2; }
   .ct-line-now.ct-line-capacity td { background: #ffcdd2; }

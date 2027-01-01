@@ -76,7 +76,8 @@
     Object.assign(balloon, { kind, port })
     message.value = ''
     const diagram = rootRef.value?.getBoundingClientRect() ?? box
-    const W = Math.min(360, Math.max(240, diagram.width - 8))
+    // (the memory: wider, from the left of the diagram, over the Program panel and the right panel if needed)
+    const W = kind === 'memory' ? Math.min(620, window.innerWidth - diagram.left - 12) : Math.min(360, Math.max(240, diagram.width - 8))
     const center = box.left + box.width / 2
     balloon.width = W
     balloon.left = Math.max(diagram.left + 4, Math.min(diagram.right - W - 4, center - W / 2))
@@ -164,25 +165,23 @@
     ? [`L1 ${p.value.nBlocks}×${p.value.blkSize} B`, `MM ${p.value.mPenalty ?? 10} c · FB ${p.value.nFillBuffers ?? 2}`,
        ...(p.value.prefetchDistance > 0 ? [`${t('prefetch')} +${p.value.prefetchDistance}`] : [])]
     : [t('no cache')])
-  // the explanation of the memory, a paragraph per part: the cache, the main memory, the fill buffers
-  // and, only for programs with STOREs, the store buffer and the write buffers
-  const hasStores = computed(() => [...(p.value.instruction_list ?? []), ...(p.value.epilogue ?? [])].some(i => i?.oper === 'STORE'))
-  const memoryParagraphs = computed(() => {
+  // the memory in brief: a line per parameter that the user can change (Configure the cache… explains them)
+  const memorySpec = computed(() => {
     const v = p.value
-    if (!hasCache.value) return [t('No cache: every memory access takes the latency of its instruction.')]
-    const list = [
-      t('L1 data cache: {blocks} lines, memory blocks of {size} bytes ({total} bytes).', { blocks: v.nBlocks, size: v.blkSize, total: v.nBlocks * v.blkSize }),
-      t('Main memory: a miss brings its block in {penalty} cycles; the memory accepts a request every {issue} cycle(s).', { penalty: v.mPenalty ?? 10, issue: v.mIssueTime ?? 1 }),
-      t('Fill buffers: {fill}, the blocks that can be on the way at the same time; up to {ret} waiting LOAD(s) receive their data per cycle.', { fill: v.nFillBuffers ?? 2, ret: v.rThru ?? 1 }),
+    if (!hasCache.value) return []
+    const d = Number(v.prefetchDistance) || 0
+    return [
+      [t('Cache'), t('{n} lines of {b} bytes ({total} bytes), fully associative, LRU, write-back', { n: v.nBlocks, b: v.blkSize, total: v.nBlocks * v.blkSize })],
+      [t('Main memory'), t('latency {p} cycles; a transfer every {i} cycle(s)', { p: v.mPenalty ?? 10, i: v.mIssueTime ?? 1 })],
+      [t('Fill buffers'), t('{n} misses on the way at the same time', { n: v.nFillBuffers ?? 2 })],
+      [t('Return'), t('{n} waiting LOAD(s) receive their data per cycle', { n: v.rThru ?? 1 })],
+      [t('Write buffers'), t('{n} evicted modified blocks waiting for main memory', { n: v.nWriteBuffers ?? 2 })],
+      [t('Store buffer'), t('{n} STOREs waiting to write into the cache', { n: v.nStoreBuffers ?? 16 })],
+      [t('Prefetching'), d > 0 ? t('each LOAD also requests the block {d} blocks ahead', { d }) : t('no (0 blocks ahead)')],
     ]
-    if (v.prefetchDistance > 0) list.push(
-      t('Prefetching: a LOAD that accesses block B also requests the block {d} blocks ahead; a prefetch uses a free fill buffer and a line, or it is dropped.', { d: v.prefetchDistance }))
-    if (hasStores.value) list.push(
-      t('Store buffer (SB): {n} entries; a store waits there, after it retires, until it is written into the cache.', { n: v.nStoreBuffers ?? 16 }),
-      t('Write buffers: {n}; an evicted dirty block waits there until it is written into the main memory.', { n: v.nWriteBuffers ?? 2 }))
-    return list
   })
-  const memoryExplain = computed(() => memoryParagraphs.value.join('\n\n'))
+  const memoryExplain = computed(() => (hasCache.value ? memorySpec.value.map(([k, v]) => `${k}: ${v}`).join('\n')
+                                                       : t('No cache: every memory access takes the latency of its instruction.')))
   function openCache() { close(); emit('openCache') }
 
   // (outside a lesson the student is not told that an author mode exists)
@@ -335,7 +334,10 @@
 
         <template v-else-if="balloon.kind === 'memory'">
           <h4>{{ t('Memory') }}</h4>
-          <p v-for="(par, k) in memoryParagraphs" :key="k">{{ par }}</p>
+          <table v-if="memorySpec.length" class="pd-spec" id="pd-memory-spec">
+            <tr v-for="[k, v] in memorySpec" :key="k"><th>{{ k }}</th><td>{{ v }}</td></tr>
+          </table>
+          <p v-else>{{ memoryExplain }}</p>
           <p v-if="pct(usage?.memory) !== null" class="pd-note">{{ t('Percentage: main memory busy in the last simulation.') }}</p>
           <div v-if="!locked('processor.cache')" class="pd-edit">
             <button class="pd-wide" id="pd-open-cache" @click="openCache">{{ t('Configure the cache…') }}</button>
@@ -407,6 +409,9 @@
     content: ''; position: absolute; left: calc(var(--arrow) - 7px); top: -8px; width: 12px; height: 12px;
     background: #fff; border-left: 1.5px solid #1a4fb3; border-top: 1.5px solid #1a4fb3; transform: rotate(45deg);
   }
+  .pd-spec { border-collapse: collapse; margin: 2px 0 6px; }
+  .pd-spec th { text-align: left; font-weight: 600; color: #0b2e5c; padding: 1px 10px 1px 0; white-space: nowrap; vertical-align: top; }
+  .pd-spec td { padding: 1px 0; }
   .pd-balloon h4 { margin: 0 18px 4px 0; color: #0b2e5c; font-size: 0.92rem; }
   .pd-balloon p { margin: 0 0 6px; line-height: 1.35; }
   .pd-close { position: absolute; right: 6px; top: 4px; border: none; background: none; cursor: pointer; color: #888; }
