@@ -168,6 +168,284 @@
       "epilogue": []
     },
     {
+      "name": "Base-twice",
+      "description": "float Base_twice(float V[], float W[], int N)\n{\n  float sum = 0;\n  for (int r=0; r<2; r++)\n    for (int i=0; i<N; i++)\n      sum = sum + V[i] + W[i];\n  return sum;\n}",
+      "sourceNote": {
+        "en": "executable: random values; the loop of Base goes through V and W twice (outer loop of 2 iterations)",
+        "es": "ejecutable: valores aleatorios; el bucle de Base recorre V y W dos veces (bucle externo de 2 iteraciones)",
+        "ca": "executable: valors aleatoris; el bucle de Base recorre V i W dues vegades (bucle extern de 2 iteracions)"
+      },
+      "compile": "gcc -O2 sum_twice.c -o Base-twice",
+      "N": 1000,
+      "vlen": null,
+      "rep": 1,
+      "repIndependent": true,
+      "repStrides": {},
+      "mapWidth": {},
+      "declarations": [
+        {
+          "name": "tmp",
+          "role": "data",
+          "type": "FLOAT",
+          "size": "single"
+        },
+        {
+          "name": "V",
+          "role": "array",
+          "type": "FLOAT",
+          "size": "single"
+        },
+        {
+          "name": "i",
+          "role": "index",
+          "type": "INT",
+          "size": "word"
+        },
+        {
+          "name": "r",
+          "role": "index",
+          "type": "INT",
+          "size": "word"
+        },
+        {
+          "name": "sum",
+          "role": "data",
+          "type": "FLOAT",
+          "size": "single"
+        },
+        {
+          "name": "W",
+          "role": "array",
+          "type": "FLOAT",
+          "size": "single"
+        },
+        {
+          "name": "c",
+          "role": "condition",
+          "type": "INT",
+          "size": "word"
+        },
+        {
+          "name": "N",
+          "role": "read-only",
+          "type": "INT",
+          "size": "word"
+        }
+      ],
+      "data": {
+        "seed": 2,
+        "arrays": {
+          "V": {
+            "length": "N",
+            "init": {
+              "kind": "random",
+              "min": 0,
+              "max": 1
+            }
+          },
+          "W": {
+            "length": "N",
+            "init": {
+              "kind": "random",
+              "min": 0,
+              "max": 1
+            }
+          }
+        },
+        "registers": {},
+        "results": [
+          "sum"
+        ]
+      },
+      "instruction_list": [
+        {
+          "text": "sum = 0.0",
+          "type": "FLOAT",
+          "oper": "ADD",
+          "size": "single",
+          "destin": "sum",
+          "source1": "",
+          "source2": "",
+          "source3": "",
+          "constant": "0.0",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 3
+        },
+        {
+          "text": "r = 0",
+          "type": "INT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "r",
+          "source1": "",
+          "source2": "",
+          "source3": "",
+          "constant": "0",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 4
+        },
+        {
+          "label": "Outer",
+          "text": "i = 0",
+          "type": "INT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "i",
+          "source1": "",
+          "source2": "",
+          "source3": "",
+          "constant": "0",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 5
+        },
+        {
+          "label": "Loop",
+          "text": "tmp = V[i]",
+          "type": "MEM",
+          "oper": "LOAD",
+          "size": "word",
+          "destin": "tmp",
+          "source1": "i",
+          "source2": "V",
+          "source3": "",
+          "constant": "",
+          "stride": 0,
+          "lanes": 1,
+          "cLine": 6
+        },
+        {
+          "text": "sum = sum + tmp",
+          "type": "FLOAT",
+          "oper": "ADD",
+          "size": "single",
+          "destin": "sum",
+          "source1": "sum",
+          "source2": "tmp",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 6
+        },
+        {
+          "text": "tmp = W[i]",
+          "type": "MEM",
+          "oper": "LOAD",
+          "size": "word",
+          "destin": "tmp",
+          "source1": "i",
+          "source2": "W",
+          "source3": "",
+          "constant": "",
+          "stride": 0,
+          "lanes": 1,
+          "cLine": 6
+        },
+        {
+          "text": "sum = sum + tmp",
+          "type": "FLOAT",
+          "oper": "ADD",
+          "size": "single",
+          "destin": "sum",
+          "source1": "sum",
+          "source2": "tmp",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 6
+        },
+        {
+          "text": "i = i + 1",
+          "type": "INT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "i",
+          "source1": "i",
+          "source2": "",
+          "source3": "",
+          "constant": "1",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 5
+        },
+        {
+          "text": "c = i != N",
+          "type": "INT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "c",
+          "source1": "i",
+          "source2": "N",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 5
+        },
+        {
+          "text": "if c go to Loop",
+          "type": "BRANCH",
+          "oper": "",
+          "size": "",
+          "destin": "",
+          "source1": "c",
+          "source2": "",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 5
+        },
+        {
+          "text": "r = r + 1",
+          "type": "INT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "r",
+          "source1": "r",
+          "source2": "",
+          "source3": "",
+          "constant": "1",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 4
+        },
+        {
+          "text": "c = r != 2",
+          "type": "INT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "c",
+          "source1": "r",
+          "source2": "",
+          "source3": "",
+          "constant": "2",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 4
+        },
+        {
+          "text": "if c go to Outer",
+          "type": "BRANCH",
+          "oper": "",
+          "size": "",
+          "destin": "",
+          "source1": "c",
+          "source2": "",
+          "source3": "",
+          "constant": "",
+          "stride": 0,
+          "lanes": 1,
+          "cLine": 4
+        }
+      ],
+      "epilogue": []
+    },
+    {
       "name": "REVCOPY",
       "description": "void revcopy(float V[], float W[], int N)\n{\n  for (int i=0; i<N; i++)\n    W[i] = V[N-1-i];\n}",
       "sourceNote": {
@@ -1725,9 +2003,9 @@
           "ca": "Tornar a fer servir les dades"
         },
         "questionText": {
-          "en": "<p><b>Rep = 2</b>: the function is called twice with the same vectors, and the cache has 4 lines again. How many <b>capacity misses</b> are there? What is the <b>smallest number of lines</b> with which the second call only hits?</p>",
-          "es": "<p><b>Rep = 2</b>: la función se llama dos veces con los mismos vectores, y la cache vuelve a tener 4 líneas. ¿Cuántos <b>fallos de capacidad</b> hay? ¿Cuál es el <b>número mínimo de líneas</b> con el que la segunda llamada solo acierta?</p>",
-          "ca": "<p><b>Rep = 2</b>: la funció es crida dues vegades amb els mateixos vectors, i la cache torna a tenir 4 línies. Quantes <b>fallades de capacitat</b> hi ha? Quin és el <b>nombre mínim de línies</b> amb què la segona crida només encerta?</p>"
+          "en": "<p>The program <span class=\"prog\">Base-twice</span> goes through V and W <b>twice</b> (an outer loop), with the cache of 4 lines again. How many <b>capacity misses</b> are there? What is the <b>smallest number of lines</b> with which the second pass only hits?</p>",
+          "es": "<p>El programa <span class=\"prog\">Base-twice</span> recorre V y W <b>dos veces</b> (un bucle externo), otra vez con la cache de 4 líneas. ¿Cuántos <b>fallos de capacidad</b> hay? ¿Cuál es el <b>número mínimo de líneas</b> con el que el segundo recorrido solo acierta?</p>",
+          "ca": "<p>El programa <span class=\"prog\">Base-twice</span> recorre V i W <b>dues vegades</b> (un bucle extern), una altra vegada amb la cache de 4 línies. Quantes <b>fallades de capacitat</b> hi ha? Quin és el <b>nombre mínim de línies</b> amb què el segon recorregut només encerta?</p>"
         },
         "numericFields": [
           {
@@ -1744,14 +2022,14 @@
               "ca": "fallades"
             },
             "correct": {
-              "en": "Right: the second call misses in all its 16 blocks again: they were evicted.",
-              "es": "Correcto: la segunda llamada vuelve a fallar en sus 16 bloques: fueron expulsados.",
-              "ca": "Correcte: la segona crida torna a fallar als seus 16 blocs: van ser expulsats."
+              "en": "Right: the second pass misses in all its 16 blocks again: they were evicted.",
+              "es": "Correcto: el segundo recorrido vuelve a fallar en sus 16 bloques: fueron expulsados.",
+              "ca": "Correcte: el segon recorregut torna a fallar als seus 16 blocs: van ser expulsats."
             },
             "wrong": {
-              "en": "When the second call starts, which blocks are left in the 4 lines?",
-              "es": "Cuando empieza la segunda llamada, ¿qué bloques quedan en las 4 líneas?",
-              "ca": "Quan comença la segona crida, quins blocs queden a les 4 línies?"
+              "en": "When the second pass starts, which blocks are left in the 4 lines?",
+              "es": "Cuando empieza el segundo recorrido, ¿qué bloques quedan en las 4 líneas?",
+              "ca": "Quan comença el segon recorregut, quins blocs queden a les 4 línies?"
             }
           },
           {
@@ -1768,22 +2046,22 @@
               "ca": "línies"
             },
             "correct": {
-              "en": "Right: 16 lines hold the 16 blocks of V and W, and the second call only hits (<b>temporal locality</b>: data used again soon). With 15, the LRU replacement evicts each block just before it is needed again: 16 capacity misses again.",
-              "es": "Correcto: 16 líneas guardan los 16 bloques de V y W, y la segunda llamada solo acierta (<b>localidad temporal</b>: datos que se vuelven a usar pronto). Con 15, el reemplazo LRU expulsa cada bloque justo antes de volver a necesitarlo: otra vez 16 fallos de capacidad.",
-              "ca": "Correcte: 16 línies desen els 16 blocs de V i W, i la segona crida només encerta (<b>localitat temporal</b>: dades que es tornen a fer servir aviat). Amb 15, el reemplaçament LRU expulsa cada bloc just abans de tornar-lo a necessitar: una altra vegada 16 fallades de capacitat."
+              "en": "Right: 16 lines hold the 16 blocks of V and W, and the second pass only hits (<b>temporal locality</b>: data used again soon). With 15, the LRU replacement evicts each block just before it is needed again: 16 capacity misses again.",
+              "es": "Correcto: 16 líneas guardan los 16 bloques de V y W, y el segundo recorrido solo acierta (<b>localidad temporal</b>: datos que se vuelven a usar pronto). Con 15, el reemplazo LRU expulsa cada bloque justo antes de volver a necesitarlo: otra vez 16 fallos de capacidad.",
+              "ca": "Correcte: 16 línies desen els 16 blocs de V i W, i el segon recorregut només encerta (<b>localitat temporal</b>: dades que es tornen a fer servir aviat). Amb 15, el reemplaçament LRU expulsa cada bloc just abans de tornar-lo a necessitar: una altra vegada 16 fallades de capacitat."
             },
             "wrong": {
-              "en": "How many different blocks does one call use? All of them must still be in the cache when the second call starts.",
-              "es": "¿Cuántos bloques distintos usa una llamada? Todos deben seguir en la cache cuando empieza la segunda llamada.",
-              "ca": "Quants blocs diferents fa servir una crida? Tots han de ser encara a la cache quan comença la segona crida."
+              "en": "How many different blocks does one pass use? All of them must still be in the cache when the second pass starts.",
+              "es": "¿Cuántos bloques distintos usa un recorrido? Todos deben seguir en la cache cuando empieza el segundo recorrido.",
+              "ca": "Quants blocs diferents fa servir un recorregut? Tots han de ser encara a la cache quan comença el segon recorregut."
             }
           }
         ],
         "help": {
           "hint": {
-            "en": "How many different blocks does one call use? The second call only hits if all of them are still in the cache.",
-            "es": "¿Cuántos bloques distintos usa una llamada? La segunda llamada solo acierta si todos siguen en la cache.",
-            "ca": "Quants blocs diferents fa servir una crida? La segona crida només encerta si tots són encara a la cache."
+            "en": "How many different blocks does one pass use? The second pass only hits if all of them are still in the cache.",
+            "es": "¿Cuántos bloques distintos usa un recorrido? El segundo recorrido solo acierta si todos siguen en la cache.",
+            "ca": "Quants blocs diferents fa servir un recorregut? El segon recorregut només encerta si tots són encara a la cache."
           },
           "show": {
             "text": {
@@ -1800,9 +2078,9 @@
         },
         "actions": [
           "revertProcessor",
-          "selectProgram:Base",
+          "selectProgram:Base-twice",
           "setN:64",
-          "setRep:2",
+          "setRep:1",
           "switchTo:cacheTraceComponent",
           "sidePanel:show",
           "cacheTrace:step=0"
@@ -1830,9 +2108,9 @@
           "ca": "Repàs: blocs de 64 bytes"
         },
         "questionText": {
-          "en": "<p>Now the blocks are of <b>64 bytes</b> (16 floats), with 4 lines and Rep = 2. What is the <b>miss rate</b> of <span class=\"prog\">Base</span>? How many lines are needed, at least, for the second call to only hit?</p>",
-          "es": "<p>Ahora los bloques son de <b>64 bytes</b> (16 floats), con 4 líneas y Rep = 2. ¿Cuál es la <b>tasa de fallos</b> de <span class=\"prog\">Base</span>? ¿Cuántas líneas hacen falta, como mínimo, para que la segunda llamada solo acierte?</p>",
-          "ca": "<p>Ara els blocs són de <b>64 bytes</b> (16 floats), amb 4 línies i Rep = 2. Quina és la <b>taxa de fallades</b> de <span class=\"prog\">Base</span>? Quantes línies calen, com a mínim, perquè la segona crida només encerti?</p>"
+          "en": "<p>Now the blocks are of <b>64 bytes</b> (16 floats), with 4 lines. What is the <b>miss rate</b> of <span class=\"prog\">Base-twice</span>? How many lines are needed, at least, for the second pass to only hit?</p>",
+          "es": "<p>Ahora los bloques son de <b>64 bytes</b> (16 floats), con 4 líneas. ¿Cuál es la <b>tasa de fallos</b> de <span class=\"prog\">Base-twice</span>? ¿Cuántas líneas hacen falta, como mínimo, para que el segundo recorrido solo acierte?</p>",
+          "ca": "<p>Ara els blocs són de <b>64 bytes</b> (16 floats), amb 4 línies. Quina és la <b>taxa de fallades</b> de <span class=\"prog\">Base-twice</span>? Quantes línies calen, com a mínim, perquè el segon recorregut només encerti?</p>"
         },
         "numericFields": [
           {
@@ -1900,9 +2178,9 @@
         },
         "actions": [
           "revertProcessor",
-          "selectProgram:Base",
+          "selectProgram:Base-twice",
           "setN:64",
-          "setRep:2",
+          "setRep:1",
           "switchTo:cacheTraceComponent",
           "sidePanel:show",
           "setProcessor:blkSize=64",

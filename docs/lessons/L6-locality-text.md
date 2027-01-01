@@ -183,17 +183,17 @@ The next accesses, quickly. Look at the counters of hits and misses.
 
 *id: `q-rep` · question · numbers*
 
-**Rep = 2**: the function is called twice with the same vectors, and the cache has 4 lines again. How many **capacity misses** are there? What is the **smallest number of lines** with which the second call only hits?
+The program Base-twice goes through V and W **twice** (an outer loop), with the cache of 4 lines again. How many **capacity misses** are there? What is the **smallest number of lines** with which the second pass only hits?
 
 **1. Capacity misses (4 lines)** — Right answer: 16 misses (tolerance 0)
-- *If right:* Right: the second call misses in all its 16 blocks again: they were evicted.
-- *If wrong:* When the second call starts, which blocks are left in the 4 lines?
+- *If right:* Right: the second pass misses in all its 16 blocks again: they were evicted.
+- *If wrong:* When the second pass starts, which blocks are left in the 4 lines?
 
 **2. Smallest number of lines** — Right answer: 16 lines (tolerance 0)
-- *If right:* Right: 16 lines hold the 16 blocks of V and W, and the second call only hits (**temporal locality**: data used again soon). With 15, the LRU replacement evicts each block just before it is needed again: 16 capacity misses again.
-- *If wrong:* How many different blocks does one call use? All of them must still be in the cache when the second call starts.
+- *If right:* Right: 16 lines hold the 16 blocks of V and W, and the second pass only hits (**temporal locality**: data used again soon). With 15, the LRU replacement evicts each block just before it is needed again: 16 capacity misses again.
+- *If wrong:* How many different blocks does one pass use? All of them must still be in the cache when the second pass starts.
 
-**Hint:** How many different blocks does one call use? The second call only hits if all of them are still in the cache.
+**Hint:** How many different blocks does one pass use? The second pass only hits if all of them are still in the cache.
 
 **Show me:** The lesson has changed the cache to 16 lines: look at the capacity misses.
 
@@ -203,7 +203,7 @@ The next accesses, quickly. Look at the counters of hits and misses.
 
 *id: `recap-1` · question · numbers*
 
-Now the blocks are of **64 bytes** (16 floats), with 4 lines and Rep = 2. What is the **miss rate** of Base? How many lines are needed, at least, for the second call to only hit?
+Now the blocks are of **64 bytes** (16 floats), with 4 lines. What is the **miss rate** of Base-twice? How many lines are needed, at least, for the second pass to only hit?
 
 **1. Miss rate** — Right answer: 6.25 % (tolerance 0.1)
 - *If right:* Right: 16 misses in 256 accesses, 1 in 16: each block holds 16 floats.
@@ -624,17 +624,17 @@ Los accesos siguientes, rápido. Mira los contadores de aciertos y fallos.
 
 *id: `q-rep` · question · numbers*
 
-**Rep = 2**: la función se llama dos veces con los mismos vectores, y la cache vuelve a tener 4 líneas. ¿Cuántos **fallos de capacidad** hay? ¿Cuál es el **número mínimo de líneas** con el que la segunda llamada solo acierta?
+El programa Base-twice recorre V y W **dos veces** (un bucle externo), otra vez con la cache de 4 líneas. ¿Cuántos **fallos de capacidad** hay? ¿Cuál es el **número mínimo de líneas** con el que el segundo recorrido solo acierta?
 
 **1. Fallos de capacidad (4 líneas)** — Respuesta correcta: 16 fallos (tolerancia 0)
-- *Si acierta:* Correcto: la segunda llamada vuelve a fallar en sus 16 bloques: fueron expulsados.
-- *Si falla:* Cuando empieza la segunda llamada, ¿qué bloques quedan en las 4 líneas?
+- *Si acierta:* Correcto: el segundo recorrido vuelve a fallar en sus 16 bloques: fueron expulsados.
+- *Si falla:* Cuando empieza el segundo recorrido, ¿qué bloques quedan en las 4 líneas?
 
 **2. Número mínimo de líneas** — Respuesta correcta: 16 líneas (tolerancia 0)
-- *Si acierta:* Correcto: 16 líneas guardan los 16 bloques de V y W, y la segunda llamada solo acierta (**localidad temporal**: datos que se vuelven a usar pronto). Con 15, el reemplazo LRU expulsa cada bloque justo antes de volver a necesitarlo: otra vez 16 fallos de capacidad.
-- *Si falla:* ¿Cuántos bloques distintos usa una llamada? Todos deben seguir en la cache cuando empieza la segunda llamada.
+- *Si acierta:* Correcto: 16 líneas guardan los 16 bloques de V y W, y el segundo recorrido solo acierta (**localidad temporal**: datos que se vuelven a usar pronto). Con 15, el reemplazo LRU expulsa cada bloque justo antes de volver a necesitarlo: otra vez 16 fallos de capacidad.
+- *Si falla:* ¿Cuántos bloques distintos usa un recorrido? Todos deben seguir en la cache cuando empieza el segundo recorrido.
 
-**Pista:** ¿Cuántos bloques distintos usa una llamada? La segunda llamada solo acierta si todos siguen en la cache.
+**Pista:** ¿Cuántos bloques distintos usa un recorrido? El segundo recorrido solo acierta si todos siguen en la cache.
 
 **Muéstrame:** La lección ha cambiado la cache a 16 líneas: mira los fallos de capacidad.
 
@@ -644,7 +644,7 @@ Los accesos siguientes, rápido. Mira los contadores de aciertos y fallos.
 
 *id: `recap-1` · question · numbers*
 
-Ahora los bloques son de **64 bytes** (16 floats), con 4 líneas y Rep = 2. ¿Cuál es la **tasa de fallos** de Base? ¿Cuántas líneas hacen falta, como mínimo, para que la segunda llamada solo acierte?
+Ahora los bloques son de **64 bytes** (16 floats), con 4 líneas. ¿Cuál es la **tasa de fallos** de Base-twice? ¿Cuántas líneas hacen falta, como mínimo, para que el segundo recorrido solo acierte?
 
 **1. Tasa de fallos** — Respuesta correcta: 6.25 % (tolerancia 0.1)
 - *Si acierta:* Correcto: 16 fallos en 256 accesos, 1 de cada 16: cada bloque guarda 16 floats.
@@ -1065,17 +1065,17 @@ Els accessos següents, ràpid. Mira els comptadors d'encerts i fallades.
 
 *id: `q-rep` · question · numbers*
 
-**Rep = 2**: la funció es crida dues vegades amb els mateixos vectors, i la cache torna a tenir 4 línies. Quantes **fallades de capacitat** hi ha? Quin és el **nombre mínim de línies** amb què la segona crida només encerta?
+El programa Base-twice recorre V i W **dues vegades** (un bucle extern), una altra vegada amb la cache de 4 línies. Quantes **fallades de capacitat** hi ha? Quin és el **nombre mínim de línies** amb què el segon recorregut només encerta?
 
 **1. Fallades de capacitat (4 línies)** — Resposta correcta: 16 fallades (tolerància 0)
-- *Si encerta:* Correcte: la segona crida torna a fallar als seus 16 blocs: van ser expulsats.
-- *Si falla:* Quan comença la segona crida, quins blocs queden a les 4 línies?
+- *Si encerta:* Correcte: el segon recorregut torna a fallar als seus 16 blocs: van ser expulsats.
+- *Si falla:* Quan comença el segon recorregut, quins blocs queden a les 4 línies?
 
 **2. Nombre mínim de línies** — Resposta correcta: 16 línies (tolerància 0)
-- *Si encerta:* Correcte: 16 línies desen els 16 blocs de V i W, i la segona crida només encerta (**localitat temporal**: dades que es tornen a fer servir aviat). Amb 15, el reemplaçament LRU expulsa cada bloc just abans de tornar-lo a necessitar: una altra vegada 16 fallades de capacitat.
-- *Si falla:* Quants blocs diferents fa servir una crida? Tots han de ser encara a la cache quan comença la segona crida.
+- *Si encerta:* Correcte: 16 línies desen els 16 blocs de V i W, i el segon recorregut només encerta (**localitat temporal**: dades que es tornen a fer servir aviat). Amb 15, el reemplaçament LRU expulsa cada bloc just abans de tornar-lo a necessitar: una altra vegada 16 fallades de capacitat.
+- *Si falla:* Quants blocs diferents fa servir un recorregut? Tots han de ser encara a la cache quan comença el segon recorregut.
 
-**Pista:** Quants blocs diferents fa servir una crida? La segona crida només encerta si tots són encara a la cache.
+**Pista:** Quants blocs diferents fa servir un recorregut? El segon recorregut només encerta si tots són encara a la cache.
 
 **Mostra-m'ho:** La lliçó ha canviat la cache a 16 línies: mira les fallades de capacitat.
 
@@ -1085,7 +1085,7 @@ Els accessos següents, ràpid. Mira els comptadors d'encerts i fallades.
 
 *id: `recap-1` · question · numbers*
 
-Ara els blocs són de **64 bytes** (16 floats), amb 4 línies i Rep = 2. Quina és la **taxa de fallades** de Base? Quantes línies calen, com a mínim, perquè la segona crida només encerti?
+Ara els blocs són de **64 bytes** (16 floats), amb 4 línies. Quina és la **taxa de fallades** de Base-twice? Quantes línies calen, com a mínim, perquè el segon recorregut només encerti?
 
 **1. Taxa de fallades** — Resposta correcta: 6.25 % (tolerància 0.1)
 - *Si encerta:* Correcte: 16 fallades en 256 accessos, 1 de cada 16: cada bloc desa 16 floats.
