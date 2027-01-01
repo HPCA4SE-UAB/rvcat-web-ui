@@ -1472,6 +1472,123 @@
         "es": "<p>Un acceso cuyo bloque está en la cache: el dato se lee de la copia de la cache, con la latencia de la instrucción (unos pocos ciclos), sin ir a la memoria principal.</p><p>Un programa acierta cuando vuelve a usar datos que usó hace poco (localidad temporal), o datos cercanos a ellos, en el mismo bloque (localidad espacial).</p>",
         "ca": "<p>Un accés el bloc del qual és a la cache: la dada es llegeix de la còpia de la cache, amb la latència de la instrucció (uns pocs cicles), sense anar a la memòria principal.</p><p>Un programa encerta quan torna a fer servir dades que va fer servir fa poc (localitat temporal), o dades properes, al mateix bloc (localitat espacial).</p>"
       }
+    },
+    "cache": {
+      "term": {
+        "en": "Cache memory",
+        "es": "Memoria cache",
+        "ca": "Memòria cache"
+      },
+      "forms": {
+        "en": [
+          "cache memory",
+          "cache memories"
+        ],
+        "es": [
+          "memoria cache",
+          "memorias cache"
+        ],
+        "ca": [
+          "memòria cache",
+          "memòries cache"
+        ]
+      },
+      "def": {
+        "en": "<p>A small and fast memory, close to the processor, that keeps copies of the blocks of the main memory that the program has used recently. Each line of the cache holds one block (32 or 64 bytes, for example).</p><p>An access hits if its block is in the cache, and misses if not: then the block is brought from the main memory. The cache works because programs have locality.</p><p>A real processor has several levels of cache (L1, L2, L3), each one larger and slower. RVCAT has one level: fully associative, with LRU replacement, and write-back (a modified block is written to memory when it is evicted).</p>",
+        "es": "<p>Una memoria pequeña y rápida, cerca del procesador, que guarda copias de los bloques de la memoria principal que el programa ha usado hace poco. Cada línea de la cache guarda un bloque (de 32 o 64 bytes, por ejemplo).</p><p>Un acceso acierta si su bloque está en la cache, y falla si no está: entonces el bloque se trae de la memoria principal. La cache funciona porque los programas tienen localidad.</p><p>Un procesador real tiene varios niveles de cache (L1, L2, L3), cada uno más grande y más lento. RVCAT tiene un nivel: totalmente asociativo, con reemplazo LRU, y con escritura diferida (write-back: un bloque modificado se escribe en memoria cuando se expulsa).</p>",
+        "ca": "<p>Una memòria petita i ràpida, a prop del processador, que desa còpies dels blocs de la memòria principal que el programa ha fet servir fa poc. Cada línia de la cache desa un bloc (de 32 o 64 bytes, per exemple).</p><p>Un accés encerta si el seu bloc és a la cache, i falla si no hi és: llavors el bloc es porta de la memòria principal. La cache funciona perquè els programes tenen localitat.</p><p>Un processador real té diversos nivells de cache (L1, L2, L3), cadascun més gran i més lent. RVCAT té un nivell: totalment associatiu, amb reemplaçament LRU, i amb escriptura diferida (write-back: un bloc modificat s'escriu a memòria quan s'expulsa).</p>"
+      }
+    },
+    "placement": {
+      "term": {
+        "en": "Placement policy",
+        "es": "Algoritmo de emplazamiento",
+        "ca": "Algorisme d'emplaçament"
+      },
+      "forms": {
+        "en": [
+          "placement policy",
+          "placement policies",
+          "placement algorithm"
+        ],
+        "es": [
+          "algoritmo de emplazamiento",
+          "algoritmos de emplazamiento",
+          "política de emplazamiento"
+        ],
+        "ca": [
+          "algorisme d'emplaçament",
+          "algorismes d'emplaçament",
+          "política d'emplaçament"
+        ]
+      },
+      "def": {
+        "en": "<p>The rule that says in which lines of the cache a block can go.</p><p><b>Direct-mapped</b>: in one line only (the number of the block modulo the number of lines). <b>Set-associative</b> with k ways: in any line of one set of k lines. <b>Fully associative</b>: in any line.</p><p>More freedom means fewer conflict misses (two blocks that want the same line while other lines are free), but more tags to compare in each access. The L1 caches of real processors are set-associative, with 8 or 12 ways. The cache of RVCAT is fully associative: it has no conflict misses.</p>",
+        "es": "<p>La regla que dice en qué líneas de la cache puede ir un bloque.</p><p><b>Correspondencia directa</b>: en una sola línea (el número del bloque módulo el número de líneas). <b>Asociativa por conjuntos</b> de k vías: en cualquier línea de un conjunto de k líneas. <b>Totalmente asociativa</b>: en cualquier línea.</p><p>Más libertad da menos fallos de conflicto (dos bloques que quieren la misma línea mientras otras líneas están libres), pero más etiquetas que comparar en cada acceso. Las caches L1 de los procesadores reales son asociativas por conjuntos, de 8 o 12 vías. La cache de RVCAT es totalmente asociativa: no tiene fallos de conflicto.</p>",
+        "ca": "<p>La regla que diu a quines línies de la cache pot anar un bloc.</p><p><b>Correspondència directa</b>: a una sola línia (el número del bloc mòdul el nombre de línies). <b>Associativa per conjunts</b> de k vies: a qualsevol línia d'un conjunt de k línies. <b>Totalment associativa</b>: a qualsevol línia.</p><p>Més llibertat dona menys fallades de conflicte (dos blocs que volen la mateixa línia mentre altres línies són lliures), però més etiquetes per comparar a cada accés. Les caches L1 dels processadors reals són associatives per conjunts, de 8 o 12 vies. La cache de RVCAT és totalment associativa: no té fallades de conflicte.</p>"
+      }
+    },
+    "replacement": {
+      "term": {
+        "en": "Replacement policy",
+        "es": "Algoritmo de reemplazamiento",
+        "ca": "Algorisme de reemplaçament"
+      },
+      "forms": {
+        "en": [
+          "replacement policy",
+          "replacement policies",
+          "replacement algorithm",
+          "LRU"
+        ],
+        "es": [
+          "algoritmo de reemplazamiento",
+          "algoritmos de reemplazamiento",
+          "algoritmo de reemplazo",
+          "política de reemplazo",
+          "LRU"
+        ],
+        "ca": [
+          "algorisme de reemplaçament",
+          "algorismes de reemplaçament",
+          "política de reemplaçament",
+          "LRU"
+        ]
+      },
+      "def": {
+        "en": "<p>The rule that chooses the block that leaves the cache (is evicted) on a miss, when all the lines where the new block can go are full.</p><p><b>LRU</b> (least recently used) evicts the block used longest ago: it keeps the recent data, those with temporal locality. Other policies: FIFO (the oldest block brought in), random, and pseudo-LRU, cheaper, in real processors.</p><p>LRU fails with a loop that goes through more data than fit in the cache: it evicts each block just before the loop uses it again. RVCAT uses LRU; the Cache panel shows the order of use of each line.</p>",
+        "es": "<p>La regla que elige el bloque que sale de la cache (se expulsa) en un fallo, cuando todas las líneas donde puede ir el bloque nuevo están llenas.</p><p><b>LRU</b> (least recently used, el usado hace más tiempo) expulsa el bloque usado hace más tiempo: guarda los datos recientes, los que tienen localidad temporal. Otros algoritmos: FIFO (el bloque que entró primero), aleatorio, y pseudo-LRU, más barato, en los procesadores reales.</p><p>LRU falla con un bucle que recorre más datos de los que caben en la cache: expulsa cada bloque justo antes de que el bucle lo vuelva a usar. RVCAT usa LRU; el panel Cache muestra el orden de uso de cada línea.</p>",
+        "ca": "<p>La regla que tria el bloc que surt de la cache (s'expulsa) en una fallada, quan totes les línies on pot anar el bloc nou són plenes.</p><p><b>LRU</b> (least recently used, el fet servir fa més temps) expulsa el bloc fet servir fa més temps: desa les dades recents, les que tenen localitat temporal. Altres algorismes: FIFO (el bloc que va entrar primer), aleatori, i pseudo-LRU, més barat, als processadors reals.</p><p>LRU falla amb un bucle que recorre més dades de les que caben a la cache: expulsa cada bloc just abans que el bucle el torni a fer servir. RVCAT fa servir LRU; el panell Cache mostra l'ordre d'ús de cada línia.</p>"
+      }
+    },
+    "locality": {
+      "term": {
+        "en": "Locality (temporal and spatial)",
+        "es": "Localidad (temporal y espacial)",
+        "ca": "Localitat (temporal i espacial)"
+      },
+      "forms": {
+        "en": [
+          "temporal locality",
+          "spatial locality",
+          "locality"
+        ],
+        "es": [
+          "localidad temporal",
+          "localidad espacial",
+          "localidad"
+        ],
+        "ca": [
+          "localitat temporal",
+          "localitat espacial",
+          "localitat"
+        ]
+      },
+      "def": {
+        "en": "<p>The tendency of programs to access data that they accessed recently, or data close to them. The cache works thanks to it. Two kinds:</p><p><b>Temporal locality</b>: the same data are used again soon. A variable such as sum, or a vector that is traversed twice. The second access hits if the block is still in the cache: if the data used in between fit in it.</p><p><b>Spatial locality</b>: data next to the ones used, in the same block, are used soon. A vector traversed in order: one miss brings a block, and the next accesses to that block hit. Larger blocks, fewer misses.</p><p>A stride larger than a block, or the columns of a matrix stored by rows, lose the spatial locality: each access brings a block to use only one of its elements.</p>",
+        "es": "<p>La tendencia de los programas a acceder a datos a los que accedieron hace poco, o a datos cercanos a ellos. La cache funciona gracias a ella. Dos tipos:</p><p><b>Localidad temporal</b>: los mismos datos se vuelven a usar pronto. Una variable como sum, o un vector que se recorre dos veces. El segundo acceso acierta si el bloque sigue en la cache: si los datos usados entretanto caben en ella.</p><p><b>Localidad espacial</b>: se usan pronto datos vecinos de los usados, en el mismo bloque. Un vector recorrido en orden: un fallo trae un bloque, y los accesos siguientes a ese bloque aciertan. Bloques más grandes, menos fallos.</p><p>Un salto (stride) mayor que un bloque, o las columnas de una matriz guardada por filas, pierden la localidad espacial: cada acceso trae un bloque para usar solo uno de sus elementos.</p>",
+        "ca": "<p>La tendència dels programes a accedir a dades a les quals van accedir fa poc, o a dades properes. La cache funciona gràcies a aquesta tendència. Dos tipus:</p><p><b>Localitat temporal</b>: les mateixes dades es tornen a fer servir aviat. Una variable com sum, o un vector que es recorre dues vegades. El segon accés encerta si el bloc és encara a la cache: si les dades fetes servir mentrestant hi caben.</p><p><b>Localitat espacial</b>: es fan servir aviat dades veïnes de les fetes servir, al mateix bloc. Un vector recorregut en ordre: una fallada porta un bloc, i els accessos següents a aquest bloc encerten. Blocs més grans, menys fallades.</p><p>Un salt (stride) més gran que un bloc, o les columnes d'una matriu desada per files, perden la localitat espacial: cada accés porta un bloc per fer servir només un dels seus elements.</p>"
+      }
     }
   }
 }

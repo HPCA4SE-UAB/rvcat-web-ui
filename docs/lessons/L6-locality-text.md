@@ -2,7 +2,7 @@
 
 The accesses of five programs to the cache, one by one and without time: cold and capacity misses, spatial and temporal locality, strides, and a matrix stored by rows or by columns.
 
-*Text of the lesson `L6-locality` (v21). The values in `{{…}}` are computed by RVCAT when shown (results of the simulation or answers of the student).*
+*Text of the lesson `L6-locality` (v22). The values in `{{…}}` are computed by RVCAT when shown (results of the simulation or answers of the student).*
 
 ---
 
@@ -110,7 +110,9 @@ Base with N = 64 makes 128 accesses: 64 to V and 64 to W. How many **misses** ar
 
 **After answering:**
 
-*Box 1/1:* **Σ**: the totals of the whole program. 16 misses, all cold: 12.5 %.
+*Box 1/1:* The button **Σ** shows the totals of the whole program.
+
+16 misses, all cold: a miss rate of 12.5 %.
 
 ---
 
@@ -183,19 +185,45 @@ The next accesses, quickly. Look at the counters of hits and misses.
 
 *id: `q-rep` · question · numbers*
 
-The program Base-twice goes through V and W **twice** (an outer loop), with the cache of 4 lines again. How many **capacity misses** are there? What is the **smallest number of lines** with which the second pass only hits?
+**C7.1** (Box 1/3)
+
+Base-twice puts the loop of Base inside an **outer loop** of 2 iterations: r = 0 and r = 1.
+
+In machine code, r = 0 before it, and 3 instructions at its end.
+
+**C7.2** (Box 2/3)
+
+The **inner loop** is the loop of Base, from Loop to *if c go to Loop*.
+
+Outer: i = 0 starts it again in each iteration of r.
+
+**C7.3** (Box 3/3)
+
+The column It. gives r and i: access 128, It. 0.63, ends the first pass. The next one, It. 1.0, starts the second pass.
+
+With the cache of 4 lines, how many **capacity misses** are there? What is the **smallest number of lines** with which the second pass only hits?
 
 **1. Capacity misses (4 lines)** — Right answer: 16 misses (tolerance 0)
 - *If right:* Right: the second pass misses in all its 16 blocks again: they were evicted.
 - *If wrong:* When the second pass starts, which blocks are left in the 4 lines?
 
 **2. Smallest number of lines** — Right answer: 16 lines (tolerance 0)
-- *If right:* Right: 16 lines hold the 16 blocks of V and W, and the second pass only hits (**temporal locality**: data used again soon). With 15, the LRU replacement evicts each block just before it is needed again: 16 capacity misses again.
+- *If right:* Right: 16 lines hold the 16 blocks of V and W (**temporal locality**: data used again soon).
 - *If wrong:* How many different blocks does one pass use? All of them must still be in the cache when the second pass starts.
 
 **Hint:** How many different blocks does one pass use? The second pass only hits if all of them are still in the cache.
 
 **Show me:** The lesson has changed the cache to 16 lines: look at the capacity misses.
+
+**After answering:**
+
+*Box 1/4:* With 4 lines, only the last 4 blocks of the first pass are left: V[0] and W[0] miss again.
+
+*Box 2/4:* **16 capacity misses**: the second pass misses once in each of the 16 blocks.
+
+*Box 3/4:* 15 lines: 16 capacity misses again. V[0] evicts B8, the block that W[0] needs next, and so on: LRU always evicts the next block.
+
+*Box 4/4:* 16 lines hold the 16 blocks of V and W: **0 capacity misses**, the second pass only hits.
 
 ---
 
@@ -443,7 +471,7 @@ With blocks of **64 bytes** (16 floats: two columns of A) and 6 lines, how many 
 
 Los accesos de cinco programas a la cache, uno a uno y sin tiempo: fallos en frío y de capacidad, localidad espacial y temporal, strides, y una matriz guardada por filas o por columnas.
 
-*Texto de la lección `L6-locality` (v21). Los valores entre `{{…}}` los calcula RVCAT al mostrarlos (resultados de la simulación o respuestas del estudiante).*
+*Texto de la lección `L6-locality` (v22). Los valores entre `{{…}}` los calcula RVCAT al mostrarlos (resultados de la simulación o respuestas del estudiante).*
 
 ---
 
@@ -551,7 +579,9 @@ Base con N = 64 hace 128 accesos: 64 a V y 64 a W. ¿Cuántos **fallos** hay? ¿
 
 **Después de responder:**
 
-*Recuadro 1/1:* **Σ**: los totales de todo el programa. 16 fallos, todos en frío: 12,5 %.
+*Recuadro 1/1:* El botón **Σ** muestra los totales de todo el programa.
+
+16 fallos, todos en frío: una tasa de fallos del 12,5 %.
 
 ---
 
@@ -624,19 +654,45 @@ Los accesos siguientes, rápido. Mira los contadores de aciertos y fallos.
 
 *id: `q-rep` · question · numbers*
 
-El programa Base-twice recorre V y W **dos veces** (un bucle externo), otra vez con la cache de 4 líneas. ¿Cuántos **fallos de capacidad** hay? ¿Cuál es el **número mínimo de líneas** con el que el segundo recorrido solo acierta?
+**C7.1** (Recuadro 1/3)
+
+Base-twice pone el bucle de Base dentro de un **bucle externo** de 2 iteraciones: r = 0 y r = 1.
+
+En código máquina, r = 0 antes, y 3 instrucciones al final.
+
+**C7.2** (Recuadro 2/3)
+
+El **bucle interno** es el bucle de Base, de Loop a *if c go to Loop*.
+
+Outer: i = 0 lo vuelve a empezar en cada iteración de r.
+
+**C7.3** (Recuadro 3/3)
+
+La columna It. da r e i: el acceso 128, It. 0.63, acaba el primer recorrido. El siguiente, It. 1.0, empieza el segundo.
+
+Con la cache de 4 líneas, ¿cuántos **fallos de capacidad** hay? ¿Cuál es el **número mínimo de líneas** con el que el segundo recorrido solo acierta?
 
 **1. Fallos de capacidad (4 líneas)** — Respuesta correcta: 16 fallos (tolerancia 0)
 - *Si acierta:* Correcto: el segundo recorrido vuelve a fallar en sus 16 bloques: fueron expulsados.
 - *Si falla:* Cuando empieza el segundo recorrido, ¿qué bloques quedan en las 4 líneas?
 
 **2. Número mínimo de líneas** — Respuesta correcta: 16 líneas (tolerancia 0)
-- *Si acierta:* Correcto: 16 líneas guardan los 16 bloques de V y W, y el segundo recorrido solo acierta (**localidad temporal**: datos que se vuelven a usar pronto). Con 15, el reemplazo LRU expulsa cada bloque justo antes de volver a necesitarlo: otra vez 16 fallos de capacidad.
+- *Si acierta:* Correcto: 16 líneas guardan los 16 bloques de V y W (**localidad temporal**: datos que se vuelven a usar pronto).
 - *Si falla:* ¿Cuántos bloques distintos usa un recorrido? Todos deben seguir en la cache cuando empieza el segundo recorrido.
 
 **Pista:** ¿Cuántos bloques distintos usa un recorrido? El segundo recorrido solo acierta si todos siguen en la cache.
 
 **Muéstrame:** La lección ha cambiado la cache a 16 líneas: mira los fallos de capacidad.
+
+**Después de responder:**
+
+*Recuadro 1/4:* Con 4 líneas, solo quedan los 4 últimos bloques del primer recorrido: V[0] y W[0] vuelven a fallar.
+
+*Recuadro 2/4:* **16 fallos de capacidad**: el segundo recorrido falla una vez en cada uno de los 16 bloques.
+
+*Recuadro 3/4:* 15 líneas: otra vez 16 fallos de capacidad. V[0] expulsa B8, el bloque que W[0] necesita a continuación, y así todos: LRU siempre expulsa el bloque siguiente.
+
+*Recuadro 4/4:* 16 líneas guardan los 16 bloques de V y W: **0 fallos de capacidad**, el segundo recorrido solo acierta.
 
 ---
 
@@ -884,7 +940,7 @@ Con bloques de **64 bytes** (16 floats: dos columnas de A) y 6 líneas, ¿cuánt
 
 Els accessos de cinc programes a la cache, un a un i sense temps: fallades en fred i de capacitat, localitat espacial i temporal, strides, i una matriu desada per files o per columnes.
 
-*Text de la lliçó `L6-locality` (v21). Els valors entre `{{…}}` els calcula RVCAT en mostrar-los (resultats de la simulació o respostes de l'estudiant).*
+*Text de la lliçó `L6-locality` (v22). Els valors entre `{{…}}` els calcula RVCAT en mostrar-los (resultats de la simulació o respostes de l'estudiant).*
 
 ---
 
@@ -992,7 +1048,9 @@ Base amb N = 64 fa 128 accessos: 64 a V i 64 a W. Quantes **fallades** hi ha? Qu
 
 **Després de respondre:**
 
-*Requadre 1/1:* **Σ**: els totals de tot el programa. 16 fallades, totes en fred: 12,5 %.
+*Requadre 1/1:* El botó **Σ** mostra els totals de tot el programa.
+
+16 fallades, totes en fred: una taxa de fallades del 12,5 %.
 
 ---
 
@@ -1065,19 +1123,45 @@ Els accessos següents, ràpid. Mira els comptadors d'encerts i fallades.
 
 *id: `q-rep` · question · numbers*
 
-El programa Base-twice recorre V i W **dues vegades** (un bucle extern), una altra vegada amb la cache de 4 línies. Quantes **fallades de capacitat** hi ha? Quin és el **nombre mínim de línies** amb què el segon recorregut només encerta?
+**C7.1** (Requadre 1/3)
+
+Base-twice posa el bucle de Base dins d'un **bucle extern** de 2 iteracions: r = 0 i r = 1.
+
+En codi màquina, r = 0 abans, i 3 instruccions al final.
+
+**C7.2** (Requadre 2/3)
+
+El **bucle intern** és el bucle de Base, de Loop a *if c go to Loop*.
+
+Outer: i = 0 el torna a començar a cada iteració de r.
+
+**C7.3** (Requadre 3/3)
+
+La columna It. dona r i i: l'accés 128, It. 0.63, acaba el primer recorregut. El següent, It. 1.0, comença el segon.
+
+Amb la cache de 4 línies, quantes **fallades de capacitat** hi ha? Quin és el **nombre mínim de línies** amb què el segon recorregut només encerta?
 
 **1. Fallades de capacitat (4 línies)** — Resposta correcta: 16 fallades (tolerància 0)
 - *Si encerta:* Correcte: el segon recorregut torna a fallar als seus 16 blocs: van ser expulsats.
 - *Si falla:* Quan comença el segon recorregut, quins blocs queden a les 4 línies?
 
 **2. Nombre mínim de línies** — Resposta correcta: 16 línies (tolerància 0)
-- *Si encerta:* Correcte: 16 línies desen els 16 blocs de V i W, i el segon recorregut només encerta (**localitat temporal**: dades que es tornen a fer servir aviat). Amb 15, el reemplaçament LRU expulsa cada bloc just abans de tornar-lo a necessitar: una altra vegada 16 fallades de capacitat.
+- *Si encerta:* Correcte: 16 línies desen els 16 blocs de V i W (**localitat temporal**: dades que es tornen a fer servir aviat).
 - *Si falla:* Quants blocs diferents fa servir un recorregut? Tots han de ser encara a la cache quan comença el segon recorregut.
 
 **Pista:** Quants blocs diferents fa servir un recorregut? El segon recorregut només encerta si tots són encara a la cache.
 
 **Mostra-m'ho:** La lliçó ha canviat la cache a 16 línies: mira les fallades de capacitat.
+
+**Després de respondre:**
+
+*Requadre 1/4:* Amb 4 línies, només queden els 4 últims blocs del primer recorregut: V[0] i W[0] tornen a fallar.
+
+*Requadre 2/4:* **16 fallades de capacitat**: el segon recorregut falla una vegada a cadascun dels 16 blocs.
+
+*Requadre 3/4:* 15 línies: una altra vegada 16 fallades de capacitat. V[0] expulsa B8, el bloc que W[0] necessita a continuació, i així tots: LRU sempre expulsa el bloc següent.
+
+*Requadre 4/4:* 16 línies desen els 16 blocs de V i W: **0 fallades de capacitat**, el segon recorregut només encerta.
 
 ---
 

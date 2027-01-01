@@ -10,7 +10,7 @@
     "es": "<p>Los accesos de cinco programas a la cache, uno a uno y sin tiempo: fallos en frío y de capacidad, localidad espacial y temporal, strides, y una matriz guardada por filas o por columnas.</p>",
     "ca": "<p>Els accessos de cinc programes a la cache, un a un i sense temps: fallades en fred i de capacitat, localitat espacial i temporal, strides, i una matriu desada per files o per columnes.</p>"
   },
-  "version": 21,
+  "version": 22,
   "programs": [
     {
       "name": "Base",
@@ -1996,17 +1996,23 @@
           "stops": [
             {
               "targets": [
-                "#ct-total-cold",
-                "#ct-miss-rate"
+                "#ct-global"
               ],
-              "actions": [
+              "press": [
                 "cacheTrace:mode=global"
               ],
+              "then": [
+                "#ct-summary .ct-totals"
+              ],
               "text": {
-                "en": "<p><b>Σ</b>: the totals of the whole program. 16 misses, all cold: 12.5 %.</p>",
-                "es": "<p><b>Σ</b>: los totales de todo el programa. 16 fallos, todos en frío: 12,5 %.</p>",
-                "ca": "<p><b>Σ</b>: els totals de tot el programa. 16 fallades, totes en fred: 12,5 %.</p>"
-              }
+                "en": "<p>The button <b>Σ</b> shows the totals of the whole program.</p><p>16 misses, all cold: a miss rate of 12.5 %.</p>",
+                "es": "<p>El botón <b>Σ</b> muestra los totales de todo el programa.</p><p>16 fallos, todos en frío: una tasa de fallos del 12,5 %.</p>",
+                "ca": "<p>El botó <b>Σ</b> mostra els totals de tot el programa.</p><p>16 fallades, totes en fred: una taxa de fallades del 12,5 %.</p>"
+              },
+              "mark": [
+                "#ct-total-cold",
+                "#ct-miss-rate"
+              ]
             }
           ],
           "end": [
@@ -2178,8 +2184,7 @@
         "lock": [
           "program",
           "N",
-          "Rep",
-          "cacheTotals"
+          "Rep"
         ],
         "title": {
           "en": "One line: the trace",
@@ -2263,12 +2268,20 @@
             },
             {
               "targets": [
-                "#ct-total-cold",
-                "#ct-total-capacity"
+                "#ct-global"
               ],
               "actions": [
-                "cacheTrace:play=off",
+                "cacheTrace:play=off"
+              ],
+              "press": [
                 "cacheTrace:mode=global"
+              ],
+              "then": [
+                "#ct-summary .ct-totals"
+              ],
+              "mark": [
+                "#ct-total-cold",
+                "#ct-total-capacity"
               ],
               "text": {
                 "en": "<p><b>Σ</b>: the totals of the whole program.</p>",
@@ -2286,7 +2299,7 @@
       {
         "id": "q-rep",
         "type": "question",
-        "position": "left",
+        "position": "bottom-right",
         "wWidth": 440,
         "lock": [
           "program",
@@ -2302,9 +2315,9 @@
           "ca": "Tornar a fer servir les dades"
         },
         "questionText": {
-          "en": "<p>The program <span class=\"prog\">Base-twice</span> goes through V and W <b>twice</b> (an outer loop), with the cache of 4 lines again. How many <b>capacity misses</b> are there? What is the <b>smallest number of lines</b> with which the second pass only hits?</p>",
-          "es": "<p>El programa <span class=\"prog\">Base-twice</span> recorre V y W <b>dos veces</b> (un bucle externo), otra vez con la cache de 4 líneas. ¿Cuántos <b>fallos de capacidad</b> hay? ¿Cuál es el <b>número mínimo de líneas</b> con el que el segundo recorrido solo acierta?</p>",
-          "ca": "<p>El programa <span class=\"prog\">Base-twice</span> recorre V i W <b>dues vegades</b> (un bucle extern), una altra vegada amb la cache de 4 línies. Quantes <b>fallades de capacitat</b> hi ha? Quin és el <b>nombre mínim de línies</b> amb què el segon recorregut només encerta?</p>"
+          "en": "<p>With the cache of 4 lines, how many <b>capacity misses</b> are there? What is the <b>smallest number of lines</b> with which the second pass only hits?</p>",
+          "es": "<p>Con la cache de 4 líneas, ¿cuántos <b>fallos de capacidad</b> hay? ¿Cuál es el <b>número mínimo de líneas</b> con el que el segundo recorrido solo acierta?</p>",
+          "ca": "<p>Amb la cache de 4 línies, quantes <b>fallades de capacitat</b> hi ha? Quin és el <b>nombre mínim de línies</b> amb què el segon recorregut només encerta?</p>"
         },
         "numericFields": [
           {
@@ -2345,9 +2358,9 @@
               "ca": "línies"
             },
             "correct": {
-              "en": "Right: 16 lines hold the 16 blocks of V and W, and the second pass only hits (<b>temporal locality</b>: data used again soon). With 15, the LRU replacement evicts each block just before it is needed again: 16 capacity misses again.",
-              "es": "Correcto: 16 líneas guardan los 16 bloques de V y W, y el segundo recorrido solo acierta (<b>localidad temporal</b>: datos que se vuelven a usar pronto). Con 15, el reemplazo LRU expulsa cada bloque justo antes de volver a necesitarlo: otra vez 16 fallos de capacidad.",
-              "ca": "Correcte: 16 línies desen els 16 blocs de V i W, i el segon recorregut només encerta (<b>localitat temporal</b>: dades que es tornen a fer servir aviat). Amb 15, el reemplaçament LRU expulsa cada bloc just abans de tornar-lo a necessitar: una altra vegada 16 fallades de capacitat."
+              "en": "Right: 16 lines hold the 16 blocks of V and W (<b>temporal locality</b>: data used again soon).",
+              "es": "Correcto: 16 líneas guardan los 16 bloques de V y W (<b>localidad temporal</b>: datos que se vuelven a usar pronto).",
+              "ca": "Correcte: 16 línies desen els 16 blocs de V i W (<b>localitat temporal</b>: dades que es tornen a fer servir aviat)."
             },
             "wrong": {
               "en": "How many different blocks does one pass use? All of them must still be in the cache when the second pass starts.",
@@ -2382,11 +2395,126 @@
           "setRep:1",
           "switchTo:cacheTraceComponent",
           "sidePanel:show",
-          "cacheTrace:step=0"
+          "cacheTrace:step=128"
         ],
         "next": [
           "recap-1"
-        ]
+        ],
+        "guide": {
+          "stops": [
+            {
+              "targets": [
+                "#program-source .ps-line:nth-child(4)",
+                "tr[data-instr=\"1\"], tr[data-instr=\"10\"], tr[data-instr=\"11\"], tr[data-instr=\"12\"]"
+              ],
+              "point": true,
+              "link": true,
+              "actions": [
+                "sourceCode:open"
+              ],
+              "text": {
+                "en": "<p><span class=\"prog\">Base-twice</span> puts the loop of <span class=\"prog\">Base</span> inside an <b>outer loop</b> of 2 iterations: r = 0 and r = 1.</p><p>In machine code, r = 0 before it, and 3 instructions at its end.</p>",
+                "es": "<p><span class=\"prog\">Base-twice</span> pone el bucle de <span class=\"prog\">Base</span> dentro de un <b>bucle externo</b> de 2 iteraciones: r = 0 y r = 1.</p><p>En código máquina, r = 0 antes, y 3 instrucciones al final.</p>",
+                "ca": "<p><span class=\"prog\">Base-twice</span> posa el bucle de <span class=\"prog\">Base</span> dins d'un <b>bucle extern</b> de 2 iteracions: r = 0 i r = 1.</p><p>En codi màquina, r = 0 abans, i 3 instruccions al final.</p>"
+              }
+            },
+            {
+              "targets": [
+                "#program-source .ps-line:nth-child(5), #program-source .ps-line:nth-child(6)",
+                "tr[data-instr=\"2\"], tr[data-instr=\"3\"], tr[data-instr=\"4\"], tr[data-instr=\"5\"], tr[data-instr=\"6\"], tr[data-instr=\"7\"], tr[data-instr=\"8\"], tr[data-instr=\"9\"]"
+              ],
+              "point": true,
+              "link": true,
+              "text": {
+                "en": "<p>The <b>inner loop</b> is the loop of <span class=\"prog\">Base</span>, from Loop to <i>if c go to Loop</i>.</p><p>Outer: i = 0 starts it again in each iteration of r.</p>",
+                "es": "<p>El <b>bucle interno</b> es el bucle de <span class=\"prog\">Base</span>, de Loop a <i>if c go to Loop</i>.</p><p>Outer: i = 0 lo vuelve a empezar en cada iteración de r.</p>",
+                "ca": "<p>El <b>bucle intern</b> és el bucle de <span class=\"prog\">Base</span>, de Loop a <i>if c go to Loop</i>.</p><p>Outer: i = 0 el torna a començar a cada iteració de r.</p>"
+              }
+            },
+            {
+              "targets": [
+                "#ct-table .ct-row-now",
+                "#ct-table .ct-row-now + tr"
+              ],
+              "actions": [
+                "cacheTrace:step=128"
+              ],
+              "text": {
+                "en": "<p>The column It. gives r and i: access 128, It. 0.63, ends the first pass. The next one, It. 1.0, starts the second pass.</p>",
+                "es": "<p>La columna It. da r e i: el acceso 128, It. 0.63, acaba el primer recorrido. El siguiente, It. 1.0, empieza el segundo.</p>",
+                "ca": "<p>La columna It. dona r i i: l'accés 128, It. 0.63, acaba el primer recorregut. El següent, It. 1.0, comença el segon.</p>"
+              }
+            }
+          ]
+        },
+        "doneGuide": {
+          "again": {
+            "en": "See the animation again",
+            "es": "Ver otra vez la animación",
+            "ca": "Torna a veure l'animació"
+          },
+          "stops": [
+            {
+              "targets": [
+                "#ct-table .ct-row-now",
+                "#ct-cache"
+              ],
+              "actions": [
+                "cacheTrace:step=130"
+              ],
+              "text": {
+                "en": "<p>With 4 lines, only the last 4 blocks of the first pass are left: V[0] and W[0] miss again.</p>",
+                "es": "<p>Con 4 líneas, solo quedan los 4 últimos bloques del primer recorrido: V[0] y W[0] vuelven a fallar.</p>",
+                "ca": "<p>Amb 4 línies, només queden els 4 últims blocs del primer recorregut: V[0] i W[0] tornen a fallar.</p>"
+              }
+            },
+            {
+              "targets": [
+                "#ct-total-capacity"
+              ],
+              "actions": [
+                "cacheTrace:mode=global"
+              ],
+              "text": {
+                "en": "<p><b>16 capacity misses</b>: the second pass misses once in each of the 16 blocks.</p>",
+                "es": "<p><b>16 fallos de capacidad</b>: el segundo recorrido falla una vez en cada uno de los 16 bloques.</p>",
+                "ca": "<p><b>16 fallades de capacitat</b>: el segon recorregut falla una vegada a cadascun dels 16 blocs.</p>"
+              }
+            },
+            {
+              "targets": [
+                "#ct-total-capacity"
+              ],
+              "actions": [
+                "setProcessor:nBlocks=15",
+                "cacheTrace:mode=global"
+              ],
+              "text": {
+                "en": "<p>15 lines: 16 capacity misses again. V[0] evicts B8, the block that W[0] needs next, and so on: LRU always evicts the next block.</p>",
+                "es": "<p>15 líneas: otra vez 16 fallos de capacidad. V[0] expulsa B8, el bloque que W[0] necesita a continuación, y así todos: LRU siempre expulsa el bloque siguiente.</p>",
+                "ca": "<p>15 línies: una altra vegada 16 fallades de capacitat. V[0] expulsa B8, el bloc que W[0] necessita a continuació, i així tots: LRU sempre expulsa el bloc següent.</p>"
+              }
+            },
+            {
+              "targets": [
+                "#ct-total-capacity"
+              ],
+              "actions": [
+                "setProcessor:nBlocks=16",
+                "cacheTrace:mode=global"
+              ],
+              "text": {
+                "en": "<p>16 lines hold the 16 blocks of V and W: <b>0 capacity misses</b>, the second pass only hits.</p>",
+                "es": "<p>16 líneas guardan los 16 bloques de V y W: <b>0 fallos de capacidad</b>, el segundo recorrido solo acierta.</p>",
+                "ca": "<p>16 línies desen els 16 blocs de V i W: <b>0 fallades de capacitat</b>, el segon recorregut només encerta.</p>"
+              }
+            }
+          ],
+          "end": [
+            "cacheTrace:play=off",
+            "cacheTrace:mode=global"
+          ]
+        }
       },
       {
         "id": "recap-1",

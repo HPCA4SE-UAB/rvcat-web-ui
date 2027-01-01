@@ -669,7 +669,7 @@
             <thead><tr><th :title="labels ? t('Iteration of each loop, from the outermost to the innermost') : t('Iteration of the loop and, in parentheses, the repetition (an iteration of the outer loops)')">{{ labels ? t('It.') : t('It.(rep.)') }}</th>
               <th :title="t('The instruction of the program (Program panel) that makes the access')">{{ t('Instruction') }}</th><th :title="t('Read: a LOAD, or a PREFETCH (it brings the block for a later access) · Write: a STORE')">R/W</th><th :title="t('The element of the array accessed: V[3] is the element 3 of V')">{{ t('Element') }}</th><th v-if="trace.registers" :title="t('The value read (LOAD) or written (STORE)')">{{ t('Value') }}</th><th :title="t('Memory address of the element, in bytes: the start of its array + index × size of an element (hex: in hexadecimal)')">{{ t('Address') }}</th><th :title="t('The memory block that holds the element: address ÷ size of a block')">{{ t('Block') }}</th>
               <th :title="t('Hit: the block is in the cache. Cold miss: the first access to the block. Capacity miss: the block was in the cache, but it was evicted')">{{ t('Result') }}</th><th :title="t('The line of the cache that holds the block (on a miss, where it is copied)')">{{ t('Line') }}</th><th :title="t('On a miss with the cache full: the block replaced, the least recently used (LRU); ✎: it was modified, and it is written back to main memory')">{{ t('Evicted') }}</th></tr></thead>
-            <tbody>
+            <tbody class="no-pin">
               <tr v-for="r in tableRows" :key="r.i" :class="{ 'ct-row-zoom': z('row') && r.i === step - 1, 'ct-row-now': r.i === step - 1, 'ct-row-hit': r.i === step - 1 && isHit(r.s.result), 'ct-row-miss': r.i === step - 1 && !isHit(r.s.result), 'ct-future': r.i >= step }"
                   @mouseenter="hoverRow(r.s)" @mouseleave="hoverRow(null)">
                 <td @click="showInfo($event, r, 'it')">{{ iterText(r.s) }}</td>
@@ -719,7 +719,7 @@
   </div>
 
   <Teleport to="body">
-    <div v-if="info" class="ct-info" id="ct-info" :style="{ left: info.x + 'px', top: info.y + 'px' }" @click="info = null">{{ info.text }}</div>
+    <div v-if="info" class="ct-info no-pin" id="ct-info" :style="{ left: info.x + 'px', top: info.y + 'px' }" @click="info = null">{{ info.text }}</div>
     <HelpComponent v-if="showHelp" :position="helpPosition" :text="t('help.cacheTrace')" :title="t('Cache trace')" @close="showHelp = false"/>
     <HelpComponent v-if="subHelp" :key="subHelp" :position="helpPosition" :text="t(SUB_HELP[subHelp][0])" :title="t(SUB_HELP[subHelp][1])" @close="subHelp = null"/>
   </Teleport>
