@@ -231,7 +231,15 @@ With the cache of 4 lines, how many **capacity misses** are there? What is the *
 
 *id: `recap-1` · question · numbers*
 
-Now the blocks are of **64 bytes** (16 floats), with 4 lines. What is the **miss rate** of Base-twice? How many lines are needed, at least, for the second pass to only hit?
+**C8.1** (Box 1/2)
+
+The lesson has changed the cache: now its blocks are of **64 bytes**, 16 floats. It still has 4 lines.
+
+**C8.2** (Box 2/2)
+
+▶: V[0] misses, and its block B0 brings **16 elements** into L0, from V[0] to V[15].
+
+With blocks of **64 bytes** and 4 lines, what is the **miss rate**? How many lines, at least, make the second pass only hit?
 
 **1. Miss rate** — Right answer: 6.25 % (tolerance 0.1)
 - *If right:* Right: 16 misses in 256 accesses, 1 in 16: each block holds 16 floats.
@@ -244,6 +252,14 @@ Now the blocks are of **64 bytes** (16 floats), with 4 lines. What is the **miss
 **Hint:** A block of 64 bytes holds 16 floats: how many blocks do V and W take?
 
 **Show me:** The totals of the whole program.
+
+**After answering:**
+
+*Box 1/3:* 16 misses in 256 accesses: **6.25 %**, half of the 12.5 % with blocks of 32 bytes. Each miss brings 16 floats.
+
+*Box 2/3:* 7 lines: still 8 capacity misses. V and W take 8 blocks: one does not fit.
+
+*Box 3/3:* 8 lines hold the 8 blocks: **0 capacity misses**. Only the 8 cold misses are left: 3.1 %.
 
 ---
 
@@ -700,7 +716,15 @@ Con la cache de 4 líneas, ¿cuántos **fallos de capacidad** hay? ¿Cuál es el
 
 *id: `recap-1` · question · numbers*
 
-Ahora los bloques son de **64 bytes** (16 floats), con 4 líneas. ¿Cuál es la **tasa de fallos** de Base-twice? ¿Cuántas líneas hacen falta, como mínimo, para que el segundo recorrido solo acierte?
+**C8.1** (Recuadro 1/2)
+
+La lección ha cambiado la cache: ahora sus bloques son de **64 bytes**, 16 floats. Sigue teniendo 4 líneas.
+
+**C8.2** (Recuadro 2/2)
+
+▶: V[0] falla, y su bloque B0 trae **16 elementos** a L0, de V[0] a V[15].
+
+Con bloques de **64 bytes** y 4 líneas, ¿cuál es la **tasa de fallos**? ¿Cuántas líneas, como mínimo, hacen que el segundo recorrido solo acierte?
 
 **1. Tasa de fallos** — Respuesta correcta: 6.25 % (tolerancia 0.1)
 - *Si acierta:* Correcto: 16 fallos en 256 accesos, 1 de cada 16: cada bloque guarda 16 floats.
@@ -713,6 +737,14 @@ Ahora los bloques son de **64 bytes** (16 floats), con 4 líneas. ¿Cuál es la 
 **Pista:** Un bloque de 64 bytes guarda 16 floats: ¿cuántos bloques ocupan V y W?
 
 **Muéstrame:** Los totales de todo el programa.
+
+**Después de responder:**
+
+*Recuadro 1/3:* 16 fallos en 256 accesos: **6,25 %**, la mitad del 12,5 % con bloques de 32 bytes. Cada fallo trae 16 floats.
+
+*Recuadro 2/3:* 7 líneas: todavía 8 fallos de capacidad. V y W ocupan 8 bloques: uno no cabe.
+
+*Recuadro 3/3:* 8 líneas guardan los 8 bloques: **0 fallos de capacidad**. Solo quedan los 8 fallos en frío: 3,1 %.
 
 ---
 
@@ -1169,7 +1201,15 @@ Amb la cache de 4 línies, quantes **fallades de capacitat** hi ha? Quin és el 
 
 *id: `recap-1` · question · numbers*
 
-Ara els blocs són de **64 bytes** (16 floats), amb 4 línies. Quina és la **taxa de fallades** de Base-twice? Quantes línies calen, com a mínim, perquè el segon recorregut només encerti?
+**C8.1** (Requadre 1/2)
+
+La lliçó ha canviat la cache: ara els seus blocs són de **64 bytes**, 16 floats. Continua tenint 4 línies.
+
+**C8.2** (Requadre 2/2)
+
+▶: V[0] falla, i el seu bloc B0 porta **16 elements** a L0, de V[0] a V[15].
+
+Amb blocs de **64 bytes** i 4 línies, quina és la **taxa de fallades**? Quantes línies, com a mínim, fan que el segon recorregut només encerti?
 
 **1. Taxa de fallades** — Resposta correcta: 6.25 % (tolerància 0.1)
 - *Si encerta:* Correcte: 16 fallades en 256 accessos, 1 de cada 16: cada bloc desa 16 floats.
@@ -1182,6 +1222,14 @@ Ara els blocs són de **64 bytes** (16 floats), amb 4 línies. Quina és la **ta
 **Pista:** Un bloc de 64 bytes desa 16 floats: quants blocs ocupen V i W?
 
 **Mostra-m'ho:** Els totals de tot el programa.
+
+**Després de respondre:**
+
+*Requadre 1/3:* 16 fallades en 256 accessos: **6,25 %**, la meitat del 12,5 % amb blocs de 32 bytes. Cada fallada porta 16 floats.
+
+*Requadre 2/3:* 7 línies: encara 8 fallades de capacitat. V i W ocupen 8 blocs: un no hi cap.
+
+*Requadre 3/3:* 8 línies desen els 8 blocs: **0 fallades de capacitat**. Només queden les 8 fallades en fred: 3,1 %.
 
 ---
 

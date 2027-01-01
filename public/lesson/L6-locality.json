@@ -2519,7 +2519,7 @@
       {
         "id": "recap-1",
         "type": "question",
-        "position": "left",
+        "position": "bottom-right",
         "wWidth": 440,
         "lock": [
           "program",
@@ -2535,9 +2535,9 @@
           "ca": "Repàs: blocs de 64 bytes"
         },
         "questionText": {
-          "en": "<p>Now the blocks are of <b>64 bytes</b> (16 floats), with 4 lines. What is the <b>miss rate</b> of <span class=\"prog\">Base-twice</span>? How many lines are needed, at least, for the second pass to only hit?</p>",
-          "es": "<p>Ahora los bloques son de <b>64 bytes</b> (16 floats), con 4 líneas. ¿Cuál es la <b>tasa de fallos</b> de <span class=\"prog\">Base-twice</span>? ¿Cuántas líneas hacen falta, como mínimo, para que el segundo recorrido solo acierte?</p>",
-          "ca": "<p>Ara els blocs són de <b>64 bytes</b> (16 floats), amb 4 línies. Quina és la <b>taxa de fallades</b> de <span class=\"prog\">Base-twice</span>? Quantes línies calen, com a mínim, perquè el segon recorregut només encerti?</p>"
+          "en": "<p>With blocks of <b>64 bytes</b> and 4 lines, what is the <b>miss rate</b>? How many lines, at least, make the second pass only hit?</p>",
+          "es": "<p>Con bloques de <b>64 bytes</b> y 4 líneas, ¿cuál es la <b>tasa de fallos</b>? ¿Cuántas líneas, como mínimo, hacen que el segundo recorrido solo acierte?</p>",
+          "ca": "<p>Amb blocs de <b>64 bytes</b> i 4 línies, quina és la <b>taxa de fallades</b>? Quantes línies, com a mínim, fan que el segon recorregut només encerti?</p>"
         },
         "numericFields": [
           {
@@ -2615,7 +2615,99 @@
         ],
         "next": [
           "conclusions-base"
-        ]
+        ],
+        "guide": {
+          "stops": [
+            {
+              "targets": [
+                ".ct-head .ct-model"
+              ],
+              "text": {
+                "en": "<p>The lesson has changed the cache: now its blocks are of <b>64 bytes</b>, 16 floats. It still has 4 lines.</p>",
+                "es": "<p>La lección ha cambiado la cache: ahora sus bloques son de <b>64 bytes</b>, 16 floats. Sigue teniendo 4 líneas.</p>",
+                "ca": "<p>La lliçó ha canviat la cache: ara els seus blocs són de <b>64 bytes</b>, 16 floats. Continua tenint 4 línies.</p>"
+              }
+            },
+            {
+              "targets": [
+                "#ct-next"
+              ],
+              "press": [
+                "cacheTrace:step=1"
+              ],
+              "then": [
+                "#ct-map .ct-cell.ct-in",
+                "#ct-line-0"
+              ],
+              "text": {
+                "en": "<p>▶: V[0] misses, and its block B0 brings <b>16 elements</b> into L0, from V[0] to V[15].</p>",
+                "es": "<p>▶: V[0] falla, y su bloque B0 trae <b>16 elementos</b> a L0, de V[0] a V[15].</p>",
+                "ca": "<p>▶: V[0] falla, i el seu bloc B0 porta <b>16 elements</b> a L0, de V[0] a V[15].</p>"
+              }
+            }
+          ]
+        },
+        "doneGuide": {
+          "again": {
+            "en": "See the animation again",
+            "es": "Ver otra vez la animación",
+            "ca": "Torna a veure l'animació"
+          },
+          "stops": [
+            {
+              "targets": [
+                "#ct-global"
+              ],
+              "press": [
+                "cacheTrace:mode=global"
+              ],
+              "then": [
+                "#ct-summary .ct-totals"
+              ],
+              "mark": [
+                "#ct-miss-rate"
+              ],
+              "text": {
+                "en": "<p>16 misses in 256 accesses: <b>6.25 %</b>, half of the 12.5 % with blocks of 32 bytes. Each miss brings 16 floats.</p>",
+                "es": "<p>16 fallos en 256 accesos: <b>6,25 %</b>, la mitad del 12,5 % con bloques de 32 bytes. Cada fallo trae 16 floats.</p>",
+                "ca": "<p>16 fallades en 256 accessos: <b>6,25 %</b>, la meitat del 12,5 % amb blocs de 32 bytes. Cada fallada porta 16 floats.</p>"
+              }
+            },
+            {
+              "targets": [
+                "#ct-total-capacity"
+              ],
+              "actions": [
+                "setProcessor:nBlocks=7",
+                "cacheTrace:mode=global"
+              ],
+              "text": {
+                "en": "<p>7 lines: still 8 capacity misses. V and W take 8 blocks: one does not fit.</p>",
+                "es": "<p>7 líneas: todavía 8 fallos de capacidad. V y W ocupan 8 bloques: uno no cabe.</p>",
+                "ca": "<p>7 línies: encara 8 fallades de capacitat. V i W ocupen 8 blocs: un no hi cap.</p>"
+              }
+            },
+            {
+              "targets": [
+                "#ct-total-capacity",
+                "#ct-miss-rate"
+              ],
+              "actions": [
+                "setProcessor:nBlocks=8",
+                "cacheTrace:mode=global"
+              ],
+              "text": {
+                "en": "<p>8 lines hold the 8 blocks: <b>0 capacity misses</b>. Only the 8 cold misses are left: 3.1 %.</p>",
+                "es": "<p>8 líneas guardan los 8 bloques: <b>0 fallos de capacidad</b>. Solo quedan los 8 fallos en frío: 3,1 %.</p>",
+                "ca": "<p>8 línies desen els 8 blocs: <b>0 fallades de capacitat</b>. Només queden les 8 fallades en fred: 3,1 %.</p>"
+              }
+            }
+          ],
+          "end": [
+            "cacheTrace:play=off",
+            "cacheTrace:mode=global"
+          ]
+        }
       },
       {
         "id": "conclusions-base",
