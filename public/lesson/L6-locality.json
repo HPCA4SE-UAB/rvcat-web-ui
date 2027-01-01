@@ -1151,13 +1151,42 @@
           "stops": [
             {
               "targets": [
+                "#program-source"
+              ],
+              "actions": [
+                "sidePanel:show",
+                "sourceCode:open"
+              ],
+              "text": {
+                "en": "<p>The program <span class=\"prog\">Base</span>, which you know from Lesson 1: it adds the elements of two <b>vectors</b> (arrays) of floats, V and W.</p>",
+                "es": "<p>El programa <span class=\"prog\">Base</span>, que conoces de la lección 1: suma los elementos de dos <b>vectores</b> (arrays) de floats, V y W.</p>",
+                "ca": "<p>El programa <span class=\"prog\">Base</span>, que coneixes de la lliçó 1: suma els elements de dos <b>vectors</b> (arrays) de floats, V i W.</p>"
+              }
+            },
+            {
+              "targets": [
+                "#program-source .ps-line:nth-child(5)",
+                "tr[data-instr=\"0\"]",
+                "tr[data-instr=\"2\"]"
+              ],
+              "text": {
+                "en": "<p>Each iteration reads V[i] and W[i] from the memory (two loads), in the order i = 0, 1, 2… up to N − 1 = 63.</p>",
+                "es": "<p>Cada iteración lee V[i] y W[i] de la memoria (dos cargas, load), en el orden i = 0, 1, 2… hasta N − 1 = 63.</p>",
+                "ca": "<p>Cada iteració llegeix V[i] i W[i] de la memòria (dues càrregues, load), en l'ordre i = 0, 1, 2… fins a N − 1 = 63.</p>"
+              }
+            },
+            {
+              "targets": [
                 "#ct-map"
               ],
               "text": {
                 "en": "<p>The <b>memory map</b>: the elements of V and W; a mark │ separates the blocks.</p>",
                 "es": "<p>El <b>mapa de memoria</b>: los elementos de V y W; una marca │ separa los bloques.</p>",
                 "ca": "<p>El <b>mapa de memòria</b>: els elements de V i W; una marca │ separa els blocs.</p>"
-              }
+              },
+              "actions": [
+                "sidePanel:hide"
+              ]
             },
             {
               "targets": [
@@ -1214,6 +1243,7 @@
             }
           ],
           "end": [
+            "sidePanel:hide",
             "cacheTrace:step=1"
           ]
         }

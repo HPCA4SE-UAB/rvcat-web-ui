@@ -32,27 +32,35 @@ End: Summary of the lesson
 
 Go through the trace of Base (V[i] + W[i], N = 64), and read the explanation of each access.
 
-**C2.1** (Box 1/6)
+**C2.1** (Box 1/8)
+
+The program Base, which you know from Lesson 1: it adds the elements of two **vectors** (arrays) of floats, V and W.
+
+**C2.2** (Box 2/8)
+
+Each iteration reads V[i] and W[i] from the memory (two loads), in the order i = 0, 1, 2… up to N − 1 = 63.
+
+**C2.3** (Box 3/8)
 
 The **memory map**: the elements of V and W; a mark │ separates the blocks.
 
-**C2.2** (Box 2/6)
+**C2.4** (Box 4/8)
 
 The **cache**: the block held by each line, and its order of use (LRU).
 
-**C2.3** (Box 3/6)
+**C2.5** (Box 5/8)
 
 The **table of accesses**: each access, with its address, its block and the result.
 
-**C2.4** (Box 4/6)
+**C2.6** (Box 6/8)
 
 ▶ goes on one access.
 
-**C2.5** (Box 5/6)
+**C2.7** (Box 7/8)
 
 Access 1, V[0], **misses**: it is the first one of its block. The line above the map explains each access.
 
-**C2.6** (Box 6/6)
+**C2.8** (Box 8/8)
 
 ◀ goes back; ◀F F▶ jump from miss to miss; ⏮ ⏭ go to the start and to the end; ▶▶ plays the trace.
 
@@ -415,27 +423,35 @@ Final: Resumen de la lección
 
 Recorre la traza de Base (V[i] + W[i], N = 64), y lee la explicación de cada acceso.
 
-**C2.1** (Recuadro 1/6)
+**C2.1** (Recuadro 1/8)
+
+El programa Base, que conoces de la lección 1: suma los elementos de dos **vectores** (arrays) de floats, V y W.
+
+**C2.2** (Recuadro 2/8)
+
+Cada iteración lee V[i] y W[i] de la memoria (dos cargas, load), en el orden i = 0, 1, 2… hasta N − 1 = 63.
+
+**C2.3** (Recuadro 3/8)
 
 El **mapa de memoria**: los elementos de V y W; una marca │ separa los bloques.
 
-**C2.2** (Recuadro 2/6)
+**C2.4** (Recuadro 4/8)
 
 La **cache**: el bloque que guarda cada línea, y su orden de uso (LRU).
 
-**C2.3** (Recuadro 3/6)
+**C2.5** (Recuadro 5/8)
 
 La **tabla de accesos**: cada acceso, con su dirección, su bloque y el resultado.
 
-**C2.4** (Recuadro 4/6)
+**C2.6** (Recuadro 6/8)
 
 ▶ avanza un acceso.
 
-**C2.5** (Recuadro 5/6)
+**C2.7** (Recuadro 7/8)
 
 El acceso 1, V[0], **falla**: es el primero de su bloque. La línea encima del mapa explica cada acceso.
 
-**C2.6** (Recuadro 6/6)
+**C2.8** (Recuadro 8/8)
 
 ◀ retrocede; ◀F F▶ saltan de fallo en fallo; ⏮ ⏭ van al principio y al final; ▶▶ reproduce la traza.
 
@@ -798,27 +814,35 @@ Final: Resum de la lliçó
 
 Recorre la traça de Base (V[i] + W[i], N = 64), i llegeix l'explicació de cada accés.
 
-**C2.1** (Requadre 1/6)
+**C2.1** (Requadre 1/8)
+
+El programa Base, que coneixes de la lliçó 1: suma els elements de dos **vectors** (arrays) de floats, V i W.
+
+**C2.2** (Requadre 2/8)
+
+Cada iteració llegeix V[i] i W[i] de la memòria (dues càrregues, load), en l'ordre i = 0, 1, 2… fins a N − 1 = 63.
+
+**C2.3** (Requadre 3/8)
 
 El **mapa de memòria**: els elements de V i W; una marca │ separa els blocs.
 
-**C2.2** (Requadre 2/6)
+**C2.4** (Requadre 4/8)
 
 La **cache**: el bloc que desa cada línia, i el seu ordre d'ús (LRU).
 
-**C2.3** (Requadre 3/6)
+**C2.5** (Requadre 5/8)
 
 La **taula d'accessos**: cada accés, amb la seva adreça, el seu bloc i el resultat.
 
-**C2.4** (Requadre 4/6)
+**C2.6** (Requadre 6/8)
 
 ▶ avança un accés.
 
-**C2.5** (Requadre 5/6)
+**C2.7** (Requadre 7/8)
 
 L'accés 1, V[0], **falla**: és el primer del seu bloc. La línia damunt del mapa explica cada accés.
 
-**C2.6** (Requadre 6/6)
+**C2.8** (Requadre 8/8)
 
 ◀ retrocedeix; ◀F F▶ salten de fallada en fallada; ⏮ ⏭ van al principi i al final; ▶▶ reprodueix la traça.
 
