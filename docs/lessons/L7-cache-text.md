@@ -2,7 +2,7 @@
 
 How much time a miss of the cache costs, in order and out of order; blocks in flight (fill buffers and lines) and prefetching, with four versions of a sum of a vector.
 
-*Text of the lesson `L7-cache` (v29). The values in `{{…}}` are computed by RVCAT when shown (results of the simulation or answers of the student).*
+*Text of the lesson `L7-cache` (v30). The values in `{{…}}` are computed by RVCAT when shown (results of the simulation or answers of the student).*
 
 ---
 
@@ -57,7 +57,7 @@ SUM-scalar: *vaddsd* is a load and an addition, two rows of RVCAT. One sum per i
 
 **C2.3** (Box 3/5)
 
-110: vaddpd (%rax),%ymm0,%ymm0       # sum[0:3] = sum[0:3] + V[i:i+3]
+110: vaddpd (%rax),%ymm0,%ymm0       # vs[0:3] = vs[0:3] + V[i:i+3]
      add    $0x20,%rax               # i = i + 4
      cmp    %rax,%rdx                # c = i != N
      jne    110                      # if c go back
@@ -78,11 +78,11 @@ SUM-scalar4: unrolled 4 times, with 4 accumulators, sum0 to sum3: 4 independent 
 
 **C2.5** (Box 5/5)
 
-1ec: vaddpd (%r11),%ymm1,%ymm1           # sum0[0:3] += V[i:i+3]
-     vaddpd 0x20(%r11),%ymm4,%ymm4       # sum1[0:3] += V[i+4:i+7]
+1ec: vaddpd (%r11),%ymm1,%ymm1           # vs0[0:3] += V[i:i+3]
+     vaddpd 0x20(%r11),%ymm4,%ymm4       # vs1[0:3] += V[i+4:i+7]
      sub    $0xffffffffffffff80,%r11     # i = i + 16
-     vaddpd -0x40(%r11),%ymm2,%ymm2      # sum2[0:3] += V[i+8:i+11]
-     vaddpd -0x20(%r11),%ymm3,%ymm3      # sum3[0:3] += V[i+12:i+15]
+     vaddpd -0x40(%r11),%ymm2,%ymm2      # vs2[0:3] += V[i+8:i+11]
+     vaddpd -0x20(%r11),%ymm3,%ymm3      # vs3[0:3] += V[i+12:i+15]
      cmp    %r11,%rsi                    # c = i != N
      jne    1ec                          # if c go back
 
@@ -139,11 +139,11 @@ How many times faster than SUM-scalar do you expect SUM-simd4 to be?
 
 **After answering:**
 
-*Box 1/3:* The lesson simulates SUM-scalar (N = 1,000) and saves its result.
+*Box 1/3:* The lesson simulates SUM-scalar (N = 4,096) and saves its result.
 
 *Box 2/3:* And the other three programs.
 
-*Box 3/3:* ☆ in the row of SUM-scalar: the column Speedup compares with it. SUM-simd4: 14.87, almost 16.
+*Box 3/3:* ☆ in the row of SUM-scalar: the column Speedup compares with it. SUM-simd4: 15.2, almost 16.
 
 ---
 
@@ -163,7 +163,7 @@ So far every load found its data in time. Next part: the data come from main mem
 
 *id: `real-time` · step*
 
-SUM-scalar on an **Intel Core i5-12400** (a Golden Cove core), N = 1,000, calling my_sum **Rep = 10^8 times**:
+SUM-scalar on an **Intel Core i5-12400** (a Golden Cove core), N = 1,000, calling my_sum **10^8 times**:
 
 $ perf stat SUM-scalar 1000 100000000
   186,075,852,286   cycles
@@ -173,7 +173,7 @@ $ perf stat SUM-scalar 1000 100000000
 
 Per sum: **1.86 cycles**, below the latency bound of 2. **How can it be?**
 
-The next card simulates two calls (N = 20, Rep = 2).
+The next card simulates two calls with SUM-twice (N = 20).
 
 ---
 
@@ -181,11 +181,11 @@ The next card simulates two calls (N = 20, Rep = 2).
 
 *id: `calls-detailed` · step*
 
-Two calls of N = 20: **83 cycles** with the branch penalty of 10 cycles, **73** without it. The second call starts before the chain of the first one ends.
+SUM-twice runs the loop of my_sum twice, as two calls, with N = 20: **86 cycles** with the branch penalty of 10 cycles, **76** without it. The second call starts before the chain of the first one ends.
 
 **C5b.1** (Box 1/4)
 
-The exit of the first call, the last *if c go back*, is **mispredicted**: the predictor bets on going back.
+The exit of the first call, the last *if c go to Loop*, is **mispredicted**: the predictor bets on going back.
 
 **C5b.2** (Box 2/4)
 
@@ -193,11 +193,11 @@ The second call is dispatched after the **penalty** of the branch, 10 cycles.
 
 **C5b.3** (Box 3/4)
 
-Its first sum (cycle 41) starts before the last sum of the first call (cycle 44): the two calls **overlap** in the ROB, each chain in one adder.
+Its first sum (cycle 43) starts before the last sum of the first call (cycle 45): the two calls **overlap** in the ROB, each chain in one adder.
 
 **C5b.4** (Box 4/4)
 
-With a penalty of 0, the second call starts at cycle 25: 73 cycles instead of 83.
+With a penalty of 0, the second call starts at cycle 26: 76 cycles instead of 86.
 
 ---
 
@@ -205,10 +205,10 @@ With a penalty of 0, the second call starts at cycle 25: 73 cycles instead of 83
 
 *id: `calls-end` · question · single*
 
-With N = 1,000 and many calls, RVCAT gives **2.00** cycles per sum, and the real core **1.86**. Why?
+With N = 1,000, also with two calls, RVCAT gives **2.00** cycles per sum, and the real core **1.86**. Why?
 
 - **The ROB of the real core is larger** — *✅ Right*
-  - Yes: GC-base has 64 entries, about 12 iterations: the overlap saves less than 20 of 2,000 cycles. The real core has 512: more than 100 iterations, about 140 cycles per call.
+  - Yes: GC-base has 64 entries, about 12 iterations: the overlap saves less than 20 of the 2,000 cycles of a call. The real core has 512: more than 100 iterations, about 140 cycles per call.
 - **The real core predicts the exit of the loop, and pays no penalty** — *❌ Wrong*
   - perf counts one misprediction per call (branch-misses), also in the real core.
 - **The real core adds doubles with a latency below 2 cycles** — *❌ Wrong*
@@ -265,14 +265,14 @@ A **ROB of 1 entry**: an instruction is dispatched when the previous one retires
 
 *id: `q-cold` · question · numbers*
 
-How many cycles does an iteration take when its load **hits**? And the **time per sum**, with the misses?
+How many cycles does an iteration take when its load **hits**? How many **cycles per sum** do the misses add?
 
 **1. Iteration that hits** — Right answer: 20 cycles/iteration (tolerance 0)
 - *If right:* Right: load 5 + 2, addition 2 + 2, and three instructions of 1 + 2: 20.
 - *If wrong:* Latency + 2 of each of the 5 instructions (column Latency).
 
-**2. Time per sum** — Right answer: 23.06 cycles/sum (tolerance 0.07)
-- *If right:* Right: a miss of 12 cycles every 4 iterations: 20 + 12 / 4 = 23.
+**2. Added by the misses** — Right answer: 3 cycles/sum (tolerance 0)
+- *If right:* Right: a miss of 12 cycles every 4 iterations: 12 / 4 = 3.
 - *If wrong:* How many loads of each block miss? Each miss adds 12 cycles.
 
 **Hint:** A block holds 4 doubles: only the first load of each block misses.
@@ -281,9 +281,9 @@ How many cycles does an iteration take when its load **hits**? And the **time pe
 
 **After answering:**
 
-*Box 1/2:* The lesson simulates.
+*Box 1/2:* The lesson simulates without a cache (every load hits) and with the cache of 4 lines, and saves both results.
 
-*Box 2/2:* 23.06 cycles per sum, with 4 misses.
+*Box 2/2:* 20.5 and 23.5 cycles per sum: the 4 misses add 3. The other 0.5: the 2 instructions before the loop (N = 16).
 
 ---
 
@@ -307,31 +307,31 @@ The load of iteration 1 **hits**: V[1] is in the same block.
 
 ---
 
-## Question 10 — Calling it again
+## Question 10 — Going through V again
 
 *id: `q-reuse` · question · numbers*
 
-my_sum is called **twice** (Rep = 2). What is the time per sum, on average over the two calls, with N = 16? And with N = 32?
+SUM-twice adds V **twice**, as two calls of my_sum (an outer loop). How many cycles per sum do the misses add, on average, with N = 16? And with N = 32?
 
-**1. N = 16** — Right answer: 21.66 cycles/sum (tolerance 0.17)
-- *If right:* Right: the 4 blocks stay in the cache, and the 4 misses spread over 32 sums: 20 + 48 / 32 = 21.5 (simulated, 21.81: the exit of the first call is mispredicted).
+**1. N = 16** — Right answer: 1.5 cycles/sum (tolerance 0)
+- *If right:* Right: the 4 blocks stay in the cache: 4 misses of 12 cycles for 32 sums: 1.5.
 - *If wrong:* Do the 4 blocks of V fit in the 4 lines? What does the second call find?
 
-**2. N = 32** — Right answer: 23.08 cycles/sum (tolerance 0.09)
-- *If right:* Right: 23, as with cold misses only: 8 blocks and 4 lines, each call misses 8 times (capacity).
+**2. N = 32** — Right answer: 3 cycles/sum (tolerance 0)
+- *If right:* Right: 3, as with cold misses only: 8 blocks and 4 lines, each call misses 8 times (capacity): 16 × 12 / 64.
 - *If wrong:* 8 blocks and 4 lines: which blocks are left for the second call (LRU)?
 
-**Hint:** As in Lesson 6: with Rep = 2, the second call only hits if V fits in the cache.
+**Hint:** As in Lesson 6 (Base-twice): the second call only hits if V fits in the cache.
 
-**Show me:** The misses of each call: the first one and the next ones.
+**Show me:** The misses of the simulation, with N = 16.
 
 **After answering:**
 
-*Box 1/3:* The lesson simulates N = 16.
+*Box 1/3:* The lesson simulates N = 16 without a cache and with it, and saves both results.
 
-*Box 2/3:* N = 16: 0 misses in the second call; 21.81 cycles per sum.
+*Box 2/3:* N = 16: 21.69 and 23.19 cycles per sum, with 4 misses: 1.5 more.
 
-*Box 3/3:* N = 32: 8 misses in each call; 23.16 cycles per sum.
+*Box 3/3:* N = 32: 20.84 and 23.84, with 16 misses: 3 more.
 
 ---
 
@@ -339,21 +339,21 @@ my_sum is called **twice** (Rep = 2). What is the time per sum, on average over 
 
 *id: `q-cache-simd` · question · numbers*
 
-SUM-simd with N = 16: each vector load (latency 6) reads 4 doubles, a whole block. What is the time per sum?
+SUM-simd with N = 16: each vector load reads 4 doubles, a whole block. How many cycles per sum do the misses add?
 
-**1. Time per sum** — Right answer: 8.28 cycles/sum (tolerance 0.05)
-- *If right:* Right: (6 + 2) + (2 + 2) + 3 × 3 = 21 cycles, + 12 of its miss = 33, for 4 sums: 8.25 (simulated, 8.31).
-- *If wrong:* Now every load misses. An iteration does 4 sums.
+**1. Added by the misses** — Right answer: 3 cycles/sum (tolerance 0)
+- *If right:* Right: every load misses, 12 cycles per iteration of 4 sums: 3, as in SUM-scalar.
+- *If wrong:* Now every load misses. But how many sums does an iteration do?
 
-**Hint:** An iteration: latency + 2 of each of its 5 instructions, and 12 more for its miss.
+**Hint:** One miss of 12 cycles per iteration; how many sums per iteration?
 
-**Show me:** The latencies of the 5 instructions.
+**Show me:** The vector load and its 4 lanes: 4 sums per iteration.
 
 **After answering:**
 
-*Box 1/2:* The lesson simulates.
+*Box 1/2:* The lesson simulates without a cache and with it, and saves both results.
 
-*Box 2/2:* 8.31 cycles per sum.
+*Box 2/2:* 7.31 and 10.31 cycles per sum: the misses add 3 again.
 
 ---
 
@@ -363,7 +363,7 @@ SUM-simd with N = 16: each vector load (latency 6) reads 4 doubles, a whole bloc
 
 > In order, each miss adds its time: 12 cycles per block.
 
-Vectorizing does not change the misses per sum, but it makes the rest faster: SUM-simd goes from 5.3 to 8.3 cycles per sum (+56 %), SUM-scalar from 20 to 23 (+15 %).
+Vectorizing does not change the misses per sum, but it makes the rest faster: SUM-simd goes from 7.3 to 10.3 cycles per sum (+41 %), SUM-scalar from 20.5 to 23.5 (+15 %).
 
 ---
 
@@ -414,11 +414,11 @@ The 1,000 loads go to 250 blocks: 250 **primary** misses. How many loads are **s
 
 **C15.1** (Box 1/2)
 
-Iteration 20: its load misses (`m`), and its data arrives in cycle 53 (`W`).
+Iteration 20: its load misses (`m`), and its data arrives in cycle 54 (`W`).
 
 **C15.2** (Box 2/2)
 
-Its sum executes in cycle 58 (`E`).
+Its sum executes in cycle 59 (`E`).
 
 What limits the time per sum of SUM-scalar?
 
@@ -439,7 +439,7 @@ What limits the time per sum of SUM-scalar?
 
 *id: `q-simd-predict` · question · single*
 
-SUM-simd: 0.51 cycles per sum without misses. Each of its loads reads a whole block, every 2 cycles. With misses?
+SUM-simd: 0.52 cycles per sum without misses. Each of its loads reads a whole block, every 2 cycles. With misses?
 
 - **About 0.5: out of order hides the misses again** — *❌ Wrong*
   - A miss takes 12 cycles and there are 2 fill buffers: can they bring a block every 2 cycles?
@@ -452,7 +452,7 @@ SUM-simd: 0.51 cycles per sum without misses. Each of its loads reads a whole bl
 
 *Box 1/2:* The lesson simulates.
 
-*Box 2/2:* 1.51 cycles per sum: three times 0.51.
+*Box 2/2:* 1.52 cycles per sum: three times 0.52.
 
 ---
 
@@ -466,7 +466,7 @@ The loads of iterations 0 and 1 miss: their two blocks travel at once, one in ea
 
 **C17.2** (Box 2/3)
 
-The load of iteration 2 waits (`f`) for a free fill buffer, until cycle 19.
+The load of iteration 2 waits (`f`) for a free fill buffer, until cycle 20.
 
 **C17.3** (Box 3/3)
 
@@ -479,7 +479,7 @@ At the top, the rows F0 and F1: each fill buffer is busy 12 cycles with each blo
 - *If wrong:* How many blocks arrive every 12 cycles?
 
 **2. Per sum** — Right answer: 1.5 cycles/sum (tolerance 0.02)
-- *If right:* Right: 6 / 4 = 1.5 (simulated, 1.51): the limit is the arrival of the data, not the sums.
+- *If right:* Right: 6 / 4 = 1.5 (simulated, 1.52): the limit is the arrival of the data, not the sums.
 - *If wrong:* Each iteration does 4 sums.
 
 ---
@@ -500,9 +500,9 @@ With **3 fill buffers**, what time per sum do you expect?
 
 *Box 2/4:* And simulates.
 
-*Box 3/4:* 1.02 cycles per sum.
+*Box 3/4:* 1.03 cycles per sum.
 
-*Box 4/4:* With 4 fill buffers: 0.83, not 12 / 4 / 4 = 0.75. **What else limits?**
+*Box 4/4:* With 4 fill buffers: 0.84, not 12 / 4 / 4 = 0.75. **What else limits?**
 
 ---
 
@@ -518,7 +518,7 @@ With **3 fill buffers**, what time per sum do you expect?
 
 **C19.2** (Box 2/3)
 
-The load of iteration 4 waits (`f`) until cycle 20, although a fill buffer is free in cycle 19.
+The load of iteration 4 waits (`f`) until cycle 21, although a fill buffer is free in cycle 20.
 
 **C19.3** (Box 3/3)
 
@@ -537,7 +537,7 @@ A miss also needs a **line**, where its block is written: the line is busy (`r`)
 - *If wrong:* As with the fill buffers: 4 blocks every 13 cycles.
 
 **2. Per sum** — Right answer: 0.82 cycles/sum (tolerance 0.02)
-- *If right:* Right: 3.25 / 4 = 0.81 (simulated, 0.83): the lines limit a little more than the fill buffers.
+- *If right:* Right: 3.25 / 4 = 0.81 (simulated, 0.84): the lines limit a little more than the fill buffers.
 - *If wrong:* Each iteration does 4 sums.
 
 ---
@@ -554,9 +554,9 @@ How many lines (and as many fill buffers) are needed for the chain of sums, 2 cy
 
 **After answering:**
 
-*Box 1/2:* With 6 lines and 6 fill buffers: 0.56, still above 0.51.
+*Box 1/2:* With 6 lines and 6 fill buffers: 0.57, still above 0.52.
 
-*Box 2/2:* With 7: 0.52, as without misses.
+*Box 2/2:* With 7: 0.53, as without misses.
 
 ---
 
@@ -568,7 +568,7 @@ How many lines (and as many fill buffers) are needed for the chain of sums, 2 cy
 
 SUM-scalar: the loads go ahead of the chain of sums; with a ROB of 64, 2.02 cycles per sum.
 
-SUM-simd: a block every 2 cycles. The fill buffers and the lines limit: 1.51 with 2, 0.52 with 7.
+SUM-simd: a block every 2 cycles. The fill buffers and the lines limit: 1.52 with 2, 0.53 with 7.
 
 ---
 
@@ -578,7 +578,7 @@ SUM-simd: a block every 2 cycles. The fill buffers and the lines limit: 1.51 wit
 
 A **prefetcher** sees a load going through a vector, and asks for its next blocks before the load needs them. In RVCAT, when a load accesses block B, it also asks for block **B + D** (D: the **prefetch distance**).
 
-A prefetch uses a fill buffer and a line, like a miss; if none is free, it is dropped.
+The block of a prefetch goes into a line of the cache, like the block of a miss.
 
 **C23.1** (Box 1/3)
 
@@ -667,7 +667,7 @@ With D = 3, SUM-scalar takes 5.51 cycles per sum again, as without prefetching. 
 
 *id: `q-pf-simd` · question · single*
 
-SUM-simd, with the ROB of 64 and 2 fill buffers, took 1.51 cycles per sum. With D = 2, does prefetching help?
+SUM-simd, with the ROB of 64 and 2 fill buffers, took 1.52 cycles per sum. With D = 2, does prefetching help?
 
 - **Yes: the blocks arrive earlier, and the time per sum goes down** — *❌ Wrong*
   - What limited SUM-simd: the latency of a miss, or the blocks on their way?
@@ -684,7 +684,7 @@ SUM-simd, with the ROB of 64 and 2 fill buffers, took 1.51 cycles per sum. With 
 
 *Box 1/2:* The lesson simulates.
 
-*Box 2/2:* 1.51 again, and almost every prefetch is dropped.
+*Box 2/2:* 1.52 again, and almost every prefetch is dropped.
 
 ---
 
@@ -718,7 +718,7 @@ SUM-simd, with the ROB of 64 and 2 fill buffers, took 1.51 cycles per sum. With 
 
 Cuánto tiempo cuesta un fallo de la cache, en orden y fuera de orden; bloques en camino (fill buffers y líneas) y prefetching, con cuatro versiones de la suma de un vector.
 
-*Texto de la lección `L7-cache` (v29). Los valores entre `{{…}}` los calcula RVCAT al mostrarlos (resultados de la simulación o respuestas del estudiante).*
+*Texto de la lección `L7-cache` (v30). Los valores entre `{{…}}` los calcula RVCAT al mostrarlos (resultados de la simulación o respuestas del estudiante).*
 
 ---
 
@@ -773,7 +773,7 @@ SUM-scalar: *vaddsd* es un load y una suma, dos filas de RVCAT. Una suma por ite
 
 **C2.3** (Recuadro 3/5)
 
-110: vaddpd (%rax),%ymm0,%ymm0       # sum[0:3] = sum[0:3] + V[i:i+3]
+110: vaddpd (%rax),%ymm0,%ymm0       # vs[0:3] = vs[0:3] + V[i:i+3]
      add    $0x20,%rax               # i = i + 4
      cmp    %rax,%rdx                # c = i != N
      jne    110                      # if c go back
@@ -794,11 +794,11 @@ SUM-scalar4: desenrollado 4 veces, con 4 acumuladores, sum0 a sum3: 4 cadenas in
 
 **C2.5** (Recuadro 5/5)
 
-1ec: vaddpd (%r11),%ymm1,%ymm1           # sum0[0:3] += V[i:i+3]
-     vaddpd 0x20(%r11),%ymm4,%ymm4       # sum1[0:3] += V[i+4:i+7]
+1ec: vaddpd (%r11),%ymm1,%ymm1           # vs0[0:3] += V[i:i+3]
+     vaddpd 0x20(%r11),%ymm4,%ymm4       # vs1[0:3] += V[i+4:i+7]
      sub    $0xffffffffffffff80,%r11     # i = i + 16
-     vaddpd -0x40(%r11),%ymm2,%ymm2      # sum2[0:3] += V[i+8:i+11]
-     vaddpd -0x20(%r11),%ymm3,%ymm3      # sum3[0:3] += V[i+12:i+15]
+     vaddpd -0x40(%r11),%ymm2,%ymm2      # vs2[0:3] += V[i+8:i+11]
+     vaddpd -0x20(%r11),%ymm3,%ymm3      # vs3[0:3] += V[i+12:i+15]
      cmp    %r11,%rsi                    # c = i != N
      jne    1ec                          # if c go back
 
@@ -855,11 +855,11 @@ El procesador GC-base suma doubles en **2 puertos** (P1, P5), con una latencia d
 
 **Después de responder:**
 
-*Recuadro 1/3:* La lección simula SUM-scalar (N = 1.000) y guarda su resultado.
+*Recuadro 1/3:* La lección simula SUM-scalar (N = 4.096) y guarda su resultado.
 
 *Recuadro 2/3:* Y los otros tres programas.
 
-*Recuadro 3/3:* ☆ en la fila de SUM-scalar: la columna Speedup compara con él. SUM-simd4: 14,87, casi 16.
+*Recuadro 3/3:* ☆ en la fila de SUM-scalar: la columna Speedup compara con él. SUM-simd4: 15,2, casi 16.
 
 ---
 
@@ -879,7 +879,7 @@ Hasta ahora cada load ha encontrado su dato a tiempo. En la parte siguiente, los
 
 *id: `real-time` · step*
 
-SUM-scalar en un **Intel Core i5-12400** (un núcleo Golden Cove), N = 1.000, llamando a my_sum **Rep = 10^8 veces**:
+SUM-scalar en un **Intel Core i5-12400** (un núcleo Golden Cove), N = 1.000, llamando a my_sum **10^8 veces**:
 
 $ perf stat SUM-scalar 1000 100000000
   186,075,852,286   cycles
@@ -889,7 +889,7 @@ $ perf stat SUM-scalar 1000 100000000
 
 Por suma: **1,86 ciclos**, por debajo de la cota de latencia de 2. **¿Cómo puede ser?**
 
-La tarjeta siguiente simula dos llamadas (N = 20, Rep = 2).
+La tarjeta siguiente simula dos llamadas con SUM-twice (N = 20).
 
 ---
 
@@ -897,11 +897,11 @@ La tarjeta siguiente simula dos llamadas (N = 20, Rep = 2).
 
 *id: `calls-detailed` · step*
 
-Dos llamadas de N = 20: **83 ciclos** con la penalización del salto de 10 ciclos, **73** sin ella. La segunda llamada empieza antes de que acabe la cadena de la primera.
+SUM-twice ejecuta dos veces el bucle de my_sum, como dos llamadas, con N = 20: **86 ciclos** con la penalización de salto de 10 ciclos, **76** sin ella. La segunda llamada empieza antes de que acabe la cadena de la primera.
 
 **C5b.1** (Recuadro 1/4)
 
-La salida de la primera llamada, el último *if c go back*, está **mal predicha**: el predictor apuesta por volver.
+La salida de la primera llamada, el último *if c go to Loop*, está **mal predicha**: el predictor apuesta por volver.
 
 **C5b.2** (Recuadro 2/4)
 
@@ -909,11 +909,11 @@ La segunda llamada hace el dispatch después de la **penalización** del salto, 
 
 **C5b.3** (Recuadro 3/4)
 
-Su primera suma (ciclo 41) empieza antes que la última suma de la primera llamada (ciclo 44): las dos llamadas se **solapan** en el ROB, cada cadena en un sumador.
+Su primera suma (ciclo 43) empieza antes que la última suma de la primera llamada (ciclo 45): las dos llamadas se **solapan** en el ROB, cada cadena en un sumador.
 
 **C5b.4** (Recuadro 4/4)
 
-Con una penalización de 0, la segunda llamada empieza en el ciclo 25: 73 ciclos en lugar de 83.
+Con una penalización de 0, la segunda llamada empieza en el ciclo 26: 76 ciclos en lugar de 86.
 
 ---
 
@@ -921,10 +921,10 @@ Con una penalización de 0, la segunda llamada empieza en el ciclo 25: 73 ciclos
 
 *id: `calls-end` · question · single*
 
-Con N = 1.000 y muchas llamadas, RVCAT da **2,00** ciclos por suma, y el núcleo real **1,86**. ¿Por qué?
+Con N = 1.000, también con dos llamadas, RVCAT da **2,00** ciclos por suma, y el núcleo real **1,86**. ¿Por qué?
 
 - **El ROB del núcleo real es más grande** — *✅ Correcta*
-  - Sí: GC-base tiene 64 entradas, unas 12 iteraciones: el solapamiento ahorra menos de 20 de 2.000 ciclos. El núcleo real tiene 512: más de 100 iteraciones, unos 140 ciclos por llamada.
+  - Sí: GC-base tiene 64 entradas, unas 12 iteraciones: el solapamiento ahorra menos de 20 de los 2.000 ciclos de una llamada. El núcleo real tiene 512: más de 100 iteraciones, unos 140 ciclos por llamada.
 - **El núcleo real predice la salida del bucle, y no paga la penalización** — *❌ Incorrecta*
   - perf cuenta un fallo de predicción por llamada (branch-misses), también en el núcleo real.
 - **El núcleo real suma doubles con una latencia de menos de 2 ciclos** — *❌ Incorrecta*
@@ -981,14 +981,14 @@ Un **ROB de 1 entrada**: una instrucción hace el dispatch cuando la anterior se
 
 *id: `q-cold` · question · numbers*
 
-¿Cuántos ciclos tarda una iteración cuando su load **acierta**? ¿Y el **tiempo por suma**, con los fallos?
+¿Cuántos ciclos tarda una iteración cuando su load **acierta**? ¿Cuántos **ciclos por suma** añaden los fallos?
 
 **1. Iteración que acierta** — Respuesta correcta: 20 ciclos/iteración (tolerancia 0)
 - *Si acierta:* Correcto: load 5 + 2, suma 2 + 2, y tres instrucciones de 1 + 2: 20.
 - *Si falla:* Latencia + 2 de cada una de las 5 instrucciones (columna Latencia).
 
-**2. Tiempo por suma** — Respuesta correcta: 23.06 ciclos/suma (tolerancia 0.07)
-- *Si acierta:* Correcto: un fallo de 12 ciclos cada 4 iteraciones: 20 + 12 / 4 = 23.
+**2. Añadido por los fallos** — Respuesta correcta: 3 ciclos/suma (tolerancia 0)
+- *Si acierta:* Correcto: un fallo de 12 ciclos cada 4 iteraciones: 12 / 4 = 3.
 - *Si falla:* ¿Cuántos loads de cada bloque fallan? Cada fallo añade 12 ciclos.
 
 **Pista:** Un bloque guarda 4 doubles: solo falla el primer load de cada bloque.
@@ -997,9 +997,9 @@ Un **ROB de 1 entrada**: una instrucción hace el dispatch cuando la anterior se
 
 **Después de responder:**
 
-*Recuadro 1/2:* La lección simula.
+*Recuadro 1/2:* La lección simula sin cache (todo load acierta) y con la cache de 4 líneas, y guarda los dos resultados.
 
-*Recuadro 2/2:* 23,06 ciclos por suma, con 4 fallos.
+*Recuadro 2/2:* 20,5 y 23,5 ciclos por suma: los 4 fallos añaden 3. El otro 0,5: las 2 instrucciones antes del bucle (N = 16).
 
 ---
 
@@ -1023,31 +1023,31 @@ El load de la iteración 1 **acierta**: V[1] está en el mismo bloque.
 
 ---
 
-## Pregunta 10 — Volver a llamarla
+## Pregunta 10 — Recorrer V otra vez
 
 *id: `q-reuse` · question · numbers*
 
-my_sum se llama **dos veces** (Rep = 2). ¿Cuál es el tiempo por suma, en promedio en las dos llamadas, con N = 16? ¿Y con N = 32?
+SUM-twice suma V **dos veces**, como dos llamadas de my_sum (un bucle externo). ¿Cuántos ciclos por suma añaden los fallos, en promedio, con N = 16? ¿Y con N = 32?
 
-**1. N = 16** — Respuesta correcta: 21.66 ciclos/suma (tolerancia 0.17)
-- *Si acierta:* Correcto: los 4 bloques se quedan en la cache, y los 4 fallos se reparten entre 32 sumas: 20 + 48 / 32 = 21,5 (simulado, 21,81: la salida de la primera llamada está mal predicha).
+**1. N = 16** — Respuesta correcta: 1.5 ciclos/suma (tolerancia 0)
+- *Si acierta:* Correcto: los 4 bloques se quedan en la cache: 4 fallos de 12 ciclos para 32 sumas: 1,5.
 - *Si falla:* ¿Caben los 4 bloques de V en las 4 líneas? ¿Qué encuentra la segunda llamada?
 
-**2. N = 32** — Respuesta correcta: 23.08 ciclos/suma (tolerancia 0.09)
-- *Si acierta:* Correcto: 23, como con fallos en frío: 8 bloques y 4 líneas, cada llamada falla 8 veces (capacidad).
+**2. N = 32** — Respuesta correcta: 3 ciclos/suma (tolerancia 0)
+- *Si acierta:* Correcto: 3, como con fallos en frío: 8 bloques y 4 líneas, cada llamada falla 8 veces (capacidad): 16 × 12 / 64.
 - *Si falla:* 8 bloques y 4 líneas: ¿qué bloques quedan para la segunda llamada (LRU)?
 
-**Pista:** Como en la lección 6: con Rep = 2, la segunda llamada solo acierta si V cabe en la cache.
+**Pista:** Como en la lección 6 (Base-twice): la segunda llamada solo acierta si V cabe en la cache.
 
-**Muéstrame:** Los fallos de cada llamada: la primera y las siguientes.
+**Muéstrame:** Los fallos de la simulación, con N = 16.
 
 **Después de responder:**
 
-*Recuadro 1/3:* La lección simula N = 16.
+*Recuadro 1/3:* La lección simula N = 16 sin cache y con ella, y guarda los dos resultados.
 
-*Recuadro 2/3:* N = 16: 0 fallos en la segunda llamada; 21,81 ciclos por suma.
+*Recuadro 2/3:* N = 16: 21,69 y 23,19 ciclos por suma, con 4 fallos: 1,5 más.
 
-*Recuadro 3/3:* N = 32: 8 fallos en cada llamada; 23,16 ciclos por suma.
+*Recuadro 3/3:* N = 32: 20,84 y 23,84, con 16 fallos: 3 más.
 
 ---
 
@@ -1055,21 +1055,21 @@ my_sum se llama **dos veces** (Rep = 2). ¿Cuál es el tiempo por suma, en prome
 
 *id: `q-cache-simd` · question · numbers*
 
-SUM-simd con N = 16: cada load vectorial (latencia 6) lee 4 doubles, un bloque entero. ¿Cuál es el tiempo por suma?
+SUM-simd con N = 16: cada load vectorial lee 4 doubles, un bloque entero. ¿Cuántos ciclos por suma añaden los fallos?
 
-**1. Tiempo por suma** — Respuesta correcta: 8.28 ciclos/suma (tolerancia 0.05)
-- *Si acierta:* Correcto: (6 + 2) + (2 + 2) + 3 × 3 = 21 ciclos, + 12 de su fallo = 33, para 4 sumas: 8,25 (simulado, 8,31).
-- *Si falla:* Ahora falla cada load. Una iteración hace 4 sumas.
+**1. Añadido por los fallos** — Respuesta correcta: 3 ciclos/suma (tolerancia 0)
+- *Si acierta:* Correcto: falla cada load, 12 ciclos por iteración de 4 sumas: 3, como en SUM-scalar.
+- *Si falla:* Ahora falla cada load. Pero ¿cuántas sumas hace una iteración?
 
-**Pista:** Una iteración: latencia + 2 de cada una de sus 5 instrucciones, y 12 más por su fallo.
+**Pista:** Un fallo de 12 ciclos por iteración; ¿cuántas sumas por iteración?
 
-**Muéstrame:** Las latencias de las 5 instrucciones.
+**Muéstrame:** El load vectorial y sus 4 lanes: 4 sumas por iteración.
 
 **Después de responder:**
 
-*Recuadro 1/2:* La lección simula.
+*Recuadro 1/2:* La lección simula sin cache y con ella, y guarda los dos resultados.
 
-*Recuadro 2/2:* 8,31 ciclos por suma.
+*Recuadro 2/2:* 7,31 y 10,31 ciclos por suma: los fallos añaden 3 otra vez.
 
 ---
 
@@ -1079,7 +1079,7 @@ SUM-simd con N = 16: cada load vectorial (latencia 6) lee 4 doubles, un bloque e
 
 > En orden, cada fallo añade su tiempo: 12 ciclos por bloque.
 
-Vectorizar no cambia los fallos por suma, pero hace más rápido el resto: SUM-simd pasa de 5,3 a 8,3 ciclos por suma (+56 %), SUM-scalar de 20 a 23 (+15 %).
+Vectorizar no cambia los fallos por suma, pero hace más rápido el resto: SUM-simd pasa de 7,3 a 10,3 ciclos por suma (+41 %), SUM-scalar de 20,5 a 23,5 (+15 %).
 
 ---
 
@@ -1130,11 +1130,11 @@ Los 1.000 loads van a 250 bloques: 250 fallos **primarios**. ¿Cuántos loads so
 
 **C15.1** (Recuadro 1/2)
 
-Iteración 20: su load falla (`m`), y su dato llega en el ciclo 53 (`W`).
+Iteración 20: su load falla (`m`), y su dato llega en el ciclo 54 (`W`).
 
 **C15.2** (Recuadro 2/2)
 
-Su suma se ejecuta en el ciclo 58 (`E`).
+Su suma se ejecuta en el ciclo 59 (`E`).
 
 ¿Qué limita el tiempo por suma de SUM-scalar?
 
@@ -1155,7 +1155,7 @@ Su suma se ejecuta en el ciclo 58 (`E`).
 
 *id: `q-simd-predict` · question · single*
 
-SUM-simd: 0,51 ciclos por suma sin fallos. Cada uno de sus loads lee un bloque entero, cada 2 ciclos. ¿Con fallos?
+SUM-simd: 0,52 ciclos por suma sin fallos. Cada uno de sus loads lee un bloque entero, cada 2 ciclos. ¿Con fallos?
 
 - **Unos 0,5: fuera de orden vuelve a ocultar los fallos** — *❌ Incorrecta*
   - Un fallo tarda 12 ciclos y hay 2 fill buffers: ¿pueden traer un bloque cada 2 ciclos?
@@ -1168,7 +1168,7 @@ SUM-simd: 0,51 ciclos por suma sin fallos. Cada uno de sus loads lee un bloque e
 
 *Recuadro 1/2:* La lección simula.
 
-*Recuadro 2/2:* 1,51 ciclos por suma: el triple de 0,51.
+*Recuadro 2/2:* 1,52 ciclos por suma: el triple de 0,52.
 
 ---
 
@@ -1182,7 +1182,7 @@ Los loads de las iteraciones 0 y 1 fallan: sus dos bloques viajan a la vez, uno 
 
 **C17.2** (Recuadro 2/3)
 
-El load de la iteración 2 espera (`f`) un fill buffer libre, hasta el ciclo 19.
+El load de la iteración 2 espera (`f`) un fill buffer libre, hasta el ciclo 20.
 
 **C17.3** (Recuadro 3/3)
 
@@ -1195,7 +1195,7 @@ Arriba, las filas F0 y F1: cada fill buffer está ocupado 12 ciclos con cada blo
 - *Si falla:* ¿Cuántos bloques llegan cada 12 ciclos?
 
 **2. Por suma** — Respuesta correcta: 1.5 ciclos/suma (tolerancia 0.02)
-- *Si acierta:* Correcto: 6 / 4 = 1,5 (simulado, 1,51): el límite es la llegada de los datos, no las sumas.
+- *Si acierta:* Correcto: 6 / 4 = 1,5 (simulado, 1,52): el límite es la llegada de los datos, no las sumas.
 - *Si falla:* Cada iteración hace 4 sumas.
 
 ---
@@ -1216,9 +1216,9 @@ Con **3 fill buffers**, ¿qué tiempo por suma esperas?
 
 *Recuadro 2/4:* Y simula.
 
-*Recuadro 3/4:* 1,02 ciclos por suma.
+*Recuadro 3/4:* 1,03 ciclos por suma.
 
-*Recuadro 4/4:* Con 4 fill buffers: 0,83, no 12 / 4 / 4 = 0,75. **¿Qué más limita?**
+*Recuadro 4/4:* Con 4 fill buffers: 0,84, no 12 / 4 / 4 = 0,75. **¿Qué más limita?**
 
 ---
 
@@ -1234,7 +1234,7 @@ Con **3 fill buffers**, ¿qué tiempo por suma esperas?
 
 **C19.2** (Recuadro 2/3)
 
-El load de la iteración 4 espera (`f`) hasta el ciclo 20, aunque un fill buffer queda libre en el ciclo 19.
+El load de la iteración 4 espera (`f`) hasta el ciclo 21, aunque un fill buffer queda libre en el ciclo 20.
 
 **C19.3** (Recuadro 3/3)
 
@@ -1253,7 +1253,7 @@ Un fallo también necesita una **línea**, donde se escribe su bloque: la línea
 - *Si falla:* Como con los fill buffers: 4 bloques cada 13 ciclos.
 
 **2. Por suma** — Respuesta correcta: 0.82 ciclos/suma (tolerancia 0.02)
-- *Si acierta:* Correcto: 3,25 / 4 = 0,81 (simulado, 0,83): las líneas limitan un poco más que los fill buffers.
+- *Si acierta:* Correcto: 3,25 / 4 = 0,81 (simulado, 0,84): las líneas limitan un poco más que los fill buffers.
 - *Si falla:* Cada iteración hace 4 sumas.
 
 ---
@@ -1270,9 +1270,9 @@ Un fallo también necesita una **línea**, donde se escribe su bloque: la línea
 
 **Después de responder:**
 
-*Recuadro 1/2:* Con 6 líneas y 6 fill buffers: 0,56, todavía por encima de 0,51.
+*Recuadro 1/2:* Con 6 líneas y 6 fill buffers: 0,57, todavía por encima de 0,52.
 
-*Recuadro 2/2:* Con 7: 0,52, como sin fallos.
+*Recuadro 2/2:* Con 7: 0,53, como sin fallos.
 
 ---
 
@@ -1284,7 +1284,7 @@ Un fallo también necesita una **línea**, donde se escribe su bloque: la línea
 
 SUM-scalar: los loads van por delante de la cadena de sumas; con un ROB de 64, 2,02 ciclos por suma.
 
-SUM-simd: un bloque cada 2 ciclos. Limitan los fill buffers y las líneas: 1,51 con 2, 0,52 con 7.
+SUM-simd: un bloque cada 2 ciclos. Limitan los fill buffers y las líneas: 1,52 con 2, 0,53 con 7.
 
 ---
 
@@ -1294,7 +1294,7 @@ SUM-simd: un bloque cada 2 ciclos. Limitan los fill buffers y las líneas: 1,51 
 
 Un **prefetcher** ve que un load recorre un vector, y pide sus bloques siguientes antes de que el load los necesite. En RVCAT, cuando un load accede al bloque B, pide también el bloque **B + D** (D: la **distancia de prefetch**).
 
-Un prefetch usa un fill buffer y una línea, como un fallo; si no hay ninguno libre, se descarta.
+El bloque de un prefetch va a una línea de la cache, como el bloque de un fallo.
 
 **C23.1** (Recuadro 1/3)
 
@@ -1383,7 +1383,7 @@ Con D = 3, SUM-scalar vuelve a tardar 5,51 ciclos por suma, como sin prefetching
 
 *id: `q-pf-simd` · question · single*
 
-SUM-simd, con el ROB de 64 y 2 fill buffers, tardaba 1,51 ciclos por suma. Con D = 2, ¿ayuda el prefetching?
+SUM-simd, con el ROB de 64 y 2 fill buffers, tardaba 1,52 ciclos por suma. Con D = 2, ¿ayuda el prefetching?
 
 - **Sí: los bloques llegan antes, y el tiempo por suma baja** — *❌ Incorrecta*
   - ¿Qué limitaba a SUM-simd: la latencia de un fallo, o los bloques en camino?
@@ -1400,7 +1400,7 @@ SUM-simd, con el ROB de 64 y 2 fill buffers, tardaba 1,51 ciclos por suma. Con D
 
 *Recuadro 1/2:* La lección simula.
 
-*Recuadro 2/2:* Otra vez 1,51, y casi todos los prefetches se descartan.
+*Recuadro 2/2:* Otra vez 1,52, y casi todos los prefetches se descartan.
 
 ---
 
@@ -1434,7 +1434,7 @@ SUM-simd, con el ROB de 64 y 2 fill buffers, tardaba 1,51 ciclos por suma. Con D
 
 Quant de temps costa una fallada de la cache, en ordre i fora d'ordre; blocs en camí (fill buffers i línies) i prefetching, amb quatre versions de la suma d'un vector.
 
-*Text de la lliçó `L7-cache` (v29). Els valors entre `{{…}}` els calcula RVCAT en mostrar-los (resultats de la simulació o respostes de l'estudiant).*
+*Text de la lliçó `L7-cache` (v30). Els valors entre `{{…}}` els calcula RVCAT en mostrar-los (resultats de la simulació o respostes de l'estudiant).*
 
 ---
 
@@ -1489,7 +1489,7 @@ SUM-scalar: *vaddsd* és un load i una suma, dues files de RVCAT. Una suma per i
 
 **C2.3** (Requadre 3/5)
 
-110: vaddpd (%rax),%ymm0,%ymm0       # sum[0:3] = sum[0:3] + V[i:i+3]
+110: vaddpd (%rax),%ymm0,%ymm0       # vs[0:3] = vs[0:3] + V[i:i+3]
      add    $0x20,%rax               # i = i + 4
      cmp    %rax,%rdx                # c = i != N
      jne    110                      # if c go back
@@ -1510,11 +1510,11 @@ SUM-scalar4: desenrotllat 4 vegades, amb 4 acumuladors, sum0 a sum3: 4 cadenes i
 
 **C2.5** (Requadre 5/5)
 
-1ec: vaddpd (%r11),%ymm1,%ymm1           # sum0[0:3] += V[i:i+3]
-     vaddpd 0x20(%r11),%ymm4,%ymm4       # sum1[0:3] += V[i+4:i+7]
+1ec: vaddpd (%r11),%ymm1,%ymm1           # vs0[0:3] += V[i:i+3]
+     vaddpd 0x20(%r11),%ymm4,%ymm4       # vs1[0:3] += V[i+4:i+7]
      sub    $0xffffffffffffff80,%r11     # i = i + 16
-     vaddpd -0x40(%r11),%ymm2,%ymm2      # sum2[0:3] += V[i+8:i+11]
-     vaddpd -0x20(%r11),%ymm3,%ymm3      # sum3[0:3] += V[i+12:i+15]
+     vaddpd -0x40(%r11),%ymm2,%ymm2      # vs2[0:3] += V[i+8:i+11]
+     vaddpd -0x20(%r11),%ymm3,%ymm3      # vs3[0:3] += V[i+12:i+15]
      cmp    %r11,%rsi                    # c = i != N
      jne    1ec                          # if c go back
 
@@ -1571,11 +1571,11 @@ Quantes vegades més ràpid que SUM-scalar esperes que sigui SUM-simd4?
 
 **Després de respondre:**
 
-*Requadre 1/3:* La lliçó simula SUM-scalar (N = 1.000) i desa el seu resultat.
+*Requadre 1/3:* La lliçó simula SUM-scalar (N = 4.096) i desa el seu resultat.
 
 *Requadre 2/3:* I els altres tres programes.
 
-*Requadre 3/3:* ☆ a la fila de SUM-scalar: la columna Speedup compara amb ell. SUM-simd4: 14,87, gairebé 16.
+*Requadre 3/3:* ☆ a la fila de SUM-scalar: la columna Speedup compara amb ell. SUM-simd4: 15,2, gairebé 16.
 
 ---
 
@@ -1595,7 +1595,7 @@ Fins ara cada load ha trobat la seva dada a temps. A la part següent, les dades
 
 *id: `real-time` · step*
 
-SUM-scalar en un **Intel Core i5-12400** (un nucli Golden Cove), N = 1.000, cridant my_sum **Rep = 10^8 vegades**:
+SUM-scalar en un **Intel Core i5-12400** (un nucli Golden Cove), N = 1.000, cridant my_sum **10^8 vegades**:
 
 $ perf stat SUM-scalar 1000 100000000
   186,075,852,286   cycles
@@ -1605,7 +1605,7 @@ $ perf stat SUM-scalar 1000 100000000
 
 Per suma: **1,86 cicles**, per sota de la cota de latència de 2. **Com pot ser?**
 
-La targeta següent simula dues crides (N = 20, Rep = 2).
+La targeta següent simula dues crides amb SUM-twice (N = 20).
 
 ---
 
@@ -1613,11 +1613,11 @@ La targeta següent simula dues crides (N = 20, Rep = 2).
 
 *id: `calls-detailed` · step*
 
-Dues crides de N = 20: **83 cicles** amb la penalització del salt de 10 cicles, **73** sense. La segona crida comença abans que acabi la cadena de la primera.
+SUM-twice executa dues vegades el bucle de my_sum, com dues crides, amb N = 20: **86 cicles** amb la penalització de salt de 10 cicles, **76** sense. La segona crida comença abans que acabi la cadena de la primera.
 
 **C5b.1** (Requadre 1/4)
 
-La sortida de la primera crida, l'últim *if c go back*, està **mal predita**: el predictor aposta per tornar.
+La sortida de la primera crida, l'últim *if c go to Loop*, està **mal predita**: el predictor aposta per tornar.
 
 **C5b.2** (Requadre 2/4)
 
@@ -1625,11 +1625,11 @@ La segona crida fa el dispatch després de la **penalització** del salt, 10 cic
 
 **C5b.3** (Requadre 3/4)
 
-La seva primera suma (cicle 41) comença abans que l'última suma de la primera crida (cicle 44): les dues crides se **solapen** al ROB, cada cadena en un sumador.
+La seva primera suma (cicle 43) comença abans que l'última suma de la primera crida (cicle 45): les dues crides se **solapen** al ROB, cada cadena en un sumador.
 
 **C5b.4** (Requadre 4/4)
 
-Amb una penalització de 0, la segona crida comença al cicle 25: 73 cicles en lloc de 83.
+Amb una penalització de 0, la segona crida comença al cicle 26: 76 cicles en lloc de 86.
 
 ---
 
@@ -1637,10 +1637,10 @@ Amb una penalització de 0, la segona crida comença al cicle 25: 73 cicles en l
 
 *id: `calls-end` · question · single*
 
-Amb N = 1.000 i moltes crides, RVCAT dona **2,00** cicles per suma, i el nucli real **1,86**. Per què?
+Amb N = 1.000, també amb dues crides, RVCAT dona **2,00** cicles per suma, i el nucli real **1,86**. Per què?
 
 - **El ROB del nucli real és més gran** — *✅ Correcta*
-  - Sí: GC-base té 64 entrades, unes 12 iteracions: el solapament estalvia menys de 20 de 2.000 cicles. El nucli real en té 512: més de 100 iteracions, uns 140 cicles per crida.
+  - Sí: GC-base té 64 entrades, unes 12 iteracions: el solapament estalvia menys de 20 dels 2.000 cicles d'una crida. El nucli real en té 512: més de 100 iteracions, uns 140 cicles per crida.
 - **El nucli real prediu la sortida del bucle, i no paga la penalització** — *❌ Incorrecta*
   - perf compta una fallada de predicció per crida (branch-misses), també al nucli real.
 - **El nucli real suma doubles amb una latència de menys de 2 cicles** — *❌ Incorrecta*
@@ -1697,14 +1697,14 @@ Un **ROB d'1 entrada**: una instrucció fa el dispatch quan l'anterior es retira
 
 *id: `q-cold` · question · numbers*
 
-Quants cicles triga una iteració quan el seu load **encerta**? I el **temps per suma**, amb les fallades?
+Quants cicles triga una iteració quan el seu load **encerta**? Quants **cicles per suma** afegeixen les fallades?
 
 **1. Iteració que encerta** — Resposta correcta: 20 cicles/iteració (tolerància 0)
 - *Si encerta:* Correcte: load 5 + 2, suma 2 + 2, i tres instruccions d'1 + 2: 20.
 - *Si falla:* Latència + 2 de cadascuna de les 5 instruccions (columna Latència).
 
-**2. Temps per suma** — Resposta correcta: 23.06 cicles/suma (tolerància 0.07)
-- *Si encerta:* Correcte: una fallada de 12 cicles cada 4 iteracions: 20 + 12 / 4 = 23.
+**2. Afegit per les fallades** — Resposta correcta: 3 cicles/suma (tolerància 0)
+- *Si encerta:* Correcte: una fallada de 12 cicles cada 4 iteracions: 12 / 4 = 3.
 - *Si falla:* Quants loads de cada bloc fallen? Cada fallada afegeix 12 cicles.
 
 **Pista:** Un bloc desa 4 doubles: només falla el primer load de cada bloc.
@@ -1713,9 +1713,9 @@ Quants cicles triga una iteració quan el seu load **encerta**? I el **temps per
 
 **Després de respondre:**
 
-*Requadre 1/2:* La lliçó simula.
+*Requadre 1/2:* La lliçó simula sense cache (tot load encerta) i amb la cache de 4 línies, i desa els dos resultats.
 
-*Requadre 2/2:* 23,06 cicles per suma, amb 4 fallades.
+*Requadre 2/2:* 20,5 i 23,5 cicles per suma: les 4 fallades afegeixen 3. L'altre 0,5: les 2 instruccions abans del bucle (N = 16).
 
 ---
 
@@ -1739,31 +1739,31 @@ El load de la iteració 1 **encerta**: V[1] és al mateix bloc.
 
 ---
 
-## Pregunta 10 — Tornar-la a cridar
+## Pregunta 10 — Tornar a recórrer V
 
 *id: `q-reuse` · question · numbers*
 
-my_sum es crida **dues vegades** (Rep = 2). Quin és el temps per suma, de mitjana a les dues crides, amb N = 16? I amb N = 32?
+SUM-twice suma V **dues vegades**, com dues crides de my_sum (un bucle extern). Quants cicles per suma afegeixen les fallades, de mitjana, amb N = 16? I amb N = 32?
 
-**1. N = 16** — Resposta correcta: 21.66 cicles/suma (tolerància 0.17)
-- *Si encerta:* Correcte: els 4 blocs es queden a la cache, i les 4 fallades es reparteixen entre 32 sumes: 20 + 48 / 32 = 21,5 (simulat, 21,81: la sortida de la primera crida està mal predita).
+**1. N = 16** — Resposta correcta: 1.5 cicles/suma (tolerància 0)
+- *Si encerta:* Correcte: els 4 blocs es queden a la cache: 4 fallades de 12 cicles per a 32 sumes: 1,5.
 - *Si falla:* Hi caben els 4 blocs de V a les 4 línies? Què troba la segona crida?
 
-**2. N = 32** — Resposta correcta: 23.08 cicles/suma (tolerància 0.09)
-- *Si encerta:* Correcte: 23, com amb fallades en fred: 8 blocs i 4 línies, cada crida falla 8 vegades (capacitat).
+**2. N = 32** — Resposta correcta: 3 cicles/suma (tolerància 0)
+- *Si encerta:* Correcte: 3, com amb fallades en fred: 8 blocs i 4 línies, cada crida falla 8 vegades (capacitat): 16 × 12 / 64.
 - *Si falla:* 8 blocs i 4 línies: quins blocs queden per a la segona crida (LRU)?
 
-**Pista:** Com a la lliçó 6: amb Rep = 2, la segona crida només encerta si V cap a la cache.
+**Pista:** Com a la lliçó 6 (Base-twice): la segona crida només encerta si V cap a la cache.
 
-**Mostra-m'ho:** Les fallades de cada crida: la primera i les següents.
+**Mostra-m'ho:** Les fallades de la simulació, amb N = 16.
 
 **Després de respondre:**
 
-*Requadre 1/3:* La lliçó simula N = 16.
+*Requadre 1/3:* La lliçó simula N = 16 sense cache i amb cache, i desa els dos resultats.
 
-*Requadre 2/3:* N = 16: 0 fallades a la segona crida; 21,81 cicles per suma.
+*Requadre 2/3:* N = 16: 21,69 i 23,19 cicles per suma, amb 4 fallades: 1,5 més.
 
-*Requadre 3/3:* N = 32: 8 fallades a cada crida; 23,16 cicles per suma.
+*Requadre 3/3:* N = 32: 20,84 i 23,84, amb 16 fallades: 3 més.
 
 ---
 
@@ -1771,21 +1771,21 @@ my_sum es crida **dues vegades** (Rep = 2). Quin és el temps per suma, de mitja
 
 *id: `q-cache-simd` · question · numbers*
 
-SUM-simd amb N = 16: cada load vectorial (latència 6) llegeix 4 doubles, un bloc sencer. Quin és el temps per suma?
+SUM-simd amb N = 16: cada load vectorial llegeix 4 doubles, un bloc sencer. Quants cicles per suma afegeixen les fallades?
 
-**1. Temps per suma** — Resposta correcta: 8.28 cicles/suma (tolerància 0.05)
-- *Si encerta:* Correcte: (6 + 2) + (2 + 2) + 3 × 3 = 21 cicles, + 12 de la seva fallada = 33, per a 4 sumes: 8,25 (simulat, 8,31).
-- *Si falla:* Ara falla cada load. Una iteració fa 4 sumes.
+**1. Afegit per les fallades** — Resposta correcta: 3 cicles/suma (tolerància 0)
+- *Si encerta:* Correcte: falla cada load, 12 cicles per iteració de 4 sumes: 3, com a SUM-scalar.
+- *Si falla:* Ara falla cada load. Però quantes sumes fa una iteració?
 
-**Pista:** Una iteració: latència + 2 de cadascuna de les seves 5 instruccions, i 12 més per la seva fallada.
+**Pista:** Una fallada de 12 cicles per iteració; quantes sumes per iteració?
 
-**Mostra-m'ho:** Les latències de les 5 instruccions.
+**Mostra-m'ho:** El load vectorial i els seus 4 lanes: 4 sumes per iteració.
 
 **Després de respondre:**
 
-*Requadre 1/2:* La lliçó simula.
+*Requadre 1/2:* La lliçó simula sense cache i amb cache, i desa els dos resultats.
 
-*Requadre 2/2:* 8,31 cicles per suma.
+*Requadre 2/2:* 7,31 i 10,31 cicles per suma: les fallades afegeixen 3 una altra vegada.
 
 ---
 
@@ -1795,7 +1795,7 @@ SUM-simd amb N = 16: cada load vectorial (latència 6) llegeix 4 doubles, un blo
 
 > En ordre, cada fallada afegeix el seu temps: 12 cicles per bloc.
 
-Vectoritzar no canvia les fallades per suma, però fa més ràpid la resta: SUM-simd passa de 5,3 a 8,3 cicles per suma (+56 %), SUM-scalar de 20 a 23 (+15 %).
+Vectoritzar no canvia les fallades per suma, però fa més ràpid la resta: SUM-simd passa de 7,3 a 10,3 cicles per suma (+41 %), SUM-scalar de 20,5 a 23,5 (+15 %).
 
 ---
 
@@ -1846,11 +1846,11 @@ Els 1.000 loads van a 250 blocs: 250 fallades **primàries**. Quants loads són 
 
 **C15.1** (Requadre 1/2)
 
-Iteració 20: el seu load falla (`m`), i la seva dada arriba al cicle 53 (`W`).
+Iteració 20: el seu load falla (`m`), i la seva dada arriba al cicle 54 (`W`).
 
 **C15.2** (Requadre 2/2)
 
-La seva suma s'executa al cicle 58 (`E`).
+La seva suma s'executa al cicle 59 (`E`).
 
 Què limita el temps per suma de SUM-scalar?
 
@@ -1871,7 +1871,7 @@ Què limita el temps per suma de SUM-scalar?
 
 *id: `q-simd-predict` · question · single*
 
-SUM-simd: 0,51 cicles per suma sense fallades. Cadascun dels seus loads llegeix un bloc sencer, cada 2 cicles. Amb fallades?
+SUM-simd: 0,52 cicles per suma sense fallades. Cadascun dels seus loads llegeix un bloc sencer, cada 2 cicles. Amb fallades?
 
 - **Uns 0,5: fora d'ordre torna a amagar les fallades** — *❌ Incorrecta*
   - Una fallada triga 12 cicles i hi ha 2 fill buffers: poden portar un bloc cada 2 cicles?
@@ -1884,7 +1884,7 @@ SUM-simd: 0,51 cicles per suma sense fallades. Cadascun dels seus loads llegeix 
 
 *Requadre 1/2:* La lliçó simula.
 
-*Requadre 2/2:* 1,51 cicles per suma: el triple de 0,51.
+*Requadre 2/2:* 1,52 cicles per suma: el triple de 0,52.
 
 ---
 
@@ -1898,7 +1898,7 @@ Els loads de les iteracions 0 i 1 fallen: els seus dos blocs viatgen alhora, un 
 
 **C17.2** (Requadre 2/3)
 
-El load de la iteració 2 espera (`f`) un fill buffer lliure, fins al cicle 19.
+El load de la iteració 2 espera (`f`) un fill buffer lliure, fins al cicle 20.
 
 **C17.3** (Requadre 3/3)
 
@@ -1911,7 +1911,7 @@ A dalt, les files F0 i F1: cada fill buffer està ocupat 12 cicles amb cada bloc
 - *Si falla:* Quants blocs arriben cada 12 cicles?
 
 **2. Per suma** — Resposta correcta: 1.5 cicles/suma (tolerància 0.02)
-- *Si encerta:* Correcte: 6 / 4 = 1,5 (simulat, 1,51): el límit és l'arribada de les dades, no les sumes.
+- *Si encerta:* Correcte: 6 / 4 = 1,5 (simulat, 1,52): el límit és l'arribada de les dades, no les sumes.
 - *Si falla:* Cada iteració fa 4 sumes.
 
 ---
@@ -1932,9 +1932,9 @@ Amb **3 fill buffers**, quin temps per suma esperes?
 
 *Requadre 2/4:* I simula.
 
-*Requadre 3/4:* 1,02 cicles per suma.
+*Requadre 3/4:* 1,03 cicles per suma.
 
-*Requadre 4/4:* Amb 4 fill buffers: 0,83, no 12 / 4 / 4 = 0,75. **Què més limita?**
+*Requadre 4/4:* Amb 4 fill buffers: 0,84, no 12 / 4 / 4 = 0,75. **Què més limita?**
 
 ---
 
@@ -1950,7 +1950,7 @@ Amb **3 fill buffers**, quin temps per suma esperes?
 
 **C19.2** (Requadre 2/3)
 
-El load de la iteració 4 espera (`f`) fins al cicle 20, encara que un fill buffer queda lliure al cicle 19.
+El load de la iteració 4 espera (`f`) fins al cicle 21, encara que un fill buffer queda lliure al cicle 20.
 
 **C19.3** (Requadre 3/3)
 
@@ -1969,7 +1969,7 @@ Una fallada també necessita una **línia**, on s'escriu el seu bloc: la línia 
 - *Si falla:* Com amb els fill buffers: 4 blocs cada 13 cicles.
 
 **2. Per suma** — Resposta correcta: 0.82 cicles/suma (tolerància 0.02)
-- *Si encerta:* Correcte: 3,25 / 4 = 0,81 (simulat, 0,83): les línies limiten una mica més que els fill buffers.
+- *Si encerta:* Correcte: 3,25 / 4 = 0,81 (simulat, 0,84): les línies limiten una mica més que els fill buffers.
 - *Si falla:* Cada iteració fa 4 sumes.
 
 ---
@@ -1986,9 +1986,9 @@ Quantes línies (i tants fill buffers) calen perquè la cadena de sumes, 2 cicle
 
 **Després de respondre:**
 
-*Requadre 1/2:* Amb 6 línies i 6 fill buffers: 0,56, encara per sobre de 0,51.
+*Requadre 1/2:* Amb 6 línies i 6 fill buffers: 0,57, encara per sobre de 0,52.
 
-*Requadre 2/2:* Amb 7: 0,52, com sense fallades.
+*Requadre 2/2:* Amb 7: 0,53, com sense fallades.
 
 ---
 
@@ -2000,7 +2000,7 @@ Quantes línies (i tants fill buffers) calen perquè la cadena de sumes, 2 cicle
 
 SUM-scalar: els loads van per davant de la cadena de sumes; amb un ROB de 64, 2,02 cicles per suma.
 
-SUM-simd: un bloc cada 2 cicles. Limiten els fill buffers i les línies: 1,51 amb 2, 0,52 amb 7.
+SUM-simd: un bloc cada 2 cicles. Limiten els fill buffers i les línies: 1,52 amb 2, 0,53 amb 7.
 
 ---
 
@@ -2010,7 +2010,7 @@ SUM-simd: un bloc cada 2 cicles. Limiten els fill buffers i les línies: 1,51 am
 
 Un **prefetcher** veu que un load recorre un vector, i en demana els blocs següents abans que el load els necessiti. A RVCAT, quan un load accedeix al bloc B, demana també el bloc **B + D** (D: la **distància de prefetch**).
 
-Un prefetch fa servir un fill buffer i una línia, com una fallada; si no n'hi ha cap de lliure, es descarta.
+El bloc d'un prefetch va a una línia de la cache, com el bloc d'una fallada.
 
 **C23.1** (Requadre 1/3)
 
@@ -2099,7 +2099,7 @@ Amb D = 3, SUM-scalar torna a trigar 5,51 cicles per suma, com sense prefetching
 
 *id: `q-pf-simd` · question · single*
 
-SUM-simd, amb el ROB de 64 i 2 fill buffers, trigava 1,51 cicles per suma. Amb D = 2, ajuda el prefetching?
+SUM-simd, amb el ROB de 64 i 2 fill buffers, trigava 1,52 cicles per suma. Amb D = 2, ajuda el prefetching?
 
 - **Sí: els blocs arriben abans, i el temps per suma baixa** — *❌ Incorrecta*
   - Què limitava SUM-simd: la latència d'una fallada, o els blocs en camí?
@@ -2116,7 +2116,7 @@ SUM-simd, amb el ROB de 64 i 2 fill buffers, trigava 1,51 cicles per suma. Amb D
 
 *Requadre 1/2:* La lliçó simula.
 
-*Requadre 2/2:* Un altre cop 1,51, i gairebé tots els prefetches es descarten.
+*Requadre 2/2:* Un altre cop 1,52, i gairebé tots els prefetches es descarten.
 
 ---
 

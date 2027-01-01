@@ -10,18 +10,18 @@
     "es": "<p>Cuánto tiempo cuesta un fallo de la cache, en orden y fuera de orden; bloques en camino (fill buffers y líneas) y prefetching, con cuatro versiones de la suma de un vector.</p>",
     "ca": "<p>Quant de temps costa una fallada de la cache, en ordre i fora d'ordre; blocs en camí (fill buffers i línies) i prefetching, amb quatre versions de la suma d'un vector.</p>"
   },
-  "version": 29,
+  "version": 30,
   "programs": [
     {
       "name": "SUM-scalar",
       "description": "double my_sum ( double V[], int N ) {\n  double sum = 0;\n  for ( int i = 0; i < N; i++ )\n     sum = sum + V[i];\n  return sum;\n}",
       "sourceNote": {
-        "en": "scalar and not unrolled: 1 element per iteration, one accumulator (sum)",
-        "es": "escalar y sin desenrollar: 1 elemento por iteración y un solo acumulador (sum)",
-        "ca": "escalar i sense desenrotllar: 1 element per iteració i un sol acumulador (sum)"
+        "en": "executable: random values; scalar and not unrolled: 1 element per iteration, one accumulator (sum)",
+        "es": "ejecutable: valores aleatorios; escalar y sin desenrollar: 1 elemento por iteración y un solo acumulador (sum)",
+        "ca": "executable: valors aleatoris; escalar i sense desenrotllar: 1 element per iteració i un sol acumulador (sum)"
       },
       "compile": "gcc -Ofast -fno-tree-vectorize -fno-unroll-loops -march=native SUM.c -o SUM-scalar",
-      "N": 1000,
+      "N": 4096,
       "vlen": null,
       "rep": 1,
       "repIndependent": true,
@@ -65,9 +65,54 @@
           "size": "word"
         }
       ],
-      "data": null,
+      "data": {
+        "seed": 1,
+        "arrays": {
+          "V": {
+            "length": "N",
+            "init": {
+              "kind": "random",
+              "min": 0,
+              "max": 1
+            }
+          }
+        },
+        "registers": {},
+        "results": [
+          "sum"
+        ]
+      },
       "instruction_list": [
         {
+          "text": "sum = 0.0",
+          "type": "FLOAT",
+          "oper": "ADD",
+          "size": "double",
+          "destin": "sum",
+          "source1": "",
+          "source2": "",
+          "source3": "",
+          "constant": "0.0",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 2
+        },
+        {
+          "text": "i = 0",
+          "type": "INT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "i",
+          "source1": "",
+          "source2": "",
+          "source3": "",
+          "constant": "0",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 3
+        },
+        {
+          "label": "Loop",
           "text": "t0 = V[i]",
           "type": "MEM",
           "oper": "LOAD",
@@ -77,7 +122,7 @@
           "source2": "V",
           "source3": "",
           "constant": "",
-          "stride": 1,
+          "stride": 0,
           "lanes": 1,
           "cLine": 4
         },
@@ -91,6 +136,8 @@
           "source2": "t0",
           "source3": "",
           "constant": "",
+          "stride": 1,
+          "lanes": 1,
           "cLine": 4
         },
         {
@@ -103,6 +150,8 @@
           "source2": "",
           "source3": "",
           "constant": "1",
+          "stride": 1,
+          "lanes": 1,
           "cLine": 3
         },
         {
@@ -115,10 +164,12 @@
           "source2": "N",
           "source3": "",
           "constant": "",
+          "stride": 1,
+          "lanes": 1,
           "cLine": 3
         },
         {
-          "text": "if c go back",
+          "text": "if c go to Loop",
           "type": "BRANCH",
           "oper": "",
           "size": "",
@@ -128,6 +179,7 @@
           "source3": "",
           "constant": "",
           "stride": 1,
+          "lanes": 1,
           "cLine": 3
         }
       ],
@@ -137,12 +189,12 @@
       "name": "SUM-simd",
       "description": "double my_sum ( double V[], int N ) {\n  double sum = 0;\n  for ( int i = 0; i < N; i++ )\n     sum = sum + V[i];\n  return sum;\n}",
       "sourceNote": {
-        "en": "vectorized by gcc (AVX2: 4 doubles per 256-bit register): 4 elements per iteration",
-        "es": "vectorizado por gcc (AVX2: 4 doubles por registro de 256 bits): 4 elementos por iteración",
-        "ca": "vectoritzat per gcc (AVX2: 4 doubles per registre de 256 bits): 4 elements per iteració"
+        "en": "executable: random values; vectorized by gcc (AVX2: 4 doubles per 256-bit register): 4 elements per iteration; the 4 lanes are added after the loop",
+        "es": "ejecutable: valores aleatorios; vectorizado por gcc (AVX2: 4 doubles por registro de 256 bits): 4 elementos por iteración; los 4 lanes se suman tras el bucle",
+        "ca": "executable: valors aleatoris; vectoritzat per gcc (AVX2: 4 doubles per registre de 256 bits): 4 elements per iteració; els 4 lanes se sumen després del bucle"
       },
       "compile": "gcc -Ofast -march=native SUM.c -o SUM-simd",
-      "N": 1000,
+      "N": 4096,
       "vlen": 32,
       "rep": 1,
       "repIndependent": true,
@@ -150,7 +202,7 @@
       "mapWidth": {},
       "declarations": [
         {
-          "name": "sum",
+          "name": "vs",
           "role": "data",
           "type": "FLOAT",
           "size": "double",
@@ -162,6 +214,26 @@
           "type": "FLOAT",
           "size": "double",
           "lanes": 4
+        },
+        {
+          "name": "h",
+          "role": "data",
+          "type": "FLOAT",
+          "size": "double",
+          "lanes": 4
+        },
+        {
+          "name": "l",
+          "role": "data",
+          "type": "FLOAT",
+          "size": "double",
+          "lanes": 4
+        },
+        {
+          "name": "sum",
+          "role": "data",
+          "type": "FLOAT",
+          "size": "double"
         },
         {
           "name": "V",
@@ -188,9 +260,54 @@
           "size": "word"
         }
       ],
-      "data": null,
+      "data": {
+        "seed": 1,
+        "arrays": {
+          "V": {
+            "length": "N",
+            "init": {
+              "kind": "random",
+              "min": 0,
+              "max": 1
+            }
+          }
+        },
+        "registers": {},
+        "results": [
+          "sum"
+        ]
+      },
       "instruction_list": [
         {
+          "text": "vs[0:3] = 0.0",
+          "type": "VFLOAT",
+          "oper": "ADD",
+          "size": "double",
+          "destin": "vs",
+          "source1": "",
+          "source2": "",
+          "source3": "",
+          "constant": "0.0",
+          "stride": 1,
+          "lanes": 4,
+          "cLine": 2
+        },
+        {
+          "text": "i = 0",
+          "type": "INT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "i",
+          "source1": "",
+          "source2": "",
+          "source3": "",
+          "constant": "0",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 3
+        },
+        {
+          "label": "Loop",
           "text": "t0[0:3] = V[i:i+3]",
           "type": "VMEM",
           "oper": "LOAD",
@@ -200,20 +317,21 @@
           "source2": "V",
           "source3": "",
           "constant": "",
-          "stride": 1,
+          "stride": 0,
           "lanes": 4,
           "cLine": 4
         },
         {
-          "text": "sum[0:3] = sum[0:3] + t0[0:3]",
+          "text": "vs[0:3] = vs[0:3] + t0[0:3]",
           "type": "VFLOAT",
           "oper": "ADD",
           "size": "double",
-          "destin": "sum",
-          "source1": "sum",
+          "destin": "vs",
+          "source1": "vs",
           "source2": "t0",
           "source3": "",
           "constant": "",
+          "stride": 1,
           "lanes": 4,
           "cLine": 4
         },
@@ -227,6 +345,8 @@
           "source2": "",
           "source3": "",
           "constant": "4",
+          "stride": 1,
+          "lanes": 1,
           "cLine": 3
         },
         {
@@ -239,10 +359,12 @@
           "source2": "N",
           "source3": "",
           "constant": "",
+          "stride": 1,
+          "lanes": 1,
           "cLine": 3
         },
         {
-          "text": "if c go back",
+          "text": "if c go to Loop",
           "type": "BRANCH",
           "oper": "",
           "size": "",
@@ -252,7 +374,64 @@
           "source3": "",
           "constant": "",
           "stride": 4,
+          "lanes": 1,
           "cLine": 3
+        },
+        {
+          "text": "h[0:3] = permute(vs[0:3], [2, 3, 0, 1])",
+          "type": "VFLOAT",
+          "oper": "PERMUTE",
+          "size": "double",
+          "destin": "h",
+          "source1": "vs",
+          "source2": "",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 4,
+          "cLine": 4
+        },
+        {
+          "text": "l[0:3] = vs[0:3] + h[0:3]",
+          "type": "VFLOAT",
+          "oper": "ADD",
+          "size": "double",
+          "destin": "l",
+          "source1": "vs",
+          "source2": "h",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 4,
+          "cLine": 4
+        },
+        {
+          "text": "h[0:3] = shuffle(l[0:3], [1, 0, 3, 2])",
+          "type": "VFLOAT",
+          "oper": "SHUFFLE",
+          "size": "double",
+          "destin": "h",
+          "source1": "l",
+          "source2": "",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 4,
+          "cLine": 4
+        },
+        {
+          "text": "sum = l[0] + h[0]",
+          "type": "FLOAT",
+          "oper": "ADD",
+          "size": "double",
+          "destin": "sum",
+          "source1": "l",
+          "source2": "h",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 4
         }
       ],
       "epilogue": []
@@ -261,12 +440,12 @@
       "name": "SUM-scalar4",
       "description": "double my_sum ( double V[], int N ) {\n  double sum = 0;\n  for ( int i = 0; i < N; i++ )\n     sum = sum + V[i];\n  return sum;\n}",
       "sourceNote": {
-        "en": "scalar, unrolled 4 times with 4 accumulators (sum0 … sum3): 4 elements per iteration",
-        "es": "escalar, desenrollado 4 veces con 4 acumuladores (sum0 … sum3): 4 elementos por iteración",
-        "ca": "escalar, desenrotllat 4 vegades amb 4 acumuladors (sum0 … sum3): 4 elements per iteració"
+        "en": "executable: random values; scalar, unrolled 4 times with 4 accumulators (sum0 … sum3): 4 elements per iteration",
+        "es": "ejecutable: valores aleatorios; escalar, desenrollado 4 veces con 4 acumuladores (sum0 … sum3): 4 elementos por iteración",
+        "ca": "executable: valors aleatoris; escalar, desenrotllat 4 vegades amb 4 acumuladors (sum0 … sum3): 4 elements per iteració"
       },
       "compile": "gcc -Ofast -funroll-loops -fvariable-expansion-in-unroller --param max-variable-expansions-in-unroller=3 --param max-unroll-times=4 -fno-tree-vectorize -march=native SUM.c -o SUM-scalar4",
-      "N": 1000,
+      "N": 4096,
       "vlen": null,
       "rep": 1,
       "repIndependent": true,
@@ -322,6 +501,12 @@
           "size": "double"
         },
         {
+          "name": "sum",
+          "role": "data",
+          "type": "FLOAT",
+          "size": "double"
+        },
+        {
           "name": "V",
           "role": "array",
           "type": "FLOAT",
@@ -346,9 +531,96 @@
           "size": "word"
         }
       ],
-      "data": null,
+      "data": {
+        "seed": 1,
+        "arrays": {
+          "V": {
+            "length": "N",
+            "init": {
+              "kind": "random",
+              "min": 0,
+              "max": 1
+            }
+          }
+        },
+        "registers": {},
+        "results": [
+          "sum"
+        ]
+      },
       "instruction_list": [
         {
+          "text": "sum0 = 0.0",
+          "type": "FLOAT",
+          "oper": "ADD",
+          "size": "double",
+          "destin": "sum0",
+          "source1": "",
+          "source2": "",
+          "source3": "",
+          "constant": "0.0",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 2
+        },
+        {
+          "text": "sum1 = 0.0",
+          "type": "FLOAT",
+          "oper": "ADD",
+          "size": "double",
+          "destin": "sum1",
+          "source1": "",
+          "source2": "",
+          "source3": "",
+          "constant": "0.0",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 2
+        },
+        {
+          "text": "sum2 = 0.0",
+          "type": "FLOAT",
+          "oper": "ADD",
+          "size": "double",
+          "destin": "sum2",
+          "source1": "",
+          "source2": "",
+          "source3": "",
+          "constant": "0.0",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 2
+        },
+        {
+          "text": "sum3 = 0.0",
+          "type": "FLOAT",
+          "oper": "ADD",
+          "size": "double",
+          "destin": "sum3",
+          "source1": "",
+          "source2": "",
+          "source3": "",
+          "constant": "0.0",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 2
+        },
+        {
+          "text": "i = 0",
+          "type": "INT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "i",
+          "source1": "",
+          "source2": "",
+          "source3": "",
+          "constant": "0",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 3
+        },
+        {
+          "label": "Loop",
           "text": "t0 = V[i]",
           "type": "MEM",
           "oper": "LOAD",
@@ -358,7 +630,7 @@
           "source2": "V",
           "source3": "",
           "constant": "",
-          "stride": 4,
+          "stride": 0,
           "lanes": 1,
           "cLine": 4
         },
@@ -372,6 +644,8 @@
           "source2": "t0",
           "source3": "",
           "constant": "",
+          "stride": 1,
+          "lanes": 1,
           "cLine": 4
         },
         {
@@ -384,7 +658,7 @@
           "source2": "V",
           "source3": "",
           "constant": "1",
-          "stride": 4,
+          "stride": 0,
           "lanes": 1,
           "cLine": 4
         },
@@ -398,6 +672,8 @@
           "source2": "t1",
           "source3": "",
           "constant": "",
+          "stride": 1,
+          "lanes": 1,
           "cLine": 4
         },
         {
@@ -410,7 +686,7 @@
           "source2": "V",
           "source3": "",
           "constant": "2",
-          "stride": 4,
+          "stride": 0,
           "lanes": 1,
           "cLine": 4
         },
@@ -424,6 +700,8 @@
           "source2": "t2",
           "source3": "",
           "constant": "",
+          "stride": 1,
+          "lanes": 1,
           "cLine": 4
         },
         {
@@ -436,7 +714,7 @@
           "source2": "V",
           "source3": "",
           "constant": "3",
-          "stride": 4,
+          "stride": 0,
           "lanes": 1,
           "cLine": 4
         },
@@ -450,6 +728,8 @@
           "source2": "t3",
           "source3": "",
           "constant": "",
+          "stride": 1,
+          "lanes": 1,
           "cLine": 4
         },
         {
@@ -462,6 +742,8 @@
           "source2": "",
           "source3": "",
           "constant": "4",
+          "stride": 1,
+          "lanes": 1,
           "cLine": 3
         },
         {
@@ -474,10 +756,12 @@
           "source2": "N",
           "source3": "",
           "constant": "",
+          "stride": 1,
+          "lanes": 1,
           "cLine": 3
         },
         {
-          "text": "if c go back",
+          "text": "if c go to Loop",
           "type": "BRANCH",
           "oper": "",
           "size": "",
@@ -487,7 +771,50 @@
           "source3": "",
           "constant": "",
           "stride": 4,
+          "lanes": 1,
           "cLine": 3
+        },
+        {
+          "text": "sum0 = sum0 + sum1",
+          "type": "FLOAT",
+          "oper": "ADD",
+          "size": "double",
+          "destin": "sum0",
+          "source1": "sum0",
+          "source2": "sum1",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 4
+        },
+        {
+          "text": "sum2 = sum2 + sum3",
+          "type": "FLOAT",
+          "oper": "ADD",
+          "size": "double",
+          "destin": "sum2",
+          "source1": "sum2",
+          "source2": "sum3",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 4
+        },
+        {
+          "text": "sum = sum0 + sum2",
+          "type": "FLOAT",
+          "oper": "ADD",
+          "size": "double",
+          "destin": "sum",
+          "source1": "sum0",
+          "source2": "sum2",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 4
         }
       ],
       "epilogue": []
@@ -496,12 +823,12 @@
       "name": "SUM-simd4",
       "description": "double my_sum ( double V[], int N ) {\n  double sum = 0;\n  for ( int i = 0; i < N; i++ )\n     sum = sum + V[i];\n  return sum;\n}",
       "sourceNote": {
-        "en": "vectorized (4 doubles) and unrolled 4 times with 4 vector accumulators: 16 elements per iteration",
-        "es": "vectorizado (4 doubles) y desenrollado 4 veces con 4 acumuladores vectoriales: 16 elementos por iteración",
-        "ca": "vectoritzat (4 doubles) i desenrotllat 4 vegades amb 4 acumuladors vectorials: 16 elements per iteració"
+        "en": "executable: random values; vectorized (4 doubles) and unrolled 4 times with 4 vector accumulators: 16 elements per iteration; the 4 lanes are added after the loop",
+        "es": "ejecutable: valores aleatorios; vectorizado (4 doubles) y desenrollado 4 veces con 4 acumuladores vectoriales: 16 elementos por iteración; los 4 lanes se suman tras el bucle",
+        "ca": "executable: valors aleatoris; vectoritzat (4 doubles) i desenrotllat 4 vegades amb 4 acumuladors vectorials: 16 elements per iteració; els 4 lanes se sumen després del bucle"
       },
       "compile": "gcc -Ofast -funroll-loops -fvariable-expansion-in-unroller --param max-variable-expansions-in-unroller=3 --param max-unroll-times=4 -march=native SUM.c -o SUM-simd4",
-      "N": 1000,
+      "N": 4096,
       "vlen": 32,
       "rep": 1,
       "repIndependent": true,
@@ -509,28 +836,28 @@
       "mapWidth": {},
       "declarations": [
         {
-          "name": "sum0",
+          "name": "vs0",
           "role": "data",
           "type": "FLOAT",
           "size": "double",
           "lanes": 4
         },
         {
-          "name": "sum1",
+          "name": "vs1",
           "role": "data",
           "type": "FLOAT",
           "size": "double",
           "lanes": 4
         },
         {
-          "name": "sum2",
+          "name": "vs2",
           "role": "data",
           "type": "FLOAT",
           "size": "double",
           "lanes": 4
         },
         {
-          "name": "sum3",
+          "name": "vs3",
           "role": "data",
           "type": "FLOAT",
           "size": "double",
@@ -565,6 +892,33 @@
           "lanes": 4
         },
         {
+          "name": "vs",
+          "role": "data",
+          "type": "FLOAT",
+          "size": "double",
+          "lanes": 4
+        },
+        {
+          "name": "h",
+          "role": "data",
+          "type": "FLOAT",
+          "size": "double",
+          "lanes": 4
+        },
+        {
+          "name": "l",
+          "role": "data",
+          "type": "FLOAT",
+          "size": "double",
+          "lanes": 4
+        },
+        {
+          "name": "sum",
+          "role": "data",
+          "type": "FLOAT",
+          "size": "double"
+        },
+        {
           "name": "V",
           "role": "array",
           "type": "FLOAT",
@@ -589,9 +943,96 @@
           "size": "word"
         }
       ],
-      "data": null,
+      "data": {
+        "seed": 1,
+        "arrays": {
+          "V": {
+            "length": "N",
+            "init": {
+              "kind": "random",
+              "min": 0,
+              "max": 1
+            }
+          }
+        },
+        "registers": {},
+        "results": [
+          "sum"
+        ]
+      },
       "instruction_list": [
         {
+          "text": "vs0[0:3] = 0.0",
+          "type": "VFLOAT",
+          "oper": "ADD",
+          "size": "double",
+          "destin": "vs0",
+          "source1": "",
+          "source2": "",
+          "source3": "",
+          "constant": "0.0",
+          "stride": 1,
+          "lanes": 4,
+          "cLine": 2
+        },
+        {
+          "text": "vs1[0:3] = 0.0",
+          "type": "VFLOAT",
+          "oper": "ADD",
+          "size": "double",
+          "destin": "vs1",
+          "source1": "",
+          "source2": "",
+          "source3": "",
+          "constant": "0.0",
+          "stride": 1,
+          "lanes": 4,
+          "cLine": 2
+        },
+        {
+          "text": "vs2[0:3] = 0.0",
+          "type": "VFLOAT",
+          "oper": "ADD",
+          "size": "double",
+          "destin": "vs2",
+          "source1": "",
+          "source2": "",
+          "source3": "",
+          "constant": "0.0",
+          "stride": 1,
+          "lanes": 4,
+          "cLine": 2
+        },
+        {
+          "text": "vs3[0:3] = 0.0",
+          "type": "VFLOAT",
+          "oper": "ADD",
+          "size": "double",
+          "destin": "vs3",
+          "source1": "",
+          "source2": "",
+          "source3": "",
+          "constant": "0.0",
+          "stride": 1,
+          "lanes": 4,
+          "cLine": 2
+        },
+        {
+          "text": "i = 0",
+          "type": "INT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "i",
+          "source1": "",
+          "source2": "",
+          "source3": "",
+          "constant": "0",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 3
+        },
+        {
+          "label": "Loop",
           "text": "t0[0:3] = V[i:i+3]",
           "type": "VMEM",
           "oper": "LOAD",
@@ -601,20 +1042,21 @@
           "source2": "V",
           "source3": "",
           "constant": "",
-          "stride": 4,
+          "stride": 0,
           "lanes": 4,
           "cLine": 4
         },
         {
-          "text": "sum0[0:3] = sum0[0:3] + t0[0:3]",
+          "text": "vs0[0:3] = vs0[0:3] + t0[0:3]",
           "type": "VFLOAT",
           "oper": "ADD",
           "size": "double",
-          "destin": "sum0",
-          "source1": "sum0",
+          "destin": "vs0",
+          "source1": "vs0",
           "source2": "t0",
           "source3": "",
           "constant": "",
+          "stride": 1,
           "lanes": 4,
           "cLine": 4
         },
@@ -628,20 +1070,21 @@
           "source2": "V",
           "source3": "",
           "constant": "4",
-          "stride": 4,
+          "stride": 0,
           "lanes": 4,
           "cLine": 4
         },
         {
-          "text": "sum1[0:3] = sum1[0:3] + t1[0:3]",
+          "text": "vs1[0:3] = vs1[0:3] + t1[0:3]",
           "type": "VFLOAT",
           "oper": "ADD",
           "size": "double",
-          "destin": "sum1",
-          "source1": "sum1",
+          "destin": "vs1",
+          "source1": "vs1",
           "source2": "t1",
           "source3": "",
           "constant": "",
+          "stride": 1,
           "lanes": 4,
           "cLine": 4
         },
@@ -655,20 +1098,21 @@
           "source2": "V",
           "source3": "",
           "constant": "8",
-          "stride": 4,
+          "stride": 0,
           "lanes": 4,
           "cLine": 4
         },
         {
-          "text": "sum2[0:3] = sum2[0:3] + t2[0:3]",
+          "text": "vs2[0:3] = vs2[0:3] + t2[0:3]",
           "type": "VFLOAT",
           "oper": "ADD",
           "size": "double",
-          "destin": "sum2",
-          "source1": "sum2",
+          "destin": "vs2",
+          "source1": "vs2",
           "source2": "t2",
           "source3": "",
           "constant": "",
+          "stride": 1,
           "lanes": 4,
           "cLine": 4
         },
@@ -682,20 +1126,21 @@
           "source2": "V",
           "source3": "",
           "constant": "12",
-          "stride": 4,
+          "stride": 0,
           "lanes": 4,
           "cLine": 4
         },
         {
-          "text": "sum3[0:3] = sum3[0:3] + t3[0:3]",
+          "text": "vs3[0:3] = vs3[0:3] + t3[0:3]",
           "type": "VFLOAT",
           "oper": "ADD",
           "size": "double",
-          "destin": "sum3",
-          "source1": "sum3",
+          "destin": "vs3",
+          "source1": "vs3",
           "source2": "t3",
           "source3": "",
           "constant": "",
+          "stride": 1,
           "lanes": 4,
           "cLine": 4
         },
@@ -709,6 +1154,8 @@
           "source2": "",
           "source3": "",
           "constant": "16",
+          "stride": 1,
+          "lanes": 1,
           "cLine": 3
         },
         {
@@ -721,10 +1168,12 @@
           "source2": "N",
           "source3": "",
           "constant": "",
+          "stride": 1,
+          "lanes": 1,
           "cLine": 3
         },
         {
-          "text": "if c go back",
+          "text": "if c go to Loop",
           "type": "BRANCH",
           "oper": "",
           "size": "",
@@ -734,6 +1183,341 @@
           "source3": "",
           "constant": "",
           "stride": 16,
+          "lanes": 1,
+          "cLine": 3
+        },
+        {
+          "text": "vs0[0:3] = vs0[0:3] + vs1[0:3]",
+          "type": "VFLOAT",
+          "oper": "ADD",
+          "size": "double",
+          "destin": "vs0",
+          "source1": "vs0",
+          "source2": "vs1",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 4,
+          "cLine": 4
+        },
+        {
+          "text": "vs2[0:3] = vs2[0:3] + vs3[0:3]",
+          "type": "VFLOAT",
+          "oper": "ADD",
+          "size": "double",
+          "destin": "vs2",
+          "source1": "vs2",
+          "source2": "vs3",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 4,
+          "cLine": 4
+        },
+        {
+          "text": "vs[0:3] = vs0[0:3] + vs2[0:3]",
+          "type": "VFLOAT",
+          "oper": "ADD",
+          "size": "double",
+          "destin": "vs",
+          "source1": "vs0",
+          "source2": "vs2",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 4,
+          "cLine": 4
+        },
+        {
+          "text": "h[0:3] = permute(vs[0:3], [2, 3, 0, 1])",
+          "type": "VFLOAT",
+          "oper": "PERMUTE",
+          "size": "double",
+          "destin": "h",
+          "source1": "vs",
+          "source2": "",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 4,
+          "cLine": 4
+        },
+        {
+          "text": "l[0:3] = vs[0:3] + h[0:3]",
+          "type": "VFLOAT",
+          "oper": "ADD",
+          "size": "double",
+          "destin": "l",
+          "source1": "vs",
+          "source2": "h",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 4,
+          "cLine": 4
+        },
+        {
+          "text": "h[0:3] = shuffle(l[0:3], [1, 0, 3, 2])",
+          "type": "VFLOAT",
+          "oper": "SHUFFLE",
+          "size": "double",
+          "destin": "h",
+          "source1": "l",
+          "source2": "",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 4,
+          "cLine": 4
+        },
+        {
+          "text": "sum = l[0] + h[0]",
+          "type": "FLOAT",
+          "oper": "ADD",
+          "size": "double",
+          "destin": "sum",
+          "source1": "l",
+          "source2": "h",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 4
+        }
+      ],
+      "epilogue": []
+    },
+    {
+      "name": "SUM-twice",
+      "description": "double sum_twice ( double V[], int N ) {\n  double sum;\n  for ( int r = 0; r < 2; r++ ) {  // my_sum, twice\n    sum = 0;\n    for ( int i = 0; i < N; i++ )\n       sum = sum + V[i];\n  }\n  return sum;\n}",
+      "sourceNote": {
+        "en": "SUM-scalar run twice on the same vector, as two calls of my_sum: an outer loop of 2 iterations",
+        "es": "SUM-scalar ejecutado dos veces sobre el mismo vector, como dos llamadas de my_sum: un bucle externo de 2 iteraciones",
+        "ca": "SUM-scalar executat dues vegades sobre el mateix vector, com dues crides de my_sum: un bucle extern de 2 iteracions"
+      },
+      "compile": "gcc -Ofast -fno-tree-vectorize -fno-unroll-loops -march=native SUM_twice.c -o SUM-twice",
+      "N": 1000,
+      "vlen": null,
+      "rep": 1,
+      "repIndependent": true,
+      "repStrides": {},
+      "mapWidth": {},
+      "declarations": [
+        {
+          "name": "r",
+          "role": "index",
+          "type": "INT",
+          "size": "word"
+        },
+        {
+          "name": "sum",
+          "role": "data",
+          "type": "FLOAT",
+          "size": "double"
+        },
+        {
+          "name": "t0",
+          "role": "data",
+          "type": "FLOAT",
+          "size": "double"
+        },
+        {
+          "name": "V",
+          "role": "array",
+          "type": "FLOAT",
+          "size": "double"
+        },
+        {
+          "name": "i",
+          "role": "index",
+          "type": "INT",
+          "size": "word"
+        },
+        {
+          "name": "c",
+          "role": "condition",
+          "type": "INT",
+          "size": "word"
+        },
+        {
+          "name": "N",
+          "role": "read-only",
+          "type": "INT",
+          "size": "word"
+        }
+      ],
+      "data": {
+        "seed": 1,
+        "arrays": {
+          "V": {
+            "length": "N",
+            "init": {
+              "kind": "random",
+              "min": 0,
+              "max": 1
+            }
+          }
+        },
+        "registers": {},
+        "results": [
+          "sum"
+        ]
+      },
+      "instruction_list": [
+        {
+          "text": "r = 0",
+          "type": "INT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "r",
+          "source1": "",
+          "source2": "",
+          "source3": "",
+          "constant": "0",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 3
+        },
+        {
+          "label": "Outer",
+          "text": "sum = 0.0",
+          "type": "FLOAT",
+          "oper": "ADD",
+          "size": "double",
+          "destin": "sum",
+          "source1": "",
+          "source2": "",
+          "source3": "",
+          "constant": "0.0",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 4
+        },
+        {
+          "text": "i = 0",
+          "type": "INT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "i",
+          "source1": "",
+          "source2": "",
+          "source3": "",
+          "constant": "0",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 5
+        },
+        {
+          "label": "Loop",
+          "text": "t0 = V[i]",
+          "type": "MEM",
+          "oper": "LOAD",
+          "size": "long",
+          "destin": "t0",
+          "source1": "i",
+          "source2": "V",
+          "source3": "",
+          "constant": "",
+          "stride": 0,
+          "lanes": 1,
+          "cLine": 6
+        },
+        {
+          "text": "sum = sum + t0",
+          "type": "FLOAT",
+          "oper": "ADD",
+          "size": "double",
+          "destin": "sum",
+          "source1": "sum",
+          "source2": "t0",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 6
+        },
+        {
+          "text": "i = i + 1",
+          "type": "INT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "i",
+          "source1": "i",
+          "source2": "",
+          "source3": "",
+          "constant": "1",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 5
+        },
+        {
+          "text": "c = i != N",
+          "type": "INT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "c",
+          "source1": "i",
+          "source2": "N",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 5
+        },
+        {
+          "text": "if c go to Loop",
+          "type": "BRANCH",
+          "oper": "",
+          "size": "",
+          "destin": "",
+          "source1": "c",
+          "source2": "",
+          "source3": "",
+          "constant": "",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 5
+        },
+        {
+          "text": "r = r + 1",
+          "type": "INT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "r",
+          "source1": "r",
+          "source2": "",
+          "source3": "",
+          "constant": "1",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 3
+        },
+        {
+          "text": "c = r != 2",
+          "type": "INT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "c",
+          "source1": "r",
+          "source2": "",
+          "source3": "",
+          "constant": "2",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 3
+        },
+        {
+          "text": "if c go to Outer",
+          "type": "BRANCH",
+          "oper": "",
+          "size": "",
+          "destin": "",
+          "source1": "c",
+          "source2": "",
+          "source3": "",
+          "constant": "",
+          "stride": 0,
+          "lanes": 1,
           "cLine": 3
         }
       ],
@@ -871,7 +1655,7 @@
   "start": {
     "program": "SUM-scalar",
     "processor": "GC-base",
-    "N": 1000
+    "N": 4096
   },
   "hidden": [
     "processor",
@@ -879,7 +1663,9 @@
     "simulationPanel",
     "analysis",
     "timeline",
-    "processorRevert"
+    "processorRevert",
+    "execution",
+    "programRep"
   ],
   "locks": {
     "programEditor": true,
@@ -930,7 +1716,7 @@
         "actions": [
           "revertProcessor",
           "selectProgram:SUM-scalar",
-          "setN:1000",
+          "setN:4096",
           "setRep:1",
           "clearStoredResults",
           "sidePanel:show",
@@ -1014,7 +1800,7 @@
         },
         "actions": [
           "selectProgram:SUM-scalar",
-          "setN:1000",
+          "setN:4096",
           "setRep:1",
           "sidePanel:show",
           "switchTo:simulationComponent",
@@ -1061,9 +1847,9 @@
               ],
               "wide": true,
               "text": {
-                "en": "<pre>110: vaddpd (%rax),%ymm0,%ymm0       # sum[0:3] = sum[0:3] + V[i:i+3]\n     add    $0x20,%rax               # i = i + 4\n     cmp    %rax,%rdx                # c = i != N\n     jne    110                      # if c go back</pre><p><span class=\"prog\">SUM-simd</span>: <i>vaddpd</i> on a register of 256 bits adds 4 doubles: 4 partial sums, added after the loop.</p>",
-                "es": "<pre>110: vaddpd (%rax),%ymm0,%ymm0       # sum[0:3] = sum[0:3] + V[i:i+3]\n     add    $0x20,%rax               # i = i + 4\n     cmp    %rax,%rdx                # c = i != N\n     jne    110                      # if c go back</pre><p><span class=\"prog\">SUM-simd</span>: <i>vaddpd</i> sobre un registro de 256 bits suma 4 doubles: 4 sumas parciales, que se suman después del bucle.</p>",
-                "ca": "<pre>110: vaddpd (%rax),%ymm0,%ymm0       # sum[0:3] = sum[0:3] + V[i:i+3]\n     add    $0x20,%rax               # i = i + 4\n     cmp    %rax,%rdx                # c = i != N\n     jne    110                      # if c go back</pre><p><span class=\"prog\">SUM-simd</span>: <i>vaddpd</i> sobre un registre de 256 bits suma 4 doubles: 4 sumes parcials, que se sumen després del bucle.</p>"
+                "en": "<pre>110: vaddpd (%rax),%ymm0,%ymm0       # vs[0:3] = vs[0:3] + V[i:i+3]\n     add    $0x20,%rax               # i = i + 4\n     cmp    %rax,%rdx                # c = i != N\n     jne    110                      # if c go back</pre><p><span class=\"prog\">SUM-simd</span>: <i>vaddpd</i> on a register of 256 bits adds 4 doubles: 4 partial sums, added after the loop.</p>",
+                "es": "<pre>110: vaddpd (%rax),%ymm0,%ymm0       # vs[0:3] = vs[0:3] + V[i:i+3]\n     add    $0x20,%rax               # i = i + 4\n     cmp    %rax,%rdx                # c = i != N\n     jne    110                      # if c go back</pre><p><span class=\"prog\">SUM-simd</span>: <i>vaddpd</i> sobre un registro de 256 bits suma 4 doubles: 4 sumas parciales, que se suman después del bucle.</p>",
+                "ca": "<pre>110: vaddpd (%rax),%ymm0,%ymm0       # vs[0:3] = vs[0:3] + V[i:i+3]\n     add    $0x20,%rax               # i = i + 4\n     cmp    %rax,%rdx                # c = i != N\n     jne    110                      # if c go back</pre><p><span class=\"prog\">SUM-simd</span>: <i>vaddpd</i> sobre un registre de 256 bits suma 4 doubles: 4 sumes parcials, que se sumen després del bucle.</p>"
               }
             },
             {
@@ -1089,9 +1875,9 @@
               ],
               "wide": true,
               "text": {
-                "en": "<pre>1ec: vaddpd (%r11),%ymm1,%ymm1           # sum0[0:3] += V[i:i+3]\n     vaddpd 0x20(%r11),%ymm4,%ymm4       # sum1[0:3] += V[i+4:i+7]\n     sub    $0xffffffffffffff80,%r11     # i = i + 16\n     vaddpd -0x40(%r11),%ymm2,%ymm2      # sum2[0:3] += V[i+8:i+11]\n     vaddpd -0x20(%r11),%ymm3,%ymm3      # sum3[0:3] += V[i+12:i+15]\n     cmp    %r11,%rsi                    # c = i != N\n     jne    1ec                          # if c go back</pre><p><span class=\"prog\">SUM-simd4</span>: both: 4 vector accumulators, 16 sums per iteration.</p>",
-                "es": "<pre>1ec: vaddpd (%r11),%ymm1,%ymm1           # sum0[0:3] += V[i:i+3]\n     vaddpd 0x20(%r11),%ymm4,%ymm4       # sum1[0:3] += V[i+4:i+7]\n     sub    $0xffffffffffffff80,%r11     # i = i + 16\n     vaddpd -0x40(%r11),%ymm2,%ymm2      # sum2[0:3] += V[i+8:i+11]\n     vaddpd -0x20(%r11),%ymm3,%ymm3      # sum3[0:3] += V[i+12:i+15]\n     cmp    %r11,%rsi                    # c = i != N\n     jne    1ec                          # if c go back</pre><p><span class=\"prog\">SUM-simd4</span>: las dos cosas: 4 acumuladores vectoriales, 16 sumas por iteración.</p>",
-                "ca": "<pre>1ec: vaddpd (%r11),%ymm1,%ymm1           # sum0[0:3] += V[i:i+3]\n     vaddpd 0x20(%r11),%ymm4,%ymm4       # sum1[0:3] += V[i+4:i+7]\n     sub    $0xffffffffffffff80,%r11     # i = i + 16\n     vaddpd -0x40(%r11),%ymm2,%ymm2      # sum2[0:3] += V[i+8:i+11]\n     vaddpd -0x20(%r11),%ymm3,%ymm3      # sum3[0:3] += V[i+12:i+15]\n     cmp    %r11,%rsi                    # c = i != N\n     jne    1ec                          # if c go back</pre><p><span class=\"prog\">SUM-simd4</span>: les dues coses: 4 acumuladors vectorials, 16 sumes per iteració.</p>"
+                "en": "<pre>1ec: vaddpd (%r11),%ymm1,%ymm1           # vs0[0:3] += V[i:i+3]\n     vaddpd 0x20(%r11),%ymm4,%ymm4       # vs1[0:3] += V[i+4:i+7]\n     sub    $0xffffffffffffff80,%r11     # i = i + 16\n     vaddpd -0x40(%r11),%ymm2,%ymm2      # vs2[0:3] += V[i+8:i+11]\n     vaddpd -0x20(%r11),%ymm3,%ymm3      # vs3[0:3] += V[i+12:i+15]\n     cmp    %r11,%rsi                    # c = i != N\n     jne    1ec                          # if c go back</pre><p><span class=\"prog\">SUM-simd4</span>: both: 4 vector accumulators, 16 sums per iteration.</p>",
+                "es": "<pre>1ec: vaddpd (%r11),%ymm1,%ymm1           # vs0[0:3] += V[i:i+3]\n     vaddpd 0x20(%r11),%ymm4,%ymm4       # vs1[0:3] += V[i+4:i+7]\n     sub    $0xffffffffffffff80,%r11     # i = i + 16\n     vaddpd -0x40(%r11),%ymm2,%ymm2      # vs2[0:3] += V[i+8:i+11]\n     vaddpd -0x20(%r11),%ymm3,%ymm3      # vs3[0:3] += V[i+12:i+15]\n     cmp    %r11,%rsi                    # c = i != N\n     jne    1ec                          # if c go back</pre><p><span class=\"prog\">SUM-simd4</span>: las dos cosas: 4 acumuladores vectoriales, 16 sumas por iteración.</p>",
+                "ca": "<pre>1ec: vaddpd (%r11),%ymm1,%ymm1           # vs0[0:3] += V[i:i+3]\n     vaddpd 0x20(%r11),%ymm4,%ymm4       # vs1[0:3] += V[i+4:i+7]\n     sub    $0xffffffffffffff80,%r11     # i = i + 16\n     vaddpd -0x40(%r11),%ymm2,%ymm2      # vs2[0:3] += V[i+8:i+11]\n     vaddpd -0x20(%r11),%ymm3,%ymm3      # vs3[0:3] += V[i+12:i+15]\n     cmp    %r11,%rsi                    # c = i != N\n     jne    1ec                          # if c go back</pre><p><span class=\"prog\">SUM-simd4</span>: les dues coses: 4 acumuladors vectorials, 16 sumes per iteració.</p>"
               }
             }
           ],
@@ -1208,7 +1994,7 @@
         ],
         "actions": [
           "selectProgram:SUM-scalar",
-          "setN:1000",
+          "setN:4096",
           "setRep:1",
           "sidePanel:show",
           "switchTo:simulationComponent",
@@ -1365,9 +2151,9 @@
                 "click:#store-results-button"
               ],
               "text": {
-                "en": "<p>The lesson simulates <span class=\"prog\">SUM-scalar</span> (N = 1,000) and saves its result.</p>",
-                "es": "<p>La lección simula <span class=\"prog\">SUM-scalar</span> (N = 1.000) y guarda su resultado.</p>",
-                "ca": "<p>La lliçó simula <span class=\"prog\">SUM-scalar</span> (N = 1.000) i desa el seu resultat.</p>"
+                "en": "<p>The lesson simulates <span class=\"prog\">SUM-scalar</span> (N = 4,096) and saves its result.</p>",
+                "es": "<p>La lección simula <span class=\"prog\">SUM-scalar</span> (N = 4.096) y guarda su resultado.</p>",
+                "ca": "<p>La lliçó simula <span class=\"prog\">SUM-scalar</span> (N = 4.096) i desa el seu resultat.</p>"
               }
             },
             {
@@ -1399,9 +2185,9 @@
                 "click:.speedup-cell .ref-button"
               ],
               "text": {
-                "en": "<p>☆ in the row of <span class=\"prog\">SUM-scalar</span>: the column Speedup compares with it. <span class=\"prog\">SUM-simd4</span>: 14.87, almost 16.</p>",
-                "es": "<p>☆ en la fila de <span class=\"prog\">SUM-scalar</span>: la columna Speedup compara con él. <span class=\"prog\">SUM-simd4</span>: 14,87, casi 16.</p>",
-                "ca": "<p>☆ a la fila de <span class=\"prog\">SUM-scalar</span>: la columna Speedup compara amb ell. <span class=\"prog\">SUM-simd4</span>: 14,87, gairebé 16.</p>"
+                "en": "<p>☆ in the row of <span class=\"prog\">SUM-scalar</span>: the column Speedup compares with it. <span class=\"prog\">SUM-simd4</span>: 15.2, almost 16.</p>",
+                "es": "<p>☆ en la fila de <span class=\"prog\">SUM-scalar</span>: la columna Speedup compara con él. <span class=\"prog\">SUM-simd4</span>: 15,2, casi 16.</p>",
+                "ca": "<p>☆ a la fila de <span class=\"prog\">SUM-scalar</span>: la columna Speedup compara amb ell. <span class=\"prog\">SUM-simd4</span>: 15,2, gairebé 16.</p>"
               }
             }
           ],
@@ -1484,15 +2270,15 @@
           "ca": "En profunditat: el temps d'un nucli real"
         },
         "description": {
-          "en": "<p><span class=\"prog\">SUM-scalar</span> on an <b>Intel Core i5-12400</b> (a Golden Cove core), N = 1,000, calling my_sum <b>Rep = 10<sup>8</sup> times</b>:</p><pre>$ perf stat <span class=\"prog\">SUM-scalar</span> 1000 100000000\n  186,075,852,286   cycles\n  401,900,326,492   instructions\n  100,200,102,304   branches\n      100,031,691   branch-misses</pre><p>Per sum: <b>1.86 cycles</b>, below the latency bound of 2. <b class=\"card-ask\">How can it be?</b></p><p>The next card simulates two calls (N = 20, Rep = 2).</p>",
-          "es": "<p><span class=\"prog\">SUM-scalar</span> en un <b>Intel Core i5-12400</b> (un núcleo Golden Cove), N = 1.000, llamando a my_sum <b>Rep = 10<sup>8</sup> veces</b>:</p><pre>$ perf stat <span class=\"prog\">SUM-scalar</span> 1000 100000000\n  186,075,852,286   cycles\n  401,900,326,492   instructions\n  100,200,102,304   branches\n      100,031,691   branch-misses</pre><p>Por suma: <b>1,86 ciclos</b>, por debajo de la cota de latencia de 2. <b class=\"card-ask\">¿Cómo puede ser?</b></p><p>La tarjeta siguiente simula dos llamadas (N = 20, Rep = 2).</p>",
-          "ca": "<p><span class=\"prog\">SUM-scalar</span> en un <b>Intel Core i5-12400</b> (un nucli Golden Cove), N = 1.000, cridant my_sum <b>Rep = 10<sup>8</sup> vegades</b>:</p><pre>$ perf stat <span class=\"prog\">SUM-scalar</span> 1000 100000000\n  186,075,852,286   cycles\n  401,900,326,492   instructions\n  100,200,102,304   branches\n      100,031,691   branch-misses</pre><p>Per suma: <b>1,86 cicles</b>, per sota de la cota de latència de 2. <b class=\"card-ask\">Com pot ser?</b></p><p>La targeta següent simula dues crides (N = 20, Rep = 2).</p>"
+          "en": "<p><span class=\"prog\">SUM-scalar</span> on an <b>Intel Core i5-12400</b> (a Golden Cove core), N = 1,000, calling my_sum <b>10<sup>8</sup> times</b>:</p><pre>$ perf stat <span class=\"prog\">SUM-scalar</span> 1000 100000000\n  186,075,852,286   cycles\n  401,900,326,492   instructions\n  100,200,102,304   branches\n      100,031,691   branch-misses</pre><p>Per sum: <b>1.86 cycles</b>, below the latency bound of 2. <b class=\"card-ask\">How can it be?</b></p><p>The next card simulates two calls with <span class=\"prog\">SUM-twice</span> (N = 20).</p>",
+          "es": "<p><span class=\"prog\">SUM-scalar</span> en un <b>Intel Core i5-12400</b> (un núcleo Golden Cove), N = 1.000, llamando a my_sum <b>10<sup>8</sup> veces</b>:</p><pre>$ perf stat <span class=\"prog\">SUM-scalar</span> 1000 100000000\n  186,075,852,286   cycles\n  401,900,326,492   instructions\n  100,200,102,304   branches\n      100,031,691   branch-misses</pre><p>Por suma: <b>1,86 ciclos</b>, por debajo de la cota de latencia de 2. <b class=\"card-ask\">¿Cómo puede ser?</b></p><p>La tarjeta siguiente simula dos llamadas con <span class=\"prog\">SUM-twice</span> (N = 20).</p>",
+          "ca": "<p><span class=\"prog\">SUM-scalar</span> en un <b>Intel Core i5-12400</b> (un nucli Golden Cove), N = 1.000, cridant my_sum <b>10<sup>8</sup> vegades</b>:</p><pre>$ perf stat <span class=\"prog\">SUM-scalar</span> 1000 100000000\n  186,075,852,286   cycles\n  401,900,326,492   instructions\n  100,200,102,304   branches\n      100,031,691   branch-misses</pre><p>Per suma: <b>1,86 cicles</b>, per sota de la cota de latència de 2. <b class=\"card-ask\">Com pot ser?</b></p><p>La targeta següent simula dues crides amb <span class=\"prog\">SUM-twice</span> (N = 20).</p>"
         },
         "actions": [
           "revertProcessor",
           "selectProgram:SUM-scalar",
           "setN:20",
-          "setRep:2",
+          "setRep:1",
           "reveal:processor,simulation,simulationPanel",
           "sidePanel:show",
           "switchTo:simulationComponent"
@@ -1517,22 +2303,22 @@
           "ca": "Dues crides al timeline"
         },
         "description": {
-          "en": "<p>Two calls of N = 20: <b>83 cycles</b> with the branch penalty of 10 cycles, <b>73</b> without it. The second call starts before the chain of the first one ends.</p>",
-          "es": "<p>Dos llamadas de N = 20: <b>83 ciclos</b> con la penalización del salto de 10 ciclos, <b>73</b> sin ella. La segunda llamada empieza antes de que acabe la cadena de la primera.</p>",
-          "ca": "<p>Dues crides de N = 20: <b>83 cicles</b> amb la penalització del salt de 10 cicles, <b>73</b> sense. La segona crida comença abans que acabi la cadena de la primera.</p>"
+          "en": "<p><span class=\"prog\">SUM-twice</span> runs the loop of my_sum twice, as two calls, with N = 20: <b>86 cycles</b> with the branch penalty of 10 cycles, <b>76</b> without it. The second call starts before the chain of the first one ends.</p>",
+          "es": "<p><span class=\"prog\">SUM-twice</span> ejecuta dos veces el bucle de my_sum, como dos llamadas, con N = 20: <b>86 ciclos</b> con la penalización de salto de 10 ciclos, <b>76</b> sin ella. La segunda llamada empieza antes de que acabe la cadena de la primera.</p>",
+          "ca": "<p><span class=\"prog\">SUM-twice</span> executa dues vegades el bucle de my_sum, com dues crides, amb N = 20: <b>86 cicles</b> amb la penalització de salt de 10 cicles, <b>76</b> sense. La segona crida comença abans que acabi la cadena de la primera.</p>"
         },
         "actions": [
           "revertProcessor",
-          "selectProgram:SUM-scalar",
+          "selectProgram:SUM-twice",
           "setN:20",
-          "setRep:2",
+          "setRep:1",
           "reveal:processor,simulation,simulationPanel,timeline",
           "hide:timelineCritical",
           "sidePanel:hide",
           "switchTo:timelineComponent",
           "timeline:view=detailed",
           "timeline:critical=off",
-          "timeline:bottomRow=106"
+          "timeline:bottomRow=110"
         ],
         "guide": {
           "again": {
@@ -1546,16 +2332,16 @@
                 {
                   "timeline": {
                     "cell": [
-                      99,
-                      24
+                      102,
+                      25
                     ]
                   }
                 }
               ],
               "text": {
-                "en": "<p>The exit of the first call, the last <i>if c go back</i>, is <b>mispredicted</b>: the predictor bets on going back.</p>",
-                "es": "<p>La salida de la primera llamada, el último <i>if c go back</i>, está <b>mal predicha</b>: el predictor apuesta por volver.</p>",
-                "ca": "<p>La sortida de la primera crida, l'últim <i>if c go back</i>, està <b>mal predita</b>: el predictor aposta per tornar.</p>"
+                "en": "<p>The exit of the first call, the last <i>if c go to Loop</i>, is <b>mispredicted</b>: the predictor bets on going back.</p>",
+                "es": "<p>La salida de la primera llamada, el último <i>if c go to Loop</i>, está <b>mal predicha</b>: el predictor apuesta por volver.</p>",
+                "ca": "<p>La sortida de la primera crida, l'últim <i>if c go to Loop</i>, està <b>mal predita</b>: el predictor aposta per tornar.</p>"
               }
             },
             {
@@ -1563,8 +2349,8 @@
                 {
                   "timeline": {
                     "cell": [
-                      100,
-                      35
+                      103,
+                      36
                     ]
                   }
                 }
@@ -1580,26 +2366,26 @@
                 {
                   "timeline": {
                     "cells": [
-                      101,
-                      41,
-                      42
+                      109,
+                      43,
+                      44
                     ]
                   }
                 },
                 {
                   "timeline": {
                     "cells": [
-                      96,
-                      44,
-                      45
+                      99,
+                      45,
+                      46
                     ]
                   }
                 }
               ],
               "text": {
-                "en": "<p>Its first sum (cycle 41) starts before the last sum of the first call (cycle 44): the two calls <b>overlap</b> in the ROB, each chain in one adder.</p>",
-                "es": "<p>Su primera suma (ciclo 41) empieza antes que la última suma de la primera llamada (ciclo 44): las dos llamadas se <b>solapan</b> en el ROB, cada cadena en un sumador.</p>",
-                "ca": "<p>La seva primera suma (cicle 41) comença abans que l'última suma de la primera crida (cicle 44): les dues crides se <b>solapen</b> al ROB, cada cadena en un sumador.</p>"
+                "en": "<p>Its first sum (cycle 43) starts before the last sum of the first call (cycle 45): the two calls <b>overlap</b> in the ROB, each chain in one adder.</p>",
+                "es": "<p>Su primera suma (ciclo 43) empieza antes que la última suma de la primera llamada (ciclo 45): las dos llamadas se <b>solapan</b> en el ROB, cada cadena en un sumador.</p>",
+                "ca": "<p>La seva primera suma (cicle 43) comença abans que l'última suma de la primera crida (cicle 45): les dues crides se <b>solapen</b> al ROB, cada cadena en un sumador.</p>"
               }
             },
             {
@@ -1607,8 +2393,8 @@
                 {
                   "timeline": {
                     "cell": [
-                      100,
-                      25
+                      103,
+                      26
                     ]
                   }
                 }
@@ -1617,9 +2403,9 @@
                 "setProcessor:bPenalty=0"
               ],
               "text": {
-                "en": "<p>With a penalty of 0, the second call starts at cycle 25: 73 cycles instead of 83.</p>",
-                "es": "<p>Con una penalización de 0, la segunda llamada empieza en el ciclo 25: 73 ciclos en lugar de 83.</p>",
-                "ca": "<p>Amb una penalització de 0, la segona crida comença al cicle 25: 73 cicles en lloc de 83.</p>"
+                "en": "<p>With a penalty of 0, the second call starts at cycle 26: 76 cycles instead of 86.</p>",
+                "es": "<p>Con una penalización de 0, la segunda llamada empieza en el ciclo 26: 76 ciclos en lugar de 86.</p>",
+                "ca": "<p>Amb una penalització de 0, la segona crida comença al cicle 26: 76 cicles en lloc de 86.</p>"
               }
             }
           ],
@@ -1648,9 +2434,9 @@
           "ca": "Per què 1,86 cicles per suma?"
         },
         "questionText": {
-          "en": "<p>With N = 1,000 and many calls, RVCAT gives <b>2.00</b> cycles per sum, and the real core <b>1.86</b>. Why?</p>",
-          "es": "<p>Con N = 1.000 y muchas llamadas, RVCAT da <b>2,00</b> ciclos por suma, y el núcleo real <b>1,86</b>. ¿Por qué?</p>",
-          "ca": "<p>Amb N = 1.000 i moltes crides, RVCAT dona <b>2,00</b> cicles per suma, i el nucli real <b>1,86</b>. Per què?</p>"
+          "en": "<p>With N = 1,000, also with two calls, RVCAT gives <b>2.00</b> cycles per sum, and the real core <b>1.86</b>. Why?</p>",
+          "es": "<p>Con N = 1.000, también con dos llamadas, RVCAT da <b>2,00</b> ciclos por suma, y el núcleo real <b>1,86</b>. ¿Por qué?</p>",
+          "ca": "<p>Amb N = 1.000, també amb dues crides, RVCAT dona <b>2,00</b> cicles per suma, i el nucli real <b>1,86</b>. Per què?</p>"
         },
         "answers": [
           {
@@ -1661,9 +2447,9 @@
             },
             "isCorrect": true,
             "explanation": {
-              "en": "Yes: <span class=\"cpu\">GC-base</span> has 64 entries, about 12 iterations: the overlap saves less than 20 of 2,000 cycles. The real core has 512: more than 100 iterations, about 140 cycles per call.",
-              "es": "Sí: <span class=\"cpu\">GC-base</span> tiene 64 entradas, unas 12 iteraciones: el solapamiento ahorra menos de 20 de 2.000 ciclos. El núcleo real tiene 512: más de 100 iteraciones, unos 140 ciclos por llamada.",
-              "ca": "Sí: <span class=\"cpu\">GC-base</span> té 64 entrades, unes 12 iteracions: el solapament estalvia menys de 20 de 2.000 cicles. El nucli real en té 512: més de 100 iteracions, uns 140 cicles per crida."
+              "en": "Yes: <span class=\"cpu\">GC-base</span> has 64 entries, about 12 iterations: the overlap saves less than 20 of the 2,000 cycles of a call. The real core has 512: more than 100 iterations, about 140 cycles per call.",
+              "es": "Sí: <span class=\"cpu\">GC-base</span> tiene 64 entradas, unas 12 iteraciones: el solapamiento ahorra menos de 20 de los 2.000 ciclos de una llamada. El núcleo real tiene 512: más de 100 iteraciones, unos 140 ciclos por llamada.",
+              "ca": "Sí: <span class=\"cpu\">GC-base</span> té 64 entrades, unes 12 iteracions: el solapament estalvia menys de 20 dels 2.000 cicles d'una crida. El nucli real en té 512: més de 100 iteracions, uns 140 cicles per crida."
             }
           },
           {
@@ -1695,7 +2481,7 @@
         ],
         "actions": [
           "revertProcessor",
-          "selectProgram:SUM-scalar",
+          "selectProgram:SUM-twice",
           "setN:1000",
           "setRep:1",
           "reveal:processor,simulation,simulationPanel",
@@ -1833,9 +2619,9 @@
           "ca": "El temps de les fallades, en ordre"
         },
         "questionText": {
-          "en": "<p>How many cycles does an iteration take when its load <b>hits</b>? And the <b>time per sum</b>, with the misses?</p>",
-          "es": "<p>¿Cuántos ciclos tarda una iteración cuando su load <b>acierta</b>? ¿Y el <b>tiempo por suma</b>, con los fallos?</p>",
-          "ca": "<p>Quants cicles triga una iteració quan el seu load <b>encerta</b>? I el <b>temps per suma</b>, amb les fallades?</p>"
+          "en": "<p>How many cycles does an iteration take when its load <b>hits</b>? How many <b>cycles per sum</b> do the misses add?</p>",
+          "es": "<p>¿Cuántos ciclos tarda una iteración cuando su load <b>acierta</b>? ¿Cuántos <b>ciclos por suma</b> añaden los fallos?</p>",
+          "ca": "<p>Quants cicles triga una iteració quan el seu load <b>encerta</b>? Quants <b>cicles per suma</b> afegeixen les fallades?</p>"
         },
         "numericFields": [
           {
@@ -1864,21 +2650,21 @@
           },
           {
             "label": {
-              "en": "Time per sum",
-              "es": "Tiempo por suma",
-              "ca": "Temps per suma"
+              "en": "Added by the misses",
+              "es": "Añadido por los fallos",
+              "ca": "Afegit per les fallades"
             },
-            "value": 23.06,
-            "tolerance": 0.07,
+            "value": 3,
+            "tolerance": 0,
             "unit": {
               "en": "cycles/sum",
               "es": "ciclos/suma",
               "ca": "cicles/suma"
             },
             "correct": {
-              "en": "Right: a miss of 12 cycles every 4 iterations: 20 + 12 / 4 = 23.",
-              "es": "Correcto: un fallo de 12 ciclos cada 4 iteraciones: 20 + 12 / 4 = 23.",
-              "ca": "Correcte: una fallada de 12 cicles cada 4 iteracions: 20 + 12 / 4 = 23."
+              "en": "Right: a miss of 12 cycles every 4 iterations: 12 / 4 = 3.",
+              "es": "Correcto: un fallo de 12 ciclos cada 4 iteraciones: 12 / 4 = 3.",
+              "ca": "Correcte: una fallada de 12 cicles cada 4 iteracions: 12 / 4 = 3."
             },
             "wrong": {
               "en": "How many loads of each block miss? Each miss adds 12 cycles.",
@@ -1920,28 +2706,39 @@
                 "#run-simulation-button"
               ],
               "press": [
-                "runSimulation"
+                "clearStoredResults",
+                "setProcessor:nBlocks=0",
+                "runSimulation",
+                "click:#store-results-button",
+                "setProcessor:nBlocks=4",
+                "runSimulation",
+                "click:#store-results-button"
               ],
               "text": {
-                "en": "<p>The lesson simulates.</p>",
-                "es": "<p>La lección simula.</p>",
-                "ca": "<p>La lliçó simula.</p>"
+                "en": "<p>The lesson simulates without a cache (every load hits) and with the cache of 4 lines, and saves both results.</p>",
+                "es": "<p>La lección simula sin cache (todo load acierta) y con la cache de 4 líneas, y guarda los dos resultados.</p>",
+                "ca": "<p>La lliçó simula sense cache (tot load encerta) i amb la cache de 4 línies, i desa els dos resultats.</p>"
               }
             },
             {
               "targets": [
-                "#cycles-per-iteration-item",
-                "#PrimaryMiss-output"
+                ".table-container.stored-results-part"
               ],
               "text": {
-                "en": "<p>23.06 cycles per sum, with 4 misses.</p>",
-                "es": "<p>23,06 ciclos por suma, con 4 fallos.</p>",
-                "ca": "<p>23,06 cicles per suma, amb 4 fallades.</p>"
+                "en": "<p>20.5 and 23.5 cycles per sum: the 4 misses add 3. The other 0.5: the 2 instructions before the loop (N = 16).</p>",
+                "es": "<p>20,5 y 23,5 ciclos por suma: los 4 fallos añaden 3. El otro 0,5: las 2 instrucciones antes del bucle (N = 16).</p>",
+                "ca": "<p>20,5 i 23,5 cicles per suma: les 4 fallades afegeixen 3. L'altre 0,5: les 2 instruccions abans del bucle (N = 16).</p>"
               }
             }
           ],
           "end": [
-            "runSimulation"
+            "clearStoredResults",
+            "setProcessor:nBlocks=0",
+            "runSimulation",
+            "click:#store-results-button",
+            "setProcessor:nBlocks=4",
+            "runSimulation",
+            "click:#store-results-button"
           ]
         },
         "next": [
@@ -1983,7 +2780,7 @@
           "timeline:view=detailed",
           "timeline:critical=off",
           "timeline:cacheRows=on",
-          "timeline:bottomRow=24"
+          "timeline:bottomRow=23"
         ],
         "guide": {
           "again": {
@@ -1997,9 +2794,9 @@
                 {
                   "timeline": {
                     "cells": [
-                      0,
-                      6,
-                      17
+                      2,
+                      13,
+                      24
                     ]
                   }
                 }
@@ -2029,9 +2826,9 @@
                 {
                   "timeline": {
                     "cells": [
-                      5,
-                      33,
-                      37
+                      7,
+                      40,
+                      44
                     ]
                   }
                 }
@@ -2061,29 +2858,29 @@
           "Rep"
         ],
         "title": {
-          "en": "Calling it again",
-          "es": "Volver a llamarla",
-          "ca": "Tornar-la a cridar"
+          "en": "Going through V again",
+          "es": "Recorrer V otra vez",
+          "ca": "Tornar a recórrer V"
         },
         "questionText": {
-          "en": "<p>my_sum is called <b>twice</b> (Rep = 2). What is the time per sum, on average over the two calls, with N = 16? And with N = 32?</p>",
-          "es": "<p>my_sum se llama <b>dos veces</b> (Rep = 2). ¿Cuál es el tiempo por suma, en promedio en las dos llamadas, con N = 16? ¿Y con N = 32?</p>",
-          "ca": "<p>my_sum es crida <b>dues vegades</b> (Rep = 2). Quin és el temps per suma, de mitjana a les dues crides, amb N = 16? I amb N = 32?</p>"
+          "en": "<p><span class=\"prog\">SUM-twice</span> adds V <b>twice</b>, as two calls of my_sum (an outer loop). How many cycles per sum do the misses add, on average, with N = 16? And with N = 32?</p>",
+          "es": "<p><span class=\"prog\">SUM-twice</span> suma V <b>dos veces</b>, como dos llamadas de my_sum (un bucle externo). ¿Cuántos ciclos por suma añaden los fallos, en promedio, con N = 16? ¿Y con N = 32?</p>",
+          "ca": "<p><span class=\"prog\">SUM-twice</span> suma V <b>dues vegades</b>, com dues crides de my_sum (un bucle extern). Quants cicles per suma afegeixen les fallades, de mitjana, amb N = 16? I amb N = 32?</p>"
         },
         "numericFields": [
           {
             "label": "N = 16",
-            "value": 21.66,
-            "tolerance": 0.17,
+            "value": 1.5,
+            "tolerance": 0,
             "unit": {
               "en": "cycles/sum",
               "es": "ciclos/suma",
               "ca": "cicles/suma"
             },
             "correct": {
-              "en": "Right: the 4 blocks stay in the cache, and the 4 misses spread over 32 sums: 20 + 48 / 32 = 21.5 (simulated, 21.81: the exit of the first call is mispredicted).",
-              "es": "Correcto: los 4 bloques se quedan en la cache, y los 4 fallos se reparten entre 32 sumas: 20 + 48 / 32 = 21,5 (simulado, 21,81: la salida de la primera llamada está mal predicha).",
-              "ca": "Correcte: els 4 blocs es queden a la cache, i les 4 fallades es reparteixen entre 32 sumes: 20 + 48 / 32 = 21,5 (simulat, 21,81: la sortida de la primera crida està mal predita)."
+              "en": "Right: the 4 blocks stay in the cache: 4 misses of 12 cycles for 32 sums: 1.5.",
+              "es": "Correcto: los 4 bloques se quedan en la cache: 4 fallos de 12 ciclos para 32 sumas: 1,5.",
+              "ca": "Correcte: els 4 blocs es queden a la cache: 4 fallades de 12 cicles per a 32 sumes: 1,5."
             },
             "wrong": {
               "en": "Do the 4 blocks of V fit in the 4 lines? What does the second call find?",
@@ -2093,17 +2890,17 @@
           },
           {
             "label": "N = 32",
-            "value": 23.08,
-            "tolerance": 0.09,
+            "value": 3,
+            "tolerance": 0,
             "unit": {
               "en": "cycles/sum",
               "es": "ciclos/suma",
               "ca": "cicles/suma"
             },
             "correct": {
-              "en": "Right: 23, as with cold misses only: 8 blocks and 4 lines, each call misses 8 times (capacity).",
-              "es": "Correcto: 23, como con fallos en frío: 8 bloques y 4 líneas, cada llamada falla 8 veces (capacidad).",
-              "ca": "Correcte: 23, com amb fallades en fred: 8 blocs i 4 línies, cada crida falla 8 vegades (capacitat)."
+              "en": "Right: 3, as with cold misses only: 8 blocks and 4 lines, each call misses 8 times (capacity): 16 × 12 / 64.",
+              "es": "Correcto: 3, como con fallos en frío: 8 bloques y 4 líneas, cada llamada falla 8 veces (capacidad): 16 × 12 / 64.",
+              "ca": "Correcte: 3, com amb fallades en fred: 8 blocs i 4 línies, cada crida falla 8 vegades (capacitat): 16 × 12 / 64."
             },
             "wrong": {
               "en": "8 blocks and 4 lines: which blocks are left for the second call (LRU)?",
@@ -2117,29 +2914,30 @@
           "setProcessor:nBlocks=4",
           "setProcessor:blkSize=32",
           "setProcessor:ROBsize=1",
-          "selectProgram:SUM-scalar",
+          "selectProgram:SUM-twice",
           "setN:16",
-          "setRep:2",
+          "setRep:1",
           "reveal:processor,simulation,simulationPanel",
           "sidePanel:show",
-          "switchTo:simulationComponent"
+          "switchTo:simulationComponent",
+          "clearStoredResults"
         ],
         "help": {
           "hint": {
-            "en": "As in Lesson 6: with Rep = 2, the second call only hits if V fits in the cache.",
-            "es": "Como en la lección 6: con Rep = 2, la segunda llamada solo acierta si V cabe en la cache.",
-            "ca": "Com a la lliçó 6: amb Rep = 2, la segona crida només encerta si V cap a la cache."
+            "en": "As in Lesson 6 (<span class=\"prog\">Base-twice</span>): the second call only hits if V fits in the cache.",
+            "es": "Como en la lección 6 (<span class=\"prog\">Base-twice</span>): la segunda llamada solo acierta si V cabe en la cache.",
+            "ca": "Com a la lliçó 6 (<span class=\"prog\">Base-twice</span>): la segona crida només encerta si V cap a la cache."
           },
           "show": {
             "text": {
-              "en": "<p>The misses of each call: the first one and the next ones.</p>",
-              "es": "<p>Los fallos de cada llamada: la primera y las siguientes.</p>",
-              "ca": "<p>Les fallades de cada crida: la primera i les següents.</p>"
+              "en": "<p>The misses of the simulation, with N = 16.</p>",
+              "es": "<p>Los fallos de la simulación, con N = 16.</p>",
+              "ca": "<p>Les fallades de la simulació, amb N = 16.</p>"
             },
             "actions": [
               "runSimulation"
             ],
-            "selector": "#misses-per-call-item"
+            "selector": "#PrimaryMiss-output"
           }
         },
         "doneGuide": {
@@ -2154,44 +2952,67 @@
                 "#run-simulation-button"
               ],
               "press": [
-                "runSimulation"
+                "clearStoredResults",
+                "setN:16",
+                "setProcessor:nBlocks=0",
+                "runSimulation",
+                "click:#store-results-button",
+                "setProcessor:nBlocks=4",
+                "runSimulation",
+                "click:#store-results-button"
               ],
               "text": {
-                "en": "<p>The lesson simulates N = 16.</p>",
-                "es": "<p>La lección simula N = 16.</p>",
-                "ca": "<p>La lliçó simula N = 16.</p>"
+                "en": "<p>The lesson simulates N = 16 without a cache and with it, and saves both results.</p>",
+                "es": "<p>La lección simula N = 16 sin cache y con ella, y guarda los dos resultados.</p>",
+                "ca": "<p>La lliçó simula N = 16 sense cache i amb cache, i desa els dos resultats.</p>"
               }
             },
             {
               "targets": [
-                "#misses-per-call-item",
-                "#cycles-per-iteration-item"
+                ".table-container.stored-results-part"
               ],
               "text": {
-                "en": "<p>N = 16: 0 misses in the second call; 21.81 cycles per sum.</p>",
-                "es": "<p>N = 16: 0 fallos en la segunda llamada; 21,81 ciclos por suma.</p>",
-                "ca": "<p>N = 16: 0 fallades a la segona crida; 21,81 cicles per suma.</p>"
+                "en": "<p>N = 16: 21.69 and 23.19 cycles per sum, with 4 misses: 1.5 more.</p>",
+                "es": "<p>N = 16: 21,69 y 23,19 ciclos por suma, con 4 fallos: 1,5 más.</p>",
+                "ca": "<p>N = 16: 21,69 i 23,19 cicles per suma, amb 4 fallades: 1,5 més.</p>"
               }
             },
             {
               "targets": [
-                "#misses-per-call-item",
-                "#cycles-per-iteration-item"
+                ".table-container.stored-results-part"
               ],
               "actions": [
                 "setN:32",
-                "runSimulation"
+                "setProcessor:nBlocks=0",
+                "runSimulation",
+                "click:#store-results-button",
+                "setProcessor:nBlocks=4",
+                "runSimulation",
+                "click:#store-results-button"
               ],
               "text": {
-                "en": "<p>N = 32: 8 misses in each call; 23.16 cycles per sum.</p>",
-                "es": "<p>N = 32: 8 fallos en cada llamada; 23,16 ciclos por suma.</p>",
-                "ca": "<p>N = 32: 8 fallades a cada crida; 23,16 cicles per suma.</p>"
+                "en": "<p>N = 32: 20.84 and 23.84, with 16 misses: 3 more.</p>",
+                "es": "<p>N = 32: 20,84 y 23,84, con 16 fallos: 3 más.</p>",
+                "ca": "<p>N = 32: 20,84 i 23,84, amb 16 fallades: 3 més.</p>"
               }
             }
           ],
           "end": [
+            "clearStoredResults",
+            "setN:16",
+            "setProcessor:nBlocks=0",
+            "runSimulation",
+            "click:#store-results-button",
+            "setProcessor:nBlocks=4",
+            "runSimulation",
+            "click:#store-results-button",
             "setN:32",
-            "runSimulation"
+            "setProcessor:nBlocks=0",
+            "runSimulation",
+            "click:#store-results-button",
+            "setProcessor:nBlocks=4",
+            "runSimulation",
+            "click:#store-results-button"
           ]
         },
         "next": [
@@ -2216,33 +3037,33 @@
           "ca": "<span class=\"prog\">SUM-simd</span>, en ordre"
         },
         "questionText": {
-          "en": "<p><span class=\"prog\">SUM-simd</span> with N = 16: each vector load (latency 6) reads 4 doubles, a whole block. What is the time per sum?</p>",
-          "es": "<p><span class=\"prog\">SUM-simd</span> con N = 16: cada load vectorial (latencia 6) lee 4 doubles, un bloque entero. ¿Cuál es el tiempo por suma?</p>",
-          "ca": "<p><span class=\"prog\">SUM-simd</span> amb N = 16: cada load vectorial (latència 6) llegeix 4 doubles, un bloc sencer. Quin és el temps per suma?</p>"
+          "en": "<p><span class=\"prog\">SUM-simd</span> with N = 16: each vector load reads 4 doubles, a whole block. How many cycles per sum do the misses add?</p>",
+          "es": "<p><span class=\"prog\">SUM-simd</span> con N = 16: cada load vectorial lee 4 doubles, un bloque entero. ¿Cuántos ciclos por suma añaden los fallos?</p>",
+          "ca": "<p><span class=\"prog\">SUM-simd</span> amb N = 16: cada load vectorial llegeix 4 doubles, un bloc sencer. Quants cicles per suma afegeixen les fallades?</p>"
         },
         "numericFields": [
           {
             "label": {
-              "en": "Time per sum",
-              "es": "Tiempo por suma",
-              "ca": "Temps per suma"
+              "en": "Added by the misses",
+              "es": "Añadido por los fallos",
+              "ca": "Afegit per les fallades"
             },
-            "value": 8.28,
-            "tolerance": 0.05,
+            "value": 3,
+            "tolerance": 0,
             "unit": {
               "en": "cycles/sum",
               "es": "ciclos/suma",
               "ca": "cicles/suma"
             },
             "correct": {
-              "en": "Right: (6 + 2) + (2 + 2) + 3 × 3 = 21 cycles, + 12 of its miss = 33, for 4 sums: 8.25 (simulated, 8.31).",
-              "es": "Correcto: (6 + 2) + (2 + 2) + 3 × 3 = 21 ciclos, + 12 de su fallo = 33, para 4 sumas: 8,25 (simulado, 8,31).",
-              "ca": "Correcte: (6 + 2) + (2 + 2) + 3 × 3 = 21 cicles, + 12 de la seva fallada = 33, per a 4 sumes: 8,25 (simulat, 8,31)."
+              "en": "Right: every load misses, 12 cycles per iteration of 4 sums: 3, as in <span class=\"prog\">SUM-scalar</span>.",
+              "es": "Correcto: falla cada load, 12 ciclos por iteración de 4 sumas: 3, como en <span class=\"prog\">SUM-scalar</span>.",
+              "ca": "Correcte: falla cada load, 12 cicles per iteració de 4 sumes: 3, com a <span class=\"prog\">SUM-scalar</span>."
             },
             "wrong": {
-              "en": "Now every load misses. An iteration does 4 sums.",
-              "es": "Ahora falla cada load. Una iteración hace 4 sumas.",
-              "ca": "Ara falla cada load. Una iteració fa 4 sumes."
+              "en": "Now every load misses. But how many sums does an iteration do?",
+              "es": "Ahora falla cada load. Pero ¿cuántas sumas hace una iteración?",
+              "ca": "Ara falla cada load. Però quantes sumes fa una iteració?"
             }
           }
         ],
@@ -2257,22 +3078,22 @@
           "reveal:processor,simulation,simulationPanel",
           "sidePanel:show",
           "switchTo:simulationComponent",
-          "programView:perf"
+          "clearStoredResults"
         ],
         "help": {
           "hint": {
-            "en": "An iteration: latency + 2 of each of its 5 instructions, and 12 more for its miss.",
-            "es": "Una iteración: latencia + 2 de cada una de sus 5 instrucciones, y 12 más por su fallo.",
-            "ca": "Una iteració: latència + 2 de cadascuna de les seves 5 instruccions, i 12 més per la seva fallada."
+            "en": "One miss of 12 cycles per iteration; how many sums per iteration?",
+            "es": "Un fallo de 12 ciclos por iteración; ¿cuántas sumas por iteración?",
+            "ca": "Una fallada de 12 cicles per iteració; quantes sumes per iteració?"
           },
           "show": {
             "text": {
-              "en": "<p>The latencies of the 5 instructions.</p>",
-              "es": "<p>Las latencias de las 5 instrucciones.</p>",
-              "ca": "<p>Les latències de les 5 instruccions.</p>"
+              "en": "<p>The vector load and its 4 lanes: 4 sums per iteration.</p>",
+              "es": "<p>El load vectorial y sus 4 lanes: 4 sumas por iteración.</p>",
+              "ca": "<p>El load vectorial i els seus 4 lanes: 4 sumes per iteració.</p>"
             },
             "actions": [
-              "programView:perf"
+              "programView:type"
             ],
             "selector": "#right-panel"
           }
@@ -2289,27 +3110,39 @@
                 "#run-simulation-button"
               ],
               "press": [
-                "runSimulation"
+                "clearStoredResults",
+                "setProcessor:nBlocks=0",
+                "runSimulation",
+                "click:#store-results-button",
+                "setProcessor:nBlocks=4",
+                "runSimulation",
+                "click:#store-results-button"
               ],
               "text": {
-                "en": "<p>The lesson simulates.</p>",
-                "es": "<p>La lección simula.</p>",
-                "ca": "<p>La lliçó simula.</p>"
+                "en": "<p>The lesson simulates without a cache and with it, and saves both results.</p>",
+                "es": "<p>La lección simula sin cache y con ella, y guarda los dos resultados.</p>",
+                "ca": "<p>La lliçó simula sense cache i amb cache, i desa els dos resultats.</p>"
               }
             },
             {
               "targets": [
-                "#cycles-per-alg-op-item"
+                ".table-container.stored-results-part"
               ],
               "text": {
-                "en": "<p>8.31 cycles per sum.</p>",
-                "es": "<p>8,31 ciclos por suma.</p>",
-                "ca": "<p>8,31 cicles per suma.</p>"
+                "en": "<p>7.31 and 10.31 cycles per sum: the misses add 3 again.</p>",
+                "es": "<p>7,31 y 10,31 ciclos por suma: los fallos añaden 3 otra vez.</p>",
+                "ca": "<p>7,31 i 10,31 cicles per suma: les fallades afegeixen 3 una altra vegada.</p>"
               }
             }
           ],
           "end": [
-            "runSimulation"
+            "clearStoredResults",
+            "setProcessor:nBlocks=0",
+            "runSimulation",
+            "click:#store-results-button",
+            "setProcessor:nBlocks=4",
+            "runSimulation",
+            "click:#store-results-button"
           ]
         },
         "next": [
@@ -2333,9 +3166,9 @@
           "ca": "Conclusions"
         },
         "description": {
-          "en": "<p class=\"card-key\">In order, each miss adds its time: 12 cycles per block.</p><p class=\"card-point\">Vectorizing does not change the misses per sum, but it makes the rest faster: <span class=\"prog\">SUM-simd</span> goes from 5.3 to 8.3 cycles per sum (+56 %), <span class=\"prog\">SUM-scalar</span> from 20 to 23 (+15 %).</p>",
-          "es": "<p class=\"card-key\">En orden, cada fallo añade su tiempo: 12 ciclos por bloque.</p><p class=\"card-point\">Vectorizar no cambia los fallos por suma, pero hace más rápido el resto: <span class=\"prog\">SUM-simd</span> pasa de 5,3 a 8,3 ciclos por suma (+56 %), <span class=\"prog\">SUM-scalar</span> de 20 a 23 (+15 %).</p>",
-          "ca": "<p class=\"card-key\">En ordre, cada fallada afegeix el seu temps: 12 cicles per bloc.</p><p class=\"card-point\">Vectoritzar no canvia les fallades per suma, però fa més ràpid la resta: <span class=\"prog\">SUM-simd</span> passa de 5,3 a 8,3 cicles per suma (+56 %), <span class=\"prog\">SUM-scalar</span> de 20 a 23 (+15 %).</p>"
+          "en": "<p class=\"card-key\">In order, each miss adds its time: 12 cycles per block.</p><p class=\"card-point\">Vectorizing does not change the misses per sum, but it makes the rest faster: <span class=\"prog\">SUM-simd</span> goes from 7.3 to 10.3 cycles per sum (+41 %), <span class=\"prog\">SUM-scalar</span> from 20.5 to 23.5 (+15 %).</p>",
+          "es": "<p class=\"card-key\">En orden, cada fallo añade su tiempo: 12 ciclos por bloque.</p><p class=\"card-point\">Vectorizar no cambia los fallos por suma, pero hace más rápido el resto: <span class=\"prog\">SUM-simd</span> pasa de 7,3 a 10,3 ciclos por suma (+41 %), <span class=\"prog\">SUM-scalar</span> de 20,5 a 23,5 (+15 %).</p>",
+          "ca": "<p class=\"card-key\">En ordre, cada fallada afegeix el seu temps: 12 cicles per bloc.</p><p class=\"card-point\">Vectoritzar no canvia les fallades per suma, però fa més ràpid la resta: <span class=\"prog\">SUM-simd</span> passa de 7,3 a 10,3 cicles per suma (+41 %), <span class=\"prog\">SUM-scalar</span> de 20,5 a 23,5 (+15 %).</p>"
         },
         "actions": [
           "revertProcessor",
@@ -2449,7 +3282,7 @@
             },
             {
               "targets": [
-                "#cycles-per-iteration-item"
+                "#cycles-per-alg-op-item"
               ],
               "text": {
                 "en": "<p>2.02: almost as without misses. The misses are <b>hidden</b>.</p>",
@@ -2648,7 +3481,7 @@
           "switchTo:timelineComponent",
           "timeline:view=detailed",
           "timeline:critical=off",
-          "timeline:bottomRow=104"
+          "timeline:bottomRow=106"
         ],
         "guide": {
           "again": {
@@ -2662,17 +3495,17 @@
                 {
                   "timeline": {
                     "cells": [
-                      100,
-                      41,
-                      53
+                      102,
+                      42,
+                      54
                     ]
                   }
                 }
               ],
               "text": {
-                "en": "<p>Iteration 20: its load misses (<span class=\"cell-sym\">m</span>), and its data arrives in cycle 53 (<span class=\"cell-sym\">W</span>).</p>",
-                "es": "<p>Iteración 20: su load falla (<span class=\"cell-sym\">m</span>), y su dato llega en el ciclo 53 (<span class=\"cell-sym\">W</span>).</p>",
-                "ca": "<p>Iteració 20: el seu load falla (<span class=\"cell-sym\">m</span>), i la seva dada arriba al cicle 53 (<span class=\"cell-sym\">W</span>).</p>"
+                "en": "<p>Iteration 20: its load misses (<span class=\"cell-sym\">m</span>), and its data arrives in cycle 54 (<span class=\"cell-sym\">W</span>).</p>",
+                "es": "<p>Iteración 20: su load falla (<span class=\"cell-sym\">m</span>), y su dato llega en el ciclo 54 (<span class=\"cell-sym\">W</span>).</p>",
+                "ca": "<p>Iteració 20: el seu load falla (<span class=\"cell-sym\">m</span>), i la seva dada arriba al cicle 54 (<span class=\"cell-sym\">W</span>).</p>"
               }
             },
             {
@@ -2680,17 +3513,17 @@
                 {
                   "timeline": {
                     "cells": [
-                      101,
-                      58,
-                      59
+                      103,
+                      59,
+                      60
                     ]
                   }
                 }
               ],
               "text": {
-                "en": "<p>Its sum executes in cycle 58 (<span class=\"cell-sym\">E</span>).</p>",
-                "es": "<p>Su suma se ejecuta en el ciclo 58 (<span class=\"cell-sym\">E</span>).</p>",
-                "ca": "<p>La seva suma s'executa al cicle 58 (<span class=\"cell-sym\">E</span>).</p>"
+                "en": "<p>Its sum executes in cycle 59 (<span class=\"cell-sym\">E</span>).</p>",
+                "es": "<p>Su suma se ejecuta en el ciclo 59 (<span class=\"cell-sym\">E</span>).</p>",
+                "ca": "<p>La seva suma s'executa al cicle 59 (<span class=\"cell-sym\">E</span>).</p>"
               }
             }
           ]
@@ -2707,18 +3540,18 @@
                 {
                   "timeline": {
                     "cells": [
-                      96,
-                      56,
-                      57
+                      98,
+                      57,
+                      58
                     ]
                   }
                 },
                 {
                   "timeline": {
                     "cells": [
-                      101,
-                      58,
-                      59
+                      103,
+                      59,
+                      60
                     ]
                   }
                 }
@@ -2758,9 +3591,9 @@
           "ca": "<span class=\"prog\">SUM-simd</span>, fora d'ordre"
         },
         "questionText": {
-          "en": "<p><span class=\"prog\">SUM-simd</span>: 0.51 cycles per sum without misses. Each of its loads reads a whole block, every 2 cycles. With misses?</p>",
-          "es": "<p><span class=\"prog\">SUM-simd</span>: 0,51 ciclos por suma sin fallos. Cada uno de sus loads lee un bloque entero, cada 2 ciclos. ¿Con fallos?</p>",
-          "ca": "<p><span class=\"prog\">SUM-simd</span>: 0,51 cicles per suma sense fallades. Cadascun dels seus loads llegeix un bloc sencer, cada 2 cicles. Amb fallades?</p>"
+          "en": "<p><span class=\"prog\">SUM-simd</span>: 0.52 cycles per sum without misses. Each of its loads reads a whole block, every 2 cycles. With misses?</p>",
+          "es": "<p><span class=\"prog\">SUM-simd</span>: 0,52 ciclos por suma sin fallos. Cada uno de sus loads lee un bloque entero, cada 2 ciclos. ¿Con fallos?</p>",
+          "ca": "<p><span class=\"prog\">SUM-simd</span>: 0,52 cicles per suma sense fallades. Cadascun dels seus loads llegeix un bloc sencer, cada 2 cicles. Amb fallades?</p>"
         },
         "answers": [
           {
@@ -2839,9 +3672,9 @@
                 "#cycles-per-alg-op-item"
               ],
               "text": {
-                "en": "<p>1.51 cycles per sum: three times 0.51.</p>",
-                "es": "<p>1,51 ciclos por suma: el triple de 0,51.</p>",
-                "ca": "<p>1,51 cicles per suma: el triple de 0,51.</p>"
+                "en": "<p>1.52 cycles per sum: three times 0.52.</p>",
+                "es": "<p>1,52 ciclos por suma: el triple de 0,52.</p>",
+                "ca": "<p>1,52 cicles per suma: el triple de 0,52.</p>"
               }
             }
           ],
@@ -2914,9 +3747,9 @@
               "ca": "cicles/suma"
             },
             "correct": {
-              "en": "Right: 6 / 4 = 1.5 (simulated, 1.51): the limit is the arrival of the data, not the sums.",
-              "es": "Correcto: 6 / 4 = 1,5 (simulado, 1,51): el límite es la llegada de los datos, no las sumas.",
-              "ca": "Correcte: 6 / 4 = 1,5 (simulat, 1,51): el límit és l'arribada de les dades, no les sumes."
+              "en": "Right: 6 / 4 = 1.5 (simulated, 1.52): the limit is the arrival of the data, not the sums.",
+              "es": "Correcto: 6 / 4 = 1,5 (simulado, 1,52): el límite es la llegada de los datos, no las sumas.",
+              "ca": "Correcte: 6 / 4 = 1,5 (simulat, 1,52): el límit és l'arribada de les dades, no les sumes."
             },
             "wrong": {
               "en": "Each iteration does 4 sums.",
@@ -2939,7 +3772,7 @@
           "timeline:view=detailed",
           "timeline:critical=off",
           "timeline:cacheRows=on",
-          "timeline:bottomRow=24"
+          "timeline:bottomRow=23"
         ],
         "guide": {
           "again": {
@@ -2953,18 +3786,18 @@
                 {
                   "timeline": {
                     "cells": [
-                      0,
-                      7,
-                      18
+                      2,
+                      8,
+                      19
                     ]
                   }
                 },
                 {
                   "timeline": {
                     "cells": [
-                      5,
-                      8,
-                      19
+                      7,
+                      9,
+                      20
                     ]
                   }
                 }
@@ -2980,17 +3813,17 @@
                 {
                   "timeline": {
                     "cells": [
+                      12,
                       10,
-                      9,
-                      18
+                      19
                     ]
                   }
                 }
               ],
               "text": {
-                "en": "<p>The load of iteration 2 waits (<span class=\"cell-sym\">f</span>) for a free fill buffer, until cycle 19.</p>",
-                "es": "<p>El load de la iteración 2 espera (<span class=\"cell-sym\">f</span>) un fill buffer libre, hasta el ciclo 19.</p>",
-                "ca": "<p>El load de la iteració 2 espera (<span class=\"cell-sym\">f</span>) un fill buffer lliure, fins al cicle 19.</p>"
+                "en": "<p>The load of iteration 2 waits (<span class=\"cell-sym\">f</span>) for a free fill buffer, until cycle 20.</p>",
+                "es": "<p>El load de la iteración 2 espera (<span class=\"cell-sym\">f</span>) un fill buffer libre, hasta el ciclo 20.</p>",
+                "ca": "<p>El load de la iteració 2 espera (<span class=\"cell-sym\">f</span>) un fill buffer lliure, fins al cicle 20.</p>"
               }
             },
             {
@@ -3110,9 +3943,9 @@
                 "#cycles-per-alg-op-item"
               ],
               "text": {
-                "en": "<p>1.02 cycles per sum.</p>",
-                "es": "<p>1,02 ciclos por suma.</p>",
-                "ca": "<p>1,02 cicles per suma.</p>"
+                "en": "<p>1.03 cycles per sum.</p>",
+                "es": "<p>1,03 ciclos por suma.</p>",
+                "ca": "<p>1,03 cicles per suma.</p>"
               }
             },
             {
@@ -3124,9 +3957,9 @@
                 "runSimulation"
               ],
               "text": {
-                "en": "<p>With 4 fill buffers: 0.83, not 12 / 4 / 4 = 0.75. <b class=\"card-ask\">What else limits?</b></p>",
-                "es": "<p>Con 4 fill buffers: 0,83, no 12 / 4 / 4 = 0,75. <b class=\"card-ask\">¿Qué más limita?</b></p>",
-                "ca": "<p>Amb 4 fill buffers: 0,83, no 12 / 4 / 4 = 0,75. <b class=\"card-ask\">Què més limita?</b></p>"
+                "en": "<p>With 4 fill buffers: 0.84, not 12 / 4 / 4 = 0.75. <b class=\"card-ask\">What else limits?</b></p>",
+                "es": "<p>Con 4 fill buffers: 0,84, no 12 / 4 / 4 = 0,75. <b class=\"card-ask\">¿Qué más limita?</b></p>",
+                "ca": "<p>Amb 4 fill buffers: 0,84, no 12 / 4 / 4 = 0,75. <b class=\"card-ask\">Què més limita?</b></p>"
               }
             }
           ],
@@ -3174,7 +4007,7 @@
           "timeline:view=detailed",
           "timeline:critical=off",
           "timeline:cacheRows=on",
-          "timeline:bottomRow=24"
+          "timeline:bottomRow=23"
         ],
         "guide": {
           "again": {
@@ -3188,18 +4021,18 @@
                 {
                   "timeline": {
                     "cells": [
-                      0,
-                      7,
-                      18
+                      2,
+                      8,
+                      19
                     ]
                   }
                 },
                 {
                   "timeline": {
                     "cells": [
-                      15,
-                      10,
-                      21
+                      17,
+                      11,
+                      22
                     ]
                   }
                 }
@@ -3215,17 +4048,17 @@
                 {
                   "timeline": {
                     "cells": [
-                      20,
-                      11,
-                      19
+                      22,
+                      12,
+                      20
                     ]
                   }
                 }
               ],
               "text": {
-                "en": "<p>The load of iteration 4 waits (<span class=\"cell-sym\">f</span>) until cycle 20, although a fill buffer is free in cycle 19.</p>",
-                "es": "<p>El load de la iteración 4 espera (<span class=\"cell-sym\">f</span>) hasta el ciclo 20, aunque un fill buffer queda libre en el ciclo 19.</p>",
-                "ca": "<p>El load de la iteració 4 espera (<span class=\"cell-sym\">f</span>) fins al cicle 20, encara que un fill buffer queda lliure al cicle 19.</p>"
+                "en": "<p>The load of iteration 4 waits (<span class=\"cell-sym\">f</span>) until cycle 21, although a fill buffer is free in cycle 20.</p>",
+                "es": "<p>El load de la iteración 4 espera (<span class=\"cell-sym\">f</span>) hasta el ciclo 21, aunque un fill buffer queda libre en el ciclo 20.</p>",
+                "ca": "<p>El load de la iteració 4 espera (<span class=\"cell-sym\">f</span>) fins al cicle 21, encara que un fill buffer queda lliure al cicle 20.</p>"
               }
             },
             {
@@ -3309,9 +4142,9 @@
               "ca": "cicles/suma"
             },
             "correct": {
-              "en": "Right: 3.25 / 4 = 0.81 (simulated, 0.83): the lines limit a little more than the fill buffers.",
-              "es": "Correcto: 3,25 / 4 = 0,81 (simulado, 0,83): las líneas limitan un poco más que los fill buffers.",
-              "ca": "Correcte: 3,25 / 4 = 0,81 (simulat, 0,83): les línies limiten una mica més que els fill buffers."
+              "en": "Right: 3.25 / 4 = 0.81 (simulated, 0.84): the lines limit a little more than the fill buffers.",
+              "es": "Correcto: 3,25 / 4 = 0,81 (simulado, 0,84): las líneas limitan un poco más que los fill buffers.",
+              "ca": "Correcte: 3,25 / 4 = 0,81 (simulat, 0,84): les línies limiten una mica més que els fill buffers."
             },
             "wrong": {
               "en": "Each iteration does 4 sums.",
@@ -3413,9 +4246,9 @@
                 "runSimulation"
               ],
               "text": {
-                "en": "<p>With 6 lines and 6 fill buffers: 0.56, still above 0.51.</p>",
-                "es": "<p>Con 6 líneas y 6 fill buffers: 0,56, todavía por encima de 0,51.</p>",
-                "ca": "<p>Amb 6 línies i 6 fill buffers: 0,56, encara per sobre de 0,51.</p>"
+                "en": "<p>With 6 lines and 6 fill buffers: 0.57, still above 0.52.</p>",
+                "es": "<p>Con 6 líneas y 6 fill buffers: 0,57, todavía por encima de 0,52.</p>",
+                "ca": "<p>Amb 6 línies i 6 fill buffers: 0,57, encara per sobre de 0,52.</p>"
               }
             },
             {
@@ -3428,9 +4261,9 @@
                 "runSimulation"
               ],
               "text": {
-                "en": "<p>With 7: 0.52, as without misses.</p>",
-                "es": "<p>Con 7: 0,52, como sin fallos.</p>",
-                "ca": "<p>Amb 7: 0,52, com sense fallades.</p>"
+                "en": "<p>With 7: 0.53, as without misses.</p>",
+                "es": "<p>Con 7: 0,53, como sin fallos.</p>",
+                "ca": "<p>Amb 7: 0,53, com sense fallades.</p>"
               }
             }
           ],
@@ -3461,9 +4294,9 @@
           "ca": "Conclusions"
         },
         "description": {
-          "en": "<p class=\"card-key\">Out of order hides the latency of a miss, not a lack of blocks on their way.</p><p class=\"card-point\"><span class=\"prog\">SUM-scalar</span>: the loads go ahead of the chain of sums; with a ROB of 64, 2.02 cycles per sum.</p><p class=\"card-point\"><span class=\"prog\">SUM-simd</span>: a block every 2 cycles. The fill buffers and the lines limit: 1.51 with 2, 0.52 with 7.</p>",
-          "es": "<p class=\"card-key\">Fuera de orden se oculta la latencia de un fallo, no la falta de bloques en camino.</p><p class=\"card-point\"><span class=\"prog\">SUM-scalar</span>: los loads van por delante de la cadena de sumas; con un ROB de 64, 2,02 ciclos por suma.</p><p class=\"card-point\"><span class=\"prog\">SUM-simd</span>: un bloque cada 2 ciclos. Limitan los fill buffers y las líneas: 1,51 con 2, 0,52 con 7.</p>",
-          "ca": "<p class=\"card-key\">Fora d'ordre s'amaga la latència d'una fallada, no la manca de blocs en camí.</p><p class=\"card-point\"><span class=\"prog\">SUM-scalar</span>: els loads van per davant de la cadena de sumes; amb un ROB de 64, 2,02 cicles per suma.</p><p class=\"card-point\"><span class=\"prog\">SUM-simd</span>: un bloc cada 2 cicles. Limiten els fill buffers i les línies: 1,51 amb 2, 0,52 amb 7.</p>"
+          "en": "<p class=\"card-key\">Out of order hides the latency of a miss, not a lack of blocks on their way.</p><p class=\"card-point\"><span class=\"prog\">SUM-scalar</span>: the loads go ahead of the chain of sums; with a ROB of 64, 2.02 cycles per sum.</p><p class=\"card-point\"><span class=\"prog\">SUM-simd</span>: a block every 2 cycles. The fill buffers and the lines limit: 1.52 with 2, 0.53 with 7.</p>",
+          "es": "<p class=\"card-key\">Fuera de orden se oculta la latencia de un fallo, no la falta de bloques en camino.</p><p class=\"card-point\"><span class=\"prog\">SUM-scalar</span>: los loads van por delante de la cadena de sumas; con un ROB de 64, 2,02 ciclos por suma.</p><p class=\"card-point\"><span class=\"prog\">SUM-simd</span>: un bloque cada 2 ciclos. Limitan los fill buffers y las líneas: 1,52 con 2, 0,53 con 7.</p>",
+          "ca": "<p class=\"card-key\">Fora d'ordre s'amaga la latència d'una fallada, no la manca de blocs en camí.</p><p class=\"card-point\"><span class=\"prog\">SUM-scalar</span>: els loads van per davant de la cadena de sumes; amb un ROB de 64, 2,02 cicles per suma.</p><p class=\"card-point\"><span class=\"prog\">SUM-simd</span>: un bloc cada 2 cicles. Limiten els fill buffers i les línies: 1,52 amb 2, 0,53 amb 7.</p>"
         },
         "actions": [
           "revertProcessor",
@@ -3498,9 +4331,9 @@
           "ca": "Prefetching per maquinari"
         },
         "description": {
-          "en": "<p>A <b>prefetcher</b> sees a load going through a vector, and asks for its next blocks before the load needs them. In RVCAT, when a load accesses block B, it also asks for block <b>B + D</b> (D: the <b>prefetch distance</b>).</p><p>A prefetch uses a fill buffer and a line, like a miss; if none is free, it is dropped.</p>",
-          "es": "<p>Un <b>prefetcher</b> ve que un load recorre un vector, y pide sus bloques siguientes antes de que el load los necesite. En RVCAT, cuando un load accede al bloque B, pide también el bloque <b>B + D</b> (D: la <b>distancia de prefetch</b>).</p><p>Un prefetch usa un fill buffer y una línea, como un fallo; si no hay ninguno libre, se descarta.</p>",
-          "ca": "<p>Un <b>prefetcher</b> veu que un load recorre un vector, i en demana els blocs següents abans que el load els necessiti. A RVCAT, quan un load accedeix al bloc B, demana també el bloc <b>B + D</b> (D: la <b>distància de prefetch</b>).</p><p>Un prefetch fa servir un fill buffer i una línia, com una fallada; si no n'hi ha cap de lliure, es descarta.</p>"
+          "en": "<p>A <b>prefetcher</b> sees a load going through a vector, and asks for its next blocks before the load needs them. In RVCAT, when a load accesses block B, it also asks for block <b>B + D</b> (D: the <b>prefetch distance</b>).</p><p>The block of a prefetch goes into a line of the cache, like the block of a miss.</p>",
+          "es": "<p>Un <b>prefetcher</b> ve que un load recorre un vector, y pide sus bloques siguientes antes de que el load los necesite. En RVCAT, cuando un load accede al bloque B, pide también el bloque <b>B + D</b> (D: la <b>distancia de prefetch</b>).</p><p>El bloque de un prefetch va a una línea de la cache, como el bloque de un fallo.</p>",
+          "ca": "<p>Un <b>prefetcher</b> veu que un load recorre un vector, i en demana els blocs següents abans que el load els necessiti. A RVCAT, quan un load accedeix al bloc B, demana també el bloc <b>B + D</b> (D: la <b>distància de prefetch</b>).</p><p>El bloc d'un prefetch va a una línia de la cache, com el bloc d'una fallada.</p>"
         },
         "actions": [
           "revertProcessor",
@@ -3547,7 +4380,7 @@
             },
             {
               "targets": [
-                "#cycles-per-iteration-item"
+                "#cycles-per-alg-op-item"
               ],
               "text": {
                 "en": "<p>5.51 cycles per sum: the ROB is too short to hide the misses.</p>",
@@ -3648,7 +4481,7 @@
           "stops": [
             {
               "targets": [
-                "#cycles-per-iteration-item"
+                "#cycles-per-alg-op-item"
               ],
               "actions": [
                 "setProcessor:prefetchDistance=1",
@@ -3662,7 +4495,7 @@
             },
             {
               "targets": [
-                "#cycles-per-iteration-item",
+                "#cycles-per-alg-op-item",
                 "#prefetch-item"
               ],
               "actions": [
@@ -3721,7 +4554,7 @@
           "timeline:view=detailed",
           "timeline:critical=off",
           "timeline:cacheRows=on",
-          "timeline:bottomRow=44"
+          "timeline:bottomRow=24"
         ],
         "guide": {
           "again": {
@@ -3735,18 +4568,18 @@
                 {
                   "timeline": {
                     "cells": [
-                      0,
-                      6,
-                      17
+                      2,
+                      7,
+                      18
                     ]
                   }
                 },
                 {
                   "timeline": {
                     "cells": [
-                      20,
-                      28,
-                      39
+                      22,
+                      29,
+                      40
                     ]
                   }
                 }
@@ -3755,16 +4588,19 @@
                 "en": "<p>The loads of the first blocks still miss: the prefetcher starts with them.</p>",
                 "es": "<p>Los loads de los primeros bloques todavía fallan: el prefetcher empieza con ellos.</p>",
                 "ca": "<p>Els loads dels primers blocs encara fallen: el prefetcher comença amb ells.</p>"
-              }
+              },
+              "actions": [
+                "timeline:bottomRow=24"
+              ]
             },
             {
               "targets": [
                 {
                   "timeline": {
                     "cells": [
-                      40,
-                      45,
-                      50
+                      42,
+                      46,
+                      51
                     ]
                   }
                 }
@@ -3773,7 +4609,10 @@
                 "en": "<p>The load of iteration 8 <b>hits</b>: a prefetch brought its block.</p>",
                 "es": "<p>El load de la iteración 8 <b>acierta</b>: un prefetch trajo su bloque.</p>",
                 "ca": "<p>El load de la iteració 8 <b>encerta</b>: un prefetch va portar el seu bloc.</p>"
-              }
+              },
+              "actions": [
+                "timeline:bottomRow=46"
+              ]
             },
             {
               "targets": [
@@ -3902,7 +4741,7 @@
             },
             {
               "targets": [
-                "#cycles-per-iteration-item",
+                "#cycles-per-alg-op-item",
                 "#prefetch-item"
               ],
               "text": {
@@ -3937,9 +4776,9 @@
           "ca": "I <span class=\"prog\">SUM-simd</span>?"
         },
         "questionText": {
-          "en": "<p><span class=\"prog\">SUM-simd</span>, with the ROB of 64 and 2 fill buffers, took 1.51 cycles per sum. With D = 2, does prefetching help?</p>",
-          "es": "<p><span class=\"prog\">SUM-simd</span>, con el ROB de 64 y 2 fill buffers, tardaba 1,51 ciclos por suma. Con D = 2, ¿ayuda el prefetching?</p>",
-          "ca": "<p><span class=\"prog\">SUM-simd</span>, amb el ROB de 64 i 2 fill buffers, trigava 1,51 cicles per suma. Amb D = 2, ajuda el prefetching?</p>"
+          "en": "<p><span class=\"prog\">SUM-simd</span>, with the ROB of 64 and 2 fill buffers, took 1.52 cycles per sum. With D = 2, does prefetching help?</p>",
+          "es": "<p><span class=\"prog\">SUM-simd</span>, con el ROB de 64 y 2 fill buffers, tardaba 1,52 ciclos por suma. Con D = 2, ¿ayuda el prefetching?</p>",
+          "ca": "<p><span class=\"prog\">SUM-simd</span>, amb el ROB de 64 i 2 fill buffers, trigava 1,52 cicles per suma. Amb D = 2, ajuda el prefetching?</p>"
         },
         "answers": [
           {
@@ -4041,9 +4880,9 @@
                 "#prefetch-item"
               ],
               "text": {
-                "en": "<p>1.51 again, and almost every prefetch is dropped.</p>",
-                "es": "<p>Otra vez 1,51, y casi todos los prefetches se descartan.</p>",
-                "ca": "<p>Un altre cop 1,51, i gairebé tots els prefetches es descarten.</p>"
+                "en": "<p>1.52 again, and almost every prefetch is dropped.</p>",
+                "es": "<p>Otra vez 1,52, y casi todos los prefetches se descartan.</p>",
+                "ca": "<p>Un altre cop 1,52, i gairebé tots els prefetches es descarten.</p>"
               }
             }
           ],

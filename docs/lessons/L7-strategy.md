@@ -8,7 +8,7 @@ L2-cache), written on 2027-01-01, pending the agreement of the author. Before th
 
 - Lessons 1-5: the chain between iterations, several accumulators (V3), the limits of the resources and the
   method (the largest limit per iteration ÷ operations per iteration), the ports, SIMD (4 lanes, partial sums).
-- Lesson 6: blocks and lines, LRU, cold and capacity misses, reuse with Rep, the Cache panel (without time).
+- Lesson 6: blocks and lines, LRU, cold and capacity misses, reuse (Base-twice: an outer loop), the Cache panel (without time).
 
 **Question of the whole lesson**: how much time does a miss cost, and when does the processor hide it?
 
@@ -25,22 +25,28 @@ hundreds of cycles; here 12 cycles, so that the effects fit on the screen: one s
 in P2 and P3, branch penalty 10. In parts 2-4 the cards set a cache of 4 lines of 32 bytes (`nBlocks=4`,
 `blkSize=32`), 2 fill buffers, MM latency 12.
 
-## Numbers (rvcat-sim.py, 2027-01-01)
+## Numbers (rvcat-sim.py, 2027-01-01, executable programs with labels)
+
+The four programs are executable (random V, seed 1), with the instructions before the loop (`sum = 0.0`, `i = 0`) and
+the reduction after it (SUM-scalar4: 3 additions; SUM-simd and SUM-simd4: a PERMUTE, a SHUFFLE and 2 additions).
+`SUM-twice` is SUM-scalar inside an outer loop of 2 iterations (`sum = 0` in each one): two calls of my_sum, without Rep.
+With ROB 1 the total time per sum includes those instructions, so the questions in order ask what the misses add,
+and the lesson simulates without a cache (`nBlocks=0`) and with it, and saves both results.
 
 | Case | Cycles per sum |
 |---|---|
-| No cache: SUM-scalar / SUM-simd / SUM-scalar4 / SUM-simd4, N = 1000 | 2.01 / 0.51 / 0.51 / 0.135 (speedup 14.87) |
-| ROB 1, SUM-scalar, N = 16, Rep 1 | 23.06 (20 + 12/4) |
-| ROB 1, SUM-scalar, N = 16, Rep 2 | 21.81 (reuse: 0 misses in the 2nd call) |
-| ROB 1, SUM-scalar, N = 32, Rep 2 | 23.16 (capacity: 8 misses in each call) |
-| ROB 1, SUM-simd, N = 16 | 8.31 (33 cycles per iteration of 4 sums) |
+| No cache: SUM-scalar / SUM-simd / SUM-scalar4 / SUM-simd4, N = 4,096 | 2.00 / 0.50 / 0.50 / 0.13 (speedup 15.22) |
+| ROB 1, SUM-scalar, N = 16: without a cache / with 4 lines | 20.50 / 23.50 (the misses add 3) |
+| ROB 1, SUM-twice, N = 16: without / with | 21.69 / 23.19 (+1.5: 0 misses in the 2nd call) |
+| ROB 1, SUM-twice, N = 32: without / with | 20.84 / 23.84 (+3: capacity, 8 misses in each call) |
+| ROB 1, SUM-simd, N = 16: without / with | 7.31 / 10.31 (+3) |
 | ROB 64, SUM-scalar, N = 1000 | 2.02 (250 primary, 750 secondary misses) |
 | ROB 32 / ROB 16, SUM-scalar | 2.89 / 5.51 |
-| ROB 64, SUM-simd, 2 / 3 / 4 fill buffers | 1.51 / 1.02 / 0.83 |
-| SUM-simd, 5 / 6 / 7 lines and fill buffers | 0.67 / 0.56 / 0.52 |
+| ROB 64, SUM-simd, 2 / 3 / 4 fill buffers | 1.52 / 1.03 / 0.84 |
+| SUM-simd, 5 / 6 / 7 lines and fill buffers | 0.68 / 0.57 / 0.53 |
 | ROB 16, SUM-scalar, prefetch D = 0 / 1 / 2 / 3 | 5.51 / 2.77 / 2.53 / 5.51 |
-| ROB 64, SUM-simd, D = 2 | 1.51 (the prefetches are dropped) |
-| Optional: SUM-scalar, N = 20, Rep 2; penalty 10 / 0 | 83 / 73 cycles |
+| ROB 64, SUM-simd, D = 2 | 1.52 (248 prefetches dropped) |
+| Optional: SUM-twice, N = 20; penalty 10 / 0 | 86 / 76 cycles; N = 1000: 2.00 |
 
 ## What is told, when, and why
 
@@ -59,7 +65,7 @@ in P2 and P3, branch penalty 10. In parts 2-4 the cards set a cache of 4 lines o
 | Timeline letter **m**; rows MM, C0-C3, F0-F1 | `cache-timeline`, an animation after `q-cold` | First time the student sees a miss in time |
 | Secondary misses | `q-ooo-secondary`, as a question | The student can deduce them (3 loads per block) |
 | A line is busy (**r**) while its block arrives | `lines-intro`, after the surprise of 0.83 | Not before: the student would not need it |
-| The prefetcher, distance D | `pf-intro` | Used at once in `q-pf-distance` |
+| The prefetcher, distance D; its block takes a line | `pf-intro` | Used at once in `q-pf-distance` and `q-pf-why3`; that it needs a fill buffer is found in `q-pf-simd` |
 | Prefetch pollution | the explanation of `q-pf-why3` | It is the answer of the question |
 | Several levels of cache, real MM latency | the card-note of the summary | Nothing in the lesson uses them |
 
@@ -177,3 +183,7 @@ Objective: the student chooses a prefetch distance and says when prefetching doe
   there are no instructions x after the mispredicted exit, as the old text said.
 - Welcome with a contents card of the 4 parts; names marked; every number checked again with
   rvcat-sim.py; version 29.
+- Converted on 2027-01-01 (version 30): the four programs are executable, with labels; `SUM-twice` replaces Rep = 2
+  in `q-reuse` and in the optional branch; part 1 uses N = 4,096 (a multiple of 16; with N = 1,024 the start and the
+  reduction would weigh more: speedup 13.3); `q-cold`, `q-reuse` and `q-cache-simd` ask the cycles per sum that the
+  misses add; the functional execution (`execution`) and Rep (`programRep`) are hidden.
