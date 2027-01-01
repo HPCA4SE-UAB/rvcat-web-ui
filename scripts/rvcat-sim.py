@@ -200,10 +200,11 @@ def main():
             out["results"][key] = results[key]
 
     if a.timeline:
-        t = json.loads(mod._scheduler.get_timeline(json.loads(json.dumps(process)), nret=None, cache_lines=False)
-                       if "cache_lines" in mod._scheduler.get_timeline.__code__.co_varnames
-                       else mod._scheduler.get_timeline(json.loads(json.dumps(process))))
         n = len(process["instruction_list"])
+        iters = max(3, -(-a.timeline // max(n, 1)) + 1)     # enough iterations for the rows asked
+        t = json.loads(mod._scheduler.get_timeline(json.loads(json.dumps(process)), iters, nret=None, cache_lines=False)
+                       if "cache_lines" in mod._scheduler.get_timeline.__code__.co_varnames
+                       else mod._scheduler.get_timeline(json.loads(json.dumps(process)), iters))
         # the letters of the web: a wait for the memory says what it waits for (f b m s c)
         waits = {(d["instruction_index"], d["cycle"]): d.get("buffer_state") for d in t.get("wait_details", [])}
         queued = ("queued_fill", "queued_line", "queued_write")

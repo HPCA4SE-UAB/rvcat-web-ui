@@ -256,6 +256,7 @@
     if (lesson.cacheRows) {                 // a lesson unfolds the memory and the lines of the cache
       timelineOptions.expandMemory = true
       timelineOptions.expandCache  = true
+      timelineOptions.expandFill   = true
     }
     const all = timeline.value?.cycles ?? timelineOptions.cycles
     timelineOptions.autoFitCycles = !lesson.cycles
