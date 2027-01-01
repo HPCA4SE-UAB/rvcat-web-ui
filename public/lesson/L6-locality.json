@@ -1044,9 +1044,9 @@
           "ca": "Lliçó 6. Quan falla la cache?"
         },
         "description": {
-          "en": "<p>In Lessons 1 to 5, every load took the same time: the processors had no cache. A <b>cache</b> keeps copies of recently used blocks of memory. An access <b>hits</b> if its block is in the cache, and <b>misses</b> if it must be brought from main memory, which is slow.</p><p>Here there is no time: the instructions run one after another, and we only look at their loads and stores. The cache has <b>4 lines of 32 bytes</b>: each line holds a block of 8 floats.</p><p>Do the <b>three parts</b> in order: at the end of each one you come back here.</p>",
-          "es": "<p>En las lecciones 1 a 5, cada carga (load) tardaba siempre lo mismo: los procesadores no tenían cache. Una <b>cache</b> guarda copias de bloques de memoria usados hace poco. Un acceso <b>acierta</b> si su bloque está en la cache, y <b>falla</b> si hay que traerlo de la memoria principal, que es lenta.</p><p>Aquí no hay tiempo: las instrucciones se ejecutan una tras otra, y solo miramos sus cargas y almacenamientos (store). La cache tiene <b>4 líneas de 32 bytes</b>: cada línea guarda un bloque de 8 floats.</p><p>Haz las <b>tres partes</b> en orden: al final de cada una vuelves aquí.</p>",
-          "ca": "<p>A les lliçons 1 a 5, cada càrrega (load) trigava sempre el mateix: els processadors no tenien cache. Una <b>cache</b> desa còpies de blocs de memòria usats fa poc. Un accés <b>encerta</b> si el seu bloc és a la cache, i <b>falla</b> si cal portar-lo de la memòria principal, que és lenta.</p><p>Aquí no hi ha temps: les instruccions s'executen una rere l'altra, i només mirem les seves càrregues i emmagatzematges (store). La cache té <b>4 línies de 32 bytes</b>: cada línia desa un bloc de 8 floats.</p><p>Fes les <b>tres parts</b> en ordre: al final de cadascuna tornes aquí.</p>"
+          "en": "<p>In Lessons 1 to 5, every load took the same time: the processors had no cache. A <b>cache</b> keeps copies of recently used blocks of memory. An access <b>hits</b> (cache hit) if its block is in the cache, and <b>misses</b> (cache miss) if it must be brought from main memory, which is slow.</p><p>Here there is no time: the instructions run one after another, and we only look at their loads and stores. The cache has <b>4 lines of 32 bytes</b>: each line holds a block of 8 floats.</p><p>Do the <b>three parts</b> in order: at the end of each one you come back here.</p>",
+          "es": "<p>En las lecciones 1 a 5, cada carga (load) tardaba siempre lo mismo: los procesadores no tenían cache. Una <b>cache</b> guarda copias de bloques de memoria usados hace poco. Un acceso <b>acierta</b> (cache hit) si su bloque está en la cache, y <b>falla</b> (cache miss) si hay que traerlo de la memoria principal, que es lenta.</p><p>Aquí no hay tiempo: las instrucciones se ejecutan una tras otra, y solo miramos sus cargas y almacenamientos (store). La cache tiene <b>4 líneas de 32 bytes</b>: cada línea guarda un bloque de 8 floats.</p><p>Haz las <b>tres partes</b> en orden: al final de cada una vuelves aquí.</p>",
+          "ca": "<p>A les lliçons 1 a 5, cada càrrega (load) trigava sempre el mateix: els processadors no tenien cache. Una <b>cache</b> desa còpies de blocs de memòria usats fa poc. Un accés <b>encerta</b> (cache hit) si el seu bloc és a la cache, i <b>falla</b> (cache miss) si cal portar-lo de la memòria principal, que és lenta.</p><p>Aquí no hi ha temps: les instruccions s'executen una rere l'altra, i només mirem les seves càrregues i emmagatzematges (store). La cache té <b>4 línies de 32 bytes</b>: cada línia desa un bloc de 8 floats.</p><p>Fes les <b>tres parts</b> en ordre: al final de cadascuna tornes aquí.</p>"
         },
         "actions": [
           "revertProcessor",
@@ -1177,35 +1177,66 @@
             },
             {
               "targets": [
+                "#pd-memory"
+              ],
+              "actions": [
+                "reveal:processor",
+                "sidePanel:show",
+                "processorPanel:unfold"
+              ],
+              "text": {
+                "en": "<p>In the Processor panel, the box <b>Memory</b> describes the cache of the processor.</p>",
+                "es": "<p>En el panel del procesador, la caja <b>Memoria</b> describe la cache del procesador.</p>",
+                "ca": "<p>Al panell del processador, la caixa <b>Memòria</b> descriu la cache del processador.</p>"
+              }
+            },
+            {
+              "targets": [
+                "#pd-balloon"
+              ],
+              "actions": [
+                "click:#pd-memory",
+                "wait:300"
+              ],
+              "text": {
+                "en": "<p>A click on it: its lines and the size of its blocks. <b>Configure the cache…</b> changes them; in this lesson, the cards change them when needed.</p>",
+                "es": "<p>Un clic en ella: sus líneas y el tamaño de sus bloques. <b>Configurar la cache…</b> los cambia; en esta lección, los cambian las tarjetas cuando hace falta.</p>",
+                "ca": "<p>Un clic a sobre: les seves línies i la mida dels seus blocs. <b>Configura la cache…</b> els canvia; en aquesta lliçó, els canvien les targetes quan cal.</p>"
+              }
+            },
+            {
+              "targets": [
+                ".ct-head"
+              ],
+              "actions": [
+                "click:#pd-memory",
+                "hide:processor",
+                "sidePanel:hide"
+              ],
+              "text": {
+                "en": "<p>A new panel, <b>Cache</b>. Its header says what the cache is like: <b>4 lines</b>, each one holds a block of <b>32 bytes</b>. It simulates which accesses hit and miss, not the time.</p>",
+                "es": "<p>Un panel nuevo, <b>Cache</b>. Su cabecera dice cómo es la cache: <b>4 líneas</b>, en cada una cabe un bloque de <b>32 bytes</b>. Simula qué accesos aciertan y fallan, no el tiempo.</p>",
+                "ca": "<p>Un panell nou, <b>Cache</b>. La seva capçalera diu com és la cache: <b>4 línies</b>, a cadascuna hi cap un bloc de <b>32 bytes</b>. Simula quins accessos encerten i fallen, no el temps.</p>"
+              }
+            },
+            {
+              "targets": [
                 "#ct-map"
               ],
               "text": {
-                "en": "<p>The <b>memory map</b>: the elements of V and W; a mark │ separates the blocks.</p>",
-                "es": "<p>El <b>mapa de memoria</b>: los elementos de V y W; una marca │ separa los bloques.</p>",
-                "ca": "<p>El <b>mapa de memòria</b>: els elements de V i W; una marca │ separa els blocs.</p>"
-              },
-              "actions": [
-                "sidePanel:hide"
-              ]
+                "en": "<p>The <b>memory map</b>: the elements of V and W. A mark │ separates the blocks: a block of 32 bytes holds <b>8 floats</b> (4 bytes each).</p>",
+                "es": "<p>El <b>mapa de memoria</b>: los elementos de V y W. Una marca │ separa los bloques: en un bloque de 32 bytes caben <b>8 floats</b> (de 4 bytes).</p>",
+                "ca": "<p>El <b>mapa de memòria</b>: els elements de V i W. Una marca │ separa els blocs: en un bloc de 32 bytes hi caben <b>8 floats</b> (de 4 bytes).</p>"
+              }
             },
             {
               "targets": [
                 "#ct-cache"
               ],
               "text": {
-                "en": "<p>The <b>cache</b>: the block held by each line, and its order of use (LRU).</p>",
-                "es": "<p>La <b>cache</b>: el bloque que guarda cada línea, y su orden de uso (LRU).</p>",
-                "ca": "<p>La <b>cache</b>: el bloc que desa cada línia, i el seu ordre d'ús (LRU).</p>"
-              }
-            },
-            {
-              "targets": [
-                "#ct-table"
-              ],
-              "text": {
-                "en": "<p>The <b>table of accesses</b>: each access, with its address, its block and the result.</p>",
-                "es": "<p>La <b>tabla de accesos</b>: cada acceso, con su dirección, su bloque y el resultado.</p>",
-                "ca": "<p>La <b>taula d'accessos</b>: cada accés, amb la seva adreça, el seu bloc i el resultat.</p>"
+                "en": "<p>The <b>cache</b>: its 4 lines, empty at the start (—).</p>",
+                "es": "<p>La <b>cache</b>: sus 4 líneas, vacías al principio (—).</p>",
+                "ca": "<p>La <b>cache</b>: les seves 4 línies, buides al principi (—).</p>"
               }
             },
             {
@@ -1216,9 +1247,40 @@
                 "cacheTrace:step=1"
               ],
               "text": {
-                "en": "<p>▶ goes on one access.</p>",
-                "es": "<p>▶ avanza un acceso.</p>",
-                "ca": "<p>▶ avança un accés.</p>"
+                "en": "<p>▶ runs the first access, V[0]. Its block has never been in the cache: a <b>cold miss</b>.</p>",
+                "es": "<p>▶ ejecuta el primer acceso, V[0]. Su bloque nunca ha estado en la cache: un <b>fallo en frío</b> (cold miss).</p>",
+                "ca": "<p>▶ executa el primer accés, V[0]. El seu bloc mai no ha estat a la cache: una <b>fallada en fred</b> (cold miss).</p>"
+              }
+            },
+            {
+              "targets": [
+                "#ct-map .ct-cell.ct-in",
+                "#ct-map .ct-cell.ct-now"
+              ],
+              "text": {
+                "en": "<p>In green, the block B0 (V[0] to V[7]): it has been brought from the memory. Framed, V[0], the element that the program asked for.</p>",
+                "es": "<p>En verde, el bloque B0 (V[0] a V[7]): se ha traído de la memoria. Enmarcado, V[0], el dato que ha pedido el programa.</p>",
+                "ca": "<p>En verd, el bloc B0 (V[0] a V[7]): s'ha portat de la memòria. Emmarcat, V[0], la dada que ha demanat el programa.</p>"
+              }
+            },
+            {
+              "targets": [
+                "#ct-line-0"
+              ],
+              "text": {
+                "en": "<p>The line L0 holds now a copy of the block: its tag is <b>B0</b>.</p>",
+                "es": "<p>La línea L0 guarda ahora una copia del bloque: su etiqueta (tag) es <b>B0</b>.</p>",
+                "ca": "<p>La línia L0 desa ara una còpia del bloc: la seva etiqueta (tag) és <b>B0</b>.</p>"
+              }
+            },
+            {
+              "targets": [
+                "#ct-table .ct-row-now"
+              ],
+              "text": {
+                "en": "<p>The <b>table of accesses</b>, a row per access: the instruction, the element, its address and its block, the result and the line.</p>",
+                "es": "<p>La <b>tabla de accesos</b>, una fila por acceso: la instrucción, el elemento, su dirección y su bloque, el resultado y la línea.</p>",
+                "ca": "<p>La <b>taula d'accessos</b>, una fila per accés: la instrucció, l'element, la seva adreça i el seu bloc, el resultat i la línia.</p>"
               }
             },
             {
@@ -1226,9 +1288,9 @@
                 "#ct-message"
               ],
               "text": {
-                "en": "<p>Access 1, V[0], <b>misses</b>: it is the first one of its block. The line above the map explains each access.</p>",
-                "es": "<p>El acceso 1, V[0], <b>falla</b>: es el primero de su bloque. La línea encima del mapa explica cada acceso.</p>",
-                "ca": "<p>L'accés 1, V[0], <b>falla</b>: és el primer del seu bloc. La línia damunt del mapa explica cada accés.</p>"
+                "en": "<p>The line above the map explains each access.</p>",
+                "es": "<p>La línea encima del mapa explica cada acceso.</p>",
+                "ca": "<p>La línia damunt del mapa explica cada accés.</p>"
               }
             },
             {
@@ -1243,10 +1305,14 @@
             }
           ],
           "end": [
+            "hide:processor",
             "sidePanel:hide",
             "cacheTrace:step=1"
           ]
-        }
+        },
+        "allow": [
+          "processor.cache"
+        ]
       },
       {
         "id": "q-base",

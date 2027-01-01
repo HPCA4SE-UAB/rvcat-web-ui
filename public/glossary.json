@@ -1344,6 +1344,134 @@
         "es": "<p>Una instrucción de números reales que calcula a × b + c en una sola operación, con un único redondeo al final (por eso es <i>fusionada</i>): es más precisa y más rápida que una multiplicación seguida de una suma.</p><p>Es la operación básica de muchos cálculos numéricos: productos escalares, multiplicación de matrices, polinomios. Los procesadores actuales tienen instrucciones FMA escalares y vectoriales (SIMD), con una latencia de 4 o 5 ciclos y, a menudo, dos unidades que pueden empezar una cada ciclo.</p><p>En RVCAT es el tipo FLOAT.FMA, por ejemplo <code>t3 = t4*t2 + t3</code>: lee tres operandos y escribe un resultado.</p>",
         "ca": "<p>Una instrucció de nombres reals que calcula a × b + c en una sola operació, amb un únic arrodoniment al final (per això és <i>fusionada</i>): és més precisa i més ràpida que una multiplicació seguida d'una suma.</p><p>És l'operació bàsica de molts càlculs numèrics: productes escalars, multiplicació de matrius, polinomis. Els processadors actuals tenen instruccions FMA escalars i vectorials (SIMD), amb una latència de 4 o 5 cicles i, sovint, dues unitats que en poden començar una cada cicle.</p><p>A RVCAT és el tipus FLOAT.FMA, per exemple <code>t3 = t4*t2 + t3</code>: llegeix tres operands i escriu un resultat.</p>"
       }
+    },
+    "coldmiss": {
+      "term": {
+        "en": "Cold miss",
+        "es": "Fallo en frío (cold miss)",
+        "ca": "Fallada en fred (cold miss)"
+      },
+      "forms": {
+        "en": [
+          "cold miss",
+          "cold misses"
+        ],
+        "es": [
+          "fallo en frío",
+          "fallos en frío",
+          "cold miss",
+          "cold misses"
+        ],
+        "ca": [
+          "fallada en fred",
+          "fallades en fred",
+          "cold miss",
+          "cold misses"
+        ]
+      },
+      "def": {
+        "en": "<p>A cache miss of the first access to a block: the block has never been in the cache. Also called a compulsory miss.</p><p>A program has at least one cold miss per block of its data, whatever the size of the cache. With data read in order, one access of each block misses, and the others hit (spatial locality): larger blocks, fewer cold misses.</p>",
+        "es": "<p>Un fallo de la cache del primer acceso a un bloque: el bloque nunca ha estado en la cache. También se llama fallo obligatorio (compulsory miss).</p><p>Un programa tiene al menos un fallo en frío por cada bloque de sus datos, sea cual sea el tamaño de la cache. Con datos leídos en orden, falla un acceso de cada bloque y los demás aciertan (localidad espacial): con bloques más grandes, menos fallos en frío.</p>",
+        "ca": "<p>Una fallada de la cache del primer accés a un bloc: el bloc mai no ha estat a la cache. També s'anomena fallada obligatòria (compulsory miss).</p><p>Un programa té almenys una fallada en fred per cada bloc de les seves dades, sigui quina sigui la mida de la cache. Amb dades llegides en ordre, falla un accés de cada bloc i els altres encerten (localitat espacial): amb blocs més grans, menys fallades en fred.</p>"
+      }
+    },
+    "capacitymiss": {
+      "term": {
+        "en": "Capacity miss",
+        "es": "Fallo de capacidad (capacity miss)",
+        "ca": "Fallada de capacitat (capacity miss)"
+      },
+      "forms": {
+        "en": [
+          "capacity miss",
+          "capacity misses"
+        ],
+        "es": [
+          "fallo de capacidad",
+          "fallos de capacidad",
+          "capacity miss",
+          "capacity misses"
+        ],
+        "ca": [
+          "fallada de capacitat",
+          "fallades de capacitat",
+          "capacity miss",
+          "capacity misses"
+        ]
+      },
+      "def": {
+        "en": "<p>A cache miss to a block that was in the cache before, but was evicted to make room for other blocks: the data that the program uses again do not fit in the cache.</p><p>A larger cache, or a program that uses its data again sooner (working in pieces that fit in the cache, for example), avoids them. In RVCAT the cache is fully associative with LRU replacement: every miss that is not cold is a capacity miss.</p>",
+        "es": "<p>Un fallo de la cache a un bloque que estuvo en la cache, pero fue expulsado para dejar sitio a otros bloques: los datos que el programa vuelve a usar no caben en la cache.</p><p>Los evita una cache más grande, o un programa que vuelve a usar sus datos antes (trabajando por trozos que caben en la cache, por ejemplo). En RVCAT la cache es totalmente asociativa con reemplazo LRU: todo fallo que no es en frío es de capacidad.</p>",
+        "ca": "<p>Una fallada de la cache a un bloc que havia estat a la cache, però que en va ser expulsat per fer lloc a altres blocs: les dades que el programa torna a fer servir no caben a la cache.</p><p>Les evita una cache més gran, o un programa que torna a fer servir les seves dades abans (treballant per trossos que caben a la cache, per exemple). A RVCAT la cache és totalment associativa amb reemplaçament LRU: tota fallada que no és en fred és de capacitat.</p>"
+      }
+    },
+    "cachemiss": {
+      "term": {
+        "en": "Cache miss",
+        "es": "Fallo de la cache (cache miss)",
+        "ca": "Fallada de la cache (cache miss)"
+      },
+      "forms": {
+        "en": [
+          "cache miss",
+          "cache misses"
+        ],
+        "es": [
+          "fallo de la cache",
+          "fallos de la cache",
+          "fallo de cache",
+          "fallos de cache",
+          "cache miss",
+          "cache misses"
+        ],
+        "ca": [
+          "fallada de la cache",
+          "fallades de la cache",
+          "fallada de cache",
+          "fallades de cache",
+          "cache miss",
+          "cache misses"
+        ]
+      },
+      "def": {
+        "en": "<p>An access whose block is not in the cache. The block must be brought from the next level (the main memory, in RVCAT), and it is copied into a line of the cache; when the cache is full, it replaces another block (in RVCAT, the least recently used, LRU).</p><p>A miss takes much longer than a hit: tens or hundreds of cycles. Kinds: <b>cold</b> (the first access to the block) and <b>capacity</b> (the block was evicted before). The miss rate is the misses ÷ the accesses.</p>",
+        "es": "<p>Un acceso cuyo bloque no está en la cache. Hay que traer el bloque del nivel siguiente (la memoria principal, en RVCAT), y se copia en una línea de la cache; si la cache está llena, reemplaza a otro bloque (en RVCAT, el usado hace más tiempo, LRU).</p><p>Un fallo tarda mucho más que un acierto: decenas o cientos de ciclos. Tipos: <b>en frío</b> (el primer acceso al bloque) y <b>de capacidad</b> (el bloque se expulsó antes). La tasa de fallos es los fallos ÷ los accesos.</p>",
+        "ca": "<p>Un accés el bloc del qual no és a la cache. Cal portar el bloc del nivell següent (la memòria principal, a RVCAT), i es copia en una línia de la cache; si la cache és plena, reemplaça un altre bloc (a RVCAT, el que fa més temps que es va fer servir, LRU).</p><p>Una fallada triga molt més que un encert: desenes o centenars de cicles. Tipus: <b>en fred</b> (el primer accés al bloc) i <b>de capacitat</b> (el bloc es va expulsar abans). La taxa de fallades és les fallades ÷ els accessos.</p>"
+      }
+    },
+    "cachehit": {
+      "term": {
+        "en": "Cache hit",
+        "es": "Acierto de la cache (cache hit)",
+        "ca": "Encert de la cache (cache hit)"
+      },
+      "forms": {
+        "en": [
+          "cache hit",
+          "cache hits"
+        ],
+        "es": [
+          "acierto de la cache",
+          "aciertos de la cache",
+          "acierto",
+          "aciertos",
+          "cache hit",
+          "cache hits"
+        ],
+        "ca": [
+          "encert de la cache",
+          "encerts de la cache",
+          "encert",
+          "encerts",
+          "cache hit",
+          "cache hits"
+        ]
+      },
+      "def": {
+        "en": "<p>An access whose block is in the cache: the data is read from the copy of the cache, with the latency of the instruction (a few cycles), without going to the main memory.</p><p>A program hits when it uses again data that it used a short time ago (temporal locality), or data next to them, in the same block (spatial locality).</p>",
+        "es": "<p>Un acceso cuyo bloque está en la cache: el dato se lee de la copia de la cache, con la latencia de la instrucción (unos pocos ciclos), sin ir a la memoria principal.</p><p>Un programa acierta cuando vuelve a usar datos que usó hace poco (localidad temporal), o datos cercanos a ellos, en el mismo bloque (localidad espacial).</p>",
+        "ca": "<p>Un accés el bloc del qual és a la cache: la dada es llegeix de la còpia de la cache, amb la latència de la instrucció (uns pocs cicles), sense anar a la memòria principal.</p><p>Un programa encerta quan torna a fer servir dades que va fer servir fa poc (localitat temporal), o dades properes, al mateix bloc (localitat espacial).</p>"
+      }
     }
   }
 }

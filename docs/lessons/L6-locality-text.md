@@ -10,7 +10,7 @@ The accesses of five programs to the cache, one by one and without time: cold an
 
 *id: `welcome` · step*
 
-In Lessons 1 to 5, every load took the same time: the processors had no cache. A **cache** keeps copies of recently used blocks of memory. An access **hits** if its block is in the cache, and **misses** if it must be brought from main memory, which is slow.
+In Lessons 1 to 5, every load took the same time: the processors had no cache. A **cache** keeps copies of recently used blocks of memory. An access **hits** (cache hit) if its block is in the cache, and **misses** (cache miss) if it must be brought from main memory, which is slow.
 
 Here there is no time: the instructions run one after another, and we only look at their loads and stores. The cache has **4 lines of 32 bytes**: each line holds a block of 8 floats.
 
@@ -32,35 +32,55 @@ End: Summary of the lesson
 
 Go through the trace of Base (V[i] + W[i], N = 64), and read the explanation of each access.
 
-**C2.1** (Box 1/8)
+**C2.1** (Box 1/13)
 
 The program Base, which you know from Lesson 1: it adds the elements of two **vectors** (arrays) of floats, V and W.
 
-**C2.2** (Box 2/8)
+**C2.2** (Box 2/13)
 
 Each iteration reads V[i] and W[i] from the memory (two loads), in the order i = 0, 1, 2… up to N − 1 = 63.
 
-**C2.3** (Box 3/8)
+**C2.3** (Box 3/13)
 
-The **memory map**: the elements of V and W; a mark │ separates the blocks.
+In the Processor panel, the box **Memory** describes the cache of the processor.
 
-**C2.4** (Box 4/8)
+**C2.4** (Box 4/13)
 
-The **cache**: the block held by each line, and its order of use (LRU).
+A click on it: its lines and the size of its blocks. **Configure the cache…** changes them; in this lesson, the cards change them when needed.
 
-**C2.5** (Box 5/8)
+**C2.5** (Box 5/13)
 
-The **table of accesses**: each access, with its address, its block and the result.
+A new panel, **Cache**. Its header says what the cache is like: **4 lines**, each one holds a block of **32 bytes**. It simulates which accesses hit and miss, not the time.
 
-**C2.6** (Box 6/8)
+**C2.6** (Box 6/13)
 
-▶ goes on one access.
+The **memory map**: the elements of V and W. A mark │ separates the blocks: a block of 32 bytes holds **8 floats** (4 bytes each).
 
-**C2.7** (Box 7/8)
+**C2.7** (Box 7/13)
 
-Access 1, V[0], **misses**: it is the first one of its block. The line above the map explains each access.
+The **cache**: its 4 lines, empty at the start (—).
 
-**C2.8** (Box 8/8)
+**C2.8** (Box 8/13)
+
+▶ runs the first access, V[0]. Its block has never been in the cache: a **cold miss**.
+
+**C2.9** (Box 9/13)
+
+In green, the block B0 (V[0] to V[7]): it has been brought from the memory. Framed, V[0], the element that the program asked for.
+
+**C2.10** (Box 10/13)
+
+The line L0 holds now a copy of the block: its tag is **B0**.
+
+**C2.11** (Box 11/13)
+
+The **table of accesses**, a row per access: the instruction, the element, its address and its block, the result and the line.
+
+**C2.12** (Box 12/13)
+
+The line above the map explains each access.
+
+**C2.13** (Box 13/13)
 
 ◀ goes back; ◀F F▶ jump from miss to miss; ⏮ ⏭ go to the start and to the end; ▶▶ plays the trace.
 
@@ -401,7 +421,7 @@ Los accesos de cinco programas a la cache, uno a uno y sin tiempo: fallos en fr�
 
 *id: `welcome` · step*
 
-En las lecciones 1 a 5, cada carga (load) tardaba siempre lo mismo: los procesadores no tenían cache. Una **cache** guarda copias de bloques de memoria usados hace poco. Un acceso **acierta** si su bloque está en la cache, y **falla** si hay que traerlo de la memoria principal, que es lenta.
+En las lecciones 1 a 5, cada carga (load) tardaba siempre lo mismo: los procesadores no tenían cache. Una **cache** guarda copias de bloques de memoria usados hace poco. Un acceso **acierta** (cache hit) si su bloque está en la cache, y **falla** (cache miss) si hay que traerlo de la memoria principal, que es lenta.
 
 Aquí no hay tiempo: las instrucciones se ejecutan una tras otra, y solo miramos sus cargas y almacenamientos (store). La cache tiene **4 líneas de 32 bytes**: cada línea guarda un bloque de 8 floats.
 
@@ -423,35 +443,55 @@ Final: Resumen de la lección
 
 Recorre la traza de Base (V[i] + W[i], N = 64), y lee la explicación de cada acceso.
 
-**C2.1** (Recuadro 1/8)
+**C2.1** (Recuadro 1/13)
 
 El programa Base, que conoces de la lección 1: suma los elementos de dos **vectores** (arrays) de floats, V y W.
 
-**C2.2** (Recuadro 2/8)
+**C2.2** (Recuadro 2/13)
 
 Cada iteración lee V[i] y W[i] de la memoria (dos cargas, load), en el orden i = 0, 1, 2… hasta N − 1 = 63.
 
-**C2.3** (Recuadro 3/8)
+**C2.3** (Recuadro 3/13)
 
-El **mapa de memoria**: los elementos de V y W; una marca │ separa los bloques.
+En el panel del procesador, la caja **Memoria** describe la cache del procesador.
 
-**C2.4** (Recuadro 4/8)
+**C2.4** (Recuadro 4/13)
 
-La **cache**: el bloque que guarda cada línea, y su orden de uso (LRU).
+Un clic en ella: sus líneas y el tamaño de sus bloques. **Configurar la cache…** los cambia; en esta lección, los cambian las tarjetas cuando hace falta.
 
-**C2.5** (Recuadro 5/8)
+**C2.5** (Recuadro 5/13)
 
-La **tabla de accesos**: cada acceso, con su dirección, su bloque y el resultado.
+Un panel nuevo, **Cache**. Su cabecera dice cómo es la cache: **4 líneas**, en cada una cabe un bloque de **32 bytes**. Simula qué accesos aciertan y fallan, no el tiempo.
 
-**C2.6** (Recuadro 6/8)
+**C2.6** (Recuadro 6/13)
 
-▶ avanza un acceso.
+El **mapa de memoria**: los elementos de V y W. Una marca │ separa los bloques: en un bloque de 32 bytes caben **8 floats** (de 4 bytes).
 
-**C2.7** (Recuadro 7/8)
+**C2.7** (Recuadro 7/13)
 
-El acceso 1, V[0], **falla**: es el primero de su bloque. La línea encima del mapa explica cada acceso.
+La **cache**: sus 4 líneas, vacías al principio (—).
 
-**C2.8** (Recuadro 8/8)
+**C2.8** (Recuadro 8/13)
+
+▶ ejecuta el primer acceso, V[0]. Su bloque nunca ha estado en la cache: un **fallo en frío** (cold miss).
+
+**C2.9** (Recuadro 9/13)
+
+En verde, el bloque B0 (V[0] a V[7]): se ha traído de la memoria. Enmarcado, V[0], el dato que ha pedido el programa.
+
+**C2.10** (Recuadro 10/13)
+
+La línea L0 guarda ahora una copia del bloque: su etiqueta (tag) es **B0**.
+
+**C2.11** (Recuadro 11/13)
+
+La **tabla de accesos**, una fila por acceso: la instrucción, el elemento, su dirección y su bloque, el resultado y la línea.
+
+**C2.12** (Recuadro 12/13)
+
+La línea encima del mapa explica cada acceso.
+
+**C2.13** (Recuadro 13/13)
 
 ◀ retrocede; ◀F F▶ saltan de fallo en fallo; ⏮ ⏭ van al principio y al final; ▶▶ reproduce la traza.
 
@@ -792,7 +832,7 @@ Els accessos de cinc programes a la cache, un a un i sense temps: fallades en fr
 
 *id: `welcome` · step*
 
-A les lliçons 1 a 5, cada càrrega (load) trigava sempre el mateix: els processadors no tenien cache. Una **cache** desa còpies de blocs de memòria usats fa poc. Un accés **encerta** si el seu bloc és a la cache, i **falla** si cal portar-lo de la memòria principal, que és lenta.
+A les lliçons 1 a 5, cada càrrega (load) trigava sempre el mateix: els processadors no tenien cache. Una **cache** desa còpies de blocs de memòria usats fa poc. Un accés **encerta** (cache hit) si el seu bloc és a la cache, i **falla** (cache miss) si cal portar-lo de la memòria principal, que és lenta.
 
 Aquí no hi ha temps: les instruccions s'executen una rere l'altra, i només mirem les seves càrregues i emmagatzematges (store). La cache té **4 línies de 32 bytes**: cada línia desa un bloc de 8 floats.
 
@@ -814,35 +854,55 @@ Final: Resum de la lliçó
 
 Recorre la traça de Base (V[i] + W[i], N = 64), i llegeix l'explicació de cada accés.
 
-**C2.1** (Requadre 1/8)
+**C2.1** (Requadre 1/13)
 
 El programa Base, que coneixes de la lliçó 1: suma els elements de dos **vectors** (arrays) de floats, V i W.
 
-**C2.2** (Requadre 2/8)
+**C2.2** (Requadre 2/13)
 
 Cada iteració llegeix V[i] i W[i] de la memòria (dues càrregues, load), en l'ordre i = 0, 1, 2… fins a N − 1 = 63.
 
-**C2.3** (Requadre 3/8)
+**C2.3** (Requadre 3/13)
 
-El **mapa de memòria**: els elements de V i W; una marca │ separa els blocs.
+Al panell del processador, la caixa **Memòria** descriu la cache del processador.
 
-**C2.4** (Requadre 4/8)
+**C2.4** (Requadre 4/13)
 
-La **cache**: el bloc que desa cada línia, i el seu ordre d'ús (LRU).
+Un clic a sobre: les seves línies i la mida dels seus blocs. **Configura la cache…** els canvia; en aquesta lliçó, els canvien les targetes quan cal.
 
-**C2.5** (Requadre 5/8)
+**C2.5** (Requadre 5/13)
 
-La **taula d'accessos**: cada accés, amb la seva adreça, el seu bloc i el resultat.
+Un panell nou, **Cache**. La seva capçalera diu com és la cache: **4 línies**, a cadascuna hi cap un bloc de **32 bytes**. Simula quins accessos encerten i fallen, no el temps.
 
-**C2.6** (Requadre 6/8)
+**C2.6** (Requadre 6/13)
 
-▶ avança un accés.
+El **mapa de memòria**: els elements de V i W. Una marca │ separa els blocs: en un bloc de 32 bytes hi caben **8 floats** (de 4 bytes).
 
-**C2.7** (Requadre 7/8)
+**C2.7** (Requadre 7/13)
 
-L'accés 1, V[0], **falla**: és el primer del seu bloc. La línia damunt del mapa explica cada accés.
+La **cache**: les seves 4 línies, buides al principi (—).
 
-**C2.8** (Requadre 8/8)
+**C2.8** (Requadre 8/13)
+
+▶ executa el primer accés, V[0]. El seu bloc mai no ha estat a la cache: una **fallada en fred** (cold miss).
+
+**C2.9** (Requadre 9/13)
+
+En verd, el bloc B0 (V[0] a V[7]): s'ha portat de la memòria. Emmarcat, V[0], la dada que ha demanat el programa.
+
+**C2.10** (Requadre 10/13)
+
+La línia L0 desa ara una còpia del bloc: la seva etiqueta (tag) és **B0**.
+
+**C2.11** (Requadre 11/13)
+
+La **taula d'accessos**, una fila per accés: la instrucció, l'element, la seva adreça i el seu bloc, el resultat i la línia.
+
+**C2.12** (Requadre 12/13)
+
+La línia damunt del mapa explica cada accés.
+
+**C2.13** (Requadre 13/13)
 
 ◀ retrocedeix; ◀F F▶ salten de fallada en fallada; ⏮ ⏭ van al principi i al final; ▶▶ reprodueix la traça.
 

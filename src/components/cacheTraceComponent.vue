@@ -572,9 +572,9 @@
                  :title="t('Updates of main memory so far: modified blocks evicted from the cache (✎ → MM)')">{{ t('MM updates') }} <b :class="{ 'ct-zoom': z('count-writebacks') }">{{ sofar.writebacks }}</b></div>
           </div>
           <div class="ct-cache-rows" ref="cacheBox">
-            <table class="ct-cache-table">
+            <table class="ct-cache-table" :title="t('The lines of the cache after this access: the block held by each one and its order of use (LRU)')">
               <colgroup><col :style="{ width: cacheCols.line + 2 + 'ch' }"><col :style="{ width: cacheCols.tag + 2 + 'ch' }"><col><col :style="{ width: cacheCols.lru + 2 + 'ch' }"><col :style="{ width: cacheCols.m + 2 + 'ch' }"></colgroup>
-              <thead><tr><th>{{ t('Line') }}</th><th :title="t('The identifier of the block held by the line')">{{ t('Tag') }}</th><th :title="t('The elements held by the block')">{{ t('Contents') }}</th><th :title="t('Order of use: 1 = the most recently used')">LRU</th><th :title="t('Modified (dirty)')">M</th></tr></thead>
+              <thead><tr><th :title="t('A line of the cache holds a copy of one block of the memory')">{{ t('Line') }}</th><th :title="t('The block held by the line (B3: the block 3 of the memory); —: an empty line')">{{ t('Tag') }}</th><th :title="t('The elements of the arrays held by the block')">{{ t('Contents') }}</th><th :title="t('Order of use: 1 = the most recently used; a miss with the cache full replaces the line with the largest number')">LRU</th><th :title="t('Modified (dirty): a STORE wrote in the block; when it is evicted, it is written back to main memory')">M</th></tr></thead>
               <tbody>
                 <tr v-for="l in lines" :key="l.line" :id="'ct-line-' + l.line"
                     :class="{ 'ct-line-now': marked && marked.line === l.line, ['ct-line-' + (marked?.result ?? '')]: marked && marked.line === l.line }">
@@ -606,12 +606,12 @@
             </tbody>
           </table>
         </div>
-        <div v-else class="ct-table" id="ct-table" @wheel.prevent="onTableWheel" :title="t('Click a row to go to that access; the wheel moves one access.')">
+        <div v-else class="ct-table" id="ct-table" @wheel.prevent="onTableWheel" :title="t('The accesses of the program in program order, one per row: the current one is framed (green: hit; red: miss), and the next ones are grey. Click a row to go to that access; the wheel moves one access.')">
           <table>
             <colgroup><col style="width: calc(10ch + 18px)"><col style="width: 6.5ch"><col><col style="width: 12ch"><col v-if="trace.registers" style="width: 12ch"><col style="width: 10ch"><col style="width: 8ch"><col style="width: 21ch"><col style="width: 7ch"><col style="width: 11ch"></colgroup>
             <thead><tr><th :title="labels ? t('Iteration of each loop, from the outermost to the innermost') : t('Iteration of the loop and, in parentheses, the repetition (a call of the function, or an iteration of an outer loop)')">{{ labels ? t('It.') : t('It.(rep.)') }}</th><th :title="t('R: read (LOAD) · W: write (STORE) · P: prefetch (PREFETCH)')">R/W</th>
-              <th>{{ t('Instruction') }}</th><th>{{ t('Element') }}</th><th v-if="trace.registers" :title="t('The value read (LOAD) or written (STORE)')">{{ t('Value') }}</th><th>{{ t('Address') }}</th><th>{{ t('Block') }}</th>
-              <th>{{ t('Result') }}</th><th>{{ t('Line') }}</th><th :title="t('The block evicted; ✎: it was modified, and it is written back to main memory')">{{ t('Evicted') }}</th></tr></thead>
+              <th :title="t('The instruction of the program (Program panel) that makes the access')">{{ t('Instruction') }}</th><th :title="t('The element of the array accessed: V[3] is the element 3 of V')">{{ t('Element') }}</th><th v-if="trace.registers" :title="t('The value read (LOAD) or written (STORE)')">{{ t('Value') }}</th><th :title="t('Memory address of the element, in bytes: the start of its array + index × size of an element (hex: in hexadecimal)')">{{ t('Address') }}</th><th :title="t('The memory block that holds the element: address ÷ size of a block')">{{ t('Block') }}</th>
+              <th :title="t('Hit: the block is in the cache. Cold miss: the first access to the block. Capacity miss: the block was in the cache, but it was evicted')">{{ t('Result') }}</th><th :title="t('The line of the cache that holds the block (on a miss, where it is copied)')">{{ t('Line') }}</th><th :title="t('On a miss with the cache full: the block replaced, the least recently used (LRU); ✎: it was modified, and it is written back to main memory')">{{ t('Evicted') }}</th></tr></thead>
             <tbody>
               <tr v-for="r in tableRows" :key="r.i" :class="{ 'ct-row-zoom': z('row') && r.i === step - 1, 'ct-row-now': r.i === step - 1, 'ct-row-hit': r.i === step - 1 && isHit(r.s.result), 'ct-row-miss': r.i === step - 1 && !isHit(r.s.result), 'ct-future': r.i >= step }"
                   @click="stop(); go(r.i + 1)" @mouseenter="hoverRow(r.s)" @mouseleave="hoverRow(null)">
