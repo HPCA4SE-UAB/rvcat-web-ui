@@ -325,7 +325,7 @@ MV-rows computes Y = A·X, with A of 8×8 floats. The inner loop (j) goes throug
 
 **C15.2** (Box 2/3)
 
-RVCAT repeats the inner loop 8 times (**Rep = 8**), once per row: in the table of accesses, the number in parentheses is the iteration i of the outer loop.
+In the table of accesses, the column **It.** gives the iteration i of the outer loop and j of the inner one: **2.5** is i = 2, j = 5.
 
 **C15.3** (Box 3/3)
 
@@ -766,7 +766,7 @@ MV-rows calcula Y = A·X, con A de 8×8 floats. El bucle interno (j) recorre una
 
 **C15.2** (Recuadro 2/3)
 
-RVCAT repite el bucle interno 8 veces (**Rep = 8**), una por fila: en la tabla de accesos, el número entre paréntesis es la iteración i del bucle externo.
+En la tabla de accesos, la columna **It.** da la iteración i del bucle externo y j del interno: **2.5** es i = 2, j = 5.
 
 **C15.3** (Recuadro 3/3)
 
@@ -1207,7 +1207,7 @@ MV-rows calcula Y = A·X, amb A de 8×8 floats. El bucle intern (j) recorre una 
 
 **C15.2** (Requadre 2/3)
 
-RVCAT repeteix el bucle intern 8 vegades (**Rep = 8**), una per fila: a la taula d'accessos, el nombre entre parèntesis és la iteració i del bucle extern.
+A la taula d'accessos, la columna **It.** dona la iteració i del bucle extern i j de l'intern: **2.5** és i = 2, j = 5.
 
 **C15.3** (Requadre 3/3)
 

@@ -447,11 +447,11 @@
     },
     {
       "name": "REVCOPY",
-      "description": "void revcopy(float V[], float W[], int N)\n{\n  for (int i=0; i<N; i++)\n    W[i] = V[N-1-i];\n}",
+      "description": "void revcopy(float V[], float W[], int N)\n{\n  for (int i=0, k=N-1; i<N; i++, k--)\n    W[i] = V[k];\n}",
       "sourceNote": {
-        "en": "V read backward, W written forward",
-        "es": "V leído hacia atrás, W escrito hacia adelante",
-        "ca": "V llegit cap enrere, W escrit cap endavant"
+        "en": "executable: random values; V read backward (k = N-1-i), W written forward",
+        "es": "ejecutable: valores aleatorios; V leído hacia atrás (k = N-1-i), W escrito hacia adelante",
+        "ca": "executable: valors aleatoris; V llegit cap enrere (k = N-1-i), W escrit cap endavant"
       },
       "compile": "gcc -O2 revcopy.c -o REVCOPY",
       "N": 64,
@@ -486,6 +486,12 @@
           "size": "word"
         },
         {
+          "name": "k",
+          "role": "index",
+          "type": "INT",
+          "size": "word"
+        },
+        {
           "name": "c",
           "role": "condition",
           "type": "INT",
@@ -498,19 +504,67 @@
           "size": "word"
         }
       ],
-      "data": null,
+      "data": {
+        "seed": 2,
+        "arrays": {
+          "V": {
+            "length": "N",
+            "init": {
+              "kind": "random",
+              "min": 0,
+              "max": 1
+            }
+          },
+          "W": {
+            "length": "N"
+          }
+        },
+        "registers": {},
+        "results": [
+          "W"
+        ]
+      },
       "instruction_list": [
         {
-          "text": "t = V[N-1-i]",
+          "text": "i = 0",
+          "type": "INT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "i",
+          "source1": "",
+          "source2": "",
+          "source3": "",
+          "constant": "0",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 3
+        },
+        {
+          "text": "k = N - 1",
+          "type": "INT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "k",
+          "source1": "N",
+          "source2": "",
+          "source3": "",
+          "constant": "1",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 3
+        },
+        {
+          "label": "Loop",
+          "text": "t = V[k]",
           "type": "MEM",
           "oper": "LOAD",
           "size": "word",
           "destin": "t",
-          "source1": "i",
+          "source1": "k",
           "source2": "V",
           "source3": "",
-          "constant": "1",
-          "stride": -1,
+          "constant": "",
+          "stride": 0,
           "lanes": 1,
           "cLine": 4
         },
@@ -524,7 +578,7 @@
           "source2": "W",
           "source3": "i",
           "constant": "",
-          "stride": 1,
+          "stride": 0,
           "lanes": 1,
           "cLine": 4
         },
@@ -538,6 +592,22 @@
           "source2": "",
           "source3": "",
           "constant": "1",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 3
+        },
+        {
+          "text": "k = k - 1",
+          "type": "INT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "k",
+          "source1": "k",
+          "source2": "",
+          "source3": "",
+          "constant": "1",
+          "stride": 1,
+          "lanes": 1,
           "cLine": 3
         },
         {
@@ -550,10 +620,12 @@
           "source2": "N",
           "source3": "",
           "constant": "",
+          "stride": 1,
+          "lanes": 1,
           "cLine": 3
         },
         {
-          "text": "if c go back",
+          "text": "if c go to Loop",
           "type": "BRANCH",
           "oper": "",
           "size": "",
@@ -563,6 +635,7 @@
           "source3": "",
           "constant": "",
           "stride": 1,
+          "lanes": 1,
           "cLine": 3
         }
       ],
@@ -572,9 +645,9 @@
       "name": "STRIDE3",
       "description": "float sum3(float V[], int N)\n{\n  float sum = 0;\n  for (int i=0; i<N; i++)\n    sum = sum + V[3*i];\n  return sum;\n}",
       "sourceNote": {
-        "en": "one element out of every 3",
-        "es": "un elemento de cada 3",
-        "ca": "un element de cada 3"
+        "en": "executable: random values; one element out of every 3 (k = 3*i)",
+        "es": "ejecutable: valores aleatorios; un elemento de cada 3 (k = 3*i)",
+        "ca": "executable: valors aleatoris; un element de cada 3 (k = 3*i)"
       },
       "compile": "gcc -O2 sum_stride3.c -o STRIDE3",
       "N": 64,
@@ -609,6 +682,12 @@
           "size": "word"
         },
         {
+          "name": "k",
+          "role": "index",
+          "type": "INT",
+          "size": "word"
+        },
+        {
           "name": "c",
           "role": "condition",
           "type": "INT",
@@ -621,19 +700,78 @@
           "size": "word"
         }
       ],
-      "data": null,
+      "data": {
+        "seed": 2,
+        "arrays": {
+          "V": {
+            "length": "3*N",
+            "init": {
+              "kind": "random",
+              "min": 0,
+              "max": 1
+            }
+          }
+        },
+        "registers": {},
+        "results": [
+          "sum"
+        ]
+      },
       "instruction_list": [
         {
-          "text": "t = V[3*i]",
+          "text": "sum = 0.0",
+          "type": "FLOAT",
+          "oper": "ADD",
+          "size": "single",
+          "destin": "sum",
+          "source1": "",
+          "source2": "",
+          "source3": "",
+          "constant": "0.0",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 3
+        },
+        {
+          "text": "i = 0",
+          "type": "INT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "i",
+          "source1": "",
+          "source2": "",
+          "source3": "",
+          "constant": "0",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 4
+        },
+        {
+          "text": "k = 0",
+          "type": "INT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "k",
+          "source1": "",
+          "source2": "",
+          "source3": "",
+          "constant": "0",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 4
+        },
+        {
+          "label": "Loop",
+          "text": "t = V[k]",
           "type": "MEM",
           "oper": "LOAD",
           "size": "word",
           "destin": "t",
-          "source1": "i",
+          "source1": "k",
           "source2": "V",
           "source3": "",
           "constant": "",
-          "stride": 3,
+          "stride": 0,
           "lanes": 1,
           "cLine": 5
         },
@@ -647,7 +785,23 @@
           "source2": "t",
           "source3": "",
           "constant": "",
+          "stride": 1,
+          "lanes": 1,
           "cLine": 5
+        },
+        {
+          "text": "k = k + 3",
+          "type": "INT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "k",
+          "source1": "k",
+          "source2": "",
+          "source3": "",
+          "constant": "3",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 4
         },
         {
           "text": "i = i + 1",
@@ -659,6 +813,8 @@
           "source2": "",
           "source3": "",
           "constant": "1",
+          "stride": 1,
+          "lanes": 1,
           "cLine": 4
         },
         {
@@ -671,10 +827,12 @@
           "source2": "N",
           "source3": "",
           "constant": "",
+          "stride": 1,
+          "lanes": 1,
           "cLine": 4
         },
         {
-          "text": "if c go back",
+          "text": "if c go to Loop",
           "type": "BRANCH",
           "oper": "",
           "size": "",
@@ -684,6 +842,7 @@
           "source3": "",
           "constant": "",
           "stride": 1,
+          "lanes": 1,
           "cLine": 4
         }
       ],
@@ -691,21 +850,18 @@
     },
     {
       "name": "MV-rows",
-      "description": "// A: 8×8 floats stored by rows\nvoid mv(float A[8][8], float X[8],\n        float Y[8])\n{\n  // outer loop: Rep = 8 in RVCAT\n  for (int i=0; i<8; i++) {\n    float s = 0;\n    for (int j=0; j<8; j++)\n      s = s + A[i][j] * X[j];\n    Y[i] = s;\n  }\n}",
+      "description": "#define N 8\n// A stored by rows\nvoid mv(float A[N][N], float X[N], float Y[N])\n{\n  for (int i=0; i<N; i++) {\n    float s = 0;\n    for (int j=0; j<N; j++)\n      s = s + A[i][j] * X[j];\n    Y[i] = s;\n  }\n}",
       "sourceNote": {
-        "en": "A stored by rows: the inner loop walks along a row (contiguous elements)",
-        "es": "A guardada por filas: el bucle interno recorre una fila (elementos contiguos)",
-        "ca": "A desada per files: el bucle intern recorre una fila (elements contigus)"
+        "en": "executable: random values; A stored by rows: the inner loop walks along a row (contiguous elements)",
+        "es": "ejecutable: valores aleatorios; A guardada por filas: el bucle interno recorre una fila (elementos contiguos)",
+        "ca": "executable: valors aleatoris; A desada per files: el bucle intern recorre una fila (elements contigus)"
       },
       "compile": "gcc -O2 mv_rows.c -o MV-rows",
       "N": 8,
       "vlen": null,
-      "rep": 8,
+      "rep": 1,
       "repIndependent": true,
-      "repStrides": {
-        "A": 8,
-        "Y": 1
-      },
+      "repStrides": {},
       "mapWidth": {
         "A": 8
       },
@@ -747,6 +903,12 @@
           "size": "single"
         },
         {
+          "name": "i",
+          "role": "index",
+          "type": "INT",
+          "size": "word"
+        },
+        {
           "name": "j",
           "role": "index",
           "type": "INT",
@@ -763,29 +925,97 @@
           "role": "read-only",
           "type": "INT",
           "size": "word"
-        },
-        {
-          "name": "i",
-          "role": "index",
-          "type": "INT",
-          "size": "word"
         }
       ],
-      "data": null,
+      "data": {
+        "seed": 2,
+        "arrays": {
+          "A": {
+            "dims": [
+              "N",
+              "N"
+            ],
+            "init": {
+              "kind": "random",
+              "min": 0,
+              "max": 1
+            }
+          },
+          "X": {
+            "length": "N",
+            "init": {
+              "kind": "random",
+              "min": 0,
+              "max": 1
+            }
+          },
+          "Y": {
+            "length": "N"
+          }
+        },
+        "registers": {},
+        "results": [
+          "Y"
+        ]
+      },
       "instruction_list": [
         {
+          "text": "i = 0",
+          "type": "INT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "i",
+          "source1": "",
+          "source2": "",
+          "source3": "",
+          "constant": "0",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 5
+        },
+        {
+          "label": "Li",
+          "text": "s = 0.0",
+          "type": "FLOAT",
+          "oper": "ADD",
+          "size": "single",
+          "destin": "s",
+          "source1": "",
+          "source2": "",
+          "source3": "",
+          "constant": "0.0",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 6
+        },
+        {
+          "text": "j = 0",
+          "type": "INT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "j",
+          "source1": "",
+          "source2": "",
+          "source3": "",
+          "constant": "0",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 7
+        },
+        {
+          "label": "Lj",
           "text": "a = A[i][j]",
           "type": "MEM",
           "oper": "LOAD",
           "size": "word",
           "destin": "a",
-          "source1": "j",
+          "source1": "i",
           "source2": "A",
-          "source3": "",
+          "source3": "j",
           "constant": "",
-          "stride": 1,
+          "stride": 0,
           "lanes": 1,
-          "cLine": 9
+          "cLine": 8
         },
         {
           "text": "x = X[j]",
@@ -797,9 +1027,9 @@
           "source2": "X",
           "source3": "",
           "constant": "",
-          "stride": 1,
+          "stride": 0,
           "lanes": 1,
-          "cLine": 9
+          "cLine": 8
         },
         {
           "text": "s = s + a*x",
@@ -811,7 +1041,9 @@
           "source2": "x",
           "source3": "s",
           "constant": "",
-          "cLine": 9
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 8
         },
         {
           "text": "j = j + 1",
@@ -823,7 +1055,9 @@
           "source2": "",
           "source3": "",
           "constant": "1",
-          "cLine": 8
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 7
         },
         {
           "text": "c = j != N",
@@ -835,10 +1069,12 @@
           "source2": "N",
           "source3": "",
           "constant": "",
-          "cLine": 8
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 7
         },
         {
-          "text": "if c go back",
+          "text": "if c go to Lj",
           "type": "BRANCH",
           "oper": "",
           "size": "",
@@ -848,10 +1084,9 @@
           "source3": "",
           "constant": "",
           "stride": 1,
-          "cLine": 8
-        }
-      ],
-      "epilogue": [
+          "lanes": 1,
+          "cLine": 7
+        },
         {
           "text": "Y[i] = s",
           "type": "MEM",
@@ -864,19 +1099,7 @@
           "constant": "",
           "stride": 0,
           "lanes": 1,
-          "cLine": 10
-        },
-        {
-          "text": "j = 0",
-          "type": "INT",
-          "oper": "ARITH",
-          "size": "word",
-          "destin": "j",
-          "source1": "",
-          "source2": "",
-          "source3": "",
-          "constant": "0",
-          "cLine": 8
+          "cLine": 9
         },
         {
           "text": "i = i + 1",
@@ -888,7 +1111,9 @@
           "source2": "",
           "source3": "",
           "constant": "1",
-          "cLine": 6
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 5
         },
         {
           "text": "c = i != N",
@@ -900,10 +1125,12 @@
           "source2": "N",
           "source3": "",
           "constant": "",
-          "cLine": 6
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 5
         },
         {
-          "text": "if c go back",
+          "text": "if c go to Li",
           "type": "BRANCH",
           "oper": "",
           "size": "",
@@ -912,28 +1139,27 @@
           "source2": "",
           "source3": "",
           "constant": "",
-          "stride": 1,
-          "cLine": 6
+          "stride": 0,
+          "lanes": 1,
+          "cLine": 5
         }
-      ]
+      ],
+      "epilogue": []
     },
     {
       "name": "MV-cols",
-      "description": "// A: 8×8 floats stored by columns:\n// A[j][i] is the element (i, j)\nvoid mv(float A[8][8], float X[8],\n        float Y[8])\n{\n  // outer loop: Rep = 8 in RVCAT\n  for (int i=0; i<8; i++) {\n    float s = 0;\n    for (int j=0; j<8; j++)\n      s = s + A[j][i] * X[j];\n    Y[i] = s;\n  }\n}",
+      "description": "#define N 8\n// A stored by columns:\n// A[j][i] is the element (i, j)\nvoid mv(float A[N][N], float X[N], float Y[N])\n{\n  for (int i=0; i<N; i++) {\n    float s = 0;\n    for (int j=0; j<N; j++)\n      s = s + A[j][i] * X[j];\n    Y[i] = s;\n  }\n}",
       "sourceNote": {
-        "en": "A stored by columns: the inner loop jumps 8 elements at each access",
-        "es": "A guardada por columnas: el bucle interno salta 8 elementos en cada acceso",
-        "ca": "A desada per columnes: el bucle intern salta 8 elements a cada accés"
+        "en": "executable: random values; A stored by columns: the inner loop jumps 8 elements at each access",
+        "es": "ejecutable: valores aleatorios; A guardada por columnas: el bucle interno salta 8 elementos en cada acceso",
+        "ca": "executable: valors aleatoris; A desada per columnes: el bucle intern salta 8 elements a cada accés"
       },
       "compile": "gcc -O2 mv_cols.c -o MV-cols",
       "N": 8,
       "vlen": null,
-      "rep": 8,
+      "rep": 1,
       "repIndependent": true,
-      "repStrides": {
-        "A": 1,
-        "Y": 1
-      },
+      "repStrides": {},
       "mapWidth": {
         "A": 8
       },
@@ -975,6 +1201,12 @@
           "size": "single"
         },
         {
+          "name": "i",
+          "role": "index",
+          "type": "INT",
+          "size": "word"
+        },
+        {
           "name": "j",
           "role": "index",
           "type": "INT",
@@ -991,17 +1223,85 @@
           "role": "read-only",
           "type": "INT",
           "size": "word"
-        },
-        {
-          "name": "i",
-          "role": "index",
-          "type": "INT",
-          "size": "word"
         }
       ],
-      "data": null,
+      "data": {
+        "seed": 2,
+        "arrays": {
+          "A": {
+            "dims": [
+              "N",
+              "N"
+            ],
+            "init": {
+              "kind": "random",
+              "min": 0,
+              "max": 1
+            }
+          },
+          "X": {
+            "length": "N",
+            "init": {
+              "kind": "random",
+              "min": 0,
+              "max": 1
+            }
+          },
+          "Y": {
+            "length": "N"
+          }
+        },
+        "registers": {},
+        "results": [
+          "Y"
+        ]
+      },
       "instruction_list": [
         {
+          "text": "i = 0",
+          "type": "INT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "i",
+          "source1": "",
+          "source2": "",
+          "source3": "",
+          "constant": "0",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 6
+        },
+        {
+          "label": "Li",
+          "text": "s = 0.0",
+          "type": "FLOAT",
+          "oper": "ADD",
+          "size": "single",
+          "destin": "s",
+          "source1": "",
+          "source2": "",
+          "source3": "",
+          "constant": "0.0",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 7
+        },
+        {
+          "text": "j = 0",
+          "type": "INT",
+          "oper": "ARITH",
+          "size": "word",
+          "destin": "j",
+          "source1": "",
+          "source2": "",
+          "source3": "",
+          "constant": "0",
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 8
+        },
+        {
+          "label": "Lj",
           "text": "a = A[j][i]",
           "type": "MEM",
           "oper": "LOAD",
@@ -1009,11 +1309,11 @@
           "destin": "a",
           "source1": "j",
           "source2": "A",
-          "source3": "",
+          "source3": "i",
           "constant": "",
-          "stride": 8,
+          "stride": 0,
           "lanes": 1,
-          "cLine": 10
+          "cLine": 9
         },
         {
           "text": "x = X[j]",
@@ -1025,9 +1325,9 @@
           "source2": "X",
           "source3": "",
           "constant": "",
-          "stride": 1,
+          "stride": 0,
           "lanes": 1,
-          "cLine": 10
+          "cLine": 9
         },
         {
           "text": "s = s + a*x",
@@ -1039,7 +1339,9 @@
           "source2": "x",
           "source3": "s",
           "constant": "",
-          "cLine": 10
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 9
         },
         {
           "text": "j = j + 1",
@@ -1051,7 +1353,9 @@
           "source2": "",
           "source3": "",
           "constant": "1",
-          "cLine": 9
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 8
         },
         {
           "text": "c = j != N",
@@ -1063,10 +1367,12 @@
           "source2": "N",
           "source3": "",
           "constant": "",
-          "cLine": 9
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 8
         },
         {
-          "text": "if c go back",
+          "text": "if c go to Lj",
           "type": "BRANCH",
           "oper": "",
           "size": "",
@@ -1076,10 +1382,9 @@
           "source3": "",
           "constant": "",
           "stride": 1,
-          "cLine": 9
-        }
-      ],
-      "epilogue": [
+          "lanes": 1,
+          "cLine": 8
+        },
         {
           "text": "Y[i] = s",
           "type": "MEM",
@@ -1092,19 +1397,7 @@
           "constant": "",
           "stride": 0,
           "lanes": 1,
-          "cLine": 11
-        },
-        {
-          "text": "j = 0",
-          "type": "INT",
-          "oper": "ARITH",
-          "size": "word",
-          "destin": "j",
-          "source1": "",
-          "source2": "",
-          "source3": "",
-          "constant": "0",
-          "cLine": 9
+          "cLine": 10
         },
         {
           "text": "i = i + 1",
@@ -1116,7 +1409,9 @@
           "source2": "",
           "source3": "",
           "constant": "1",
-          "cLine": 7
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 6
         },
         {
           "text": "c = i != N",
@@ -1128,10 +1423,12 @@
           "source2": "N",
           "source3": "",
           "constant": "",
-          "cLine": 7
+          "stride": 1,
+          "lanes": 1,
+          "cLine": 6
         },
         {
-          "text": "if c go back",
+          "text": "if c go to Li",
           "type": "BRANCH",
           "oper": "",
           "size": "",
@@ -1140,10 +1437,12 @@
           "source2": "",
           "source3": "",
           "constant": "",
-          "stride": 1,
-          "cLine": 7
+          "stride": 0,
+          "lanes": 1,
+          "cLine": 6
         }
-      ]
+      ],
+      "epilogue": []
     }
   ],
   "processors": [
@@ -2781,7 +3080,7 @@
           "revertProcessor",
           "selectProgram:MV-rows",
           "setN:8",
-          "setRep:8",
+          "setRep:1",
           "switchTo:cacheTraceComponent",
           "sidePanel:show",
           "sourceCode:open",
@@ -2812,9 +3111,9 @@
                 "#ct-table"
               ],
               "text": {
-                "en": "<p>RVCAT repeats the inner loop 8 times (<b>Rep = 8</b>), once per row: in the table of accesses, the number in parentheses is the iteration i of the outer loop.</p>",
-                "es": "<p>RVCAT repite el bucle interno 8 veces (<b>Rep = 8</b>), una por fila: en la tabla de accesos, el número entre paréntesis es la iteración i del bucle externo.</p>",
-                "ca": "<p>RVCAT repeteix el bucle intern 8 vegades (<b>Rep = 8</b>), una per fila: a la taula d'accessos, el nombre entre parèntesis és la iteració i del bucle extern.</p>"
+                "en": "<p>In the table of accesses, the column <b>It.</b> gives the iteration i of the outer loop and j of the inner one: <b>2.5</b> is i = 2, j = 5.</p>",
+                "es": "<p>En la tabla de accesos, la columna <b>It.</b> da la iteración i del bucle externo y j del interno: <b>2.5</b> es i = 2, j = 5.</p>",
+                "ca": "<p>A la taula d'accessos, la columna <b>It.</b> dona la iteració i del bucle extern i j de l'intern: <b>2.5</b> és i = 2, j = 5.</p>"
               }
             },
             {
@@ -2925,7 +3224,7 @@
           "revertProcessor",
           "selectProgram:MV-cols",
           "setN:8",
-          "setRep:8",
+          "setRep:1",
           "switchTo:cacheTraceComponent",
           "sidePanel:show",
           "cacheTrace:grid=off",
@@ -3031,7 +3330,7 @@
           "revertProcessor",
           "selectProgram:MV-cols",
           "setN:8",
-          "setRep:8",
+          "setRep:1",
           "switchTo:cacheTraceComponent",
           "sidePanel:show",
           "cacheTrace:grid=off",
@@ -3137,7 +3436,7 @@
           "revertProcessor",
           "selectProgram:MV-cols",
           "setN:8",
-          "setRep:8",
+          "setRep:1",
           "switchTo:cacheTraceComponent",
           "sidePanel:show",
           "cacheTrace:grid=off",
@@ -3198,7 +3497,7 @@
                 "revertProcessor",
                 "selectProgram:MV-cols",
                 "setN:8",
-                "setRep:8",
+                "setRep:1",
                 "setProcessor:nBlocks=10",
                 "switchTo:cacheTraceComponent",
                 "sidePanel:show",
