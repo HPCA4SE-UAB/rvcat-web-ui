@@ -271,6 +271,10 @@ With blocks of **64 bytes** and 4 lines, what is the **miss rate**? How many lin
 
 **Data used again** hit only if all that is used in between fits in the cache (**temporal locality**); if not, capacity misses.
 
+**With LRU, one line too few is as bad as 4**: with 15 lines, each block is evicted just before it is used again.
+
+**Larger blocks, fewer misses**: half with 64 bytes. The cache still must hold V and W: 16 lines × 32 B = 8 lines × 64 B.
+
 ---
 
 ## Card 10 — Backward and forward
@@ -756,6 +760,10 @@ Con bloques de **64 bytes** y 4 líneas, ¿cuál es la **tasa de fallos**? ¿Cu�
 
 **Los datos que se vuelven a usar** aciertan solo si todo lo usado entretanto cabe en la cache (**localidad temporal**); si no, fallos de capacidad.
 
+**Con LRU, una línea de menos es tan malo como 4**: con 15 líneas, cada bloque se expulsa justo antes de volver a usarlo.
+
+**Bloques más grandes, menos fallos**: la mitad con 64 bytes. La cache aún debe guardar V y W: 16 líneas × 32 B = 8 líneas × 64 B.
+
 ---
 
 ## Tarjeta 10 — Hacia atrás y hacia adelante
@@ -1240,6 +1248,10 @@ Amb blocs de **64 bytes** i 4 línies, quina és la **taxa de fallades**? Quante
 > Una fallada per bloc: el primer accés (en fred); els altres elements del bloc encerten (**localitat espacial**).
 
 **Les dades que es tornen a fer servir** encerten només si tot el que s'usa mentrestant cap a la cache (**localitat temporal**); si no, fallades de capacitat.
+
+**Amb LRU, una línia de menys és tan dolent com 4**: amb 15 línies, cada bloc s'expulsa just abans de tornar-lo a fer servir.
+
+**Blocs més grans, menys fallades**: la meitat amb 64 bytes. La cache encara ha de desar V i W: 16 línies × 32 B = 8 línies × 64 B.
 
 ---
 

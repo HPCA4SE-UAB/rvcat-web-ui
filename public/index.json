@@ -41,14 +41,18 @@
     "L2-critical",
     "L3-bounds",
     "L4-ports",
-    "L5-simd"
+    "L5-simd",
+    "L6-locality",
+    "L7-cache"
   ],
   "studentRecords": [
     "L1-ooo",
     "L2-critical",
     "L3-bounds",
     "L4-ports",
-    "L5-simd"
+    "L5-simd",
+    "L6-locality",
+    "L7-cache"
   ],
   "defaults": {
     "processor": "B4",
