@@ -1123,14 +1123,14 @@
           "ca": "El panell Cache"
         },
         "description": {
-          "en": "<p>Go through the trace of <span class=\"prog\">Base</span> (V[i] + W[i], N = 64), and read the explanation of each access.</p>",
-          "es": "<p>Recorre la traza de <span class=\"prog\">Base</span> (V[i] + W[i], N = 64), y lee la explicación de cada acceso.</p>",
-          "ca": "<p>Recorre la traça de <span class=\"prog\">Base</span> (V[i] + W[i], N = 64), i llegeix l'explicació de cada accés.</p>"
+          "en": "<p>Go through the trace of <span class=\"prog\">Base</span> (V[i] + W[i], N = 64). Before each step, guess: will the next access hit or miss? What will change in the cache?</p><p>Guess also the total number of misses, and the final state of the cache.</p>",
+          "es": "<p>Recorre la traza de <span class=\"prog\">Base</span> (V[i] + W[i], N = 64). Antes de cada paso, adivina: ¿el siguiente acceso acertará o fallará? ¿Qué cambiará en la cache?</p><p>Adivina también cuántos fallos habrá en total, y cómo quedará la cache al final.</p>",
+          "ca": "<p>Recorre la traça de <span class=\"prog\">Base</span> (V[i] + W[i], N = 64). Abans de cada pas, endevina: el següent accés encertarà o fallarà? Què canviarà a la cache?</p><p>Endevina també quantes fallades hi haurà en total, i com quedarà la cache al final.</p>"
         },
         "exploreHint": {
-          "en": "<p>Click ⓘ in each part of the panel for more details. When you finish, close this window and click ✔ Continue.</p>",
-          "es": "<p>Pulsa ⓘ en cada parte del panel para más detalles. Cuando acabes, cierra esta ventana y pulsa ✔ Continuar.</p>",
-          "ca": "<p>Prem ⓘ a cada part del panell per a més detalls. Quan acabis, tanca aquesta finestra i prem ✔ Continua.</p>"
+          "en": "<p>Click ⓘ in each part of the panel for more details.</p>",
+          "es": "<p>Pulsa ⓘ en cada parte del panel para más detalles.</p>",
+          "ca": "<p>Prem ⓘ a cada part del panell per a més detalls.</p>"
         },
         "actions": [
           "revertProcessor",
@@ -1213,15 +1213,14 @@
                 ".ct-head"
               ],
               "actions": [
-                "click:#pd-memory",
                 "hide:processor",
                 "sidePanel:width=off",
                 "sidePanel:hide"
               ],
               "text": {
-                "en": "<p>A new panel, <b>Cache</b>. Its header says what the cache is like: <b>4 lines</b>, each one holds a block of <b>32 bytes</b>. It simulates which accesses hit and miss, without time: the instructions run one after another, and only their loads and stores count.</p>",
-                "es": "<p>Un panel nuevo, <b>Cache</b>. Su cabecera dice cómo es la cache: <b>4 líneas</b>, en cada una cabe un bloque de <b>32 bytes</b>. Simula qué accesos aciertan y fallan, sin tiempo: las instrucciones se ejecutan una tras otra, y solo cuentan sus cargas y almacenamientos (store).</p>",
-                "ca": "<p>Un panell nou, <b>Cache</b>. La seva capçalera diu com és la cache: <b>4 línies</b>, a cadascuna hi cap un bloc de <b>32 bytes</b>. Simula quins accessos encerten i fallen, sense temps: les instruccions s'executen una rere l'altra, i només compten les seves càrregues i emmagatzematges (store).</p>"
+                "en": "<p>A new panel, <b>Cache</b>. The header describes the cache: <b>4 lines</b>, each one holds a block of <b>32 bytes</b>.</p><p>It simulates which accesses hit and miss, <b>without time</b>: the instructions run one after another, and only their loads and stores count.</p>",
+                "es": "<p>Un panel nuevo, <b>Cache</b>. La cabecera describe la cache: <b>4 líneas</b>, en cada una cabe un bloque de <b>32 bytes</b>.</p><p>Simula qué accesos aciertan y fallan, <b>sin tiempo</b>: las instrucciones se ejecutan una tras otra, y solo cuentan sus cargas y almacenamientos (store).</p>",
+                "ca": "<p>Un panell nou, <b>Cache</b>. La capçalera descriu la cache: <b>4 línies</b>, a cadascuna hi cap un bloc de <b>32 bytes</b>.</p><p>Simula quins accessos encerten i fallen, <b>sense temps</b>: les instruccions s'executen una rere l'altra, i només compten les seves càrregues i emmagatzematges (store).</p>"
               }
             },
             {
@@ -1229,9 +1228,9 @@
                 "#ct-map"
               ],
               "text": {
-                "en": "<p>The <b>memory map</b>: the elements of V and W. A mark │ separates the blocks: a block of 32 bytes holds <b>8 floats</b> (4 bytes each).</p>",
-                "es": "<p>El <b>mapa de memoria</b>: los elementos de V y W. Una marca │ separa los bloques: en un bloque de 32 bytes caben <b>8 floats</b> (de 4 bytes).</p>",
-                "ca": "<p>El <b>mapa de memòria</b>: els elements de V i W. Una marca │ separa els blocs: en un bloc de 32 bytes hi caben <b>8 floats</b> (de 4 bytes).</p>"
+                "en": "<p>The <b>memory map</b>: the elements of V and W.</p><p>A mark │ separates the blocks, each holds <b>8 floats</b> (4 bytes each).</p>",
+                "es": "<p>El <b>mapa de memoria</b>: los elementos de V y W.</p><p>Una marca │ separa los bloques; en cada uno caben <b>8 floats</b> (de 4 bytes).</p>",
+                "ca": "<p>El <b>mapa de memòria</b>: els elements de V i W.</p><p>Una marca │ separa els blocs; a cadascun hi caben <b>8 floats</b> (de 4 bytes).</p>"
               }
             },
             {
@@ -1252,21 +1251,14 @@
                 "cacheTrace:step=1"
               ],
               "text": {
-                "en": "<p>▶ runs the first access, V[0]. Its block has never been in the cache: a <b>cold miss</b>.</p>",
-                "es": "<p>▶ ejecuta el primer acceso, V[0]. Su bloque nunca ha estado en la cache: un <b>fallo en frío</b> (cold miss).</p>",
-                "ca": "<p>▶ executa el primer accés, V[0]. El seu bloc mai no ha estat a la cache: una <b>fallada en fred</b> (cold miss).</p>"
-              }
-            },
-            {
-              "targets": [
+                "en": "<p>▶ runs the first access, V[0]. Its block has never been in the cache: a <b>cold miss</b>.</p><p>In green, the block B0 (V[0] to V[7]): it has been brought from the memory. Framed, V[0], the element that the program asked for.</p>",
+                "es": "<p>▶ ejecuta el primer acceso, V[0]. Su bloque nunca ha estado en la cache: un <b>fallo en frío</b> (cold miss).</p><p>En verde, el bloque B0 (V[0] a V[7]): se ha traído de la memoria. Enmarcado, V[0], el dato que ha pedido el programa.</p>",
+                "ca": "<p>▶ executa el primer accés, V[0]. El seu bloc mai no ha estat a la cache: una <b>fallada en fred</b> (cold miss).</p><p>En verd, el bloc B0 (V[0] a V[7]): s'ha portat de la memòria. Emmarcat, V[0], la dada que ha demanat el programa.</p>"
+              },
+              "then": [
                 "#ct-map .ct-cell.ct-in",
                 "#ct-map .ct-cell.ct-now"
-              ],
-              "text": {
-                "en": "<p>In green, the block B0 (V[0] to V[7]): it has been brought from the memory. Framed, V[0], the element that the program asked for.</p>",
-                "es": "<p>En verde, el bloque B0 (V[0] a V[7]): se ha traído de la memoria. Enmarcado, V[0], el dato que ha pedido el programa.</p>",
-                "ca": "<p>En verd, el bloc B0 (V[0] a V[7]): s'ha portat de la memòria. Emmarcat, V[0], la dada que ha demanat el programa.</p>"
-              }
+              ]
             },
             {
               "targets": [
@@ -1427,20 +1419,6 @@
           "stops": [
             {
               "targets": [
-                "#ct-table .ct-row-now",
-                "#ct-cache"
-              ],
-              "actions": [
-                "cacheTrace:step=65"
-              ],
-              "text": {
-                "en": "<p>Access 65, V[32], misses with the cache full: it evicts B2 (V[16]–V[23]), the block used longest ago (<b>LRU</b>). B2 is no longer needed.</p>",
-                "es": "<p>El acceso 65, V[32], falla con la cache llena: expulsa B2 (V[16]–V[23]), el bloque usado hace más tiempo (<b>LRU</b>). B2 ya no se necesita.</p>",
-                "ca": "<p>L'accés 65, V[32], falla amb la cache plena: expulsa B2 (V[16]–V[23]), el bloc usat fa més temps (<b>LRU</b>). B2 ja no es necessita.</p>"
-              }
-            },
-            {
-              "targets": [
                 "#ct-total-cold",
                 "#ct-miss-rate"
               ],
@@ -1489,9 +1467,9 @@
             },
             "isCorrect": true,
             "explanation": {
-              "en": "Yes: each block is used while the loop goes through it, and never again: 2 lines are enough, one for V and one for W.",
-              "es": "Sí: cada bloque se usa mientras el bucle lo recorre, y nunca más: bastan 2 líneas, una para V y otra para W.",
-              "ca": "Sí: cada bloc es fa servir mentre el bucle el recorre, i mai més: n'hi ha prou amb 2 línies, una per a V i una per a W."
+              "en": "Yes: each block is used in the cache while the loop accesses its elements, and never again: 2 lines are enough for no capacity misses, one for V and one for W.",
+              "es": "Sí: cada bloque se usa en cache mientras el bucle accede a sus elementos, y nunca más: bastan 2 líneas para que no haya fallos de capacidad, una para V y otra para W.",
+              "ca": "Sí: cada bloc es fa servir a la cache mentre el bucle accedeix als seus elements, i mai més: n'hi ha prou amb 2 línies perquè no hi hagi fallades de capacitat, una per a V i una per a W."
             }
           },
           {
@@ -1561,14 +1539,14 @@
         "answerMode": "numbers",
         "answers": [],
         "title": {
-          "en": "A cache of one line",
-          "es": "Una cache de una línea",
-          "ca": "Una cache d'una línia"
+          "en": "Prediction: a cache of one line",
+          "es": "Predicción: una cache de una línea",
+          "ca": "Predicció: una cache d'una línia"
         },
         "questionText": {
-          "en": "<p>The lesson has changed the cache to <b>1 line</b> of 32 bytes. How many misses does <span class=\"prog\">Base</span> have now?</p>",
-          "es": "<p>La lección ha cambiado la cache a <b>1 línea</b> de 32 bytes. ¿Cuántos fallos tiene <span class=\"prog\">Base</span> ahora?</p>",
-          "ca": "<p>La lliçó ha canviat la cache a <b>1 línia</b> de 32 bytes. Quantes fallades té <span class=\"prog\">Base</span> ara?</p>"
+          "en": "<p>The cache is changed to <b>1 line</b> of 32 bytes. Of the 128 accesses of the program <span class=\"prog\">Base</span>, how many miss now?</p>",
+          "es": "<p>Se cambia la cache a <b>1 línea</b> de 32 bytes. De los 128 accesos que realiza el programa <span class=\"prog\">Base</span>, ¿cuántos fallan ahora?</p>",
+          "ca": "<p>Es canvia la cache a <b>1 línia</b> de 32 bytes. Dels 128 accessos que fa el programa <span class=\"prog\">Base</span>, quants fallen ara?</p>"
         },
         "numericFields": [
           {
@@ -1583,16 +1561,6 @@
               "en": "misses",
               "es": "fallos",
               "ca": "fallades"
-            },
-            "correct": {
-              "en": "Right: all 128. V[i] and W[i] alternate, and each one evicts the block of the other: every access misses (16 cold, 112 capacity).",
-              "es": "Correcto: los 128. V[i] y W[i] se alternan, y cada uno expulsa el bloque del otro: todos los accesos fallan (16 en frío, 112 de capacidad).",
-              "ca": "Correcte: els 128. V[i] i W[i] s'alternen, i cadascun expulsa el bloc de l'altre: tots els accessos fallen (16 en fred, 112 de capacitat)."
-            },
-            "wrong": {
-              "en": "Think of the first accesses, V[0], W[0], V[1]…: what does each one find in the only line of the cache?",
-              "es": "Piensa en los primeros accesos, V[0], W[0], V[1]…: ¿qué encuentra cada uno en la única línea de la cache?",
-              "ca": "Pensa en els primers accessos, V[0], W[0], V[1]…: què troba cadascun a l'única línia de la cache?"
             }
           }
         ],
@@ -1601,17 +1569,6 @@
             "en": "With one line, what is in the cache when W[0] is accessed? And when V[1] is accessed?",
             "es": "Con una línea, ¿qué hay en la cache cuando se accede a W[0]? ¿Y cuando se accede a V[1]?",
             "ca": "Amb una línia, què hi ha a la cache quan s'accedeix a W[0]? I quan s'accedeix a V[1]?"
-          },
-          "show": {
-            "text": {
-              "en": "<p>The totals of the whole program (Σ): look at the cold and the capacity misses.</p>",
-              "es": "<p>Los totales de todo el programa (Σ): mira los fallos en frío y los de capacidad.</p>",
-              "ca": "<p>Els totals de tot el programa (Σ): mira les fallades en fred i les de capacitat.</p>"
-            },
-            "actions": [
-              "cacheTrace:mode=global"
-            ],
-            "selector": "#ct-total-cold, #ct-total-capacity"
           }
         },
         "actions": [
@@ -1627,8 +1584,127 @@
           "cacheTrace:step=0"
         ],
         "next": [
+          "one-line-check"
+        ],
+        "predictOnly": true,
+        "savedText": {
+          "en": "<p>Prediction saved. Next, the Cache panel will check it.</p>",
+          "es": "<p>Predicción guardada. A continuación, el panel Cache la comprobará.</p>",
+          "ca": "<p>Predicció desada. A continuació, el panell Cache la comprovarà.</p>"
+        }
+      },
+      {
+        "id": "one-line-check",
+        "type": "step",
+        "position": "left",
+        "wWidth": 440,
+        "lock": [
+          "program",
+          "N",
+          "Rep",
+          "cacheTotals"
+        ],
+        "title": {
+          "en": "One line: the trace",
+          "es": "Una línea: la traza",
+          "ca": "Una línia: la traça"
+        },
+        "description": {
+          "en": "<p>Your prediction: {{answerCheck.q-one-line.0}}. <b>128 misses</b>: all the accesses.</p><p>V[i] and W[i] alternate, and each one evicts the block of the other: 16 cold misses and 112 capacity misses.</p>",
+          "es": "<p>Tu predicción: {{answerCheck.q-one-line.0}}. <b>128 fallos</b>: todos los accesos.</p><p>V[i] y W[i] se alternan, y cada uno expulsa el bloque del otro: 16 fallos en frío y 112 de capacidad.</p>",
+          "ca": "<p>La teva predicció: {{answerCheck.q-one-line.0}}. <b>128 fallades</b>: tots els accessos.</p><p>V[i] i W[i] s'alternen, i cadascun expulsa el bloc de l'altre: 16 fallades en fred i 112 de capacitat.</p>"
+        },
+        "actions": [
+          "revertProcessor",
+          "selectProgram:Base",
+          "setN:64",
+          "setRep:1",
+          "switchTo:cacheTraceComponent",
+          "sidePanel:show",
+          "setProcessor:nBlocks=1",
+          "setProcessor:nFillBuffers=1",
+          "setProcessor:nWriteBuffers=1",
+          "cacheTrace:step=0"
+        ],
+        "next": [
           "q-rep"
-        ]
+        ],
+        "guide": {
+          "again": {
+            "en": "See the animation again",
+            "es": "Ver otra vez la animación",
+            "ca": "Torna a veure l'animació"
+          },
+          "stops": [
+            {
+              "targets": [
+                "#ct-next"
+              ],
+              "press": [
+                "cacheTrace:step=1"
+              ],
+              "text": {
+                "en": "<p>▶ runs the first access, V[0].</p><p>V[0] misses (cold): its block B0 goes into the only line, L0.</p>",
+                "es": "<p>▶ ejecuta el primer acceso, V[0].</p><p>V[0] falla (en frío): su bloque B0 entra en la única línea, L0.</p>",
+                "ca": "<p>▶ executa el primer accés, V[0].</p><p>V[0] falla (en fred): el seu bloc B0 entra a l'única línia, L0.</p>"
+              },
+              "then": [
+                "#ct-line-0",
+                "#ct-message"
+              ]
+            },
+            {
+              "targets": [
+                "#ct-next"
+              ],
+              "press": [
+                "cacheTrace:step=2"
+              ],
+              "text": {
+                "en": "<p>▶ again: W[0].</p><p>W[0] misses too: its block B8 goes into L0, and evicts B0.</p>",
+                "es": "<p>▶ otra vez: W[0].</p><p>W[0] también falla: su bloque B8 entra en L0, y expulsa B0.</p>",
+                "ca": "<p>▶ un altre cop: W[0].</p><p>W[0] també falla: el seu bloc B8 entra a L0, i expulsa B0.</p>"
+              },
+              "then": [
+                "#ct-line-0",
+                "#ct-table .ct-row-now"
+              ]
+            },
+            {
+              "targets": [
+                "#ct-table",
+                "#ct-sofar"
+              ],
+              "actions": [
+                "cacheTrace:play=16"
+              ],
+              "text": {
+                "en": "<p>The next accesses, quickly. Look at the counters of hits and misses.</p>",
+                "es": "<p>Los accesos siguientes, rápido. Mira los contadores de aciertos y fallos.</p>",
+                "ca": "<p>Els accessos següents, ràpid. Mira els comptadors d'encerts i fallades.</p>"
+              }
+            },
+            {
+              "targets": [
+                "#ct-total-cold",
+                "#ct-total-capacity"
+              ],
+              "actions": [
+                "cacheTrace:play=off",
+                "cacheTrace:mode=global"
+              ],
+              "text": {
+                "en": "<p><b>Σ</b>: the totals of the whole program.</p>",
+                "es": "<p><b>Σ</b>: los totales de todo el programa.</p>",
+                "ca": "<p><b>Σ</b>: els totals de tot el programa.</p>"
+              }
+            }
+          ],
+          "end": [
+            "cacheTrace:play=off",
+            "cacheTrace:mode=global"
+          ]
+        }
       },
       {
         "id": "q-rep",
@@ -1908,9 +1984,9 @@
         ],
         "explore": "required",
         "exploreHint": {
-          "en": "<p>Go through the accesses with ▶, or with F▶ from miss to miss. When you finish, close this window and click ✔ Continue.</p>",
-          "es": "<p>Recorre los accesos con ▶, o con F▶ de fallo en fallo. Cuando acabes, cierra esta ventana y pulsa ✔ Continuar.</p>",
-          "ca": "<p>Recorre els accessos amb ▶, o amb F▶ de fallada en fallada. Quan acabis, tanca aquesta finestra i prem ✔ Continua.</p>"
+          "en": "<p>Go through the accesses with ▶, or with F▶ from miss to miss.</p>",
+          "es": "<p>Recorre los accesos con ▶, o con F▶ de fallo en fallo.</p>",
+          "ca": "<p>Recorre els accessos amb ▶, o amb F▶ de fallada en fallada.</p>"
         },
         "cacheStop": {
           "step": 34,

@@ -2198,8 +2198,10 @@ async function startExplore() {
   exploreMoving.value = false
   exploreHint.value = true
   clearTimeout(exploreHintTimer)
-  // a hint written by the card (how to explore) stays until it is closed; the general one, 10 s
-  if (!step.exploreHint) exploreHintTimer = setTimeout(() => { exploreHint.value = false }, 10000)
+  // the hint closes by itself after 10 s (a long one written by the card, 0.4 s per word): only the button
+  // Continue stays
+  const words = step.exploreHint ? plain(rt(step.exploreHint)).split(/\s+/).filter(Boolean).length : 0
+  exploreHintTimer = setTimeout(() => { exploreHint.value = false }, Math.max(10000, 400 * words))
   await runCardActions(step.exploreActions)
 }
 async function endExplore() {

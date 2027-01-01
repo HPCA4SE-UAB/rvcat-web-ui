@@ -93,8 +93,14 @@
     close()
   }
   const onKey = (e) => { if (e.key === 'Escape' && balloon.kind) close() }
-  onMounted(() => { document.addEventListener('pointerdown', outside, true); document.addEventListener('keydown', onKey) })
-  onUnmounted(() => { document.removeEventListener('pointerdown', outside, true); document.removeEventListener('keydown', onKey) })
+  // (the diagram hidden, as the Processor panel or the side panel: its balloon closes too)
+  let shown = null
+  onMounted(() => {
+    document.addEventListener('pointerdown', outside, true); document.addEventListener('keydown', onKey)
+    shown = new ResizeObserver(() => { if (balloon.kind && !rootRef.value?.getClientRects().length) close() })
+    if (rootRef.value) shown.observe(rootRef.value)
+  })
+  onUnmounted(() => { document.removeEventListener('pointerdown', outside, true); document.removeEventListener('keydown', onKey); shown?.disconnect() })
 
   const field = computed(() => FIELDS[balloon.kind] ?? null)
   const fieldLocked = computed(() => field.value && props.locked(`processor.${field.value.lock}`))

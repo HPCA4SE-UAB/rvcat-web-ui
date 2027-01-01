@@ -9,6 +9,8 @@
   //  - with "click": true: the student clicks the target itself, and the click is passed to it.
   //  - with "press": [actions]: nothing to do for the student: a large cursor goes to the target and presses
   //    it (the actions run then, e.g. runSimulation), and the guide goes on by itself. Skip: without waiting.
+  //    With "then": [selectors], the stop stays after the press, with the same text, and those elements lit
+  //    (what the press has changed): the text is read while the cursor presses and while its result is seen.
   //    Over a list (select) and with selectProgram:X or selectProcessor:X, the list opens and X is chosen in it.
   //  - with "point": true: the cursor points at the first target and stays there, as the mouse of the student
   //    would do (e.g. a line of the C code marks its instructions).
@@ -88,7 +90,8 @@
   const seqAt = ref(-1)          // the last group shown
   const seqGroups = computed(() => stop.value.seq ?? [])
   const sequencing = computed(() => seqAt.value + 1 < seqGroups.value.length)
-  const targets = computed(() => [].concat(stop.value.targets ?? [], ...seqGroups.value.slice(0, seqAt.value + 1)))
+  const pressed = ref(false)      // a stop with "press" and "then": the press is done (its "then" lit)
+  const targets = computed(() => [].concat((pressed.value && stop.value.then) || stop.value.targets || [], ...seqGroups.value.slice(0, seqAt.value + 1)))
   let seqTimer = null
   function seqText() {
     for (const e of boxEl.value?.querySelectorAll('[data-seq]') ?? []) e.style.visibility = Number(e.dataset.seq) <= seqAt.value ? '' : 'hidden'
@@ -299,6 +302,13 @@
     busy = true
     try { await props.run(actions) } finally { busy = false; cursor.value = null; menu.value = null }
     if (!current() || !advance) return
+    if (stop.value.then) {
+      pressed.value = true
+      await nextTick()
+      measure()
+      focusNext()
+      return
+    }
     if (k.value + 1 < list.value.length) show(k.value + 1)
     else emit('done')
   }
@@ -364,6 +374,7 @@
     list.value = stops
     k.value = n
     picked.value = null
+    pressed.value = false
     await nextTick()
     seqText()
     if (stop.value.walk) upTo(last ? steps.value.length - 1 : 0)
@@ -391,7 +402,7 @@
   function next() {
     if (waiting.value) return
     if (waitState.value) return endWait()
-    if (stop.value.press) { hurry = true; return }
+    if (stop.value.press && !pressed.value) { hurry = true; return }
     if (busy) return
     if (holding.value) return
     if (sequencing.value) return seqTo(seqGroups.value.length - 1)
@@ -404,7 +415,7 @@
     if (busy) return
     if (steps.value.length && at.value > 0) { upTo(at.value - 1); focusNext(); return }
     let n = k.value - 1
-    while (n >= 0 && list.value[n].press) n--        // (it would go on again by itself)
+    while (n >= 0 && list.value[n].press && !list.value[n].then) n--        // (it would go on again by itself)
     if (n >= 0) show(n, true)
     else if (props.back) emit('back')
   }
@@ -518,7 +529,7 @@
         <button v-if="back || (stepping && !onCard && (k > 0 || at > 0))" class="guide-back" :id="onCard ? 'tutorial-previous' : 'guide-previous'" :data-track="onCard ? 'tutorial-previous' : 'guide-previous'" @click="previous">{{ t('Previous') }}</button>
         <span class="guide-count">{{ total > 1 && (!onCard || phase === 'card') ? `${onCard ? total : k + 1} / ${total}` : '' }}</span>
         <slot v-if="onCard" name="buttons"></slot>
-        <button v-else-if="!waiting" v-show="!waitState || byButton" class="guide-next" id="guide-next" data-track="guide-next" :disabled="holding && stepping" @click="next">{{ byButton && waitState ? t('Answer') : stop.wait?.answer ? t('Continue') + ' ▶' : playing || stop.press || sequencing || backing ? t('Skip') + ' ⏭' : stepping ? t('Next') + ' ⏎' : stop.ask ? t('Next') + ' ▶' : stop.next ? t('Continue') + ' ▶' : t('Understood') }}</button>
+        <button v-else-if="!waiting" v-show="!waitState || byButton" class="guide-next" id="guide-next" data-track="guide-next" :disabled="holding && stepping" @click="next">{{ byButton && waitState ? t('Answer') : stop.wait?.answer ? t('Continue') + ' ▶' : playing || (stop.press && !pressed) || sequencing || backing ? t('Skip') + ' ⏭' : stepping ? t('Next') + ' ⏎' : stop.ask ? t('Next') + ' ▶' : stop.next ? t('Continue') + ' ▶' : t('Understood') }}</button>
       </div>
     </div>
   </div>

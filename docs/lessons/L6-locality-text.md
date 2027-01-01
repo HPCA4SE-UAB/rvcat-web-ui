@@ -28,61 +28,65 @@ End: Summary of the lesson
 
 *id: `tour` · step*
 
-Go through the trace of Base (V[i] + W[i], N = 64), and read the explanation of each access.
+Go through the trace of Base (V[i] + W[i], N = 64). Before each step, guess: will the next access hit or miss? What will change in the cache?
 
-**C2.1** (Box 1/13)
+Guess also the total number of misses, and the final state of the cache.
+
+**C2.1** (Box 1/12)
 
 The program Base, which you know from Lesson 1: it adds the elements of two **vectors** (arrays) of floats, V and W.
 
-**C2.2** (Box 2/13)
+**C2.2** (Box 2/12)
 
 Each iteration reads V[i] and W[i] from the memory (two loads), in the order i = 0, 1, 2… up to N − 1 = 63.
 
-**C2.3** (Box 3/13)
+**C2.3** (Box 3/12)
 
 In the Processor panel, the box **Memory** describes the cache of the processor.
 
-**C2.4** (Box 4/13)
+**C2.4** (Box 4/12)
 
 A click on it: its lines and the size of its blocks. **Configure the cache…** changes them; in this lesson, the cards change them when needed.
 
-**C2.5** (Box 5/13)
+**C2.5** (Box 5/12)
 
-A new panel, **Cache**. Its header says what the cache is like: **4 lines**, each one holds a block of **32 bytes**. It simulates which accesses hit and miss, without time: the instructions run one after another, and only their loads and stores count.
+A new panel, **Cache**. The header describes the cache: **4 lines**, each one holds a block of **32 bytes**.
 
-**C2.6** (Box 6/13)
+It simulates which accesses hit and miss, **without time**: the instructions run one after another, and only their loads and stores count.
 
-The **memory map**: the elements of V and W. A mark │ separates the blocks: a block of 32 bytes holds **8 floats** (4 bytes each).
+**C2.6** (Box 6/12)
 
-**C2.7** (Box 7/13)
+The **memory map**: the elements of V and W.
+
+A mark │ separates the blocks, each holds **8 floats** (4 bytes each).
+
+**C2.7** (Box 7/12)
 
 The **cache**: its 4 lines, empty at the start (—).
 
-**C2.8** (Box 8/13)
+**C2.8** (Box 8/12)
 
 ▶ runs the first access, V[0]. Its block has never been in the cache: a **cold miss**.
 
-**C2.9** (Box 9/13)
-
 In green, the block B0 (V[0] to V[7]): it has been brought from the memory. Framed, V[0], the element that the program asked for.
 
-**C2.10** (Box 10/13)
+**C2.9** (Box 9/12)
 
 The line L0 holds now a copy of the block: its tag is **B0**.
 
-**C2.11** (Box 11/13)
+**C2.10** (Box 10/12)
 
 The **table of accesses**, a row per access: the instruction, the element, its address and its block, the result and the line.
 
-**C2.12** (Box 12/13)
+**C2.11** (Box 11/12)
 
 The line above the map explains each access.
 
-**C2.13** (Box 13/13)
+**C2.12** (Box 12/12)
 
 ◀ goes back; ◀F F▶ jump from miss to miss; ⏮ ⏭ go to the start and to the end; ▶▶ plays the trace.
 
-*While exploring:* Click ⓘ in each part of the panel for more details. When you finish, close this window and click ✔ Continue.
+*While exploring:* Click ⓘ in each part of the panel for more details.
 
 ---
 
@@ -106,9 +110,7 @@ Base with N = 64 makes 128 accesses: 64 to V and 64 to W. How many **misses** ar
 
 **After answering:**
 
-*Box 1/2:* Access 65, V[32], misses with the cache full: it evicts B2 (V[16]–V[23]), the block used longest ago (**LRU**). B2 is no longer needed.
-
-*Box 2/2:* **Σ**: the totals of the whole program. 16 misses, all cold: 12.5 %.
+*Box 1/1:* **Σ**: the totals of the whole program. 16 misses, all cold: 12.5 %.
 
 ---
 
@@ -119,7 +121,7 @@ Base with N = 64 makes 128 accesses: 64 to V and 64 to W. How many **misses** ar
 All the misses of Base are **cold misses**. Why are there no capacity misses, with a cache of only 4 lines?
 
 - **Each block stops being used before it leaves the cache** — *✅ Right*
-  - Yes: each block is used while the loop goes through it, and never again: 2 lines are enough, one for V and one for W.
+  - Yes: each block is used in the cache while the loop accesses its elements, and never again: 2 lines are enough for no capacity misses, one for V and one for W.
 - **The 16 blocks of V and W fit in the 4 lines of the cache** — *❌ Wrong*
   - No: 16 blocks do not fit in 4 lines; look at the map: most blocks are red, evicted.
 - **The cache brings the next block before the program needs it** — *❌ Wrong*
@@ -131,23 +133,53 @@ All the misses of Base are **cold misses**. Why are there no capacity misses, wi
 
 ---
 
-## Question 5 — A cache of one line
+## Question 5 — Prediction: a cache of one line
 
 *id: `q-one-line` · question · numbers*
 
-The lesson has changed the cache to **1 line** of 32 bytes. How many misses does Base have now?
+The cache is changed to **1 line** of 32 bytes. Of the 128 accesses of the program Base, how many miss now?
+
+*Prediction only (checked in the next card)*
 
 **1. Misses** — Right answer: 128 misses (tolerance 0)
-- *If right:* Right: all 128. V[i] and W[i] alternate, and each one evicts the block of the other: every access misses (16 cold, 112 capacity).
-- *If wrong:* Think of the first accesses, V[0], W[0], V[1]…: what does each one find in the only line of the cache?
+
+*When saved:* Prediction saved. Next, the Cache panel will check it.
 
 **Hint:** With one line, what is in the cache when W[0] is accessed? And when V[1] is accessed?
 
-**Show me:** The totals of the whole program (Σ): look at the cold and the capacity misses.
+---
+
+## Card 6 — One line: the trace
+
+*id: `one-line-check` · step*
+
+Your prediction: `{{answerCheck.q-one-line.0}}`. **128 misses**: all the accesses.
+
+V[i] and W[i] alternate, and each one evicts the block of the other: 16 cold misses and 112 capacity misses.
+
+**C6.1** (Box 1/4)
+
+▶ runs the first access, V[0].
+
+V[0] misses (cold): its block B0 goes into the only line, L0.
+
+**C6.2** (Box 2/4)
+
+▶ again: W[0].
+
+W[0] misses too: its block B8 goes into L0, and evicts B0.
+
+**C6.3** (Box 3/4)
+
+The next accesses, quickly. Look at the counters of hits and misses.
+
+**C6.4** (Box 4/4)
+
+**Σ**: the totals of the whole program.
 
 ---
 
-## Question 6 — Using the data again
+## Question 7 — Using the data again
 
 *id: `q-rep` · question · numbers*
 
@@ -167,7 +199,7 @@ The lesson has changed the cache to **1 line** of 32 bytes. How many misses does
 
 ---
 
-## Question 7 — Review: blocks of 64 bytes
+## Question 8 — Review: blocks of 64 bytes
 
 *id: `recap-1` · question · numbers*
 
@@ -187,7 +219,7 @@ Now the blocks are of **64 bytes** (16 floats), with 4 lines and Rep = 2. What i
 
 ---
 
-## Card 8 — Conclusions
+## Card 9 — Conclusions
 
 *id: `conclusions-base` · step*
 
@@ -197,7 +229,7 @@ Now the blocks are of **64 bytes** (16 floats), with 4 lines and Rep = 2. What i
 
 ---
 
-## Card 9 — Backward and forward
+## Card 10 — Backward and forward
 
 *id: `rev-intro` · step*
 
@@ -205,11 +237,11 @@ REVCOPY copies V into W in reverse order, **W[i] = V[N-1-i]**: it reads V backwa
 
 A store that misses also brings its block, and writes into it: the block becomes **modified**. Go through the accesses, at least up to access 34: **which elements of V miss?**
 
-*While exploring:* Go through the accesses with ▶, or with F▶ from miss to miss. When you finish, close this window and click ✔ Continue.
+*While exploring:* Go through the accesses with ▶, or with F▶ from miss to miss.
 
 ---
 
-## Question 10 — Misses backward
+## Question 11 — Misses backward
 
 *id: `q-rev` · question · numbers*
 
@@ -233,7 +265,7 @@ Which element of V misses **second**, after V[63]? How many misses are there in 
 
 ---
 
-## Question 11 — Jumping through a vector
+## Question 12 — Jumping through a vector
 
 *id: `q-stride` · question · numbers*
 
@@ -253,7 +285,7 @@ STRIDE3 adds one element of every three: V[0], V[3], V[6]… (a **stride** of 3)
 
 ---
 
-## Question 12 — Review: blocks of 64 bytes
+## Question 13 — Review: blocks of 64 bytes
 
 *id: `recap-2` · question · numbers*
 
@@ -273,7 +305,7 @@ With blocks of **64 bytes** (16 floats), what is the miss rate of STRIDE3? From 
 
 ---
 
-## Card 13 — Conclusions
+## Card 14 — Conclusions
 
 *id: `conclusions-rev` · step*
 
@@ -283,19 +315,19 @@ With blocks of **64 bytes** (16 floats), what is the miss rate of STRIDE3? From 
 
 ---
 
-## Question 14 — A matrix times a vector
+## Question 15 — A matrix times a vector
 
 *id: `q-mv-rows` · question · numbers*
 
-**C14.1** (Box 1/3)
+**C15.1** (Box 1/3)
 
 MV-rows computes Y = A·X, with A of 8×8 floats. The inner loop (j) goes through a **row of A** and X, and computes Y[i].
 
-**C14.2** (Box 2/3)
+**C15.2** (Box 2/3)
 
 RVCAT repeats the inner loop 8 times (**Rep = 8**), once per row: in the table of accesses, the number in parentheses is the iteration i of the outer loop.
 
-**C14.3** (Box 3/3)
+**C15.3** (Box 3/3)
 
 A is stored **by rows**: a row is 8 contiguous floats, just one block. In the map, each row of A is a row of the drawing.
 
@@ -323,7 +355,7 @@ How many **misses** are there in the accesses to A, to X and to Y? How many bloc
 
 ---
 
-## Question 15 — The same matrix, by columns
+## Question 16 — The same matrix, by columns
 
 *id: `q-mv-cols` · question · numbers*
 
@@ -345,7 +377,7 @@ With 4 lines, how many **cold** misses and how many **capacity** misses are ther
 
 ---
 
-## Question 16 — How many lines?
+## Question 17 — How many lines?
 
 *id: `q-mv-lines` · question · numbers*
 
@@ -365,7 +397,7 @@ The lesson has changed the cache to **9 lines**. How many **capacity misses** do
 
 ---
 
-## Question 17 — Review: blocks of 64 bytes
+## Question 18 — Review: blocks of 64 bytes
 
 *id: `recap-3` · question · numbers*
 
@@ -385,7 +417,7 @@ With blocks of **64 bytes** (16 floats: two columns of A) and 6 lines, how many 
 
 ---
 
-## Card 18 — Conclusions
+## Card 19 — Conclusions
 
 *id: `conclusions-cols` · step*
 
@@ -395,7 +427,7 @@ With blocks of **64 bytes** (16 floats: two columns of A) and 6 lines, how many 
 
 ---
 
-## Card 19 — What you can do now
+## Card 20 — What you can do now
 
 *id: `summary` · step*
 
@@ -437,61 +469,65 @@ Final: Resumen de la lección
 
 *id: `tour` · step*
 
-Recorre la traza de Base (V[i] + W[i], N = 64), y lee la explicación de cada acceso.
+Recorre la traza de Base (V[i] + W[i], N = 64). Antes de cada paso, adivina: ¿el siguiente acceso acertará o fallará? ¿Qué cambiará en la cache?
 
-**C2.1** (Recuadro 1/13)
+Adivina también cuántos fallos habrá en total, y cómo quedará la cache al final.
+
+**C2.1** (Recuadro 1/12)
 
 El programa Base, que conoces de la lección 1: suma los elementos de dos **vectores** (arrays) de floats, V y W.
 
-**C2.2** (Recuadro 2/13)
+**C2.2** (Recuadro 2/12)
 
 Cada iteración lee V[i] y W[i] de la memoria (dos cargas, load), en el orden i = 0, 1, 2… hasta N − 1 = 63.
 
-**C2.3** (Recuadro 3/13)
+**C2.3** (Recuadro 3/12)
 
 En el panel del procesador, la caja **Memoria** describe la cache del procesador.
 
-**C2.4** (Recuadro 4/13)
+**C2.4** (Recuadro 4/12)
 
 Un clic en ella: sus líneas y el tamaño de sus bloques. **Configurar la cache…** los cambia; en esta lección, los cambian las tarjetas cuando hace falta.
 
-**C2.5** (Recuadro 5/13)
+**C2.5** (Recuadro 5/12)
 
-Un panel nuevo, **Cache**. Su cabecera dice cómo es la cache: **4 líneas**, en cada una cabe un bloque de **32 bytes**. Simula qué accesos aciertan y fallan, sin tiempo: las instrucciones se ejecutan una tras otra, y solo cuentan sus cargas y almacenamientos (store).
+Un panel nuevo, **Cache**. La cabecera describe la cache: **4 líneas**, en cada una cabe un bloque de **32 bytes**.
 
-**C2.6** (Recuadro 6/13)
+Simula qué accesos aciertan y fallan, **sin tiempo**: las instrucciones se ejecutan una tras otra, y solo cuentan sus cargas y almacenamientos (store).
 
-El **mapa de memoria**: los elementos de V y W. Una marca │ separa los bloques: en un bloque de 32 bytes caben **8 floats** (de 4 bytes).
+**C2.6** (Recuadro 6/12)
 
-**C2.7** (Recuadro 7/13)
+El **mapa de memoria**: los elementos de V y W.
+
+Una marca │ separa los bloques; en cada uno caben **8 floats** (de 4 bytes).
+
+**C2.7** (Recuadro 7/12)
 
 La **cache**: sus 4 líneas, vacías al principio (—).
 
-**C2.8** (Recuadro 8/13)
+**C2.8** (Recuadro 8/12)
 
 ▶ ejecuta el primer acceso, V[0]. Su bloque nunca ha estado en la cache: un **fallo en frío** (cold miss).
 
-**C2.9** (Recuadro 9/13)
-
 En verde, el bloque B0 (V[0] a V[7]): se ha traído de la memoria. Enmarcado, V[0], el dato que ha pedido el programa.
 
-**C2.10** (Recuadro 10/13)
+**C2.9** (Recuadro 9/12)
 
 La línea L0 guarda ahora una copia del bloque: su etiqueta (tag) es **B0**.
 
-**C2.11** (Recuadro 11/13)
+**C2.10** (Recuadro 10/12)
 
 La **tabla de accesos**, una fila por acceso: la instrucción, el elemento, su dirección y su bloque, el resultado y la línea.
 
-**C2.12** (Recuadro 12/13)
+**C2.11** (Recuadro 11/12)
 
 La línea encima del mapa explica cada acceso.
 
-**C2.13** (Recuadro 13/13)
+**C2.12** (Recuadro 12/12)
 
 ◀ retrocede; ◀F F▶ saltan de fallo en fallo; ⏮ ⏭ van al principio y al final; ▶▶ reproduce la traza.
 
-*Mientras explora:* Pulsa ⓘ en cada parte del panel para más detalles. Cuando acabes, cierra esta ventana y pulsa ✔ Continuar.
+*Mientras explora:* Pulsa ⓘ en cada parte del panel para más detalles.
 
 ---
 
@@ -515,9 +551,7 @@ Base con N = 64 hace 128 accesos: 64 a V y 64 a W. ¿Cuántos **fallos** hay? ¿
 
 **Después de responder:**
 
-*Recuadro 1/2:* El acceso 65, V[32], falla con la cache llena: expulsa B2 (V[16]–V[23]), el bloque usado hace más tiempo (**LRU**). B2 ya no se necesita.
-
-*Recuadro 2/2:* **Σ**: los totales de todo el programa. 16 fallos, todos en frío: 12,5 %.
+*Recuadro 1/1:* **Σ**: los totales de todo el programa. 16 fallos, todos en frío: 12,5 %.
 
 ---
 
@@ -528,7 +562,7 @@ Base con N = 64 hace 128 accesos: 64 a V y 64 a W. ¿Cuántos **fallos** hay? ¿
 Todos los fallos de Base son **fallos en frío**. ¿Por qué no hay fallos de capacidad, con una cache de solo 4 líneas?
 
 - **Cada bloque deja de usarse antes de salir de la cache** — *✅ Correcta*
-  - Sí: cada bloque se usa mientras el bucle lo recorre, y nunca más: bastan 2 líneas, una para V y otra para W.
+  - Sí: cada bloque se usa en cache mientras el bucle accede a sus elementos, y nunca más: bastan 2 líneas para que no haya fallos de capacidad, una para V y otra para W.
 - **Los 16 bloques de V y W caben en las 4 líneas de la cache** — *❌ Incorrecta*
   - No: 16 bloques no caben en 4 líneas; mira el mapa: la mayoría de los bloques están en rojo, expulsados.
 - **La cache trae el bloque siguiente antes de que el programa lo necesite** — *❌ Incorrecta*
@@ -540,23 +574,53 @@ Todos los fallos de Base son **fallos en frío**. ¿Por qué no hay fallos de ca
 
 ---
 
-## Pregunta 5 — Una cache de una línea
+## Pregunta 5 — Predicción: una cache de una línea
 
 *id: `q-one-line` · question · numbers*
 
-La lección ha cambiado la cache a **1 línea** de 32 bytes. ¿Cuántos fallos tiene Base ahora?
+Se cambia la cache a **1 línea** de 32 bytes. De los 128 accesos que realiza el programa Base, ¿cuántos fallan ahora?
+
+*Solo predicción (se comprueba en la tarjeta siguiente)*
 
 **1. Fallos** — Respuesta correcta: 128 fallos (tolerancia 0)
-- *Si acierta:* Correcto: los 128. V[i] y W[i] se alternan, y cada uno expulsa el bloque del otro: todos los accesos fallan (16 en frío, 112 de capacidad).
-- *Si falla:* Piensa en los primeros accesos, V[0], W[0], V[1]…: ¿qué encuentra cada uno en la única línea de la cache?
+
+*Al guardar:* Predicción guardada. A continuación, el panel Cache la comprobará.
 
 **Pista:** Con una línea, ¿qué hay en la cache cuando se accede a W[0]? ¿Y cuando se accede a V[1]?
 
-**Muéstrame:** Los totales de todo el programa (Σ): mira los fallos en frío y los de capacidad.
+---
+
+## Tarjeta 6 — Una línea: la traza
+
+*id: `one-line-check` · step*
+
+Tu predicción: `{{answerCheck.q-one-line.0}}`. **128 fallos**: todos los accesos.
+
+V[i] y W[i] se alternan, y cada uno expulsa el bloque del otro: 16 fallos en frío y 112 de capacidad.
+
+**C6.1** (Recuadro 1/4)
+
+▶ ejecuta el primer acceso, V[0].
+
+V[0] falla (en frío): su bloque B0 entra en la única línea, L0.
+
+**C6.2** (Recuadro 2/4)
+
+▶ otra vez: W[0].
+
+W[0] también falla: su bloque B8 entra en L0, y expulsa B0.
+
+**C6.3** (Recuadro 3/4)
+
+Los accesos siguientes, rápido. Mira los contadores de aciertos y fallos.
+
+**C6.4** (Recuadro 4/4)
+
+**Σ**: los totales de todo el programa.
 
 ---
 
-## Pregunta 6 — Volver a usar los datos
+## Pregunta 7 — Volver a usar los datos
 
 *id: `q-rep` · question · numbers*
 
@@ -576,7 +640,7 @@ La lección ha cambiado la cache a **1 línea** de 32 bytes. ¿Cuántos fallos t
 
 ---
 
-## Pregunta 7 — Repaso: bloques de 64 bytes
+## Pregunta 8 — Repaso: bloques de 64 bytes
 
 *id: `recap-1` · question · numbers*
 
@@ -596,7 +660,7 @@ Ahora los bloques son de **64 bytes** (16 floats), con 4 líneas y Rep = 2. ¿Cu
 
 ---
 
-## Tarjeta 8 — Conclusiones
+## Tarjeta 9 — Conclusiones
 
 *id: `conclusions-base` · step*
 
@@ -606,7 +670,7 @@ Ahora los bloques son de **64 bytes** (16 floats), con 4 líneas y Rep = 2. ¿Cu
 
 ---
 
-## Tarjeta 9 — Hacia atrás y hacia adelante
+## Tarjeta 10 — Hacia atrás y hacia adelante
 
 *id: `rev-intro` · step*
 
@@ -614,11 +678,11 @@ REVCOPY copia V en W en orden inverso, **W[i] = V[N-1-i]**: lee V hacia atrás, 
 
 Un almacenamiento (store) que falla también trae su bloque, y escribe en él: el bloque queda **modificado**. Recorre los accesos, al menos hasta el 34: **¿qué elementos de V fallan?**
 
-*Mientras explora:* Recorre los accesos con ▶, o con F▶ de fallo en fallo. Cuando acabes, cierra esta ventana y pulsa ✔ Continuar.
+*Mientras explora:* Recorre los accesos con ▶, o con F▶ de fallo en fallo.
 
 ---
 
-## Pregunta 10 — Fallos hacia atrás
+## Pregunta 11 — Fallos hacia atrás
 
 *id: `q-rev` · question · numbers*
 
@@ -642,7 +706,7 @@ Un almacenamiento (store) que falla también trae su bloque, y escribe en él: e
 
 ---
 
-## Pregunta 11 — Saltando por un vector
+## Pregunta 12 — Saltando por un vector
 
 *id: `q-stride` · question · numbers*
 
@@ -662,7 +726,7 @@ STRIDE3 suma un elemento de cada tres: V[0], V[3], V[6]… (un **stride** de 3).
 
 ---
 
-## Pregunta 12 — Repaso: bloques de 64 bytes
+## Pregunta 13 — Repaso: bloques de 64 bytes
 
 *id: `recap-2` · question · numbers*
 
@@ -682,7 +746,7 @@ Con bloques de **64 bytes** (16 floats), ¿cuál es la tasa de fallos de STRIDE3
 
 ---
 
-## Tarjeta 13 — Conclusiones
+## Tarjeta 14 — Conclusiones
 
 *id: `conclusions-rev` · step*
 
@@ -692,19 +756,19 @@ Con bloques de **64 bytes** (16 floats), ¿cuál es la tasa de fallos de STRIDE3
 
 ---
 
-## Pregunta 14 — Una matriz por un vector
+## Pregunta 15 — Una matriz por un vector
 
 *id: `q-mv-rows` · question · numbers*
 
-**C14.1** (Recuadro 1/3)
+**C15.1** (Recuadro 1/3)
 
 MV-rows calcula Y = A·X, con A de 8×8 floats. El bucle interno (j) recorre una **fila de A** y X, y calcula Y[i].
 
-**C14.2** (Recuadro 2/3)
+**C15.2** (Recuadro 2/3)
 
 RVCAT repite el bucle interno 8 veces (**Rep = 8**), una por fila: en la tabla de accesos, el número entre paréntesis es la iteración i del bucle externo.
 
-**C14.3** (Recuadro 3/3)
+**C15.3** (Recuadro 3/3)
 
 A está guardada **por filas**: una fila son 8 floats contiguos, justo un bloque. En el mapa, cada fila de A es una fila del dibujo.
 
@@ -732,7 +796,7 @@ A está guardada **por filas**: una fila son 8 floats contiguos, justo un bloque
 
 ---
 
-## Pregunta 15 — La misma matriz, por columnas
+## Pregunta 16 — La misma matriz, por columnas
 
 *id: `q-mv-cols` · question · numbers*
 
@@ -754,7 +818,7 @@ Con 4 líneas, ¿cuántos fallos **en frío** y cuántos **de capacidad** hay?
 
 ---
 
-## Pregunta 16 — ¿Cuántas líneas?
+## Pregunta 17 — ¿Cuántas líneas?
 
 *id: `q-mv-lines` · question · numbers*
 
@@ -774,7 +838,7 @@ La lección ha cambiado la cache a **9 líneas**. ¿Cuántos **fallos de capacid
 
 ---
 
-## Pregunta 17 — Repaso: bloques de 64 bytes
+## Pregunta 18 — Repaso: bloques de 64 bytes
 
 *id: `recap-3` · question · numbers*
 
@@ -794,7 +858,7 @@ Con bloques de **64 bytes** (16 floats: dos columnas de A) y 6 líneas, ¿cuánt
 
 ---
 
-## Tarjeta 18 — Conclusiones
+## Tarjeta 19 — Conclusiones
 
 *id: `conclusions-cols` · step*
 
@@ -804,7 +868,7 @@ Con bloques de **64 bytes** (16 floats: dos columnas de A) y 6 líneas, ¿cuánt
 
 ---
 
-## Tarjeta 19 — Lo que ya sabes hacer
+## Tarjeta 20 — Lo que ya sabes hacer
 
 *id: `summary` · step*
 
@@ -846,61 +910,65 @@ Final: Resum de la lliçó
 
 *id: `tour` · step*
 
-Recorre la traça de Base (V[i] + W[i], N = 64), i llegeix l'explicació de cada accés.
+Recorre la traça de Base (V[i] + W[i], N = 64). Abans de cada pas, endevina: el següent accés encertarà o fallarà? Què canviarà a la cache?
 
-**C2.1** (Requadre 1/13)
+Endevina també quantes fallades hi haurà en total, i com quedarà la cache al final.
+
+**C2.1** (Requadre 1/12)
 
 El programa Base, que coneixes de la lliçó 1: suma els elements de dos **vectors** (arrays) de floats, V i W.
 
-**C2.2** (Requadre 2/13)
+**C2.2** (Requadre 2/12)
 
 Cada iteració llegeix V[i] i W[i] de la memòria (dues càrregues, load), en l'ordre i = 0, 1, 2… fins a N − 1 = 63.
 
-**C2.3** (Requadre 3/13)
+**C2.3** (Requadre 3/12)
 
 Al panell del processador, la caixa **Memòria** descriu la cache del processador.
 
-**C2.4** (Requadre 4/13)
+**C2.4** (Requadre 4/12)
 
 Un clic a sobre: les seves línies i la mida dels seus blocs. **Configura la cache…** els canvia; en aquesta lliçó, els canvien les targetes quan cal.
 
-**C2.5** (Requadre 5/13)
+**C2.5** (Requadre 5/12)
 
-Un panell nou, **Cache**. La seva capçalera diu com és la cache: **4 línies**, a cadascuna hi cap un bloc de **32 bytes**. Simula quins accessos encerten i fallen, sense temps: les instruccions s'executen una rere l'altra, i només compten les seves càrregues i emmagatzematges (store).
+Un panell nou, **Cache**. La capçalera descriu la cache: **4 línies**, a cadascuna hi cap un bloc de **32 bytes**.
 
-**C2.6** (Requadre 6/13)
+Simula quins accessos encerten i fallen, **sense temps**: les instruccions s'executen una rere l'altra, i només compten les seves càrregues i emmagatzematges (store).
 
-El **mapa de memòria**: els elements de V i W. Una marca │ separa els blocs: en un bloc de 32 bytes hi caben **8 floats** (de 4 bytes).
+**C2.6** (Requadre 6/12)
 
-**C2.7** (Requadre 7/13)
+El **mapa de memòria**: els elements de V i W.
+
+Una marca │ separa els blocs; a cadascun hi caben **8 floats** (de 4 bytes).
+
+**C2.7** (Requadre 7/12)
 
 La **cache**: les seves 4 línies, buides al principi (—).
 
-**C2.8** (Requadre 8/13)
+**C2.8** (Requadre 8/12)
 
 ▶ executa el primer accés, V[0]. El seu bloc mai no ha estat a la cache: una **fallada en fred** (cold miss).
 
-**C2.9** (Requadre 9/13)
-
 En verd, el bloc B0 (V[0] a V[7]): s'ha portat de la memòria. Emmarcat, V[0], la dada que ha demanat el programa.
 
-**C2.10** (Requadre 10/13)
+**C2.9** (Requadre 9/12)
 
 La línia L0 desa ara una còpia del bloc: la seva etiqueta (tag) és **B0**.
 
-**C2.11** (Requadre 11/13)
+**C2.10** (Requadre 10/12)
 
 La **taula d'accessos**, una fila per accés: la instrucció, l'element, la seva adreça i el seu bloc, el resultat i la línia.
 
-**C2.12** (Requadre 12/13)
+**C2.11** (Requadre 11/12)
 
 La línia damunt del mapa explica cada accés.
 
-**C2.13** (Requadre 13/13)
+**C2.12** (Requadre 12/12)
 
 ◀ retrocedeix; ◀F F▶ salten de fallada en fallada; ⏮ ⏭ van al principi i al final; ▶▶ reprodueix la traça.
 
-*Mentre explora:* Prem ⓘ a cada part del panell per a més detalls. Quan acabis, tanca aquesta finestra i prem ✔ Continua.
+*Mentre explora:* Prem ⓘ a cada part del panell per a més detalls.
 
 ---
 
@@ -924,9 +992,7 @@ Base amb N = 64 fa 128 accessos: 64 a V i 64 a W. Quantes **fallades** hi ha? Qu
 
 **Després de respondre:**
 
-*Requadre 1/2:* L'accés 65, V[32], falla amb la cache plena: expulsa B2 (V[16]–V[23]), el bloc usat fa més temps (**LRU**). B2 ja no es necessita.
-
-*Requadre 2/2:* **Σ**: els totals de tot el programa. 16 fallades, totes en fred: 12,5 %.
+*Requadre 1/1:* **Σ**: els totals de tot el programa. 16 fallades, totes en fred: 12,5 %.
 
 ---
 
@@ -937,7 +1003,7 @@ Base amb N = 64 fa 128 accessos: 64 a V i 64 a W. Quantes **fallades** hi ha? Qu
 Totes les fallades de Base són **fallades en fred**. Per què no hi ha fallades de capacitat, amb una cache de només 4 línies?
 
 - **Cada bloc deixa de fer-se servir abans de sortir de la cache** — *✅ Correcta*
-  - Sí: cada bloc es fa servir mentre el bucle el recorre, i mai més: n'hi ha prou amb 2 línies, una per a V i una per a W.
+  - Sí: cada bloc es fa servir a la cache mentre el bucle accedeix als seus elements, i mai més: n'hi ha prou amb 2 línies perquè no hi hagi fallades de capacitat, una per a V i una per a W.
 - **Els 16 blocs de V i W caben a les 4 línies de la cache** — *❌ Incorrecta*
   - No: 16 blocs no caben en 4 línies; mira el mapa: la majoria dels blocs són vermells, expulsats.
 - **La cache porta el bloc següent abans que el programa el necessiti** — *❌ Incorrecta*
@@ -949,23 +1015,53 @@ Totes les fallades de Base són **fallades en fred**. Per què no hi ha fallades
 
 ---
 
-## Pregunta 5 — Una cache d'una línia
+## Pregunta 5 — Predicció: una cache d'una línia
 
 *id: `q-one-line` · question · numbers*
 
-La lliçó ha canviat la cache a **1 línia** de 32 bytes. Quantes fallades té Base ara?
+Es canvia la cache a **1 línia** de 32 bytes. Dels 128 accessos que fa el programa Base, quants fallen ara?
+
+*Només predicció (es comprova a la targeta següent)*
 
 **1. Fallades** — Resposta correcta: 128 fallades (tolerància 0)
-- *Si encerta:* Correcte: els 128. V[i] i W[i] s'alternen, i cadascun expulsa el bloc de l'altre: tots els accessos fallen (16 en fred, 112 de capacitat).
-- *Si falla:* Pensa en els primers accessos, V[0], W[0], V[1]…: què troba cadascun a l'única línia de la cache?
+
+*En desar:* Predicció desada. A continuació, el panell Cache la comprovarà.
 
 **Pista:** Amb una línia, què hi ha a la cache quan s'accedeix a W[0]? I quan s'accedeix a V[1]?
 
-**Mostra-m'ho:** Els totals de tot el programa (Σ): mira les fallades en fred i les de capacitat.
+---
+
+## Targeta 6 — Una línia: la traça
+
+*id: `one-line-check` · step*
+
+La teva predicció: `{{answerCheck.q-one-line.0}}`. **128 fallades**: tots els accessos.
+
+V[i] i W[i] s'alternen, i cadascun expulsa el bloc de l'altre: 16 fallades en fred i 112 de capacitat.
+
+**C6.1** (Requadre 1/4)
+
+▶ executa el primer accés, V[0].
+
+V[0] falla (en fred): el seu bloc B0 entra a l'única línia, L0.
+
+**C6.2** (Requadre 2/4)
+
+▶ un altre cop: W[0].
+
+W[0] també falla: el seu bloc B8 entra a L0, i expulsa B0.
+
+**C6.3** (Requadre 3/4)
+
+Els accessos següents, ràpid. Mira els comptadors d'encerts i fallades.
+
+**C6.4** (Requadre 4/4)
+
+**Σ**: els totals de tot el programa.
 
 ---
 
-## Pregunta 6 — Tornar a fer servir les dades
+## Pregunta 7 — Tornar a fer servir les dades
 
 *id: `q-rep` · question · numbers*
 
@@ -985,7 +1081,7 @@ La lliçó ha canviat la cache a **1 línia** de 32 bytes. Quantes fallades té 
 
 ---
 
-## Pregunta 7 — Repàs: blocs de 64 bytes
+## Pregunta 8 — Repàs: blocs de 64 bytes
 
 *id: `recap-1` · question · numbers*
 
@@ -1005,7 +1101,7 @@ Ara els blocs són de **64 bytes** (16 floats), amb 4 línies i Rep = 2. Quina �
 
 ---
 
-## Targeta 8 — Conclusions
+## Targeta 9 — Conclusions
 
 *id: `conclusions-base` · step*
 
@@ -1015,7 +1111,7 @@ Ara els blocs són de **64 bytes** (16 floats), amb 4 línies i Rep = 2. Quina �
 
 ---
 
-## Targeta 9 — Cap enrere i cap endavant
+## Targeta 10 — Cap enrere i cap endavant
 
 *id: `rev-intro` · step*
 
@@ -1023,11 +1119,11 @@ REVCOPY copia V a W en ordre invers, **W[i] = V[N-1-i]**: llegeix V cap enrere, 
 
 Un emmagatzematge (store) que falla també porta el seu bloc, i hi escriu: el bloc queda **modificat**. Recorre els accessos, com a mínim fins al 34: **quins elements de V fallen?**
 
-*Mentre explora:* Recorre els accessos amb ▶, o amb F▶ de fallada en fallada. Quan acabis, tanca aquesta finestra i prem ✔ Continua.
+*Mentre explora:* Recorre els accessos amb ▶, o amb F▶ de fallada en fallada.
 
 ---
 
-## Pregunta 10 — Fallades cap enrere
+## Pregunta 11 — Fallades cap enrere
 
 *id: `q-rev` · question · numbers*
 
@@ -1051,7 +1147,7 @@ Quin element de V falla en **segon** lloc, després de V[63]? Quantes fallades h
 
 ---
 
-## Pregunta 11 — Saltant per un vector
+## Pregunta 12 — Saltant per un vector
 
 *id: `q-stride` · question · numbers*
 
@@ -1071,7 +1167,7 @@ STRIDE3 suma un element de cada tres: V[0], V[3], V[6]… (un **stride** de 3). 
 
 ---
 
-## Pregunta 12 — Repàs: blocs de 64 bytes
+## Pregunta 13 — Repàs: blocs de 64 bytes
 
 *id: `recap-2` · question · numbers*
 
@@ -1091,7 +1187,7 @@ Amb blocs de **64 bytes** (16 floats), quina és la taxa de fallades de STRIDE3?
 
 ---
 
-## Targeta 13 — Conclusions
+## Targeta 14 — Conclusions
 
 *id: `conclusions-rev` · step*
 
@@ -1101,19 +1197,19 @@ Amb blocs de **64 bytes** (16 floats), quina és la taxa de fallades de STRIDE3?
 
 ---
 
-## Pregunta 14 — Una matriu per un vector
+## Pregunta 15 — Una matriu per un vector
 
 *id: `q-mv-rows` · question · numbers*
 
-**C14.1** (Requadre 1/3)
+**C15.1** (Requadre 1/3)
 
 MV-rows calcula Y = A·X, amb A de 8×8 floats. El bucle intern (j) recorre una **fila d'A** i X, i calcula Y[i].
 
-**C14.2** (Requadre 2/3)
+**C15.2** (Requadre 2/3)
 
 RVCAT repeteix el bucle intern 8 vegades (**Rep = 8**), una per fila: a la taula d'accessos, el nombre entre parèntesis és la iteració i del bucle extern.
 
-**C14.3** (Requadre 3/3)
+**C15.3** (Requadre 3/3)
 
 A està desada **per files**: una fila són 8 floats contigus, just un bloc. Al mapa, cada fila d'A és una fila del dibuix.
 
@@ -1141,7 +1237,7 @@ Quantes **fallades** hi ha en els accessos a A, a X i a Y? Quants blocs s'**escr
 
 ---
 
-## Pregunta 15 — La mateixa matriu, per columnes
+## Pregunta 16 — La mateixa matriu, per columnes
 
 *id: `q-mv-cols` · question · numbers*
 
@@ -1163,7 +1259,7 @@ Amb 4 línies, quantes fallades **en fred** i quantes **de capacitat** hi ha?
 
 ---
 
-## Pregunta 16 — Quantes línies?
+## Pregunta 17 — Quantes línies?
 
 *id: `q-mv-lines` · question · numbers*
 
@@ -1183,7 +1279,7 @@ La lliçó ha canviat la cache a **9 línies**. Quantes **fallades de capacitat*
 
 ---
 
-## Pregunta 17 — Repàs: blocs de 64 bytes
+## Pregunta 18 — Repàs: blocs de 64 bytes
 
 *id: `recap-3` · question · numbers*
 
@@ -1203,7 +1299,7 @@ Amb blocs de **64 bytes** (16 floats: dues columnes d'A) i 6 línies, quantes fa
 
 ---
 
-## Targeta 18 — Conclusions
+## Targeta 19 — Conclusions
 
 *id: `conclusions-cols` · step*
 
@@ -1213,7 +1309,7 @@ Amb blocs de **64 bytes** (16 floats: dues columnes d'A) i 6 línies, quantes fa
 
 ---
 
-## Targeta 19 — El que ja saps fer
+## Targeta 20 — El que ja saps fer
 
 *id: `summary` · step*
 

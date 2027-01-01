@@ -244,6 +244,7 @@ who reads it can compute a valid code without doing the lesson. Use it for low-s
   - `pick`: `{ "question": {...}, "options": "selector", "right": 2, "replies": [{...}, ...] }`: the student goes on after clicking the right element of `options` (counted from 0); every element has its reply.
   - `"click": true` (only the last stop): the student clicks the target itself, e.g. the Run Simulation button.
   - `"press": [actions]`: the student has nothing to do: a large cursor goes to the target and presses it, the actions run then, and the guide goes on by itself to the next stop, e.g. `{ "targets": ["#run-simulation-button"], "press": ["runSimulation"], "text": ... }` and then a stop that explains the results. **Skip** does not wait for the cursor. With the target `#programs-list` and the action `selectProgram:X`, the list opens and the cursor chooses X.
+  - `"then": [selectors]` with `"press"`: the stop does not go on after the press: it stays, with the same text, and lights those elements instead of its targets (what the press has changed), e.g. ▶ of the Cache panel, and then the block brought in the map. The text is read while the cursor presses and while its result is seen.
   - `"point": true`: a large cursor points at the first target, as the mouse would: e.g. on a line of the C code, that marks its instructions.
   - `"next": true` (only the last stop): its button is **Continue ▶** and goes on to the next card, without showing this one.
   - Targets drawn on the canvas of the Timeline (`src/guideTargets.js`), instead of a selector: `{ "timeline": { "row": 1 } }` (an instruction), `{ "timeline": { "cycle": 10 } }` (a column), `{ "timeline": { "critical": "E" } }` (the E of the critical path, one zone for each row).
@@ -264,7 +265,7 @@ who reads it can compute a valid code without doing the lesson. Use it for low-s
 - `resultDescription`: text shown after the result of the prediction, whatever it was (e.g. to explain the result).
 - `explore`: `true`, `"required"` or `"auto"` (required, and started by itself when the card is shown): an **Explore** button hides the card so that the student can explore the
   simulator; an orange button at the bottom right brings it back. With `"required"` the card cannot be left before.
-  `exploreHint` (HTML) is shown next to the orange button until it is closed.
+  `exploreHint` (HTML) is shown next to the orange button until it is closed, or for 10 s (a long one, 0.4 s per word): then only the button ✔ Continue stays. It says what to explore, not how to go back to the lesson.
   `exploreActions` run when the exploration starts (e.g. `timeline:details=on`), `exploreEndActions` when it ends.
 
 ## Reviewing a lesson (author mode)
