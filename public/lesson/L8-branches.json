@@ -6,9 +6,9 @@
     "ca": "Lliçó 8. I si el camí depèn de les dades?"
   },
   "description": {
-    "en": "<p>A loop with an if: how the processor guesses the branches, what a wrong guess costs, and how a SIMD mask removes the branch.</p><p>Four short parts, about 50 minutes in all. Do Lessons 1 to 5 first.</p>",
-    "es": "<p>Un bucle con un if: cómo adivina el procesador los saltos, cuánto cuesta equivocarse, y cómo una máscara SIMD quita el salto.</p><p>Cuatro partes cortas, unos 50 minutos en total. Haz antes las lecciones 1 a 5.</p>",
-    "ca": "<p>Un bucle amb un if: com endevina el processador els salts, quant costa equivocar-se, i com una màscara SIMD treu el salt.</p><p>Quatre parts curtes, uns 50 minuts en total. Fes abans les lliçons 1 a 5.</p>"
+    "en": "<p>A loop with an if: how the processor guesses the branches, what a wrong guess costs, and how a SIMD mask removes the branch.</p><p>Four short parts, about 50 minutes in all. Do Lessons 1 to 5 first (Lessons 6 and 7, on the cache, are not needed).</p>",
+    "es": "<p>Un bucle con un if: cómo adivina el procesador los saltos, cuánto cuesta equivocarse, y cómo una máscara SIMD quita el salto.</p><p>Cuatro partes cortas, unos 50 minutos en total. Haz antes las lecciones 1 a 5 (las lecciones 6 y 7, de la cache, no hacen falta).</p>",
+    "ca": "<p>Un bucle amb un if: com endevina el processador els salts, quant costa equivocar-se, i com una màscara SIMD treu el salt.</p><p>Quatre parts curtes, uns 50 minuts en total. Fes abans les lliçons 1 a 5 (les lliçons 6 i 7, de la cache, no calen).</p>"
   },
   "version": 1,
   "programs": [
@@ -1827,9 +1827,9 @@
           "ca": "Lliçó 8. I si el camí depèn de les dades?"
         },
         "description": {
-          "en": "<p>In Lessons 1 to 5 every iteration ran the same instructions. With an <b>if</b>, the path depends on the data, and the processor must guess the path of the execution before it knows the result of the if. In this lesson you find out what a wrong guess costs, and how to avoid it.</p><p>Do the <b>four parts</b> in order: at the end of each one you come back here.</p>",
-          "es": "<p>En las lecciones 1 a 5 cada iteración ejecutaba las mismas instrucciones. Con un <b>if</b>, el camino depende de los datos, y el procesador tiene que adivinar el camino de la ejecución antes de conocer el resultado del if. En esta lección descubres cuánto cuesta equivocarse, y cómo evitarlo.</p><p>Haz las <b>cuatro partes</b> en orden: al final de cada una vuelves aquí.</p>",
-          "ca": "<p>A les lliçons 1 a 5 cada iteració executava les mateixes instruccions. Amb un <b>if</b>, el camí depèn de les dades, i el processador ha d'endevinar el camí de l'execució abans de conèixer el resultat de l'if. En aquesta lliçó descobreixes quant costa equivocar-se, i com evitar-ho.</p><p>Fes les <b>quatre parts</b> en ordre: al final de cadascuna tornes aquí.</p>"
+          "en": "<p>In the previous lessons every iteration ran the same instructions. With an <b>if</b>, the path depends on the data, and the processor must guess the path of the execution before it knows the result of the if. In this lesson you find out what a wrong guess costs, and how to avoid it.</p><p>Do the <b>four parts</b> in order: at the end of each one you come back here.</p><p class=\"card-note\"><span class=\"cpu\">L8-CPU</span> has no cache: every load takes its latency, as in Lessons 1 to 5.</p>",
+          "es": "<p>En las lecciones anteriores cada iteración ejecutaba las mismas instrucciones. Con un <b>if</b>, el camino depende de los datos, y el procesador tiene que adivinar el camino de la ejecución antes de conocer el resultado del if. En esta lección descubres cuánto cuesta equivocarse, y cómo evitarlo.</p><p>Haz las <b>cuatro partes</b> en orden: al final de cada una vuelves aquí.</p><p class=\"card-note\"><span class=\"cpu\">L8-CPU</span> no tiene cache: cada carga (load) tarda su latencia, como en las lecciones 1 a 5.</p>",
+          "ca": "<p>A les lliçons anteriors cada iteració executava les mateixes instruccions. Amb un <b>if</b>, el camí depèn de les dades, i el processador ha d'endevinar el camí de l'execució abans de conèixer el resultat de l'if. En aquesta lliçó descobreixes quant costa equivocar-se, i com evitar-ho.</p><p>Fes les <b>quatre parts</b> en ordre: al final de cadascuna tornes aquí.</p><p class=\"card-note\"><span class=\"cpu\">L8-CPU</span> no té cache: cada càrrega (load) triga la seva latència, com a les lliçons 1 a 5.</p>"
         }
       },
       {

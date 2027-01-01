@@ -2,7 +2,7 @@
 
 A loop with an if: how the processor guesses the branches, what a wrong guess costs, and how a SIMD mask removes the branch.
 
-Four short parts, about 50 minutes in all. Do Lessons 1 to 5 first.
+Four short parts, about 50 minutes in all. Do Lessons 1 to 5 first (Lessons 6 and 7, on the cache, are not needed).
 
 *Text of the lesson `L8-branches` (v1). The values in `{{…}}` are computed by RVCAT when shown (results of the simulation or answers of the student).*
 
@@ -12,9 +12,11 @@ Four short parts, about 50 minutes in all. Do Lessons 1 to 5 first.
 
 *id: `welcome` · step*
 
-In Lessons 1 to 5 every iteration ran the same instructions. With an **if**, the path depends on the data, and the processor must guess the path of the execution before it knows the result of the if. In this lesson you find out what a wrong guess costs, and how to avoid it.
+In the previous lessons every iteration ran the same instructions. With an **if**, the path depends on the data, and the processor must guess the path of the execution before it knows the result of the if. In this lesson you find out what a wrong guess costs, and how to avoid it.
 
 Do the **four parts** in order: at the end of each one you come back here.
+
+*(Nota)* L8-CPU has no cache: every load takes its latency, as in Lessons 1 to 5.
 
 **Parts:**
 
@@ -568,7 +570,7 @@ Real processors use the history of the branches to predict them, but no predicto
 
 Un bucle con un if: cómo adivina el procesador los saltos, cuánto cuesta equivocarse, y cómo una máscara SIMD quita el salto.
 
-Cuatro partes cortas, unos 50 minutos en total. Haz antes las lecciones 1 a 5.
+Cuatro partes cortas, unos 50 minutos en total. Haz antes las lecciones 1 a 5 (las lecciones 6 y 7, de la cache, no hacen falta).
 
 *Texto de la lección `L8-branches` (v1). Los valores entre `{{…}}` los calcula RVCAT al mostrarlos (resultados de la simulación o respuestas del estudiante).*
 
@@ -578,9 +580,11 @@ Cuatro partes cortas, unos 50 minutos en total. Haz antes las lecciones 1 a 5.
 
 *id: `welcome` · step*
 
-En las lecciones 1 a 5 cada iteración ejecutaba las mismas instrucciones. Con un **if**, el camino depende de los datos, y el procesador tiene que adivinar el camino de la ejecución antes de conocer el resultado del if. En esta lección descubres cuánto cuesta equivocarse, y cómo evitarlo.
+En las lecciones anteriores cada iteración ejecutaba las mismas instrucciones. Con un **if**, el camino depende de los datos, y el procesador tiene que adivinar el camino de la ejecución antes de conocer el resultado del if. En esta lección descubres cuánto cuesta equivocarse, y cómo evitarlo.
 
 Haz las **cuatro partes** en orden: al final de cada una vuelves aquí.
+
+*(Nota)* L8-CPU no tiene cache: cada carga (load) tarda su latencia, como en las lecciones 1 a 5.
 
 **Partes:**
 
@@ -1134,7 +1138,7 @@ Los procesadores reales usan la historia de los saltos para predecirlos, pero ni
 
 Un bucle amb un if: com endevina el processador els salts, quant costa equivocar-se, i com una màscara SIMD treu el salt.
 
-Quatre parts curtes, uns 50 minuts en total. Fes abans les lliçons 1 a 5.
+Quatre parts curtes, uns 50 minuts en total. Fes abans les lliçons 1 a 5 (les lliçons 6 i 7, de la cache, no calen).
 
 *Text de la lliçó `L8-branches` (v1). Els valors entre `{{…}}` els calcula RVCAT en mostrar-los (resultats de la simulació o respostes de l'estudiant).*
 
@@ -1144,9 +1148,11 @@ Quatre parts curtes, uns 50 minuts en total. Fes abans les lliçons 1 a 5.
 
 *id: `welcome` · step*
 
-A les lliçons 1 a 5 cada iteració executava les mateixes instruccions. Amb un **if**, el camí depèn de les dades, i el processador ha d'endevinar el camí de l'execució abans de conèixer el resultat de l'if. En aquesta lliçó descobreixes quant costa equivocar-se, i com evitar-ho.
+A les lliçons anteriors cada iteració executava les mateixes instruccions. Amb un **if**, el camí depèn de les dades, i el processador ha d'endevinar el camí de l'execució abans de conèixer el resultat de l'if. En aquesta lliçó descobreixes quant costa equivocar-se, i com evitar-ho.
 
 Fes les **quatre parts** en ordre: al final de cadascuna tornes aquí.
+
+*(Nota)* L8-CPU no té cache: cada càrrega (load) triga la seva latència, com a les lliçons 1 a 5.
 
 **Parts:**
 
