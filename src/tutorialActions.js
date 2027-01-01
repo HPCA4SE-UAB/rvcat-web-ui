@@ -28,7 +28,7 @@ export const TUTORIAL_ACTIONS = [
   ['reveal:PART,PART',         'show parts of the simulator hidden by the lesson'],
   ['hide:PART,PART',           'hide parts of the simulator during the lesson'],
   ['setProcessor:FIELD=VALUE', 'change a parameter of the current processor: dispatch, retire, ROBsize, bPenalty, nBlocks...'],
-  ['sidePanel:hide|show|fit',  'hide or show the side panel (processor and program), to give room to the right panel; fit: widen it until the table of the program fits (no horizontal scroll), at most 60 % of the window'],
+  ['sidePanel:hide|show|fit',  'hide or show the side panel (processor and program), to give room to the right panel; fit: widen it until the table of the program fits (no horizontal scroll), at most 60 % of the window; width=45: 45 % of the window (the diagram of the processor is lower), until width=off or the next card'],
   ['programView:type|perf',    'columns of the Program panel: type (type, operation, size) or perf (latency, ports)'],
   ['sourceCode:open|close',    'unfold or fold the source code (C) of the program, above the table of instructions'],
   ['autorun:on|off',           'turn the automatic simulation (after every change of the student) on or off'],
@@ -114,7 +114,7 @@ export function createActionRunner(ctx) {
 
   async function setInput(selector, value) {
     const el = $(selector)
-    if (!el) return
+    if (!el || el.value === String(value)) return       // (the same value: nothing changes on the screen)
     el.value = String(value)
     el.dispatchEvent(new Event('input', { bubbles: true }))
     el.dispatchEvent(new Event('change', { bubbles: true }))
@@ -137,8 +137,9 @@ export function createActionRunner(ctx) {
     async setN(a)            { await setInput('#program-iterations', a.arg) },
     async setRep(a) {
       const el = $('#program-rep')
-      if (!el) return
-      el.value = String(Math.max(1, Math.round(Number(a.arg)) || 1))
+      const value = String(Math.max(1, Math.round(Number(a.arg)) || 1))
+      if (!el || el.value === value) return
+      el.value = value
       el.dispatchEvent(new Event('change', { bubbles: true }))
       await sleep(200)
     },
@@ -215,6 +216,14 @@ export function createActionRunner(ctx) {
       await sleep(200)
     },
     async sidePanel(a) {
+      if (a.key === 'width') {
+        // a width for some stops of a guide (the width of before comes back with width=off, or with the next card)
+        const box = $('#panels-gutter')?.parentElement?.getBoundingClientRect()
+        const pct = Number(a.value)
+        simState.sideWidthRequest = a.value !== 'off' && box && pct > 0 ? Math.round(box.left + box.width * pct / 100) : null
+        await sleep(250)
+        return
+      }
       if (a.arg === 'fit') {
         // the table of the program, wider than its panel (a long text): the panel grows what is missing
         await sleep(100)

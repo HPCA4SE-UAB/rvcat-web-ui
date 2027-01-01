@@ -12,8 +12,6 @@ The accesses of five programs to the cache, one by one and without time: cold an
 
 In Lessons 1 to 5, every load took the same time: the processors had no cache. A **cache** keeps copies of recently used blocks of memory. An access **hits** (cache hit) if its block is in the cache, and **misses** (cache miss) if it must be brought from main memory, which is slow.
 
-Here there is no time: the instructions run one after another, and we only look at their loads and stores. The cache has **4 lines of 32 bytes**: each line holds a block of 8 floats.
-
 Do the **three parts** in order: at the end of each one you come back here.
 
 **Parts:**
@@ -50,7 +48,7 @@ A click on it: its lines and the size of its blocks. **Configure the cache…** 
 
 **C2.5** (Box 5/13)
 
-A new panel, **Cache**. Its header says what the cache is like: **4 lines**, each one holds a block of **32 bytes**. It simulates which accesses hit and miss, not the time.
+A new panel, **Cache**. Its header says what the cache is like: **4 lines**, each one holds a block of **32 bytes**. It simulates which accesses hit and miss, without time: the instructions run one after another, and only their loads and stores count.
 
 **C2.6** (Box 6/13)
 
@@ -423,8 +421,6 @@ Los accesos de cinco programas a la cache, uno a uno y sin tiempo: fallos en fr�
 
 En las lecciones 1 a 5, cada carga (load) tardaba siempre lo mismo: los procesadores no tenían cache. Una **cache** guarda copias de bloques de memoria usados hace poco. Un acceso **acierta** (cache hit) si su bloque está en la cache, y **falla** (cache miss) si hay que traerlo de la memoria principal, que es lenta.
 
-Aquí no hay tiempo: las instrucciones se ejecutan una tras otra, y solo miramos sus cargas y almacenamientos (store). La cache tiene **4 líneas de 32 bytes**: cada línea guarda un bloque de 8 floats.
-
 Haz las **tres partes** en orden: al final de cada una vuelves aquí.
 
 **Partes:**
@@ -461,7 +457,7 @@ Un clic en ella: sus líneas y el tamaño de sus bloques. **Configurar la cache�
 
 **C2.5** (Recuadro 5/13)
 
-Un panel nuevo, **Cache**. Su cabecera dice cómo es la cache: **4 líneas**, en cada una cabe un bloque de **32 bytes**. Simula qué accesos aciertan y fallan, no el tiempo.
+Un panel nuevo, **Cache**. Su cabecera dice cómo es la cache: **4 líneas**, en cada una cabe un bloque de **32 bytes**. Simula qué accesos aciertan y fallan, sin tiempo: las instrucciones se ejecutan una tras otra, y solo cuentan sus cargas y almacenamientos (store).
 
 **C2.6** (Recuadro 6/13)
 
@@ -834,8 +830,6 @@ Els accessos de cinc programes a la cache, un a un i sense temps: fallades en fr
 
 A les lliçons 1 a 5, cada càrrega (load) trigava sempre el mateix: els processadors no tenien cache. Una **cache** desa còpies de blocs de memòria usats fa poc. Un accés **encerta** (cache hit) si el seu bloc és a la cache, i **falla** (cache miss) si cal portar-lo de la memòria principal, que és lenta.
 
-Aquí no hi ha temps: les instruccions s'executen una rere l'altra, i només mirem les seves càrregues i emmagatzematges (store). La cache té **4 línies de 32 bytes**: cada línia desa un bloc de 8 floats.
-
 Fes les **tres parts** en ordre: al final de cadascuna tornes aquí.
 
 **Parts:**
@@ -872,7 +866,7 @@ Un clic a sobre: les seves línies i la mida dels seus blocs. **Configura la cac
 
 **C2.5** (Requadre 5/13)
 
-Un panell nou, **Cache**. La seva capçalera diu com és la cache: **4 línies**, a cadascuna hi cap un bloc de **32 bytes**. Simula quins accessos encerten i fallen, no el temps.
+Un panell nou, **Cache**. La seva capçalera diu com és la cache: **4 línies**, a cadascuna hi cap un bloc de **32 bytes**. Simula quins accessos encerten i fallen, sense temps: les instruccions s'executen una rere l'altra, i només compten les seves càrregues i emmagatzematges (store).
 
 **C2.6** (Requadre 6/13)
 

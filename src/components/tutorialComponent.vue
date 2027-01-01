@@ -1168,7 +1168,8 @@ function underTimeline(el) {
 function requestSideWidth() {
   const step = currentStep.value
   const r = contentRef.value?.getBoundingClientRect()
-  simState.sideWidthRequest = isActive.value && step?.sideWidth === 'card' && r?.width ? Math.ceil(r.right + 8) : null
+  // (only for such a card: the action sidePanel:width=45 of a stop asks too, and the card change releases both)
+  if (isActive.value && step?.sideWidth === 'card' && r?.width) simState.sideWidthRequest = Math.ceil(r.right + 8)
 }
 
 // The card is placed near an anchor (a selector used only to place it, e.g. a panel), or the

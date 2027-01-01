@@ -1006,7 +1006,8 @@
     "simulationPanel",
     "analysis",
     "timeline",
-    "processorRevert"
+    "processorRevert",
+    "processor"
   ],
   "locks": {
     "programEditor": true,
@@ -1044,9 +1045,9 @@
           "ca": "Lliçó 6. Quan falla la cache?"
         },
         "description": {
-          "en": "<p>In Lessons 1 to 5, every load took the same time: the processors had no cache. A <b>cache</b> keeps copies of recently used blocks of memory. An access <b>hits</b> (cache hit) if its block is in the cache, and <b>misses</b> (cache miss) if it must be brought from main memory, which is slow.</p><p>Here there is no time: the instructions run one after another, and we only look at their loads and stores. The cache has <b>4 lines of 32 bytes</b>: each line holds a block of 8 floats.</p><p>Do the <b>three parts</b> in order: at the end of each one you come back here.</p>",
-          "es": "<p>En las lecciones 1 a 5, cada carga (load) tardaba siempre lo mismo: los procesadores no tenían cache. Una <b>cache</b> guarda copias de bloques de memoria usados hace poco. Un acceso <b>acierta</b> (cache hit) si su bloque está en la cache, y <b>falla</b> (cache miss) si hay que traerlo de la memoria principal, que es lenta.</p><p>Aquí no hay tiempo: las instrucciones se ejecutan una tras otra, y solo miramos sus cargas y almacenamientos (store). La cache tiene <b>4 líneas de 32 bytes</b>: cada línea guarda un bloque de 8 floats.</p><p>Haz las <b>tres partes</b> en orden: al final de cada una vuelves aquí.</p>",
-          "ca": "<p>A les lliçons 1 a 5, cada càrrega (load) trigava sempre el mateix: els processadors no tenien cache. Una <b>cache</b> desa còpies de blocs de memòria usats fa poc. Un accés <b>encerta</b> (cache hit) si el seu bloc és a la cache, i <b>falla</b> (cache miss) si cal portar-lo de la memòria principal, que és lenta.</p><p>Aquí no hi ha temps: les instruccions s'executen una rere l'altra, i només mirem les seves càrregues i emmagatzematges (store). La cache té <b>4 línies de 32 bytes</b>: cada línia desa un bloc de 8 floats.</p><p>Fes les <b>tres parts</b> en ordre: al final de cadascuna tornes aquí.</p>"
+          "en": "<p>In Lessons 1 to 5, every load took the same time: the processors had no cache. A <b>cache</b> keeps copies of recently used blocks of memory. An access <b>hits</b> (cache hit) if its block is in the cache, and <b>misses</b> (cache miss) if it must be brought from main memory, which is slow.</p><p>Do the <b>three parts</b> in order: at the end of each one you come back here.</p>",
+          "es": "<p>En las lecciones 1 a 5, cada carga (load) tardaba siempre lo mismo: los procesadores no tenían cache. Una <b>cache</b> guarda copias de bloques de memoria usados hace poco. Un acceso <b>acierta</b> (cache hit) si su bloque está en la cache, y <b>falla</b> (cache miss) si hay que traerlo de la memoria principal, que es lenta.</p><p>Haz las <b>tres partes</b> en orden: al final de cada una vuelves aquí.</p>",
+          "ca": "<p>A les lliçons 1 a 5, cada càrrega (load) trigava sempre el mateix: els processadors no tenien cache. Una <b>cache</b> desa còpies de blocs de memòria usats fa poc. Un accés <b>encerta</b> (cache hit) si el seu bloc és a la cache, i <b>falla</b> (cache miss) si cal portar-lo de la memòria principal, que és lenta.</p><p>Fes les <b>tres parts</b> en ordre: al final de cadascuna tornes aquí.</p>"
         },
         "actions": [
           "revertProcessor",
@@ -1054,6 +1055,9 @@
           "setN:64",
           "setRep:1",
           "switchTo:cacheTraceComponent",
+          "hide:processor",
+          "cacheTrace:step=0",
+          "cacheTrace:grid=off",
           "sidePanel:show"
         ],
         "next": [
@@ -1134,7 +1138,6 @@
           "setN:64",
           "setRep:1",
           "switchTo:cacheTraceComponent",
-          "sidePanel:hide",
           "hide:processor",
           "cacheTrace:step=0",
           "cacheTrace:grid=off"
@@ -1182,6 +1185,7 @@
               "actions": [
                 "reveal:processor",
                 "sidePanel:show",
+                "sidePanel:width=45",
                 "processorPanel:unfold"
               ],
               "text": {
@@ -1211,12 +1215,13 @@
               "actions": [
                 "click:#pd-memory",
                 "hide:processor",
+                "sidePanel:width=off",
                 "sidePanel:hide"
               ],
               "text": {
-                "en": "<p>A new panel, <b>Cache</b>. Its header says what the cache is like: <b>4 lines</b>, each one holds a block of <b>32 bytes</b>. It simulates which accesses hit and miss, not the time.</p>",
-                "es": "<p>Un panel nuevo, <b>Cache</b>. Su cabecera dice cómo es la cache: <b>4 líneas</b>, en cada una cabe un bloque de <b>32 bytes</b>. Simula qué accesos aciertan y fallan, no el tiempo.</p>",
-                "ca": "<p>Un panell nou, <b>Cache</b>. La seva capçalera diu com és la cache: <b>4 línies</b>, a cadascuna hi cap un bloc de <b>32 bytes</b>. Simula quins accessos encerten i fallen, no el temps.</p>"
+                "en": "<p>A new panel, <b>Cache</b>. Its header says what the cache is like: <b>4 lines</b>, each one holds a block of <b>32 bytes</b>. It simulates which accesses hit and miss, without time: the instructions run one after another, and only their loads and stores count.</p>",
+                "es": "<p>Un panel nuevo, <b>Cache</b>. Su cabecera dice cómo es la cache: <b>4 líneas</b>, en cada una cabe un bloque de <b>32 bytes</b>. Simula qué accesos aciertan y fallan, sin tiempo: las instrucciones se ejecutan una tras otra, y solo cuentan sus cargas y almacenamientos (store).</p>",
+                "ca": "<p>Un panell nou, <b>Cache</b>. La seva capçalera diu com és la cache: <b>4 línies</b>, a cadascuna hi cap un bloc de <b>32 bytes</b>. Simula quins accessos encerten i fallen, sense temps: les instruccions s'executen una rere l'altra, i només compten les seves càrregues i emmagatzematges (store).</p>"
               }
             },
             {
@@ -1306,6 +1311,7 @@
           ],
           "end": [
             "hide:processor",
+            "sidePanel:width=off",
             "sidePanel:hide",
             "cacheTrace:step=1"
           ]

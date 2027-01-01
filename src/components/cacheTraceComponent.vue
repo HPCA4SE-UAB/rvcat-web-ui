@@ -120,6 +120,7 @@
     if (!trace.value || e.target?.closest?.('input:not([type=checkbox]), select, textarea, [contenteditable]')) return
     if (!document.getElementById('cache-trace-root')) return
     const k = e.key
+    if (k === 'Escape' && info.value) { info.value = null; return }
     if (k === 'ArrowRight') { stepBy(1); e.preventDefault() }
     else if (k === 'ArrowLeft') { stepBy(-1); e.preventDefault() }
   }
@@ -129,6 +130,12 @@
   const current = computed(() => (shownStep.value > 0 ? steps.value[shownStep.value - 1] : null))   // the last access done
   const marked = current             // the last access, marked in the map, the cache and the table
   const lines = computed(() => (trace.value ? cacheStateAt(trace.value, shownStep.value) : []))
+  // the line that the next miss would replace: the least recently used one, when no line is free
+  const nextVictim = computed(() => {
+    const ls = lines.value
+    if (!ls.length || ls.some(l => l.block === null)) return null
+    return ls.reduce((a, l) => ((l.rank ?? 0) > (a.rank ?? 0) ? l : a)).line
+  })
   const mem = computed(() => (trace.value ? memoryStateAt(trace.value, shownStep.value) : { blocks: new Map(), used: new Set() }))
   // the access shown, for the cards of the lessons (0: none, or the global mode)
   watch([step, mode], () => { simState.cacheTraceStep = tracing.value ? step.value : 0 }, { immediate: true })
@@ -166,6 +173,8 @@
   const valueOf = (s) => accessValue(trace.value, s)
   // the kind of access: R (LOAD), W (STORE), P (PREFETCH: it brings the block, as a LOAD, for a later access)
   const kindOf = (s) => (s.oper === 'STORE' ? 'W' : s.oper === 'PREFETCH' ? 'P' : 'R')
+  // the column R/W of the table of accesses: a PREFETCH is a read too (it brings the block)
+  const kindWord = (s) => (s.oper === 'STORE' ? t('Write') : t('Read'))
   const kindBadge = (s) => ({ W: t('WRITE'), P: t('PREFETCH'), R: t('READ') })[kindOf(s)]
   const kindTitle = (s) => ({ W: t('A write (STORE): the block becomes modified'), P: t('A prefetch (PREFETCH): it brings the block for a later access'),
                               R: t('A read (LOAD)') })[kindOf(s)]
@@ -221,7 +230,7 @@
   // ---- 4: memory map: the arrays side by side; each one scrolls by itself, and follows the element
   // accessed. When they do not fit in the width, all of them but the one of the last access are
   // compressed (narrower cells) -----------------------------------------------------------------
-  const CELL_BASE = 13, ROWLABEL_BASE = 34, GAP = 14, SWATCHES_W = 24
+  const CELL_BASE = 13, ROWLABEL_BASE = 34, GAP = 14
   const CELL = computed(() => px(CELL_BASE))
   const ROWLABEL = computed(() => px(ROWLABEL_BASE))
   const mapEl = ref(null)
@@ -233,13 +242,18 @@
     sideOpen.value = !!document.getElementById('side-panel-toggle')
     if (mapEl.value) { mapSize.w = mapEl.value.clientWidth; mapSize.h = mapEl.value.clientHeight }
     if (bottomEl.value) { bottomSize.w = bottomEl.value.clientWidth; bottomSize.h = bottomEl.value.clientHeight }
+    const table = rootEl.value?.querySelector('#ct-table table')
+    if (table && rootEl.value) {
+      const need = parseFloat(getComputedStyle(table).minWidth) || 0
+      const room = rootEl.value.clientWidth - (cacheEl.value?.offsetWidth ?? 0) - 8 - 14
+      tableUnder.value = room >= need
+    }
     updateMsgArrows()
   }
   const layouts = computed(() => {
     if (!trace.value) return []
     const arrays = trace.value.arrays ?? []
-    // (the space of the legend, at the right of the arrays, is kept in the trace mode)
-    const room = mapSize.w - (tracing.value ? px(SWATCHES_W) + GAP : 0)
+    const room = mapSize.w
     const each = Math.max(CELL.value, (room - GAP * arrays.length) / Math.max(1, arrays.length) - ROWLABEL.value)
     return arrays.map(a => arrayLayout(trace.value, a, proc.value.mapWidth, proc.value.repStrides, Math.floor(each / CELL.value)))
   })
@@ -255,11 +269,6 @@
     const room = mapSize.w - ls.length * (rowLabel + GAP) - (active ? (active.width ?? 0) * cell : 0)
     const cw = Math.max(2, Math.min(cell, Math.floor(room / Math.max(1, others.reduce((s, l) => s + (l.width ?? 0), 0)))))
     return Object.fromEntries(ls.map(l => [l.name, l === active ? cell : cw]))
-  })
-  // the legend (swatches) only when there is room for it between the arrays and the table of the cache
-  const swatchRoom = computed(() => {
-    const used = layouts.value.reduce((s, l) => s + ROWLABEL.value + GAP + (l.width ?? 0) * (cellWidths.value[l.name] ?? CELL.value), 0)
-    return mapSize.w - used >= px(SWATCHES_W) - 4
   })
   // the cells of the block evicted by the last access (a miss): a rectangle around the whole block
   // (top and bottom borders on every cell, left on its first one, right on its last one); a dirty
@@ -294,9 +303,10 @@
     const name = Math.max(6, trace.value ? longestBlockLabel(trace.value) : 0)
     const top = Math.max(0, ...arrays.map(a => a.base + a.bytes))
     const id = 1 + digits(top / (Number(proc.value.blkSize) || 1))
-    return { line: 5, tag: Math.max(id, t('Tag').length) + 1, block: name + 1, lru: 4, m: 3 }
+    return { line: Math.max(5, t('Line').length + 1), tag: Math.max(id, t('Tag').length) + 1, block: Math.max(name, t('Contents').length + 1) + 1, lru: 4, m: 3 }
   })
-  const cacheWidth = computed(() => { const c = cacheCols.value; return `calc(${c.line + c.tag + c.block + c.lru + c.m}ch + 70px)` })
+  // (the text of the table is 10 % larger than the rest of the panel)
+  const cacheWidth = computed(() => { const c = cacheCols.value; return `calc(${1.1 * (c.line + c.tag + c.block + c.lru + c.m)}ch + 70px)` })
   // an address of a block (its first or last byte), for the tooltip of its tag
   const blockAddress = (block) => (opts.hex ? '0x' + Number(block).toString(16).toUpperCase() : String(block))
   // the tooltip of a cell of the map: the element and its block, and the state of the block (the line
@@ -336,7 +346,83 @@
   // (the current row at 75 % of the rows shown: most of them are accesses already done)
   const windowStart = computed(() => Math.max(0, Math.min(total.value - rowsFit.value, step.value - Math.round(rowsFit.value * 0.75))))
   const tableRows = computed(() => steps.value.slice(windowStart.value, windowStart.value + rowsFit.value).map((s, j) => ({ s, i: windowStart.value + j })))
-  function onTableWheel(e) { enter(); stop(); go(step.value + (e.deltaY > 0 ? 1 : -1)) }
+  function onTableWheel(e) { info.value = null; enter(); stop(); go(step.value + (e.deltaY > 0 ? 1 : -1)) }
+  // the widths of its columns: the ones that their contents ask for (the longest one, or the title), and the
+  // last three (result, line, evicted) share the rest of the width of the map
+  const accCols = computed(() => {
+    const all = steps.value, n = all.length
+    const most = (f) => { let m = 0; for (let i = 0; i < n; i++) m = Math.max(m, String(f(all[i])).length); return m }
+    const w = (head, data, extra = 0) => `calc(${Math.max(head, data) + 1}ch + ${12 + extra}px)`
+    const instr = Math.max(0, ...[...new Set(all.map(s => s.index))].map(i => instrText(i).length))
+    const kind = Math.max(t('Read').length, t('Write').length)
+    const cols = {
+      it: w((labels.value ? t('It.') : t('It.(rep.)')).length, most(iterText), 18),
+      instr: `calc(max(${t('Instruction').length + 1}ch, ${0.62 * instr + 0.3}em) + 12px)`,
+      kind: w(3, kind), elem: w(t('Element').length, most(elemText)),
+      addr: w(t('Address').length, most(s => addr(s.addr))), block: w(t('Block').length, most(s => bId(s.block))),
+    }
+    cols.min = `calc(${[cols.it, cols.instr, cols.kind, cols.elem, cols.addr, cols.block].join(' + ')} + 3 * 8ch)`
+    return cols
+  })
+
+  // ---- a click on a cell of the table of accesses (all but the instruction): what it means for that access
+  const info = ref(null)
+  const notYet = () => t('This access has not been executed yet: step forward (▶ or the wheel) to see it.')
+  function evictedBefore(block, i) {
+    for (let j = i - 1; j >= 0; j--) if (steps.value[j].victim === block) return j + 1
+    return null
+  }
+  function cellInfo(r, col) {
+    const s = r.s, done = r.i < step.value, e = elemText(s), b = bId(s.block)
+    const arr = (trace.value?.arrays ?? []).find(a => a.name === s.array) ?? {}
+    const size = Number(arr.elem_size) || 0
+    switch (col) {
+      case 'it':
+        return labels.value ? t('Access {n} of {t}. The iteration of each loop, from the outermost to the innermost: {p}.', { n: r.i + 1, t: total.value, p: iterText(s) })
+                            : t('Access {n} of {t}: iteration {k} of the loop, in the repetition {r} (an iteration of the outer loops).', { n: r.i + 1, t: total.value, k: s.k, r: s.rep })
+      case 'kind':
+        return s.oper === 'STORE' ? t('A write (STORE): the instruction writes {e}; the block {b} becomes modified (M).', { e, b })
+             : s.oper === 'PREFETCH' ? t('A prefetch (PREFETCH), a read: it brings the block {b} into the cache for a later access; the program does not use the value.', { b })
+             : t('A read (LOAD): the instruction reads {e}.', { e })
+      case 'elem':
+        return t('{e}: the element {i} of the array {a} (the first one is {a}[0]), of {s} bytes.', { e, i: s.elem, a: s.array, s: size })
+      case 'value':
+        if (!done) return notYet()
+        return s.oper === 'STORE' ? t('The value written in {e}: {v}.', { e, v: valueOf(s) ?? '' }) : t('The value read from {e}: {v}.', { e, v: valueOf(s) ?? '' })
+      case 'addr':
+        return t('The address of {e}: {base} (the start of {a}) + {i} × {s} bytes = {addr}.', { e, base: addr(arr.base ?? 0), a: s.array, i: s.elem, s: size, addr: addr(s.addr) })
+      case 'block':
+        return t('{e} is in the block {b}: the bytes {x} to {y} of the memory, which hold {blk}. Its number is the address ÷ {B} (the size of a block).',
+                 { e, b, x: blockAddress(s.block), y: blockAddress(s.block + Number(proc.value.blkSize) - 1), blk: label(s.block).label, B: proc.value.blkSize })
+      case 'result':
+        if (!done) return notYet()
+        return s.result === 'hit' ? t('Hit: the block {b} was already in the cache, in the line L{l}.', { b, l: s.line })
+             : s.result === 'cold' ? t('Cold miss: the first access to the block {b}, which had never been in the cache. It is brought from main memory.', { b })
+             : t('Capacity miss: the block {b} had been in the cache, but it was evicted at access {n}, with the cache full. It is brought again from main memory.', { b, n: evictedBefore(s.block, r.i) ?? '?' })
+      case 'line':
+        if (!done) return notYet()
+        return s.result === 'hit' ? t('The block {b} is in the line L{l}; now it is the most recently used (LRU 1).', { b, l: s.line })
+             : s.victim === null ? t('The block {b} is copied into the line L{l}, which was free.', { b, l: s.line })
+             : t('The block {b} is copied into the line L{l}, in the place of {v}.', { b, l: s.line, v: bId(s.victim) })
+      case 'evicted':
+        if (!done) return notYet()
+        if (s.result === 'hit') return t('Nothing: a hit does not change the blocks in the cache.')
+        if (s.victim === null) return t('Nothing: the line L{l} was free.', { l: s.line })
+        return t('{v} leaves the line L{l}: it is the least recently used block (the largest LRU).', { v: bWith(s.victim), l: s.line })
+             + (s.dirty ? ' ' + t('It had been modified (✎): it is written back to main memory.') : '')
+    }
+    return ''
+  }
+  function showInfo(e, r, col) {
+    const rect = e.currentTarget.getBoundingClientRect()
+    const width = Math.min(380, window.innerWidth - 16)
+    const x = Math.max(8, Math.min(rect.left, window.innerWidth - width - 8))
+    const below = rect.bottom + 110 < window.innerHeight
+    info.value = { text: cellInfo(r, col), x, y: below ? rect.bottom + 4 : Math.max(8, rect.top - 110) }
+  }
+  // it closes with a click out of the table, a step, or the Escape key
+  function closeInfo(e) { if (info.value && !e.target?.closest?.('#ct-table td, #ct-info')) info.value = null }
+  watch([step, mode], () => { info.value = null })
 
   // ---- 6: grid: lines × the steps that fit in the width (the current one at the right) --------------
   const gridOk = computed(() => (trace.value?.nBlocks ?? 0) <= 16)
@@ -378,8 +464,17 @@
   const split = reactive({ top: null, cacheW: null })
   try { Object.assign(split, JSON.parse(localStorage.getItem('cacheTraceSplit') ?? '{}')) } catch { /* automatic */ }
   watch(split, () => { try { localStorage.setItem('cacheTraceSplit', JSON.stringify(split)) } catch { /* ignore */ } })
-  const middleStyle = computed(() => (tracing.value && split.top ? { flex: `0 0 ${split.top}px` } : {}))
-  const cacheStyle = computed(() => (split.cacheW ? { width: `${split.cacheW}px`, maxWidth: '70%' } : { width: cacheWidth.value }))
+  // the map, with the table of accesses under it, and the cache at the right, the whole height; when the
+  // table does not fit under the map (a narrow panel), it takes the whole width, under the cache too
+  const tableUnder = ref(true)
+  const bodyStyle = computed(() => {
+    if (!tracing.value) return { gridTemplateRows: 'minmax(0, 1fr)', gridTemplateAreas: '"map vs cache"' }
+    return {
+      gridTemplateRows: `${split.top ? split.top + 'px' : 'minmax(90px, 1fr)'} 6px minmax(80px, 1fr)`,
+      gridTemplateAreas: tableUnder.value ? '"map vs cache" "hs vs cache" "bot vs cache"' : '"map vs cache" "hs hs hs" "bot bot bot"',
+    }
+  })
+  const cacheStyle = computed(() => (split.cacheW ? { width: `${split.cacheW}px` } : { width: cacheWidth.value }))
   const middleEl = ref(null), cacheEl = ref(null)
   function dragSplit(e, which) {
     if (e.button !== 0) return
@@ -431,6 +526,7 @@
   onMounted(() => {
     cleanup = registerHandler('get_cache_trace', handleTrace)
     window.addEventListener('keydown', onKey)
+    window.addEventListener('pointerdown', closeInfo, true)
     observer = new ResizeObserver(measure)
     observer.observe(document.getElementById('cache-trace-root'))
     nextTick(() => { request(); measure() })
@@ -444,6 +540,7 @@
     cleanup?.(); stop(); clearTimeout(timer)
     observer?.disconnect()
     window.removeEventListener('keydown', onKey)
+    window.removeEventListener('pointerdown', closeInfo, true)
     simState.instrHighlightedIdx = -1
   })
 </script>
@@ -529,14 +626,8 @@
       </div>
 
       <!-- 4 and 5: memory map and lines of the cache (the same height) -->
-      <div v-if="!tracing" class="ct-legend" id="ct-legend">
-        <span><i class="ct-sw"></i>{{ t('never in the cache') }}</span>
-        <span><i class="ct-sw ct-in"></i>{{ t('in the cache') }}</span>
-        <span><i class="ct-sw ct-out"></i>{{ t('evicted') }}</span>
-        <span><i class="ct-sw ct-now"></i>{{ t('element accessed') }}</span>
-        <span>│ {{ t('start of a block') }}</span>
-      </div>
-      <div class="ct-middle" ref="middleEl" :style="middleStyle">
+      <div class="ct-body" :style="bodyStyle">
+      <div class="ct-middle" ref="middleEl">
         <div class="ct-mapcol" data-help-area>
           <span class="info-icon ct-subhelp" @click="openSubHelp('map')" :title="t('Help: {w}', { w: t('Memory map') })"><img src="/img/info.png" class="info-img"></span>
           <div class="ct-map" id="ct-map" ref="mapEl">
@@ -552,45 +643,11 @@
                 </div>
               </div>
             </div>
-            <div v-if="tracing && swatchRoom" class="ct-swatches" id="ct-swatches">
-              <i class="ct-sw" :title="t('never in the cache')"></i>
-              <i class="ct-sw ct-in" :title="t('in the cache')"></i>
-              <i class="ct-sw ct-out" :title="t('evicted')"></i>
-              <i class="ct-sw ct-now" :title="t('element accessed')"></i>
-              <i class="ct-sw ct-sw-bstart" :title="t('start of a block')"></i>
-            </div>
-          </div>
-        </div>
-
-        <div class="ct-vsplit" id="ct-split-cache" @pointerdown="dragSplit($event, 'cache')" @dblclick="resetSplit('cache')"
-             :title="t('Drag to change the width of the table of the cache; double click: automatic')"></div>
-        <div class="ct-cache" id="ct-cache" ref="cacheEl" :style="cacheStyle" data-help-area>
-          <span class="info-icon ct-subhelp" @click="openSubHelp('cache')" :title="t('Help: {w}', { w: t('The cache') })"><img src="/img/info.png" class="info-img"></span>
-          <div class="ct-counters" id="ct-sofar">
-            <div>{{ t('Hits') }} <b :class="{ 'ct-zoom': z('count-hit') }">{{ sofar.hit }}</b> · {{ t('cold') }} <b :class="{ 'ct-zoom': z('count-cold') }">{{ sofar.cold }}</b> · {{ t('capacity') }} <b :class="{ 'ct-zoom': z('count-capacity') }">{{ sofar.capacity }}</b></div>
-            <div v-if="hasStores" id="ct-sofar-mm" :class="{ 'ct-mm-now': current?.dirty }"
-                 :title="t('Updates of main memory so far: modified blocks evicted from the cache (✎ → MM)')">{{ t('MM updates') }} <b :class="{ 'ct-zoom': z('count-writebacks') }">{{ sofar.writebacks }}</b></div>
-          </div>
-          <div class="ct-cache-rows" ref="cacheBox">
-            <table class="ct-cache-table" :title="t('The lines of the cache after this access: the block held by each one and its order of use (LRU)')">
-              <colgroup><col :style="{ width: cacheCols.line + 2 + 'ch' }"><col :style="{ width: cacheCols.tag + 2 + 'ch' }"><col><col :style="{ width: cacheCols.lru + 2 + 'ch' }"><col :style="{ width: cacheCols.m + 2 + 'ch' }"></colgroup>
-              <thead><tr><th :title="t('A line of the cache holds a copy of one block of the memory')">{{ t('Line') }}</th><th :title="t('The block held by the line (B3: the block 3 of the memory); —: an empty line')">{{ t('Tag') }}</th><th :title="t('The elements of the arrays held by the block')">{{ t('Contents') }}</th><th :title="t('Order of use: 1 = the most recently used; a miss with the cache full replaces the line with the largest number')">LRU</th><th :title="t('Modified (dirty): a STORE wrote in the block; when it is evicted, it is written back to main memory')">M</th></tr></thead>
-              <tbody>
-                <tr v-for="l in lines" :key="l.line" :id="'ct-line-' + l.line"
-                    :class="{ 'ct-line-now': marked && marked.line === l.line, ['ct-line-' + (marked?.result ?? '')]: marked && marked.line === l.line }">
-                  <td>L{{ l.line }}</td>
-                  <td :class="{ 'ct-zoom': z(`L${l.line}-tag`) }" :title="l.block === null ? '' : t('Memory addresses {a} to {b}', { a: blockAddress(l.block), b: blockAddress(l.block + Number(proc.blkSize) - 1) })"><b v-if="l.block !== null">{{ bId(l.block) }}</b><template v-else>—</template></td>
-                  <td :class="{ 'ct-zoom': z(`L${l.line}-contents`) }" :title="l.block === null ? '' : bText(l.block)">{{ l.block === null ? '' : label(l.block).label }}</td>
-                  <td :class="{ 'ct-zoom': z(`L${l.line}-lru`) }">{{ l.rank ?? '' }}</td>
-                  <td :class="{ 'ct-zoom': z(`L${l.line}-m`) }">{{ l.dirty ? 'M' : '' }}</td>
-                </tr>
-              </tbody>
-            </table>
           </div>
         </div>
       </div>
 
-      <!-- 6 or 7: the grid, or the table of the accesses (trace mode) -->
+      <!-- 6 or 7: the grid, or the table of the accesses (trace mode), under the map -->
       <div v-if="tracing" class="ct-hsplit" id="ct-split-top" @pointerdown="dragSplit($event, 'top')" @dblclick="resetSplit('top')"
            :title="t('Drag to change the height of the map and of the table of the cache; double click: automatic')"></div>
       <div v-if="tracing" class="ct-bottom" ref="bottomEl" data-help-area>
@@ -606,35 +663,63 @@
             </tbody>
           </table>
         </div>
-        <div v-else class="ct-table" id="ct-table" @wheel.prevent="onTableWheel" :title="t('The accesses of the program in program order, one per row: the current one is framed (green: hit; red: miss), and the next ones are grey. Click a row to go to that access; the wheel moves one access.')">
-          <table>
-            <colgroup><col style="width: calc(10ch + 18px)"><col style="width: 6.5ch"><col><col style="width: 12ch"><col v-if="trace.registers" style="width: 12ch"><col style="width: 10ch"><col style="width: 8ch"><col style="width: 21ch"><col style="width: 7ch"><col style="width: 11ch"></colgroup>
-            <thead><tr><th :title="labels ? t('Iteration of each loop, from the outermost to the innermost') : t('Iteration of the loop and, in parentheses, the repetition (a call of the function, or an iteration of an outer loop)')">{{ labels ? t('It.') : t('It.(rep.)') }}</th><th :title="t('R: read (LOAD) · W: write (STORE) · P: prefetch (PREFETCH)')">R/W</th>
-              <th :title="t('The instruction of the program (Program panel) that makes the access')">{{ t('Instruction') }}</th><th :title="t('The element of the array accessed: V[3] is the element 3 of V')">{{ t('Element') }}</th><th v-if="trace.registers" :title="t('The value read (LOAD) or written (STORE)')">{{ t('Value') }}</th><th :title="t('Memory address of the element, in bytes: the start of its array + index × size of an element (hex: in hexadecimal)')">{{ t('Address') }}</th><th :title="t('The memory block that holds the element: address ÷ size of a block')">{{ t('Block') }}</th>
+        <div v-else class="ct-table" id="ct-table" @wheel.prevent="onTableWheel" :title="t('The accesses of the program in program order, one per row: the current one is framed (green: hit; red: miss), and the next ones are grey. The wheel moves one access; a click on a cell explains it.')">
+          <table :style="{ minWidth: accCols.min }">
+            <colgroup><col :style="{ width: accCols.it }"><col :style="{ width: accCols.instr }"><col :style="{ width: accCols.kind }"><col :style="{ width: accCols.elem }"><col v-if="trace.registers" style="width: calc(12ch + 12px)"><col :style="{ width: accCols.addr }"><col :style="{ width: accCols.block }"><col><col><col></colgroup>
+            <thead><tr><th :title="labels ? t('Iteration of each loop, from the outermost to the innermost') : t('Iteration of the loop and, in parentheses, the repetition (an iteration of the outer loops)')">{{ labels ? t('It.') : t('It.(rep.)') }}</th>
+              <th :title="t('The instruction of the program (Program panel) that makes the access')">{{ t('Instruction') }}</th><th :title="t('Read: a LOAD, or a PREFETCH (it brings the block for a later access) · Write: a STORE')">R/W</th><th :title="t('The element of the array accessed: V[3] is the element 3 of V')">{{ t('Element') }}</th><th v-if="trace.registers" :title="t('The value read (LOAD) or written (STORE)')">{{ t('Value') }}</th><th :title="t('Memory address of the element, in bytes: the start of its array + index × size of an element (hex: in hexadecimal)')">{{ t('Address') }}</th><th :title="t('The memory block that holds the element: address ÷ size of a block')">{{ t('Block') }}</th>
               <th :title="t('Hit: the block is in the cache. Cold miss: the first access to the block. Capacity miss: the block was in the cache, but it was evicted')">{{ t('Result') }}</th><th :title="t('The line of the cache that holds the block (on a miss, where it is copied)')">{{ t('Line') }}</th><th :title="t('On a miss with the cache full: the block replaced, the least recently used (LRU); ✎: it was modified, and it is written back to main memory')">{{ t('Evicted') }}</th></tr></thead>
             <tbody>
               <tr v-for="r in tableRows" :key="r.i" :class="{ 'ct-row-zoom': z('row') && r.i === step - 1, 'ct-row-now': r.i === step - 1, 'ct-row-hit': r.i === step - 1 && isHit(r.s.result), 'ct-row-miss': r.i === step - 1 && !isHit(r.s.result), 'ct-future': r.i >= step }"
-                  @click="stop(); go(r.i + 1)" @mouseenter="hoverRow(r.s)" @mouseleave="hoverRow(null)">
-                <td :title="t('access {n}', { n: r.i + 1 })">{{ iterText(r.s) }}</td>
-                <td :class="'ct-' + kindOf(r.s).toLowerCase()">{{ kindOf(r.s) }}</td>
+                  @mouseenter="hoverRow(r.s)" @mouseleave="hoverRow(null)">
+                <td @click="showInfo($event, r, 'it')">{{ iterText(r.s) }}</td>
                 <td class="ct-instr">{{ instrText(r.s.index) }}</td>
-                <td>{{ elemText(r.s) }}</td>
-                <td v-if="trace.registers" class="ct-value">{{ r.i < step ? valueOf(r.s) ?? '' : '·' }}</td>
-                <td>{{ addr(r.s.addr) }}</td>
-                <td :title="t('Memory addresses {a} to {b}', { a: blockAddress(r.s.block), b: blockAddress(r.s.block + Number(proc.blkSize) - 1) })">{{ bId(r.s.block) }}</td>
-                <td :class="r.i < step ? 'ct-res-' + r.s.result : ''">{{ r.i < step ? resultText(r.s.result) : '·' }}</td>
-                <td>{{ r.i < step ? 'L' + r.s.line : '' }}</td>
-                <td :class="{ 'ct-evicted-dirty': r.i < step && r.s.dirty }"
-                    :title="r.i < step && r.s.victim !== null ? bWith(r.s.victim) + (r.s.dirty ? ' · ' + t('modified: written back to MM') : '') : ''">{{ r.i < step && r.s.victim !== null ? bId(r.s.victim) + (r.s.dirty ? ' ✎' : '') : '' }}</td>
+                <td :class="'ct-' + kindOf(r.s).toLowerCase()" @click="showInfo($event, r, 'kind')">{{ kindWord(r.s) }}</td>
+                <td @click="showInfo($event, r, 'elem')">{{ elemText(r.s) }}</td>
+                <td v-if="trace.registers" class="ct-value" @click="showInfo($event, r, 'value')">{{ r.i < step ? valueOf(r.s) ?? '' : '·' }}</td>
+                <td @click="showInfo($event, r, 'addr')">{{ addr(r.s.addr) }}</td>
+                <td @click="showInfo($event, r, 'block')">{{ bId(r.s.block) }}</td>
+                <td :class="r.i < step ? 'ct-res-' + r.s.result : ''" @click="showInfo($event, r, 'result')">{{ r.i < step ? resultText(r.s.result) : '·' }}</td>
+                <td @click="showInfo($event, r, 'line')">{{ r.i < step ? 'L' + r.s.line : '' }}</td>
+                <td :class="{ 'ct-evicted-dirty': r.i < step && r.s.dirty }" @click="showInfo($event, r, 'evicted')">{{ r.i < step && r.s.victim !== null ? bId(r.s.victim) + (r.s.dirty ? ' ✎' : '') : '' }}</td>
               </tr>
             </tbody>
           </table>
+        </div>
+      </div>
+
+        <div class="ct-vsplit" id="ct-split-cache" @pointerdown="dragSplit($event, 'cache')" @dblclick="resetSplit('cache')"
+             :title="t('Drag to change the width of the table of the cache; double click: automatic')"></div>
+        <div class="ct-cache" id="ct-cache" ref="cacheEl" :style="cacheStyle" data-help-area>
+          <span class="info-icon ct-subhelp" @click="openSubHelp('cache')" :title="t('Help: {w}', { w: t('The cache') })"><img src="/img/info.png" class="info-img"></span>
+          <div class="ct-counters" id="ct-sofar">
+            <div>{{ t('Hits') }} <b :class="{ 'ct-zoom': z('count-hit') }">{{ sofar.hit }}</b> · {{ t('cold') }} <b :class="{ 'ct-zoom': z('count-cold') }">{{ sofar.cold }}</b> · {{ t('capacity') }} <b :class="{ 'ct-zoom': z('count-capacity') }">{{ sofar.capacity }}</b></div>
+            <div v-if="hasStores" id="ct-sofar-mm" :class="{ 'ct-mm-now': current?.dirty }"
+                 :title="t('Updates of main memory so far: modified blocks evicted from the cache (✎ → MM)')">{{ t('MM updates') }} <b :class="{ 'ct-zoom': z('count-writebacks') }">{{ sofar.writebacks }}</b></div>
+          </div>
+          <div class="ct-cache-rows" ref="cacheBox">
+            <table class="ct-cache-table" :title="t('The lines of the cache after this access: the block held by each one and its order of use (LRU)')">
+              <colgroup><col :style="{ width: cacheCols.line + 2 + 'ch' }"><col :style="{ width: cacheCols.tag + 2 + 'ch' }"><col><col :style="{ width: cacheCols.lru + 2 + 'ch' }"><col :style="{ width: cacheCols.m + 2 + 'ch' }"></colgroup>
+              <thead><tr><th :title="t('A line of the cache holds a copy of one block of the memory')">{{ t('Line') }}</th><th :title="t('Identifies the block held by the line')">{{ t('Tag') }}</th><th :title="t('The bytes of the block copied from memory')">{{ t('Contents') }}</th><th :title="t('Order of use: 1 = the most recently used; a miss with the cache full replaces the line with the largest number')">LRU</th><th :title="t('Modified (dirty): a STORE wrote in the block; when it is evicted, it is written back to main memory')">M</th></tr></thead>
+              <tbody>
+                <tr v-for="l in lines" :key="l.line" :id="'ct-line-' + l.line"
+                    :class="{ 'ct-line-now': marked && marked.line === l.line, ['ct-line-' + (marked?.result ?? '')]: marked && marked.line === l.line }">
+                  <td :title="t('L{l} is the line identifier', { l: l.line })">L{{ l.line }}</td>
+                  <td :class="{ 'ct-zoom': z(`L${l.line}-tag`) }" :title="l.block === null ? t('Empty line') : t('{b} identifies the block {x} of memory', { b: bId(l.block), x: bId(l.block).slice(1) })"><b v-if="l.block !== null">{{ bId(l.block) }}</b><template v-else>—</template></td>
+                  <td :class="{ 'ct-zoom': z(`L${l.line}-contents`) }" :title="l.block === null ? '' : t('Memory addresses {a} to {b}', { a: blockAddress(l.block), b: blockAddress(l.block + Number(proc.blkSize) - 1) })">{{ l.block === null ? '' : label(l.block).label }}</td>
+                  <td :class="{ 'ct-zoom': z(`L${l.line}-lru`), 'ct-victim-next': l.line === nextVictim }" :title="l.block === null ? '' : l.line === nextVictim ? t('Candidate for eviction') : t('Still not candidate')">{{ l.rank ?? '' }}</td>
+                  <td :class="{ 'ct-zoom': z(`L${l.line}-m`) }" :title="l.block === null ? '' : l.dirty ? t('Dirty') : t('Clean')">{{ l.dirty ? 'M' : '' }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
     </template>
   </div>
 
   <Teleport to="body">
+    <div v-if="info" class="ct-info" id="ct-info" :style="{ left: info.x + 'px', top: info.y + 'px' }" @click="info = null">{{ info.text }}</div>
     <HelpComponent v-if="showHelp" :position="helpPosition" :text="t('help.cacheTrace')" :title="t('Cache trace')" @close="showHelp = false"/>
     <HelpComponent v-if="subHelp" :key="subHelp" :position="helpPosition" :text="t(SUB_HELP[subHelp][0])" :title="t(SUB_HELP[subHelp][1])" @close="subHelp = null"/>
   </Teleport>
@@ -695,7 +780,13 @@
   .ct-per th, .ct-per td { border-bottom: 1px solid #eee; padding: 0.15em 0.8em; text-align: center; white-space: nowrap; }
   .ct-hint { font-size: 0.82em; margin-top: 0.6em; text-align: center; }
   /* 4 and 5 */
-  .ct-middle { flex: 1 1 0; min-height: 90px; display: flex; gap: 0; min-width: 0; }
+  /* the map with the table of accesses under it, at the left; the cache at the right, the whole height */
+  .ct-body { flex: 1 1 0; min-height: 0; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr) 8px auto; row-gap: 2px; }
+  .ct-middle { grid-area: map; min-height: 0; display: flex; gap: 0; min-width: 0; }
+  .ct-body > .ct-hsplit { grid-area: hs; }
+  .ct-body > .ct-bottom { grid-area: bot; }
+  .ct-body > .ct-vsplit { grid-area: vs; }
+  .ct-body > .ct-cache { grid-area: cache; }
   /* the parts: a thin border and a light background of their own */
   .ct-mapcol { border: 1px solid #dfe6ef; border-radius: 5px; background: #fbfcfe; padding: 2px 4px; }
   .ct-cache  { border: 1px solid #e6e0d0; border-radius: 5px; background: #fdfcf7; padding: 2px 4px; }
@@ -720,11 +811,6 @@
   .ct-bottom .ct-subhelp { top: 3px; left: 2px; }
   .ct-bottom thead th:first-child, .ct-bottom .ct-grid th:first-child { padding-left: 18px; }
   .ct-mapcol { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; min-height: 0; position: relative; }
-  .ct-swatches { flex: 1 1 0; min-width: 1em; overflow: hidden; display: flex; flex-direction: column; align-items: center; gap: 0.35em; padding-top: 1.6em; }
-  .ct-swatches .ct-sw { margin: 0; cursor: help; flex: 0 0 auto; }
-  .ct-sw-bstart { background: #fff !important; border-left: 2px solid #455a64 !important; }
-  .ct-legend { display: flex; flex-wrap: nowrap; gap: 12px; font-size: 0.78em; color: #555; flex: 0 0 auto; white-space: nowrap; overflow: hidden; }
-  .ct-sw { display: inline-block; width: 0.8em; height: 0.8em; border: 1px solid #bbb; background: #eceff1; margin-right: 3px; vertical-align: -1px; }
   .ct-map { flex: 1 1 0; min-height: 0; display: flex; gap: 14px; align-items: stretch; overflow: hidden; }
   .ct-array { display: flex; flex-direction: column; min-height: 0; flex: 0 0 auto; }
   .ct-array-name { font-weight: 700; font-size: 0.85em; white-space: nowrap; text-align: center; padding-left: calc(var(--cell) * 2.3 + 4px); }
@@ -745,10 +831,9 @@
   .ct-now-hit { outline-color: #2e7d32; animation: ct-ring 0.35s ease-out; }
   .ct-now-miss { outline-color: #d32f2f; animation: ct-ring 0.35s ease-out; }
   @keyframes ct-ring { 0% { transform: scale(1.7); } 100% { transform: scale(1); } }
-  .ct-sw.ct-now { outline-width: 2px; outline-offset: 0; background: linear-gradient(90deg, #2e7d32 50%, #d32f2f 50%) !important; outline-color: #455a64; }
   .ct-nowblock { box-shadow: inset 0 0 0 1px #455a64; }
-  .ct-cache { flex: 0 0 auto; display: flex; flex-direction: column; min-height: 0; font-size: 0.85em; max-width: 50%; }
-  .ct-cache-table { table-layout: fixed; width: 100%; }
+  .ct-cache { flex: 0 0 auto; display: flex; flex-direction: column; min-height: 0; font-size: 0.85em; }
+  .ct-cache-table { table-layout: fixed; width: 100%; font-size: 1.1em; }
   .ct-counters > div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .ct-counters { flex: 0 0 auto; line-height: 1.25; text-align: center; }
   .ct-counters .ct-mm-now b { color: #fff; background: #b26a00; border-radius: 3px; padding: 0 4px; }
@@ -756,6 +841,7 @@
   .ct-cache table, .ct-table table, .ct-grid table { border-collapse: collapse; }
   .ct-cache th, .ct-cache td { border: 1px solid #ddd; padding: 1px 4px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .ct-cache thead th { background: #eceff1; position: sticky; top: 0; }
+  .ct-cache td.ct-victim-next { font-weight: 800; }
   .ct-line-now.ct-line-hit td { background: #c8e6c9; }
   .ct-line-now.ct-line-cold td { background: #ffcdd2; }
   .ct-line-now.ct-line-capacity td { background: #ffcdd2; }
@@ -778,7 +864,10 @@
   .ct-evicted-dirty { background: #ede7f6; color: #6a1b9a; font-weight: 700; }
   .ct-table th, .ct-table td { border-bottom: 1px solid #eee; padding: 1px 6px; text-align: center; white-space: nowrap; height: 1.45em; }
   .ct-table thead th { background: #eceff1; }
-  .ct-table tbody tr { cursor: pointer; }
+  .ct-table tbody td:not(.ct-instr) { cursor: help; }
+  .ct-info { position: fixed; z-index: 3400; max-width: min(380px, calc(100vw - 16px)); background: #fffde7; color: #263238;
+             border: 1px solid #c9b458; border-radius: 6px; padding: 6px 10px; font-size: 0.9rem; line-height: 1.35;
+             box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18); cursor: default; }
   .ct-row-now td { font-weight: 700; }
   .ct-row-hit td { background: #c8e6c9; } .ct-row-miss td { background: #ffcdd2; }
   .ct-future td { color: #aaa; }
